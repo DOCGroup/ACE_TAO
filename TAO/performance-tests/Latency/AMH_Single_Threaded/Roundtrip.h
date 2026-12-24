@@ -14,7 +14,7 @@ class Roundtrip
   : public virtual POA_Test::AMH_Roundtrip
 {
  public:
-    Roundtrip (CORBA::ORB_ptr orb);
+    explicit Roundtrip (CORBA::ORB_ptr orb);
 
     void test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                       Test::Timestamp send_time);

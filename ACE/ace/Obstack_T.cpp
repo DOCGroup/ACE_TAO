@@ -3,7 +3,6 @@
 
 #include "ace/Obstack_T.h"
 #include "ace/Malloc_Base.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -25,9 +24,9 @@ ACE_Obstack_T<ACE_CHAR_T>::dump () const
   ACE_TRACE ("ACE_Obstack_T<ACE_CHAR_T>::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("size_ = %d\n"), this->size_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("head_ = %x\n"), this->head_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("curr_ = %x\n"), this->curr_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("size_ = %B\n"), this->size_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("head_ = %@\n"), this->head_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("curr_ = %@\n"), this->curr_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -127,9 +126,7 @@ template <class ACE_CHAR_T>
 ACE_Obstack_T<ACE_CHAR_T>::ACE_Obstack_T (size_t size,
                                           ACE_Allocator *allocator_strategy)
   : allocator_strategy_ (allocator_strategy),
-    size_ (size),
-    head_ (nullptr),
-    curr_ (nullptr)
+    size_ (size)
 {
   ACE_TRACE ("ACE_Obstack_T<ACE_CHAR_T>::ACE_Obstack");
 

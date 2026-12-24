@@ -15,7 +15,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include <memory>
 
 // msec that times are allowed to differ before test fails.
@@ -43,7 +43,7 @@ static int n_iterations = 10;
 static size_t n_workers = 10;
 
 // Number of timeouts.
-static ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> timeouts = 0;
+static std::atomic<size_t> timeouts {0};
 
 // Number of times to call test_timeout ().
 static size_t test_timeout_count = 3;
@@ -52,7 +52,7 @@ static size_t test_timeout_count = 3;
 static int
 test_timeout ()
 {
-  int status = 0;
+  int status {};
 
   // milliseconds...
   long msecs_expected;
@@ -117,18 +117,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'w':
-      n_workers = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'n':
-      n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'w':
+          n_workers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'n':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 // Worker tries to acquire the semaphore, hold it for a while, and
@@ -201,14 +203,16 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   //Test timed waits.
   for (size_t i = 0; i < test_timeout_count; ++i)
-    if (test_timeout () != 0)
-      {
-        test_result = 1;
-      }
+    {
+      if (test_timeout () != 0)
+        {
+          test_result = 1;
+        }
+    }
 
   if (ACE_Thread_Manager::instance ()->spawn_n
       (static_cast<size_t> (n_workers),
-       ACE_THR_FUNC (worker),
+       worker,
        nullptr,
        THR_NEW_LWP) == -1)
     {
@@ -223,7 +227,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager::instance ()->wait ();
 
-  size_t const percent = (timeouts.value () * 100) / (n_workers * n_iterations);
+  size_t const percent = (timeouts.load () * 100) / (n_workers * n_iterations);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Worker threads timed out %B percent of the time\n"),

@@ -13,7 +13,7 @@ ACE_LOCK_SOCK_Acceptor<ACE_LOCK>::accept (ACE_SOCK_Stream &stream,
                                           bool restart,
                                           bool reset_new_handle) const
 {
-  ACE_GUARD_RETURN (ACE_LOCK, ace_mon, (ACE_LOCK &) this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->lock_, -1);
 
   return ACE_SOCK_Acceptor::accept (stream,
                                     remote_address,

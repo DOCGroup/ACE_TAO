@@ -7,30 +7,15 @@
 #include "ace/Sched_Params.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/Sched/Scheduler.h"
-#include "ace/OS_NS_stdio.h"
-
 #include "ace/Lock_Adapter_T.h"
 
+#include <cstdio>
+#include <memory>
 
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-// class Scheduler static members
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-
-const ACE_Scheduler::mode_t ACE_Scheduler::CURRENT_MODE = 0xFFFFFFFF;
-
-ACE_Scheduler *ACE_Scheduler::instance_ = nullptr;
-
-
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-// class ACE_Scheduler static functions
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
+ACE_Scheduler *ACE_Scheduler::instance_ {};
 
 void
-ACE_Scheduler::output (FILE *file, const status_t status)
+ACE_Scheduler::output (FILE *file, status_t status)
 {
   switch (status)
   {
@@ -90,30 +75,6 @@ ACE_Scheduler::output (FILE *file, const status_t status)
 }
 
 
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-// class ACE_Scheduler member functions
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-
-ACE_Scheduler::ACE_Scheduler () :
-  minimum_priority_queue_ (0),  // Could initialize this to -1, but it's
-                                // unsigned and we don't really need to
-                                // distinguish between no queues and one
-                                // queue.
-  modes_ (0),
-  tasks_ (0),
-  threads_ (0),
-  mode_ (0),
-  status_ (NOT_SCHEDULED),
-  output_level_ (0)
-{
-}
-
-
-ACE_Scheduler::~ACE_Scheduler () = default;
-
-
 ACE_Scheduler::status_t
 ACE_Scheduler::get_rt_info (Object_Name name,
                         RT_Info* &rtinfo)
@@ -134,34 +95,33 @@ ACE_Scheduler::get_rt_info (Object_Name name,
   else
     // Otherwise, make one, bind it, and register it.
     {
-      rtinfo = new RT_Info;
+      std::unique_ptr<RT_Info> rtinfo_owner = std::make_unique<RT_Info> ();
+      rtinfo = rtinfo_owner.get ();
       rtinfo->entry_point = name;
       // Create and array (size one) of RT_Info*
-      info_array = new RT_Info*[1];
+      std::unique_ptr<RT_Info*[]> info_array_owner = std::make_unique<RT_Info*[]> (1);
+      info_array = info_array_owner.get ();
       info_array[0] = rtinfo;
       // Bind the rtinfo to the name.
       if (info_collection_.bind (lookup, info_array) != 0)
         {
-          delete rtinfo;
-          delete [] info_array;
           rtinfo = nullptr;
           return FAILED; // Error!
         }
-      else
+
+      status_t const result = this->register_task (info_array, 1, handle);
+      if (result == SUCCEEDED)
         {
-          // Register the array.
-          status_t const result = this->register_task (info_array, 1, handle);
-          if (result == SUCCEEDED)
-            {
-              rtinfo->handle = handle;
-              return ST_UNKNOWN_TASK; // Didn't find it, but made one!
-            }
-          else
-            {
-              rtinfo->handle = 0;
-              return FAILED;
-            }
+          // The task registry accepted ownership; the name map indexes it.
+          rtinfo_owner.release ();
+          info_array_owner.release ();
+          rtinfo->handle = handle;
+          return ST_UNKNOWN_TASK; // Didn't find it, but made one!
         }
+
+      info_collection_.unbind (lookup);
+      rtinfo = nullptr;
+      return FAILED;
     }
 }
 
@@ -192,13 +152,13 @@ void ACE_Scheduler::export_to_file (RT_Info* info, FILE* file)
 void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
 {
   (void) ACE_OS::fprintf (file,
-                          ACE_TEXT("%s\n%d\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_TEXT("%d\n%d\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_TEXT("%u\n# begin dependencies\n%d\n"),
+                          "%s\n%d\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          "%d\n%d\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          "%u\n# begin dependencies\n%d\n",
                           static_cast<char const *> (info.entry_point),
                           info.handle,
                           ORBSVCS_Time::to_hrtime (info.worst_case_execution_time) / 1,
@@ -215,11 +175,13 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
       RT_Info tmp;
       // TODO: info.dependencies [i].rt_info >>= &tmp;
       (void) ACE_OS::fprintf (file, "%s, %d\n",
-                           static_cast<char const *> (tmp.entry_point),
-                           info.dependencies[i].number_of_calls);
+                              static_cast<char const *> (tmp.entry_point),
+                              info.dependencies[i].number_of_calls);
     }
 
-  (void) ACE_OS::fprintf (file, "# end dependencies\n%d\n%d\n\n", info.priority, info.preemption_subpriority);
+  (void) ACE_OS::fprintf (file, "# end dependencies\n%d\n%d\n\n",
+                          info.priority,
+                          info.preemption_subpriority);
 }
 
 /// Provides the thread priority and queue type for the given priority level.
@@ -233,7 +195,7 @@ ACE_Scheduler::dispatch_configuration (Preemption_Priority const &p_priority,
   if (lookup_config_info (p_priority, config_info) != SUCCEEDED)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "Config info for priority %lu could not be found\n",
+                       "Config info for priority %d could not be found\n",
                        p_priority),
                       -1);
   }

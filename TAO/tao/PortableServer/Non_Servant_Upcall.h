@@ -42,7 +42,7 @@ namespace TAO
     class TAO_PortableServer_Export Non_Servant_Upcall
     {
     public:
-      Non_Servant_Upcall (::TAO_Root_POA &poa);
+      explicit Non_Servant_Upcall (::TAO_Root_POA &poa);
 
       ~Non_Servant_Upcall ();
 
@@ -51,6 +51,7 @@ namespace TAO
     protected:
       TAO_Object_Adapter &object_adapter_;
       TAO_Root_POA &poa_;
+      /// Non-owning link to the previous stack-scoped nested upcall.
       Non_Servant_Upcall *previous_ {};
     };
   }

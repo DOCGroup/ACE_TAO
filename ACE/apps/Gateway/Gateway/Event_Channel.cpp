@@ -4,6 +4,7 @@
 #include "Event_Channel.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/Signal.h"
+#include <memory>
 
 Event_Channel::~Event_Channel () = default;
 
@@ -60,11 +61,13 @@ Event_Channel::compute_performance_statistics ()
           total_bytes_out += connection_handler->total_bytes ();
         }
       else // connection_handler->connection_role () == 'S'
-        total_bytes_in += connection_handler->total_bytes ();
+        {
+          total_bytes_in += connection_handler->total_bytes ();
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) after %d seconds, \ntotal_bytes_in = %d\ntotal_bytes_out = %d\n",
+              "(%t) after %Ld seconds, \ntotal_bytes_in = %B\ntotal_bytes_out = %B\n",
               Options::instance ()->performance_window (),
               total_bytes_in,
               total_bytes_out));
@@ -175,11 +178,13 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
 
   if (this->efd_.find (*forwarding_address,
                        dispatch_set) == -1)
-    // Failure.
-    ACE_ERROR ((LM_DEBUG,
-                "(%t) find failed on connection id = %d, type = %d\n",
-                forwarding_address->connection_id_,
-                forwarding_address->type_));
+    {
+      // Failure.
+      ACE_ERROR ((LM_DEBUG,
+                  "(%t) find failed on connection id = %d, type = %d\n",
+                  forwarding_address->connection_id_,
+                  forwarding_address->type_));
+    }
   else
     {
       // Check to see if there are any consumers.
@@ -217,9 +222,11 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
                   if ((*connection_handler)->put (dup_msg) == -1)
                     {
                       if (errno == EWOULDBLOCK) // The queue has filled up!
-                        ACE_ERROR ((LM_ERROR,
-                                    "(%t) %p\n",
-                                    "gateway is flow controlled, so we're dropping events"));
+                        {
+                          ACE_ERROR ((LM_ERROR,
+                                      "(%t) %p\n",
+                                      "gateway is flow controlled, so we're dropping events"));
+                        }
                       else
                         {
                           ACE_ERROR ((LM_ERROR,
@@ -239,15 +246,16 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
 }
 
 int
-Event_Channel::initiate_connection_connection (Connection_Handler *connection_handler,
-                                               int sync_directly)
+Event_Channel::initiate_connection_connection (Connection_Handler *connection_handler, bool sync_directly)
 {
   ACE_Synch_Options synch_options;
 
   if (sync_directly)
     // In separated connection handler thread, connection can be
     // initiated by block mode (synch mode) directly.
-    synch_options = ACE_Synch_Options::synch;
+    {
+      synch_options = ACE_Synch_Options::synch;
+    }
   else if (Options::instance ()->blocking_semantics () == ACE_NONBLOCK)
     {
       synch_options = ACE_Synch_Options::asynch;
@@ -269,15 +277,14 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
     Options::instance ()->socket_queue_size ();
 
   if (socket_queue_size > 0)
-    if (connection_handler->peer ().set_option (SOL_SOCKET,
-                                                option,
-                                                &socket_queue_size,
-                                                sizeof (int)) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    "(%t) %p\n",
-                    "set_option"));
-      }
+    {
+      if (connection_handler->peer ().set_option (SOL_SOCKET, option, &socket_queue_size, sizeof (int)) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%t) %p\n",
+                      "set_option"));
+        }
+    }
 
   connection_handler->thr_mgr (ACE_Thread_Manager::instance ());
 
@@ -373,9 +380,9 @@ Event_Channel::initiate_connector ()
           Connection_Handler *connection_handler = me->int_id_;
 
           if (this->initiate_connection_connection (connection_handler) == -1)
-            {
-              continue; // Failures are handled elsewhere...
-            }
+          {
+            continue; // Failures are handled elsewhere...
+          }
         }
     }
 }
@@ -388,7 +395,7 @@ Event_Channel::initiate_acceptors ()
 {
   if (Options::instance ()->enabled (Options::CONSUMER_ACCEPTOR))
     {
-      ACE_INET_Addr
+      ACE_INET_Addr const
         consumer_addr (Options::instance ()->consumer_acceptor_port ());
       if (this->consumer_acceptor_.open
           (consumer_addr,
@@ -409,7 +416,7 @@ Event_Channel::initiate_acceptors ()
     }
   if (Options::instance ()->enabled (Options::SUPPLIER_ACCEPTOR))
     {
-      ACE_INET_Addr
+      ACE_INET_Addr const
         supplier_addr (Options::instance ()->supplier_acceptor_port ());
       if (this->supplier_acceptor_.open
           (supplier_addr,
@@ -457,7 +464,7 @@ Event_Channel::close (u_long)
 
     // Iterate over all the handlers and shut them down.
 
-    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -492,7 +499,7 @@ Event_Channel::close (u_long)
   {
     CONNECTION_MAP_ITERATOR cmi (this->connection_map_);
 
-    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -549,10 +556,9 @@ Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 }
 
 int
-Event_Channel::subscribe (Event_Key const &event_addr,
-                          Consumer_Dispatch_Set *cds)
+Event_Channel::subscribe (Event_Key const &event_addr, std::unique_ptr<Consumer_Dispatch_Set> cds)
 {
-  int const result = this->efd_.bind (event_addr, cds);
+  int const result = this->efd_.bind (event_addr, cds.get ());
 
   // Bind with consumer map, keyed by peer address.
   switch (result)
@@ -571,7 +577,8 @@ Event_Channel::subscribe (Event_Key const &event_addr,
                         -1);
       /* NOTREACHED */
     case 0:
-      // Success.
+      // The discriminator now owns the dispatch set.
+      cds.release ();
       return 0;
     default:
       ACE_ERROR_RETURN ((LM_DEBUG,

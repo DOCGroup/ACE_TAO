@@ -30,7 +30,7 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_ProxyPushConsumer_i :
 public:
   TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAdmin::SupplierQOS const &qos,
                                  RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer);
-  ~TAO_CosEC_ProxyPushConsumer_i () override;
+  ~TAO_CosEC_ProxyPushConsumer_i () override = default;
   TAO_CosEC_ProxyPushConsumer_i (TAO_CosEC_ProxyPushConsumer_i const &) = delete;
   TAO_CosEC_ProxyPushConsumer_i (TAO_CosEC_ProxyPushConsumer_i &&) = delete;
   TAO_CosEC_ProxyPushConsumer_i &operator= (TAO_CosEC_ProxyPushConsumer_i const &) = delete;
@@ -48,7 +48,7 @@ public:
 private:
   /// Returns 0 if a push_supplier is already connected to this
   /// ProxyPushConsumer, otherwise it returns a 1.
-  int connected ();
+  bool connected () const;
 
   /// The SupplierQOS specified by the user of this class.
   RtecEventChannelAdmin::SupplierQOS const &qos_;

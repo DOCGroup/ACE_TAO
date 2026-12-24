@@ -39,7 +39,7 @@ class  Test_i
   : public virtual POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr o);
+  explicit Test_i (CORBA::ORB_ptr const orb);
 
   ~Test_i () override = default;
   Test_i (Test_i const &) = delete;
@@ -47,9 +47,9 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
 
-  void do_something_FixedLength (::FixedLengthInfo_out my_info) override;
+  void do_something_FixedLength (::FixedLengthInfo_out info) override;
 
-  void do_something_VariableLength (::VariableLengthInfo_out my_info) override;
+  void do_something_VariableLength (::VariableLengthInfo_out info) override;
 
   void shutdown () override;
 

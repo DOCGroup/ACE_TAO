@@ -1,6 +1,7 @@
 #include "test_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include "tao/Valuetype/ValueFactory.h"
 #include <memory>
 
 struct Options
@@ -18,8 +19,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     switch (c)
       {
       case 'o':
-              options.ior_output_file = get_opts.optarg;
-              break;
+        options.ior_output_file = get_opts.optarg;
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -37,40 +38,27 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Create and register factory for BaseNode.
-      BaseNode_init *bn_factory = 0;
-      ACE_NEW_RETURN (bn_factory,
-                      BaseNode_init,
-                      1);
+      CORBA::ValueFactory_var bn_factory;
+      ACE_NEW_RETURN (bn_factory.inout (), BaseNode_init, 1);
 
-      orb->register_value_factory (bn_factory->tao_repository_id (),
-                                   bn_factory);
-      bn_factory->_remove_ref (); // release ownership
+      orb->register_value_factory (BaseNode::_tao_obv_static_repository_id (), bn_factory.in ());
 
       // Create and register factory for TreeController.
-      TreeController_init *tc_factory = 0;
-      ACE_NEW_RETURN (tc_factory,
-                      TreeController_init,
-                      1);
+      CORBA::ValueFactory_var tc_factory;
+      ACE_NEW_RETURN (tc_factory.inout (), TreeController_init, 1);
 
-      orb->register_value_factory (tc_factory->tao_repository_id (),
-                                   tc_factory);
-      tc_factory->_remove_ref (); // release ownership
+      orb->register_value_factory (TreeController::_tao_obv_static_repository_id (), tc_factory.in ());
 
       // Create and register factory for StringNode.
-      StringNode_init *sn_factory = 0;
-      ACE_NEW_RETURN (sn_factory,
-                      StringNode_init,
-                      1);
+      CORBA::ValueFactory_var sn_factory;
+      ACE_NEW_RETURN (sn_factory.inout (), StringNode_init, 1);
 
-      orb->register_value_factory (sn_factory->tao_repository_id (),
-                                   sn_factory);
-      sn_factory->_remove_ref (); // release ownership
+      orb->register_value_factory (StringNode::_tao_obv_static_repository_id (), sn_factory.in ());
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -85,6 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
         {
           return 1;
@@ -104,10 +93,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
+      if (options.ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
 
           if (!output_file)
             {

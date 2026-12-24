@@ -1,9 +1,10 @@
 #include "Event_Consumer.h"
 #include "orbsvcs/CosEventChannelAdminS.h"
+#include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
 
-#define NAMING_SERVICE_NAME "NameService"
-#define EVENT_TLS_LOG_FACTORY_NAME "EventLogFactory"
+constexpr char naming_service_name[] = "NameService";
+constexpr char event_tls_log_factory_name[] = "EventLogFactory";
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -31,7 +32,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Obtain the event channel
-      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -44,7 +45,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 
       CosNaming::Name name (1);
       name.length (1);
-      name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);
+      name[0].id = CORBA::string_dup (event_tls_log_factory_name);
 
       CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
@@ -58,7 +59,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 
       this->supplier_->connect_push_consumer (consumer.in ());
 
-      orb_->run ();
+      this->orb_->run ();
 
       // We don't do any cleanup, it is hard to do it after shutdown,
       // and would complicate the example; plus it is almost
@@ -78,11 +79,11 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 void
 Consumer::push (CORBA::Any const &)
 {
-  this->event_count_ ++;
+  ++this->event_count_;
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Consumer (%P|%t): %d log generated events received\n",
-                  this->event_count_));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("Consumer (%P|%t): %u log generated events received\n"),
+              this->event_count_));
 }
 
 void

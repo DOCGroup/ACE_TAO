@@ -94,7 +94,6 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
-#include "ace/OS_NS_sys_stat.h"
 
 // Storage for preprocessor args.
 constexpr unsigned long DRV_MAX_ARGCOUNT = 1024;
@@ -1370,7 +1369,7 @@ DRV_pre_proc (std::string const& myfile)
   // Remove the input file from the argument storage so the next file can use
   // the same preprocessor options.
   DRV_arglist.pop_back ();
-  ACE_exitcode status = 0;
+  ACE_exitcode status {};
 
   if (process.wait (&status) == ACE_INVALID_PID)
     {

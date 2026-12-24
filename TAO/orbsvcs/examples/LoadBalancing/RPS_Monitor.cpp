@@ -71,8 +71,10 @@ RPS_Monitor::loads ()
   load_list[0].value =
     static_cast<CORBA::Float> (request_count / elapsed_time.msec () * 1000);
 
-  // Strictly for debugging or
-  ACE_DEBUG ((LM_DEBUG, "%f\n", load_list[0].value));
+  if (TAO_debug_level > 0)
+  {
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%f\n"), load_list[0].value));
+  }
 
   return load_list._retn ();
 }

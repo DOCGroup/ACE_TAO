@@ -34,7 +34,7 @@ namespace ACE
           {
             public:
               Header();
-              Header(ACE_CString const& version);
+              explicit Header(ACE_CString const& version);
 
               virtual ~Header();
 

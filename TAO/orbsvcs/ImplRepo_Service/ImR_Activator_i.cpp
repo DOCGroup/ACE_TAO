@@ -1,8 +1,9 @@
+#include "ImR_IOR_File.h"
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "ImR_Activator_i.h"
 
 #include "Activator_Options.h"
+#include "utils.h"
 
 #include "tao/ORB_Core.h"
 
@@ -14,14 +15,15 @@
 
 #include "ace/os_include/os_netdb.h"
 
-static char const *unique_prefix = "\001\002\003\004";
-static size_t unique_prefix_len = 4;
+#include <cstdint>
+#include <cstring>
 
-static ACE_CString getHostName ()
+namespace
 {
-  char host_name[MAXHOSTNAMELEN];
-  ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
-  return ACE_CString (host_name);
+  void const *pid_token (pid_t pid)
+  {
+    return reinterpret_cast<void const *> (static_cast<std::intptr_t> (pid));
+  }
 }
 
 #if defined (ACE_WIN32)
@@ -36,16 +38,15 @@ Active_Pid_Setter::~Active_Pid_Setter()
   owner_.active_check_pid_ = ACE_INVALID_PID;
 }
 
-Watchdog::Watchdog(ACE_Process_Manager& procman) :
-  stop_(false),
-  procman_(procman)
+Watchdog::Watchdog (ACE_Process_Manager &procman)
+  : procman_ (procman)
 {
 }
 
 int
 Watchdog::svc()
 {
-  while (!this->stop_)
+  while (!this->stop_.load (std::memory_order_relaxed))
   {
     if (this->procman_.managed() > 0)
     {
@@ -67,7 +68,7 @@ Watchdog::start()
 void
 Watchdog::stop()
 {
-  this->stop_ = true;
+  this->stop_.store (true, std::memory_order_relaxed);
   this->wait();
 }
 #endif /* ACE_WIN32 */
@@ -77,7 +78,6 @@ ImR_Activator_i::ImR_Activator_i ()
   , debug_(0)
   , notify_imr_ (false)
   , induce_delay_ (0)
-  , name_ (getHostName ())
   , env_buf_len_ (Activator_Options::ENVIRONMENT_BUFFER)
   , max_env_vars_ (Activator_Options::ENVIRONMENT_MAX_VARS)
   , detach_child_ (false)
@@ -203,6 +203,15 @@ ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opt
     {
       name_ = opts.name ();
     }
+  else
+    {
+      char host_name[MAXHOSTNAMELEN + 1] {};
+      if (ACE_OS::hostname (host_name, MAXHOSTNAMELEN) == -1)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ImR Activator: %p\n"), ACE_TEXT ("hostname")), -1);
+        }
+      name_ = host_name;
+    }
 
   try
     {
@@ -254,14 +263,11 @@ ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opt
       // that the activator is ready to go as soon as the ior is written.
       if (opts.ior_filename ().length () > 0)
         {
-          FILE* fp = ACE_OS::fopen (opts.ior_filename ().c_str (), "w");
-          if (fp == nullptr)
+          if (ImR_IOR_File::write (opts.ior_filename ().c_str (), ior.in ()) != 0)
             {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                     "(%P|%t) ImR Activator: Could not open file <%s>\n", opts.ior_filename ().c_str ()), -1);
+              ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"),
+                                     opts.ior_filename ().c_str ()), -1);
             }
-          ACE_OS::fprintf (fp, "%s", ior.in ());
-          ACE_OS::fclose (fp);
         }
     }
   catch (CORBA::Exception const& ex)
@@ -285,6 +291,10 @@ ImR_Activator_i::init (Activator_Options& opts)
   CORBA::ORB_var orb = CORBA::ORB_init (argc, av.argv (), "TAO_ImR_Activator");
 
   int const ret = this->init_with_orb(orb.in (), opts);
+  if (ret != 0)
+    {
+      this->fini ();
+    }
 
   return ret;
 }
@@ -306,7 +316,10 @@ ImR_Activator_i::fini ()
 
       this->process_mgr_.close ();
 
-      this->root_poa_->destroy (1, 1);
+      if (!CORBA::is_nil (this->root_poa_.in ()))
+        {
+          this->root_poa_->destroy (true, true);
+        }
 
       if (! CORBA::is_nil (this->locator_.in ()) && this->registration_token_ != 0)
         {
@@ -419,23 +432,25 @@ ImR_Activator_i::kill_server (char const *name, CORBA::Long lastpid, CORBA::Shor
                      name, lastpid));
     }
   pid_t const lpid = static_cast<pid_t>(lastpid);
-  pid_t pid = 0;
-  bool found = false;
-  int result = -1;
-  for (ProcessMap::iterator iter = process_map_.begin();
-       !found && iter != process_map_.end (); iter++)
+  ProcessMap::ENTRY *requested {};
+  bool found = this->process_map_.find (lpid, requested) == 0 && requested->item () == name;
+  pid_t pid = lpid;
+  if (!found)
     {
-      if (iter->item () == name)
+      for (ProcessMap::ENTRY const &entry : this->process_map_)
         {
-          pid = iter->key ();
-          found = pid == lpid;
+          if (entry.item () == name)
+            {
+              pid = entry.key ();
+            }
+        }
+      if (pid == 0)
+        {
+          pid = lpid;
         }
     }
-  if (!found && pid == 0)
-    {
-      pid = lpid;
-    }
 
+  int result = -1;
 #if defined (ACE_WIN32)
   found = false; // sigchild apparently doesn't work on windows
 #endif
@@ -447,10 +462,7 @@ ImR_Activator_i::kill_server (char const *name, CORBA::Long lastpid, CORBA::Shor
 #endif
         ACE::terminate_process (pid);
 
-      if (this->running_server_list_.remove (name) == 0)
-        {
-          this->dying_server_list_.insert (name);
-        }
+      this->running_server_list_.erase (name);
 
       if (debug_ > 1)
         {
@@ -463,8 +475,7 @@ ImR_Activator_i::kill_server (char const *name, CORBA::Long lastpid, CORBA::Shor
         {
           this->process_map_.bind (pid, name);
           ACE_Reactor *r = this->orb_->orb_core()->reactor();
-          Act_token_type token = static_cast<Act_token_type>(pid);
-          r->schedule_timer (this, reinterpret_cast<void *>(token), ACE_Time_Value ());
+          r->schedule_timer (this, pid_token (pid), ACE_Time_Value ());
         }
     }
   return result == 0;
@@ -488,18 +499,17 @@ ImR_Activator_i::still_alive (CORBA::Long pid)
 bool
 ImR_Activator_i::still_running_i (char const *name, pid_t &pid)
 {
-  bool is_running =  this->running_server_list_.find (name) == 0;
+  std::string const server_name (name);
+  bool is_running = this->running_server_list_.find (server_name) != this->running_server_list_.end ();
 
   if (is_running)
     {
       pid = ACE_INVALID_PID;
-      for (ProcessMap::ITERATOR iter = this->process_map_.begin ();
-           iter != process_map_.end ();
-           iter++)
+      for (ProcessMap::ENTRY const &entry : this->process_map_)
         {
-          if (std::strcmp (name, iter->item ().c_str()) == 0)
+          if (entry.item () == name)
             {
-              pid = iter->key ();
+              pid = entry.key ();
               break;
             }
         }
@@ -522,8 +532,9 @@ ImR_Activator_i::start_server(char const *name,
                               const ImplementationRepository::EnvironmentList & env)
 {
   bool unique = false;
-  if (std::strlen (name) > unique_prefix_len &&
-      ACE_OS::strncmp (name, unique_prefix, unique_prefix_len) == 0)
+  constexpr size_t unique_prefix_len = sizeof (ImR_Utils::unique_prefix) - 1;
+  if (std::strncmp (name, ImR_Utils::unique_prefix, unique_prefix_len) == 0
+      && name[unique_prefix_len] != '\0')
     {
       unique = true;
       name += unique_prefix_len;
@@ -547,14 +558,14 @@ ImR_Activator_i::start_server(char const *name,
         }
       char reason[32];
       ACE_OS::snprintf (reason,32,"pid:%d",static_cast<int> (pid));
-      throw ImplementationRepository::CannotActivate(CORBA::string_dup (reason));
+      throw ImplementationRepository::CannotActivate (reason);
     }
 
   size_t const cmdline_buf_len = std::strlen (cmdline);
   if (debug_ > 0)
     {
       ORBSVCS_DEBUG((LM_DEBUG,
-                     "(%P|%t) ImR Activator: command line len <%d> <%C> directory <%C>\n",
+                     "(%P|%t) ImR Activator: command line len <%B> <%C> directory <%C>\n",
                      cmdline_buf_len, cmdline, dir)  );
     }
 
@@ -604,7 +615,7 @@ ImR_Activator_i::start_server(char const *name,
       ORBSVCS_ERROR ((LM_ERROR,
                       "(%P|%t) ImR Activator: Cannot start server <%C> using <%C>\n", name, cmdline));
 
-      throw ImplementationRepository::CannotActivate(CORBA::string_dup ("Process Creation Failed"));
+      throw ImplementationRepository::CannotActivate ("Process Creation Failed");
     }
   else
     {
@@ -618,7 +629,7 @@ ImR_Activator_i::start_server(char const *name,
       this->process_map_.rebind (pid, name);
       if (unique)
         {
-          this->running_server_list_.insert (name);
+          this->running_server_list_.emplace (name);
         }
       if (!CORBA::is_nil (this->locator_.in ()))
         {
@@ -645,7 +656,7 @@ ImR_Activator_i::start_server(char const *name,
                                       name,
                                       static_cast<int> (pid)));
                     }
-                  throw ImplementationRepository::CannotActivate(CORBA::string_dup ("Invocation of spawn_pid failed"));
+                  throw ImplementationRepository::CannotActivate ("Invocation of spawn_pid failed");
                 }
             }
         }
@@ -666,14 +677,8 @@ ImR_Activator_i::handle_exit_i (pid_t pid)
   // any of our launched processes die. We notify the locator
   // when this happens.
   ACE_CString name;
-  if (this->process_map_.find (pid, name) == 0)
-    {
-      this->process_map_.unbind (pid);
-    }
-  if (this->running_server_list_.remove (name) == -1)
-    {
-      this->dying_server_list_.remove (name);
-    }
+  this->process_map_.unbind (pid, name);
+  this->running_server_list_.erase (name.c_str ());
 
   if (this->notify_imr_ && !CORBA::is_nil (this->locator_.in ()))
     {
@@ -720,8 +725,7 @@ ImR_Activator_i::handle_exit (ACE_Process * process)
       ACE_Reactor *r = this->orb_->orb_core()->reactor();
       ACE_Time_Value dtv (0, this->induce_delay_ * 1000);
       pid_t const pid = process->getpid();
-      Act_token_type token = static_cast<Act_token_type>(pid);
-      r->schedule_timer (this, reinterpret_cast<void *>(token), dtv);
+      r->schedule_timer (this, pid_token (pid), dtv);
     }
   else
     {
@@ -731,8 +735,7 @@ ImR_Activator_i::handle_exit (ACE_Process * process)
     // handle_exit_i is called from the reactor thread
     ACE_Reactor *r = this->orb_->orb_core ()->reactor ();
     pid_t const pid = process->getpid ();
-    Act_token_type token = static_cast<Act_token_type>(pid);
-    r->schedule_timer (this, reinterpret_cast<void *>(token), ACE_Time_Value ());
+    r->schedule_timer (this, pid_token (pid), ACE_Time_Value ());
 #else
       this->handle_exit_i (process->getpid());
 #endif /* ACE_WIN32 */
@@ -743,7 +746,7 @@ ImR_Activator_i::handle_exit (ACE_Process * process)
 int
 ImR_Activator_i::handle_timeout (ACE_Time_Value const &, void const * tok)
 {
-  Act_token_type token = reinterpret_cast<Act_token_type>(tok);
+  std::intptr_t const token = reinterpret_cast<std::intptr_t> (tok);
   this->handle_exit_i (static_cast<pid_t>(token));
   return 0;
 }

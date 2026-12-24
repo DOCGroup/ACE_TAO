@@ -37,21 +37,27 @@ class TAO_Notify_Serv_Export TAO_Notify_CosEC_ProxyPushConsumer
 
 public:
   TAO_Notify_CosEC_ProxyPushConsumer ();
-  ~TAO_Notify_CosEC_ProxyPushConsumer () override;
 
+  ~TAO_Notify_CosEC_ProxyPushConsumer () override = default;
+  TAO_Notify_CosEC_ProxyPushConsumer (TAO_Notify_CosEC_ProxyPushConsumer const &) = delete;
+  TAO_Notify_CosEC_ProxyPushConsumer (TAO_Notify_CosEC_ProxyPushConsumer &&) = delete;
+  TAO_Notify_CosEC_ProxyPushConsumer &operator= (TAO_Notify_CosEC_ProxyPushConsumer const &) = delete;
+  TAO_Notify_CosEC_ProxyPushConsumer &operator= (TAO_Notify_CosEC_ProxyPushConsumer &&) = delete;
 
   char const * get_proxy_type_name () const override;
   void validate () override;
   virtual void configure (TAO_Notify_SupplierAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
 protected:
-  ///= CosNotifyChannelAdmin::ProxyPushConsumer methods
-
-  void push (const CORBA::Any & data) override;
+  /// @name CosEventChannelAdmin::ProxyPushConsumer methods
+  /// @{
+  void push (CORBA::Any const &data) override;
 
   void connect_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 
   void disconnect_push_consumer () override;
+  /// @}
+
 private:
   /// Release
   void release () override;

@@ -21,7 +21,8 @@
 #include "orbsvcs/Notify/Event.h"
 #include "orbsvcs/Notify/Timer.h"
 #include "ace/Event_Handler.h"
-#include "ace/Atomic_Op.h"
+#include "ace/Unbounded_Queue.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -51,7 +52,7 @@ public:
 public:
 using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_Consumer>;
 
-  TAO_Notify_Consumer (TAO_Notify_ProxySupplier* proxy);
+  explicit TAO_Notify_Consumer (TAO_Notify_ProxySupplier* proxy);
   ~TAO_Notify_Consumer () override;
   TAO_Notify_Consumer (TAO_Notify_Consumer const &) = delete;
   TAO_Notify_Consumer (TAO_Notify_Consumer &&) = delete;
@@ -159,6 +160,12 @@ protected:
   /// Get the shared Proxy Lock
   TAO_SYNCH_MUTEX* proxy_lock ();
 
+  /// Time of the last push or connection validation.
+  ACE_Time_Value last_ping () const;
+
+  /// Record the time of a push or connection validation.
+  void last_ping (ACE_Time_Value const &tv);
+
 protected:
   int handle_timeout (ACE_Time_Value const &current_time, void const *act = nullptr) override;
 
@@ -181,7 +188,7 @@ protected:
 
   /// Interface that accepts offer_changes
   CosNotifyComm::NotifyPublish_var publish_;
-  bool have_not_yet_verified_publish_;
+  bool have_not_yet_verified_publish_ = true;
 
   /// The Pacing Interval
   TAO_Notify_Property_Time const & pacing_;
@@ -196,8 +203,11 @@ protected:
   TAO_Notify_Timer::Ptr timer_;
 
   /// Last time either push an event or validate connection
-  /// via _non_exist call.
-  ACE_Atomic_Op<TAO_SYNCH_MUTEX, ACE_Time_Value> last_ping_;
+  /// via _non_exist call. Guarded by last_ping_lock_.
+  ACE_Time_Value last_ping_;
+
+  /// Protects last_ping_.
+  mutable TAO_SYNCH_MUTEX last_ping_lock_;
   /// @}
 
 private:

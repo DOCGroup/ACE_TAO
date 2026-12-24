@@ -6,6 +6,8 @@
 #include "ace/Monitor_Control_Action.h"
 #include "ace/Monitor_Control/Monitor_Control.h"
 
+#include <memory>
+
 class TAO_Control_Action : public Control_Action
 {
 public:
@@ -13,7 +15,7 @@ public:
   TAO_Control_Action &operator= (TAO_Control_Action const &) = delete;
   TAO_Control_Action (TAO_Control_Action &&) = delete;
   TAO_Control_Action &operator= (TAO_Control_Action &&) = delete;
-  TAO_Control_Action (::Monitor::Subscriber_ptr sub)
+  explicit TAO_Control_Action (::Monitor::Subscriber_ptr sub)
     : sub_ (::Monitor::Subscriber::_duplicate (sub))
   {
   }
@@ -23,7 +25,7 @@ public:
     try
       {
         // @todo, really want to send the value to the subscriber.
-        ::Monitor::DataList d;
+        ::Monitor::DataList const d;
         sub_->push (d);
       }
     catch (::CORBA::Exception const &)
@@ -35,10 +37,26 @@ private:
   ::Monitor::Subscriber_var sub_;
 };
 
-Monitor_Impl::Monitor_Impl (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb))
+struct TAO_Monitor_Point_Deleter
 {
-}
+  // The registry returns an intrusive reference that must be released.
+  void operator() (ACE::Monitor_Control::Monitor_Base *monitor) const
+  {
+    monitor->remove_ref ();
+  }
+};
+
+struct TAO_Control_Action_Deleter
+{
+  // Monitor constraints retain intrusive references to their actions.
+  void operator() (ACE::Monitor_Control::Control_Action *action) const
+  {
+    action->remove_ref ();
+  }
+};
+
+using TAO_Monitor_Point_Ptr = std::unique_ptr<ACE::Monitor_Control::Monitor_Base, TAO_Monitor_Point_Deleter>;
+using TAO_Control_Action_Ptr = std::unique_ptr<ACE::Monitor_Control::Control_Action, TAO_Control_Action_Deleter>;
 
 ::Monitor::NameList *
 Monitor_Impl::get_statistic_names (char const *filter)
@@ -50,6 +68,7 @@ Monitor_Impl::get_statistic_names (char const *filter)
   ACE_NEW_THROW_EX (namelist,
                     ::Monitor::NameList (static_cast<CORBA::ULong> (mc_names.size ())),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<::Monitor::NameList> namelist_owner (namelist);
 
   for (Monitor_Control_Types::NameList::Iterator i (mc_names);
        !i.done ();
@@ -66,7 +85,7 @@ Monitor_Impl::get_statistic_names (char const *filter)
         }
     }
 
-  return namelist;
+  return namelist_owner.release ();
 }
 
 ::Monitor::DataList *
@@ -76,31 +95,27 @@ Monitor_Impl::get_statistics (::Monitor::NameList const &names)
   ACE_NEW_THROW_EX (datalist,
                     ::Monitor::DataList (names.length ()),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<::Monitor::DataList> datalist_owner (datalist);
 
-  /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
-
+  // Get an instance of the MC service singleton.
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {
-      /// Call on the administrator class to look up the desired monitors.
-      ACE::Monitor_Control::Monitor_Base *monitor =
-        mgr->admin ().monitor_point (names[index]);
+      // Look up the requested monitor.
+      TAO_Monitor_Point_Ptr const monitor (mgr->admin ().monitor_point (names[index]));
 
       if (monitor != nullptr)
         {
-          Monitor_Control_Types::Data d (monitor->type ());
           CORBA::ULong const length = datalist->length ();
           datalist->length (length + 1);
           ::Monitor::Data data {};
-          TAO_Monitor::get_monitor_data (monitor, data, false);
+          TAO_Monitor::get_monitor_data (monitor.get (), data, false);
           (*datalist)[length] = data;
-
-          monitor->remove_ref ();
         }
     }
 
-  return datalist;
+  return datalist_owner.release ();
 }
 
 ::Monitor::DataList *
@@ -110,36 +125,31 @@ Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const &names)
   ACE_NEW_THROW_EX (datalist,
                     ::Monitor::DataList (names.length ()),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<::Monitor::DataList> datalist_owner (datalist);
 
-  /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  // Get an instance of the MC service singleton.
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {
-      /// Call on the administrator class to look up the desired monitors.
-      ACE::Monitor_Control::Monitor_Base *monitor =
-        mgr->admin ().monitor_point (names[index]);
+      // Look up the requested monitor.
+      TAO_Monitor_Point_Ptr const monitor (mgr->admin ().monitor_point (names[index]));
 
       if (monitor != nullptr)
         {
           CORBA::ULong const length = datalist->length ();
           datalist->length (length + 1);
           ::Monitor::Data data {};
-          TAO_Monitor::get_monitor_data (monitor, data, true);
+          TAO_Monitor::get_monitor_data (monitor.get (), data, true);
           (*datalist)[length] = data;
-
-          monitor->remove_ref ();
         }
     }
 
-  return datalist;
+  return datalist_owner.release ();
 }
 
 void
-TAO_Monitor::get_monitor_data (
-   ACE::Monitor_Control::Monitor_Base *monitor,
-   Monitor::Data &data,
-   bool clear)
+TAO_Monitor::get_monitor_data (ACE::Monitor_Control::Monitor_Base *monitor, Monitor::Data &data, bool clear)
 {
   // If it's not a counter, we need to make sure that we have
   // the most up-to-date information.  A counter will always have
@@ -185,12 +195,7 @@ TAO_Monitor::get_monitor_data (
       ACE_UINT64 usecs {};
       d.timestamp_.to_usec (usecs);
 
-      if (monitor->type() == Monitor_Control_Types::MC_COUNTER)
-        {
-          num.average = 0;
-          num.sum_of_squares = 0;
-        }
-      else
+      if (monitor->type () != Monitor_Control_Types::MC_COUNTER)
         {
           num.average = monitor->average ();
           num.sum_of_squares = monitor->sum_of_squares ();
@@ -209,16 +214,16 @@ Monitor_Impl::clear_statistics (::Monitor::NameList const &names)
   ACE_NEW_THROW_EX (namelist,
                     ::Monitor::NameList (names.length ()),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<::Monitor::NameList> namelist_owner (namelist);
   namelist->length (0UL);
 
-  /// Get an instance of the MC service singleton.
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  // Get an instance of the MC service singleton.
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {
-      /// Call on the administrator class to look up the desired monitors.
-      ACE::Monitor_Control::Monitor_Base *monitor =
-        mgr->admin ().monitor_point (names[index]);
+      // Look up the requested monitor.
+      TAO_Monitor_Point_Ptr monitor (mgr->admin ().monitor_point (names[index]));
 
       if (monitor != nullptr)
         {
@@ -226,74 +231,58 @@ Monitor_Impl::clear_statistics (::Monitor::NameList const &names)
           namelist->length (length + 1);
           (*namelist)[length] = CORBA::string_dup (names[index].in ());
           monitor->clear ();
-
-          monitor->remove_ref ();
         }
     }
 
-  return namelist;
+  return namelist_owner.release ();
 }
 
 ::Monitor::ConstraintStructList *
-Monitor_Impl::register_constraint (
-      ::Monitor::NameList const &names,
-      char const *cs,
-      ::Monitor::Subscriber_ptr sub)
+Monitor_Impl::register_constraint (::Monitor::NameList const &names, char const *cs, ::Monitor::Subscriber_ptr sub)
 {
   ::Monitor::ConstraintStructList *constraintlist {};
   ACE_NEW_THROW_EX (constraintlist,
                     ::Monitor::ConstraintStructList (names.length ()),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<::Monitor::ConstraintStructList> constraintlist_owner (constraintlist);
   constraintlist->length (0UL);
 
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < names.length (); ++index)
     {
-      /// Call on the administrator class to look up the desired monitors.
-      ACE::Monitor_Control::Monitor_Base *monitor =
-        mgr->admin ().monitor_point (names[index]);
+      // Look up the requested monitor.
+      TAO_Monitor_Point_Ptr monitor (
+        mgr->admin ().monitor_point (names[index]));
 
       if (monitor != nullptr)
         {
-          TAO_Control_Action* ca = new TAO_Control_Action (sub);
-          long const id = monitor->add_constraint (cs, ca);
+          TAO_Control_Action_Ptr const ca (new TAO_Control_Action (sub));
+          long const id = monitor->add_constraint (cs, ca.get ());
           CORBA::ULong const length = constraintlist->length ();
           constraintlist->length (length + 1);
           (*constraintlist)[length].id = id;
           (*constraintlist)[length].itemname =
             CORBA::string_dup (names[index].in ());
-
-          monitor->remove_ref ();
         }
     }
 
-  return constraintlist;
+  return constraintlist_owner.release ();
 }
 
 void
-Monitor_Impl::unregister_constraints (
-  ::Monitor::ConstraintStructList const &constraint)
+Monitor_Impl::unregister_constraints (::Monitor::ConstraintStructList const &constraint)
 {
-  MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 
   for (CORBA::ULong index {}; index < constraint.length (); ++index)
     {
-      /// Call on the administrator class to look up the desired monitors.
-      ACE::Monitor_Control::Monitor_Base *monitor =
-        mgr->admin ().monitor_point (constraint[index].itemname.in ());
+      // Look up the requested monitor.
+      TAO_Monitor_Point_Ptr monitor (mgr->admin ().monitor_point (constraint[index].itemname.in ()));
 
       if (monitor != nullptr)
         {
-          ACE::Monitor_Control::Control_Action *action =
-            monitor->remove_constraint (constraint[index].id);
-
-          if (action != nullptr)
-            {
-              action->remove_ref ();
-            }
-
-          monitor->remove_ref ();
+          TAO_Control_Action_Ptr const action (monitor->remove_constraint (constraint[index].id));
         }
     }
 }

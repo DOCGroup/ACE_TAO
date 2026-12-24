@@ -1,14 +1,17 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("middle.ior");
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int niterations = 10;
+struct Middle_Options
+{
+  ACE_TString ior_output_file {ACE_TEXT ("middle.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
+  int iterations {10};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Middle_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:k:i:"));
   int c {};
@@ -17,15 +20,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -46,6 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Middle_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -65,32 +69,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
-      Middle_i *middle_impl = 0;
-      ACE_NEW_RETURN (middle_impl,
-                      Middle_i (orb.in (),
-                                server.in ()),
-                      -1);
+      Middle_i middle_impl (orb.in (), server.in ());
 
-      PortableServer::ServantBase_var owner_transfer(middle_impl);
-
-      PortableServer::ObjectId_var const id = root_poa->activate_object (middle_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (middle_impl));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
@@ -101,15 +99,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (!options.ior_output_file.empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+            ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                 options.ior_output_file.c_str ()),
+                                1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 

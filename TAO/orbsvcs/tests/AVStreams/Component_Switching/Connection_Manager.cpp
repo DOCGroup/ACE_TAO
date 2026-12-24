@@ -1,10 +1,6 @@
 #include "Connection_Manager.h"
 #include "tao/debug.h"
 
-Connection_Manager::~Connection_Manager ()
-{
-}
-
 int
 Connection_Manager::init (CORBA::ORB_ptr orb)
 {
@@ -385,13 +381,12 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   AVStreams::StreamCtrl_ptr streamctrl {};
 
   if (streamctrl_any.in () >>= streamctrl)
-  {
-    // the CORBA::Any_var owns the pointer, so we should
-    // _duplicate it before passing it around
-    AVStreams::StreamCtrl::_duplicate (streamctrl);
-    this->streamctrls_.unbind (flowname);
-    this->streamctrls_.bind (flowname, streamctrl);
-  }
+    {
+      // The Any owns the extracted reference; retain one for the map entry.
+      AVStreams::StreamCtrl_var streamctrl_copy = AVStreams::StreamCtrl::_duplicate (streamctrl);
+      this->streamctrls_.unbind (flowname);
+      this->streamctrls_.bind (flowname, streamctrl_copy);
+    }
 }
 
 void

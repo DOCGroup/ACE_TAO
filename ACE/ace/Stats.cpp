@@ -19,7 +19,7 @@ ACE_Stats_Value::fractional_field () const
   else
     {
       ACE_UINT32 field = 10;
-      for (u_int i = 0; i < precision () - 1; ++i)
+      for (u_int i {}; i < precision () - 1; ++i)
         {
           field *= 10;
         }
@@ -122,7 +122,7 @@ ACE_Stats::std_dev (ACE_Stats_Value &std_dev,
 
       // Calculate the summation term, of squared differences from the
       // mean.
-      ACE_UINT64 sum_of_squares = 0;
+      ACE_UINT64 sum_of_squares {};
       ACE_Unbounded_Queue_Iterator<ACE_INT32> i (samples_);
       while (! i.done ())
         {
@@ -209,7 +209,7 @@ ACE_Stats::print_summary (u_int const precision,
   ACE_TCHAR std_dev_string [128];
   ACE_TCHAR min_string [128];
   ACE_TCHAR max_string [128];
-  int success = 0;
+  int success {};
 
   for (int tmp_precision = precision;
        ! overflow_  &&  ! success  &&  tmp_precision >= 0;
@@ -337,9 +337,9 @@ void
 ACE_Stats::square_root (ACE_UINT64 const n,
                         ACE_Stats_Value &square_root)
 {
-  ACE_UINT32 floor = 0;
+  ACE_UINT32 floor {};
   ACE_UINT32 ceiling = 0xFFFFFFFFu;
-  ACE_UINT32 mid = 0;
+  ACE_UINT32 mid {};
   u_int i;
 
   // The maximum number of iterations is log_2 (2^64) == 64.
@@ -347,8 +347,10 @@ ACE_Stats::square_root (ACE_UINT64 const n,
     {
       mid = (ceiling - floor) / 2  +  floor;
       if (floor == mid)
-        // Can't divide the interval any further.
-        break;
+        {
+          // Can't divide the interval any further.
+          break;
+        }
       else
         {
           // Multiply carefully to avoid overflow.
@@ -387,7 +389,7 @@ ACE_Stats::square_root (ACE_UINT64 const n,
       target *= field;
       target *= field;
 
-      ACE_UINT64 difference = 0;
+      ACE_UINT64 difference {};
 
       for (i = 0; i < square_root.precision (); ++i)
         {

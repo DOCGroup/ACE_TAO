@@ -7,29 +7,33 @@
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Task.h"
 #include "ace/Timer_Heap_T.h"
 #include "ace/Timer_Queue_Adapters.h"
+#include <atomic>
+#include <cstdio>
+#include <memory>
+#include <new>
 
 #include "Thread_Timer_Queue_Test.h"
 
 #include "ace/Condition_T.h"
 #include "ace/Thread_Mutex.h"
 // Administrivia methods...
-Handler::Handler(const ACE_Time_Value &expiration_time)
-  :  expires_ (expiration_time),
-     id_ (0)
+int
+Upcall::deletion (ACE_Timer_Queue &, ACE_Event_Handler *handler, void const *)
 {
+  // The timer queue owns handlers that remain scheduled when it is closed.
+  delete handler;
+  return 0;
 }
 
-Handler::~Handler () = default;
-
-void
-Handler::set_id (int id)
+Handler::Handler (ACE_Time_Value const &expiration_time,
+                  std::shared_ptr<std::atomic<long>> const &id)
+  : expires_ (expiration_time),
+    id_ (id)
 {
-  this->id_ = id;
 }
 
 // This is the method invoked when the Timer expires.
@@ -40,16 +44,16 @@ Handler::handle_timeout (ACE_Time_Value const &current_time,
 {
   ACE_Time_Value const delay = current_time - this->expires_;
 
-  // No need to protect this printf is always called from a Async safe
-  // point.
-  ACE_OS::printf ("\nexpiring timer %d at %lu.%7.7lu secs\n"
+  // Print the timer details from its callback.
+  std::printf ("\nexpiring timer %ld at %lu.%7.7lu secs\n"
                   "\tthere was a %lu.%7.7lu secs delay\n",
-                  this->id_,
+                  this->id_->load (std::memory_order_relaxed),
                   static_cast<unsigned long> (current_time.sec ()),
                   static_cast<unsigned long> (current_time.usec ()),
                   static_cast<unsigned long> (delay.sec ()),
                   static_cast<unsigned long> (delay.usec ()));
   // Notice this delete is protected.
+  // The timer queue owns and deletes this one-shot handler after its callback.
   delete this;
   return 0;
 }
@@ -70,12 +74,14 @@ int
 Input_Task::svc ()
 {
   for (;;)
-    // call back to the driver's implementation on how to read and
-    // parse input.
-    if (this->driver_.get_next_request () == -1)
-      {
-        break;
-      }
+    {
+      // call back to the driver's implementation on how to read and
+      // parse input.
+      if (this->driver_.get_next_request () == -1)
+        {
+          break;
+        }
+    }
 
   // we are done.
   this->queue_->deactivate ();
@@ -90,29 +96,32 @@ Input_Task::svc ()
 int
 Input_Task::add_timer (void *argument)
 {
-  u_long useconds = *reinterpret_cast<int *> (argument);
+  u_int const useconds = *static_cast<u_int const *> (argument);
   ACE_Time_Value const interval (useconds / usecs_, useconds % usecs_);
   ACE_Time_Value const expire_at = ACE_OS::gettimeofday () + interval;
 
-  Handler *h;
+  // The callback may run before schedule returns and delete its handler.
+  // Keep the ID state separately owned so it remains valid in either order.
+  std::shared_ptr<std::atomic<long>> timer_id (std::make_shared<std::atomic<long>> (-1));
+  std::unique_ptr<Handler> handler (new (std::nothrow) Handler (expire_at, timer_id));
+  if (!handler)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "handler allocation failed"), -1);
+  }
 
-  ACE_NEW_RETURN (h,
-                  Handler (expire_at),
-                  -1);
-
-  int id = queue_->schedule (h, 0, expire_at);
+  Handler *const raw_handler = handler.release ();
+  long const id = queue_->schedule (raw_handler, raw_handler, expire_at);
 
   if (id == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "schedule failed"),
-                      -1);
+    {
+      delete raw_handler;
+      ACE_ERROR_RETURN ((LM_ERROR, "schedule failed"), -1);
+    }
 
-  // We store the id into the handler, this is only used to produce
-  // nicer messages.
-  h->set_id (id);
+  // The ID is only used to produce nicer messages.
+  timer_id->store (id, std::memory_order_relaxed);
 
-  ACE_OS::printf ("scheduling timer %d\n",
-                  id);
+  std::printf ("scheduling timer %ld\n", id);
   return 0;
 }
 
@@ -122,7 +131,14 @@ Input_Task::add_timer (void *argument)
 int
 Input_Task::cancel_timer (void *argument)
 {
-  return this->queue_->cancel (*reinterpret_cast<int *> (argument));
+  long const id = *static_cast<long const *> (argument);
+  void const *act {};
+  int const canceled = this->queue_->cancel (id, &act);
+  if (canceled > 0)
+    {
+      std::unique_ptr<Handler> handler (static_cast<Handler *> (const_cast<void *> (act)));
+    }
+  return canceled;
 }
 
 // Lists the timers in the queue.  Ignores the argument. This method
@@ -185,13 +201,10 @@ Thread_Timer_Queue_Test_Driver::Thread_Timer_Queue_Test_Driver ()
 {
 }
 
-Thread_Timer_Queue_Test_Driver::~Thread_Timer_Queue_Test_Driver () = default;
-
 int
 Thread_Timer_Queue_Test_Driver::run_test ()
 {
-  this->init ();
-  return 0;
+  return this->init ();
 }
 
 int
@@ -217,39 +230,33 @@ Thread_Timer_Queue_Test_Driver::init ()
 
   // initialize the <Command> objects with their corresponding
   // methods from <Input_Task>
-  ACE_NEW_RETURN (schedule_cmd_,
-                  CMD (input_task_, &Input_Task::add_timer),
-                  -1);
+  CMD *raw_schedule_cmd {};
+  ACE_NEW_RETURN (raw_schedule_cmd, CMD (input_task_, &Input_Task::add_timer), -1);
+  schedule_cmd_.reset (raw_schedule_cmd);
 
-  ACE_NEW_RETURN (cancel_cmd_,
-                  CMD (input_task_, &Input_Task::cancel_timer),
-                  -1);
+  CMD *raw_cancel_cmd {};
+  ACE_NEW_RETURN (raw_cancel_cmd, CMD (input_task_, &Input_Task::cancel_timer), -1);
+  cancel_cmd_.reset (raw_cancel_cmd);
 
-  ACE_NEW_RETURN (list_cmd_,
-                  CMD (input_task_, &Input_Task::list_timer),
-                  -1);
+  CMD *raw_list_cmd {};
+  ACE_NEW_RETURN (raw_list_cmd, CMD (input_task_, &Input_Task::list_timer), -1);
+  list_cmd_.reset (raw_list_cmd);
 
-  ACE_NEW_RETURN (shutdown_cmd_,
-                  CMD (input_task_, &Input_Task::shutdown_timer),
-                  -1);
+  CMD *raw_shutdown_cmd {};
+  ACE_NEW_RETURN (raw_shutdown_cmd, CMD (input_task_, &Input_Task::shutdown_timer), -1);
+  shutdown_cmd_.reset (raw_shutdown_cmd);
 
   if (this->input_task_.activate () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "cannot activate input task"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "cannot activate input task"), -1);
   }
   else if (this->timer_queue_.activate () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "cannot activate timer queue"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "cannot activate timer queue"), -1);
   }
   else if (ACE_Thread_Manager::instance ()->wait () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "wait on Thread_Manager failed"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "wait on Thread_Manager failed"), -1);
   }
   return 0;
 }

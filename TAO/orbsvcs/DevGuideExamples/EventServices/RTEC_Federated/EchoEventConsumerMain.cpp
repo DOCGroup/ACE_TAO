@@ -3,9 +3,9 @@
 
 #include "EchoEventConsumer_i.h"
 
+#include "ace/OS_NS_string.h"
 #include "orbsvcs/RtecEventCommC.h"
 #include "orbsvcs/RtecEventChannelAdminC.h"
-#include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/CosNamingC.h"
 
@@ -24,15 +24,20 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
-    for (int i = 0; argv[i] != nullptr; ++i) {
-      if (ACE_OS::strcmp(argv[i], ACE_TEXT("-ecname")) == 0) {
-        if (argv[i + 1] != nullptr) {
-          ecname = argv[i+1];
-        } else {
-          std::cerr << "Missing Event channel name" << std::endl;
-        }
+    for (int i = 1; i < argc; ++i)
+      {
+        if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-ecname")) == 0)
+          {
+            if (i + 1 < argc)
+              {
+                ecname = argv[++i];
+              }
+            else
+              {
+                std::cerr << "Missing Event channel name" << std::endl;
+              }
+          }
       }
-    }
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");

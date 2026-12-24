@@ -1,14 +1,12 @@
 #include "Server_i.h"
-#include <memory>
 #include "ORB_Task.h"
 #include "tao/Messaging/Messaging.h"
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
-
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[]);
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -16,6 +14,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+
+      ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -32,7 +32,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
@@ -58,19 +58,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
-      // If the ior_output_file exists, output the ior to it
+      // Write the IOR before activating the POA manager.
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), ior_output_file), 1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
       poa_manager->activate ();
 
       ORB_Task task (orb.in ());
-      task.activate(THR_NEW_LWP | THR_JOINABLE, 4, 1);
+      task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true);
 
       task.wait();
 
@@ -90,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};

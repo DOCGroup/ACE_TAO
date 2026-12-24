@@ -1,16 +1,16 @@
 #include "TestCallback.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+#include <string>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c {};
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -34,7 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -49,13 +49,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
 
       // Create client callback CORBA object
 
+      // Transfer the servant pointer to its reference-counted owner below.
       TestCallback *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       TestCallback (orb.in ()),
@@ -72,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get server CORBA object and call it
 
-      CORBA::Object_var const tmp = orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
       Test::TestServer_var const server = Test::TestServer::_narrow (tmp.in ());
 
@@ -80,7 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::TestServer reference <%s>\n",
-                             ior),
+                             ior.c_str ()),
                             1);
         }
 

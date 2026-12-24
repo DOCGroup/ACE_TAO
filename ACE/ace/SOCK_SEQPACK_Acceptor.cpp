@@ -2,9 +2,9 @@
 
 #include "ace/Log_Category.h"
 #include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_fcntl.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/SOCK_SEQPACK_Acceptor.inl"
@@ -84,8 +84,10 @@ ACE_SOCK_SEQPACK_Acceptor::shared_accept_finish (ACE_SOCK_SEQPACK_Association ne
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   if (reset_new_handle)
-    // Reset the event association inherited by the new handle.
-    ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    {
+      // Reset the event association inherited by the new handle.
+      ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    }
 #else
   ACE_UNUSED_ARG (reset_new_handle);
 #endif /* ACE_WIN32 */
@@ -103,7 +105,7 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
 {
   ACE_TRACE ("ACE_SOCK_SEQPACK_Acceptor::accept");
 
-  int in_blocking_mode = 0;
+  int in_blocking_mode {};
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
@@ -116,7 +118,7 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
       // pointer if we want to ignore the client's address.
       int *len_ptr {};
       sockaddr *addr {};
-      int len = 0;
+      int len {};
 
       if (remote_addr != nullptr)
         {
@@ -126,9 +128,9 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
         }
 
       do
-        new_association.set_handle (ACE_OS::accept (this->get_handle (),
-                                               addr,
-                                               len_ptr));
+        {
+          new_association.set_handle (ACE_OS::accept (this->get_handle (), addr, len_ptr));
+        }
       while (new_association.get_handle () == ACE_INVALID_HANDLE
              && restart != 0
              && errno == EINTR
@@ -163,7 +165,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
                                 int backlog)
 {
   ACE_TRACE ("ACE_SOCK_SEQPACK_Acceptor::shared_open");
-  int error = 0;
+  int error {};
 
 #if defined (ACE_HAS_IPV6)
   ACE_ASSERT (protocol_family == PF_INET || protocol_family == PF_INET6);
@@ -171,9 +173,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
   if (protocol_family == PF_INET6)
     {
       sockaddr_in6 local_inet6_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet6_addr),
-                      0,
-                      sizeof local_inet6_addr);
+      std::memset (&local_inet6_addr, 0, sizeof local_inet6_addr);
 
       if (local_sap == ACE_Addr::sap_any)
         {
@@ -201,9 +201,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
   if (protocol_family == PF_INET)
     {
       sockaddr_in local_inet_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet_addr),
-                      0,
-                      sizeof local_inet_addr);
+      std::memset (&local_inet_addr, 0, sizeof local_inet_addr);
 
       if (local_sap == ACE_Addr::sap_any)
         {
@@ -253,7 +251,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                                         int backlog)
 {
   ACE_TRACE ("ACE_SOCK_SEQPACK_Acceptor::shared_open");
-  int error = 0;
+  int error {};
 
   // TODO: Add multi-address support to IPV6
 #if defined (ACE_HAS_IPV6)
@@ -262,9 +260,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
   if (protocol_family == PF_INET6)
     {
       sockaddr_in6 local_inet6_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet6_addr),
-                      0,
-                      sizeof local_inet6_addr);
+      std::memset (&local_inet6_addr, 0, sizeof local_inet6_addr);
 
       if (local_sap.ACE_Addr::operator== (ACE_Addr::sap_any))
         {
@@ -292,9 +288,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
   if (protocol_family == PF_INET)
     {
       sockaddr_in local_inet_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet_addr),
-                      0,
-                      sizeof local_inet_addr);
+      std::memset (&local_inet_addr, 0, sizeof local_inet_addr);
 
       if (local_sap.ACE_Addr::operator== (ACE_Addr::sap_any))
         {
@@ -371,9 +365,6 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                                       num_addresses);
 
 #if defined (ACE_HAS_LKSCTP)
-
-              sockaddr_in *local_sockaddr {};
-
               // bind the primary first
               if (ACE_OS::bind (this->get_handle (),
                                 reinterpret_cast<sockaddr *> (&(local_inet_addrs[0])),
@@ -385,8 +376,8 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
               // do we need to bind multiple addresses?
               if (num_addresses > 1)
               {
-                ACE_NEW_NORETURN(local_sockaddr,
-                               sockaddr_in[num_addresses - 1]);
+                sockaddr_in *local_sockaddr {};
+                ACE_NEW_NORETURN(local_sockaddr, sockaddr_in[num_addresses - 1]);
 
                 // all of the secondary addresses need the local port set
                 for (size_t i = 1; i < num_addresses; ++i)
@@ -395,9 +386,9 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                 }
 
                 // copy only the sockaddrs that we need to bindx
-                for (size_t i = 0; i < num_addresses - 1; ++i)
+                for (size_t i {}; i < num_addresses - 1; ++i)
                 {
-                  ACE_OS::memcpy(&(local_sockaddr[i]), &(local_inet_addrs[i + 1]), sizeof(sockaddr_in));
+                  std::memcpy (&local_sockaddr[i], &local_inet_addrs[i + 1], sizeof (sockaddr_in));
                 }
 
                 // now call bindx

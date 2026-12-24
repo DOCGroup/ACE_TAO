@@ -12,8 +12,9 @@
 
 #include "tao/RTCORBA/RTCORBA.h"
 
-#include "ace/SString.h"
 #include "ace/Task.h"
+
+#include <string>
 
 class TAO_Notify_Lanes_Consumer;
 
@@ -25,7 +26,7 @@ class TAO_Notify_Lanes_Consumer;
 class TAO_Notify_Lanes_Consumer_Client  : public ACE_Task_Base
 {
 public:
-  TAO_Notify_Lanes_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects);
+  explicit TAO_Notify_Lanes_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects);
   ~TAO_Notify_Lanes_Consumer_Client () override = default;
   TAO_Notify_Lanes_Consumer_Client (TAO_Notify_Lanes_Consumer_Client const&) = delete;
   TAO_Notify_Lanes_Consumer_Client& operator= (TAO_Notify_Lanes_Consumer_Client const&) = delete;
@@ -35,9 +36,6 @@ public:
   /// Init
   void initialize ();
 
-  /// Run
-  void run ();
-
   /// Parse Args
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
@@ -46,25 +44,20 @@ public:
 
 protected:
   /// Create an RT POA with a single lane at the specified RT Priority.
-  PortableServer::POA_ptr create_rt_poa ();
+  PortableServer::POA_ptr create_rt_poa () const;
 
   /// ORB Objects.
-  TAO_Notify_ORB_Objects orb_objects_;
-
-  /// Lock to serialize internal state.
-  TAO_SYNCH_MUTEX lock_;
-
-  /// Count how many consumers are done
-  int consumer_done_count_;
+  TAO_Notify_ORB_Objects& orb_objects_;
 
   /// The Priority that we want the consumer lane to be at.
   RTCORBA::Priority lane_priority_ {};
 
   /// The Consumer.
+  /// The POA retains the activated servant; this pointer is non-owning.
   TAO_Notify_Lanes_Consumer* consumer_ {};
 
   /// The Type the Consumer should subscribe to.
-  ACE_CString event_type_;
+  std::string event_type_;
 };
 
 #include /**/ "ace/post.h"

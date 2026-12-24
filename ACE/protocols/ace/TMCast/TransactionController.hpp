@@ -1,6 +1,8 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
-#include "ace/OS_NS_string.h"
+#ifndef TMCAST_TRANSACTION_CONTROLLER_HPP
+#define TMCAST_TRANSACTION_CONTROLLER_HPP
+
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Synch.h"
 #include "ace/Bound_Ptr.h"
@@ -348,7 +350,7 @@ namespace ACE_TMCast
         Message const &msg = *m; // avoid warning for side-effects in typeid
         if (typeid (msg) == typeid (Send))
         {
-          send_ = SendPtr (m);
+          send_ = SendPtr::dynamic_pointer_cast (m);
         }
         else
         {
@@ -390,3 +392,5 @@ namespace ACE_TMCast
     RecvPtr recv_;
   };
 }
+
+#endif // TMCAST_TRANSACTION_CONTROLLER_HPP

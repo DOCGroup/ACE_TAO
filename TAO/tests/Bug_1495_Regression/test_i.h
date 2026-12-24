@@ -36,7 +36,7 @@
 class  Bug1495_i : public virtual POA_Bug1495_Regression::Bug1495
 {
 public:
-  Bug1495_i (CORBA::ORB_ptr orb);
+  explicit Bug1495_i (CORBA::ORB_ptr orb);
   Bug1495_i (Bug1495_i const &) = delete;
   Bug1495_i &operator= (Bug1495_i const &) = delete;
   Bug1495_i (Bug1495_i &&) = delete;
@@ -48,7 +48,7 @@ public:
 
   void shutdown () override;
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #endif /* TESTI_H_  */

@@ -9,11 +9,12 @@
 #include "Fill_ACE_QoS.h"
 #include <memory>
 
-Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS
-                                                        &dgram_mcast_qos,
-                                                        ACE_QoS_Session *qos_session)
+Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
+                                                        ACE_QoS_Session *qos_session,
+                                                        Fill_ACE_QoS &flow_spec_list)
   : dgram_mcast_qos_ (dgram_mcast_qos),
-    qos_session_ (qos_session)
+    qos_session_ (qos_session),
+    flow_spec_list_ (flow_spec_list)
 {
 }
 
@@ -29,15 +30,11 @@ Receiver_QoS_Event_Handler::get_handle () const
 int
 Receiver_QoS_Event_Handler::handle_input (ACE_HANDLE)
 {
-  char buf[BUFSIZ];
+  char buf[BUFSIZ + 1] {};
 
   iovec iov;
   iov.iov_base = buf;
   iov.iov_len = BUFSIZ;
-
-  ACE_OS::memset (iov.iov_base,
-                  0,
-                  BUFSIZ);
 
   ACE_DEBUG ((LM_DEBUG,
               "Inside handle_input () of Receiver_QoS_Event_Handler ()\n"));
@@ -121,7 +118,6 @@ Receiver_QoS_Event_Handler::handle_qos (ACE_HANDLE fd)
   //
   ACE_CString const flow_id ("flow_id");
 
-  Fill_ACE_QoS flow_spec_list;
   ACE_DEBUG ((LM_DEBUG,
               "\nA new flow spec! in QoS handler."));
 
@@ -129,37 +125,29 @@ Receiver_QoS_Event_Handler::handle_qos (ACE_HANDLE fd)
   ++token_rate;
   static int peak_bw = 18500;
   ++peak_bw;
-  switch (flow_spec_list.map ().bind (flow_id,
-                new ACE_Flow_Spec (token_rate,
-                                   708,
-                                   peak_bw,
-                                   0,
-                                   0,
-                                   ACE_SERVICETYPE_CONTROLLEDLOAD,
-                                   368,
-                                   368,
-                                   25,
-                                   1)))
+  if (this->flow_spec_list_.rebind_flow_spec (
+        flow_id,
+        std::make_unique<ACE_Flow_Spec> (token_rate,
+                                         708,
+                                         peak_bw,
+                                         0,
+                                         0,
+                                         ACE_SERVICETYPE_CONTROLLEDLOAD,
+                                         368,
+                                         368,
+                                         25,
+                                         1)) != 0)
     {
-    case 1 :
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to bind the new flow spec\n"
-                         "The Flow Spec name already exists\n"),
+                         "Unable to update the flow spec\n"),
                         -1);
-      break;
-    case -1 :
-      ACE_ERROR_RETURN ((LM_ERROR,
-                        "Unable to bind the new flow spec\n"),
-                        -1);
-      break;
     }
 
   //
   // set up the new qos
   //
   ACE_QoS another_qos_receiver;
-  if (flow_spec_list.fill_simplex_receiver_qos (another_qos_receiver,
-                                                flow_id) != 0)
+  if (this->flow_spec_list_.fill_simplex_receiver_qos (another_qos_receiver, flow_id) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Unable to fill handler-simplex receiver qos\n"),

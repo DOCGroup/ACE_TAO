@@ -1,6 +1,3 @@
-// The interface between one or more peers and a stream.  A peer
-// typically runs remotely on another machine.
-
 #ifndef _PEER_ROUTER_H
 #define _PEER_ROUTER_H
 
@@ -15,6 +12,7 @@
 #include "ace/UPIPE_Addr.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Map_Manager.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 #include "ace/RW_Mutex.h"
@@ -26,18 +24,19 @@ template <class PEER_HANDLER, class KEY>
 class Acceptor_Factory : public ACE_Acceptor<PEER_HANDLER, ACE_UPIPE_ACCEPTOR>
 {
 public:
-  Acceptor_Factory (Peer_Router<PEER_HANDLER, KEY> *pr);
   Acceptor_Factory (Acceptor_Factory const &) = delete;
   Acceptor_Factory (Acceptor_Factory &&) = delete;
   Acceptor_Factory &operator= (Acceptor_Factory const &) = delete;
   Acceptor_Factory &operator= (Acceptor_Factory &&) = delete;
-  Peer_Router<PEER_HANDLER, KEY> *router ();
+  explicit Acceptor_Factory (Peer_Router<PEER_HANDLER, KEY> *pr);
+
+  Peer_Router<PEER_HANDLER, KEY> *router () const;
 
   /// Initialize the acceptor when it is linked dynamically.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialize the acceptor when it's linked dynamically.
 
 private:
+  /// Non-owning back-reference; the router owns this factory.
   Peer_Router<PEER_HANDLER, KEY> *pr_ {};
 };
 
@@ -46,7 +45,7 @@ template <class ROUTER, class KEY>
 class Peer_Handler : public ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_MT_SYNCH>
 {
 public:
-  Peer_Handler (ACE_Thread_Manager * = nullptr);
+  explicit Peer_Handler (ACE_Thread_Manager * = nullptr);
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -54,7 +53,6 @@ public:
 
   /// Called by ACE_Acceptor::handle_input() to activate this object.
   int open (void * = nullptr) override;
-  // Called by the ACE_Acceptor::handle_input() to activate this object.
 
   /// Receive input from the peer.
   int handle_input (ACE_HANDLE) override;
@@ -63,8 +61,8 @@ public:
   int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
 
 protected:
+  /// Non-owning pointer to the router task.
   ROUTER *router_task_ {};
-  // Pointer to write task..
 
 private:
   /// Receive messages from the peer on the handler thread.
@@ -83,10 +81,10 @@ template <class PEER_HANDLER, class PEER_KEY>
 class Peer_Router : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  Peer_Router (const Peer_Router<PEER_HANDLER, PEER_KEY> &) = delete;
-  void operator= (const Peer_Router<PEER_HANDLER, PEER_KEY> &) = delete;
-  Peer_Router (ACE_Thread_Manager * = nullptr);
-  ~Peer_Router ();
+  Peer_Router (Peer_Router const &) = delete;
+  Peer_Router &operator= (Peer_Router const &) = delete;
+  explicit Peer_Router (ACE_Thread_Manager * = nullptr);
+  ~Peer_Router () = default;
   Peer_Router (Peer_Router &&) = delete;
   Peer_Router &operator= (Peer_Router &&) = delete;
 
@@ -108,12 +106,15 @@ protected:
   /// Map of active peers.
   ACE_Map_Manager <PEER_KEY, PEER_HANDLER *, ACE_RW_Mutex> peer_map_;
 
-  // Dynamic linking initialization hooks inherited from ACE_Task.
+  /// @name Dynamic linking initialization hooks inherited from ACE_Task
+  /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
 
-  // Factory for accepting new PEER_HANDLERs.
-  Acceptor_Factory<PEER_HANDLER, PEER_KEY> *acceptor_;
+  /// @}
+
+  /// Factory for accepting new PEER_HANDLERs.
+  std::unique_ptr<Acceptor_Factory<PEER_HANDLER, PEER_KEY>> acceptor_ {};
 };
 
 #if defined (__ACE_INLINE__)

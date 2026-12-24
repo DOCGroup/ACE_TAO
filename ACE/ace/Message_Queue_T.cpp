@@ -19,6 +19,8 @@
 #include "ace/Notification_Strategy.h"
 #include "ace/Condition_Attributes.h"
 
+#include <memory>
+
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
@@ -150,8 +152,10 @@ ACE_Message_Queue_Ex<ACE_MESSAGE_TYPE, ACE_SYNCH_USE, TIME_POLICY>::enqueue_head
 
   int const result = this->queue_.enqueue_head (mb, timeout);
   if (result == -1)
-    // Zap the message.
-    mb->release ();
+    {
+      // Zap the message.
+      mb->release ();
+    }
   return result;
 }
 
@@ -185,8 +189,10 @@ ACE_Message_Queue_Ex<ACE_MESSAGE_TYPE, ACE_SYNCH_USE, TIME_POLICY>::enqueue_prio
 
   int const result = this->queue_.enqueue_prio (mb, timeout);
   if (result == -1)
-    // Zap the message.
-    mb->release ();
+    {
+      // Zap the message.
+      mb->release ();
+    }
 
   return result;
 }
@@ -207,8 +213,10 @@ ACE_Message_Queue_Ex<ACE_MESSAGE_TYPE, ACE_SYNCH_USE, TIME_POLICY>::enqueue_dead
 
   int const result = this->queue_.enqueue_deadline (mb, timeout);
   if (result == -1)
-    // Zap the message.
-    mb->release ();
+    {
+      // Zap the message.
+      mb->release ();
+    }
 
   return result;
 }
@@ -232,8 +240,10 @@ ACE_Message_Queue_Ex<ACE_MESSAGE_TYPE, ACE_SYNCH_USE, TIME_POLICY>::enqueue_tail
 
   int const result = this->queue_.enqueue_tail (mb, timeout);
   if (result == -1)
-    // Zap the message.
-    mb->release ();
+    {
+      // Zap the message.
+      mb->release ();
+    }
   return result;
 }
 
@@ -851,7 +861,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> bool
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::is_empty ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::is_empty");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, false);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, false);
 
   return this->is_empty_i ();
 }
@@ -862,7 +872,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> bool
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::is_full ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::is_full");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, false);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, false);
 
   return this->is_full_i ();
 }
@@ -871,7 +881,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> size_t
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::high_water_mark ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::high_water_mark");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
 
   return this->high_water_mark_;
 }
@@ -880,7 +890,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> void
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::high_water_mark (size_t hwm)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::high_water_mark");
-  ACE_GUARD (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
+  ACE_GUARD_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
 
   this->high_water_mark_ = hwm;
 }
@@ -889,7 +899,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> size_t
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::low_water_mark ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::low_water_mark");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
 
   return this->low_water_mark_;
 }
@@ -898,7 +908,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> void
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::low_water_mark (size_t lwm)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::low_water_mark");
-  ACE_GUARD (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
+  ACE_GUARD_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
 
   this->low_water_mark_ = lwm;
 }
@@ -907,7 +917,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> size_t
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_bytes ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_bytes");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
 
   return this->cur_bytes_;
 }
@@ -916,7 +926,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> size_t
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_length ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_length");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
 
   return this->cur_length_;
 }
@@ -925,7 +935,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> size_t
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_count ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_count");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, 0);
 
   return this->cur_count_;
 }
@@ -934,7 +944,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::deactivate ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::deactivate");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   return this->deactivate_i (0);   // Not a pulse
 }
@@ -943,7 +953,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::activate ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::activate");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   return this->activate_i ();
 }
@@ -952,7 +962,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::pulse ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::pulse");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   return this->deactivate_i (1);   // Just a pulse
 }
@@ -1015,13 +1025,13 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dump () const
       break;
     }
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("low_water_mark = %d\n")
-              ACE_TEXT ("high_water_mark = %d\n")
-              ACE_TEXT ("cur_bytes = %d\n")
-              ACE_TEXT ("cur_length = %d\n")
-              ACE_TEXT ("cur_count = %d\n")
-              ACE_TEXT ("head_ = %u\n")
-              ACE_TEXT ("tail_ = %u\n"),
+              ACE_TEXT ("low_water_mark = %B\n")
+              ACE_TEXT ("high_water_mark = %B\n")
+              ACE_TEXT ("cur_bytes = %B\n")
+              ACE_TEXT ("cur_length = %B\n")
+              ACE_TEXT ("cur_count = %B\n")
+              ACE_TEXT ("head_ = %@\n")
+              ACE_TEXT ("tail_ = %@\n"),
               this->low_water_mark_,
               this->high_water_mark_,
               this->cur_bytes_,
@@ -1041,7 +1051,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> void
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_bytes (size_t new_value)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_bytes");
-  ACE_GUARD (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
+  ACE_GUARD_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
 
   this->cur_bytes_ = new_value;
 }
@@ -1050,7 +1060,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> void
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_length (size_t new_value)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::message_length");
-  ACE_GUARD (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
+  ACE_GUARD_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_);
 
   this->cur_length_ = new_value;
 }
@@ -1216,7 +1226,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::flush ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::flush");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   // Free up the remaining messages on the queue.
   return this->flush_i ();
@@ -1228,7 +1238,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::close ()
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::close");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   // There's no need to check the return value of deactivate_i() since
   // it never fails!
@@ -1391,9 +1401,11 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_i (ACE_Message_Block *new
   new_item->next (nullptr);
 
   if (this->head_ == nullptr)
-    // Check for simple case of an empty queue, where all we need to
-    // do is insert <new_item> into the head.
-    return this->enqueue_head_i (new_item);
+    {
+      // Check for simple case of an empty queue, where all we need to
+      // do is insert <new_item> into the head.
+      return this->enqueue_head_i (new_item);
+    }
   else
     {
       ACE_Message_Block *temp {};
@@ -1405,21 +1417,29 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_i (ACE_Message_Block *new
       for (temp = this->tail_;
            temp != nullptr;
            temp = temp->prev ())
-        if (temp->msg_priority () >= new_item->msg_priority ())
-          // Break out when we've located an item that has
-          // greater or equal priority.
-          break;
+        {
+          if (temp->msg_priority () >= new_item->msg_priority ())
+            {
+              // Break out when we've located an item that has
+              // greater or equal priority.
+              break;
+            }
+        }
 
       if (temp == nullptr)
-        // Check for simple case of inserting at the head of the queue,
-        // where all we need to do is insert <new_item> before the
-        // current head.
-        return this->enqueue_head_i (new_item);
+        {
+          // Check for simple case of inserting at the head of the queue,
+          // where all we need to do is insert <new_item> before the
+          // current head.
+          return this->enqueue_head_i (new_item);
+        }
       else if (temp->next () == nullptr)
-        // Check for simple case of inserting at the tail of the
-        // queue, where all we need to do is insert <new_item> after
-        // the current tail.
-        return this->enqueue_tail_i (new_item);
+        {
+          // Check for simple case of inserting at the tail of the
+          // queue, where all we need to do is insert <new_item> after
+          // the current tail.
+          return this->enqueue_tail_i (new_item);
+        }
       else
         {
           // Insert the new message behind the message of greater or
@@ -1469,9 +1489,11 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_deadline_i (ACE_Message_B
   new_item->next (nullptr);
 
   if (this->head_ == nullptr)
-    // Check for simple case of an empty queue, where all we need to
-    // do is insert <new_item> into the head.
-    return this->enqueue_head_i (new_item);
+    {
+      // Check for simple case of an empty queue, where all we need to
+      // do is insert <new_item> into the head.
+      return this->enqueue_head_i (new_item);
+    }
   else
     {
       ACE_Message_Block *temp {};
@@ -1484,15 +1506,19 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_deadline_i (ACE_Message_B
            temp != nullptr;
            temp = temp->next ())
         if (new_item->msg_deadline_time () < temp->msg_deadline_time ())
-          // Break out when we've located an item that has
-          // greater or equal priority.
-          break;
+          {
+            // Break out when we've located an item that has
+            // greater or equal priority.
+            break;
+          }
 
       if (temp == nullptr || temp->next () == nullptr)
-        // Check for simple case of inserting at the tail of the queue,
-        // where all we need to do is insert <new_item> after the
-        // current tail.
-        return this->enqueue_tail_i (new_item);
+        {
+          // Check for simple case of inserting at the tail of the queue,
+          // where all we need to do is insert <new_item> after the
+          // current tail.
+          return this->enqueue_tail_i (new_item);
+        }
       else
         {
           // Insert the new message behind the message of
@@ -1546,8 +1572,10 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Message_Block
       this->tail_ = nullptr;
     }
   else
-    // The prev pointer of first message block must point to 0...
-    this->head_->prev (nullptr);
+    {
+      // The prev pointer of first message block must point to 0...
+      this->head_->prev (nullptr);
+    }
 
   size_t mb_bytes {};
   size_t mb_length {};
@@ -1755,11 +1783,13 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_deadline_i (ACE_Message_B
   ACE_Message_Block* chosen {};
   ACE_Time_Value deadline = ACE_Time_Value::max_time;
   for (ACE_Message_Block *temp = this->head_; temp != nullptr; temp = temp->next ())
-    if (temp->msg_deadline_time () < deadline)
-      {
-        deadline = temp->msg_deadline_time ();
-        chosen = temp;
-      }
+    {
+      if (temp->msg_deadline_time () < deadline)
+        {
+          deadline = temp->msg_deadline_time ();
+          chosen = temp;
+        }
+    }
 
   // If every message block is the same deadline time,
   // pass back the first one
@@ -1832,7 +1862,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::peek_dequeue_head (ACE_Message_Bl
                                                      ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::peek_dequeue_head");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
     {
@@ -1917,7 +1947,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_head (ACE_Message_Block *
   int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
     if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
       {
@@ -1961,7 +1991,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_prio (ACE_Message_Block *
   int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
     if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
       {
@@ -2005,7 +2035,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_deadline (ACE_Message_Blo
   int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
     if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
       {
@@ -2056,7 +2086,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_tail (ACE_Message_Block *
   int queue_count {};
   ACE_Notification_Strategy *notifier {};
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
     if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
       {
@@ -2097,7 +2127,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head (ACE_Message_Block *
                                                 ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
     {
@@ -2122,7 +2152,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_prio (ACE_Message_Block *
                                                 ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_prio");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
     {
@@ -2147,7 +2177,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_tail (ACE_Message_Block *
                                                 ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_tail");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
     {
@@ -2172,7 +2202,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_deadline (ACE_Message_Blo
                                                     ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_deadline");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
     {
@@ -2210,12 +2240,6 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::ACE_Dynamic_Message_Queue
                                                                      size_t lwm,
                                                                      ACE_Notification_Strategy *ns)
   : ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> (hwm, lwm, ns),
-    pending_head_ (nullptr),
-    pending_tail_ (nullptr),
-    late_head_ (nullptr),
-    late_tail_ (nullptr),
-    beyond_late_head_ (nullptr),
-    beyond_late_tail_ (nullptr),
     message_strategy_ (message_strategy)
 {
   // Note, the ACE_Dynamic_Message_Queue assumes full responsibility
@@ -2228,7 +2252,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::ACE_Dynamic_Message_Queue
 template <ACE_SYNCH_DECL, class TIME_POLICY>
 ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::~ACE_Dynamic_Message_Queue ()
 {
-  delete &this->message_strategy_;
+  delete std::addressof (this->message_strategy_);
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
@@ -2250,8 +2274,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::remove_messages (ACE_Mess
       return result;
     }
 
-  if (ACE_BIT_ENABLED (status_flags,
-                       (u_int) ACE_Dynamic_Message_Strategy::PENDING)
+  if (ACE_BIT_ENABLED (status_flags, ACE_Dynamic_Message_Strategy::PENDING)
       && this->pending_head_
       && this->pending_tail_)
     {
@@ -2278,8 +2301,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::remove_messages (ACE_Mess
       this->pending_tail_ = nullptr;
     }
 
-  if (ACE_BIT_ENABLED (status_flags,
-                       (u_int) ACE_Dynamic_Message_Strategy::LATE)
+  if (ACE_BIT_ENABLED (status_flags, ACE_Dynamic_Message_Strategy::LATE)
       && this->late_head_
       && this->late_tail_)
     {
@@ -2321,8 +2343,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::remove_messages (ACE_Mess
       this->late_tail_ = nullptr;
     }
 
-  if (ACE_BIT_ENABLED (status_flags,
-      (u_int) ACE_Dynamic_Message_Strategy::BEYOND_LATE)
+  if (ACE_BIT_ENABLED (status_flags, ACE_Dynamic_Message_Strategy::BEYOND_LATE)
       && this->beyond_late_head_
       && this->beyond_late_tail_)
     {
@@ -2393,7 +2414,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head (ACE_Message
 {
   ACE_TRACE ("ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head");
 
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
     {
@@ -2442,12 +2463,12 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dump () const
   this->ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dump ();
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("pending_head_ = %u\n")
-              ACE_TEXT ("pending_tail_ = %u\n")
-              ACE_TEXT ("late_head_ = %u\n")
-              ACE_TEXT ("late_tail_ = %u\n")
-              ACE_TEXT ("beyond_late_head_ = %u\n")
-              ACE_TEXT ("beyond_late_tail_ = %u\n"),
+              ACE_TEXT ("pending_head_ = %@\n")
+              ACE_TEXT ("pending_tail_ = %@\n")
+              ACE_TEXT ("late_head_ = %@\n")
+              ACE_TEXT ("late_tail_ = %@\n")
+              ACE_TEXT ("beyond_late_head_ = %@\n")
+              ACE_TEXT ("beyond_late_tail_ = %@\n"),
               this->pending_head_,
               this->pending_tail_,
               this->late_head_,
@@ -2520,14 +2541,18 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::enqueue_i (ACE_Message_Bl
           late_tail_ = late_head_;
 
           if (this->pending_head_ == nullptr)
-            // Check for simple case of an empty pending queue,
-            // where all we need to do is insert <new_item> into the
-            // tail of the queue.
-            return this->enqueue_tail_i (new_item);
+            {
+              // Check for simple case of an empty pending queue,
+              // where all we need to do is insert <new_item> into the
+              // tail of the queue.
+              return this->enqueue_tail_i (new_item);
+            }
           else if (this->beyond_late_tail_ == nullptr)
-            // Check for simple case of an empty beyond late queue, where all
-            // we need to do is insert <new_item> into the head of the queue.
-            return this->enqueue_head_i (new_item);
+            {
+              // Check for simple case of an empty beyond late queue, where all
+              // we need to do is insert <new_item> into the head of the queue.
+              return this->enqueue_head_i (new_item);
+            }
           else
             {
               // Otherwise, we can just splice the new message in
@@ -2710,7 +2735,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Messa
     {
       first_item = this->pending_head_;
 
-      if (0 == this->pending_head_->prev ())
+      if (this->pending_head_->prev () == nullptr)
         {
           this->head_ = this->pending_head_->next ();
         }
@@ -2719,7 +2744,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Messa
           this->pending_head_->prev ()->next (this->pending_head_->next ());
         }
 
-      if (0 == this->pending_head_->next ())
+      if (this->pending_head_->next () == nullptr)
         {
           this->tail_ = this->pending_head_->prev ();
           this->pending_head_ = nullptr;
@@ -2742,7 +2767,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Messa
 
       first_item = this->late_head_;
 
-      if (0 == this->late_head_->prev ())
+      if (this->late_head_->prev () == nullptr)
         {
           this->head_ = this->late_head_->next ();
         }
@@ -2751,7 +2776,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Messa
           this->late_head_->prev ()->next (this->late_head_->next ());
         }
 
-      if (0 == this->late_head_->next ())
+      if (this->late_head_->next () == nullptr)
         {
           this->tail_ = this->late_head_->prev ();
         }
@@ -2779,7 +2804,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_head_i (ACE_Messa
       first_item = this->beyond_late_head_;
       this->head_ = this->beyond_late_head_->next ();
 
-      if (0 == this->beyond_late_head_->next ())
+      if (this->beyond_late_head_->next () == nullptr)
         {
           this->tail_ = this->beyond_late_head_->prev ();
         }
@@ -2901,14 +2926,16 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
               this->beyond_late_tail_ = this->pending_head_->prev ();
 
               if (current_status == ACE_Dynamic_Message_Strategy::PENDING)
-                // there are no late messages left in the queue
-                break; // switch
+                {
+                  // there are no late messages left in the queue
+                  break; // switch
+                }
               else if (current_status != ACE_Dynamic_Message_Strategy::LATE)
                 {
                   // if we got here, something is *seriously* wrong with the queue
                   ACELIB_ERROR_RETURN ((LM_ERROR,
                                      ACE_TEXT ("Unexpected message priority status [%d] (expected LATE)"),
-                                     (int) current_status),
+                                     current_status),
                                     -1);
                 }
             }
@@ -2952,11 +2979,13 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
           if (this->pending_head_)
             {
               if (current_status != ACE_Dynamic_Message_Strategy::PENDING)
-                // if we got here, something is *seriously* wrong with the queue
-                ACELIB_ERROR_RETURN((LM_ERROR,
-                                  ACE_TEXT ("Unexpected message priority status [%d] (expected PENDING)"),
-                                  (int) current_status),
-                                 -1);
+                {
+                  // if we got here, something is *seriously* wrong with the queue
+                  ACELIB_ERROR_RETURN ((LM_ERROR,
+                                    ACE_TEXT ("Unexpected message priority status [%d] (expected PENDING)"),
+                                    current_status),
+                                   -1);
+                }
 
               // Point tail of late sublist to previous item
               this->late_tail_ = this->pending_head_->prev ();
@@ -2975,9 +3004,9 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
           break; // switch
         default:
           // if we got here, something is *seriously* wrong with the queue
-          ACELIB_ERROR_RETURN((LM_ERROR,
+          ACELIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("Unknown message priority status [%d]"),
-                            (int) current_status),
+                            current_status),
                            -1);
         }
     }
@@ -3033,11 +3062,13 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_late_queue (ACE_T
                   this->late_tail_ = nullptr;
                 }
               else if (current_status != ACE_Dynamic_Message_Strategy::LATE)
-                // if we got here, something is *seriously* wrong with the queue
-                ACELIB_ERROR_RETURN ((LM_ERROR,
-                                   ACE_TEXT ("Unexpected message priority status [%d] (expected LATE)"),
-                                   (int) current_status),
-                                  -1);
+                {
+                  // if we got here, something is *seriously* wrong with the queue
+                  ACELIB_ERROR_RETURN ((LM_ERROR,
+                                     ACE_TEXT ("Unexpected message priority status [%d] (expected LATE)"),
+                                     current_status),
+                                    -1);
+                }
             }
           else
             {
@@ -3058,13 +3089,13 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_late_queue (ACE_T
           ACELIB_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Unexpected message priority status ")
                              ACE_TEXT ("[%d] (expected LATE or BEYOND_LATE)"),
-                             (int) current_status),
+                             current_status),
                             -1);
         default:
           // if we got here, something is *seriously* wrong with the queue
           ACELIB_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Unknown message priority status [%d]"),
-                             (int) current_status),
+                             current_status),
                             -1);
         }
     }

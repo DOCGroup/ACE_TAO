@@ -76,7 +76,7 @@ ClientApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   while ((c = get_opts()) != -1)
     {
-      int result = 0;
+      int result {};
       switch (c)
       {
         case 'i':
@@ -154,7 +154,7 @@ ClientApp::arg_dependency_checks()
 int
 ClientApp::set_arg(unsigned&   value, ACE_TCHAR const *arg, char        opt, char const *name, int         min)
 {
-  int const tmp = ACE_OS::atoi(arg);
+  const int tmp = ACE_OS::atoi(arg);
 
   if (tmp < min)
     {

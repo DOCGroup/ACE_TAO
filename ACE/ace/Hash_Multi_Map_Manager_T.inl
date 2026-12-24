@@ -8,10 +8,7 @@ ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::AC
                                                                                                           ACE_Allocator *table_alloc,
                                                                                                           ACE_Allocator *entry_alloc)
   : table_allocator_ (table_alloc),
-    entry_allocator_ (entry_alloc),
-    table_ (0),
-    total_size_ (0),
-    cur_size_ (0)
+    entry_allocator_ (entry_alloc)
 {
   if (this->open (size, table_alloc, entry_alloc) == -1)
     {
@@ -23,10 +20,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Multi_Map_Manager (ACE_Allocator *table_alloc,
                                                                                                           ACE_Allocator *entry_alloc)
   : table_allocator_ (table_alloc),
-    entry_allocator_ (entry_alloc),
-    table_ (0),
-    total_size_ (0),
-    cur_size_ (0)
+    entry_allocator_ (entry_alloc)
 {
   if (this->open (ACE_DEFAULT_MAP_SIZE, table_alloc, entry_alloc) == -1)
     {
@@ -477,7 +471,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Multi_Map_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Multi_Map_Iterator_Base (ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &mm,
                                                                                                                       int head)
   : map_man_ (std::addressof (mm)),
-    index_ (head != 0 ? -1 : (ssize_t) mm.total_size_),
+    index_ (head != 0 ? -1 : static_cast<ssize_t> (mm.total_size_)),
     next_ (nullptr)
 {
   ACE_TRACE ("ACE_Hash_Multi_Map_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Multi_Map_Iterator_Base");
@@ -512,7 +506,7 @@ ACE_Hash_Multi_Map_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOC
 {
   ACE_TRACE ("ACE_Hash_Multi_Map_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::done");
 
-  return this->map_man_->table_ == 0
+  return this->map_man_->table_ == nullptr
     || this->index_ >= static_cast<ssize_t> (this->map_man_->total_size_)
     || this->index_ < 0;
 }
@@ -579,7 +573,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Multi_Map_Const_Iterator_Base (ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &mm,
                                                                                                                                   int head)
   : map_man_ (std::addressof (mm)),
-    index_ (head != 0 ? -1 : (ssize_t) mm.total_size_),
+    index_ (head != 0 ? -1 : static_cast<ssize_t> (mm.total_size_)),
     next_ (nullptr)
 {
   ACE_TRACE ("ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Multi_Map_Const_Iterator_Base");
@@ -596,7 +590,7 @@ ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, A
   ACE_TRACE ("ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::next");
 
   if (this->map_man_->table_ != nullptr
-      && this->index_ < (ssize_t) this->map_man_->total_size_
+      && this->index_ < static_cast<ssize_t> (this->map_man_->total_size_)
       && this->index_ >= 0
       && this->next_ != std::addressof (this->map_man_->table_[this->index_]))
     {
@@ -614,8 +608,8 @@ ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, A
 {
   ACE_TRACE ("ACE_Hash_Multi_Map_Const_Iterator_Base<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::done");
 
-  return this->map_man_->table_ == 0
-    || this->index_ >= (ssize_t) this->map_man_->total_size_
+  return this->map_man_->table_ == nullptr
+    || this->index_ >= static_cast<ssize_t> (this->map_man_->total_size_)
     || this->index_ < 0;
 }
 

@@ -20,12 +20,17 @@
 class Event_Handler : public ACE_Event_Handler
 {
 public:
+  Event_Handler () = default;
+  Event_Handler (Event_Handler const &) = delete;
+  Event_Handler (Event_Handler &&) = delete;
+  Event_Handler &operator= (Event_Handler const &) = delete;
+  Event_Handler &operator= (Event_Handler &&) = delete;
+
   int handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask) override
     {
       ACE_UNUSED_ARG(mask);
-      ACE_DEBUG ((LM_DEBUG,
-                  "event handler %d closed.\n",
-                  (size_t) handle));
+      ACE_UNUSED_ARG (handle);
+      ACE_DEBUG ((LM_DEBUG, "event handler closed.\n"));
       delete this;
       return 0;
     }

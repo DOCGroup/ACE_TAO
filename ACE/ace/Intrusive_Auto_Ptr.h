@@ -9,8 +9,6 @@
 
 #include /**/ "ace/pre.h"
 
-#include "ace/Atomic_Op.h"
-
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -41,7 +39,7 @@ template <class X>
 class ACE_Intrusive_Auto_Ptr
 {
 public:
-  /// Enables "if (sp) ..."
+  /// Enables contextual conversion to bool, such as in "if (sp) ...".
   explicit operator bool () const { return this->rep_ != nullptr; }
 
   /// Constructor that initializes an ACE_Intrusive_Auto_Ptr to
@@ -52,8 +50,9 @@ public:
   /// representation object referenced by @a r.
   /// An ACE_Intrusive_Auto_Ptr_Rep is created if necessary.
   ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> const &r);
+  ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> &&) = delete;
 
-  // Derived class copy ctor
+  /// Derived class copy ctor
   template<class U> ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const &rhs);
 
   /// Destructor. Releases the reference to the underlying representation.
@@ -65,6 +64,7 @@ public:
   /// ACE_Intrusive_Auto_Ptr_Rep. An ACE_Intrusive_Auto_Ptr_Rep
   /// is created if necessary.
   void operator = (ACE_Intrusive_Auto_Ptr<X> const &r);
+  void operator = (ACE_Intrusive_Auto_Ptr<X> &&) = delete;
 
   /// Redirection operator
   X *operator-> () const;

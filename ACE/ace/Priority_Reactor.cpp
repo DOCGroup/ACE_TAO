@@ -36,18 +36,14 @@ ACE_Priority_Reactor::init_bucket ()
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   // This loops "ensures" exception safety.
-  for (int i = 0; i < npriorities; ++i)
+  for (int i {}; i < npriorities; ++i)
     {
       ACE_NEW (this->bucket_[i],
                QUEUE (this->tuple_allocator_));
     }
 }
 
-ACE_Priority_Reactor::ACE_Priority_Reactor (ACE_Sig_Handler *sh,
-                                            ACE_Timer_Queue *tq)
-  : ACE_Select_Reactor(sh, tq),
-    bucket_ (nullptr),
-    tuple_allocator_ (nullptr)
+ACE_Priority_Reactor::ACE_Priority_Reactor (ACE_Sig_Handler *sh, ACE_Timer_Queue *tq) : ACE_Select_Reactor(sh, tq)
 {
   ACE_TRACE ("ACE_Priority_Reactor::ACE_Priority_Reactor");
   this->init_bucket ();
@@ -57,9 +53,7 @@ ACE_Priority_Reactor::ACE_Priority_Reactor (size_t size,
                                             bool restart,
                                             ACE_Sig_Handler *sh,
                                             ACE_Timer_Queue *tq)
-  : ACE_Select_Reactor (size, restart, sh, tq),
-    bucket_ (nullptr),
-    tuple_allocator_ (nullptr)
+  : ACE_Select_Reactor (size, restart, sh, tq)
 {
   ACE_TRACE ("ACE_Priority_Reactor::ACE_Priority_Reactor");
   this->init_bucket ();
@@ -69,7 +63,7 @@ ACE_Priority_Reactor::~ACE_Priority_Reactor ()
 {
   ACE_TRACE ("ACE_Priority_Reactor::~ACE_Priority_Reactor");
 
-  for (int i = 0; i < npriorities; ++i)
+  for (int i {}; i < npriorities; ++i)
     {
       delete this->bucket_[i];
     }
@@ -181,9 +175,9 @@ ACE_Priority_Reactor::dispatch_io_set (int number_of_active_handles,
                                      mask);
 
           if (this->state_changed_)
-            {
-              this->state_changed_ = false; // so it will not rebuild it ...
-            }
+          {
+            this->state_changed_ = false; // so it will not rebuild it ...
+          }
         }
 
       // Even if we are aborting the loop due to this->state_changed

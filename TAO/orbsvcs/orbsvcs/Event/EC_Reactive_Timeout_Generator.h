@@ -36,16 +36,18 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_Timeout_Generator
 public:
   /// If @a reactor is 0 then we use the reactor in the ORB singleton.
   TAO_EC_Reactive_Timeout_Generator (ACE_Reactor *reactor = nullptr);
-  virtual ~TAO_EC_Reactive_Timeout_Generator () override;
 
-  // = The TAO_EC_Timeout_Generator methods.
-  virtual void activate () override;
-  virtual void shutdown () override;
+  ~TAO_EC_Reactive_Timeout_Generator () override = default;
+  /// @name The TAO_EC_Timeout_Generator methods
+  /// @{
+  void activate () override;
+  void shutdown () override;
   int schedule_timer (TAO_EC_Timeout_Filter* filter,
                       ACE_Time_Value const & delta,
                       ACE_Time_Value const & interval) override;
   int cancel_timer (TAO_EC_QOS_Info const & info, int id) override;
 
+  /// @}
 private:
   /// The reactor
   ACE_Reactor *reactor_;

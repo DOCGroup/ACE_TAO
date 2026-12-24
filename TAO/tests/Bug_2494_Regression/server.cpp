@@ -1,13 +1,11 @@
 #include "test_i.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Task.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
-int nthreads = 4;
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file, int &nthreads)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:"));
   int c {};
@@ -44,7 +42,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
+  explicit Worker (CORBA::ORB_ptr orb);
+
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;
@@ -55,12 +54,13 @@ public:
 
 private:
   /// The ORB whose event loop runs in this worker.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -78,7 +78,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      int nthreads {4};
+      if (parse_args (argc, argv, ior_output_file, nthreads) != 0)
       {
         return 1;
       }
@@ -98,8 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -123,14 +123,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
-      char const * const fname = "server_terminated";
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (fname, "w"), &ACE_OS::fclose);
-      if (!output_file)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing: ",
-                           fname),
-                          1);
-      ACE_OS::fprintf (output_file.get (), "%s", "OK\n");
+      {
+        char const * const fname = "server_terminated";
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (fname, "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing: %s", fname), 1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", "OK\n");
+      }
     }
   catch (CORBA::Exception const &ex)
     {

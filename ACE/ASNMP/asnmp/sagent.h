@@ -64,14 +64,16 @@ public:
   /// send a response pdu to the mgr
   int respond(Pdu& pdu, UdpTarget& tgt);
 
+  sagent (sagent const &) = delete;
 protected:
-  sagent(unsigned short port = DEF_AGENT_PORT);
+  explicit sagent (unsigned short port = DEF_AGENT_PORT);
   ~sagent() override;
 
 private:
-  sagent(const sagent&);
-  Pdu pdu_;                     // current input pdu
-  UdpTarget tgt_;               //  addr & com strs
+  /// Current input PDU.
+  Pdu pdu_;
+  /// Address and community strings.
+  UdpTarget tgt_;
 };
 
 #endif //SAGENT_CLS_

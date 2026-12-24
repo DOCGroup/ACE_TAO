@@ -3,13 +3,12 @@
 #include "ace/Throughput_Stats.h"
 #include "ace/Sample_History.h"
 #include "ace/High_Res_Timer.h"
-#include "ace/SString.h"
 
 Client_Task::Client_Task (Test::Roundtrip_ptr reference,
                           int iterations,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr),
-    niterations (iterations),
+    niterations_ (iterations),
     remote_ref_ (Test::Roundtrip::_duplicate (reference))
 {
 }
@@ -26,18 +25,17 @@ Client_Task::svc ()
                           1);
       }
 
-      //// Start Test ///////////////////////////////
       CORBA::Long const test_time = 1234L;
 
       // Warm up the system
-      for (int i=0; i < 1000; ++i)
+      for (int i = 0; i < 1000; ++i)
         this->remote_ref_->test_method (test_time);
 
       // Start for actual Measurements
-      ACE_Sample_History history (niterations);
+      ACE_Sample_History history (this->niterations_);
 
       ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
-      for (int itercounter = 0; itercounter < niterations; ++itercounter)
+      for (int iteration = 0; iteration < this->niterations_; ++iteration)
         {
           ACE_hrtime_t const start = ACE_OS::gethrtime ();
 

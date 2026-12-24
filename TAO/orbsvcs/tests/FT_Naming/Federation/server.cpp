@@ -29,7 +29,7 @@ TestTask::TestTask(int argc, ACE_TCHAR** argv)
 
 void TestTask::end()
 {
-  orb_->shutdown(0);
+  orb_->shutdown (false);
   this->wait();
 }
 
@@ -40,15 +40,17 @@ TestTask::parse_args (int argc, ACE_TCHAR** argv)
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 's':
-        shutdown_ns_ = true;
-        break;
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 's':
+          shutdown_ns_ = true;
+          break;
+        case 'o':
+          ior_output_file = get_opts.opt_arg ();
+          break;
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }

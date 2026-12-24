@@ -18,6 +18,7 @@
 #include "orbsvcs/Notify/EventTypeSeq.h"
 #include "orbsvcs/Notify/Topology_Object.h"
 #include "orbsvcs/Notify/EventChannel.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -92,6 +93,8 @@ protected:
 
   TAO_Notify_Proxy_Container& proxy_container();
 
+  /// @name Data members
+  /// @{
   /// The EventChannel.
   TAO_Notify_EventChannel::Ptr ec_ {};
 
@@ -102,9 +105,12 @@ protected:
   TAO_Notify_FilterAdmin filter_admin_;
 
   /// Filter operator
-  CosNotifyChannelAdmin::InterFilterGroupOperator filter_operator_;
+  CosNotifyChannelAdmin::InterFilterGroupOperator filter_operator_ {
+    CosNotifyChannelAdmin::OR_OP
+  };
 
   bool is_default_ {};
+  /// @}
 private:
   /// Remove type from container_
   void remove (TAO_Notify_Proxy *proxy);

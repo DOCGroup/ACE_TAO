@@ -20,7 +20,7 @@ protected:
   char recv_packet_[UDP_PACKET_SIZE];
   char send_packet_[UDP_PACKET_SIZE];
   sockaddr_in sin_ {};
-  int sokfd_;
+  ACE_HANDLE sokfd_ {ACE_INVALID_HANDLE};
 
   virtual int mux (char *packet, int &packet_length)   = 0;
   virtual int demux (char *packet, int &packet_length) = 0;

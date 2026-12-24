@@ -1,5 +1,4 @@
 #include "ServerRequest_Interceptor.h"
-#include <cstring>
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
@@ -7,17 +6,8 @@
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/CDR.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include "Hello.h"
-
-TAO249_ServerRequest_Interceptor::TAO249_ServerRequest_Interceptor ()
-: orb_ (nullptr),
-  client_id_ (0)
-{
-}
-
-TAO249_ServerRequest_Interceptor::~TAO249_ServerRequest_Interceptor () = default;
-
 
 char *
 TAO249_ServerRequest_Interceptor::name ()
@@ -62,12 +52,12 @@ TAO249_ServerRequest_Interceptor::receive_request (PortableInterceptor::ServerRe
     Hello::normal_context_ok_ = false;
     Hello::extended_context_ok_ = false;
 
-    if (! std::strcmp (op.in (), "check_normal_context"))
+    if (std::strcmp (op.in (), "check_normal_context") == 0)
       {
         FT::FTGroupVersionServiceContext ftrsc;
         Hello::normal_context_ok_ = (cdr >> ftrsc) != 0;
       }
-    else if (! std::strcmp (op.in (), "check_extended_context"))
+    else if (std::strcmp (op.in (), "check_extended_context") == 0)
       {
         FT::TagFTGroupTaggedComponent tftgtc;
         Hello::extended_context_ok_ = (cdr >> tftgtc) != 0;

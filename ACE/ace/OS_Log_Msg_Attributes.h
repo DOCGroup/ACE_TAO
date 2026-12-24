@@ -36,9 +36,9 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_OS_Log_Msg_Attributes
 {
 public:
+  ACE_OS_Log_Msg_Attributes &operator= (ACE_OS_Log_Msg_Attributes const &) = delete;
   ACE_OS_Log_Msg_Attributes (ACE_OS_Log_Msg_Attributes const &) = delete;
   ACE_OS_Log_Msg_Attributes (ACE_OS_Log_Msg_Attributes &&) = delete;
-  ACE_OS_Log_Msg_Attributes &operator= (ACE_OS_Log_Msg_Attributes const &) = delete;
   ACE_OS_Log_Msg_Attributes &operator= (ACE_OS_Log_Msg_Attributes &&) = delete;
   ACE_OS_Log_Msg_Attributes ();
 
@@ -53,11 +53,11 @@ protected:
   unsigned long priority_mask_ {};
 
   /// Are we allowing tracing in this thread?
-  int tracing_enabled_;
+  bool tracing_enabled_ {};
 
   /// Indicates whether we should restart system calls that are
   /// interrupted.
-  bool restart_;
+  bool restart_ {true};
 
   /// Depth of the nesting for printing traces.
   int trace_depth_ {};

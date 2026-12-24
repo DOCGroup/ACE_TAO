@@ -19,20 +19,18 @@
 #include "tao/Messaging/Messaging_TypesC.h"
 
 #include "ace/Bound_Ptr.h"
-#include "ace/Unbounded_Queue.h"
 
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
 #endif //DEBUG_LEVEL
 
-static const int DEFAULT_RETRY_TIMEOUT = 10;//120; // Note : This should be a config param or qos setting
+// This should be a configuration parameter or QoS setting.
+static constexpr int DEFAULT_RETRY_TIMEOUT = 10;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Consumer::TAO_Notify_Consumer (TAO_Notify_ProxySupplier* proxy)
 : proxy_ (proxy)
-, is_suspended_ (0)
-, have_not_yet_verified_publish_ (true)
 , pacing_ (proxy->qos_properties_.pacing_interval ())
 , max_batch_size_ (CosNotification::MaximumBatchSize, 0)
 , timer_id_ (-1)
@@ -105,11 +103,11 @@ TAO_Notify_Consumer::enqueue_request (
   if (DEBUG_LEVEL  > 3)
     {
       ORBSVCS_DEBUG ( (LM_DEBUG,
-        ACE_TEXT ("Consumer %d: enqueue_request (%d) @%@.\n"),
-        static_cast<int> (this->proxy ()->id ()),
-        request->sequence (),
-        request
-        ));
+      ACE_TEXT ("Consumer %d: enqueue_request (%d) @%@.\n"),
+      static_cast<int> (this->proxy ()->id ()),
+      request->sequence (),
+      request
+      ));
     }
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, *this->proxy_lock ());
   this->pending_events().enqueue_tail (queue_entry);
@@ -140,7 +138,7 @@ TAO_Notify_Consumer::enqueue_if_necessary (TAO_Notify_Method_Request_Event * req
       this->schedule_timer (false);
       return true;
     }
-  if (this->is_suspended_ == 1)
+  if (this->is_suspended_)
     {
       if (DEBUG_LEVEL > 3)
         {
@@ -261,7 +259,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
         {
           ORBSVCS_DEBUG ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) TAO_Notify_Consumer %d::push ")
-                      ACE_TEXT ("(request) %s\n"),
+                      ACE_TEXT ("(request) %C\n"),
                       static_cast<int> (this->proxy ()->id ()),
                       ex._info ().c_str ()
                       ));
@@ -316,7 +314,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
         {
           ORBSVCS_DEBUG ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) TAO_Notify_Consumer %u::push ")
-                      ACE_TEXT ("(request) %s\n"),
+                      ACE_TEXT ("(request) %C\n"),
                       this->proxy ()->id (),
                       ex._info().c_str ()
                       ));
@@ -329,7 +327,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
         {
           ORBSVCS_DEBUG ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) TAO_Notify_Consumer %u::push ")
-                      ACE_TEXT ("(request) %s\n"),
+                      ACE_TEXT ("(request) %C\n"),
                       this->proxy ()->id (),
                       ex._info().c_str ()
                       ));
@@ -396,7 +394,7 @@ TAO_Notify_Consumer::dispatch_batch (CosNotification::EventBatch const& batch)
         {
           ORBSVCS_DEBUG ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) TAO_Notify_Consumer ")
-                      ACE_TEXT ("%d::dispatch_batch() %s\n"),
+                      ACE_TEXT ("%d::dispatch_batch() %C\n"),
                       static_cast<int> (this->proxy ()->id ()),
                       ex._info ().c_str ()
                       ));
@@ -451,7 +449,7 @@ TAO_Notify_Consumer::dispatch_batch (CosNotification::EventBatch const& batch)
         {
           ORBSVCS_DEBUG ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) TAO_Notify_Consumer ")
-                      ACE_TEXT ("%u::dispatch_batch() %s\n"),
+                      ACE_TEXT ("%u::dispatch_batch() %C\n"),
                       this->proxy ()->id (),
                       ex._info().c_str ()
                       ));
@@ -464,7 +462,7 @@ TAO_Notify_Consumer::dispatch_batch (CosNotification::EventBatch const& batch)
         {
           ORBSVCS_DEBUG ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) TAO_Notify_Consumer ")
-                      ACE_TEXT ("%u::dispatch_batch() %s\n"),
+                      ACE_TEXT ("%u::dispatch_batch() %C\n"),
                       this->proxy ()->id (),
                       ex._info().c_str ()
                       ));
@@ -503,7 +501,7 @@ TAO_Notify_Consumer::dispatch_pending ()
   if (DEBUG_LEVEL  > 5)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Consumer %d dispatching pending events.  Queue size: %d\n"),
+                  ACE_TEXT ("Consumer %d dispatching pending events.  Queue size: %B\n"),
                   static_cast<int> (this->proxy ()->id ()),
                   this->pending_events().size ()
                   ));
@@ -658,7 +656,7 @@ TAO_Notify_Consumer::schedule_timer (bool is_error)
   if (DEBUG_LEVEL  > 5)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Consumer %d: scheduling pacing/retry for %dms.\n"),
+                  ACE_TEXT ("Consumer %d: scheduling pacing/retry for %Lums.\n"),
                   static_cast<int> (this->proxy ()->id ()), tv.msec ()));
     }
 
@@ -749,6 +747,20 @@ TAO_Notify_Consumer::proxy_lock ()
   return std::addressof (this->proxy_->lock_);
 }
 
+ACE_Time_Value
+TAO_Notify_Consumer::last_ping () const
+{
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_, ACE_Time_Value::zero);
+  return this->last_ping_;
+}
+
+void
+TAO_Notify_Consumer::last_ping (ACE_Time_Value const &tv)
+{
+  ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_);
+  this->last_ping_ = tv;
+}
+
 TAO_Notify_ProxySupplier*
 TAO_Notify_Consumer::proxy_supplier ()
 {
@@ -832,19 +844,20 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
                                           CORBA::ADD_OVERRIDE);
 
         // Clean up the policy that was allocated in the try/catch
-        for (CORBA::ULong i {}; i < policy_list.length (); i++)
+        for (CORBA::ULong i {}; i < policy_list.length (); ++i)
           {
             policy_list[i]->destroy ();
           }
 
+        ACE_Time_Value const previous_ping = this->last_ping ();
         do_liveliness_check
-          = (last_ping_ == ACE_Time_Value::zero ? true
-          : now - last_ping_.value () >= TAO_Notify_PROPERTIES::instance()->validate_client_delay ());
+          = (previous_ping == ACE_Time_Value::zero ? true
+          : now - previous_ping >= TAO_Notify_PROPERTIES::instance()->validate_client_delay ());
       }
       else
         {
           do_liveliness_check =
-            now - last_ping_.value () >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
+            now - this->last_ping () >= TAO_Notify_PROPERTIES::instance()->validate_client_interval ();
         }
 
       if (CORBA::is_nil (rtt_obj_.in ()))
@@ -853,7 +866,7 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
         }
       else if (do_liveliness_check || allow_nil_consumer)
         {
-          last_ping_ = now;
+          this->last_ping (now);
           status = !rtt_obj_->_non_existent ();
         }
       else

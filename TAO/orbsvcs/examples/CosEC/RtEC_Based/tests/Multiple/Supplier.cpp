@@ -1,12 +1,6 @@
 #include "Supplier.h"
 #include "ace/Get_Opt.h"
 
-Supplier::Supplier ()
-  : event_count_ (1)
-{
-  // No-Op.
-}
-
 int
 Supplier::parse_args (int argc, ACE_TCHAR *argv [])
 {
@@ -28,9 +22,8 @@ Supplier::parse_args (int argc, ACE_TCHAR *argv [])
         case '?':
         default:
           ACE_DEBUG ((LM_DEBUG,
-                      "Usage: %s "
-                      " -n <COS Event Service name>"
-                      "\n",
+                      ACE_TEXT ("Usage: %s ")
+                      ACE_TEXT (" -n <COS Event Service name>\n"),
                       argv[0]));
           return -1;
         }
@@ -111,14 +104,14 @@ Supplier::run ()
     {
       // Create an Any type to pass to the Cos EC.
       CORBA::Any any {};
-      any <<= CORBA::Long (50);
+      any <<= static_cast<CORBA::Long> (50);
 
-      this->open (this->cos_ec_);
+      this->open (this->cos_ec_.in ());
 
       this->connect ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P):sending %d events...\n",
+                  ACE_TEXT ("(%P):sending %d events...\n"),
                   this->event_count_));
 
       for (int count = this->event_count_;
@@ -129,13 +122,13 @@ Supplier::run ()
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P):Done!. exiting now..\n"));
+                  ACE_TEXT ("(%P):Done!. exiting now..\n")));
 
       this->close ();
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("Exception in CosEC_Multiple::run\n");
+      ex._tao_print_exception (ACE_TEXT ("Exception in CosEC_Multiple::run\n"));
     }
 }
 

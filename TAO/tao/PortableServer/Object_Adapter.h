@@ -28,8 +28,7 @@
 #include "ace/Reverse_Lock_T.h"
 #include "ace/Condition_Thread_Mutex.h"
 #include "ace/Map_T.h"
-
-#include "tao/PortableServer/Servant_Location.h"
+#include <memory>
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -189,7 +188,7 @@ protected:
   int unbind_persistent_poa (poa_name const &folded_name,
                              poa_name const &system_name);
 
-  static ACE_Lock *create_lock (TAO_SYNCH_MUTEX &thread_lock);
+  static std::unique_ptr<ACE_Lock> create_lock (TAO_SYNCH_MUTEX &thread_lock);
 
   virtual void do_dispatch (TAO_ServerRequest& req,
                             TAO::Portable_Server::Servant_Upcall& upcall);
@@ -221,6 +220,7 @@ public:
     void object_adapter (TAO_Object_Adapter *oa);
 
   protected:
+    /// Non-owning back-reference to the adapter that owns this strategy.
     TAO_Object_Adapter *object_adapter_ {};
   };
 
@@ -236,7 +236,7 @@ public:
   class TAO_PortableServer_Export Active_Hint_Strategy : public Hint_Strategy
   {
   public:
-    Active_Hint_Strategy (CORBA::ULong map_size);
+    explicit Active_Hint_Strategy (CORBA::ULong map_size);
     ~Active_Hint_Strategy () override = default;
 
     int find_persistent_poa (poa_name const &system_name, TAO_Root_POA *&poa) override;
@@ -254,6 +254,7 @@ public:
       TAO_Root_POA *,
       TAO_Preserve_Original_Key_Adapter>;
 
+    /// Non-owning POA lookup index; the POA hierarchy retains the references.
     persistent_poa_system_map persistent_poa_system_map_;
   };
 
@@ -287,8 +288,10 @@ public:
   friend class No_Hint_Strategy;
 
 protected:
-  Hint_Strategy *hint_strategy_ {};
+  std::unique_ptr<Hint_Strategy> hint_strategy_;
 
+  /// These maps index POAs without owning them; the POA hierarchy retains
+  /// their references.
   /// Base class of the id map.
   using transient_poa_map = ACE_Map<
     poa_name,
@@ -340,13 +343,13 @@ protected:
 #endif /* TAO_HAS_MINIMUM_POA_MAPS == 0 */
 
   /// Strategy for dispatching a request to a servant.
-  TAO_Servant_Dispatcher *servant_dispatcher_ {};
+  std::unique_ptr<TAO_Servant_Dispatcher> servant_dispatcher_;
 
   /// Persistent POA map
-  persistent_poa_name_map *persistent_poa_name_map_ {};
+  std::unique_ptr<persistent_poa_name_map> persistent_poa_name_map_;
 
   /// Transient POA map
-  transient_poa_map *transient_poa_map_ {};
+  std::unique_ptr<transient_poa_map> transient_poa_map_;
 
 protected:
   static CORBA::ULong transient_poa_name_size_;
@@ -357,7 +360,7 @@ protected:
 
   TAO_SYNCH_MUTEX thread_lock_;
 
-  ACE_Lock *lock_;
+  std::unique_ptr<ACE_Lock> lock_;
 
   ACE_Reverse_Lock<ACE_Lock> reverse_lock_;
 
@@ -387,6 +390,7 @@ public:
   protected:
     CORBA::ULong size_;
     CORBA::ULong position_;
+    /// Non-owning view into the folded POA name being iterated.
     CORBA::Octet const *folded_buffer_;
     CORBA::ULong last_separator_;
   };
@@ -427,11 +431,23 @@ private:
   static void release_poa_manager_factory (TAO_POAManager_Factory *factory);
 #endif
 private:
+  struct Root_POA_Deleter
+  {
+    void operator() (TAO_Root_POA *poa) const;
+  };
+
+  struct POAManager_Factory_Deleter
+  {
+    void operator() (TAO_POAManager_Factory *factory) const;
+  };
+
+  using Root_POA_Ptr = std::unique_ptr<TAO_Root_POA, Root_POA_Deleter>;
+  using POAManager_Factory_Ptr = std::unique_ptr<TAO_POAManager_Factory, POAManager_Factory_Deleter>;
+
   /// Condition variable for waiting on non-servant upcalls to end.
   TAO_SYNCH_CONDITION non_servant_upcall_condition_;
 
-  /// Pointer to the non-servant upcall in progress.  If no non-servant
-  /// upcall is in progress, this pointer is zero.
+  /// Non-owning pointer to the stack-scoped upcall in progress, if any.
   TAO::Portable_Server::Non_Servant_Upcall *non_servant_upcall_in_progress_ {};
 
   /// Current nesting level of non_servant_upcalls.
@@ -440,12 +456,12 @@ private:
   /// Id of thread making the non-servant upcall.
   ACE_thread_t non_servant_upcall_thread_;
 
-  /// The Root POA
-  TAO_Root_POA *root_ {};
+  /// Reference-counted ownership of the Root POA.
+  Root_POA_Ptr root_;
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
-  /// The POAManager factory.
-  TAO_POAManager_Factory *poa_manager_factory_ {};
+  /// Reference-counted ownership of the POA manager factory.
+  POAManager_Factory_Ptr poa_manager_factory_;
 #else
   /// The POAManager object reference.
   PortableServer::POAManager_var the_poa_manager_;

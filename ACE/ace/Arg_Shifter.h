@@ -49,9 +49,7 @@ class ACE_Arg_Shifter_T
 {
 public:
   ACE_Arg_Shifter_T (ACE_Arg_Shifter_T const &) = delete;
-  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T &&) = delete;
   ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T const &) = delete;
-  ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T &&) = delete;
   /**
    * Initialize the ACE_Arg_Shifter to the vector over which to
    * iterate. Optionally, also provide the temporary array for
@@ -71,7 +69,8 @@ public:
    *    the specified @a argv vector is consumed. The vector must not
    *    be modified while this object exists. If this argument is 0
    *    (the default) the object will allocate and free the temporary
-   *    vector transparently.
+   *    vector transparently. A caller-provided vector is borrowed and is
+   *    not freed by this object.
    */
   ACE_Arg_Shifter_T (int &argc,
                      CHAR_TYPE const **argv,
@@ -83,6 +82,8 @@ public:
                      CHAR_TYPE **argv,
                      CHAR_TYPE **temp = nullptr);
   ~ACE_Arg_Shifter_T ();
+  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T &&) = delete;
+  ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T &&) = delete;
 
   /// Get the current head of the vector.
   CHAR_TYPE const *get_current () const;
@@ -194,6 +195,9 @@ private:
 
   /// The temporary array over which we traverse.
   CHAR_TYPE **temp_;
+
+  /// Whether this object allocated temp_.
+  bool owns_temp_ {};
 
   /// The array in which the arguments are reordered.
   CHAR_TYPE **argv_;

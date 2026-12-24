@@ -13,8 +13,6 @@
 #include "ace/OS_NS_dlfcn.h"
 #include "DLL_Test.h"
 
-#include <memory>
-
 #if defined (ACE_LD_DECORATOR_STR)
 # define OBJ_SUFFIX ACE_LD_DECORATOR_STR ACE_DLL_SUFFIX
 #else
@@ -64,7 +62,7 @@ int basic_test (ACE_DLL &dll)
 
   dll_file += OBJ_PREFIX ACE_TEXT ("DLL_Test_Lib") OBJ_SUFFIX;
 
-  int const retval = dll.open (dll_file.c_str());
+  const int retval = dll.open (dll_file.c_str());
 
   if (retval != 0)
     {
@@ -132,7 +130,8 @@ int dynamic_cast_test (ACE_DLL &dll)
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("before %@ %@\n"),
-              &child,  dynamic_cast<Child*> (parent)));
+              static_cast<void *> (&child),
+              static_cast<void *> (dynamic_cast<Child*> (parent))));
 
   if (pfnAcquire (&child) == -1)
   {
@@ -147,7 +146,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("DLL_Test"));
 
-  int retval = 0;
+  int retval {};
 
 // Protection against this test being run on platforms not supporting Dlls.
 #if defined(ACE_HAS_DYNAMIC_LINKING)
@@ -160,6 +159,23 @@ run_main (int, ACE_TCHAR *[])
 
   retval += handle_test (dll);
 
+  ACE_DLL missing;
+  if (missing.open (ACE_TEXT ("ace_nonexistent_dll_assignment_test")) == 0)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unexpectedly opened missing test library\n")));
+      ++retval;
+    }
+  else
+    {
+      ACE_DLL assigned;
+      assigned = missing;
+      if (assigned.error () == nullptr || assigned.error ()[0] == ACE_TEXT ('\0'))
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("DLL assignment lost the load error\n")));
+          ++retval;
+        }
+    }
+
   // Call close here so that any errors make it into the log.
   dll.close ();
 
@@ -171,7 +187,7 @@ run_main (int, ACE_TCHAR *[])
   void* invalid_handle = ACE_OS::dlsym (ACE_SHLIB_INVALID_HANDLE, ACE_TEXT ("open"));
   if (invalid_handle != nullptr)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("ACE_OS::dlsym using invalid handle should be nullptr and not %@\n")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("ACE_OS::dlsym using invalid handle should be nullptr\n")));
       ++retval;
     }
   else

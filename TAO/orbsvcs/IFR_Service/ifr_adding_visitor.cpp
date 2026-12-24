@@ -94,11 +94,11 @@ read_hex_escape (std::string const &source,
                  size_t max_digits,
                  std::uint32_t &codepoint)
 {
-  size_t digits = 0;
+  size_t digits {};
   while (source_index < source.size () && digits < max_digits)
     {
       unsigned char const ch = static_cast<unsigned char> (source[source_index]);
-      std::uint32_t value = 0;
+      std::uint32_t value {};
       if (ch >= '0' && ch <= '9')
         {
           value = ch - '0';
@@ -133,7 +133,7 @@ decode_wide_literal (std::string const &source,
                      size_t target_size,
                      size_t &target_length)
 {
-  size_t source_index = 0;
+  size_t source_index {};
   target_length = 0;
 
   while (source_index < source.size ())
@@ -158,7 +158,7 @@ decode_wide_literal (std::string const &source,
           continue;
         }
 
-      std::uint32_t codepoint = 0;
+      std::uint32_t codepoint {};
       unsigned char const first = static_cast<unsigned char> (source[source_index++]);
 
       if (first == '\\' && source_index < source.size ())
@@ -199,7 +199,7 @@ decode_wide_literal (std::string const &source,
                       return false;
                     }
                   size_t next_index = source_index + 2;
-                  std::uint32_t low_surrogate = 0;
+                  std::uint32_t low_surrogate {};
                   if (read_hex_escape (source, next_index, 4, low_surrogate)
                       && low_surrogate >= 0xdc00 && low_surrogate <= 0xdfff)
                     {
@@ -242,7 +242,7 @@ decode_wide_literal (std::string const &source,
         }
       else
         {
-          unsigned int continuation_count = 0;
+          unsigned int continuation_count {};
           if (first >= 0xc2 && first <= 0xdf)
             {
               codepoint = first & 0x1f;
@@ -263,7 +263,7 @@ decode_wide_literal (std::string const &source,
               return false;
             }
 
-          for (unsigned int i = 0; i < continuation_count; ++i)
+          for (unsigned int i {}; i < continuation_count; ++i)
             {
               if (source_index >= source.size ())
                 {
@@ -542,7 +542,7 @@ ifr_adding_visitor::visit_interface (AST_Interface *node)
                       CORBA::ContainedSeq_var contents =
                         iface->contents (CORBA::dk_all, true);
 
-                      for (CORBA::ULong i = 0; i < contents->length (); ++i)
+                      for (CORBA::ULong i {}; i < contents->length (); ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -563,7 +563,7 @@ ifr_adding_visitor::visit_interface (AST_Interface *node)
               CORBA::Contained_var result;
 
               // Construct a list of the parents.
-              for (CORBA::ULong i = 0; i < n_parents; ++i)
+          for (CORBA::ULong i {}; i < n_parents; ++i)
                 {
                   result =
                     be_global->repository ()->lookup_id (parents[i]->repoID ().c_str ());
@@ -863,7 +863,7 @@ ifr_adding_visitor::visit_valuetype (AST_ValueType *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -1140,7 +1140,7 @@ ifr_adding_visitor::visit_component (AST_Component *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -1531,7 +1531,7 @@ ifr_adding_visitor::visit_eventtype (AST_EventType *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -1813,7 +1813,7 @@ ifr_adding_visitor::visit_home (AST_Home *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -2025,7 +2025,7 @@ ifr_adding_visitor::visit_enum (AST_Enum *node)
           UTL_ScopedName *member_name {};
 
           // Get a list of the member names.
-          for (CORBA::ULong i = 0; i < member_count; ++i)
+          for (CORBA::ULong i {}; i < member_count; ++i)
             {
               member_name = node->value_to_name (i);
 
@@ -2905,7 +2905,7 @@ ifr_adding_visitor::load_any (AST_Expression::AST_ExprValue *ev,
         std::unique_ptr<CORBA::WChar[]> wstr =
           std::make_unique<CORBA::WChar[]> (len + 1);
 
-        size_t wstr_length = 0;
+        size_t wstr_length {};
         if (!decode_wide_literal (source, wstr.get (), len, wstr_length))
           {
             ORBSVCS_ERROR ((LM_ERROR,
@@ -2980,7 +2980,7 @@ ifr_adding_visitor::create_interface_def (AST_Interface *node)
       abs_bases.length (n_parents);
 
       // Construct a list of the parents.
-      for (CORBA::ULong i = 0; i < n_parents; ++i)
+      for (CORBA::ULong i {}; i < n_parents; ++i)
         {
           AST_Interface *intf =
             dynamic_cast<AST_Interface*> (parents[i]);
@@ -3042,7 +3042,7 @@ ifr_adding_visitor::create_interface_def (AST_Interface *node)
       bases.length (n_parents);
 
       // Construct a list of the parents.
-      for (CORBA::ULong i = 0; i < n_parents; ++i)
+      for (CORBA::ULong i {}; i < n_parents; ++i)
         {
           AST_Interface *intf =
             dynamic_cast<AST_Interface*> (parents[i]);
@@ -3918,7 +3918,7 @@ ifr_adding_visitor::fill_abstract_base_values (CORBA::ValueDefSeq &result,
       bool const first_abs = list[0]->is_abstract ();
       result.length (first_abs ? u_length : u_length - 1);
 
-      for (CORBA::ULong i = 0; i < u_length; ++i)
+      for (CORBA::ULong i {}; i < u_length; ++i)
         {
           if (i == 0 && ! first_abs)
             {
@@ -3986,7 +3986,7 @@ ifr_adding_visitor::fill_interfaces (CORBA::InterfaceDefSeq &result,
       CORBA::ULong const u_length = static_cast<CORBA::ULong> (list.size ());
       result.length (u_length);
 
-      for (CORBA::ULong i = 0; i < u_length; ++i)
+      for (CORBA::ULong i {}; i < u_length; ++i)
         {
           // Get list[i] into ir_current_.
           (void) list[i]->ast_accept (this);
@@ -4026,18 +4026,18 @@ ifr_adding_visitor::fill_initializers (CORBA::ExtInitializerSeq &result,
     }
 
   result.length (n_factories);
-  CORBA::ULong n_args = 0;
+  CORBA::ULong n_args {};
   AST_Argument *arg {};
   AST_Exception *excp {};
   CORBA::Contained_var holder;
 
-  for (CORBA::ULong i = 0; i < n_factories; ++i)
+  for (CORBA::ULong i {}; i < n_factories; ++i)
     {
       result[i].name =
         CORBA::string_dup (factories[i]->local_name ()->get_string ().c_str ());
       n_args = static_cast<CORBA::ULong> (factories[i]->argument_count ());
       result[i].members.length (n_args);
-      CORBA::ULong member_index = 0;
+      CORBA::ULong member_index {};
 
       // The factory should have nothing in its scope but args.
       for (UTL_ScopeActiveIterator f_iter (factories[i],
@@ -4070,7 +4070,7 @@ ifr_adding_visitor::fill_initializers (CORBA::ExtInitializerSeq &result,
       CORBA::ULong n_exceptions =
         static_cast<CORBA::ULong> (factories[i]->n_exceptions ());
       result[i].exceptions.length (n_exceptions);
-      CORBA::ULong exception_index = 0;
+      CORBA::ULong exception_index {};
 
       for (UTL_ExceptlistActiveIterator ei (factories[i]->exceptions ());
            !ei.is_done ();
@@ -4146,7 +4146,7 @@ ifr_adding_visitor::fill_exceptions (CORBA::ExceptionDefSeq &result,
     }
 
   result.length (static_cast<CORBA::ULong> (list->length ()));
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   AST_Decl *d {};
   CORBA::Contained_var holder;
 
@@ -4175,7 +4175,7 @@ ifr_adding_visitor::fill_params (CORBA::ParDescriptionSeq &result,
   AST_Argument *arg {};
   CORBA::ULong n_args = static_cast<CORBA::ULong> (node->nmembers ());
   result.length (n_args);
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   CORBA::Contained_var holder;
 
   for (UTL_ScopeActiveIterator iter (node,

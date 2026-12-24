@@ -62,7 +62,7 @@ namespace CORBA
   public:
     WrongTransaction ();
     WrongTransaction (WrongTransaction const &);
-    ~WrongTransaction () override;
+    ~WrongTransaction () override = default;
 
     WrongTransaction &operator= (WrongTransaction const &);
 

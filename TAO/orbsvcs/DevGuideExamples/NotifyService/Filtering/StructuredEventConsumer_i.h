@@ -6,7 +6,7 @@
 class StructuredEventConsumer_i : public virtual POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  StructuredEventConsumer_i(CORBA::ORB_ptr orb);
+  explicit StructuredEventConsumer_i (CORBA::ORB_ptr orb);
 
   StructuredEventConsumer_i (StructuredEventConsumer_i const &) = delete;
   StructuredEventConsumer_i (StructuredEventConsumer_i &&) = delete;
@@ -20,7 +20,7 @@ public:
   void disconnect_structured_push_consumer () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #endif

@@ -43,8 +43,8 @@ class ACE_Time_Value;
 class ACE_Export ACE_Mutex
 {
 public:
-  ACE_Mutex &operator= (const ACE_Mutex &) = delete;
-  ACE_Mutex (const ACE_Mutex &) = delete;
+  ACE_Mutex &operator= (ACE_Mutex const &) = delete;
+  ACE_Mutex (ACE_Mutex const &) = delete;
   /// Initialize the mutex.
   ACE_Mutex (int type = USYNC_THREAD,
              ACE_TCHAR const *name = nullptr,

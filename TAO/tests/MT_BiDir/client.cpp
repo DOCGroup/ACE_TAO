@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "Receiver_i.h"
 #include "SenderC.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
@@ -7,7 +8,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
 };
 
 int
@@ -38,11 +39,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -86,19 +87,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Sender_var const sender = Sender::_narrow (object.in ());
 
       if (CORBA::is_nil (sender.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
-
-
+      // The servant reference is owned by owner_transfer below.
       Receiver_i *receiver {};
       ACE_NEW_RETURN (receiver,
                       Receiver_i (),
@@ -119,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client_Task client_task (orb.in (),
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }

@@ -59,10 +59,21 @@ namespace TAO
     static Transport_Selection_Guard *current (TAO_ORB_Core *core,
                                                size_t tss_slot_id);
 
-  public:
-    /// Ctor
-    Transport_Selection_Guard (TAO_Transport* t);
+    explicit Transport_Selection_Guard (TAO_Transport *t);
     ~Transport_Selection_Guard ();
+
+    // CSD server-request cloning copies the selected transport state.
+    Transport_Selection_Guard &operator= (Transport_Selection_Guard const &rhs)
+    {
+      if (this != std::addressof (rhs))
+        {
+#if TAO_HAS_TRANSPORT_CURRENT == 1
+          this->prev_ = rhs.prev_;
+#endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
+          this->curr_ = rhs.curr_;
+        }
+      return *this;
+    }
 
     /// getter
     TAO_Transport *operator-> () const
@@ -89,26 +100,14 @@ namespace TAO
       return *this;
     }
 
-  Transport_Selection_Guard& operator=(const Transport_Selection_Guard& rhs) {
-    if (this != std::addressof (rhs))
-      {
-#if TAO_HAS_TRANSPORT_CURRENT == 1
-        prev_ = rhs.prev_;
-#endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
-        curr_ = rhs.curr_;
-      }
-    return *this;
-  }
-
   private:
 #if TAO_HAS_TRANSPORT_CURRENT == 1
-    /// This is pointing to the guard that was active prior to
-    /// instantiating us.
+    /// Non-owning pointer to the previous guard in the current thread's stack.
     Transport_Selection_Guard *prev_;
 
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 
-    /// The "real" Transport, i.e. the one selected at present
+    /// Non-owning pointer to the currently selected transport.
     TAO_Transport *curr_;
 
     friend TAO_Export bool
@@ -128,29 +127,25 @@ namespace TAO
                 Transport_Selection_Guard const &rhs);
 
     template <class U> inline friend bool
-    operator== (Transport_Selection_Guard const &lhs,
-                const U* rhs)
+    operator== (Transport_Selection_Guard const &lhs, U *rhs)
     {
       return lhs.curr_ == rhs;
     }
 
     template <class U> inline friend bool
-    operator== (const U* lhs,
-                Transport_Selection_Guard const &rhs)
+    operator== (U *lhs, Transport_Selection_Guard const &rhs)
     {
       return lhs == rhs.curr_;
     }
 
     template <class U> inline friend bool
-    operator!= (Transport_Selection_Guard const &lhs,
-                const U* rhs)
+    operator!= (Transport_Selection_Guard const &lhs, U *rhs)
     {
       return lhs.curr_ != rhs;
     }
 
     template <class U> inline friend bool
-    operator!= (const U* lhs,
-                Transport_Selection_Guard const &rhs)
+    operator!= (U *lhs, Transport_Selection_Guard const &rhs)
     {
       return lhs != rhs.curr_;
     }

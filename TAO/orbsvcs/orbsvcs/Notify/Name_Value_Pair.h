@@ -12,7 +12,7 @@
 #include "orbsvcs/Notify/notify_serv_export.h"
 
 #include "ace/SString.h"
-#include "ace/Vector_T.h"
+#include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -31,7 +31,7 @@ namespace TAO_Notify
   class TAO_Notify_Serv_Export NVP {
   public:
     /// Construct an undefined name/value (to allow use in collections)
-    NVP();
+    NVP() = default;
     /// Construct from a property containing a short value.
     explicit NVP(TAO_Notify_Property_Short const& p);
     /// Construct from a property containing a long value.
@@ -85,7 +85,7 @@ namespace TAO_Notify
     bool find (char const *name, char const *& val) const;
 
   private:
-    ACE_Vector<NVP> list_;
+    std::vector<NVP> list_;
   };
 } // namespace TAO_Notify
 

@@ -13,7 +13,7 @@ int StubBatchConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);
-  int optionError = 0;
+  int optionError {};
   // No options for now
   return optionError;
 }
@@ -33,7 +33,7 @@ PortableServer::ObjectId StubBatchConsumer::objectId()const
  */
 int StubBatchConsumer::init (CORBA::ORB_ptr orb, ::FT::FaultNotifier_var & notifier)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
   this->notifier_ = notifier;
   this->identity_ = "StubBatchConsumer";

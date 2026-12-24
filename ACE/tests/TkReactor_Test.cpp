@@ -24,10 +24,12 @@
 #include "ace/Thread_Manager.h"
 #include "ace/TkReactor/TkReactor.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <memory>
 #include <tcl.h>
 #include <tk.h>
+
+#include <string>
 
 Tcl_Interp* tcl_interp;
 void eval (const char *s)
@@ -37,11 +39,10 @@ void eval (const char *s)
   int st = Tcl_GlobalEval(tcl_interp,buf);
   if (st != TCL_OK)
     {
-      int n =  ACE_OS::strlen(s);
-      char *wrk = new char[n + 80];
-      ACE_OS::snprintf (wrk, n + 80, "tkerror \"%s\"", s);
-      Tcl_GlobalEval(tcl_interp, wrk);
-      delete [] wrk;
+      std::string command = "tkerror \"";
+      command += s;
+      command += '"';
+      Tcl_GlobalEval(tcl_interp, command.c_str());
     }
 }
 
@@ -88,24 +89,25 @@ client (void *)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P) %p\n",
-                  "Socket open"));
+                  ACE_TEXT ("Socket open")));
     }
 
   if (stream.send (4,
-                   (void *) &mes_len,
-                   sizeof (size_t),
+                   reinterpret_cast<char *> (&mes_len),
+                   static_cast<int> (sizeof mes_len),
                    buf,
-                   ACE_OS::strlen (buf) + 1) == -1)
-
-    ACE_ERROR ((LM_ERROR,
-                "(%P) %p\n",
-                "Socket send"));
+                   static_cast<int> (ACE_OS::strlen (buf) + 1)) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P) %p\n",
+                  ACE_TEXT ("Socket send")));
+    }
 
   if (stream.close () == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P) %p\n",
-                  "Socket close"));
+                  ACE_TEXT ("Socket close")));
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -130,7 +132,7 @@ inc_count (ClientData client_data, Tcl_Interp *interp,int, char **)
 
   //  sprintf (command,"set %s %s",(char *)client_data,new_string);
   // eval (command);
-  const char *varValue = Tcl_SetVar (interp,static_cast<char const *> (client_data),new_string,TCL_LEAVE_ERR_MSG);
+  const char *varValue = Tcl_SetVar (interp, static_cast<const char *> (client_data), new_string, TCL_LEAVE_ERR_MSG);
   if (varValue == nullptr)
     {
       return TCL_ERROR;
@@ -154,7 +156,10 @@ inc_tmo (ClientData client_data)
 
   //  sprintf (command,"set %s %s",(char *)client_data,new_string);
   //  eval (command);
-  const char *varValue = Tcl_SetVar (tcl_interp,static_cast<char const *> (client_data),new_string,TCL_LEAVE_ERR_MSG);
+  const char *varValue = Tcl_SetVar (tcl_interp,
+                                     static_cast<const char *> (client_data),
+                                     new_string,
+                                     TCL_LEAVE_ERR_MSG);
   if (varValue == nullptr)
     {
       ACE_ERROR ((LM_ERROR,"Tcl_SetVar failed in inc_tmo\n"));
@@ -177,7 +182,7 @@ public:
 
     //    sprintf (command,"set %s %s",(char *)arg,new_string);
     //    eval (command);
-    const char *varValue = Tcl_SetVar (tcl_interp,static_cast<char const *> (arg),new_string,TCL_LEAVE_ERR_MSG);
+    const char *varValue = Tcl_SetVar (tcl_interp, static_cast<const char *> (arg), new_string, TCL_LEAVE_ERR_MSG);
     if (varValue == nullptr)
       {
         ACE_ERROR_RETURN ((LM_ERROR,"Tcl_SetVar failed in handle_timeout\n"),-1);
@@ -202,7 +207,7 @@ public:
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%P) %p\n",
-                           "read header"),
+                           ACE_TEXT ("read header")),
                           -1);
       }
 
@@ -213,7 +218,7 @@ public:
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%P) %p\n",
-                           "read message"),
+                           ACE_TEXT ("read message")),
                           -1);
       }
     ACE_DEBUG ((LM_DEBUG,
@@ -287,14 +292,11 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
-                         "open"),
+                         ACE_TEXT ("open")),
                         -1);
     }
 
-  if (reactor.schedule_timer (std::addressof (evh),
-                              label_var_name,
-                              ACE_Time_Value (2),
-                              ACE_Time_Value (2))==-1)
+  if (reactor.schedule_timer (std::addressof (evh), "label_var", ACE_Time_Value (2), ACE_Time_Value (2))==-1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          " (%P|%t) can't register with reactor\n"),

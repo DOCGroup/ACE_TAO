@@ -20,9 +20,9 @@
 
 #if defined (ACE_HAS_THREADS)
 
-enum DEBUGGING_RANGE
+enum class DEBUGGING_RANGE
 {
-  DEBUG_NONE = 0,
+  DEBUG_NONE,
   DEBUG
 };
 
@@ -143,7 +143,8 @@ public:
   int svc () override;
 
   /// Processed messages
-  int processed ();
+  size_t processed () const;
+
 private:
   /// Our referance to Synchronisers
   Synchronisers &synch_;

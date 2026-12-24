@@ -14,6 +14,7 @@
 #define _THREAD_BOUNDED_PACKET_RELAY_H_
 
 #include "ace/Functor_T.h"
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -59,11 +60,8 @@ public:
   enum Logging_Flags {NO_LOGGING = 0,
                       LOG_MSGS_CREATED = 1};
 
-  Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr,
-                             size_t read_length,
-                             const char* text,
-                             int logging = 0);
-  ~Text_Input_Device_Wrapper () override;
+  Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr, std::string const &text, int logging = 0);
+  ~Text_Input_Device_Wrapper () override = default;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;
   Text_Input_Device_Wrapper &operator= (Text_Input_Device_Wrapper const &) = delete;
@@ -82,11 +80,8 @@ protected:
   ACE_Message_Block *create_input_message () override;
 
 private:
-  /// Length of the buffer into which to "read".
-  size_t read_length_;
-
-  /// Text to "read" into the buffer.
-  const char *text_;
+  /// Owns the text used by this pseudo-device.
+  std::string text_;
 
   /// Index into the string.
   size_t index_ {};
@@ -114,16 +109,16 @@ public:
                       LOG_MSGS_RCVD = 2,
                       PRINT_MSGS_RCVD = 4};
 
-  Text_Output_Device_Wrapper (int logging = 0);
+  explicit Text_Output_Device_Wrapper (int logging = 0);
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper const &) = delete;
   Text_Output_Device_Wrapper (Text_Output_Device_Wrapper &&) = delete;
   Text_Output_Device_Wrapper &operator= (Text_Output_Device_Wrapper const &) = delete;
   Text_Output_Device_Wrapper &operator= (Text_Output_Device_Wrapper &&) = delete;
 
-  // = Command Accessible Entry Points
-
+  /// @name Command-accessible entry points
+  /// @{
   /// Consumes and possibly prints out the passed message.
-  int write_output_message (void *message) override;
+  int write_output_message (ACE_Message_Block *message) override;
 
   /**
    * Modifies device settings based on passed pointer to a u_long.
@@ -131,6 +126,7 @@ public:
    * and does nothing if the pointer is null.
    */
   int modify_device_settings (void *logging) override;
+  /// @}
 
 private:
   /// This value holds the logging level.
@@ -152,8 +148,6 @@ private:
 class User_Input_Task : public ACE_Task_Base
 {
 public:
-  // = Trait for command accessible entry points.
-
   using ACTION = int (User_Input_Task::*) (void *);
 
   User_Input_Task (Bounded_Packet_Relay *relay,
@@ -168,8 +162,8 @@ public:
   /// This method runs the event loop in the new thread.
   int svc () override;
 
-  // = Some helper methods.
-
+  /// @name Helper methods
+  /// @{
   /// Sets the number of packets for the next transmission.
   int set_packet_count (void *);
 
@@ -197,6 +191,7 @@ public:
   /// Reports statistics for the previous transmission (if one is not
   /// in progress).
   int report_stats (void *);
+  /// @}
 
   /// Shuts down the task.
   int shutdown (void *);
@@ -206,12 +201,12 @@ public:
 
 private:
   /// How many microseconds are in a second.
-  const int usecs_;
+  static constexpr int usecs_ {ACE_ONE_SECOND_IN_USECS};
 
-  /// The bounded packet relay.
+  /// Borrowed bounded packet relay.
   Bounded_Packet_Relay *relay_ {};
 
-  /// The timer queue implementation.
+  /// Borrowed timer queue implementation.
   Thread_Timer_Queue *queue_ {};
 
   /// The thread timer queue test driver.
@@ -225,24 +220,23 @@ private:
  *
  * The base class provides a helper method that derived classes
  * can register as a deferred execution callback that will cancel
- * all timers in the underlying timer queue, and then delete "this".
+ * all timers in the underlying timer queue, and then delete "this". The timer
+ * queue keeps a non-owning handler pointer; callbacks and cancellation paths
+ * delete each registered handler, so these objects must not have another owner.
  */
 class BPR_Handler_Base : public ACE_Event_Handler
 {
 public:
-  // = Trait for command accessible entry points.
-
   using ACTION = int (BPR_Handler_Base::*) (void *);
 
   BPR_Handler_Base (Bounded_Packet_Relay &relay,
                     Thread_Timer_Queue &queue);
-  ~BPR_Handler_Base () override;
   BPR_Handler_Base (BPR_Handler_Base const &) = delete;
   BPR_Handler_Base (BPR_Handler_Base &&) = delete;
   BPR_Handler_Base &operator= (BPR_Handler_Base const &) = delete;
   BPR_Handler_Base &operator= (BPR_Handler_Base &&) = delete;
 
-  // = Command accessible entry points.
+  ~BPR_Handler_Base () override = default;
 
   /// Helper method: clears all timers.
   virtual int clear_all_timers (void *);
@@ -274,8 +268,6 @@ class Send_Handler;
 class Send_Handler : public BPR_Handler_Base
 {
 public:
-  // = Trait for command accessible entry points.
-
   using ACTION = int (Send_Handler::*) (void *);
 
   Send_Handler (u_long send_count,
@@ -283,7 +275,7 @@ public:
                 Bounded_Packet_Relay &relay,
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
-  ~Send_Handler () override;
+  ~Send_Handler () override = default;
   Send_Handler (Send_Handler const &) = delete;
   Send_Handler (Send_Handler &&) = delete;
   Send_Handler &operator= (Send_Handler const &) = delete;
@@ -327,7 +319,7 @@ public:
   Termination_Handler (Bounded_Packet_Relay &relay,
                        Thread_Timer_Queue &queue,
                        Thread_Bounded_Packet_Relay_Driver &driver);
-  ~Termination_Handler () override;
+  ~Termination_Handler () override = default;
   Termination_Handler (Termination_Handler const &) = delete;
   Termination_Handler (Termination_Handler &&) = delete;
   Termination_Handler &operator= (Termination_Handler const &) = delete;
@@ -359,11 +351,10 @@ private:
 class Thread_Bounded_Packet_Relay_Driver : public Bounded_Packet_Relay_Driver <Thread_Timer_Queue>
 {
 public:
-  // = Trait for commands issued from this driver
   using MYCOMMAND = ACE_Command_Callback<User_Input_Task, User_Input_Task::ACTION>;
 
-  Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
-  ~Thread_Bounded_Packet_Relay_Driver () override;
+  explicit Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
+  ~Thread_Bounded_Packet_Relay_Driver () override = default;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver const &) = delete;
   Thread_Bounded_Packet_Relay_Driver (Thread_Bounded_Packet_Relay_Driver &&) = delete;
   Thread_Bounded_Packet_Relay_Driver &operator= (Thread_Bounded_Packet_Relay_Driver const &) = delete;

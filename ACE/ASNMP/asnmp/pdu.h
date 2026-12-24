@@ -31,6 +31,8 @@
 
 #define MAX_VBS 25
 #include "asnmp/vb.h"         // include Vb class definition
+#include <array>
+#include <memory>
 
 /**
  * @class Pdu
@@ -43,15 +45,15 @@ class ASNMP_Export Pdu
 public:
   Pdu();
 
-  /// constructor with vbs and count
-  Pdu( Vb* pvbs, const int pvb_count);
+  Pdu (Vb *pvbs, int pvb_count);
+  Pdu (Pdu const &pdu);
+  Pdu (Pdu &&pdu);
 
-  /// constructor with another Pdu instance
-  Pdu( Pdu const &pdu);
   ~Pdu();
 
   /// assignment to another Pdu object overloaded
   Pdu &operator= (Pdu const &pdu);
+  Pdu &operator= (Pdu &&pdu);
 
   /// append a vb to the pdu
   Pdu &operator+= (Vb &vb);
@@ -59,18 +61,18 @@ public:
   // TODO: add Pdu &operator-= (Vb const &vb);
 
   /// extract all Vbs from Pdu
-  int get_vblist( Vb* pvbs, const int pvb_count);
+  int get_vblist (Vb *pvbs, int pvb_count);
 
   /// deposit all Vbs to Pdu
-  int set_vblist( Vb* pvbs, const int pvb_count);
+  int set_vblist (Vb *pvbs, int pvb_count);
 
   /// get a particular vb
   /// where 0 is the first vb
-  int get_vb( Vb &vb, const int index = 0) const;
+  int get_vb (Vb &vb, int index = 0) const;
 
   /// set a particular vb
   /// where 0 is the first vb
-  int set_vb( Vb &vb, const int index);
+  int set_vb (Vb &vb, int index);
 
   /// return number of vbs
   int get_vb_count () const;
@@ -82,13 +84,13 @@ public:
   char const *agent_error_reason ();
 
   /// set the error status
-  friend ASNMP_Export void set_error_status( Pdu *pdu, const int status);
+  friend ASNMP_Export void set_error_status (Pdu *pdu, int status);
 
   /// return the error index
   int get_error_index () const;
 
   /// set the error index
-  friend ASNMP_Export void set_error_index( Pdu *pdu, const int index);
+  friend ASNMP_Export void set_error_index (Pdu *pdu, int index);
 
   /// clear error status
   friend ASNMP_Export void clear_error_status( Pdu *pdu);
@@ -100,7 +102,7 @@ public:
   unsigned long get_request_id () const;
 
   /// set the request id
-  friend void set_request_id( Pdu *pdu, const unsigned long rid);
+  friend void set_request_id (Pdu *pdu, unsigned long rid);
 
   /// get the pdu type
   unsigned short get_type () const;
@@ -112,10 +114,10 @@ public:
   int valid () const;
 
   /// trim off count vbs from the end of the vb list
-  int trim(const int count=1);
+  int trim (int count = 1);
 
   /// delete a Vb anywhere within the Pdu
-  int delete_vb( const int position);
+  int delete_vb (int position);
 
   /// delete_all vbs in pdu
   void delete_all_vbs ();
@@ -127,7 +129,7 @@ public:
   void get_notify_timestamp (TimeTicks &timestamp) const;
 
   /// set the notify id
-  void set_notify_id( const Oid id);
+  void set_notify_id (Oid id);
 
   /// get the notify id
   void get_notify_id (Oid &id) const;
@@ -143,7 +145,7 @@ public:
 
 protected:
   /// pointer to array of Vbs
-  Vb *vbs_[MAX_VBS];
+  std::array<std::unique_ptr<Vb>, MAX_VBS> vbs_ {};
 
   /// count of Vbs
   int vb_count_ {};
@@ -176,7 +178,7 @@ protected:
 
 private:
   /// buffer for to_string()
-  char *output_;
+  std::unique_ptr<char[]> output_ {};
 };
 
 /**
@@ -187,7 +189,8 @@ private:
 class ASNMP_Export VbIter
 {
 public:
-  VbIter(Pdu& pdu);
+  explicit VbIter (Pdu &pdu);
+  VbIter (VbIter const &) = delete;
   VbIter &operator= (VbIter const &) = delete;
   VbIter (VbIter &&) = delete;
   VbIter &operator= (VbIter &&) = delete;
@@ -196,11 +199,8 @@ public:
   int next(Vb& vb);
 
 private:
-  /// disallow copy constructor use
-  VbIter(const VbIter&);
-
   /// current object in list
-  int idx_;
+  int idx_ {-1};
 
   /// ptr to pdu being interated over
   Pdu *pdu_ {};

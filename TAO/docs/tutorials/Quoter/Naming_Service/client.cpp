@@ -14,7 +14,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     // get quotes for.
     if (argc < 2) {
       cerr << "Usage: " << argv[0]
-                << "symbol symbol..." << endl;
+           << " symbol symbol..." << endl;
       return 1;
     }
 
@@ -43,7 +43,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
         // Get its name, put it on a _var so it is automatically
         // released!
-        CORBA::String_var full_name = stock->full_name ();
+        CORBA::String_var full_name (stock->full_name ());
 
         // Now get the price
         CORBA::Double const price = stock->price ();
@@ -52,7 +52,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
              << full_name.in () << "\" is $"
              << price << endl;
       }
-      catch (Quoter::Invalid_Stock_Symbol &) {
+      catch (Quoter::Invalid_Stock_Symbol const &) {
         cerr << "Invalid stock symbol <"
              << argv[i] << ">" << endl;
       }

@@ -20,15 +20,10 @@ TAO_FTEC_Event_Channel::TAO_FTEC_Event_Channel(CORBA::ORB_var orb,
                                                PortableServer::POA_var poa)
   : orb_(orb)
   , poa_(poa)
-  , ec_impl_(nullptr)
 {
 }
 
-TAO_FTEC_Event_Channel::~TAO_FTEC_Event_Channel()
-{
-    delete ec_impl_;
-}
-
+TAO_FTEC_Event_Channel::~TAO_FTEC_Event_Channel() = default;
 
 void setup_object_group(TAO_FTEC_Event_Channel* es,
                        CosNaming::NamingContext_ptr naming_context,
@@ -46,10 +41,11 @@ void setup_object_group(TAO_FTEC_Event_Channel* es,
           es->create_group(member_list, 0);
         }
 
-      else { // BACKUP
-        FtRtecEventChannelAdmin::EventChannel_var primary =
-          resolve<FtRtecEventChannelAdmin::EventChannel>(naming_context,
-            FTRTEC::Identification_Service::instance()->name());
+      else // BACKUP
+        {
+          FtRtecEventChannelAdmin::EventChannel_var primary =
+            resolve<FtRtecEventChannelAdmin::EventChannel>(naming_context,
+              FTRTEC::Identification_Service::instance()->name());
 
           ORBSVCS_DEBUG((LM_DEBUG, "Got Primary address from Naming Service\n"));
 
@@ -104,7 +100,7 @@ TAO_FTEC_Event_Channel::activate(TAO_FTEC_Event_Channel::MEMBERSHIP membership)
       TAO_FTEC_Event_Channel_Impl (attr),
       CORBA::NO_MEMORY());
 
-    this->ec_impl_ = ec;
+    this->ec_impl_.reset (ec);
 
     FtRtecEventComm::ObjectId const& object_id
       = FTRTEC::Identification_Service::instance()->object_id();

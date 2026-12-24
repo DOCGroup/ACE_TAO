@@ -1,5 +1,4 @@
 #include "tao/DLL_Parser.h"
-#include <cstring>
 
 # if (TAO_HAS_DDL_PARSER == 1)
 
@@ -11,7 +10,7 @@
 
 #include "ace/Dynamic_Service.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 static const char dll_prefix[] = "DLL:";
 

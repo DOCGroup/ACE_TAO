@@ -31,7 +31,10 @@ class ACE_Timer_List_Iterator_T
 {
 public:
   using List = ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
-  ACE_Timer_List_Iterator_T (List& lst);
+  explicit ACE_Timer_List_Iterator_T (List &lst);
+  ACE_Timer_List_Iterator_T (ACE_Timer_List_Iterator_T const &) = default;
+  ACE_Timer_List_Iterator_T &operator= (ACE_Timer_List_Iterator_T const &) = delete;
+  ACE_Timer_List_Iterator_T &operator= (ACE_Timer_List_Iterator_T &&) = delete;
   ~ACE_Timer_List_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -75,8 +78,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY = ACE_
 class ACE_Timer_List_T : public ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>
 {
 public:
-  ACE_Timer_List_T (const ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK> &) = delete;
-  void operator= (const ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK> &) = delete;
+  ACE_Timer_List_T (ACE_Timer_List_T const &) = delete;
+  ACE_Timer_List_T &operator= (ACE_Timer_List_T const &) = delete;
   /// Type of iterator
   using Iterator = ACE_Timer_List_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
 

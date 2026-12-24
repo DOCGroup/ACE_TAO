@@ -14,7 +14,7 @@
 
 struct Printer
 {
-  Printer (char const *message);
+  explicit Printer (char const *message);
   ~Printer () ;
 
   void print ();
@@ -63,7 +63,6 @@ protected:
   int svc () override;
 
 private:
-  // = These are the <Scheduler> implementation details.
   ACE_Activation_Queue activation_queue_;
 };
 

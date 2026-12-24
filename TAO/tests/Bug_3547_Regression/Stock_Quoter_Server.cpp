@@ -26,8 +26,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create a Stock Quoter implementation object
     Stock_Quoter_i *stock_quoter = new Stock_Quoter_i (orb.in ());
+    // The servant wrapper retains ownership until after RootPOA is destroyed.
+    PortableServer::ServantBase_var stock_quoter_owner (stock_quoter);
 
     UDPTest_i *udp = new UDPTest_i ();
+    // The servant wrapper retains ownership until after RootPOA is destroyed.
+    PortableServer::ServantBase_var udp_owner (udp);
 
     // Activate the Stock Quoter in the RootPOA.
     PortableServer::ObjectId_var const oid = root_poa->activate_object (stock_quoter);
@@ -56,7 +60,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     cout << "Server ready" << endl;
     orb->run ();
 
-    if (!udp->received_send_)
+    root_poa->destroy (true, true);
+    orb->destroy ();
+
+    if (!udp->received_send_.load (std::memory_order_acquire))
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Not received send\n"), 1);
     }

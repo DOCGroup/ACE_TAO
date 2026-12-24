@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/FaultTolerance/FT_ClientRequest_Interceptor.h"
 #include "orbsvcs/FaultTolerance/FT_Service_Callbacks.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
@@ -15,32 +14,25 @@
 #include "ace/Lock.h"
 #include "ace/Synch_Traits.h"
 
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
   FT_ClientRequest_Interceptor::FT_ClientRequest_Interceptor ()
-    : name_ ("TAO_FT_ClientRequest_Interceptor")
-      , uuid_ (nullptr)
-      , lock_ (nullptr)
-      , retention_id_ (0)
-      , ft_send_extended_sc_ (false)
   {
     ACE_Utils::UUID_GENERATOR::instance ()->init ();
 
-    this->uuid_ =
-      ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID ();
+    this->uuid_.reset (ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID ());
 
     // Would be nice to have runtime option.
-    ACE_NEW (this->lock_,
-             ACE_Lock_Adapter<TAO_SYNCH_MUTEX>);
+    ACE_Lock *lock {};
+    ACE_NEW (lock, ACE_Lock_Adapter<TAO_SYNCH_MUTEX>);
+    this->lock_.reset (lock);
   }
 
-  FT_ClientRequest_Interceptor::~FT_ClientRequest_Interceptor ()
-  {
-    delete this->uuid_;
-    delete this->lock_;
-  }
+  FT_ClientRequest_Interceptor::~FT_ClientRequest_Interceptor () = default;
 
   char *
   FT_ClientRequest_Interceptor::name ()
@@ -70,7 +62,7 @@ namespace TAO
           ri->operation ();
 
         ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO_FT (%P|%t) - %s called for %s\n"),
+                    ACE_TEXT ("TAO_FT (%P|%t) - %C called for %C\n"),
                     this->name_,
                     op.in ()));
       }
@@ -181,7 +173,7 @@ namespace TAO
     TAO_InputCDR icdr (cdr);
 
     CORBA::String_var rep_id;
-    CORBA::ULong min, cs = 0;
+    CORBA::ULong min {}, cs {};
 
     if (!(icdr.read_string (rep_id.out ()) &&
           icdr.read_ulong (min) &&
@@ -226,8 +218,11 @@ namespace TAO
         {
           // We send the whole tagged component as a service context.
           sc.context_data.length (tp->component_data.length ());
-          CORBA::Octet *sc_buf = sc.context_data.get_buffer ();
-          std::memcpy (sc_buf, tp->component_data.get_buffer (), tp->component_data.length ());
+          if (tp->component_data.length () != 0)
+            {
+              CORBA::Octet *sc_buf = sc.context_data.get_buffer ();
+              std::memcpy (sc_buf, tp->component_data.get_buffer (), tp->component_data.length ());
+            }
         }
       else
         {

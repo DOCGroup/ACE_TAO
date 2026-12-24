@@ -33,6 +33,10 @@ public:
   /// The actual collection
   COLLECTION collection;
 
+  TAO_ESF_Copy_On_Write_Collection (TAO_ESF_Copy_On_Write_Collection const &) = delete;
+  TAO_ESF_Copy_On_Write_Collection (TAO_ESF_Copy_On_Write_Collection &&) = delete;
+  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection const &) = delete;
+  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection &&) = delete;
 private:
   /// The reference count
   CORBA::ULong refcount_;
@@ -56,6 +60,10 @@ public:
                                     Collection *&collection);
   ~TAO_ESF_Copy_On_Write_Read_Guard ();
 
+  TAO_ESF_Copy_On_Write_Read_Guard (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard (TAO_ESF_Copy_On_Write_Read_Guard &&) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard &&) = delete;
   Collection *collection;
 
 private:
@@ -79,7 +87,7 @@ public:
   TAO_ESF_Copy_On_Write_Write_Guard (ACE_SYNCH_MUTEX_T &mutex,
                                      ACE_SYNCH_CONDITION_T &cond,
                                      int &pending_writes,
-                                     int &writing_flag,
+                                     bool &writing_flag,
                                      Collection*& collection);
   ~TAO_ESF_Copy_On_Write_Write_Guard ();
   TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
@@ -93,7 +101,7 @@ private:
   ACE_SYNCH_MUTEX_T &mutex;
   ACE_SYNCH_CONDITION_T &cond;
   int &pending_writes;
-  int &writing_flag;
+  bool &writing_flag;
   Collection *&collection;
 };
 
@@ -142,7 +150,7 @@ private:
    * threads can use the collection simulatenously, but only one
    * change it.
    */
-  int writing_;
+  bool writing_ {};
 
   /// A condition variable to wait to synchronize multiple writers.
   ACE_SYNCH_CONDITION_T cond_;

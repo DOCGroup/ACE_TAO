@@ -28,9 +28,9 @@ TAO_SHMIOP_Acceptor::~TAO_SHMIOP_Acceptor ()
   // strategies.
   this->close ();
 
-  delete this->creation_strategy_;
-  delete this->concurrency_strategy_;
-  delete this->accept_strategy_;
+  this->creation_strategy_.reset ();
+  this->concurrency_strategy_.reset ();
+  this->accept_strategy_.reset ();
 }
 
 // TODO: Create one profile for each interface used by a wildcard endpoint.
@@ -143,7 +143,7 @@ TAO_SHMIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
     }
 }
 
-int
+bool
 TAO_SHMIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_SHMIOP_Endpoint const *endp =
@@ -152,12 +152,12 @@ TAO_SHMIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return 0;
+    return false;
   }
 
   if (endp->port () != this->address_.get_port_number ())
   {
-    return 0;
+    return false;
   }
 
   return this->address_.same_host (endp->object_addr ());
@@ -191,9 +191,9 @@ TAO_SHMIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   if (port)
     {
       if (ACE_OS::ace_isdigit (*port) == 0)
-        {
-          return -1;                  // Port number must consist of digits
-        }
+      {
+        return -1;                  // Port number must consist of digits
+      }
 
       this->address_.set (ACE_TEXT_CHAR_TO_TCHAR(port));
     }
@@ -242,24 +242,24 @@ TAO_SHMIOP_Acceptor::open_i (TAO_ORB_Core* orb_core, ACE_Reactor *reactor)
 {
   this->orb_core_ = orb_core;
 
-  ACE_NEW_RETURN (this->creation_strategy_,
-                  TAO_SHMIOP_CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  TAO_SHMIOP_CREATION_STRATEGY *creation_strategy {};
+  ACE_NEW_RETURN (creation_strategy, TAO_SHMIOP_CREATION_STRATEGY (this->orb_core_), -1);
+  this->creation_strategy_.reset (creation_strategy);
 
-  ACE_NEW_RETURN (this->concurrency_strategy_,
-                  TAO_SHMIOP_CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  TAO_SHMIOP_CONCURRENCY_STRATEGY *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy, TAO_SHMIOP_CONCURRENCY_STRATEGY (this->orb_core_), -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
-  ACE_NEW_RETURN (this->accept_strategy_,
-                  TAO_SHMIOP_ACCEPT_STRATEGY (this->orb_core_),
-                  -1);
+  TAO_SHMIOP_ACCEPT_STRATEGY *accept_strategy {};
+  ACE_NEW_RETURN (accept_strategy, TAO_SHMIOP_ACCEPT_STRATEGY (this->orb_core_), -1);
+  this->accept_strategy_.reset (accept_strategy);
 
   // We only accept connection on localhost.
   if (this->base_acceptor_.open (this->address_,
                                  reactor,
-                                 this->creation_strategy_,
-                                 this->accept_strategy_,
-                                 this->concurrency_strategy_) == -1)
+                                 this->creation_strategy_.get (),
+                                 this->accept_strategy_.get (),
+                                 this->concurrency_strategy_.get ()) == -1)
     {
       if (TAO_debug_level > 0)
         {
@@ -425,9 +425,9 @@ int
 TAO_SHMIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    {
-      return 0;  // No options to parse.  Not a problem.
-    }
+  {
+    return 0;  // No options to parse.  Not a problem.
+  }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -447,10 +447,12 @@ TAO_SHMIOP_Acceptor::parse_options (char const *str)
   // Only check for endpoints after the protocol specification and
   // before the object key.
   for (size_t i {}; i < len; ++i)
-    if (options[i] == option_delimiter)
-      {
-        ++option_count;
-      }
+    {
+      if (options[i] == option_delimiter)
+        {
+          ++option_count;
+        }
+    }
 
   ACE_CString::size_type const begin {};
   ACE_CString::size_type const end = (option_count > 1) ? options.find (option_delimiter, begin) : len;

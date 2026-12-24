@@ -38,9 +38,7 @@ TAO_SequenceDef_i::destroy_i ()
   this->destroy_element_type ();
 
   ACE_TString name;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "name",
-                                            name);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), name);
 
   this->repo_->config ()->remove_section (this->repo_->sequences_key (),
                                           name.c_str (),
@@ -84,10 +82,8 @@ TAO_SequenceDef_i::bound ()
 CORBA::ULong
 TAO_SequenceDef_i::bound_i ()
 {
-  u_int bound = 0;
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             "bound",
-                                             bound);
+  u_int bound {};
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("bound"), bound);
 
   return static_cast<CORBA::ULong> (bound);
 }
@@ -103,9 +99,7 @@ TAO_SequenceDef_i::bound (CORBA::ULong bound)
 void
 TAO_SequenceDef_i::bound_i (CORBA::ULong bound)
 {
-  this->repo_->config ()->set_integer_value (this->section_key_,
-                                             "bound",
-                                             bound);
+  this->repo_->config ()->set_integer_value (this->section_key_, ACE_TEXT ("bound"), bound);
 }
 
 CORBA::TypeCode_ptr
@@ -122,9 +116,7 @@ CORBA::TypeCode_ptr
 TAO_SequenceDef_i::element_type_i ()
 {
   ACE_TString element_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "element_path",
-                                            element_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("element_path"), element_path);
 
   TAO_IDLType_i *impl =
     TAO_IFR_Service_Utils::path_to_idltype (element_path,
@@ -147,9 +139,7 @@ CORBA::IDLType_ptr
 TAO_SequenceDef_i::element_type_def_i ()
 {
   ACE_TString element_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "element_path",
-                                            element_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("element_path"), element_path);
 
   CORBA::Object_var obj =
     TAO_IFR_Service_Utils::path_to_ir_object (element_path,
@@ -177,21 +167,17 @@ TAO_SequenceDef_i::element_type_def_i (CORBA::IDLType_ptr element_type_def)
     TAO_IFR_Service_Utils::reference_to_path (element_type_def);
 
   this->repo_->config ()->set_string_value (this->section_key_,
-                                            "element_path",
-                                            element_path);
+                                            ACE_TEXT ("element_path"),
+                                            ACE_TEXT_CHAR_TO_TCHAR (element_path));
 }
 
 void
 TAO_SequenceDef_i::destroy_element_type ()
 {
   ACE_TString element_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "element_path",
-                                            element_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("element_path"), element_path);
 
-  CORBA::DefinitionKind def_kind =
-    TAO_IFR_Service_Utils::path_to_def_kind (element_path,
-                                             this->repo_);
+  CORBA::DefinitionKind def_kind = TAO_IFR_Service_Utils::path_to_def_kind (element_path, this->repo_);
 
   switch (def_kind)
   {

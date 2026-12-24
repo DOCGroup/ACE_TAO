@@ -38,13 +38,13 @@ ACE_Message_Queue_Vx::dump () const
       break;
     }
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("low_water_mark = %d\n")
-              ACE_TEXT ("high_water_mark = %d\n")
-              ACE_TEXT ("cur_bytes = %d\n")
-              ACE_TEXT ("cur_length = %d\n")
-              ACE_TEXT ("cur_count = %d\n")
-              ACE_TEXT ("head_ = %u\n")
-              ACE_TEXT ("MSG_Q_ID = %u\n"),
+              ACE_TEXT ("low_water_mark = %B\n")
+              ACE_TEXT ("high_water_mark = %B\n")
+              ACE_TEXT ("cur_bytes = %B\n")
+              ACE_TEXT ("cur_length = %B\n")
+              ACE_TEXT ("cur_count = %B\n")
+              ACE_TEXT ("head_ = %@\n")
+              ACE_TEXT ("tail_ = %@\n"),
               this->low_water_mark_,
               this->high_water_mark_,
               this->cur_bytes_,
@@ -277,8 +277,10 @@ ACE_Message_Queue_Vx::enqueue_i (ACE_Message_Block *new_item)
     }
 
   if (this->head_ == nullptr)
-    // Should always take this branch.
-    return this->enqueue_head_i (new_item);
+    {
+      // Should always take this branch.
+      return this->enqueue_head_i (new_item);
+    }
   else
     {
       ACE_NOTSUP_RETURN (-1);

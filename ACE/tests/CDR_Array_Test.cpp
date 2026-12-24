@@ -32,13 +32,16 @@
 #endif
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Get_Opt.h"
 #include "ace/CDR_Stream.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/ACE.h"
+
+#include <memory>
+#include <new>
+#include <iterator>
 
 #if defined(USE_GETRUSAGE) && !defined(ACE_HAS_GETRUSAGE)
 #error "Can't define USE_GETRUSAGE on this platform."
@@ -176,26 +179,20 @@ CDR_Test<T, H>::CDR_Test (int total, int niter, int use_array)
       return;
     }
 
-  char* srcbuf;
-  char* dstbuf;
-  {
-    size_t const stotal =
-      (total + 10) * H::size () + sizeof(ACE_UINT32) + ACE_CDR::MAX_ALIGNMENT;
+  size_t const stotal = (total + 10) * H::size () + sizeof(ACE_UINT32) + ACE_CDR::MAX_ALIGNMENT;
+  std::unique_ptr<char[]> const srcbuf (new (std::nothrow) char[stotal]);
+  if (!srcbuf)
+    {
+      memabort ();
+    }
+  zero (srcbuf.get (), stotal);
 
-    ACE_NEW(srcbuf, char[stotal]);
-    if (srcbuf == nullptr)
-      {
-        memabort ();
-      }
-    zero(srcbuf, stotal);
-
-    ACE_NEW(dstbuf, char[stotal]);
-    if (dstbuf == nullptr)
-      {
-        memabort ();
-      }
-    zero(dstbuf, stotal);
-  }
+  std::unique_ptr<char[]> const dstbuf (new (std::nothrow) char[stotal]);
+  if (!dstbuf)
+    {
+      memabort ();
+    }
+  zero (dstbuf.get (), stotal);
 
   if (use_array)
     {
@@ -223,20 +220,15 @@ CDR_Test<T, H>::CDR_Test (int total, int niter, int use_array)
                 {
                   int const tdelta = t - mymax(sk, dk);
 
-                  CDR_Test<T, H>::do_test(tdelta, niter, 1,
-                                          srcbuf, dstbuf,
-                                          sk, dk);
+                  CDR_Test<T, H>::do_test(tdelta, niter, 1, srcbuf.get (), dstbuf.get (), sk, dk);
                 }
             }
         }
     }
   else
     {
-      do_test(total, niter, use_array, srcbuf, dstbuf);
+      do_test(total, niter, use_array, srcbuf.get (), dstbuf.get ());
     }
-
-  delete[] srcbuf;
-  delete[] dstbuf;
 }
 
 // Generate an ``interesting'' value for testing at pos >i<.
@@ -278,7 +270,12 @@ CDR_Test<T, H>::ttoh (T const & t, char* s)
   const unsigned char *const p =
     reinterpret_cast<const unsigned char*> (&t);
 
-  static char const digits[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
+  static char const digits[16] = {
+    '0', '1', '2', '3',
+    '4', '5', '6', '7',
+    '8', '9', 'a', 'b',
+    'c', 'd', 'e', 'f'
+  };
 
   const unsigned char* q;
   for (q = p; q < p + H::size (); ++q)
@@ -520,7 +517,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
             // set to 0.
             H::read_array (is, idata, 10 * total);
 
-            if (is.good_bit () != 0)
+            if (is.good_bit ())
               {
                 ACE_ERROR ((LM_ERROR,
                             ACE_TEXT ("Test for good bit failed in %s Array_test\n"),

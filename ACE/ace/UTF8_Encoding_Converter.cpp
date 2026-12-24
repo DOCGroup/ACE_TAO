@@ -10,26 +10,24 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_UTF8_Encoding_Converter::ACE_UTF8_Encoding_Converter ()
- : native_ (0)
 {
   // Choose a converter for the ASCII or UTF-8 string to a wide character
   // string which we will use in from_utf8.  We have to make an
   // assumption here about the encoding based on the size of ACE_TCHAR.
+  ACE_Encoding_Converter *native {};
   switch (sizeof (ACE_TCHAR))
     {
     case 4:
-      ACE_NEW(this->native_, ACE_UTF32_Encoding_Converter);
+      ACE_NEW (native, ACE_UTF32_Encoding_Converter);
       break;
     case 2:
-      ACE_NEW(this->native_, ACE_UTF16_Encoding_Converter);
+      ACE_NEW (native, ACE_UTF16_Encoding_Converter);
       break;
     }
+  this->native_.reset (native);
 }
 
-ACE_UTF8_Encoding_Converter::~ACE_UTF8_Encoding_Converter ()
-{
-  delete native_;
-}
+ACE_UTF8_Encoding_Converter::~ACE_UTF8_Encoding_Converter () = default;
 
 ACE_UTF8_Encoding_Converter::Result
 ACE_UTF8_Encoding_Converter::to_utf8 (void const *source,
@@ -56,23 +54,24 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
 {
   if (this->native_ != nullptr)
     {
-      return this->native_->from_utf8 (source, source_size,
-                                      target, target_size, strict);
+      return this->native_->from_utf8 (source, source_size, target, target_size, strict);
     }
 
-  ACE_TCHAR* targetStart = static_cast<ACE_TCHAR*> (target);
-  ACE_OS::strncpy (targetStart,
-                   ACE_TEXT_CHAR_TO_TCHAR (
-                     reinterpret_cast<char const *> (source)),
-                   source_size);
-  targetStart[source_size] = 0;
+  if (source_size >= target_size)
+    {
+      return TARGET_EXHAUSTED;
+    }
+
+  ACE_TCHAR *target_start = static_cast<ACE_TCHAR *> (target);
+  ACE_OS::strncpy (target_start, ACE_TEXT_CHAR_TO_TCHAR (reinterpret_cast<char const *> (source)), source_size);
+  target_start[source_size] = 0;
   return CONVERSION_OK;
 }
 
 ACE_UTF8_Encoding_Converter *
 ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const *source, size_t source_size)
 {
-  for(size_t i = 0; i < source_size; ++i)
+  for (size_t i {}; i < source_size; ++i)
     {
       if (source[i] < 0x01 || source[i] > 0x7f)
         {

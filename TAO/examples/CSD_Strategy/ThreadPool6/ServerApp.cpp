@@ -1,22 +1,16 @@
 #include "ServerApp.h"
-#include <memory>
 #include "Foo_i.h"
 #include "FooS_T.h"
 #include "OrbShutdownTask.h"
 #include "ace/Get_Opt.h"
+#include "ace/Log_Msg.h"
+#include "ace/OS_NS_stdio.h"
 #include "tao/CSD_ThreadPool/CSD_TP_Strategy.h"
 #include "tao/Intrusive_Ref_Count_Handle_T.h"
+#include <memory>
 // To force static load the service.
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
-
-
-ServerApp::ServerApp()
-: ior_filename_ (ACE_TEXT("server.ior"))
-{
-}
-
-
 
 int
 ServerApp::run (int argc, ACE_TCHAR* argv[])
@@ -41,7 +35,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (obj.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 "(%P|%t) Failed to resolve initial ref for 'RootPOA'.\n"));
+                  ACE_TEXT ("(%P|%t) Failed to resolve initial ref for 'RootPOA'.\n")));
       throw TestException ();
     }
 
@@ -51,7 +45,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (root_poa.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 "(%P|%t) Failed to narrow obj ref to POA interface.\n"));
+                  ACE_TEXT ("(%P|%t) Failed to narrow obj ref to POA interface.\n")));
       throw TestException ();
     }
 
@@ -70,8 +64,8 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   if (CORBA::is_nil (child_poa.in ()))
     {
-      ACE_ERROR((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
-                 "Failed to create the child POA.\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) ERROR [ServerApp::run()]: ")
+                  ACE_TEXT ("Failed to create the child POA.\n")));
       throw TestException ();
     }
 
@@ -82,15 +76,15 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy = new TAO::CSD::TP_Strategy ();
 
   // Tell the strategy to apply itself to the child poa.
-  if (csd_tp_strategy->apply_to(child_poa.in()) == false)
+  if (!csd_tp_strategy->apply_to (child_poa.in ()))
     {
-      ACE_ERROR((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
-                 "Failed to apply custom dispatching strategy to child poa.\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) ERROR [ServerApp::run()]: ")
+                  ACE_TEXT ("Failed to apply custom dispatching strategy to child POA.\n")));
       throw TestException ();
     }
 
   // Create the Foo_i object.
-  Foo_i foo_i (this->num_clients_);
+  Foo_i foo_i (this->options_.num_clients);
 
   // Create tie object with the Foo_i object.
   POA_Foo_tie<Foo_i> foo_tie_i (foo_i, child_poa.in ());
@@ -101,7 +95,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   if (CORBA::is_nil (foo.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                 "(%P|%t) Failed to activate servant foo_tie_i.\n"));
+                  ACE_TEXT ("(%P|%t) Failed to activate servant foo_tie_i.\n")));
       throw TestException ();
     }
 
@@ -111,52 +105,53 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   // Write the stringified object reference to the ior file.
   {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-      ACE_OS::fopen(this->ior_filename_.c_str(), "w"), &ACE_OS::fclose);
-
+    std::unique_ptr<FILE, int (*) (FILE *)> const ior_file (
+      ACE_OS::fopen (this->options_.ior_filename.c_str (), "w"), ACE_OS::fclose);
     if (!ior_file)
       {
-        ACE_ERROR ((LM_ERROR, "(%P|%t) Cannot open output file for writing IOR: %s", this->ior_filename_.c_str()));
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("(%P|%t) Cannot open output file for writing IOR: %s"),
+                    this->options_.ior_filename.c_str ()));
         throw TestException ();
       }
 
-    ACE_OS::fprintf(ior_file.get (), "%s", ior.in ());
+    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
   }
 
   // Activate the POA Manager
   poa_manager->activate ();
 
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) ServerApp is ready.  Running the ORB event loop.\n"));
+              ACE_TEXT ("(%P|%t) ServerApp is ready.  Running the ORB event loop.\n")));
 
   // Run the ORB event loop.
   orb->run ();
 
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) ServerApp ORB has stopped running. "
-             "Stop the CSD strategy.\n"));
+              ACE_TEXT ("(%P|%t) ServerApp ORB has stopped running. ")
+              ACE_TEXT ("Stop the CSD strategy.\n")));
 
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) ServerApp is waiting for OrbShutdownTask.\n"));
+              ACE_TEXT ("(%P|%t) ServerApp is waiting for OrbShutdownTask.\n")));
   TheOrbShutdownTask::instance ()->wait ();
 
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) ServerApp is destroying the Root POA.\n"));
+              ACE_TEXT ("(%P|%t) ServerApp is destroying the Root POA.\n")));
 
   // Sleep for 2 second to let the done() two-way call complete
   // before cleanup.
   ACE_OS::sleep (2);
 
   // Tear-down the root poa and orb.
-  root_poa->destroy(1, 1);
+  root_poa->destroy (true, true);
 
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) ServerApp is destroying the ORB.\n"));
+              ACE_TEXT ("(%P|%t) ServerApp is destroying the ORB.\n")));
 
   orb->destroy ();
 
   ACE_DEBUG ((LM_DEBUG,
-             "(%P|%t) ServerApp has completed running successfully.\n"));
+              ACE_TEXT ("(%P|%t) ServerApp has completed running successfully.\n")));
 
   return 0;
 }
@@ -175,7 +170,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'o':
-          this->ior_filename_ = get_opts.opt_arg();
+          this->options_.ior_filename = get_opts.opt_arg ();
           break;
 
         case 'n':
@@ -187,7 +182,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
                 return -1;
               }
 
-            this->num_clients_ = tmp;
+            this->options_.num_clients = static_cast<unsigned> (tmp);
           }
           break;
 
@@ -205,14 +200,14 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
-             "Usage:  %s [options]\n\n"
-             "OPTIONS:\n\n"
-             "\t[-o <ior_filename>]\n"
-             "\t[-n <num_clients>]\n"
-             "\t[-?]\n\n",
-             this->exe_name_.c_str ()));
+              ACE_TEXT ("Usage:  %s [options]\n\n")
+              ACE_TEXT ("OPTIONS:\n\n")
+              ACE_TEXT ("\t[-o <ior_filename>]\n")
+              ACE_TEXT ("\t[-n <num_clients>]\n")
+              ACE_TEXT ("\t[-?]\n\n"),
+              this->exe_name_.c_str ()));
 }
 

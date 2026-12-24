@@ -71,7 +71,7 @@ ACE::HTBP::Session::Session ()
   ACE::HTBP::ID_Requestor req;
   ACE_TCHAR * htid = req.get_HTID();
   std::unique_ptr<ACE_TCHAR[]> const guard (htid);
-  session_id_.local_ = ACE_TEXT_ALWAYS_CHAR(htid);
+  session_id_.local_.set_htid (ACE_TEXT_ALWAYS_CHAR (htid));
   session_id_.id_ = ACE::HTBP::Session::next_session_id();
   ACE_NEW (inbound_, ACE::HTBP::Channel (this));
   ACE_NEW (outbound_, ACE::HTBP::Channel (this));
@@ -117,21 +117,6 @@ ACE::HTBP::Session::Session (ACE::HTBP::Session_Id_t const& id, ACE_INET_Addr *p
   ACE_NEW (outbound_, ACE::HTBP::Channel (this));
 }
 
-ACE::HTBP::Session::Session (const ACE::HTBP::Session &other)
-{
-  this->operator=(other);
-}
-
-ACE::HTBP::Session&
-ACE::HTBP::Session::operator= (const ACE::HTBP::Session &)
-{
-  // @TODO: figure out why the assignment operator is here if it is
-  // unimplemented? Previously there was an ACE_ASSERT(this == 0)
-  // so apparently something bad had been happening long ago, but I
-  // have no idea what.
-  return *this;
-}
-
 ACE::HTBP::Session::~Session ()
 {
   if (destroy_proxy_addr_)
@@ -167,10 +152,10 @@ ACE::HTBP::Session::outbound () const
   }
   if (this->outbound_ == nullptr)
   {
-    return 0;
+    return nullptr;
   }
-  ACE::HTBP::Channel::State s =this->outbound_->state();
-  return s == ACE::HTBP::Channel::Init || s == ACE::HTBP::Channel::Ready ? this->outbound_ : nullptr;
+  ACE::HTBP::Channel::State const state = this->outbound_->state ();
+  return state == ACE::HTBP::Channel::Init || state == ACE::HTBP::Channel::Ready ? this->outbound_ : nullptr;
 }
 
 void
@@ -192,9 +177,9 @@ ACE::HTBP::Session::reconnect_i (ACE::HTBP::Channel *s) const
 #if !defined (ACE_LACKS_TCP_NODELAY)
       int no_delay = 1;
       int const result = s->ace_stream().set_option (ACE_IPPROTO_TCP,
-                                                     TCP_NODELAY,
-                                                     (void *) &no_delay,
-                                                     sizeof (no_delay));
+                                               TCP_NODELAY,
+                                               (void *) &no_delay,
+                                               sizeof (no_delay));
       if (result == -1)
       {
         ACE_DEBUG ((LM_DEBUG, "HTBP::Session::reconnect_i, %p\n", "set_option" ));
@@ -257,7 +242,7 @@ ACE::HTBP::Session::enqueue (ACE_Message_Block *msg)
 int
 ACE::HTBP::Session::flush_outbound_queue ()
 {
-  int result = 0;
+  int result {};
   if (this->outbound_queue_.message_count() > 0)
     {
       ACE_Message_Block *msg {};

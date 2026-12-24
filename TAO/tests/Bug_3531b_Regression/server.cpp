@@ -14,8 +14,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
-int nthreads = 4;
-bool debug = false;
+static bool debug {};
 
 // TEST_ASSERT is exactly the same as ACE_ASSERT except it is active
 // for both debug and *release* builds.
@@ -32,7 +31,7 @@ bool debug = false;
 
 class Worker;
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("d"));
@@ -61,9 +60,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Command: public ACE_Message_Block
 {
 public:
-  virtual int execute (Worker *) = 0;
-};
+  Command () = default;
 
+  virtual int execute (Worker *) = 0;
+
+  Command (Command const &) = delete;
+  Command (Command &&) = delete;
+  Command &operator= (Command const &) = delete;
+  Command &operator= (Command &&) = delete;
+};
 
 //////////////////////////////////////////////////////////////////////
 // NOTE: Do *NOT* put the same msg into the msg queue more than once.
@@ -91,7 +96,7 @@ private:
   bool shutdown_;
 };
 
-ACE_TSS<Worker> *workers_p = nullptr;
+static ACE_TSS<Worker> *workers_p {};
 #define workers (*workers_p)
 
 int Worker::svc ()
@@ -101,7 +106,7 @@ int Worker::svc ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Worker thread starting up.\n")));
   }
   // Register this worker
-  workers.ts_object (const_cast<Worker*> (this));
+  workers.ts_object (this);
   int retval {};
   while (!shutdown_ && retval != -1)
     {
@@ -123,6 +128,7 @@ int Worker::close (u_long)
 
 int Worker::put (ACE_Message_Block * mblk, ACE_Time_Value * tv)
 {
+  // On success the queue owns mblk; process_cmd releases each command after execution.
   return this->putq (mblk, tv);
 }
 
@@ -209,9 +215,6 @@ public:
 class Test_Resource_Factory: public TAO_Default_Resource_Factory
 {
 public:
-  Test_Resource_Factory ()
-  {}
-
   ACE_Reactor_Impl *allocate_reactor_impl () const override
   {
     ACE_Reactor_Impl *impl {};
@@ -225,8 +228,6 @@ public:
                     nullptr);
     return impl;
   }
-
-private:
 };
 
 // force export flag otherwise Windows will complain
@@ -242,15 +243,11 @@ ACE_STATIC_SVC_DEFINE (Test_Resource_Factory,
                        0)
 ACE_STATIC_SVC_REQUIRE (Test_Resource_Factory);
 
-int load_test_resources =
-ACE_Service_Config::process_directive (ace_svc_desc_Test_Resource_Factory);
+int const load_test_resources = ACE_Service_Config::process_directive (ace_svc_desc_Test_Resource_Factory);
 
 class Test_LF_Event: public TAO_LF_Event
 {
 public:
-  Test_LF_Event()
-  {}
-
   void complete_event (TAO_Leader_Follower &lf)
   {
     if (debug)
@@ -291,9 +288,7 @@ protected:
 class Test_Transport : public TAO_Transport
 {
 public:
-  Test_Transport (CORBA::ULong tag,
-                  TAO_ORB_Core *orb_core)
-    : TAO_Transport (tag, orb_core)
+  Test_Transport (CORBA::ULong const tag, TAO_ORB_Core *const orb_core) : TAO_Transport (tag, orb_core)
   {}
 
   int send_message (TAO_OutputCDR &,
@@ -363,7 +358,7 @@ public:
 class TSS_Assert: public Command
 {
 public:
-  TSS_Assert (TAO_ORB_Core *orb_core, int elt_count, int clt_count, bool leader_available)
+  TSS_Assert (TAO_ORB_Core *orb_core, int const elt_count, int const clt_count, bool const leader_available)
     : orb_core_ (orb_core),
       elt_count_ (elt_count),
       clt_count_ (clt_count),
@@ -384,7 +379,7 @@ public:
     return 0;
   }
 private:
-  TAO_ORB_Core*        orb_core_;
+  TAO_ORB_Core *const orb_core_;
   int const elt_count_;
   int const clt_count_;
   bool const leader_available_;
@@ -492,7 +487,7 @@ private:
 class Set_Upcall_Thread: public Command
 {
 public:
-  Set_Upcall_Thread (TAO_Leader_Follower& lf)
+  explicit Set_Upcall_Thread (TAO_Leader_Follower &lf)
     : lf_ (lf)
   {}
 
@@ -524,7 +519,7 @@ void synch_with_worker (Worker &worker)
 }
 
 // 1 - Simple event loop thread test
-void Test_1 (TAO_ORB_Core* orb_core)
+void Test_1 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -535,18 +530,18 @@ void Test_1 (TAO_ORB_Core* orb_core)
 
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                             lf_strategy,
-                                             0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                        lf_strategy,
+                                                        nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  elt.reset (0);
+  elt.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 }
 
 // 2 - Nested event loop threads - no set_upcall_thread call
-void Test_2 (TAO_ORB_Core* orb_core)
+void Test_2 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -556,25 +551,25 @@ void Test_2 (TAO_ORB_Core* orb_core)
 
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt1 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt1 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                       lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt2 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt2 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                       lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 2, 0, true);
 
-  elt2.reset (0);
+  elt2.reset ();
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  elt1.reset (0);
+  elt1.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 }
 
 // 3 - Nested event loop threads - with set_upcall_thread call
-void Test_3 (TAO_ORB_Core* orb_core)
+void Test_3 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -584,28 +579,28 @@ void Test_3 (TAO_ORB_Core* orb_core)
 
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt1 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt1 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                        lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
   leader_follower.set_upcall_thread ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper>
-    elt2 (new TAO_LF_Event_Loop_Thread_Helper(leader_follower,
-                                              lf_strategy, 0));
+  std::unique_ptr<TAO_LF_Event_Loop_Thread_Helper> elt2 {
+    std::make_unique<TAO_LF_Event_Loop_Thread_Helper> (leader_follower,
+                                                        lf_strategy, nullptr)};
   TSS_ASSERT (tss, leader_follower, 1, 0, true);
 
-  elt2.reset (0);
+  elt2.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 
-  elt1.reset (0);
+  elt1.reset ();
   TSS_ASSERT (tss, leader_follower, 0, 0, false);
 }
 
 // 4 - client leader thread
-void Test_4 (TAO_ORB_Core* orb_core)
+void Test_4 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -644,7 +639,7 @@ void Test_4 (TAO_ORB_Core* orb_core)
 }
 
 // 5 - nested client leader thread
-void Test_5 (TAO_ORB_Core* orb_core)
+void Test_5 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -705,7 +700,7 @@ void Test_5 (TAO_ORB_Core* orb_core)
 }
 
 // 6 - nested client leader thread with set_upcall_thread
-void Test_6 (TAO_ORB_Core* orb_core)
+void Test_6 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -770,7 +765,7 @@ void Test_6 (TAO_ORB_Core* orb_core)
 }
 
 // 7 - 2 client leader threads with set_upcall_thread
-void Test_7 (TAO_ORB_Core* orb_core)
+void Test_7 (TAO_ORB_Core *const orb_core)
 {
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("==========\n")));
@@ -838,7 +833,7 @@ void Test_7 (TAO_ORB_Core* orb_core)
 }
 
 // 8 - client becomes leader when event loop thread dispatched
-void Test_8 (TAO_ORB_Core* orb_core)
+void Test_8 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -903,7 +898,7 @@ void Test_8 (TAO_ORB_Core* orb_core)
 }
 
 // 9 - client leader thread then event loop thread
-void Test_9 (TAO_ORB_Core* orb_core)
+void Test_9 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -984,7 +979,7 @@ void Test_9 (TAO_ORB_Core* orb_core)
 }
 
 // 10 - ET1437460 (second problem)
-void Test_10 (TAO_ORB_Core* orb_core )
+void Test_10 (TAO_ORB_Core *const orb_core)
 {
   TAO_LF_Strategy &lf_strategy = orb_core->lf_strategy ();
   TAO_Leader_Follower &leader_follower = orb_core->leader_follower ();
@@ -1083,7 +1078,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
       if (parse_args (argc, argv) != 0)
       {
         return 1;

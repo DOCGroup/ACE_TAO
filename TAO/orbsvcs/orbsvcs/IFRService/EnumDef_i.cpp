@@ -36,19 +36,15 @@ CORBA::TypeCode_ptr
 TAO_EnumDef_i::type_i ()
 {
   ACE_TString id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "id",
-                                            id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("id"), id);
 
   ACE_TString name;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "name",
-                                            name);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), name);
 
   CORBA::EnumMemberSeq_var members = this->members_i ();
 
-  return this->repo_->tc_factory ()->create_enum_tc (id.c_str (),
-                                                     name.c_str (),
+  return this->repo_->tc_factory ()->create_enum_tc (ACE_TEXT_ALWAYS_CHAR (id.c_str ()),
+                                                     ACE_TEXT_ALWAYS_CHAR (name.c_str ()),
                                                      members.in ());
 }
 
@@ -65,33 +61,27 @@ TAO_EnumDef_i::members ()
 CORBA::EnumMemberSeq *
 TAO_EnumDef_i::members_i ()
 {
-  u_int count = 0;
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             "count",
-                                             count);
+  u_int count {};
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("count"), count);
 
   CORBA::EnumMemberSeq *retval {};
-  ACE_NEW_THROW_EX (retval,
-                    CORBA::EnumMemberSeq (count),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (retval, CORBA::EnumMemberSeq (count), CORBA::NO_MEMORY ());
 
   retval->length (count);
 
   for (u_int i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
-      char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
+      ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (this->section_key_,
                                             stringified,
                                             false,
                                             member_key);
 
       ACE_TString member_name;
-      this->repo_->config ()->get_string_value (member_key,
-                                                "name",
-                                                member_name);
+      this->repo_->config ()->get_string_value (member_key, ACE_TEXT ("name"), member_name);
 
-      (*retval)[i] = member_name.c_str ();
+      (*retval)[i] = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (member_name.c_str ()));
     }
 
   return retval;
@@ -110,28 +100,19 @@ TAO_EnumDef_i::members (CORBA::EnumMemberSeq const &members)
 void
 TAO_EnumDef_i::members_i (CORBA::EnumMemberSeq const &members)
 {
-  this->repo_->config ()->remove_section (this->section_key_,
-                                          "members",
-                                          1);
+  this->repo_->config ()->remove_section (this->section_key_, ACE_TEXT ("members"), true);
 
   CORBA::ULong count = members.length ();
-  this->repo_->config ()->set_integer_value (this->section_key_,
-                                             "count",
-                                             count);
+  this->repo_->config ()->set_integer_value (this->section_key_, ACE_TEXT ("count"), count);
 
  for (CORBA::ULong i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
-      char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->open_section (this->section_key_,
-                                            stringified,
-                                            true,
-                                            member_key);
+      ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
+      this->repo_->config ()->open_section (this->section_key_, stringified, true, member_key);
 
-      ACE_TString member_name (members[i]);
-      this->repo_->config ()->set_string_value (member_key,
-                                                "name",
-                                                member_name);
+      ACE_TString member_name (ACE_TEXT_CHAR_TO_TCHAR (members[i]));
+      this->repo_->config ()->set_string_value (member_key, ACE_TEXT ("name"), member_name);
     }
 }
 

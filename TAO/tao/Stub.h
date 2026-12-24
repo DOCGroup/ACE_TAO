@@ -18,6 +18,7 @@
 #include "tao/MProfile.h"
 #include "tao/ORB_Core_Auto_Ptr.h"
 #include <atomic>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -192,8 +193,7 @@ public:
    * Updates the profile in use to be the first profile of
    * the newly set forward target.
    */
-  void add_forward_profiles (TAO_MProfile const &mprofiles,
-                             const CORBA::Boolean permanent_forward = false);
+  void add_forward_profiles (TAO_MProfile const &mprofiles, CORBA::Boolean permanent_forward = false);
 
   /**
    * THREAD SAFE
@@ -259,7 +259,7 @@ public:
    * This flag indicates whether the stub code should make use of the
    * collocation opportunities that are available to the ORB.
    */
-  CORBA::Boolean optimize_collocation_objects () const;
+  bool optimize_collocation_objects () const;
 
   /// Needed to avoid copying forward_profiles for thread safety
   CORBA::Boolean marshal (TAO_OutputCDR&);
@@ -299,7 +299,7 @@ private:
   TAO_Profile *next_forward_profile ();
 
   /// THREAD-SAFE Create the IOR info
-  int get_profile_ior_info (TAO_MProfile &profile, IOP::IOR *&ior_info);
+  void get_profile_ior_info (TAO_MProfile &profile, std::unique_ptr<IOP::IOR> &ior_info);
 
 protected:
   /// Automatically manage the ORB_Core reference count
@@ -373,7 +373,7 @@ protected:
 
   /// The policy overrides in this object, if nil then use the default
   /// policies.
-  TAO_Policy_Set *policies_;
+  std::unique_ptr<TAO_Policy_Set> policies_;
 
   /**
    * The ior info. This is needed for GIOP 1.2, as the clients could
@@ -383,10 +383,10 @@ protected:
    * when they receive an exception. This info is for the base
    * profiles that this class stores
    */
-  IOP::IOR *ior_info_;
+  std::unique_ptr<IOP::IOR> ior_info_;
 
   /// Forwarded IOR info
-  IOP::IOR *forwarded_ior_info_;
+  std::unique_ptr<IOP::IOR> forwarded_ior_info_;
 
   /// TRUE if we want to take advantage of collocation optimization in
   /// this ORB.
@@ -395,7 +395,7 @@ protected:
    * reason for caching this helps our generated code, notably the
    * stubs to be decoupled from ORB_Core. Please do not move it away.
    */
-  CORBA::Boolean const collocation_opt_;
+  bool const collocation_opt_;
 
   /// True if forwarding request upon some specific exceptions
   /// (e.g. OBJECT_NOT_EXIST) already happened.
@@ -407,7 +407,13 @@ protected:
  */
 struct TAO_Export TAO_Stub_Decr_Refcnt
 {
-  void operator()(TAO_Stub* stub) const { if (stub) stub->_decr_refcnt(); }
+  void operator()(TAO_Stub* stub) const
+  {
+    if (stub)
+      {
+        stub->_decr_refcnt ();
+      }
+  }
 };
 
 /**

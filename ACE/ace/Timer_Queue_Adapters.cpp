@@ -145,7 +145,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::handle_signal (int signum, siginfo_t *,
 
         // @@ This code should also become smarter to avoid
         // unnecessary calls to ualarm().
-        if (this->timer_queue_.is_empty () == 0)
+        if (!this->timer_queue_.is_empty ())
           {
             return this->schedule_ualarm ();
           }
@@ -168,29 +168,32 @@ template<class TQ, class TYPE>
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager *tm, TQ *timer_queue)
   : ACE_Task_Base (tm),
     timer_queue_ (timer_queue),
-    delete_timer_queue_(false),
+    owned_timer_queue_ (),
     condition_ (mutex_, cond_attr_),
     active_ (true), // Assume that we start in active mode.
     thr_id_ (ACE_OS::NULL_thread)
 {
-  if (timer_queue_ == 0)
+  if (this->timer_queue_ == nullptr)
     {
-      ACE_NEW (this->timer_queue_,
-               TQ);
-      this->delete_timer_queue_ = true;
+      TQ *timer_queue {};
+      ACE_NEW (timer_queue, TQ);
+      this->owned_timer_queue_.reset (timer_queue);
+      this->timer_queue_ = this->owned_timer_queue_.get ();
     }
 }
 
 template<class TQ, class TYPE>
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::~ACE_Thread_Timer_Queue_Adapter ()
 {
-  if (this->delete_timer_queue_)
+  this->deactivate ();
+  this->wait ();
+
+  if (this->owned_timer_queue_)
     {
-      delete this->timer_queue_;
+      this->owned_timer_queue_.reset ();
       this->timer_queue_ = nullptr;
-      this->delete_timer_queue_ = false;
     }
-  else if (this->timer_queue_)
+  else if (this->timer_queue_ != nullptr)
     {
       this->timer_queue_->close ();
       this->timer_queue_ = nullptr;
@@ -210,7 +213,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::schedule
      ACE_Time_Value const &future_time,
      ACE_Time_Value const &interval)
 {
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
 
   long const result = this->timer_queue_->schedule (handler, act, future_time, interval);
   this->condition_.signal ();
@@ -221,7 +224,7 @@ template<class TQ, class TYPE> int
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::cancel (long timer_id,
                                             void const **act)
 {
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
 
   int const result = this->timer_queue_->cancel (timer_id, act);
   condition_.signal ();
@@ -231,7 +234,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::cancel (long timer_id,
 template<class TQ, class TYPE> void
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::deactivate ()
 {
-  ACE_GUARD (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_);
+  ACE_GUARD_CONST (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_);
 
   this->active_ = false;
   this->condition_.signal ();
@@ -240,7 +243,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::deactivate ()
 template<class TQ, class TYPE> int
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::svc ()
 {
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
 
   this->thr_id_ = ACE_Thread::self ();
 
@@ -295,8 +298,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::svc ()
       // itself.
       {
         ACE_Reverse_Lock<ACE_SYNCH_RECURSIVE_MUTEX> rel (this->mutex_);
-        ACE_GUARD_RETURN (ACE_Reverse_Lock<ACE_SYNCH_RECURSIVE_MUTEX>,
-                          rmon, rel, -1);
+        ACE_GUARD_RETURN_CONST (ACE_Reverse_Lock<ACE_SYNCH_RECURSIVE_MUTEX>, rmon, rel, -1);
         this->timer_queue_->expire ();
       }
     }
@@ -344,7 +346,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::enqueue_command (ACE_Command_Base *cmd
                                                      COMMAND_ENQUEUE_POSITION pos)
 {
   // Serialize access to the command queue.
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->command_mutex_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->command_mutex_, -1);
 
   if (pos == ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::TAIL)
     {
@@ -363,16 +365,18 @@ template<class TQ, class TYPE> int
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::dispatch_commands ()
 {
   // Serialize access to the command queue.
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->command_mutex_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->command_mutex_, -1);
 
   // loop through the enqueued commands
   ACE_Command_Base *cmd {};
   while (command_queue_.dequeue_head (cmd) == 0)
-    if (cmd)
-      {
-        cmd->execute ();
-        delete cmd;
-      }
+    {
+      std::unique_ptr<ACE_Command_Base> command (cmd);
+      if (command)
+        {
+          command->execute ();
+        }
+    }
 
   return 0;
 }

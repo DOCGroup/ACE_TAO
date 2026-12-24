@@ -7,6 +7,11 @@
 class ACE_Svc_Export Context_Test : public Benchmark_Performance
 {
 public:
+  Context_Test () = default;
+  Context_Test (Context_Test const &) = delete;
+  Context_Test (Context_Test &&) = delete;
+  Context_Test &operator= (Context_Test const &) = delete;
+  Context_Test &operator= (Context_Test &&) = delete;
   int svc () override;
 };
 

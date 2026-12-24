@@ -68,7 +68,7 @@ Broadcaster_i::remove (Receiver_ptr receiver)
       // are the same.  NOTE: this call might not behave well on other
       // ORBs since <_is_equivalent> isn't guaranteed to differentiate
       // object references.
-      if ((*iter).receiver_.in ()->_is_equivalent (receiver) == 1)
+      if ((*iter).receiver_.in ()->_is_equivalent (receiver))
         {
           receiver_data_to_remove = *iter;
           break;
@@ -108,7 +108,7 @@ Broadcaster_i::say (Receiver_ptr receiver,
            // _ptr objects are the same.  NOTE: this call might not
            // behave well on other ORBs since <_is_equivalent> isn't
            // guaranteed to differentiate object references.
-          if ((*iter).receiver_.in ()->_is_equivalent (receiver) == 1)
+          if ((*iter).receiver_.in ()->_is_equivalent (receiver))
           {
             sender_nickname = (*iter).nickname_;
           }

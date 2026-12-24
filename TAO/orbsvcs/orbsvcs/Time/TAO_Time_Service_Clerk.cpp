@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Time/TAO_Time_Service_Clerk.h"
 #include "orbsvcs/Time/TAO_TIO.h"
 #include "orbsvcs/Time/TAO_UTO.h"
@@ -26,17 +25,12 @@ TAO_Time_Service_Clerk::TAO_Time_Service_Clerk (int timer_value,
        ACE_Time_Value (timer_value, timer_value_usecs)) == -1)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "schedule_timer ()"));
+                      "%p\n",
+                      ACE_TEXT ("schedule_timer ()")));
     }
 }
 
-TAO_Time_Service_Clerk::~TAO_Time_Service_Clerk ()
-= default;
-
-// This method returns the global time and an estimate of inaccuracy
-// in a UTO.
-
+/// Returns the global time and an estimate of inaccuracy in a UTO.
 CosTime::UTO_ptr
 TAO_Time_Service_Clerk::universal_time ()
 {
@@ -47,6 +41,7 @@ TAO_Time_Service_Clerk::universal_time ()
                              this->inaccuracy (),
                              this->time_displacement_factor ()),
                     CORBA::NO_MEMORY ());
+  PortableServer::ServantBase_var xfer = uto;
   // Return the global time as a UTO.
 
   return uto->_this ();
@@ -73,6 +68,7 @@ TAO_Time_Service_Clerk::new_universal_time (TimeBase::TimeT time,
                              inaccuracy,
                              tdf),
                     CORBA::NO_MEMORY ());
+  PortableServer::ServantBase_var xfer = uto;
 
   return uto->_this ();
 }
@@ -95,6 +91,7 @@ TAO_Time_Service_Clerk::uto_from_utc (TimeBase::UtcT const & utc)
                              inaccuracy,
                              utc.tdf),
                     CORBA::NO_MEMORY ());
+  PortableServer::ServantBase_var xfer = uto;
   return uto->_this ();
 }
 
@@ -109,27 +106,28 @@ TAO_Time_Service_Clerk::new_interval (TimeBase::TimeT lower,
                     TAO_TIO (lower,
                              upper),
                     CORBA::NO_MEMORY ());
+  PortableServer::ServantBase_var xfer = tio;
   return tio->_this ();
 }
 
 CORBA::ULongLong
-TAO_Time_Service_Clerk::get_time ()
+TAO_Time_Service_Clerk::get_time () const
 {
   // Globally sync. time is the latest global time plus the time
   // elapsed since last updation was done.
 
   ACE_Time_Value const timeofday = ACE_OS::gettimeofday ();
 
-  return (CORBA::ULongLong) (static_cast<CORBA::ULongLong> (timeofday.sec ()) *
-                             static_cast<ACE_UINT32> (10000000) +
-                             static_cast<CORBA::ULongLong> (timeofday.usec () * 10))
+  return static_cast<CORBA::ULongLong> (timeofday.sec ()) *
+         static_cast<ACE_UINT32> (10000000) +
+         static_cast<CORBA::ULongLong> (timeofday.usec () * 10)
     - this->update_timestamp_
     + this->time_;
 }
 
 /// Returns the time displacement factor in minutes from GMT.
 CORBA::Short
-TAO_Time_Service_Clerk::time_displacement_factor ()
+TAO_Time_Service_Clerk::time_displacement_factor () const
 {
   return time_displacement_factor_;
 }
@@ -143,7 +141,7 @@ TAO_Time_Service_Clerk::time_displacement_factor (CORBA::Short tdf)
 
 /// Returns the time inaccuracy.
 TimeBase::InaccuracyT
-TAO_Time_Service_Clerk::inaccuracy ()
+TAO_Time_Service_Clerk::inaccuracy () const
 {
   return this->inaccuracy_;
 }

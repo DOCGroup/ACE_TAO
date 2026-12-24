@@ -14,16 +14,14 @@
 #include "Priority_Mapping.h"
 
 TAO_Notify_Tests_Periodic_Supplier::TAO_Notify_Tests_Periodic_Supplier ()
-  : barrier_ (0),
-    priority_ (0),
+  : priority_ (0),
     period_ (0),
     total_deadlines_missed_ (0),
     run_time_ (0),
     exec_time_ (0),
     phase_ (0),
     iter_ (0),
-    load_ (0),
-    client_ (0)
+    load_ (0)
 {
 }
 
@@ -48,13 +46,15 @@ TAO_Notify_Tests_Periodic_Supplier::init_state (ACE_Arg_Shifter& arg_shifter)
 
   while (arg_shifter.is_anything_left ())
     {
-      if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-EventType"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-EventType"));
+      if (current_arg != nullptr)
         {
           this->event_.type ("*", ACE_TEXT_ALWAYS_CHAR(current_arg)) ;
           zeroth_event.type ("*", ACE_TEXT_ALWAYS_CHAR(current_arg)) ;
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-FilterLongData")) == 0) // -FilterLongData name value
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-FilterLongData")) == 0) // -FilterLongData name value
         {
           arg_shifter.consume_arg ();
 
@@ -70,8 +70,10 @@ TAO_Notify_Tests_Periodic_Supplier::init_state (ACE_Arg_Shifter& arg_shifter)
           buffer <<= (CORBA::Long) value;
 
           this->event_.filter (name.c_str (), buffer);
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Priority"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Priority"));
+      if (current_arg != nullptr)
         {
           priority_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
@@ -79,23 +81,31 @@ TAO_Notify_Tests_Periodic_Supplier::init_state (ACE_Arg_Shifter& arg_shifter)
           CORBA::Any buffer;
           buffer <<= (CORBA::Short) this->priority_;
           this->event_.qos (CosNotification::Priority, buffer);
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Period"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Period"));
+      if (current_arg != nullptr)
         {
           period_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ExecTime"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ExecTime"));
+      if (current_arg != nullptr)
         {
           exec_time_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Phase"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Phase"));
+      if (current_arg != nullptr)
         {
           phase_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Iter"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Iter"));
+      if (current_arg != nullptr)
         {
           iter_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
@@ -104,13 +114,17 @@ TAO_Notify_Tests_Periodic_Supplier::init_state (ACE_Arg_Shifter& arg_shifter)
           {
             return -1;
           }
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Load"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Load"));
+      if (current_arg != nullptr)
         {
           load_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-RunTime")))) // in seconds
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-RunTime"));
+      if (current_arg != nullptr) // in seconds
         {
           run_time_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
@@ -274,6 +288,7 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
           /* Start -- "Immediate run if last call missed deadline" */
           if (missed > 0)
             {
+              // if we missed
               continue;
             }
 
@@ -290,7 +305,7 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
 
           if (TAO_debug_level > 0)
           {
-            ACE_DEBUG ((LM_DEBUG, "(%t) sleep time = %d uSec, missed %d deadlines\n", sleep_time, missed));
+            ACE_DEBUG ((LM_DEBUG, "(%t) sleep time = %Ld uSec, missed %Ld deadlines\n", sleep_time, missed));
           }
 
           ACE_Time_Value t_sleep (0, sleep_time);
@@ -345,7 +360,7 @@ TAO_Notify_Tests_Periodic_Supplier::svc ()
 }
 
 void
-TAO_Notify_Tests_Periodic_Supplier::dump_stats (ACE_TCHAR* msg, int dump_samples)
+TAO_Notify_Tests_Periodic_Supplier::dump_stats (ACE_TCHAR const *msg, bool dump_samples)
 {
   ACE_TCHAR buf[BUFSIZ];
   ACE_OS::sprintf (buf, ACE_TEXT("%s.dat"), this->name_.c_str ());

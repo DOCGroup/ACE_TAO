@@ -40,11 +40,6 @@ Distributer_Receiver_StreamEndPoint::get_callback (char const *,
   return 0;
 }
 
-Distributer_Receiver_Callback::Distributer_Receiver_Callback ()
-  : frame_count_ (1)
-{
-}
-
 int
 Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                               TAO_AV_frame_info *,
@@ -109,20 +104,6 @@ TAO_AV_Protocol_Object *
 Distributer::sender_protocol_object ()
 {
   return this->sender_protocol_object_;
-}
-
-Distributer::Distributer ()
-  : distributer_receiver_mmdevice_ (0),
-    distributer_sender_mmdevice_ (0),
-    sender_protocol_object_ (0),
-    receiver_streamctrl_ (0),
-    protocol_ ("UDP"),
-    done_ (0)
-{
-}
-
-Distributer::~Distributer ()
-{
 }
 
 void
@@ -229,11 +210,18 @@ Distributer::init (int /*argc*/,
     this->receiver_streamctrl_;
 
   // Bind/Connect the distributer and receiver MMDevices.
-  result =
+  CORBA::Boolean const bind_result =
     this->receiver_streamctrl_->bind_devs (distributer_sender_mmdevice.in (),
                                            this->receiver_mmdevice_.in (),
                                            the_qos.inout (),
                                            flow_spec);
+
+  if (!bind_result)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Streamctrl::bind_devs failed\n"),
+                        -1);
+    }
 
   // Create the forward flow specification to describe the flow.
   TAO_Forward_FlowSpec_Entry sender_entry ("Data_Sender",
@@ -278,14 +266,14 @@ Distributer::receiver_streamctrl ()
   return this->receiver_streamctrl_;
 }
 
-int
+bool
 Distributer::done () const
 {
   return this->done_;
 }
 
 void
-Distributer::done (int done)
+Distributer::done (bool done)
 {
   this->done_ = done;
 }

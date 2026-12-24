@@ -1,10 +1,12 @@
 #include "ace/Configuration_Import_Export.h"
-#include <memory>
 #include "ace/OS_Errno.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_string.h"
+#include "ace/Malloc_Base.h"
 #include <cstring>
+#include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -28,15 +30,15 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
       errno = EINVAL;
       return -1;
     }
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> input_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("r")), &ACE_OS::fclose);
-  if (!input_file)
+  std::unique_ptr<FILE, int (*) (FILE *)> in {
+    ACE_OS::fopen (filename, ACE_TEXT ("r")), ACE_OS::fclose};
+  if (!in)
   {
     return -1;
   }
 
   u_int buffer_size = 4096;
-  u_int read_pos = 0;
+  u_int read_pos {};
   ACE_TCHAR *buffer {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_NORETURN (buffer, static_cast<ACE_TCHAR*> (ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * buffer_size)));
@@ -46,15 +48,15 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
   if (!buffer)
     {
       ACE_Errno_Guard guard (errno);
-      // Close before the guard restores the allocation error.
-      input_file.reset ();
+      in.reset ();
       return -1;
     }
+  std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> buffer_owner {buffer};
   ACE_Configuration_Section_Key section;
-  ACE_TCHAR *end {};
 
-  while (ACE_OS::fgets (buffer+read_pos, buffer_size - read_pos, input_file.get ()))
+  while (ACE_OS::fgets (buffer+read_pos, buffer_size - read_pos, in.get ()))
     {
+      ACE_TCHAR *end {};
       // Check if we got all the line.
       end = ACE_OS::strrchr (buffer + read_pos,
                              ACE_TEXT ('\n')); // look for end of line
@@ -70,26 +72,19 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           if (!temp_buffer)
             {
               ACE_Errno_Guard guard (errno);
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free(buffer);
-#else
-              delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
-              // Close before the guard restores the allocation error.
-              input_file.reset ();
+              buffer_owner.reset ();
+              in.reset ();
               return -1;
             }
 
+          std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> temp_buffer_owner {temp_buffer};
+
           // copy the beginnning of the line
-          std::memcpy (temp_buffer, buffer, buffer_size);
+          std::memcpy (temp_buffer, buffer, buffer_size * sizeof (ACE_TCHAR));
           read_pos = buffer_size - 1;
           buffer_size *= 2;
-#if defined (ACE_HAS_ALLOC_HOOKS)
-          ACE_Allocator::instance()->free(buffer);
-#else
-          delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
-          buffer = temp_buffer;
+          buffer_owner.swap (temp_buffer_owner);
+          buffer = buffer_owner.get ();
           continue;
         }
       read_pos = 0;
@@ -106,22 +101,12 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           end = ACE_OS::strrchr (buffer, ACE_TEXT (']'));
           if (!end)
             {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free(buffer);
-#else
-              delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
               return -3;
             }
           *end = 0;
 
-          if (config_.expand_path (config_.root_section (), buffer + 1, section, 1))
+          if (config_.expand_path (config_.root_section (), buffer + 1, section, true))
             {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free(buffer);
-#else
-              delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
               return -3;
             }
           continue;
@@ -146,18 +131,13 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               // string type
               // truncate trailing "
               ++end;
-              ACE_TCHAR* trailing = ACE_OS::strrchr (end, '"');
+              ACE_TCHAR * const trailing = ACE_OS::strrchr (end, '"');
               if (trailing)
               {
                 *trailing = 0;
               }
               if (config_.set_string_value (section, name, end))
                 {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-                  ACE_Allocator::instance()->free(buffer);
-#else
-                  delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
                   return -4;
                 }
             }
@@ -169,11 +149,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               if (config_.set_integer_value (section, name,
                                              static_cast<u_int> (value)))
                 {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-                  ACE_Allocator::instance()->free(buffer);
-#else
-                  delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
                   return -4;
                 }
             }
@@ -194,12 +169,13 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
                               u_char[length],
                               -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+              std::unique_ptr<u_char[], ACE_Array_Deleter<u_char>> const data_owner {data};
               u_char* out = data;
               ACE_TCHAR* inb = end + 4;
               ACE_TCHAR* endptr {};
               while (remaining)
                 {
-                  u_char const charin = (u_char) ACE_OS::strtoul (inb, &endptr, 16);
+                  u_char const charin = static_cast<u_char> (ACE_OS::strtoul (inb, &endptr, 16));
                   *out = charin;
                   ++out;
                   --remaining;
@@ -207,21 +183,8 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
                 }
               if (config_.set_binary_value (section, name, data, length))
                 {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-                  ACE_Allocator::instance()->free(data);
-                  ACE_Allocator::instance()->free(buffer);
-#else
-                  delete [] data;
-                  delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
                   return -4;
                 }
-              else
-#if defined (ACE_HAS_ALLOC_HOOKS)
-                ACE_Allocator::instance()->free(data);
-#else
-                delete [] data;
-#endif /* ACE_HAS_ALLOC_HOOKS */
             }
           else
             {
@@ -238,31 +201,15 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           int const rc = process_previous_line_format (buffer, section);
           if (rc != 0)
             {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free(buffer);
-#else
-              delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
               return rc;
             }
         }             // end if maybe old format
     }                 // end while fgets
 
-  if (ferror (input_file.get ()))
-    {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free(buffer);
-#else
-      delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
-      return -1;
-    }
-
-#if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free(buffer);
-#else
-  delete [] buffer;
-#endif /* ACE_HAS_ALLOC_HOOKS */
+  if (ferror (in.get ()))
+  {
+    return -1;
+  }
   return 0;
 }
 
@@ -279,16 +226,14 @@ ACE_Registry_ImpExp::export_config (ACE_TCHAR const * filename)
     }
   int result = -1;
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), &ACE_OS::fclose);
-  if (output_file)
+  std::unique_ptr<FILE, int (*) (FILE *)> out {
+    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose};
+  if (out)
     {
-      result = this->export_section (config_.root_section (),
-                                     ACE_TEXT (""),
-                                     output_file.get ());
+      result = this->export_section (config_.root_section (), ACE_TEXT (""), out.get ());
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
-      if (ACE_OS::fclose (output_file.release ()) < 0)
+      if (ACE_OS::fclose (out.release ()) < 0)
       {
         result = -7;
       }
@@ -330,22 +275,16 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
         return -1;
       }
       // Write out each value
-      int index = 0;
       ACE_TString name;
       ACE_Configuration::VALUETYPE type;
-      ACE_TString line;
-      ACE_TCHAR int_value[32];
-      ACE_TCHAR bin_value[3];
-      void* binary_data {};
-      size_t binary_length;
-      ACE_TString string_value;
-      while (!config_.enumerate_values (section, index, name, type))
+      for (int index {}; !config_.enumerate_values (section, index, name, type); ++index)
         {
-          line = ACE_TEXT ("\"") + name + ACE_TEXT ("\"=");
+          ACE_TString line = ACE_TEXT ("\"") + name + ACE_TEXT ("\"=");
           switch (type)
             {
             case ACE_Configuration::INTEGER:
               {
+                ACE_TCHAR int_value[32];
                 u_int value;
                 if (config_.get_integer_value (section, name.fast_rep (), value))
                 {
@@ -358,9 +297,8 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
               }
             case ACE_Configuration::STRING:
               {
-                if (config_.get_string_value (section,
-                                              name.fast_rep (),
-                                              string_value))
+                ACE_TString string_value;
+                if (config_.get_string_value (section, name.fast_rep (), string_value))
                 {
                   return -2;
                 }
@@ -375,18 +313,21 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
             case ACE_Configuration::BINARY:
               {
                 // not supported yet - maybe use BASE64 codeing?
-                if (config_.get_binary_value (section,
-                                              name.fast_rep (),
-                                              binary_data,
-                                              binary_length))
+                ACE_TCHAR bin_value[3];
+                void* binary_data {};
+                size_t binary_length {};
+                if (config_.get_binary_value (section, name.fast_rep (), binary_data, binary_length))
                 {
                   return -2;
                 }
+                std::unique_ptr<char[], ACE_Array_Deleter<char>> const binary_data_owner {
+                  static_cast<char *> (binary_data)};
                 line += ACE_TEXT ("hex:");
-                unsigned char* ptr = (unsigned char*)binary_data;
+                unsigned char const * const data = reinterpret_cast<unsigned char const *> (binary_data_owner.get ());
+                unsigned char const *ptr = data;
                 while (binary_length)
                   {
-                    if (ptr != binary_data)
+                    if (ptr != data)
                       {
                         line += ACE_TEXT (",");
                       }
@@ -395,11 +336,6 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
                     --binary_length;
                     ++ptr;
                   }
-#if defined (ACE_HAS_ALLOC_HOOKS)
-                ACE_Allocator::instance()->free(binary_data);
-#else
-                delete [] (char*) binary_data;
-#endif /* ACE_HAS_ALLOC_HOOKS */
                 break;
               }
             default:
@@ -410,15 +346,13 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
           {
             return -4;
           }
-          ++index;
         }
     }
   // Export all sub sections
-  int index = 0;
   ACE_TString name;
-  ACE_Configuration_Section_Key sub_key;
-  while (!config_.enumerate_sections (section, index, name))
+  for (int index {}; !config_.enumerate_sections (section, index, name); ++index)
     {
+      ACE_Configuration_Section_Key sub_key;
       ACE_TString sub_section (path);
       if (path.length ())
       {
@@ -433,7 +367,6 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
       {
         return -6;
       }
-      ++index;
     }
   return 0;
 }
@@ -495,9 +428,9 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
       errno = EINVAL;
       return -1;
     }
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const input_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("r")), &ACE_OS::fclose);
-  if (!input_file)
+  std::unique_ptr<FILE, int (*) (FILE *)> const in {
+    ACE_OS::fopen (filename, ACE_TEXT ("r")), ACE_OS::fclose};
+  if (!in)
   {
     return -1;
   }
@@ -505,7 +438,7 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
   // @@ Make this a dynamic size!
   ACE_TCHAR buffer[4096];
   ACE_Configuration_Section_Key section;
-  while (ACE_OS::fgets (buffer, sizeof buffer, input_file.get ()))
+  while (ACE_OS::fgets (buffer, std::size (buffer), in.get ()))
     {
       ACE_TCHAR *line = this->squish (buffer);
       // Check for a comment and blank line
@@ -569,15 +502,15 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
         }
 
       if (config_.set_string_value (section, name, value))
-        {
-          return -4;
-        }
+      {
+        return -4;
+      }
     }             // end while fgets
 
-  if (ferror (input_file.get ()))
-    {
-      return -1;
-    }
+  if (ferror (in.get ()))
+  {
+    return -1;
+  }
 
   return 0;
 }
@@ -595,16 +528,14 @@ ACE_Ini_ImpExp::export_config (ACE_TCHAR const * filename)
     }
   int result = -1;
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), &ACE_OS::fclose);
-  if (output_file)
+  std::unique_ptr<FILE, int (*) (FILE *)> out {
+    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose};
+  if (out)
     {
-      result = this->export_section (config_.root_section (),
-                                     ACE_TEXT (""),
-                                     output_file.get ());
+      result = this->export_section (config_.root_section (), ACE_TEXT (""), out.get ());
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
-      if (ACE_OS::fclose (output_file.release ()) < 0)
+      if (ACE_OS::fclose (out.release ()) < 0)
       {
         result = -7;
       }
@@ -631,7 +562,6 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
         return -1;
       }
       // Write out each value
-      int index = 0;
       ACE_TString name;
       ACE_Configuration::VALUETYPE type;
       ACE_TString line;
@@ -640,7 +570,7 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
       void* binary_data;
       size_t binary_length;
       ACE_TString string_value;
-      while (!config_.enumerate_values (section, index, name, type))
+      for (int index {}; !config_.enumerate_values (section, index, name, type); ++index)
         {
           line = name + ACE_TEXT ("=");
           switch (type)
@@ -683,11 +613,14 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
                 {
                   return -2;
                 }
+                std::unique_ptr<char[], ACE_Array_Deleter<char>> const binary_data_owner {
+                  static_cast<char *> (binary_data)};
                 line += ACE_TEXT ("\"");
-                unsigned char* ptr = (unsigned char*)binary_data;
+                unsigned char const * const data = reinterpret_cast<unsigned char const *> (binary_data_owner.get ());
+                unsigned char const *ptr = data;
                 while (binary_length)
                   {
-                    if (ptr != binary_data)
+                    if (ptr != data)
                       {
                         line += ACE_TEXT (",");
                       }
@@ -697,11 +630,6 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
                     ++ptr;
                   }
                 line += ACE_TEXT ("\"");
-#if defined (ACE_HAS_ALLOC_HOOKS)
-                ACE_Allocator::instance()->free(binary_data);
-#else
-                delete [] (char *) binary_data;
-#endif /* ACE_HAS_ALLOC_HOOKS */
                 break;
               }
             default:
@@ -713,14 +641,12 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
           {
             return -4;
           }
-          ++index;
         }// end while enumerating values
     }
   // Export all sub sections
-  int index = 0;
   ACE_TString name;
   ACE_Configuration_Section_Key sub_key;
-  while (!config_.enumerate_sections (section, index, name))
+  for (int index {}; !config_.enumerate_sections (section, index, name); ++index)
     {
       ACE_TString sub_section (path);
       if (path.length ())
@@ -736,7 +662,6 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
       {
         return -6;
       }
-      ++index;
     }
   return 0;
 }
@@ -751,24 +676,25 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
 ACE_TCHAR *
 ACE_Ini_ImpExp::squish (ACE_TCHAR *src)
 {
-  ACE_TCHAR *cp = nullptr;
-
   if (src == nullptr)
     {
       return nullptr;
     }
 
-  // Start at the end and work backwards over all whitespace.
-  for (cp = src + ACE_OS::strlen (src) - 1;
-       cp != src;
-       --cp)
-    if (!ACE_OS::ace_isspace (*cp))
-      break;
-  cp[1] = '\0';          // Chop trailing whitespace
+  // Start at the terminator and work backwards over all whitespace.
+  ACE_TCHAR *cp = src + ACE_OS::strlen (src);
+  while (cp != src && ACE_OS::ace_isspace (cp[-1]))
+    {
+      --cp;
+    }
+  *cp = '\0';          // Chop trailing whitespace
 
   // Now start at the beginning and move over all whitespace.
-  for (cp = src; ACE_OS::ace_isspace (*cp); ++cp)
-    continue;
+  cp = src;
+  while (ACE_OS::ace_isspace (*cp))
+    {
+      ++cp;
+    }
 
   return cp;
 }

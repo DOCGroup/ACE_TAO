@@ -18,18 +18,8 @@
 # include "Svcconf_Handler.inl"
 #endif /* __ACEXML_INLINE__ */
 
-ACEXML_Svcconf_Handler::ACEXML_Svcconf_Handler ()
-  : in_stream_def_ (0),
-    in_module_ (0),
-    stream_svc_type_ (0),
-    stream_ (0)
-{
-}
-
 void
-ACEXML_Svcconf_Handler::characters (ACEXML_Char const *,
-                                    int,
-                                    int)
+ACEXML_Svcconf_Handler::characters (ACEXML_Char const *, size_t, size_t)
 {
 }
 
@@ -45,9 +35,9 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
 {
   if (ACE_OS::strcmp (qName, ACE_TEXT ("dynamic")) == 0)
     {
-      ACE_Parsed_Info *active_info = (this->in_stream_def_ == 0 ?
-                                      std::addressof (this->parsed_info_) :
-                                      std::addressof (this->stream_info_));
+      ACE_Parsed_Info const *active_info = (!this->in_stream_def_ ?
+                                            std::addressof (this->parsed_info_) :
+                                            std::addressof (this->stream_info_));
 
       // We must allocate a string here to ensure that the
       // name is still available by the time the
@@ -70,13 +60,10 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
           throw ACEXML_SAXException (msg.c_str ());
         }
 
-      void *(*func) (ACE_Service_Object_Exterminator *) = 0;
       ACE_Service_Object_Exterminator gobbler {};
-      void *symbol = 0;
 
-      long temp_ptr =
-        reinterpret_cast<long> (svc_dll.symbol (active_info->init_func ()));
-      func = reinterpret_cast<void *(*)(ACE_Service_Object_Exterminator *)> (temp_ptr);
+      using init_func_type = void *(*)(ACE_Service_Object_Exterminator *);
+      init_func_type const func = reinterpret_cast<init_func_type> (svc_dll.symbol (active_info->init_func ()));
 
       if (func == nullptr)
         {
@@ -89,7 +76,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
 
           throw ACEXML_SAXException (msg.c_str ());
         }
-      symbol = (*func)(std::addressof (gobbler)); // target object created in the loaded DLL.
+      void * const symbol = (*func)(std::addressof (gobbler)); // target object created in the loaded DLL.
 
       ACE_Service_Type_Impl * const stp = ACE_Service_Config::create_service_type_impl
         (active_info->name (),
@@ -98,6 +85,10 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
          ACE_Service_Type::DELETE_THIS |
          ACE_Service_Type::DELETE_OBJ,
          gobbler);
+      if (stp == nullptr)
+        {
+          throw ACEXML_SAXException (ACE_TEXT ("Unable to create dynamic service implementation"));
+        }
 
       if (this->in_stream_def_)
         {
@@ -157,30 +148,22 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
 
                   throw ACEXML_SAXException (msg.c_str ());
                 }
-
-
-//               ACE_DEBUG ((LM_INFO, ACE_TEXT ("Push dynamic %s into stream %s\n"),
-//                           this->parsed_info_.name (),
-//                           this->stream_info_.name ()));
             }
           else
             {
-              ACE_Service_Type *stype =
+              std::unique_ptr<ACE_Service_Type> stype (
                 ACE_Service_Config::create_service_type (active_info->name (),
                                                          stp,
                                                          svc_dll,
-                                                         active_info->active ());
+                                                         active_info->active ()));
               // @@ Check error here.
 
               //               ACE_DEBUG ((LM_INFO, ACE_TEXT ("Apply dynamic %s\n"),
 //                           this->parsed_info_.name ()));
-              if (ACE_Service_Config::initialize (stype,
-                                                  active_info->init_params ()) == -1)
+              if (ACE_Service_Config::initialize (stype.get (), active_info->init_params ()) == -1)
                 {
                   // If it did not initialize correctly, the
                   // ACE_Service_Config doesn't own this object
-                  delete stype;
-
                   // build the error message
                   ACE_TString msg (ACE_TEXT ("Failed to initialize dynamic service"));
                   msg += ACE_TString (ACE_TEXT (" for entity '"));
@@ -189,6 +172,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
 
                   throw ACEXML_SAXException (msg.c_str ());
                 }
+              stype.release ();
             }
           this->parsed_info_.reset ();
         }
@@ -231,7 +215,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("module")) == 0)
     {
-      this->in_module_ = 0;
+      this->in_module_ = false;
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("streamdef")) == 0)
     {
@@ -333,13 +317,13 @@ ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("streamdef")) == 0)
     {
-      this->in_stream_def_ = 1;
+      this->in_stream_def_ = true;
       // @@ Set up stream service object
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("module")) == 0)
     {
-      this->in_stream_def_ = 0;
-      this->in_module_ = 1;
+      this->in_stream_def_ = false;
+      this->in_module_ = true;
     }
   else if (ACE_OS::strcmp (qName, ACE_TEXT ("resume")) == 0)
     {
@@ -549,24 +533,26 @@ int
 ACEXML_Svcconf_Handler::get_stream_id (ACEXML_Attributes *alist)
 {
   if (alist != nullptr)
-    for (size_t i = 0; i < alist->getLength (); ++i)
-      {
-        if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
-          {
-            this->stream_info_.name (alist->getValue (i));
-          }
-        else
-          {
+    {
+      for (size_t i = 0; i < alist->getLength (); ++i)
+        {
+          if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
+            {
+              this->stream_info_.name (alist->getValue (i));
+            }
+          else
+            {
               // build the error message
-            ACE_TString msg (ACE_TEXT ("Invalid stream attribute '"));
-            msg += ACE_TString (alist->getQName (i));
-            msg += ACE_TString (ACE_TEXT ("' for entity '"));
-            msg += ACE_TString (this->stream_info_.name ());
-            msg += ACE_TString (ACE_TEXT ("'\n"));
+              ACE_TString msg (ACE_TEXT ("Invalid stream attribute '"));
+              msg += ACE_TString (alist->getQName (i));
+              msg += ACE_TString (ACE_TEXT ("' for entity '"));
+              msg += ACE_TString (this->stream_info_.name ());
+              msg += ACE_TString (ACE_TEXT ("'\n"));
 
-            throw ACEXML_SAXException (msg.c_str ());
-          }
-      }
+              throw ACEXML_SAXException (msg.c_str ());
+            }
+        }
+    }
   return 0;
 }
 
@@ -574,25 +560,27 @@ int
 ACEXML_Svcconf_Handler::get_id (ACEXML_Attributes *alist)
 {
   if (alist != nullptr)
-    for (size_t i = 0; i < alist->getLength (); ++i)
-      {
-        if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
-          {
-            this->parsed_info_.name (alist->getValue (i));
-          }
-        else
-          {
+    {
+      for (size_t i = 0; i < alist->getLength (); ++i)
+        {
+          if (ACE_OS::strcmp (alist->getQName (i), ACE_TEXT ("id")) == 0)
+            {
+              this->parsed_info_.name (alist->getValue (i));
+            }
+          else
+            {
               // build the error message
-            ACE_TString msg (ACE_TEXT ("Invalid attribute '"));
-            msg += ACE_TString (alist->getQName (i));
-            msg += ACE_TString (ACE_TEXT ("', expecting 'id'"));
-            msg += ACE_TString (ACE_TEXT (" for entity '"));
-            msg += ACE_TString (this->parsed_info_.name ());
-            msg += ACE_TString (ACE_TEXT ("'\n"));
+              ACE_TString msg (ACE_TEXT ("Invalid attribute '"));
+              msg += ACE_TString (alist->getQName (i));
+              msg += ACE_TString (ACE_TEXT ("', expecting 'id'"));
+              msg += ACE_TString (ACE_TEXT (" for entity '"));
+              msg += ACE_TString (this->parsed_info_.name ());
+              msg += ACE_TString (ACE_TEXT ("'\n"));
 
-            throw ACEXML_SAXException (msg.c_str ());
-          }
-      }
+              throw ACEXML_SAXException (msg.c_str ());
+            }
+        }
+    }
   return 0;
 }
 
@@ -601,7 +589,7 @@ ACEXML_Svcconf_Handler::get_dynamic_attrs (ACEXML_Attributes *alist)
 {
   if (alist != nullptr)
     {
-      ACE_Parsed_Info * const info = (this->in_stream_def_ == 0 ?
+      ACE_Parsed_Info * const info = (!this->in_stream_def_ ?
                                       std::addressof (this->parsed_info_) :
                                       std::addressof (this->stream_info_));
       for (size_t i = 0; i < alist->getLength (); ++i)
@@ -680,7 +668,7 @@ ACEXML_Svcconf_Handler::get_initializer_attrs (ACEXML_Attributes *alist)
 {
   if (alist != nullptr)
     {
-      ACE_Parsed_Info * const info = (this->in_stream_def_ == 0 ?
+      ACE_Parsed_Info * const info = (!this->in_stream_def_ ?
                                       std::addressof (this->parsed_info_) :
                                       std::addressof (this->stream_info_));
       for (size_t i = 0; i < alist->getLength (); ++i)
@@ -718,7 +706,7 @@ ACEXML_Svcconf_Handler::get_static_attrs (ACEXML_Attributes *alist)
 {
   if (alist != nullptr)
     {
-      ACE_Parsed_Info * const info = (this->in_stream_def_ == 0 ?
+      ACE_Parsed_Info * const info = (!this->in_stream_def_ ?
                                       std::addressof (this->parsed_info_) :
                                       std::addressof (this->stream_info_));
       for (size_t i = 0; i < alist->getLength (); ++i)

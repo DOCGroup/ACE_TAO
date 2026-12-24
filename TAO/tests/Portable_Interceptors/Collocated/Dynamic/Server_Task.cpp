@@ -1,11 +1,11 @@
 #include "Server_Task.h"
-#include <memory>
 #include "test_i.h"
 #include "interceptors.h"
 
+#include <memory>
 #include "ace/Manual_Event.h"
 
-Server_Task::Server_Task (const ACE_TCHAR *output,
+Server_Task::Server_Task (ACE_TString const &output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
@@ -36,6 +36,7 @@ Server_Task::svc ()
 
       poa_manager->activate ();
 
+      // The servant's initial reference is released by Visual_i::shutdown ().
       Visual_i *server_impl {};
       ACE_NEW_RETURN (server_impl, Visual_i (sorb_.in ()), 1);
 
@@ -50,15 +51,18 @@ Server_Task::svc ()
       ACE_DEBUG ((LM_DEBUG, "Test_Interceptors::Visual: <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (output_ != 0)
+      if (!this->output_.is_empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+            ACE_OS::fopen (this->output_.c_str (), ACE_TEXT ("w")),
+            ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               this->output_),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                 this->output_.c_str ()),
+                                1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 

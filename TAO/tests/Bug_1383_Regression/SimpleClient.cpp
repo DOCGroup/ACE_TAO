@@ -1,17 +1,17 @@
 #include "tao/corba.h"
-#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Thread.h"
 #include "simpleC.h"
 #include "Callee_i.h"
 #include "tao/IORManipulation/IORManip_Loader.h"
 
-CORBA::ORB_var _orb;
+#include <memory>
+CORBA::ORB_var client_orb;
 
 ACE_THR_FUNC_RETURN RunFunc (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "running the _orb\n"));
-  _orb->run();
+  client_orb->run ();
   ACE_DEBUG ((LM_DEBUG, "done running _orb\n"));
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -21,10 +21,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // initialize the ORB
-      _orb = CORBA::ORB_init (argc, argv);
+      client_orb = CORBA::ORB_init (argc, argv);
 
       // Get the "RootPOA"
-      CORBA::Object_var obj = _orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var obj = client_orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       // activate its managers so it can handle incoming requests
@@ -36,7 +36,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // we could also use the c_orbaloc syntax to get a reference to the
       // object. This will cause the _orb to talk directly to the other
       // _orb with no name service or common file involved.
-      obj = _orb->string_to_object("c_orbaloc::localhost:9999/Simple");
+      obj = client_orb->string_to_object ("c_orbaloc::localhost:9999/Simple");
 
       if (CORBA::is_nil (obj.in ()))
         {
@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // create an object reference that has a bogus value for the first
       // profile
-      obj = _orb->resolve_initial_references("IORManipulation");
+      obj = client_orb->resolve_initial_references ("IORManipulation");
       TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (obj.in ());
 
       // Status: The following scenarios appear to work:
@@ -68,16 +68,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Note that he iormanip is being used since it is not practical
       // to have a test case that depends on a VPN being present.
       //
-      CORBA::Object_var const name1 = _orb->string_to_object ("c_orbaloc:iiop:10.0.2.3:6060/xyz");
-      CORBA::Object_var const name2 = _orb->string_to_object ("c_orbaloc:iiop:daisnot:7070/xyz");
-      CORBA::String_var name1_ior = _orb->object_to_string(name1.in());
-      CORBA::String_var name2_ior = _orb->object_to_string(name2.in());
-
+      CORBA::Object_var const name1 = client_orb->string_to_object ("c_orbaloc:iiop:10.0.2.3:6060/xyz");
+      CORBA::Object_var const name2 = client_orb->string_to_object ("c_orbaloc:iiop:daisnot:7070/xyz");
       // create a callback object
-      Callee_i * callee_i = new Callee_i;
+      PortableServer::ServantBase_var callee_i = new Callee_i;
       // get the CORBA reference
-      PortableServer::ObjectId_var id =
-        poa->activate_object (callee_i);
+      PortableServer::ObjectId_var id = poa->activate_object (callee_i.in ());
 
       CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
@@ -90,9 +86,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          CORBA::String_var const str = _orb->object_to_string(callee.in ());
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen ("ior", "w"), &ACE_OS::fclose);
+          CORBA::String_var const str = client_orb->object_to_string (callee.in ());
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen ("ior", "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -111,18 +106,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [1] = name2;
 
       CORBA::Object_var const merged = iorm->merge_iors (iors);
-        Callee_var doubleCallee = Callee::_unchecked_narrow(merged.in());
+      Callee_var const double_callee = Callee::_unchecked_narrow (merged.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Profile count is %d\n",
+      ACE_DEBUG ((LM_DEBUG, "Profile count is %u\n",
                   iorm->get_profile_count (merged.in ())));
 
-      simple->registerCallee(doubleCallee.in ());
+      simple->registerCallee (double_callee.in ());
 
       ACE_OS::sleep (120);
 
       ACE_DEBUG ((LM_DEBUG, "done sleeping\n"));
 
-      _orb->shutdown(true);
+      client_orb->shutdown (true);
     }
   catch (::CORBA::Exception const &ex)
     {

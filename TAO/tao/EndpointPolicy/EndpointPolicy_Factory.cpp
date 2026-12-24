@@ -12,6 +12,7 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/Thread_Lane_Resources.h"
 #include "tao/Transport_Acceptor.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -27,17 +28,15 @@ TAO_EndpointPolicy_Factory::create_policy (
 {
   if (type == EndpointPolicy::ENDPOINT_POLICY_TYPE)
     {
+      // This pointer aliases the sequence stored in the supplied Any.
       EndpointPolicy::EndpointList const *endpoint_list {};
       if (!(value >>= endpoint_list))
       {
         throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
       }
 
-      TAO_Acceptor_Registry & registry =
-        this->orb_core_->lane_resources ().acceptor_registry ();
+      TAO_Acceptor_Registry const& registry = this->orb_core_->lane_resources ().acceptor_registry ();
 
-      TAO_Acceptor ** const acceptors_begin = registry.begin ();
-      TAO_Acceptor ** const acceptors_end = registry.end ();
       CORBA::ULong const num_eps = endpoint_list->length ();
 
       // need to count the protocol types offered by the acceptors
@@ -46,13 +45,11 @@ TAO_EndpointPolicy_Factory::create_policy (
 
       CORBA::ULong last_known_prot = 0xFFFFFFFF; // tag = 0 is IIOP
       int prot_count {};
-      for (TAO_Acceptor** acceptor = acceptors_begin;
-           acceptor != acceptors_end;
-           ++acceptor)
+      for (std::unique_ptr<TAO_Acceptor> const &acceptor : registry.acceptors ())
         {
-          if ((*acceptor)->tag () != last_known_prot)
+          if (acceptor->tag () != last_known_prot)
             {
-              last_known_prot = (*acceptor)->tag ();
+              last_known_prot = acceptor->tag ();
               ++prot_count;
             }
         }
@@ -75,12 +72,12 @@ TAO_EndpointPolicy_Factory::create_policy (
             continue;
           }
 
-          for (TAO_Acceptor** acceptor = acceptors_begin;
-               !found_one && acceptor != acceptors_end;
-               ++acceptor)
+          for (std::unique_ptr<TAO_Acceptor> const &acceptor : registry.acceptors ())
             {
-              if ((*acceptor)->tag () == prot_tag)
-                found_one = evi->validate_acceptor (*acceptor, prot_count > 1);
+              if (!found_one && acceptor->tag () == prot_tag)
+              {
+                found_one = evi->validate_acceptor (acceptor.get (), prot_count > 1);
+              }
             }
         }
 

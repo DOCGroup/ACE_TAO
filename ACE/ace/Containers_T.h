@@ -10,6 +10,8 @@
 
 #include /**/ "ace/config-all.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -77,7 +79,7 @@ public:
    * Initialize and allocate space for a new Bounded_Stack with the provided
    * size.
    */
-  ACE_Bounded_Stack (size_t size);
+  explicit ACE_Bounded_Stack (size_t size);
 
   /// Initialize the stack to be a copy of the stack provided.
   /**
@@ -435,7 +437,10 @@ public:
    */
   bool is_empty () const;
 
-  /// Always returns false since the stack is unbounded.
+  /// Returns true if the container is full.
+  /**
+   * Always resturns 0 since the stack is unbounded.
+   */
   bool is_full () const;
   /// @}
   /// @name Auxiliary methods (not strictly part of the Stack ADT)
@@ -1263,7 +1268,7 @@ protected:
   ACE_Fixed_Set<T, ACE_SIZE> &s_;
 
   /// How far we've advanced over the set.
-  ssize_t next_;
+  ssize_t next_ {-1};
 
   /// The number of non free items that the iterator had pointed at.
   size_t iterated_items_ {};
@@ -1471,14 +1476,14 @@ private:
     T item_ {};
 
     /// Keeps track of whether this item is in use or not.
-    int is_free_;
+    bool is_free_ {true};
   } search_structure_[ACE_SIZE];
 
   /// Current size of the set.
   size_t cur_size_ {};
 
   /// Maximum size of the set.
-  size_t max_size_;
+  size_t max_size_ {ACE_SIZE};
 };
 
 // Forward declaration.
@@ -1591,7 +1596,7 @@ public:
    * Initialize the Bounded_Set to have a maximum size equal to the size
    * parameter specified.
    */
-  ACE_Bounded_Set (size_t size);
+  explicit ACE_Bounded_Set (size_t size);
 
   /// Construct a Bounded_Set that is a copy of the provides Bounded_Set.
   /**
@@ -1677,7 +1682,7 @@ private:
     T item_ {};
 
     /// Keeps track of whether this item is in use or not.
-    int is_free_;
+    bool is_free_ {true};
   };
 
   /// Holds the contents of the set.

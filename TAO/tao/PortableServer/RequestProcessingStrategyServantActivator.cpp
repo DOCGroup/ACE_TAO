@@ -61,9 +61,7 @@ namespace TAO
       PortableServer::ObjectId const &system_id,
       PortableServer::Servant &servant)
     {
-      TAO_Servant_Location location = TAO_Servant_Location::Not_Found;
-
-      location = this->poa_->servant_present (system_id, servant);
+      TAO_Servant_Location location = this->poa_->servant_present (system_id, servant);
 
       if (location == TAO_Servant_Location::Not_Found)
         {
@@ -197,7 +195,7 @@ namespace TAO
     RequestProcessingStrategyServantActivator::incarnate_servant (
       PortableServer::ObjectId const& object_id)
     {
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
 
       // ATTENTION: Trick locking here, see class header for details
       Non_Servant_Upcall const non_servant_upcall (*this->poa_);

@@ -15,11 +15,10 @@
 #include "tao/debug.h"
 #include "tao/LF_Follower.h"
 #include "tao/Leader_Follower.h"
+#include <algorithm>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_DTP_Thread_Pool::~TAO_DTP_Thread_Pool () = default;
 
 TAO_DTP_New_Leader_Generator::TAO_DTP_New_Leader_Generator (
   TAO_DTP_Thread_Pool &p)
@@ -124,13 +123,13 @@ TAO_DTP_Thread_Pool_Threads::run (TAO_ORB_Core &orb_core)
   if (TAO_debug_level > 7)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - DTP Pool %d - ")
-                  ACE_TEXT ("Starting worker, count = %d; ")
-                  ACE_TEXT ("setting timeout for %d sec, %d usec\n"),
-                  this->pool_.id (),
+                  ACE_TEXT ("TAO (%P|%t) - DTP Pool %u - ")
+                  ACE_TEXT ("Starting worker, count = %B; ")
+                  ACE_TEXT ("setting timeout for %: sec, %q usec\n"),
+                  static_cast<unsigned int> (this->pool_.id ()),
                   this->thr_count (),
                   this->pool_.dynamic_thread_time().sec(),
-                  this->pool_.dynamic_thread_time().usec()));
+                  static_cast<ACE_INT64> (this->pool_.dynamic_thread_time().usec())));
     }
 
   ACE_Time_Value tv;
@@ -144,9 +143,9 @@ TAO_DTP_Thread_Pool_Threads::run (TAO_ORB_Core &orb_core)
       if (TAO_debug_level > 7)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - DTP Pool %d ")
+                      ACE_TEXT ("TAO (%P|%t) - DTP Pool %u ")
                       ACE_TEXT ("run: above_min = %d, timeout = %d\n"),
-                      this->pool_.id(), this->pool_.above_minimum(), timeout));
+                      static_cast<unsigned int> (this->pool_.id ()), this->pool_.above_minimum (), timeout));
         }
       if (timeout && this->pool_.remove_active (false))
         {
@@ -163,9 +162,9 @@ TAO_DTP_Thread_Pool_Threads::run (TAO_ORB_Core &orb_core)
   if (TAO_debug_level > 7)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - DTP Pool %d ")
-                  ACE_TEXT ("Terminating worker, remaining pool thread count = %d\n"),
-                  this->pool_.id (),
+                  ACE_TEXT ("TAO (%P|%t) - DTP Pool %u ")
+                  ACE_TEXT ("Terminating worker, remaining pool thread count = %B\n"),
+                  static_cast<unsigned int> (this->pool_.id ()),
                   this->thr_count () - 1));
     }
 
@@ -176,7 +175,7 @@ bool
 TAO_DTP_Thread_Pool::above_minimum ()
 {
   return this->definition_.min_threads_ > 0 &&
-    (int)this->active_count_ > this->definition_.min_threads_;
+    static_cast<int> (this->active_count_) > this->definition_.min_threads_;
 }
 
 CORBA::ULong
@@ -221,13 +220,13 @@ TAO_DTP_Thread_Pool::create_initial_threads ()
   // first, create the minimum number of threads as static
   // if the min threads count is -1 that means all threads are static
 
-  size_t const count = (size_t)this->definition_.init_threads_;
+  size_t const count = static_cast<size_t> (this->definition_.init_threads_);
 
   if (TAO_debug_level > 7)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) DTP_Thread_Pool::create_initial_threads ")
-                  ACE_TEXT ("Creating %d threads\n"),
+                  ACE_TEXT ("Creating %B threads\n"),
                   count));
     }
 
@@ -247,15 +246,16 @@ TAO_DTP_Thread_Pool::new_dynamic_thread ()
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                     ACE_TEXT ("TAO (%P|%t) DTP Pool %d new_dynamic_thread, ")
-                     ACE_TEXT ("max = %d, current = %d\n"),
-                     this->id_, this->definition_.max_threads_,
-                     (int)this->threads_.thr_count ()));
+                     ACE_TEXT ("TAO (%P|%t) DTP Pool %u new_dynamic_thread, ")
+                     ACE_TEXT ("max = %d, current = %B\n"),
+                     static_cast<unsigned int> (this->id_),
+                     this->definition_.max_threads_,
+                     this->threads_.thr_count ()));
     }
 
   if (this->manager_.orb_core ().has_shutdown () || this->shutdown_ ||
       (this->definition_.max_threads_ > 0 &&
-       (int)this->active_count_ >= this->definition_.max_threads_))
+       static_cast<int> (this->active_count_) >= this->definition_.max_threads_))
     {
       return false;
     }
@@ -266,15 +266,15 @@ TAO_DTP_Thread_Pool::new_dynamic_thread ()
                     false);
 
   if (this->definition_.max_threads_ == -1 ||
-      (int)this->active_count_ < this->definition_.max_threads_)
+      static_cast<int> (this->active_count_) < this->definition_.max_threads_)
     {
       if (TAO_debug_level > 7)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) DTP Pool %d new_dynamic_thread, ")
-                      ACE_TEXT ("count = %d, creating new thread\n"),
-                      this->id_,
-                      this->active_count_));
+                    ACE_TEXT ("TAO (%P|%t) DTP Pool %u new_dynamic_thread, ")
+                    ACE_TEXT ("count = %u, creating new thread\n"),
+                    static_cast<unsigned int> (this->id_),
+                    static_cast<unsigned int> (this->active_count_)));
         }
 
       if (this->create_threads_i (1))
@@ -297,7 +297,7 @@ int
 TAO_DTP_Thread_Pool::create_threads_i (size_t count)
 {
   // Overwritten parameters.
-  int const force_active = 1;
+  constexpr int force_active = 1;
   long const thread_flags = THR_NEW_LWP | THR_DETACHED;
 
   // Default parameters.
@@ -311,10 +311,7 @@ TAO_DTP_Thread_Pool::create_threads_i (size_t count)
   ACE_NEW_RETURN (stack_size_array,
                   size_t[count],
                   -1);
-  size_t index;
-  for (index = 0; index != count; ++index)
-    stack_size_array[index] =
-      this->definition_.stack_size_;
+  std::fill_n (stack_size_array, count, this->definition_.stack_size_);
 
   // Make sure the dynamically created stack size array is properly
   // deleted.
@@ -436,7 +433,7 @@ TAO_DTP_Thread_Pool_Manager::TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core
 
 TAO_DTP_Thread_Pool_Manager::~TAO_DTP_Thread_Pool_Manager ()
 {
-  // Delete all the pools.
+  // The map owns each raw pool pointer; delete them before destroying the map.
   for (THREAD_POOLS::ITERATOR iterator = this->thread_pools_.begin ();
        iterator != this->thread_pools_.end ();
        ++iterator)
@@ -481,19 +478,18 @@ TAO_DTP_Thread_Pool_Manager::destroy_threadpool (CORBA::ULong threadpool)
 
     // If the thread pool is not found in our map.
     if (result != 0)
-      {
-        return; //throw RTCORBA::RTORB::InvalidThreadpool ();
-      }
+    {
+      return; //throw RTCORBA::RTORB::InvalidThreadpool ();
+    }
   }
 
+  std::unique_ptr<TAO_DTP_Thread_Pool> safe_thread_pool (tao_thread_pool);
+
   // Mark the thread pool that we are shutting down.
-  tao_thread_pool->shutting_down ();
+  safe_thread_pool->shutting_down ();
 
   // Wait for the threads.
-  tao_thread_pool->wait ();
-
-  // Delete the thread pool.
-  delete tao_thread_pool;
+  safe_thread_pool->wait ();
 }
 
 CORBA::ULong
@@ -558,8 +554,9 @@ TAO_DTP_Thread_Pool_Manager::create_threadpool_helper (TAO_DTP_Thread_Pool *thre
   // No need to delete thread pool.
   safe_thread_pool.release ();
 
-  // Return current counter and perform post-increment.
-  return this->thread_pool_id_counter_++;
+  CORBA::ULong const current_id = this->thread_pool_id_counter_;
+  ++this->thread_pool_id_counter_;
+  return current_id;
 }
 
 TAO_ORB_Core &

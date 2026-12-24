@@ -32,24 +32,28 @@
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
 
-// Port used to receive for dgrams.
+#include <memory>
+
+/// Port used to receive datagrams.
 static u_short port1 {};
 
 class Dgram_Endpoint : public ACE_Event_Handler
 {
 public:
-  Dgram_Endpoint (ACE_INET_Addr const &local_addr);
+  explicit Dgram_Endpoint (ACE_INET_Addr const &local_addr);
   Dgram_Endpoint (Dgram_Endpoint const &) = delete;
   Dgram_Endpoint (Dgram_Endpoint &&) = delete;
   Dgram_Endpoint &operator= (Dgram_Endpoint const &) = delete;
   Dgram_Endpoint &operator= (Dgram_Endpoint &&) = delete;
 
-  // = Hook methods inherited from the <ACE_Event_Handler>.
+  /// @name Hook methods inherited from the @c ACE_Event_Handler
+  /// @{
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
+  /// @}
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Send the @a buf to the peer.
@@ -109,9 +113,9 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) buf of size %d = %*s\n",
+                  "(%P|%t) buf of size %b = %*s\n",
                   n,
-                  n,
+                  static_cast<int> (n),
                   buf));
     }
   return 0;
@@ -135,25 +139,25 @@ run_test (u_short localport,
   ACE_INET_Addr const remote_addr (remoteport, remotehost);
   ACE_INET_Addr const local_addr (localport);
 
-  Dgram_Endpoint *endpoint = nullptr;
+  Dgram_Endpoint *endpoint_raw {};
 
-  ACE_NEW_RETURN (endpoint,
-                  Dgram_Endpoint (local_addr),
-                  -1);
+  ACE_NEW_RETURN (endpoint_raw, Dgram_Endpoint (local_addr), -1);
+  std::unique_ptr<Dgram_Endpoint> endpoint_owner (endpoint_raw);
 
   // Read data from other side.
   if (ACE_Reactor::instance ()->register_handler
-      (endpoint,
+      (endpoint_owner.get (),
        ACE_Event_Handler::READ_MASK) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "ACE_Reactor::register_handler"),
                         -1);
     }
+  // After registration, the handler deletes itself from the close callback.
+  Dgram_Endpoint *endpoint = endpoint_owner.release ();
 
-  char buf[BUFSIZ];
-  ACE_OS::strcpy (buf, "Data to transmit");
-  size_t const len = ACE_OS::strlen (buf);
+  char const buf[] = "Data to transmit";
+  size_t const len = sizeof (buf) - 1;
 
   if (ACE_OS::strncmp (peer, ACE_TEXT("peer1"), 5) == 0)
     {

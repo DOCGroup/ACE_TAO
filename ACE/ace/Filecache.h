@@ -69,27 +69,10 @@ class ACE_Filecache_Object;
  */
 class ACE_Export ACE_Filecache_Handle
 {
-  // (1) Get rid of the useless copying of files when reading.
-  // Although it does make sure the file you send isn't being changed,
-  // it doesn't make sure the file is in a sensible state before
-  // sending it.
-  //
-  // Alternative: if the file get's trashed while it is being shipped,
-  // let the client request the file again.  The cache should have an
-  // updated copy by that point.
-  //
-  // (2) Use hashing for locating files.  This means I need a hastable
-  // implementation with buckets.
-  //
-  // (3) Only lock when absolutely necessary.  JAWS_Virtual_Filesystem was
-  // rather conservative, but for some reason it still ran into problems.
-  // Since this design should be simpler, problems should be easier to spot.
-  //
 public:
   /// Query cache for file, and acquire it.  Assumes the file is being
   /// opened for reading.
-  ACE_Filecache_Handle (ACE_TCHAR const *filename,
-                        ACE_Filecache_Flag mapit = ACE_MAPIT);
+  explicit ACE_Filecache_Handle (ACE_TCHAR const *filename, ACE_Filecache_Flag mapit = ACE_MAPIT);
 
   /**
    * Create new entry, and acquire it.  Presence of SIZE assumes the
@@ -122,9 +105,6 @@ protected:
   /// Default do nothing constructor.  Prevent it from being called.
   ACE_Filecache_Handle ();
 
-  /// Common initializations for constructors.
-  void init ();
-
 public:
   /// These come from ACE_Filecache_Object, which is an internal class.
   enum
@@ -139,11 +119,12 @@ public:
   };
 
 private:
-  /// A reference to the low level instance.
+  /// Acquired from ACE_Filecache and released with ACE_Filecache::finish.
+  /// The cache manages this reference, so it cannot be owned by a smart pointer.
   ACE_Filecache_Object *file_ {};
 
-  /// A dup'd version of the one from file_.
-  ACE_HANDLE handle_;
+  /// A duplicated OS handle, closed by the destructor when valid.
+  ACE_HANDLE handle_ {ACE_INVALID_HANDLE};
 };
 
 using ACE_Filecache_Hash = ACE_Hash_Map_Manager_Ex<ACE_TCHAR const *, ACE_Filecache_Object *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>;
@@ -242,14 +223,15 @@ public:
   /// Creates a file for reading.
   ACE_Filecache_Object (ACE_TCHAR const *filename,
                         ACE_SYNCH_RW_MUTEX &lock,
-                        LPSECURITY_ATTRIBUTES sa = 0,
+                        LPSECURITY_ATTRIBUTES sa = LPSECURITY_ATTRIBUTES {},
                         int mapit = 1);
 
   /// Creates a file for writing.
   ACE_Filecache_Object (ACE_TCHAR const *filename,
                         ACE_OFF_T size,
                         ACE_SYNCH_RW_MUTEX &lock,
-                        LPSECURITY_ATTRIBUTES sa = 0);
+                        LPSECURITY_ATTRIBUTES sa = LPSECURITY_ATTRIBUTES {});
+
   /// Only if reference count is zero should this be called.
   ~ACE_Filecache_Object ();
 
@@ -287,9 +269,6 @@ protected:
   /// Prevent from being called.
   ACE_Filecache_Object ();
 
-  /// Common initialization code,
-  void init ();
-
 private:
   /// Internal error logging method, no locking.
   int error_i (int error_value,
@@ -323,7 +302,7 @@ private:
   ACE_Mem_Map mmap_ {};
 
   /// The descriptor to the temporary file.
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {ACE_INVALID_HANDLE};
 
   /// Used to compare against the real file to test if an update is needed.
   ACE_stat stat_ {};
@@ -331,7 +310,7 @@ private:
 
   /// Status indicators.
   int action_ {};
-  int error_;
+  int error_ {ACE_SUCCESS};
 
   /// If set to 1, means the object is flagged for removal.
   int stale_ {};
@@ -343,7 +322,7 @@ private:
   ACE_SYNCH_RW_MUTEX junklock_;
 
   /// Provides a bookkeeping mechanism for users of this object.
-  ACE_SYNCH_RW_MUTEX &lock_;
+  ACE_SYNCH_RW_MUTEX &lock_ {junklock_};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

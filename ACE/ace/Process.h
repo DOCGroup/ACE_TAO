@@ -377,7 +377,6 @@ protected:
   /// environment.
   bool inherit_environment_;
 
-  /// Default 0.
   u_long creation_flags_ {};
 
   /// Avoid zombies for spawned processes.
@@ -389,9 +388,9 @@ protected:
   void inherit_environment ();
 
   /// Ensures once only call to inherit environment.
-  int environment_inherited_;
+  bool environment_inherited_ {};
 
-  ACE_TEXT_STARTUPINFO startup_info_;
+  ACE_TEXT_STARTUPINFO startup_info_ {};
 
   /// Pointer to security_buf1_.
   LPSECURITY_ATTRIBUTES process_attributes_ {};
@@ -406,28 +405,28 @@ protected:
   SECURITY_ATTRIBUTES security_buf2_;
 
   /// User token for \a CreateProcessAsUser
-  HANDLE user_token_;
+  HANDLE user_token_ {ACE_INVALID_HANDLE};
 
   /// Keeps track of whether we need to close user token.
   bool close_user_token_ {};
 #else /* !ACE_WIN32 */
-  ACE_HANDLE stdin_;
-  ACE_HANDLE stdout_;
-  ACE_HANDLE stderr_;
+  ACE_HANDLE stdin_ {ACE_INVALID_HANDLE};
+  ACE_HANDLE stdout_ {ACE_INVALID_HANDLE};
+  ACE_HANDLE stderr_ {ACE_INVALID_HANDLE};
 
-  // = Real & effective user & group id's.
-  //   These should be set to -1 to leave unchanged (default).
-  uid_t ruid_;
-  uid_t euid_;
-  gid_t rgid_;
-  gid_t egid_;
+  /// @name Real and effective user/group IDs
+  /// A value of -1 leaves the ID unchanged by default.
+  /// @{
+  uid_t ruid_ {static_cast<uid_t> (-1)};
+  uid_t euid_ {static_cast<uid_t> (-1)};
+  gid_t rgid_ {static_cast<gid_t> (-1)};
+  gid_t egid_ {static_cast<gid_t> (-1)};
+  /// @}
 #endif /* ACE_WIN32 */
 
-  /// Default true.
-  bool handle_inheritance_;
+  bool handle_inheritance_ {true};
 
-  /// Is 1 if stdhandles was called.
-  int set_handles_called_;
+  bool set_handles_called_ {};
 
   /// Pointer into environment_buf_.  This should point to the next
   /// free spot.
@@ -474,7 +473,7 @@ protected:
   ACE_TCHAR **command_line_argv_ {};
 
   /// Process-group on Unix; unused on Win32.
-  pid_t process_group_;
+  pid_t process_group_ {ACE_INVALID_PID};
 
   /// Set of handles that were passed in pass_handle ().
   ACE_Handle_Set handles_passed_;
@@ -513,7 +512,7 @@ protected:
 class ACE_Export ACE_Process
 {
 public:
-  ACE_Process (const ACE_Process &) = delete;
+  ACE_Process (ACE_Process const &) = delete;
   ACE_Process &operator= (ACE_Process const &) = delete;
   ACE_Process (ACE_Process &&) = delete;
   ACE_Process &operator= (ACE_Process &&) = delete;
@@ -649,10 +648,10 @@ protected:
   void exit_code (ACE_exitcode code);
 
 #if defined (ACE_WIN32)
-  PROCESS_INFORMATION process_info_;
+  PROCESS_INFORMATION process_info_ {};
 #else /* ACE_WIN32 */
   /// Process id of the child.
-  pid_t child_id_;
+  pid_t child_id_ {ACE_INVALID_PID};
 #endif /* ACE_WIN32 */
   ACE_exitcode exit_code_ {};
 

@@ -9,6 +9,7 @@
 #include /**/ "ace/pre.h"
 
 #include "tao/Queued_Message.h"
+#include "ace/Message_Block.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -83,20 +84,15 @@ private:
    */
   ACE_Message_Block *contents_;
 
+  /// Owns contents_ when this object owns the message block chain.
+  ACE_Message_Block_Unique_Ptr owned_contents_ {};
+
   /// The current message block
   /**
    * The message may be set in multiple writev() operations.  This
    * point keeps track of the next message to send out.
    */
   ACE_Message_Block *current_block_;
-
-  /// Do we own the contents_ message block?
-  /**
-   * This flag differs from the is_heap_allocated_ flag in that it only
-   * applies to the contents_ message block and not the
-   * TAO_Synch_Queued_Message object itself.
-   */
-  bool own_contents_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -35,7 +35,7 @@ class TAO_ORB_Core;
 class TAO_FT_ClientORB_Export TAO_FT_Service_Callbacks : public TAO_Service_Callbacks
 {
 public:
-  TAO_FT_Service_Callbacks (TAO_ORB_Core *);
+  explicit TAO_FT_Service_Callbacks (TAO_ORB_Core *);
   ~TAO_FT_Service_Callbacks () override;
   TAO_FT_Service_Callbacks (TAO_FT_Service_Callbacks const&) = delete;
   TAO_FT_Service_Callbacks& operator= (TAO_FT_Service_Callbacks const&) = delete;
@@ -49,16 +49,14 @@ public:
 
   /// Check whether @a obj is nil or not. FT spec suggests some
   /// extensions for a CORBA::is_nil () operation.
-  CORBA::Boolean object_is_nil (CORBA::Object_ptr obj) override;
+  CORBA::Boolean object_is_nil (CORBA::Object_ptr const obj) override;
 
   /// Check for equivalency of the two profiles
   TAO_Service_Callbacks::Profile_Equivalence is_profile_equivalent (
-    TAO_Profile const*,
-    TAO_Profile const*) override;
+    TAO_Profile const* const,
+    TAO_Profile const* const) override;
   /// Calculate the hash
-  CORBA::ULong hash_ft (TAO_Profile *p,
-                        CORBA::ULong m) override;
-
+  CORBA::ULong hash_ft (TAO_Profile * const p, CORBA::ULong const m) override;
 
   /// Verify condition for  permanent forward is given,
   /// both parameters must provide group attributes.
@@ -83,8 +81,8 @@ public:
 private:
   /// Check whether the right flags are available so that we can issue a
   /// restart.
-  CORBA::Boolean restart_policy_check (IOP::ServiceContextList& service_list,
-                                       TAO_Profile const* profile);
+  CORBA::Boolean restart_policy_check (IOP::ServiceContextList const& service_list,
+                                       TAO_Profile const* const profile) const;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

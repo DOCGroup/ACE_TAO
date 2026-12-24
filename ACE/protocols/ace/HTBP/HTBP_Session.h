@@ -75,12 +75,10 @@ namespace ACE
                ACE_UINT32 sid = 0,
                ACE_INET_Addr *proxy = nullptr,
                bool take_proxy = false);
-      Session (Session_Id_t const &id,
-               ACE_INET_Addr *proxy = nullptr,
-               bool take_proxy = false);
+      explicit Session (Session_Id_t const& id, ACE_INET_Addr *proxy = nullptr, bool take_proxy = false);
 
-      Session (Session const &other);
-      Session& operator= (Session const &other);
+      Session (Session const& other) = delete;
+      Session& operator= (Session const& other) = delete;
 
       ~Session ();
       Session (Session&& other) = delete;
@@ -125,7 +123,7 @@ namespace ACE
       void session_id (ACE_UINT32 );
 
       ACE_INET_Addr const* proxy_addr () const;
-      void proxy_addr (ACE_INET_Addr *, int destroy = 0);
+      void proxy_addr (ACE_INET_Addr *, bool destroy = false);
 
       Addr const& peer_addr () const;
       Addr const& local_addr () const;
@@ -159,7 +157,7 @@ namespace ACE
       static ACE_SYNCH_MUTEX session_id_lock_;
 
       ACE_INET_Addr *proxy_addr_;
-      int destroy_proxy_addr_;
+      bool destroy_proxy_addr_;
 
       Session_Id_t session_id_;
 

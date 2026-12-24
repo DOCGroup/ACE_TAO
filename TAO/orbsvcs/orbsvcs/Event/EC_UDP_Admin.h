@@ -33,16 +33,16 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Simple_AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
-  TAO_EC_Simple_AddrServer (CORBA::UShort port);
-  virtual ~TAO_EC_Simple_AddrServer () override;
+  explicit TAO_EC_Simple_AddrServer (CORBA::UShort port);
 
-  // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (RtecEventComm::EventHeader const& header,
-                         RtecUDPAdmin::UDP_Addr_out addr) override;
+  ~TAO_EC_Simple_AddrServer () override = default;
 
-  virtual void get_address (RtecEventComm::EventHeader const& header,
-                            RtecUDPAdmin::UDP_Address_out addr) override;
+  /// @name The RtecUDPAdmin::AddrServer methods
+  /// @{
+  void get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr) override;
 
+  void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr) override;
+  /// @}
 private:
   CORBA::UShort port_;
 };

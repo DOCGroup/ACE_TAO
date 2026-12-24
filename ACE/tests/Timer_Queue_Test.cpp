@@ -21,13 +21,27 @@
 #include "ace/Timer_Heap.h"
 #include "ace/Timer_Wheel.h"
 #include "ace/Timer_Hash.h"
-#include "ace/Timer_Queue.h"
+#include <type_traits>
+
+static_assert (std::is_copy_constructible_v<ACE_Timer_List_Iterator>
+               && std::is_move_constructible_v<ACE_Timer_List_Iterator>
+               && std::is_copy_constructible_v<ACE_Timer_Heap_Iterator>
+               && std::is_move_constructible_v<ACE_Timer_Heap_Iterator>
+               && std::is_copy_constructible_v<ACE_Timer_Wheel_Iterator>
+               && std::is_move_constructible_v<ACE_Timer_Wheel_Iterator>
+               && std::is_copy_constructible_v<ACE_Timer_Hash_Iterator>
+               && std::is_move_constructible_v<ACE_Timer_Hash_Iterator>,
+               "Timer iterators preserve their copy construction behavior");
 #include "ace/Time_Policy.h"
 #include "ace/Recursive_Thread_Mutex.h"
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Containers_T.h"
 #include "ace/Event_Handler.h"
+
+#include <memory>
+#include <limits>
+#include <new>
 
 // Number of iterations for the performance tests.  Some platforms
 // have a very high ACE_DEFAULT_TIMERS (HP-UX is 400), so limit this
@@ -44,7 +58,7 @@ static int max_iterations = ACE_DEFAULT_TIMERS * 100;
 static int TIMER_DISTANCE = 50;
 
 // Array of timer ids assigned to us that we need to keep track of.
-static long *timer_ids = nullptr;
+static std::unique_ptr<long[]> timer_ids;
 
 class Example_Handler : public ACE_Event_Handler
 {
@@ -63,12 +77,12 @@ public:
   {
     int *act = (int *) arg;
     ACE_TEST_ASSERT (*act == 42 || *act == 007);
-    int result = 0;
+    int result {};
 
     if (*act == 007)
-      {
-        result = -1; // This is the special value to trigger a handle_close
-      }
+    {
+      result = -1; // This is the special value to trigger a handle_close
+    }
 
     delete act;
     return result;
@@ -131,7 +145,7 @@ test_functionality (ACE_Timer_Queue *tq)
 {
   Example_Handler eh;
 
-  ACE_TEST_ASSERT (tq->is_empty () != 0);
+  ACE_TEST_ASSERT (tq->is_empty ());
   ACE_TEST_ASSERT (ACE_Time_Value::zero == ACE_Time_Value (0));
   long timer_id;
   long timer_id2;
@@ -156,7 +170,7 @@ test_functionality (ACE_Timer_Queue *tq)
   tq->cancel (timer_id2, &timer_act);
   delete (int *) timer_act;
 
-  ACE_TEST_ASSERT (tq->is_empty () == 1);
+  ACE_TEST_ASSERT (tq->is_empty ());
   ACE_TEST_ASSERT (eh.close_count_ == 0);
 
   ACE_NEW (timer_act, int (1));
@@ -164,21 +178,21 @@ test_functionality (ACE_Timer_Queue *tq)
                            timer_act,
                            tq->gettimeofday ());
   ACE_TEST_ASSERT (timer_id != -1);
-  ACE_TEST_ASSERT (tq->is_empty () == 0); //==
+  ACE_TEST_ASSERT (!tq->is_empty ()); //==
 
   ACE_NEW (timer_act, int (42));
   result = tq->schedule (&eh,
                          timer_act,
                          tq->gettimeofday ());
   ACE_TEST_ASSERT (result != -1);
-  ACE_TEST_ASSERT (tq->is_empty () == 0); //==
+  ACE_TEST_ASSERT (!tq->is_empty ()); //==
 
   ACE_NEW (timer_act, int (42));
   result = tq->schedule (&eh,
                          timer_act,
                          tq->gettimeofday ());
   ACE_TEST_ASSERT (result != -1);
-  ACE_TEST_ASSERT (tq->is_empty () == 0); //==
+  ACE_TEST_ASSERT (!tq->is_empty ()); //==
 
   // The following method will trigger a call to <handle_close>.
   ACE_TEST_ASSERT (eh.close_count_ == 0);
@@ -186,7 +200,7 @@ test_functionality (ACE_Timer_Queue *tq)
   ACE_TEST_ASSERT (result == 1);
   delete (int *) timer_act;
 
-  ACE_TEST_ASSERT (tq->is_empty () == 0);
+  ACE_TEST_ASSERT (!tq->is_empty ());
   ACE_TEST_ASSERT (eh.close_count_ == 1);
 
   result = tq->expire ();
@@ -224,7 +238,7 @@ test_functionality (ACE_Timer_Queue *tq)
   ACE_TEST_ASSERT (result == 1);
   ACE_TEST_ASSERT (eh.close_count_ == 2);
 
-  ACE_TEST_ASSERT (tq->is_empty () != 0);
+  ACE_TEST_ASSERT (tq->is_empty ());
   delete (int *) timer_act2;
   delete (int *) timer_act1;
 
@@ -251,7 +265,7 @@ test_functionality (ACE_Timer_Queue *tq)
   delete (int *) timer_act;
 
   ACE_TEST_ASSERT (eh.close_count_ == 2); // Only one call to handle_close() even though two timers
-  ACE_TEST_ASSERT (tq->is_empty () != 0);
+  ACE_TEST_ASSERT (tq->is_empty ());
 
   result = tq->expire ();
   ACE_TEST_ASSERT (result == 0);
@@ -308,13 +322,17 @@ test_performance (ACE_Timer_Queue *tq,
   int i;
   void const *timer_act {};
 
-  ACE_TEST_ASSERT (tq->is_empty () != 0);
+  ACE_TEST_ASSERT (tq->is_empty ());
   ACE_TEST_ASSERT (ACE_Time_Value::zero == ACE_Time_Value (0));
 
   // Test the amount of time required to schedule all the timers.
 
-  ACE_Time_Value *times = nullptr;
-  ACE_NEW (times, ACE_Time_Value[max_iterations]);
+  std::unique_ptr<ACE_Time_Value[]> const times (new (std::nothrow) ACE_Time_Value[max_iterations]);
+  if (!times)
+    {
+      errno = ENOMEM;
+      return;
+    }
 
   // Set up a bunch of times TIMER_DISTANCE ms apart.
   for (i = 0; i < max_iterations; ++i)
@@ -336,7 +354,7 @@ test_performance (ACE_Timer_Queue *tq,
       ACE_TEST_ASSERT (timer_ids[i] != -1);
     }
 
-  ACE_TEST_ASSERT (tq->is_empty () == 0);
+  ACE_TEST_ASSERT (!tq->is_empty ());
 
   timer.stop ();
 
@@ -366,7 +384,7 @@ test_performance (ACE_Timer_Queue *tq,
 
   timer.stop ();
 
-  ACE_TEST_ASSERT (tq->is_empty () != 0);
+  ACE_TEST_ASSERT (tq->is_empty ());
 
   timer.elapsed_time (et);
 
@@ -392,14 +410,14 @@ test_performance (ACE_Timer_Queue *tq,
       ACE_TEST_ASSERT (result != -1);
     }
 
-  ACE_TEST_ASSERT (tq->is_empty () == 0);
+  ACE_TEST_ASSERT (!tq->is_empty ());
 
   // Expire all the timers.
   tq->expire (last_time + ACE_Time_Value(1));
 
   timer.stop ();
 
-  ACE_TEST_ASSERT (tq->is_empty () != 0);
+  ACE_TEST_ASSERT (tq->is_empty ());
 
   timer.elapsed_time (et);
 
@@ -413,9 +431,7 @@ test_performance (ACE_Timer_Queue *tq,
               ACE_TEXT ("time per call = %f usecs\n"),
               (et.user_time / ACE_timer_t (max_iterations)) * 1000000));
 
-  randomize (times,
-             max_iterations,
-             static_cast<unsigned int> (ACE_OS::time (nullptr)));
+  randomize (times.get (), max_iterations, static_cast<unsigned int> (ACE_OS::time (nullptr)));
 
   // Test the amount of time required to randomly cancel all the
   // timers.
@@ -429,7 +445,7 @@ test_performance (ACE_Timer_Queue *tq,
       ACE_TEST_ASSERT (timer_ids[i] != -1);
     }
 
-  ACE_TEST_ASSERT (tq->is_empty () == 0);
+  ACE_TEST_ASSERT (!tq->is_empty ());
 
   timer.start ();
 
@@ -439,7 +455,7 @@ test_performance (ACE_Timer_Queue *tq,
       delete (int *) timer_act;
     }
 
-  ACE_TEST_ASSERT (tq->is_empty () != 0);
+  ACE_TEST_ASSERT (tq->is_empty ());
 
   timer.stop ();
 
@@ -473,7 +489,7 @@ test_performance (ACE_Timer_Queue *tq,
 
   timer.stop ();
 
-  ACE_TEST_ASSERT (tq->is_empty () == 0);
+  ACE_TEST_ASSERT (!tq->is_empty ());
 
   timer.elapsed_time (et);
 
@@ -510,8 +526,6 @@ test_performance (ACE_Timer_Queue *tq,
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("time per call = %f usecs\n"),
               (et.user_time / ACE_timer_t (max_iterations)) * 1000000));
-
-  delete [] times;
 }
 
 // This test function was contributed with Bugzilla #2447 to test validity
@@ -539,13 +553,13 @@ test_unique_timer_heap_ids ()
           continue;
         }
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Schedule timer %d. Timer id = %d\n"),
+                  ACE_TEXT ("Schedule timer %d. Timer id = %Ld\n"),
                   i,
                   timer_id));
       if (1 == timer_ids.insert (timer_id))
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("Pass %d, id %d is not unique\n"),
+                      ACE_TEXT ("Pass %d, id %Ld is not unique\n"),
                       i,
                       timer_id));
           all_unique = false;
@@ -554,7 +568,7 @@ test_unique_timer_heap_ids ()
       if (i == 0 || i == 1 || i == 47 || i == 48)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("Free Timer %d. Timer Id = %d\n"),
+                      ACE_TEXT ("Free Timer %d. Timer Id = %Ld\n"),
                       i,
                       timer_id));
           timer_heap.cancel (timer_id);
@@ -575,6 +589,27 @@ test_unique_timer_heap_ids ()
   }
 
   return;
+}
+
+static void
+test_invalid_timer_heap_ids ()
+{
+  Example_Handler handler;
+  ACE_Timer_Heap timer_heap (4);
+  ACE_Time_Value const expiration (1);
+  long const timer_id = timer_heap.schedule (&handler, nullptr, expiration);
+  ACE_TEST_ASSERT (timer_id >= 0);
+
+  ACE_TEST_ASSERT (timer_heap.cancel (-1) == 0);
+  ACE_TEST_ASSERT (timer_heap.reset_interval (-1, expiration) == -1);
+  ACE_TEST_ASSERT (timer_heap.cancel (4) == 0);
+  ACE_TEST_ASSERT (timer_heap.reset_interval (4, expiration) == -1);
+  ACE_TEST_ASSERT (timer_heap.cancel ((std::numeric_limits<long>::max) ()) == 0);
+  ACE_TEST_ASSERT (timer_heap.reset_interval ((std::numeric_limits<long>::max) (), expiration) == -1);
+
+  ACE_TEST_ASSERT (timer_heap.reset_interval (timer_id, expiration) == 0);
+  ACE_TEST_ASSERT (timer_heap.cancel (timer_id) == 1);
+  ACE_TEST_ASSERT (timer_heap.is_empty ());
 }
 
 /**
@@ -687,7 +722,9 @@ run_main (int argc, ACE_TCHAR *argv[])
                   -1);
 
   // new (optimized) version
-  using timer_heap_hr_type = ACE_Timer_Heap_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX, ACE_HR_Time_Policy>;
+  using timer_heap_hr_type =
+    ACE_Timer_Heap_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall,
+                     ACE_SYNCH::RECURSIVE_MUTEX, ACE_HR_Time_Policy>;
   ACE_NEW_RETURN (tq_stack,
                   Timer_Queue_Stack (new timer_heap_hr_type,
                                      ACE_TEXT ("ACE_Timer_Heap (high-res timer)"),
@@ -695,9 +732,12 @@ run_main (int argc, ACE_TCHAR *argv[])
                   -1);
 
   // Create the Timer ID array
-  ACE_NEW_RETURN (timer_ids,
-                  long[max_iterations],
-                  -1);
+  timer_ids.reset (new (std::nothrow) long[max_iterations]);
+  if (!timer_ids)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
 
   Timer_Queue_Stack *tq_ptr = tq_stack;
 
@@ -715,12 +755,11 @@ run_main (int argc, ACE_TCHAR *argv[])
       tq_ptr = tq_ptr->next_;
       delete temp;
     }
-  delete [] timer_ids;
-
   ACE_DEBUG
     ((LM_DEBUG,
       ACE_TEXT ("**** starting unique IDs test for ACE_Timer_Heap\n")));
   test_unique_timer_heap_ids ();
+  test_invalid_timer_heap_ids ();
 
   ACE_END_TEST;
   return 0;

@@ -105,7 +105,7 @@ namespace TAO
     TAO_SYNCH_MUTEX lock_ogid_;
 
     /// Next ogid to be allocated.
-    PortableGroup::ObjectGroupId next_ogid_;
+    PortableGroup::ObjectGroupId next_ogid_ { 1 };
   };
 } //namespace TAO
 

@@ -45,7 +45,7 @@ namespace ACE
       /// Create an Addr suitable for use on the inside of a firewall this
       /// take a string used to populate the htid_ member. With this address,
       /// the IP addr form is ignored.
-      Addr (char const *htid);
+      explicit Addr (char const* htid);
 
       /// Initialize an Addr for the outside of a firewall. In this form,
       /// the htid_ is an empty string and the arguments are passed to the

@@ -3,9 +3,10 @@
 #include "ace/Thread.h"
 #include "ace/Sig_Handler.h"
 #include "ace/OS_NS_errno.h"
-#include <memory>
 
 #if defined (ACE_WIN32)
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -67,7 +68,7 @@ ACE_WFMO_Reactor_Handler_Repository::Common_Info::dump () const
               this->io_entry_));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Event Handler = %d\n"),
+              ACE_TEXT ("Event Handler = %@\n"),
               this->event_handler_));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -87,7 +88,7 @@ ACE_WFMO_Reactor_Handler_Repository::Common_Info::dump () const
               this->delete_entry_));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Close Masks = %d\n"),
+              ACE_TEXT ("Close Masks = %Lu\n"),
               this->close_masks_));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -336,11 +337,11 @@ ACE_WFMO_Reactor_Handler_Repository::scheduled_for_deletion (size_t slot) const
 {
   if (ACE_Thread::self () == this->wfmo_reactor_.owner_i ())
     {
-      return this->current_info_[slot].delete_entry_ == true;
+      return this->current_info_[slot].delete_entry_;
     }
   else
     {
-      return this->current_info_[slot + 1].delete_entry_ == true;
+      return this->current_info_[slot + 1].delete_entry_;
     }
 }
 
@@ -409,9 +410,11 @@ ACE_WFMO_Reactor_Handler_Repository::unbind (ACE_HANDLE handle,
                                      changes_required);
 
   if (changes_required)
-    // Wake up all threads in WaitForMultipleObjects so that they can
-    // reconsult the handle set
-    this->wfmo_reactor_.wakeup_all_threads ();
+    {
+      // Wake up all threads in WaitForMultipleObjects so that they can
+      // reconsult the handle set
+      this->wfmo_reactor_.wakeup_all_threads ();
+    }
 
   return result;
 }
@@ -666,9 +669,11 @@ ACE_WFMO_Reactor::suspend_handler (ACE_HANDLE handle)
                                           changes_required);
 
   if (changes_required)
-    // Wake up all threads in WaitForMultipleObjects so that they can
-    // reconsult the handle set
-    this->wakeup_all_threads ();
+    {
+      // Wake up all threads in WaitForMultipleObjects so that they can
+      // reconsult the handle set
+      this->wakeup_all_threads ();
+    }
 
   return result;
 }
@@ -704,7 +709,7 @@ ACE_INLINE int
 ACE_WFMO_Reactor::suspend_handlers ()
 {
   bool error = false;
-  int result = 0;
+  int result {};
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   // First suspend all current handles
@@ -726,7 +731,7 @@ ACE_WFMO_Reactor::suspend_handlers ()
     }
 
   // Then suspend all to_be_added_handles
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->handler_rep_.handles_to_be_added_ && !error;
        ++i)
     {
@@ -765,9 +770,11 @@ ACE_WFMO_Reactor::resume_handler (ACE_HANDLE handle)
     this->handler_rep_.resume_handler_i (handle, changes_required);
 
   if (changes_required)
-    // Wake up all threads in WaitForMultipleObjects so that they can
-    // reconsult the handle set
-    this->wakeup_all_threads ();
+    {
+      // Wake up all threads in WaitForMultipleObjects so that they can
+      // reconsult the handle set
+      this->wakeup_all_threads ();
+    }
 
   return result;
 }
@@ -804,11 +811,11 @@ ACE_INLINE int
 ACE_WFMO_Reactor::resume_handlers ()
 {
   bool error = false;
-  int result = 0;
+  int result {};
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   bool changes_required = false;
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->handler_rep_.suspended_handles_ && !error;
        ++i)
     {
@@ -822,7 +829,7 @@ ACE_WFMO_Reactor::resume_handlers ()
     }
 
   // Then resume all to_be_added_handles
-  for (size_t i = 0;
+  for (size_t i {};
         i < this->handler_rep_.handles_to_be_added_ && !error;
         ++i)
     {
@@ -995,7 +1002,7 @@ ACE_WFMO_Reactor::register_handler (ACE_Sig_Set const &sigset,
                                     ACE_Event_Handler *new_sh,
                                     ACE_Sig_Action *new_disp)
 {
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
@@ -1028,7 +1035,7 @@ ACE_WFMO_Reactor::remove_handler (int signum,
 ACE_INLINE int
 ACE_WFMO_Reactor::remove_handler (ACE_Sig_Set const &sigset)
 {
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)

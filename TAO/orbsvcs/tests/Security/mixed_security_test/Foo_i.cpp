@@ -11,7 +11,7 @@ Foo_i::Foo_i (CORBA::ORB_ptr orb,
 void
 Foo_i::baz ()
 {
-  if (this->current_.in() == 0)
+  if (CORBA::is_nil (this->current_.in ()))
     {
       ACE_DEBUG ((LM_DEBUG, "FOO (%P|%t) No ClientCredentials available\n"));
       return;
@@ -25,7 +25,7 @@ Foo_i::baz ()
       CORBA::String_var id = credentials->creds_id ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "FOO (%P|%t) ClientCredentials ID: %s\n", id.in ()));
+                  "FOO (%P|%t) ClientCredentials ID: %C\n", id.in ()));
       return;
     }
   catch (CORBA::BAD_INV_ORDER const &ex)

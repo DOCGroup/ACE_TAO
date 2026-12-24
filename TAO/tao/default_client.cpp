@@ -69,9 +69,7 @@ TAO_Default_Client_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
 {
   ACE_TRACE ("TAO_Default_Client_Strategy_Factory::parse_args");
 
-  int curarg;
-
-  for (curarg = 0; curarg < argc && argv[curarg]; ++curarg)
+  for (int curarg {}; curarg < argc && argv[curarg]; ++curarg)
     {
       if (ACE_OS::strcasecmp (argv[curarg],
                               ACE_TEXT("-ORBClientConnectionHandler")) == 0
@@ -366,7 +364,7 @@ TAO_Default_Client_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
                                ACE_TEXT("-ORBForwardOnReplyClosedLimit"))
                == 0)
          {
-           ++curarg;
+          ++curarg;
            if (curarg < argc)
              {
                ACE_TCHAR* name = argv[curarg];

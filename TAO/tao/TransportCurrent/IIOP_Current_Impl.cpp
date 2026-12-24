@@ -16,7 +16,7 @@ namespace TAO
   namespace Transport
   {
     TAO_IIOP_Connection_Handler *
-    IIOP_Current_Impl::handler ()
+    IIOP_Current_Impl::handler () const
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
       TAO_Transport const * const t = this->transport ();
@@ -45,23 +45,15 @@ namespace TAO
 #endif
     }
 
-
-    /// Ctor
-
     IIOP_Current_Impl::IIOP_Current_Impl (TAO_ORB_Core *core, size_t tss_slot_id)
       : Current_Impl (core, tss_slot_id)
     {
     }
 
-    IIOP_Current_Impl::~IIOP_Current_Impl () = default;
-
-
     CORBA::Long
     IIOP_Current_Impl::id ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
-      // Need to use cast to pacify windows compilers complaining
-      // about the implicit HANDLE -> CORBA::Long conversion.
       ACE_HANDLE const handle = this->handler ()->get_handle ();
 #if defined (ACE_WIN32)
       intptr_t const integer_handle = reinterpret_cast<intptr_t> (handle);

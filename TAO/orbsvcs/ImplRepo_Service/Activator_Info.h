@@ -16,7 +16,7 @@
 struct Activator_Info
 {
   Activator_Info ();
-  Activator_Info (const Activator_Info& other);
+  Activator_Info (Activator_Info const &other);
 
   Activator_Info (ACE_CString const& aname,
     CORBA::Long atoken,

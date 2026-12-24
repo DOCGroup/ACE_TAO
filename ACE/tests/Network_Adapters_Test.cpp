@@ -6,9 +6,8 @@
 
 // We need this to be able to check for ACE_HAS_ICMP_SUPPORT
 #include "ace/config-all.h"
-#include <iterator>
-#include <cstring>
 #include "test_config.h"
+#include <iterator>
 
 #if defined (ACE_HAS_ICMP_SUPPORT) && (ACE_HAS_ICMP_SUPPORT == 1) && \
   !defined ACE_LACKS_GETPROTOBYNAME
@@ -17,14 +16,15 @@
 #include "ace/Get_Opt.h"
 #include "ace/Signal.h"
 #include "ace/High_Res_Timer.h"
-#include "ace/Atomic_Op.h"
 #include "ace/Sched_Params.h"
 #include "ace/Reactor.h"
 #include "ace/Timer_Queue.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/Timer_Heap.h"
+#include <cstring>
 #include <memory>
+#include <new>
 
 #include "Network_Adapters_Test.h"
 
@@ -357,13 +357,13 @@ Echo_Handler::dispatch_echo_checks (int first_call)
           if (this->ping_socket ().send_echo_check (
                 this->remote_addrs_[i],
                 this->connect_to_remote_) == -1)
-            {
-              ACE_ERROR
-                ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) Echo_Handler::dispatch_echo_checks - ")
-                  ACE_TEXT ("failed for this->remote_addrs_[%d].\n"),
-                  i));
-            }
+              {
+                ACE_ERROR
+                  ((LM_ERROR,
+                    ACE_TEXT ("(%P|%t) Echo_Handler::dispatch_echo_checks - ")
+                    ACE_TEXT ("failed for this->remote_addrs_[%B].\n"),
+                    i));
+              }
         }
     }
 
@@ -512,7 +512,7 @@ Echo_Handler::handle_timeout (ACE_Time_Value const &,
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Echo_Handler::handle_timeout - ")
-                      ACE_TEXT ("this->success_status_[%d] is not zero. ")
+                      ACE_TEXT ("this->success_status_[%B] is not zero. ")
                       ACE_TEXT ("Need to proceed echo-checks.\n"), i));
           break;
         }
@@ -564,7 +564,7 @@ Echo_Handler::does_echo_test_successful ()
 }
 
 Stop_Handler::Stop_Handler (ACE_Reactor * const reactor)
-  : counter_ ((counter_sig) 1)
+  : counter_ (1)
 {
   this->reactor (reactor);
   ACE_OS::memset (this->handlers_to_stop_,
@@ -641,17 +641,17 @@ Stop_Handler::handle_input (ACE_HANDLE handle)
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%P|%t) Stop_Handler::handle_input - entered\n")));
 
-  for (size_t i = 0; i < HANDLERS_TO_STOP_TABLE_SIZE; ++i)
+  for (ACE_Event_Handler *&handler : this->handlers_to_stop_)
     {
       // remove from the reactor's tables all non-null entries
-      if (this->handlers_to_stop_[i])
+      if (handler)
         {
           // protect from deleted pointer
           try
             {
-              this->reactor ()->cancel_timer (this->handlers_to_stop_[i]);
+              this->reactor ()->cancel_timer (handler);
               this->reactor ()->remove_handler
-                (this->handlers_to_stop_[i],
+                (handler,
                  ACE_Event_Handler::ALL_EVENTS_MASK
                  | ACE_Event_Handler::DONT_CALL);
             }
@@ -662,7 +662,7 @@ Stop_Handler::handle_input (ACE_HANDLE handle)
                           ACE_TEXT ("EXCEPTION CATCHED. Most probably ")
                           ACE_TEXT ("handler's pointer has been deleted.\n")));
             }
-          this->handlers_to_stop_[i] = nullptr;
+          handler = nullptr;
         }
     }
 
@@ -729,7 +729,8 @@ Stop_Handler::register_handler (ACE_Event_Handler *handler)
        (index < HANDLERS_TO_STOP_TABLE_SIZE &&
         this->handlers_to_stop_[index]);
        ++index)
-    ;
+    {
+    }
 
   if (index == HANDLERS_TO_STOP_TABLE_SIZE)
     {
@@ -763,7 +764,8 @@ Stop_Handler::unregister_handler (ACE_Event_Handler *handler)
        (index < HANDLERS_TO_STOP_TABLE_SIZE &&
         handler != this->handlers_to_stop_[index]);
        ++index)
-    ;
+    {
+    }
 
   size_t entrance = 0;
   if (index == HANDLERS_TO_STOP_TABLE_SIZE)
@@ -854,7 +856,7 @@ int
 Repeats_Handler::handle_timeout (ACE_Time_Value const &,
                                  void const *)
 {
-  ++this->counter_ ;
+  ++this->counter_;
   if (one_button_test && this->counter_ > 3)
     {
       ACE_OS::raise (SIGINT);
@@ -940,13 +942,13 @@ is_ip_address_local (char const * const ip_to_bind)
 
   // debugging messages
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("is_ip_address_local () - there are %d interfaces\n"),
+              ACE_TEXT ("is_ip_address_local () - there are %B interfaces\n"),
               how_many));
 
   for (size_t i = 0; i < how_many; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\t%s\n"),
+                  ACE_TEXT ("\t%C\n"),
                   the_addr_array[i].get_host_addr ()));
     }
 
@@ -972,9 +974,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       repeats_seconds_timer = 2;
       number_of_ping_points = 1;
 
-      ACE_OS::strncpy (ping_points_ips [0],
-                       "127.0.0.1",
-                       sizeof ping_points_ips [0]);
+      ACE_OS::strsncpy (ping_points_ips [0], "127.0.0.1", std::size (ping_points_ips [0]));
 
       ping_points_addrs[0].set ((u_short) 0, ping_points_ips[0]);
       return 0;
@@ -989,7 +989,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'b':     // ip-address of the interface to bind to
-          ACE_OS::strncpy (local_ip_to_bind, ACE_TEXT_ALWAYS_CHAR (get_opt.optarg), std::size (local_ip_to_bind));
+          ACE_OS::strsncpy (local_ip_to_bind, ACE_TEXT_ALWAYS_CHAR (get_opt.optarg), std::size (local_ip_to_bind));
 
           if (!ACE_OS::strlen (local_ip_to_bind) ||
               b_temp_addr.set ((u_short)0, local_ip_to_bind) != 0)
@@ -1083,21 +1083,16 @@ run_main (int argc, ACE_TCHAR *argv[])
   // timer.  Why does this test require such precision for a 1 second
   // timer is beyond me ...  I think it is a cut&paste error.
   //
-  // The use of auto_ptr<> is optional, ACE uses dangerous memory
-  // management idioms everywhere, I thought I could demonstrate how
-  // to do it right in at least one test.  Notice the lack of
-  // ACE_NEW_RETURN, that monstrosity has no business in proper C++
-  // code ...
-  std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq(
-      new ACE_Timer_Heap_Variable_Time_Source);
+  std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq = std::make_unique<ACE_Timer_Heap_Variable_Time_Source> ();
   // ... notice how the policy is in the derived timer queue type.
   // The abstract timer queue does not have a time policy ...
-  tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);
+  ACE_FPointer_Time_Policy const time_policy (&ACE_High_Res_Timer::gettimeofday_hr);
+  tq->set_time_policy (time_policy);
   // ... and then the timer queue is replaced.  Strangely, the reactor
   // does *not* copy the timers, it just deletes the existing timer
   // queue ....
   main_reactor->timer_queue(tq.get());
-  // ... the reactor does not assume ownership
+  // The reactor borrows this timer queue; tq keeps it alive through the test.
 
   /**
    * Stop_Handler's is supposed to stop the activity of all
@@ -1115,8 +1110,12 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_OS::exit(-2);
     }
 
-  ACE_TCHAR *ping_status = nullptr;
-  ACE_NEW_RETURN (ping_status, ACE_TCHAR[number_of_ping_points], -1);
+  std::unique_ptr<ACE_TCHAR[]> const ping_status (new (std::nothrow) ACE_TCHAR[number_of_ping_points]);
+  if (!ping_status)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
 
   // wait_echo_reply_timer is in msec
   int seconds = 0;
@@ -1139,7 +1138,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                               wait_timer,
                               ping_points_addrs,
                               number_of_ping_points,
-                              ping_status,
+                              ping_status.get (),
                               2,  // max_attempts_number
                               local_adapter) == -1)
         {
@@ -1160,7 +1159,6 @@ run_main (int argc, ACE_TCHAR *argv[])
               res = -4;
             }
           delete ping_handler;
-          delete [] ping_status;
           delete main_reactor;
           delete stop_handler;
 
@@ -1177,7 +1175,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                               wait_timer,
                               ping_points_addrs,
                               number_of_ping_points,
-                              ping_status,
+                              ping_status.get (),
                               2) == -1)   // max_attempts_number
         {
           int res = 0;
@@ -1195,7 +1193,6 @@ run_main (int argc, ACE_TCHAR *argv[])
               res = -4;
             }
           delete ping_handler;
-          delete [] ping_status;
           delete main_reactor;
           delete stop_handler;
 
@@ -1216,7 +1213,6 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       delete repeats_handler;
       delete ping_handler;
-      delete [] ping_status;
       delete main_reactor;
       delete stop_handler;
 
@@ -1239,7 +1235,6 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   delete repeats_handler;
   delete ping_handler;
-  delete [] ping_status;
   delete main_reactor;
   delete stop_handler;
 

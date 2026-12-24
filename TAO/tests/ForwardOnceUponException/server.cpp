@@ -7,7 +7,7 @@
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_file {ACE_TEXT ("test.ior")};
   int expect_servant_calls {1};
   int raise_exception {TAO::FOE_NON};
   int num_requests {1};
@@ -17,10 +17,10 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:e:r:i:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -49,9 +49,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
+      Server_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
@@ -92,13 +92,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       table->bind ("Simple_Server", ior.in ());
 
-      //ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
-
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+          ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
@@ -108,20 +112,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)server: event loop finished\n"));
 
-      // If expect_servant_calls is 0, it means it's the request forward looping case so the
-      // servant continue receiving calls from a single request. We can not determine how many
-      // servant calls but it should be more than the number of requests.
-      if ((options.expect_servant_calls == 0 && (server_impl.ncalls () > options.num_requests))
-        || (options.expect_servant_calls > 0 && (server_impl.ncalls () == options.expect_servant_calls)))
+      // If expect_servant_calls is 0, this is the request-forwarding loop case. The
+      // servant should receive more calls than there were requests.
+      if ((options.expect_servant_calls == 0 && server_impl.ncalls () > options.num_requests)
+          || (options.expect_servant_calls > 0 && server_impl.ncalls () == options.expect_servant_calls))
       {
         return 0;
       }
-      else
-        ACE_ERROR_RETURN ((LM_ERROR,
-                          "server: Test failed - expected %d servant calls but got %d calls \n",
-                           options.expect_servant_calls, server_impl.ncalls ()),
-                          1);
-     }
+
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "server: Test failed - expected %d servant calls but got %d calls\n",
+                         options.expect_servant_calls, server_impl.ncalls ()),
+                        1);
+    }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");

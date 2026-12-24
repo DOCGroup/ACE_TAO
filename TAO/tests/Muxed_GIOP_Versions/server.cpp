@@ -1,17 +1,21 @@
 #include "test_i.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_output_file {};
-const ACE_TCHAR *corbaloc_arg = ACE_TEXT("corbaloc:iiop:1.0@localhost:12000/ObjectName");
-int niterations = 5;
+#include <memory>
 
-int nthreads = 4;
-int nclient_threads = nthreads;
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {};
+  ACE_TCHAR const *corbaloc {ACE_TEXT ("corbaloc:iiop:1.0@localhost:12000/ObjectName")};
+  int iterations {5};
+  int client_threads {4};
+  int server_threads {4};
+};
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c:l:i:o:n:"));
   int c {};
@@ -20,39 +24,38 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'c':
-        nclient_threads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.client_threads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'l':
-        corbaloc_arg = get_opts.opt_arg ();
+        options.corbaloc = get_opts.opt_arg ();
         break;
 
       case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case 'n':
-        nthreads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.server_threads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-c <# client threads> "
-                           "-i <# iterations> "
-                           "-l <corba loc> "
-                           "-n <# server threads> "
-                           "-o <iorfile> "
-                           "\n",
+                           ACE_TEXT ("usage:  %s "
+                                     "-c <# client threads> "
+                                     "-i <# iterations> "
+                                     "-l <corba loc> "
+                                     "-n <# server threads> "
+                                     "-o <iorfile> "
+                                     "\n"),
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -64,14 +67,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  /// ctor
-  Worker (CORBA::ORB_ptr orb);
+  explicit Worker (CORBA::ORB_ptr orb);
+
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
 
-  /// The thread entry point.
   int svc () override;
 
 private:
@@ -87,29 +89,21 @@ private:
 class SelfClient : public ACE_Task_Base
 {
 public:
-  SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server, int niterations);
   SelfClient (SelfClient const &) = delete;
   SelfClient (SelfClient &&) = delete;
   SelfClient &operator= (SelfClient const &) = delete;
   SelfClient &operator= (SelfClient &&) = delete;
+  SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server, Server_Options const &options);
 
   int svc () override;
-  // The thread entry point.
 
 private:
   void validate_connection ();
-  // Validate the connection
 
-private:
-  /// The server.
-  Simple_Server_var server_;
-
-  CORBA::ORB_var orb_;
-
-  /// The number of iterations on each client thread.
-  int niterations_;
-
-
+  Simple_Server_var server_ {};
+  CORBA::ORB_var orb_ {};
+  ACE_TString corbaloc_;
+  int const iterations_;
   TAO_SYNCH_MUTEX mutex_ {};
 };
 
@@ -118,15 +112,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      Server_Options options {};
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 
@@ -134,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -144,6 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       Simple_Server_i (orb.in ()),
                       -1);
 
+      // ServantBase_var owns this TAO servant through its reference count.
       PortableServer::ServantBase_var const owner_transfer (server_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl);
@@ -154,18 +149,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (options.ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w")),
+            ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "(%P|%t) Cannot open output file for writing IOR: %s",
-                               ior_output_file),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("(%P|%t) Cannot open output file for writing IOR: %s"),
+                                 options.ior_output_file),
+                                1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
@@ -173,16 +171,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Worker worker (orb.in ());
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
-                           nthreads) != 0)
+                           options.server_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Cannot activate client threads\n"),
+                           ACE_TEXT ("(%P|%t) Cannot activate server threads\n")),
                           1);
 
-      SelfClient selfabuse (orb.in(), server.in(), niterations);
+      SelfClient selfabuse (orb.in (), server.in (), options);
       if (selfabuse.activate (THR_NEW_LWP | THR_JOINABLE,
-                              nclient_threads) != 0)
+                              options.client_threads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%P|%t) Cannot activate abusive threads\n"),
+                           ACE_TEXT ("(%P|%t) Cannot activate self-client threads\n")),
                           1);
 
       selfabuse.thr_mgr ()->wait ();
@@ -190,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       worker.thr_mgr ()->wait ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) event loop finished\n"));
+                  ACE_TEXT ("(%P|%t) event loop finished\n")));
     }
   catch (CORBA::Exception const &ex)
     {
@@ -220,11 +218,11 @@ Worker::svc ()
   return 0;
 }
 
-SelfClient::SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server,
-                int niterations)
+SelfClient::SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server, Server_Options const &options)
   : server_ (Simple_Server::_duplicate (server)),
-         orb_ (CORBA::ORB::_duplicate (orb)),
-     niterations_ (niterations)
+    orb_ (CORBA::ORB::_duplicate (orb)),
+    corbaloc_ (options.corbaloc),
+    iterations_ (options.iterations)
 {
 }
 
@@ -255,32 +253,31 @@ SelfClient::svc ()
     {
       this->validate_connection ();
 
-      for (int i {}; i < this->niterations_; ++i)
+      for (int i {}; i < this->iterations_; ++i)
         {
           try
             {
-              CORBA::Object_var const probably_not_exist = orb_->string_to_object (corbaloc_arg);
+              CORBA::Object_var const probably_not_exist = this->orb_->string_to_object (this->corbaloc_.c_str ());
 
 
               if (CORBA::is_nil (probably_not_exist.in ()))
                 {
-                  ACE_DEBUG ((LM_DEBUG, "not found\n", corbaloc_arg));
+                  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("not found\n")));
                 }
               else
                 {
-                  Simple_Server_var newserver =
-                    Simple_Server::_narrow (probably_not_exist.in ());
+                  Simple_Server_var const new_server = Simple_Server::_narrow (probably_not_exist.in ());
 
                   // should throw an exception
-                  if (CORBA::is_nil (newserver.in()))
+                  if (CORBA::is_nil (new_server.in ()))
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "(%P|%t)  Not found it\n"));
+                                  ACE_TEXT ("(%P|%t) Not found it\n")));
                     }
                   else
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "(%P|%t) Found it\n"));
+                                  ACE_TEXT ("(%P|%t) Found it\n")));
                     }
                 }
             }

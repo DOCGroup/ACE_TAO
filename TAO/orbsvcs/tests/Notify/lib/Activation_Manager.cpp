@@ -5,36 +5,37 @@
 #include "Command_Builder.h"
 #include "Name.h"
 #include "ace/Barrier.h"
+#include <memory>
+
+void
+TAO_Notify_Tests_Activation_Manager::File_Closer::operator() (FILE *file) const noexcept
+{
+  ACE_OS::fclose (file);
+}
 
 TAO_Notify_Tests_Activation_Manager::TAO_Notify_Tests_Activation_Manager ()
-  : barrier_ (0)
-  , active_suppliers_ {}
+  : active_suppliers_ {}
   , active_consumers_ {}
   , active_done_ (lock_)
-  , ior_output_file_ (0)
   , started_ {}
   , started_condition_ (lock_)
 {
   LOOKUP_MANAGER->_register (this);
 }
 
-TAO_Notify_Tests_Activation_Manager::~TAO_Notify_Tests_Activation_Manager ()
-{
-  delete this->barrier_;
-
-  if (this->ior_output_file_)
-    ACE_OS::fclose(this->ior_output_file_);
-}
+TAO_Notify_Tests_Activation_Manager::~TAO_Notify_Tests_Activation_Manager () = default;
 
 int
 TAO_Notify_Tests_Activation_Manager::ior_output_file (ACE_TCHAR const *file_name)
 {
-  this->ior_output_file_ = ACE_OS::fopen (file_name, ACE_TEXT("w"));
+  FILE * const output = ACE_OS::fopen (file_name, ACE_TEXT ("w"));
+  if (output == nullptr)
+    {
+      return -1;
+    }
 
-  if (this->ior_output_file_ == 0)
-    return -1;
-  else
-    return 0;
+  this->ior_output_file_.reset (output);
+  return 0;
 }
 
 int
@@ -162,21 +163,16 @@ TAO_Notify_Tests_Activation_Manager::activate_suppliers ()
 {
   TAO_Notify_Tests_PeriodicSupplier_Iterator iter(this->supplier_map_);
 
-  TAO_Notify_Tests_PeriodicSupplier_Entry *entry {};
+  // Create the barrier that synchronizes activated suppliers.
+  this->barrier_ = std::make_unique<ACE_Barrier> (this->supplier_count () + 1);
 
-  // Create the barrier to synch activated auppiers.
-  this->barrier_ = new ACE_Barrier (this->supplier_count () + 1);
-
-  // For each supplier : activate
-  TAO_Notify_Tests_Periodic_Supplier* supplier = 0;
-
-  for (u_int index = 0; iter.done () == 0; iter.advance (), ++index)
+  for (; iter.done () == 0; iter.advance ())
     {
+      TAO_Notify_Tests_PeriodicSupplier_Entry *entry {};
       if (iter.next (entry) != 0)
         {
-          supplier = entry->int_id_;
-
-          if (supplier->activate_task (this->barrier_) != 0)
+          TAO_Notify_Tests_Periodic_Supplier * const supplier = entry->int_id_;
+          if (supplier->activate_task (this->barrier_.get ()) != 0)
             {
               ACE_DEBUG ((LM_DEBUG, "Supplier list activation failed\n"));
               return -1;
@@ -189,42 +185,34 @@ TAO_Notify_Tests_Activation_Manager::activate_suppliers ()
 }
 
 void
-TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
+TAO_Notify_Tests_Activation_Manager::dump_stats (bool dump_samples)
 {
   char hostname[MAXHOSTNAMELEN] {};
   ACE_OS::hostname (hostname, MAXHOSTNAMELEN);
 
-  /// dump suppliers:
   ACE_TCHAR msg[BUFSIZ] {};
   ACE_OS::sprintf (msg, ACE_TEXT("# Stats generated on %s\n"), hostname);
 
   TAO_Notify_Tests_PeriodicSupplier_Iterator sup_iter(this->supplier_map_);
 
-  TAO_Notify_Tests_PeriodicSupplier_Entry *sup_entry {};
-
-  // For each supplier
-  TAO_Notify_Tests_Periodic_Supplier* supplier = 0;
-
-  u_int index = 0;
-  for (; sup_iter.done () == 0; sup_iter.advance (), ++index)
+  for (; sup_iter.done () == 0; sup_iter.advance ())
     {
+      TAO_Notify_Tests_PeriodicSupplier_Entry *sup_entry {};
       if (sup_iter.next (sup_entry) != 0)
         {
-          supplier = sup_entry->int_id_;
+          TAO_Notify_Tests_Periodic_Supplier * const supplier = sup_entry->int_id_;
           supplier->dump_stats (msg, dump_samples);
         }
     }
 
   TAO_Notify_Tests_PeriodicConsumer_Iterator cons_iter(this->consumer_map_);
 
-  TAO_Notify_Tests_PeriodicConsumer_Entry *cons_entry {};
-
-  TAO_Notify_Tests_Periodic_Consumer* consumer = 0;
-  for (index = 0; cons_iter.done () == 0; cons_iter.advance (), ++index)
+  for (; cons_iter.done () == 0; cons_iter.advance ())
     {
+      TAO_Notify_Tests_PeriodicConsumer_Entry *cons_entry {};
       if (cons_iter.next (cons_entry) != 0)
         {
-          consumer = cons_entry->int_id_;
+          TAO_Notify_Tests_Periodic_Consumer * const consumer = cons_entry->int_id_;
           consumer->dump_stats (msg, dump_samples);
         }
     }
@@ -245,12 +233,14 @@ TAO_Notify_Tests_Activation_Manager::write_ior ()
 
   if (this->ior_output_file_)
     {
-      ACE_OS::fprintf (this->ior_output_file_,
-                       "%s",
-                       str.in ());
-      ACE_OS::fclose (this->ior_output_file_);
-      this->ior_output_file_ = 0;
-  }
+      FILE * const output = this->ior_output_file_.release ();
+      int const write_result = ACE_OS::fprintf (output, "%s", str.in ());
+      int const close_result = ACE_OS::fclose (output);
+      if (write_result < 0 || close_result != 0)
+        {
+          ACE_ERROR ((LM_ERROR, "Failed to write activation manager IOR\n"));
+        }
+    }
 }
 
 void
@@ -258,8 +248,10 @@ TAO_Notify_Tests_Activation_Manager::wait_for_start_signal ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-  while (this->started_ == 0)
-    this->started_condition_.wait (); //@@ use timed wait.
+  while (!this->started_)
+    {
+      this->started_condition_.wait (); //@@ use timed wait.
+    }
 }
 
 void
@@ -287,6 +279,7 @@ TAO_Notify_Tests_Activation_Manager::signal_peer ()
       ACE_ERROR ((LM_ERROR,
                   "Object reference <%s> is nil\n",
                   this->ior_input_file_.c_str ()));
+      return;
     }
 
   peer->start ();

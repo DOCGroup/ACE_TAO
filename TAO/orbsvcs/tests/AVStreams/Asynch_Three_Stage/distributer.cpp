@@ -42,11 +42,6 @@ Distributer_Receiver_StreamEndPoint::get_callback (char const *,
   return 0;
 }
 
-Distributer_Receiver_Callback::Distributer_Receiver_Callback ()
-  : frame_count_ (1)
-{
-}
-
 int
 Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                               TAO_AV_frame_info *,
@@ -93,18 +88,6 @@ Distributer_Receiver_Callback::handle_destroy ()
   return 0;
 }
 
-Distributer::Distributer ()
-  : sender_name_ ("sender")
-  , distributer_name_ ("distributer")
-  , done_ (0)
-  , addr_file_ (ACE_TEXT ("addr_file"))
-{
-}
-
-Distributer::~Distributer ()
-{
-}
-
 Connection_Manager &
 Distributer::connection_manager ()
 {
@@ -123,13 +106,13 @@ Distributer::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'a':
-          this->addr_file_ = opts.opt_arg ();
+          this->options_.addr_file = opts.opt_arg ();
           break;
         case 's':
-          this->sender_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.sender_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'r':
-          this->distributer_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.distributer_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         default:
           ACE_DEBUG ((LM_DEBUG,"Unknown Option\n"));
@@ -175,37 +158,32 @@ Distributer::init (int argc, ACE_TCHAR *argv[])
     return result;
   }
 
-  this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->addr_file_.c_str ()));
+  this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
 
-  ACE_NEW_RETURN (this->distributer_sender_mmdevice_,
-                  TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)),
-                  -1);
+  TAO_MMDevice *sender_mmdevice_servant {};
+  ACE_NEW_RETURN (sender_mmdevice_servant, TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_sender_mmdevice =
-    this->distributer_sender_mmdevice_;
+  PortableServer::ServantBase_var safe_sender_mmdevice = sender_mmdevice_servant;
 
-  AVStreams::MMDevice_var distributer_sender_mmdevice =
-    this->distributer_sender_mmdevice_->_this ();
+  AVStreams::MMDevice_var distributer_sender_mmdevice = sender_mmdevice_servant->_this ();
 
-  ACE_NEW_RETURN (this->distributer_receiver_mmdevice_,
-                  TAO_MMDevice (std::addressof (this->receiver_endpoint_strategy_)),
-                  -1);
+  TAO_MMDevice *receiver_mmdevice_servant {};
+  ACE_NEW_RETURN (receiver_mmdevice_servant, TAO_MMDevice (std::addressof (this->receiver_endpoint_strategy_)), -1);
 
+  PortableServer::ServantBase_var safe_receiver_mmdevice = receiver_mmdevice_servant;
 
-  AVStreams::MMDevice_var distributer_receiver_mmdevice =
-    this->distributer_receiver_mmdevice_->_this ();
+  AVStreams::MMDevice_var distributer_receiver_mmdevice = receiver_mmdevice_servant->_this ();
 
   // Bind to receivers.
-  this->connection_manager_.bind_to_receivers (this->distributer_name_,
-                                               distributer_sender_mmdevice.in ());
+  this->connection_manager_.bind_to_receivers (this->options_.distributer_name, distributer_sender_mmdevice.in ());
 
   // Connect to receivers
   this->connection_manager_.connect_to_receivers (distributer_sender_mmdevice.in ());
 
   // Bind to sender.
-  this->connection_manager_.bind_to_sender (this->sender_name_,
-                                            this->distributer_name_,
+  this->connection_manager_.bind_to_sender (this->options_.sender_name,
+                                            this->options_.distributer_name,
                                             distributer_receiver_mmdevice.in ());
 
   // Connect to sender.
@@ -214,14 +192,14 @@ Distributer::init (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int
+bool
 Distributer::done () const
 {
   return this->done_;
 }
 
 void
-Distributer::done (int done)
+Distributer::done (bool done)
 {
   this->done_ = done;
 }

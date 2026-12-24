@@ -4,7 +4,6 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include "ace/CORBA_macros.h"
 #include "orbsvcs/Concurrency/CC_LockSet.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -40,13 +39,6 @@ CC_LockSet::CC_LockSet (CosConcurrencyControl::LockSet_ptr )
 void
 CC_LockSet::Init ()
 {
-  // Set the mode of the statically allocated locks
-  lock_[CC_IR] = 0;
-  lock_[CC_R] = 0;
-  lock_[CC_U] = 0;
-  lock_[CC_IW] = 0;
-  lock_[CC_W] = 0;
-
   // Acquire the semaphore in order to be able to put requests on hold
   if (semaphore_.acquire () == -1)
     {
@@ -54,19 +46,19 @@ CC_LockSet::Init ()
     }
 }
 
-CC_LockSet::~CC_LockSet () = default;
-
 // Returns true if the requested lock mode is compatible with the
 // modes held. False otherwise.
 
-CORBA::Boolean CC_LockSet::compatible (CC_LockModeEnum mr)
+bool CC_LockSet::compatible (CC_LockModeEnum mr) const
 {
   for (size_t i = CC_IR; i <= CC_W; ++i)
     if (this->lock_[i] > 0)
-      if (!this->compatible_[i][mr])
-        {
-          return false;
-        }
+      {
+        if (!this->compatible_[i][mr])
+          {
+            return false;
+          }
+      }
 
   return true;
 }
@@ -86,10 +78,12 @@ CC_LockSet::lock (CosConcurrencyControl::lock_mode mode)
   // @@ It's important to document somewhere that this code relies on
   // the FIFO properties of ACE_Token!
   if (this->lock_i (lm))
-    if (semaphore_.acquire () == -1)
-      {
-        throw CORBA::INTERNAL ();
-      }
+    {
+      if (semaphore_.acquire () == -1)
+        {
+          throw CORBA::INTERNAL ();
+        }
+    }
 }
 
 // Tries to lock. If it is not possible false is returned.
@@ -152,14 +146,13 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
   // If we do not have a lock held in a weaker mode than the
   // strongest held and we have requests on the semaphore signal
   // the semaphore.
-  while (lock_queue_.size () > 0)
+  while (!this->lock_queue_.empty ())
     {
-      CC_LockModeEnum lock_on_queue = CC_EM;
-
-      lock_queue_.dequeue_head (lock_on_queue);
+      CC_LockModeEnum const lock_on_queue = this->lock_queue_.front ();
 
       if (compatible (lock_on_queue))
         {
+          this->lock_queue_.pop_front ();
           if (semaphore_.release () == -1)
           {
             throw CORBA::INTERNAL ();
@@ -168,7 +161,6 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
         }
       else
         {
-          lock_queue_.enqueue_head (lock_on_queue);
           break;
         }
     }
@@ -187,7 +179,9 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
   CC_LockModeEnum const lm_new = lmconvert (new_mode);
 
   if (!this->lock_held (lm_held)) // This lock is not held
-    throw CosConcurrencyControl::LockNotHeld();
+    {
+      throw CosConcurrencyControl::LockNotHeld();
+    }
   else if (this->change_mode_i (lm_held, lm_new))
     {
       this->unlock (held_mode);
@@ -207,10 +201,10 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
   // If the lock is not compatible with the locks we hold allready or
   // there is lock requests in the queue we cannot grant the lock and
   // thus we queue the request. Otherwise update the lock count.
-  if (!compatible (lm) || lock_queue_.size () > 0)
+  if (!compatible (lm) || !this->lock_queue_.empty ())
     {
       // Put the lock mode in the queue
-      lock_queue_.enqueue_tail (lm);
+      this->lock_queue_.push_back (lm);
       this->dump ();
       return true; // Lock the semaphore.
     }
@@ -265,7 +259,7 @@ CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
   else
     {
       ++lock_[lm_held];
-      lock_queue_.enqueue_tail (lm_new);
+      this->lock_queue_.push_back (lm_new);
       this->dump ();
       return true;
     }
@@ -275,17 +269,14 @@ bool
 CC_LockSet::lock_held (CC_LockModeEnum lm)
 {
   ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, CORBA::INTERNAL ());
-  if (lock_[lm] > 0)
-    return true;
-  else
-    return false;
+  return lock_[lm] > 0;
 }
 
 void
-CC_LockSet::dump ()
+CC_LockSet::dump () const
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
-              "waiting_calls_: %i, IR: %i, R: %i, U: %i, IW: %i, W: %i\n",
+              "waiting_calls_: %B, IR: %i, R: %i, U: %i, IW: %i, W: %i\n",
               lock_queue_.size (),
               lock_[CC_IR],
               lock_[CC_R],
@@ -293,15 +284,5 @@ CC_LockSet::dump ()
               lock_[CC_IW],
               lock_[CC_W]));
 }
-
-CORBA::Boolean const
-CC_LockSet::compatible_[NUMBER_OF_LOCK_MODES][NUMBER_OF_LOCK_MODES] =
-  {
-    {1, 1, 1, 1, 0},
-    {1, 1, 1, 0, 0},
-    {1, 1, 0, 0, 0},
-    {1, 0, 0, 1, 0},
-    {0, 0, 0, 0, 0}
-  };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

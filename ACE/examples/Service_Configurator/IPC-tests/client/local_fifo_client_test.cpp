@@ -10,15 +10,15 @@
 #include "ace/OS_NS_stropts.h"
 
 // Name of the program.
-static ACE_TCHAR *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // debug state on or off
-static int debug {};
+static bool debug {};
 
-static ACE_TCHAR const *rendezvous_fifo = ACE_TEXT("/tmp/foo_fifo");
+static ACE_TCHAR const *rendezvous_fifo { ACE_TEXT ("/tmp/foo_fifo") };
 
 // Name of file to send.
-static ACE_TCHAR const *file_name = ACE_TEXT("./local_data");
+static ACE_TCHAR const *file_name { ACE_TEXT ("./local_data") };
 
 static void
 print_usage_and_die ()
@@ -32,24 +32,26 @@ print_usage_and_die ()
 static void
 parse_arguments (int argc, ACE_TCHAR *argv[])
 {
-  int tracing = 1;
+  bool const tracing { true };
   program_name = argv[0];
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("df:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
     {
-    case 'd':
-      debug = 1;
-      break;
-    case 'f':
-      rendezvous_fifo = get_opt.opt_arg ();
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'd':
+          debug = true;
+          break;
+        case 'f':
+          rendezvous_fifo = get_opt.opt_arg ();
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 
   if (debug)
     {
@@ -94,8 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Next, send the file's contents.
 
-  ACE_Str_Buf msg (cp,
-                   int (mmap.size ()));
+  ACE_Str_Buf msg (cp, static_cast<int> (mmap.size ()));
 
   if (fifo.send (msg) == -1)
     {

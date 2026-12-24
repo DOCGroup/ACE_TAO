@@ -31,7 +31,7 @@ template <class T>
 class ACE_Unbounded_Queue_Iterator
 {
 public:
-  ACE_Unbounded_Queue_Iterator (ACE_Unbounded_Queue<T> &q, int end = 0);
+  explicit ACE_Unbounded_Queue_Iterator (ACE_Unbounded_Queue<T> &q, int end = 0);
 
   /// @name Iteration methods
   /// @{
@@ -75,7 +75,7 @@ template <class T>
 class ACE_Unbounded_Queue_Const_Iterator
 {
 public:
-  ACE_Unbounded_Queue_Const_Iterator (ACE_Unbounded_Queue<T> const &q, int end = 0);
+  explicit ACE_Unbounded_Queue_Const_Iterator (ACE_Unbounded_Queue<T> const &q, int end = 0);
 
   /// @name Iteration methods
   /// @{

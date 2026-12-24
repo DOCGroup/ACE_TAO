@@ -7,15 +7,14 @@
 #include "tao/AnyTypeCode/Any.h"
 
 Test_Idl_SharedIntf_i::Test_Idl_SharedIntf_i (CORBA::ORB_ptr orb)
-  : upper_ior (),
-    orb_ (orb)
+  : orb_ (orb)
 {
 }
 
 void
-Test_Idl_SharedIntf_i::set_upper (const char *ior)
+Test_Idl_SharedIntf_i::set_upper (std::string const& ior)
 {
-  this->upper_ior = CORBA::string_dup (ior);
+  this->upper_ior_ = ior;
 }
 
 void
@@ -23,12 +22,11 @@ Test_Idl_SharedIntf_i::do_upcall ()
 {
    ACE_DEBUG((LM_DEBUG,"(%P|%t) Test_Idl_SharedIntf::do_upcall called\n"));
 
-   CORBA::Object_var obj =
-     orb_->resolve_initial_references ("ORBPolicyManager");
+  CORBA::Object_var const obj = orb_->resolve_initial_references ("ORBPolicyManager");
 
   CORBA::PolicyManager_var const policy_manager_ = CORBA::PolicyManager::_narrow (obj.in ());
 
-   constexpr TimeBase::TimeT timeout = 10000 * 100;
+  constexpr TimeBase::TimeT timeout = 10000 * 100;
 
    CORBA::Any any_orb;
    any_orb <<= timeout;
@@ -42,9 +40,8 @@ Test_Idl_SharedIntf_i::do_upcall ()
    policy_manager_->set_policy_overrides (policy_list,
                                           CORBA::SET_OVERRIDE);
 
-
-   obj = this->orb_->string_to_object (this->upper_ior.in());
-   Test_Idl::SharedIntf_var const upper = Test_Idl::SharedIntf::_narrow (obj.in());
+   CORBA::Object_var const upper_obj = this->orb_->string_to_object (this->upper_ior_.c_str ());
+   Test_Idl::SharedIntf_var const upper = Test_Idl::SharedIntf::_narrow (upper_obj.in ());
    upper->ping ();
    ACE_DEBUG((LM_DEBUG,"(%P|%t) Test_Idl_SharedIntf::do_upcall returning\n"));
 }

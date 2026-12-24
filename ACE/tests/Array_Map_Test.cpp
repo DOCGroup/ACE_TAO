@@ -5,12 +5,12 @@
  */
 
 #include "test_config.h"
-#include <iterator>
 
 #include "ace/SString.h"
 #include "ace/Array_Map.h"
 
 #include <algorithm>
+#include <iterator>
 //#include <map>  /* For STL portability testing. */
 
 static char const letters[] =
@@ -183,7 +183,7 @@ insertion_removal_test ()
   ACE_TEST_ASSERT (last < B.end ());
 
   Map::value_type removed[removed_len];
-  size_t rcount = 0;
+  size_t rcount {};
   for (Map::iterator x = first; x != last; ++x)
     {
       removed[rcount++] = *x;
@@ -191,9 +191,9 @@ insertion_removal_test ()
 
   B.erase (first, last);
 
-  for (size_t s = 0; s < removed_len ; ++s)
+  for (Map::value_type const &removed_entry : removed)
     {
-      Map::key_type const key = removed[s].first;
+      Map::key_type const key = removed_entry.first;
 
       if (B.count (key) != 0
           || B.find (key) != B.end ())

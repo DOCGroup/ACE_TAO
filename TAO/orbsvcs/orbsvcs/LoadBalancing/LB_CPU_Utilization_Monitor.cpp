@@ -4,59 +4,55 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
-#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
 
+#include <cstring>
+#include <cstdio>
+#include <memory>
+#include <string>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-double calc_cpu_loading ()
+static double calc_cpu_loading ()
 {
-  static char buf[1024];
+  char buf[1024] {};
   static unsigned long prev_idle {};
   static double prev_total {};
 
-  char *item = nullptr;
-  char *arg = nullptr;
-  unsigned long delta_idle = 0;
-  unsigned long user = 0;
-  unsigned long nice = 0;
-  unsigned long idle = 0;
-  unsigned long sys = 0;
-
-  double percent_cpu_load = 0.0;
-
+  std::unique_ptr<FILE, int (*) (FILE *)> file_ptr (ACE_OS::fopen ("/proc/stat", "r"), ACE_OS::fclose);
+  if (!file_ptr)
   {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const stat_file (
-      ACE_OS::fopen ("/proc/stat", "r"), &ACE_OS::fclose);
-    if (!stat_file)
-            return percent_cpu_load;
-
-    while ((ACE_OS::fgets (buf, sizeof (buf), stat_file.get ())) != nullptr)
-    {
-      item = ACE_OS::strtok (buf, " \t\n");
-      arg = ACE_OS::strtok (nullptr, "\n");
-
-      if (item == nullptr || arg == nullptr)
-        {
-          continue;
-        }
-      if (item[0] == 'c' && std::strlen (item) == 3)
-      {
-        sscanf (arg, "%lu %lu %lu %lu", &user, &nice, &sys, &idle);
-        break;
-      }
-    }
+    return 0.0;
   }
 
-  delta_idle = idle - prev_idle;
-  double total;
-  double time_passed;
-  total = static_cast<double> (user + nice + sys + idle);
-  time_passed = total - prev_total;
+  unsigned long user {};
+  unsigned long nice {};
+  unsigned long idle {};
+  unsigned long sys {};
 
-  percent_cpu_load = 100.0 - (delta_idle / time_passed * 100.0);
+  while (ACE_OS::fgets (buf, sizeof (buf), file_ptr.get ()) != nullptr)
+    {
+      char * const item = ACE_OS::strtok (buf, " \t\n");
+      char * const arg = ACE_OS::strtok (nullptr, "\n");
+
+      if (item == nullptr || arg == nullptr)
+      {
+        continue;
+      }
+      if (item[0] == 'c' && std::strlen (item) == 3)
+        {
+          std::sscanf (arg, "%lu %lu %lu %lu", &user, &nice, &sys, &idle);
+          break;
+        }
+    }
+
+  double const delta_idle_value = static_cast<double> (idle - prev_idle);
+  double const total = static_cast<double> (user + nice + sys + idle);
+  double const time_passed = total - prev_total;
+  double const percent_cpu_load = time_passed > 0.0
+    ? 100.0 - (delta_idle_value / time_passed * 100.0)
+    : 0.0;
 
   prev_idle = idle;
   prev_total = total;
@@ -78,13 +74,9 @@ TAO_LB_CPU_Utilization_Monitor::TAO_LB_CPU_Utilization_Monitor (char const * loc
           // Couldn't determine hostname.  Use the current time
           // instead.
           CORBA::ULong const t = static_cast<CORBA::ULong> (ACE_OS::time ());
+          std::string const time_string = std::to_string (t);
 
-          // A 64 byte buffer is more than enough to contain the
-          // string representation of a 32 bit unsigned integer.
-          char buf[64] = { '\0' };
-          ACE_OS::sprintf (buf, "%u", t);
-
-          this->location_[0].id = CORBA::string_dup (buf);
+          this->location_[0].id = CORBA::string_dup (time_string.c_str ());
           this->location_[0].kind = CORBA::string_dup ("Creation Time");
         }
       else
@@ -124,11 +116,8 @@ TAO_LB_CPU_Utilization_Monitor::the_location ()
 CosLoadBalancing::LoadList *
 TAO_LB_CPU_Utilization_Monitor::loads ()
 {
-  CORBA::Float load = 0;
-
 #if defined (ACE_LINUX)
-  double load_double = calc_cpu_loading ();
-  load = load_double;
+  CORBA::Float const load = static_cast<CORBA::Float> (calc_cpu_loading ());
 
   CosLoadBalancing::LoadList * tmp {};
   ACE_NEW_THROW_EX (tmp,
@@ -151,8 +140,6 @@ TAO_LB_CPU_Utilization_Monitor::loads ()
   return load_list._retn ();
 
 #else
-
-  ACE_UNUSED_ARG (load);
   throw CORBA::NO_IMPLEMENT ();
 
 #endif  /* linux */

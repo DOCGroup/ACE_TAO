@@ -37,9 +37,7 @@ struct testing_range_checking
     throw std::range_error(error.str());
   }
 
-  inline static void check_length(
-      CORBA::ULong & new_length,
-      CORBA::ULong maximum)
+  inline static void check_length(CORBA::ULong const & new_length, CORBA::ULong maximum)
   {
     if (maximum < new_length)
     {

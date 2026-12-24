@@ -1,20 +1,9 @@
 #include "Activator_Info.h"
 
-Activator_Info::Activator_Info ()
-  : name ("")
-  , token (0)
-  , ior ("")
-  , activator ()
-{
-}
+Activator_Info::Activator_Info () = default;
 
-Activator_Info::Activator_Info (const Activator_Info &other)
-  : name (other.name)
-  , token (other.token)
-  , ior (other.ior)
-  , activator (other.activator)
-{
-}
+Activator_Info::Activator_Info (Activator_Info const &) = default;
+
 Activator_Info::Activator_Info (ACE_CString const& aname,
                                 CORBA::Long atoken,
                                 ACE_CString const& aior,

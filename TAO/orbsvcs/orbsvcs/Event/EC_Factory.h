@@ -65,7 +65,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Factory : public ACE_Service_Object
 {
 public:
   TAO_EC_Factory ();
-  virtual ~TAO_EC_Factory ();
+  virtual ~TAO_EC_Factory () = default;
 
   /// Create and destroy the dispatching module.
   virtual TAO_EC_Dispatching*

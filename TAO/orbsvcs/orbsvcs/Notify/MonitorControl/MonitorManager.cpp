@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <memory>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControl/MonitorManager.h"
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
@@ -14,6 +12,9 @@
 
 #include "ace/Service_Config.h"
 #include "ace/Get_Opt.h"
+
+#include <cstdio>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -34,8 +35,8 @@ TAO_MonitorManager::init (int argc, ACE_TCHAR* argv[])
                     ACE_Get_Opt::PERMUTE_ARGS,
                     1);
 
-  static ACE_TCHAR const* orbarg = ACE_TEXT ("ORBArg");
-  static ACE_TCHAR const* nonamesvc = ACE_TEXT ("NoNameSvc");
+  static constexpr ACE_TCHAR const* orbarg = ACE_TEXT ("ORBArg");
+  static constexpr ACE_TCHAR const* nonamesvc = ACE_TEXT ("NoNameSvc");
   opts.long_option (orbarg, ACE_Get_Opt::ARG_REQUIRED);
   opts.long_option (nonamesvc, ACE_Get_Opt::NO_ARG);
 
@@ -168,9 +169,7 @@ TAO_MonitorManager::shutdown ()
 }
 
 TAO_MonitorManager::ORBTask::ORBTask ()
- : use_name_svc_ (true)
-   , startup_barrier_ (2) // synch the parent with the single child thread
-   , mc_orb_name_ (ACE_TEXT("TAO_MonitorAndControl"))
+  : startup_barrier_ (2) // synch the parent with the single child thread
 {
 }
 
@@ -245,10 +244,10 @@ TAO_MonitorManager::ORBTask::svc ()
 
         if (this->ior_output_.length () > 0)
           {
-            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-              ACE_OS::fopen (this->ior_output_.c_str (), "w"), &ACE_OS::fclose);
+            std::unique_ptr<FILE, int (*) (FILE *)> fp (
+              ACE_OS::fopen (this->ior_output_.c_str (), "w"), ACE_OS::fclose);
 
-            if (!ior_file)
+            if (!fp)
               {
                 ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                    ACE_TEXT ("(%P|%t) TAO_MonitorManager: "
@@ -256,10 +255,8 @@ TAO_MonitorManager::ORBTask::svc ()
                                    this->ior_output_.c_str ()),
                                   1);
               }
-            else
-              {
-                ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
-              }
+
+            std::fprintf (fp.get (), "%s", ior.in ());
           }
       }
 

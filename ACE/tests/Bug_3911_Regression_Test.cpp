@@ -25,8 +25,8 @@ init_test ()
   ACE_MMAP_Memory_Pool mmap (MMAP_FILENAME, &options);
   //FUZZ: enable check_for_lack_ACE_OS
 
-  size_t rbyte = 0;
-  int ft = 0;
+  size_t rbyte {};
+  int ft {};
   mmap.init_acquire (1024, rbyte, ft);
   mmap.release ();
 }
@@ -43,7 +43,7 @@ private:
         ACE_PI_Control_Block>*    c_memory_pool;
 
 protected:
-  ShmemMan(bool no_crash)
+  explicit ShmemMan(bool no_crash)
   {
     if (no_crash)
     {
@@ -132,7 +132,7 @@ public:
   };
 };
 
-ShmemMan* ShmemMan::c_instance = nullptr;
+ShmemMan* ShmemMan::c_instance {};
 
 char const * block_name = "block_1";
 

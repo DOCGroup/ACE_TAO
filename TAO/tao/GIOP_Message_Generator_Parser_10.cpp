@@ -169,9 +169,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
       CORBA::ULong count {};
       IOP::ServiceContextList &svc_ctx = reply.service_context_notowned ();
       CORBA::ULong const l = svc_ctx.length ();
-      CORBA::ULong i;
-
-      for (i = 0; i != l; ++i)
+      for (CORBA::ULong i {}; i != l; ++i)
         {
           if (svc_ctx[i].context_id == TAO_SVC_CONTEXT_ALIGN)
             {
@@ -190,7 +188,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
         return false;
       }
 
-      for (i = 0; i != l; ++i)
+      for (CORBA::ULong i {}; i != l; ++i)
         {
           if (svc_ctx[i].context_id == TAO_SVC_CONTEXT_ALIGN)
             {
@@ -204,7 +202,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
         }
     }
 
-  if (reply.is_dsi_ == true)
+  if (reply.is_dsi_)
     {
       // @@ Much of this code is GIOP 1.1 specific and should be
       size_t const target = static_cast<size_t>(reply.dsi_nvlist_align_);
@@ -348,7 +346,7 @@ TAO_GIOP_Message_Generator_Parser_10::parse_request_header (
 
   request.request_id (req_id);
 
-  CORBA::Octet response_flags = CORBA::Octet();
+  CORBA::Octet response_flags {};
   hdr_status = hdr_status && input.read_octet (response_flags);
   request.response_expected ((response_flags != 0));
 

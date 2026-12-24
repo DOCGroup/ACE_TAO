@@ -1,12 +1,10 @@
 #include "broken_i.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
-const ACE_TCHAR *ior_output_file = ACE_TEXT("broken.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
@@ -34,6 +32,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("broken.ior");
+
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
@@ -59,6 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ArrayTest_i *target_servant {};
       ACE_NEW_RETURN (target_servant, ArrayTest_i, 1);
 
+      // Transfer servant ownership to the reference-counted wrapper.
       PortableServer::ServantBase_var owner_transfer(target_servant);
 
       PortableServer::ObjectId_var id =
@@ -71,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ServerAdmin_i *servant {};
       ACE_NEW_RETURN (servant, ServerAdmin_i (atobj.in ()), 1);
 
-      // safely releases previous reference and takes ownership of this one.
+      // Release the old servant reference and transfer ownership of this servant.
       owner_transfer = servant;
 
       id = root_poa->activate_object (servant);
@@ -82,8 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);

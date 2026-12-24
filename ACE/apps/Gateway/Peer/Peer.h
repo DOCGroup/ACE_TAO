@@ -38,6 +38,7 @@
 #define PEER_H
 
 #include "ace/Service_Config.h"
+#include "ace/Message_Block.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -100,7 +101,7 @@ public:
 protected:
   using inherited = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 
-  /// Transmit <mb> to the gatewayd.
+  /// Take ownership of @a mb and transmit it to the gatewayd.
   int transmit (ACE_Message_Block *mb,
                 size_t n,
                 int event_type);
@@ -130,21 +131,22 @@ protected:
 
   /// Pointer-to-member-function for the current action to run in this
   /// state.  This points to one of the preceding 3 methods.
-  int (Peer_Handler::*do_action_)();
+  int (Peer_Handler::*do_action_)() {};
 
   /// Connection ID of the peer, which is obtained from the gatewayd.
-  CONNECTION_ID connection_id_;
+  CONNECTION_ID connection_id_ {-1};
 
   /// Keep track of event fragments that arrive in non-blocking recv's
   /// from the gatewayd.
-  ACE_Message_Block *msg_frag_;
+  /// This handler owns the fragment until it is transferred to the caller.
+  ACE_Message_Block_Unique_Ptr msg_frag_;
 
   /// The total number of bytes sent/received to the gatewayd thus far.
   size_t total_bytes_ {};
 
   /// Used to call register_stdin_handle only once.  Otherwise, thread
   /// leak will occur on Win32.
-  int first_time_;
+  bool first_time_ {true};
 };
 
 #if defined ACE_HAS_EXPLICIT_TEMPLATE_INSTANTIATION_EXPORT
@@ -204,6 +206,7 @@ template class ACE_Svc_Export ACE_Connector<Peer_Handler, ACE_SOCK_CONNECTOR>;
 class ACE_Svc_Export Peer_Connector : public ACE_Connector<Peer_Handler, ACE_SOCK_CONNECTOR>
 {
 public:
+  Peer_Connector () = default;
   /**
    * Initialize the @c Peer_Connector.
    * @note The arguments are
@@ -211,7 +214,11 @@ public:
    * about hiding the virtual function ACE_Connector<Peer_Handler,
    * ACE_SOCK_CONNECTOR>::open(ACE_Reactor*, int).
    */
-  int open (ACE_Reactor * = nullptr, int = 0);
+  int open (ACE_Reactor * = nullptr, int = 0) override;
+  Peer_Connector (Peer_Connector const &) = delete;
+  Peer_Connector (Peer_Connector &&) = delete;
+  Peer_Connector &operator= (Peer_Connector const &) = delete;
+  Peer_Connector &operator= (Peer_Connector &&) = delete;
 
 private:
   /// Factor out common code for initializing the @c Peer_Connector.
@@ -233,7 +240,11 @@ private:
 class ACE_Svc_Export Peer_Factory : public ACE_Service_Object
 {
 public:
-  // = Dynamic initialization and termination hooks from <ACE_Service_Object>.
+  Peer_Factory () = default;
+  Peer_Factory (Peer_Factory const &) = delete;
+  Peer_Factory (Peer_Factory &&) = delete;
+  Peer_Factory &operator= (Peer_Factory const &) = delete;
+  Peer_Factory &operator= (Peer_Factory &&) = delete;
 
   /// Initialize the acceptor and connector.
   int init (int argc, ACE_TCHAR *argv[]) override;

@@ -1,12 +1,11 @@
 #include "ace/Monitor_Control/Constraint_Visitor.h"
-#include <cstring>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
 #include "ace/ETCL/ETCL_y.h"
 #include "ace/ETCL/ETCL_Constraint.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -136,7 +135,7 @@ namespace ACE
     int
     Constraint_Visitor::visit_or (ETCL_Binary_Expr *binary)
     {
-      int return_value = -1;
+      int return_value {-1};
       ACE_CDR::Boolean result {};
       ETCL_Constraint *const lhs = binary->lhs ();
 
@@ -177,7 +176,7 @@ namespace ACE
     int
     Constraint_Visitor::visit_and (ETCL_Binary_Expr *binary)
     {
-      int return_value = -1;
+      int return_value {-1};
       ACE_CDR::Boolean result {};
       ETCL_Constraint *const lhs = binary->lhs ();
 
@@ -189,7 +188,7 @@ namespace ACE
           result = static_cast<ACE_CDR::Boolean> (lhs_result);
 
           /// Short-circuiting AND.
-          if (result == true)
+          if (result)
             {
               ETCL_Constraint *const rhs = binary->rhs ();
 
@@ -219,7 +218,7 @@ namespace ACE
     Constraint_Visitor::visit_binary_op (ETCL_Binary_Expr *binary,
                                          int op_type)
     {
-      int return_value = -1;
+      int return_value {-1};
       ETCL_Constraint *const lhs = binary->lhs ();
       ACE_CDR::Boolean result {};
 

@@ -5,7 +5,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior_input_file {};
+  ACE_TString ior_input_file;
 };
 
 int
@@ -34,14 +34,14 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 void
-run_test (Simple_Server_ptr server);
+run_test (Simple_Server_ptr const server);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) == -1)
@@ -49,7 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const objref = orb->string_to_object (options.ior_input_file);
+      CORBA::Object_var const objref = orb->string_to_object (options.ior_input_file.c_str ());
 
       if (objref.in () == nullptr)
         {
@@ -77,9 +77,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void run_test (Simple_Server_ptr server)
+void run_test (Simple_Server_ptr const server)
 {
-  for (int loop {}; loop < 10; loop++)
+  for (int loop {}; loop < 10; ++loop)
     {
       try
         {

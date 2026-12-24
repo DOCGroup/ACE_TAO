@@ -47,7 +47,7 @@ public:
   int svc () override;
 
   /// Dump stats.
-  void dump_stats (ACE_TCHAR* msg, int dump_samples);
+  void dump_stats (ACE_TCHAR const *msg, bool dump_samples);
 
   /// Get the name of the proxy
   char const *proxy_name ();
@@ -62,7 +62,7 @@ protected:
   /// Send Prologue
   void send_prologue ();
 
-  /// All tasks synch at this barrier.
+  /// Non-owning barrier supplied by the activation manager.
   ACE_Barrier* barrier_ {};
 
   /// The event to send.
@@ -97,7 +97,7 @@ protected:
   /// Stats house keeping
   Task_Stats stats_;
 
-  /// Client
+  /// Non-owning callback supplied by the activation manager.
   TAO_Notify_Tests_Task_Callback* client_ {};
 };
 

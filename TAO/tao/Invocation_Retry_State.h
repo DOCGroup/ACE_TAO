@@ -32,8 +32,8 @@ namespace TAO
     Invocation_Retry_State &operator= (Invocation_Retry_State const &) = delete;
     Invocation_Retry_State (Invocation_Retry_State &&) = delete;
     Invocation_Retry_State &operator= (Invocation_Retry_State &&) = delete;
-    Invocation_Retry_State (TAO_Stub &stub);
-    ~Invocation_Retry_State ();
+    explicit Invocation_Retry_State (TAO_Stub &stub);
+    ~Invocation_Retry_State () = default;
 
     /**
      * Answer if any profile forward on exception limit

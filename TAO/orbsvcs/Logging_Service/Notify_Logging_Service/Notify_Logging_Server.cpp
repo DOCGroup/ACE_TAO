@@ -8,7 +8,7 @@ class Logging_Svc_Shutdown
   : public Shutdown_Functor
 {
 public:
-  Logging_Svc_Shutdown (Notify_Logging_Service& svc);
+  explicit Logging_Svc_Shutdown (Notify_Logging_Service &svc);
   Logging_Svc_Shutdown (Logging_Svc_Shutdown const &) = delete;
   Logging_Svc_Shutdown (Logging_Svc_Shutdown &&) = delete;
   Logging_Svc_Shutdown &operator= (Logging_Svc_Shutdown const &) = delete;
@@ -50,18 +50,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int rc;
-
-      rc = service.init (argc, argv);
-      if (rc == -1)
+      int const init_result = service.init (argc, argv);
+      if (init_result == -1)
       {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            "Failed to initialize the Telecom Log Service.\n"),
                           1);
       }
 
-      rc = service.run ();
-      if (rc == -1)
+      int const run_result = service.run ();
+      if (run_result == -1)
       {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            "Failed to start the Telecom Log Service.\n"),

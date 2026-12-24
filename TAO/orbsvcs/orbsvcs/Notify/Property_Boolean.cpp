@@ -9,7 +9,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Property_Boolean::TAO_Notify_Property_Boolean (char const *name)
-  : name_ (name), valid_(0)
+  : name_ (name)
 {
 }
 

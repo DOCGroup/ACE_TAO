@@ -51,7 +51,7 @@ ACEXML_URL_Addr::operator!= (ACEXML_URL_Addr const &addr) const
 ACE_INLINE ACEXML_Char const *
 ACEXML_URL_Addr::get_path_name () const
 {
-  return this->path_name_;
+  return this->path_name_.get ();
 }
 
 ACE_INLINE int

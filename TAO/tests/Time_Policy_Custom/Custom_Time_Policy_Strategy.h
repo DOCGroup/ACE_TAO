@@ -26,7 +26,7 @@ class TPTEST_Export Custom_Time_Policy_Strategy
   : public TAO_Time_Policy_Strategy
 {
 public:
-  ~Custom_Time_Policy_Strategy () override;
+  ~Custom_Time_Policy_Strategy () override = default;
 
   ACE_Timer_Queue * create_timer_queue () override;
 

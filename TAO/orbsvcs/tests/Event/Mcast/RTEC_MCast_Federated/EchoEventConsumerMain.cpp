@@ -8,10 +8,11 @@
 #include <orbsvcs/Time_Utilities.h>
 #include <orbsvcs/Event_Utilities.h>
 #include <orbsvcs/CosNamingC.h>
+#include "ace/OS_NS_string.h"
 #include <memory>
 
-const RtecEventComm::EventSourceID MY_SOURCE_ID  = ACE_ES_EVENT_SOURCE_ANY + 1;
-const RtecEventComm::EventType     MY_EVENT_TYPE = ACE_ES_EVENT_UNDEFINED + 1;
+constexpr RtecEventComm::EventSourceID MY_SOURCE_ID {ACE_ES_EVENT_SOURCE_ANY + 1};
+constexpr RtecEventComm::EventType MY_EVENT_TYPE {ACE_ES_EVENT_UNDEFINED + 1};
 
 constexpr int EVENT_LIMIT {20};
 
@@ -23,7 +24,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
-    for (int i {}; argv[i] != nullptr; i++) {
+    for (int i {}; argv[i] != nullptr; ++i) {
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-ecname")) == 0) {
         if (argv[i + 1] != nullptr) {
           ecname = argv[i + 1];
@@ -90,12 +91,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Enter the ORB event loop.
     orb->run ();
-
-    // If we have reached this, we must be shutting down...
-    // Disconnect the ProxyPushSupplier.
-    //supplier->disconnect_push_supplier();
-    //supplier = RtecEventChannelAdmin::ProxyPushSupplier::_nil();
-    //admin = RtecEventChannelAdmin::ConsumerAdmin::_nil();
 
     orb->destroy ();
 

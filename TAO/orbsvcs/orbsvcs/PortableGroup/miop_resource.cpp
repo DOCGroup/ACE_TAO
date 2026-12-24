@@ -12,7 +12,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_MIOP_Resource_Factory::TAO_MIOP_Resource_Factory ()
   : fragments_cleanup_strategy_type_ (TAO_MIOP_CLEANUP_TIME_BOUND)
   , fragments_cleanup_bound_   (-1)
-  , fragments_cleanup_strategy_ (0)
+  , fragments_cleanup_strategy_ ()
   , max_fragments_       (TAO_DEFAULT_MIOP_MAX_FRAGMENTS)
   , max_fragment_size_   (TAO_DEFAULT_MIOP_FRAGMENT_SIZE)
   , max_fragment_rate_   (0u) // Zero uses max_fragment_size_ instead.
@@ -24,10 +24,7 @@ TAO_MIOP_Resource_Factory::TAO_MIOP_Resource_Factory ()
 {
 }
 
-TAO_MIOP_Resource_Factory::~TAO_MIOP_Resource_Factory ()
-{
-  delete this->fragments_cleanup_strategy_;
-}
+TAO_MIOP_Resource_Factory::~TAO_MIOP_Resource_Factory () = default;
 
 int
 TAO_MIOP_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
@@ -275,7 +272,7 @@ TAO_MIOP_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
         {
           if (++curarg < argc)
           {
-            this->enable_throttling_= static_cast<bool> (ACE_OS::atoi (argv[curarg]));
+            this->enable_throttling_ = ACE_OS::atoi (argv[curarg]) != 0;
           }
           else
           {
@@ -292,7 +289,7 @@ TAO_MIOP_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
         {
           if (++curarg < argc)
           {
-            this->enable_eager_dequeue_= static_cast<bool> (ACE_OS::atoi (argv[curarg]));
+            this->enable_eager_dequeue_ = ACE_OS::atoi (argv[curarg]) != 0;
           }
           else
           {
@@ -337,13 +334,11 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
             bound = TAO_DEFAULT_MIOP_FRAGMENTS_CLEANUP_DELAY;
           }
 
-          ACE_NEW_RETURN (this->fragments_cleanup_strategy_,
-                          TAO_PG::Time_Bound_Fragments_Cleanup_Strategy (
-                            bound),
-                          0);
+          TAO_PG::Time_Bound_Fragments_Cleanup_Strategy *strategy {};
+          ACE_NEW_RETURN (strategy, TAO_PG::Time_Bound_Fragments_Cleanup_Strategy (bound), nullptr);
+          this->fragments_cleanup_strategy_.reset (strategy);
         }
-      else if (this->fragments_cleanup_strategy_type_ ==
-               TAO_MIOP_CLEANUP_NUMBER_BOUND)
+      else if (this->fragments_cleanup_strategy_type_ == TAO_MIOP_CLEANUP_NUMBER_BOUND)
         {
           int bound = this->fragments_cleanup_bound_;
           if (bound == -1)
@@ -351,13 +346,11 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
             bound = TAO_DEFAULT_MIOP_FRAGMENTS_CLEANUP_NUMBER;
           }
 
-          ACE_NEW_RETURN (this->fragments_cleanup_strategy_,
-                          TAO_PG::Number_Bound_Fragments_Cleanup_Strategy (
-                            bound),
-                          0);
+          TAO_PG::Number_Bound_Fragments_Cleanup_Strategy *strategy {};
+          ACE_NEW_RETURN (strategy, TAO_PG::Number_Bound_Fragments_Cleanup_Strategy (bound), nullptr);
+          this->fragments_cleanup_strategy_.reset (strategy);
         }
-      else if (this->fragments_cleanup_strategy_type_ ==
-               TAO_MIOP_CLEANUP_MEMORY_BOUND)
+      else if (this->fragments_cleanup_strategy_type_ == TAO_MIOP_CLEANUP_MEMORY_BOUND)
         {
           int bound = this->fragments_cleanup_bound_;
           if (bound == -1)
@@ -365,14 +358,13 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
             bound = TAO_DEFAULT_MIOP_FRAGMENTS_CLEANUP_MEMORY;
           }
 
-          ACE_NEW_RETURN (this->fragments_cleanup_strategy_,
-                          TAO_PG::Memory_Bound_Fragments_Cleanup_Strategy (
-                            bound),
-                          0);
+          TAO_PG::Memory_Bound_Fragments_Cleanup_Strategy *strategy {};
+          ACE_NEW_RETURN (strategy, TAO_PG::Memory_Bound_Fragments_Cleanup_Strategy (bound), nullptr);
+          this->fragments_cleanup_strategy_.reset (strategy);
         }
     }
 
-  return this->fragments_cleanup_strategy_;
+  return this->fragments_cleanup_strategy_.get ();
 }
 
 u_long

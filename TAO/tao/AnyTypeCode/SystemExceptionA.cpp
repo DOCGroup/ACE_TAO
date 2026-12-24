@@ -124,7 +124,7 @@ namespace TAO \
   } \
 } \
 CORBA::TypeCode_ptr const CORBA::_tc_ ## name = \
-    &TAO::TypeCode::tc_CORBA_ ## name;
+    std::addressof (TAO::TypeCode::tc_CORBA_ ## name);
 
 STANDARD_EXCEPTION_LIST
 #undef  TAO_SYSTEM_EXCEPTION
@@ -168,7 +168,7 @@ CORBA::operator>>= (CORBA::Any const &any, \
         CORBA::name ::_tao_any_destructor, \
         CORBA::_tc_ ## name, \
         (CORBA::SystemException const *&) ex, \
-        &CORBA::name ::_tao_create); \
+        std::addressof (CORBA::name ::_tao_create)); \
 }
 
 STANDARD_EXCEPTION_LIST

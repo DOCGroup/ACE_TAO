@@ -12,7 +12,7 @@ McastHello::McastHello (CORBA::ORB_ptr orb,
 void
 McastHello::send_forty_two (CORBA::Long forty_two)
 {
-  if (this->small_request_status_ == 0 &&
+  if (!this->small_request_status_ &&
       forty_two == 42)
     {
       this->small_request_status_ = true;
@@ -40,7 +40,7 @@ McastHello::send_large_octet_array (Test::Octets const &payload)
         }
     }
 
-  if (this->large_request_status_ == 0 &&
+  if (!this->large_request_status_ &&
       valid_payload == 1)
     {
       this->large_request_status_ = true;

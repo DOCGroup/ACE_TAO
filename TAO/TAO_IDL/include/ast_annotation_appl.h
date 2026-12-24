@@ -59,7 +59,7 @@ public:
   /// Cleanup
   void destroy () override;
 
-  static AST_Decl::NodeType const NT;
+  static constexpr AST_Decl::NodeType NT = AST_Decl::NT_annotation_appl;
 
   /**
    * Get name of the annotation as written by the user

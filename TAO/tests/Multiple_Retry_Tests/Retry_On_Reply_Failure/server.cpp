@@ -7,13 +7,12 @@
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_file {ACE_TEXT ("test.ior")};
   int num_exceptions_to_throw {};
   int raise_exception {TAO::FOE_NON};
 };
-int num_requests = 1;
 
-int
+static bool
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:e:n:"));
@@ -38,20 +37,20 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            "-o <iorfile> -e <raise_exception> -n <num_exceptions_to_throw>"
                            "\n",
                            argv [0]),
-                          -1);
+                          false);
       }
   // Indicates successful parsing of the command line
-  return 0;
+  return true;
 }
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
+      Server_Options options;
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -65,7 +64,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv, options) != 0)
+      if (!parse_args (argc, argv, options))
       {
         return 1;
       }
@@ -94,10 +93,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       //ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s",
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

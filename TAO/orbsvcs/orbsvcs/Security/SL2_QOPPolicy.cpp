@@ -8,8 +8,6 @@ TAO::Security::QOPPolicy::QOPPolicy (::Security::QOP qop)
 {
 }
 
-TAO::Security::QOPPolicy::~QOPPolicy () = default;
-
 CORBA::PolicyType
 TAO::Security::QOPPolicy::policy_type ()
 {

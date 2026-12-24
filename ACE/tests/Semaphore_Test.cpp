@@ -53,7 +53,7 @@ static size_t test_timeout_count = 3;
 static int
 test_timeout ()
 {
-  int status = 0;
+  int status {};
 
   // milliseconds...
   long msecs_expected;
@@ -119,21 +119,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 's':
-      n_release_count = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'w':
-      n_workers = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'n':
-      n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 's':
+          n_release_count = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'w':
+          n_workers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'n':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 // Worker tries to acquire the semaphore, hold it for a while, and
@@ -167,7 +169,7 @@ worker (void *)
           }
           ACE_Time_Value diff = ACE_OS::gettimeofday ();
           diff = diff - tv;       // tv should have been reset to time acquired
-          long const diff_msec = diff.msec ();
+          const long diff_msec = diff.msec ();
 
           if (diff_msec > ACE_ALLOWED_SLACK)
             {
@@ -205,17 +207,19 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   //Test timed waits.
   for (size_t i = 0; i < test_timeout_count; ++i)
-    if (test_timeout () != 0)
-      {
-        test_result = 1;
-      }
+    {
+      if (test_timeout () != 0)
+        {
+          test_result = 1;
+        }
+    }
 
   // Release the semaphore a certain number of times.
   s.release (n_release_count);
 
   if (ACE_Thread_Manager::instance ()->spawn_n
       (static_cast<size_t> (n_workers),
-       ACE_THR_FUNC (worker),
+       worker,
        nullptr,
        THR_NEW_LWP) == -1)
     {

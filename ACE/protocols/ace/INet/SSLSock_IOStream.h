@@ -71,6 +71,7 @@ namespace ACE
 
               void close ();
 
+              stream_type& stream ();
               stream_type const& stream () const;
 
             protected:

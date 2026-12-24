@@ -35,7 +35,7 @@ int run_main (int, ACE_TCHAR *[])
 
   ACE_TEST_ASSERT (vector.size () == TOP);
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Size: %d\n"),
+              ACE_TEXT ("Size: %B\n"),
               vector.size ()));
 
   for (i = 0; i < TOP; ++i)
@@ -46,17 +46,17 @@ int run_main (int, ACE_TCHAR *[])
   // Test to be sure the iterator gets the correct count and entries.
   ITERATOR iter (vector);
   DATA *p_item {} ;
-  size_t iter_count = 0;
+  size_t iter_count {};
   while (!iter.done ())
     {
       if (iter.next (p_item) == 0)
         {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Fail to get value on iter pass %d\n"),
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Fail to get value on iter pass %B\n"),
                       iter_count));
         }
       if (*p_item != iter_count)
         {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iter pass %d got %d\n"),
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iter pass %B got %B\n"),
                       iter_count, *p_item));
         }
       ++iter_count;
@@ -64,7 +64,7 @@ int run_main (int, ACE_TCHAR *[])
     }
   if (iter_count != TOP)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iterated %d elements; expected %d\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iterated %B elements; expected %B\n"),
                   iter_count, TOP));
     }
 
@@ -75,14 +75,14 @@ int run_main (int, ACE_TCHAR *[])
 
   ACE_TEST_ASSERT (vector.size () == LEFT);
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Size: %d\n"),
+              ACE_TEXT ("Size: %B\n"),
               vector.size ()));
 
   for (i = 0; i < LEFT; ++i)
     {
       ACE_TEST_ASSERT (vector[i] == i);
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("vector[%d]:%d\n"),
+                  ACE_TEXT ("vector[%B]:%B\n"),
                   i, vector[i]));
     }
 
@@ -103,14 +103,14 @@ int run_main (int, ACE_TCHAR *[])
           ACE_TEST_ASSERT (vector[i] == 0);
         }
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("vector[%d]:%d\n"),
+                  ACE_TEXT ("vector[%B]:%B\n"),
                   i, vector[i]));
     }
 
   vector.clear ();
   ACE_TEST_ASSERT (vector.size () == 0);
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Size: %d\n"),
+              ACE_TEXT ("Size: %B\n"),
               vector.size ()));
 
   // test resize (shrink and enlarge with buffer realloc)
@@ -179,27 +179,26 @@ int run_main (int, ACE_TCHAR *[])
 
   // Assert that vector standard iterators work
   {
-    VECTOR vector;
+    VECTOR standard_vector;
     size_t const size = 200;
     size_t const offset = 5;
 
-    ACE_TEST_ASSERT (vector.begin () == vector.end ());
+    ACE_TEST_ASSERT (standard_vector.begin () == standard_vector.end ());
 
-    size_t i;
     for (i = 0; i < size; ++i)
       {
-        vector.push_back (i + offset);
+        standard_vector.push_back (i + offset);
       }
 
     i = 0;
-    for (VECTOR::iterator it = vector.begin (); it != vector.end (); ++it)
+    for (VECTOR::iterator it = standard_vector.begin (); it != standard_vector.end (); ++it)
       {
         ACE_TEST_ASSERT (*it == i++ + offset);
       }
 
-    std::reverse (vector.begin (), vector.end());
+    std::reverse (standard_vector.begin (), standard_vector.end());
     i = size - 1;
-    for (VECTOR::iterator it = vector.begin (); it != vector.end (); ++it)
+    for (VECTOR::iterator it = standard_vector.begin (); it != standard_vector.end (); ++it)
       {
         ACE_TEST_ASSERT (*it == i-- + offset);
       }

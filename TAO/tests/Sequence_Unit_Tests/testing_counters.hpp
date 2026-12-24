@@ -21,10 +21,7 @@
 class call_counter
 {
 public:
-  inline call_counter()
-    : count_(0)
-    , failure_countdown_(0)
-  {}
+  inline call_counter() = default;
 
   inline long current_count() const
   {
@@ -57,7 +54,7 @@ private:
 class expected_calls
 {
 public:
-  inline expected_calls(call_counter const & counter)
+  inline explicit expected_calls(call_counter const & counter)
     : current_count_(counter.current_count())
     , previous_count_(counter.current_count())
     , counter_(counter)

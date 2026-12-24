@@ -2,6 +2,7 @@
 #define STUBFAULTNOTIFIER_H_
 
 #include <ace/ACE.h>
+#include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -10,7 +11,6 @@
 
 #include <orbsvcs/FT_NotifierS.h>
 #include <orbsvcs/FT_FaultDetectorFactoryC.h>
-#include <ace/Vector_T.h>
 #include <ace/SString.h>
 
 //////////////////////
@@ -71,8 +71,7 @@ public:
   ////////////////////////////////
   // CORBA interface FaultNotifier
 
-  void push_structured_fault (
-      const CosNotification::StructuredEvent & event) override;
+  void push_structured_fault (CosNotification::StructuredEvent const &event) override;
 
   void push_sequence_fault (CosNotification::EventBatch const &events) override;
 
@@ -93,14 +92,14 @@ public:
   // CORBA interface PullMonitorable methods
   CORBA::Boolean is_alive () override;
 
-  /////////////////
-  // Implementation
+  /// @name Implementation methods
+  /// @{
 private:
   int write_ior_file();
+  /// @}
 
-  ///////////////
-  // Data Members
-private:
+  /// @name Data members
+  /// @{
   /**
    * The orb
    */
@@ -136,10 +135,9 @@ private:
   /**
    * A collection of files containing replica IORs
    */
-  ACE_Vector < char const * > iorReplicaFiles_;
+  std::vector<char const *> iorReplicaFiles_;
 
-
-  ACE_Vector < FT::PullMonitorable_var > replicas_;
+  std::vector<FT::PullMonitorable_var> replicas_;
   /**
    * A name to be used to register with the name service.
    */
@@ -149,6 +147,7 @@ private:
    * A human-readable string to distinguish this from other Notifiers.
    */
   ACE_TString identity_;
+  /// @}
 };
 
 #include /**/ <ace/post.h>

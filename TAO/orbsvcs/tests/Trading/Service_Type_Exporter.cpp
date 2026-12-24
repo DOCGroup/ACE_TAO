@@ -115,7 +115,7 @@ void
 TAO_Service_Type_Exporter::
 add_all_types_to (CosTradingRepos::ServiceTypeRepository_ptr repos)
 {
-  for (int i = 0; i < NUM_TYPES; ++i)
+  for (int i {}; i < NUM_TYPES; ++i)
     {
       try
         {
@@ -188,7 +188,7 @@ TAO_Service_Type_Exporter::list_all_types ()
       if (type_names.ptr()!=0)
       {
         CORBA::ULong l = type_names->length ();
-        for (CORBA::ULong i = 0; i != l; ++i)
+        for (CORBA::ULong i {}; i != l; ++i)
           {
             CORBA::ULong index = l - 1 - i;
             if (this->verbose_)
@@ -219,7 +219,7 @@ TAO_Service_Type_Exporter::describe_all_types ()
       ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::"
                   "describing all types in the Repository.\n"));
 
-      for (int i = 0; i < NUM_TYPES; ++i)
+      for (int i {}; i < NUM_TYPES; ++i)
         {
           CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
             this->repos_->describe_type (TT_Info::INTERFACE_NAMES[i]);
@@ -246,7 +246,7 @@ TAO_Service_Type_Exporter::fully_describe_all_types ()
       ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::"
                   "fully describing all types in the Repository.\n"));
 
-      for (int i = 0; i < NUM_TYPES; ++i)
+      for (int i {}; i < NUM_TYPES; ++i)
         {
           CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
             this->repos_->fully_describe_type (TT_Info::INTERFACE_NAMES[i]);
@@ -280,11 +280,11 @@ dump_typestruct (char const *type_name, CosTradingRepos::ServiceTypeRepository::
   ACE_DEBUG ((LM_DEBUG, "Type Name: %C\n", type_name));
   ACE_DEBUG ((LM_DEBUG, "Interface Name: %C\n", type_struct.if_name.in ()));
 
-  int i = 0;
+  int i {};
   for (i = type_struct.super_types.length () - 1; i >= 0; --i)
     {
       ACE_DEBUG ((LM_DEBUG, "Super Type: %C\n",
-                  (const char *) type_struct.super_types[i]));
+                  type_struct.super_types[i].in ()));
     }
 
   for (i = type_struct.props.length () - 1; i >= 0; --i)

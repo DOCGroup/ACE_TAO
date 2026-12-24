@@ -1,13 +1,10 @@
 #include "Hello.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
-ACE_TCHAR const *server_ior = ACE_TEXT("file://server.ior");
-ACE_TCHAR const *ior_output_file = ACE_TEXT("client.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&server_ior, ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
   int c {};
@@ -26,6 +23,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
+                           "-o <iorfile> "
                            "\n",
                            argv [0]),
                           -1);
@@ -37,12 +35,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *server_ior = ACE_TEXT ("file://server.ior");
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("client.ior");
+
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, server_ior, ior_output_file) != 0)
       {
         return 1;
       }
@@ -64,6 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in ()),
                       1);
+      // Transfer servant ownership to the reference-counted wrapper.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
@@ -76,8 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
@@ -94,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
+                             "Nil Test::Hello reference <%C>\n",
                              ior.in ()),
                             1);
         }

@@ -32,7 +32,7 @@ public:
   TAO_RTScheduler_Manager &operator= (TAO_RTScheduler_Manager &&) = delete;
   TAO_RTScheduler_Manager () = default;
 
-  TAO_RTScheduler_Manager (TAO_ORB_Core* orb);
+  explicit TAO_RTScheduler_Manager (TAO_ORB_Core *orb);
 
   void rtscheduler (RTScheduling::Scheduler_ptr rtscheduler);
 
@@ -57,9 +57,8 @@ protected:
   ~TAO_RTScheduler_Manager () override = default;
 
 private:
+  /// Borrowed from the ORB that creates this manager.
   TAO_ORB_Core *orb_ {};
-
-private:
   RTScheduling::Scheduler_var rtscheduler_;
 };
 
@@ -71,7 +70,7 @@ public:
   TAO_RTScheduler_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_RTScheduler_Manager_var ();
   TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_ptr);
-  TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_var const &); // copy constructor
+  TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_var const &);
   ~TAO_RTScheduler_Manager_var ();
 
   TAO_RTScheduler_Manager_var &operator= (TAO_RTScheduler_Manager_ptr);

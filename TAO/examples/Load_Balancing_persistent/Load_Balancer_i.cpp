@@ -1,41 +1,31 @@
 #include "Load_Balancer_i.h"
 #include <cstring>
-#include <memory>
 #include "ace/Hash_Map_Manager_T.h"
 
-char const *rr_name_bind = "RR_Group";
+constexpr char const *rr_name_bind = "RR_Group";
 // Name binding for the location of the Round Robin info in the mem pool
 
-char const *random_name_bind = "Random_Group";
+constexpr char const *random_name_bind = "Random_Group";
 // Name binding for the location of the Random info in the mem pool
 
-char const *flags_name_bind = "FLAGS";
+constexpr char const *flags_name_bind = "FLAGS";
 // Name binding for the location of the flags info in the mem pool
 
-char const *dll_name_bind = "DLL_LIST";
+constexpr char const *dll_name_bind = "DLL_LIST";
 // Name binding for the DLL_LIst in the me_pool;
 
-char const *server_id_name_bind = "server_id";
+constexpr char const *server_id_name_bind = "server_id";
 // Some cookie that is used for appending names
 
 Object_Group_Factory_i::Object_Group_Factory_i (CORBA::ORB_ptr orb,
                                                 PortableServer::POA_ptr poa)
   :orb_ (orb),
-   poa_ (PortableServer::POA::_duplicate (poa)),
-   random_groups_ (0),
-   rr_groups_ (0),
-   flags_ (0)
+   poa_ (PortableServer::POA::_duplicate (poa))
 {
   ACE_MMAP_Memory_Pool::OPTIONS options (ACE_DEFAULT_BASE_ADDR);
-  ACE_NEW (this->mem_pool_,
-           ALLOCATOR ("Mem_Pool",
-                      "Mem_Pool",
-                      &options));
-}
-
-Object_Group_Factory_i::~Object_Group_Factory_i ()
-{
-  delete this->mem_pool_;
+  ALLOCATOR *mem_pool {};
+  ACE_NEW (mem_pool, ALLOCATOR ("Mem_Pool", "Mem_Pool", &options));
+  this->mem_pool_.reset (mem_pool);
 }
 
 PortableServer::POA_ptr
@@ -63,11 +53,10 @@ Object_Group_Factory_i::make_round_robin (char const *id)
         throw CORBA::NO_MEMORY ();
       }
 
-      this->rr_groups_ = new (hash_map) HASH_MAP (this->mem_pool_);
+      this->rr_groups_ = new (hash_map) HASH_MAP (this->mem_pool_.get ());
 
       // Bind it in the mem pool with a name
-      if (this->mem_pool_->bind (rr_name_bind,
-                                 static_cast<void *> (this->rr_groups_)) != 0)
+      if (this->mem_pool_->bind (rr_name_bind, static_cast<void *> (this->rr_groups_)) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to bind\n"),
@@ -98,16 +87,13 @@ Object_Group_Factory_i::unbind_round_robin (char const *id)
   char *int_id {};
 
   // Throw an exception if not found in the HASH MAP
-  if (this->rr_groups_->find (const_cast<char *> (id),
-                              this->mem_pool_) < 0)
+  if (this->rr_groups_->find (const_cast<char *> (id), this->mem_pool_.get ()) < 0)
   {
     throw Load_Balancer::no_such_group ();
   }
 
   // Unbind the entry
-  this->rr_groups_->unbind (const_cast<char *> (id),
-                            int_id,
-                            this->mem_pool_);
+  this->rr_groups_->unbind (const_cast<char *> (id), int_id, this->mem_pool_.get ());
 
   // Free the memory from the pool
   this->mem_pool_->free (int_id - (std::strlen (id) + 1));
@@ -117,8 +103,7 @@ Object_Group_Factory_i::unbind_round_robin (char const *id)
     {
       void *tmp_flags (nullptr);
 
-      if (this->mem_pool_->find (flags_name_bind,
-                                 tmp_flags) == -1)
+      if (this->mem_pool_->find (flags_name_bind, tmp_flags) == -1)
       {
         return;
       }
@@ -148,7 +133,7 @@ Object_Group_Factory_i::make_random (char const *id)
         throw CORBA::NO_MEMORY ();
       }
 
-      this->random_groups_ = new (hash_map) HASH_MAP (this->mem_pool_);
+      this->random_groups_ = new (hash_map) HASH_MAP (this->mem_pool_.get ());
 
       // Bind it in the mem pool with a name
       if (this->mem_pool_->bind (random_name_bind,
@@ -183,16 +168,13 @@ Object_Group_Factory_i::unbind_random (char const *id)
   char *int_id {};
 
   // Throw an exception if not found in the HASH MAP
-  if (this->random_groups_->find (const_cast<char *> (id),
-                                  this->mem_pool_) < 0)
+  if (this->random_groups_->find (const_cast<char *> (id), this->mem_pool_.get ()) < 0)
   {
     throw Load_Balancer::no_such_group ();
   }
 
   // Unbind the entry
-  this->random_groups_->unbind (const_cast<char *> (id),
-                                int_id,
-                                this->mem_pool_);
+  this->random_groups_->unbind (const_cast<char *> (id), int_id, this->mem_pool_.get ());
 
   // Free the memory from the pool
   this->mem_pool_->free (int_id - (std::strlen (id) + 1));
@@ -202,8 +184,7 @@ Object_Group_Factory_i::unbind_random (char const *id)
     {
       void *tmp_flags (nullptr);
 
-      if (this->mem_pool_->find (flags_name_bind,
-                                 tmp_flags) == -1)
+      if (this->mem_pool_->find (flags_name_bind, tmp_flags) == -1)
       {
         return;
       }
@@ -229,16 +210,14 @@ Object_Group_Factory_i::make_group (bool random, char const *id)
 
   if (random)
     {
-      if (this->random_groups_->find (const_cast<char *> (id),
-                                      this->mem_pool_) == 0)
+      if (this->random_groups_->find (const_cast<char *> (id), this->mem_pool_.get ()) == 0)
       {
         throw Load_Balancer::duplicate_group ();
       }
     }
   else
     {
-      if (this->rr_groups_->find (const_cast<char *> (id),
-                                  this->mem_pool_) == 0)
+      if (this->rr_groups_->find (const_cast<char *> (id), this->mem_pool_.get ()) == 0)
       {
         throw Load_Balancer::duplicate_group ();
       }
@@ -247,17 +226,11 @@ Object_Group_Factory_i::make_group (bool random, char const *id)
   // As we are sure that it is not in the list go ahead and insert it
   if (random)
     {
-      ACE_NEW_THROW_EX (group_servant,
-                        Random_Object_Group (id,
-                                             this->poa_.in ()),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (group_servant, Random_Object_Group (id, this->poa_.in ()), CORBA::NO_MEMORY ());
     }
   else
     {
-      ACE_NEW_THROW_EX (group_servant,
-                        RR_Object_Group (id,
-                                         this->poa_.in ()),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (group_servant, RR_Object_Group (id, this->poa_.in ()), CORBA::NO_MEMORY ());
     }
 
   // Register with the poa, begin using ref. counting.
@@ -287,20 +260,16 @@ Object_Group_Factory_i::make_group (bool random, char const *id)
   std::strcpy (ior_ptr, ior.in ());
 
   // Store the results here
-  CORBA::Long result = 0;
+  CORBA::Long result {};
 
   // Make an entry in appropriate map of groups.
   if (random)
     {
-      result = this->random_groups_->bind (id_ptr,
-                                           ior_ptr,
-                                           this->mem_pool_);
+      result = this->random_groups_->bind (id_ptr, ior_ptr, this->mem_pool_.get ());
     }
   else
     {
-      result = this->rr_groups_->bind (id_ptr,
-                                       ior_ptr,
-                                       this->mem_pool_);
+      result = this->rr_groups_->bind (id_ptr, ior_ptr, this->mem_pool_.get ());
     }
 
   // Update the value of flags_
@@ -387,10 +356,10 @@ Object_Group_Factory_i::resolve (char const *id)
 
   if (rr_groups_->find (const_cast<char *> (id),
                         ior,
-                        this->mem_pool_) == -1
+                        this->mem_pool_.get ()) == -1
       && random_groups_->find (const_cast<char *> (id),
                                ior,
-                               this->mem_pool_) == -1)
+                               this->mem_pool_.get ()) == -1)
   {
     throw Load_Balancer::no_such_group ();
   }
@@ -405,11 +374,9 @@ Object_Group_Factory_i::resolve (char const *id)
   // Grab timestamp again.
   ACE_hrtime_t now = ACE_OS::gethrtime ();
 
-  this->throughput_.sample (0,
-                            now - latency_base);
+  this->throughput_.sample (0, now - latency_base);
 
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_OS::printf ("*=*=*=*=Aggregated result *=*=*=*=*=\n");
   this->throughput_.dump_results (ACE_TEXT("Aggregated"), gsf);
 
@@ -582,19 +549,12 @@ Object_Group_Factory_i::update_objects ()
 
 Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate (poa)),
-   member_id_list_ (0),
-   members_ (0),
-   id_ (id),
-   allocator_ (0)
+   id_ (id)
 {
-  if (!this->allocator_)
-    {
-      ACE_MMAP_Memory_Pool::OPTIONS options (ACE_DEFAULT_BASE_ADDR);
-      ACE_NEW (this->allocator_,
-               ALLOCATOR ("Mem_Pool",
-                          "Mem_Pool",
-                          &options));
-    }
+  ACE_MMAP_Memory_Pool::OPTIONS options (ACE_DEFAULT_BASE_ADDR);
+  ALLOCATOR *allocator {};
+  ACE_NEW (allocator, ALLOCATOR ("Mem_Pool", "Mem_Pool", &options));
+  this->allocator_.reset (allocator);
 }
 
 Object_Group_i::~Object_Group_i ()
@@ -607,8 +567,6 @@ Object_Group_i::~Object_Group_i ()
     {
       delete (iter.next ());
     } while (iter.advance ());
-
-  delete this->allocator_;
 }
 
 PortableServer::POA_ptr
@@ -647,7 +605,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
             throw CORBA::NO_MEMORY ();
           }
 
-          this->members_ = new (hash_map) HASH_MAP (this->allocator_);
+          this->members_ = new (hash_map) HASH_MAP (this->allocator_.get ());
 
           // Bind it in the mem pool with a name
           if (this->allocator_->bind (id.c_str (),
@@ -660,8 +618,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
     }
 
   // Check whether the element already exists..
-  if (this->members_->find (const_cast<char *> (static_cast<char const *> (member.id)),
-                            this->allocator_) == 0)
+  if (this->members_->find (const_cast<char *> (static_cast<char const *> (member.id)), this->allocator_.get ()) == 0)
   {
     throw Load_Balancer::duplicate_member ();
   }
@@ -677,16 +634,20 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
   }
 
   char **id_ptr = static_cast<char **> (this->allocator_->malloc (sizeof (char *)));
+  if (id_ptr == nullptr)
+    {
+      this->allocator_->free (mem_alloc);
+      throw CORBA::NO_MEMORY ();
+    }
+
   *id_ptr = mem_alloc;
   char *ior_ptr = mem_alloc + id_len;
 
-  ACE_OS::strcpy (*id_ptr, member.id);
-  ACE_OS::strcpy (ior_ptr, member.obj);
-
+  std::memcpy (*id_ptr, member.id, id_len);
+  std::memcpy (ior_ptr, member.obj, ref_len);
 
   // Insert new member into <members_> and check for duplicates/failures.
-  int result = this->members_->trybind (*id_ptr,
-                                        ior_ptr);
+  int result = this->members_->trybind (*id_ptr, ior_ptr);
 
   if (result == 1)
     {
@@ -705,9 +666,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
 
   void *tmp_id_list (nullptr);
 
-  if (this->allocator_->find (id.c_str (),
-                              tmp_id_list)
-      == 0)
+  if (this->allocator_->find (id.c_str (), tmp_id_list) == 0)
     {
       this->member_id_list_ = reinterpret_cast <LIST *> (tmp_id_list);
     }
@@ -720,7 +679,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
         throw CORBA::NO_MEMORY ();
       }
 
-      this->member_id_list_ = new (dll_list) LIST (this->allocator_);
+      this->member_id_list_ = new (dll_list) LIST (this->allocator_.get ());
 
       // Bind it in the mem pool with a name
       if (this->allocator_->bind (id.c_str (),
@@ -763,15 +722,13 @@ Object_Group_i::unbind (char const *id)
       this->members_ = reinterpret_cast <HASH_MAP *> (tmp_members);
     }
   // Check to make sure we have it.
-  if (this->members_->find (const_cast<char *> (id),
-                            this->allocator_) == -1)
+  if (this->members_->find (const_cast<char *> (id), this->allocator_.get ()) == -1)
   {
     throw Load_Balancer::no_such_member ();
   }
 
   // Remove all entries for this member.
-  this->members_->unbind (const_cast<char *> (id),
-                          this->allocator_);
+  this->members_->unbind (const_cast<char *> (id), this->allocator_.get ());
 
   if (this->member_id_list_ == nullptr)
     {
@@ -807,8 +764,7 @@ Object_Group_i::resolve_with_id (char const *id)
 {
   CORBA::String_var ior;
 
-  if (this->members_->find (const_cast<char *> (id),
-                      ior.out (), this->allocator_) == -1)
+  if (this->members_->find (const_cast<char *> (id), ior.out (), this->allocator_.get ()) == -1)
   {
     throw Load_Balancer::no_such_member ();
   }
@@ -829,9 +785,7 @@ Object_Group_i::members ()
   CORBA::ULong len = this->members_->current_size ();
 
   // Allocate the list of <len> length.
-  ACE_NEW_THROW_EX (list,
-                    Load_Balancer::Member_ID_List (len),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (list, Load_Balancer::Member_ID_List (len), CORBA::NO_MEMORY ());
   list->length (len);
 
   // Create an iterator for <member_id_list_> to populate the list.
@@ -937,9 +891,7 @@ Random_Object_Group::resolve ()
   // Return the object reference corresponding to the found id to the
   // client.
   char *objref {};
-  this->members_->find (*id,
-                        objref,
-                        this->allocator_);
+  this->members_->find (*id, objref, this->allocator_.get ());
   char *string_ptr = CORBA::string_dup (objref);
   return string_ptr;
 }
@@ -974,9 +926,7 @@ RR_Object_Group::resolve ()
   next_ = (next_ + 1) % group_size;
 
   // Return the object reference corresponding to the found id to the client.
-  if (this->members_->find (*id,
-                            objref,
-                            this->allocator_) == -1)
+  if (this->members_->find (*id, objref, this->allocator_.get ()) == -1)
   {
     throw CORBA::INTERNAL ();
   }
@@ -1007,15 +957,13 @@ RR_Object_Group::unbind (char const *id)
     }
 
   // Check to make sure we have it.
-  if (this->members_->find (const_cast<char *> (id),
-                            this->allocator_) == -1)
+  if (this->members_->find (const_cast<char *> (id), this->allocator_.get ()) == -1)
   {
     throw Load_Balancer::no_such_member ();
   }
 
   // Remove all entries for this member.
-  this->members_->unbind (const_cast<char *> (id),
-                          this->allocator_);
+  this->members_->unbind (const_cast<char *> (id), this->allocator_.get ());
 
   // As we remove the id from the <member_id_list>, we note the
   // position of the id in the list.
@@ -1036,7 +984,7 @@ RR_Object_Group::unbind (char const *id)
       this->member_id_list_ = reinterpret_cast <LIST *> (tmp_id_list);
     }
 
-  size_t position = 0;
+  size_t position {};
   Object_Group_i::ITERATOR iter (*member_id_list_);
   while (std::strcmp (id, *(iter.next ())))
     {

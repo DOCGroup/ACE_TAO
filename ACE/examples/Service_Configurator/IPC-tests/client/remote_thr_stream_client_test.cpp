@@ -15,13 +15,13 @@
 static ACE_TCHAR const * program_name {};
 
 // Port number to use.
-static u_short port_number = ACE_DEFAULT_THR_PORT;
+static u_short port_number { ACE_DEFAULT_THR_PORT };
 
 // Name of remote host.
-static ACE_TCHAR const *host_name = ACE_DEFAULT_SERVER_HOST;
+static ACE_TCHAR const *host_name { ACE_DEFAULT_SERVER_HOST };
 
 // Name of file to send.
-static ACE_TCHAR const *file_name = ACE_TEXT ("./remote_data");
+static ACE_TCHAR const *file_name { ACE_TEXT ("./remote_data") };
 
 static void print_usage_and_die ()
 {
@@ -38,21 +38,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("f:h:p:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
-      {
-      case 'f':
-        file_name = get_opt.opt_arg ();
-        break;
-      case 'h':
-        host_name = get_opt.opt_arg ();
-        break;
-      case 'p':
-        port_number = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        print_usage_and_die ();
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 'f':
+          file_name = get_opt.opt_arg ();
+          break;
+        case 'h':
+          host_name = get_opt.opt_arg ();
+          break;
+        case 'p':
+          port_number = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 int
@@ -104,13 +106,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   for (int n; (n = sc.recv (buf, sizeof buf)) > 0; )
-    if (ACE_OS::write (ACE_STDOUT, buf, n) != n)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("write")),
-                          -1);
-      }
+    {
+      if (ACE_OS::write (ACE_STDOUT, buf, n) != n)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("write")),
+                            -1);
+        }
+    }
 
   if (sc.close () == -1)
     {

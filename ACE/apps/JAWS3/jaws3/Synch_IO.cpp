@@ -144,7 +144,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
     tvp = std::addressof (tv);
   }
 
-  size_t bytes = 0;
+  size_t bytes {};
 
   if (header)
     {
@@ -162,7 +162,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
     }
 
   ACE_Message_Block buf (8 * 1024);
-  ssize_t len = 0;
+  ssize_t len {};
   while ((len = ACE::recv (source, buf.wr_ptr (), buf.space (), tvp)) >= 0)
     {
       if (len == 0)

@@ -23,7 +23,6 @@
 #include "tao/Load_Protocol_Factory_T.h"
 
 #include "ace/Arg_Shifter.h"
-#include "ace/Service_Config.h"
 #include "ace/Select_Reactor.h"
 #include "ace/Single_Input_Reactor.h"
 #include "ace/WFMO_Reactor.h"
@@ -79,6 +78,7 @@ TAO_Advanced_Resource_Factory::TAO_Advanced_Resource_Factory ()
 
 TAO_Advanced_Resource_Factory::~TAO_Advanced_Resource_Factory ()
 {
+  // The resource factory owns the protocol factories registered in this set.
   TAO_ProtocolFactorySetItor const end = this->protocol_factories_.end ();
 
   for (TAO_ProtocolFactorySetItor iterator =
@@ -133,7 +133,8 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
                                 ACE_TEXT ("-ORBReactorRegistry no longer supported\n")),
                                 -1);
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorLock"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorLock"));
+      if (current_arg != nullptr)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                          ACE_TEXT ("TAO_Advanced_Resource_Factory - obsolete -ORBReactorLock ")
@@ -149,8 +150,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorType"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorType"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("select_mt")) == 0)
             {
@@ -161,17 +164,21 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
               this->reactor_type_ = TAO_REACTOR_SELECT_ST;
             }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("wfmo")) == 0)
+            {
 #if defined(ACE_WIN32)
               this->reactor_type_ = TAO_REACTOR_WFMO;
 #else
               this->report_unsupported_error (ACE_TEXT ("WFMO Reactor"));
 #endif /* ACE_WIN32 */
+            }
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("msg_wfmo")) == 0)
+            {
 #if defined(ACE_WIN32) && !defined (ACE_LACKS_MSG_WFMO)
               this->reactor_type_ = TAO_REACTOR_MSGWFMO;
 #else
               this->report_unsupported_error (ACE_TEXT ("MsgWFMO Reactor"));
 #endif /* ACE_WIN32 && !ACE_LACKS_MSG_WFMO */
+            }
 
           else if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("tp")) == 0)
             {
@@ -207,8 +214,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
           }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBInputCDRAllocator"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBInputCDRAllocator"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("null")) == 0)
             {
@@ -226,8 +235,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMHResponseHandlerAllocator"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMHResponseHandlerAllocator"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("null")) == 0)
             {
@@ -243,8 +254,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMIResponseHandlerAllocator"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBAMIResponseHandlerAllocator"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("null")) == 0)
             {
@@ -260,8 +273,10 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorThreadQueue"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBReactorThreadQueue"));
+      if (current_arg != nullptr)
         {
           if (ACE_OS::strcasecmp (current_arg, ACE_TEXT ("LIFO")) == 0)
             {
@@ -279,9 +294,11 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
           arg_shifter.consume_arg ();
         }
       else
-        // Any arguments that don't match are ignored so that they can
-        // be passed to the TAO_Default_Resource_Factory.
-        arg_shifter.ignore_arg ();
+        {
+          // Any arguments that don't match are ignored so that they can
+          // be passed to the TAO_Default_Resource_Factory.
+          arg_shifter.ignore_arg ();
+        }
     }
 
   // If -ORBReactorThreadQueue was passed, make sure it matches the
@@ -396,7 +413,7 @@ TAO_Advanced_Resource_Factory::init_protocol_factories ()
 
   for (; factory != end; ++factory)
     {
-      const ACE_CString &name = (*factory)->protocol_name ();
+      std::string const &name = (*factory)->protocol_name ();
 
       (*factory)->factory (
         ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (name.c_str ()));

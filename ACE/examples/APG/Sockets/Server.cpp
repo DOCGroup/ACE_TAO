@@ -87,8 +87,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
           char buffer[4096] {};
           ssize_t bytes_received {};
 
-          while ((bytes_received =
-                    peer.recv (buffer, sizeof(buffer))) != -1)
+          while ((bytes_received = peer.recv (buffer, sizeof (buffer))) > 0)
             {
               peer.send_n (buffer, bytes_received);
             }

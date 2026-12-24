@@ -44,10 +44,7 @@ using TAO_Notify_EventChannel_Find_Worker =
 using TAO_Notify_EventChannel_Seq_Worker = TAO_Notify_Seq_Worker_T<TAO_Notify_EventChannel>;
 
 TAO_Notify_EventChannelFactory::TAO_Notify_EventChannelFactory ()
-  : topology_save_seq_ (0)
-  , topology_factory_(0)
-  , reconnect_registry_(*this)
-  , loading_topology_ (false)
+  : reconnect_registry_ (*this)
 {
 }
 
@@ -75,7 +72,7 @@ TAO_Notify_EventChannelFactory::init (PortableServer::POA_ptr poa)
 {
   this->poa_ = PortableServer::POA::_duplicate (poa);
 
-  ACE_ASSERT (this->ec_container_.get() == nullptr);
+  ACE_ASSERT (!this->ec_container_);
 
   // Init ec_container_
   TAO_Notify_EventChannel_Container* ecc {};
@@ -113,7 +110,7 @@ TAO_Notify_EventChannelFactory::init (PortableServer::POA_ptr poa)
 
   this->load_event_persistence ();
 
-  if (TAO_Notify_PROPERTIES::instance()->validate_client() == true)
+  if (TAO_Notify_PROPERTIES::instance()->validate_client())
   {
     TAO_Notify_validate_client_Task* validate_client_task {};
     ACE_NEW_THROW_EX (validate_client_task,
@@ -226,7 +223,7 @@ TAO_Notify_EventChannelFactory::load_topology ()
   {
     // create_loader will open and load the persistence file for validation
     std::unique_ptr<TAO_Notify::Topology_Loader> tl(this->topology_factory_->create_loader());
-    if (tl.get () != nullptr)
+    if (tl)
     {
       tl->load (this);
     }
@@ -252,7 +249,7 @@ TAO_Notify_EventChannelFactory::validate ()
 void
 TAO_Notify_EventChannelFactory::stop_validator ()
 {
-  if (this->validate_client_task_.get () != nullptr)
+  if (this->validate_client_task_)
     {
       this->validate_client_task_->shutdown ();
     }
@@ -351,7 +348,7 @@ TAO_Notify_EventChannelFactory::change_to_parent ()
       if (seq == this->topology_save_seq_)
       {
         std::unique_ptr<TAO_Notify::Topology_Saver> saver(this->topology_factory_->create_saver());
-        if (saver.get() != nullptr)
+        if (saver)
         {
           this->save_persistent(*saver);
           saver->close ();
@@ -373,9 +370,9 @@ TAO_Notify_EventChannelFactory::load_child (ACE_CString const &type, CORBA::Long
     if (DEBUG_LEVEL)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("(%P|%t) EventChannelFactory reload channel %d\n")
-          , static_cast<int> (id)
-          ));
+                        ACE_TEXT ("(%P|%t) EventChannelFactory reload channel %d\n")
+                        , static_cast<int> (id)
+                        ));
       }
 
     TAO_Notify_Builder* bld = TAO_Notify_PROPERTIES::instance()->builder();
@@ -410,9 +407,7 @@ TAO_Notify_EventChannelFactory::reconnect ()
   Routing_Slip_Set::CONST_ITERATOR iter (this->routing_slip_restart_set_);
   TAO_Notify::Routing_Slip_Ptr * routing_slip;
   for (iter.first (); iter.next (routing_slip); iter.advance ())
-  {
     (*routing_slip)->reconnect ();
-  }
   this->routing_slip_restart_set_.reset ();
 }
 
@@ -435,7 +430,7 @@ TAO_Notify_EventChannelFactory::unregister_callback (
 CORBA::Boolean
 TAO_Notify_EventChannelFactory::is_alive ()
 {
-  return CORBA::Boolean (1);
+  return true;
 }
 
 void
@@ -526,7 +521,7 @@ TAO_Notify_EventChannelFactory::get_id () const
 TAO_Notify_EventChannelFactory::TAO_Notify_EventChannel_Container&
 TAO_Notify_EventChannelFactory::ec_container()
 {
-  ACE_ASSERT( this->ec_container_.get() != nullptr );
+  ACE_ASSERT (this->ec_container_);
   return *ec_container_;
 }
 

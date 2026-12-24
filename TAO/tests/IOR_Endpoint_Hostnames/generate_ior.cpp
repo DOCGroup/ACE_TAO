@@ -2,15 +2,15 @@
 // This initializes an ORB, a POA, an Object within that POA, and
 // obtains and prints an IOR for that Object.
 #include "tao/corba.h"
-#include <memory>
 #include "tao/PortableServer/PortableServer.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 #include "bogus_i.h"
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_file {ACE_TEXT ("test.ior")};
 };
 
 int
@@ -20,21 +20,23 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        options.ior_output_file = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <iorfile>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -42,9 +44,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
+      Server_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
@@ -60,7 +62,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      bogus* bogus_impl = new bogus();
+      bogus *bogus_impl {};
+      ACE_NEW_RETURN (bogus_impl, bogus (), 1);
+      // ServantBase_var takes ownership of this reference-counted TAO servant.
       PortableServer::ServantBase_var const owner_transfer (bogus_impl);
       PortableServer::ObjectId_var const id = rp->activate_object (bogus_impl);
 
@@ -71,10 +75,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+          ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

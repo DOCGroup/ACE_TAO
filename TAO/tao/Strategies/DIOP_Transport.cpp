@@ -1,5 +1,4 @@
 #include "tao/Strategies/DIOP_Transport.h"
-#include <cstring>
 
 #if defined (TAO_HAS_DIOP) && (TAO_HAS_DIOP != 0)
 
@@ -17,6 +16,7 @@
 #include "tao/debug.h"
 #include "tao/Resume_Handle.h"
 #include "tao/GIOP_Message_Base.h"
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -50,7 +50,7 @@ TAO_DIOP_Transport::send (iovec *iov, int iovcnt,
   ACE_INET_Addr const &addr = this->connection_handler_->addr ();
 
   ssize_t bytes_to_send {};
-  for (int i {}; i < iovcnt; i++)
+  for (int i {}; i < iovcnt; ++i)
     {
       bytes_to_send += iov[i].iov_len;
     }
@@ -78,7 +78,7 @@ TAO_DIOP_Transport::recv (char *buf,
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "TAO (%P|%t) - DIOP_Transport::recv, received %d bytes from %C:%d %d\n",
+                  "TAO (%P|%t) - DIOP_Transport::recv, received %b bytes from %C:%d %d\n",
                   n,
                   from_addr.get_host_name (),
                   from_addr.get_port_number (),
@@ -130,7 +130,7 @@ TAO_DIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   char buf [ACE_MAX_DGRAM_SIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) std::memset (buf, '\0', sizeof buf);
+  std::memset (buf, '\0', sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block

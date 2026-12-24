@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/PortableGroup/UIPMC_Mcast_Transport.h"
 #include "orbsvcs/PortableGroup/miopconf.h"
 #include "orbsvcs/PortableGroup/UIPMC_Transport_Recv_Packet.h"
@@ -12,6 +11,7 @@
 #include "tao/debug.h"
 #include "tao/GIOP_Message_Base.h"
 #include "tao/Resume_Handle.h"
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -24,9 +24,12 @@ TAO_UIPMC_Mcast_Transport::TAO_UIPMC_Mcast_Transport (
 {
   // Replace the default wait strategy with our own
   // since we don't support waiting on anything.
-  delete this->ws_;
-  ACE_NEW (this->ws_,
-           TAO_UIPMC_Wait_Never (this));
+  this->ws_.reset (new (std::nothrow) TAO_UIPMC_Wait_Never (this));
+  if (!this->ws_)
+    {
+      errno = ENOMEM;
+      return;
+    }
 }
 
 TAO_UIPMC_Mcast_Transport::~TAO_UIPMC_Mcast_Transport ()
@@ -35,13 +38,13 @@ TAO_UIPMC_Mcast_Transport::~TAO_UIPMC_Mcast_Transport ()
   this->cleanup_packets (false);
 
   // Remove any unprocessed completed messages
-  if (!this->complete_.is_empty ())
+  if (!this->complete_.empty ())
     {
       ACE_GUARD (TAO_SYNCH_MUTEX, complete_guard, this->complete_lock_);
-      while (!this->complete_.is_empty ())
+      while (!this->complete_.empty ())
         {
-          TAO_PG::UIPMC_Recv_Packet *packet = nullptr;
-          this->complete_.dequeue_head (packet);
+          TAO_PG::UIPMC_Recv_Packet *packet = this->complete_.front ();
+          this->complete_.pop_front ();
           delete packet;
         }
     }
@@ -75,7 +78,7 @@ TAO_UIPMC_Mcast_Transport::cleanup_packets (bool expired_only)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("TAO (%P|%t) - UIPMC_Mcast_Transport[%B]::")
-                          ACE_TEXT ("cleanup_packets, cleaning %d bytes\n"),
+                          ACE_TEXT ("cleanup_packets, cleaning %u bytes\n"),
                           this->id (),
                           (*cur_iter).item ()->data_length ()));
             }
@@ -160,7 +163,7 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
         {
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT ("TAO (%P|%t) - UIPMC_Mcast_Transport[%B]::")
-                      ACE_TEXT ("recv_packet, packet of size %d is ")
+                      ACE_TEXT ("recv_packet, packet of size %b is ")
                       ACE_TEXT ("too small\n"),
                       this->id (),
                       n));
@@ -342,7 +345,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
               ORBSVCS_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("TAO (%P|%t) - UIPMC_Mcast_Transport[%B]::")
                           ACE_TEXT ("recv, received %d bytes from <%C:%u> ")
-                          ACE_TEXT ("(hash %d)\n"),
+                          ACE_TEXT ("(hash %Lu)\n"),
                           this->id (),
                           packet_length,
                           tmp,
@@ -383,7 +386,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
 
               // If there are no completed message ahead of us AND
               // we only want a single message, just return it.
-              if (this->complete_.is_empty () && !eager_dequeue)
+              if (this->complete_.empty () && !eager_dequeue)
                 {
                   if (TAO_debug_level >= 9)
                     {
@@ -399,7 +402,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
                                 guard2,
                                 this->complete_lock_,
                                 packet);
-              if (this->complete_.is_empty () && !eager_dequeue)
+              if (this->complete_.empty () && !eager_dequeue)
                 {
                   // Another thread dequeued the waiting MIOP message before we got
                   // the lock, simply return our single message, don't bother queueing
@@ -424,7 +427,9 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
                 }
 
               // Add it to the complete queue.
-              this->complete_.enqueue_tail (packet);
+              std::unique_ptr<TAO_PG::UIPMC_Recv_Packet> packet_guard (packet);
+              this->complete_.push_back (packet);
+              packet_guard.release ();
 
               // Stop attempting to queue more messages if we are not in eager mode.
               if (!eager_dequeue)
@@ -438,21 +443,18 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
 
   // Ok we have received as many packets as we could, now if we have
   // any completed packets queued up, return the first to the caller.
-  if (this->complete_.is_empty ())
-    return 0;
+  if (this->complete_.empty ())
+  {
+    return nullptr;
+  }
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, complete_guard, this->complete_lock_, nullptr);
-  if (this->complete_.is_empty ())
-    return 0; // Another thread got here first, not a problem.
+  if (this->complete_.empty ())
+  {
+    return nullptr; // Another thread got here first, not a problem.
+  }
 
-  TAO_PG::UIPMC_Recv_Packet *packet = nullptr;
-  if (this->complete_.dequeue_head (packet) == -1)
-    {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - TAO_UIPMC_Mcast_Transport[%B]::recv_all, ")
-                  ACE_TEXT ("unable to dequeue completed message\n"),
-                  this->id ()));
-      return 0;
-    }
+  TAO_PG::UIPMC_Recv_Packet *packet = this->complete_.front ();
+  this->complete_.pop_front ();
 
   if (TAO_debug_level >= 9)
     {
@@ -465,7 +467,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
   // If there is another message waiting to be processed (in addition
   // to the one we have just taken off), notify another thread (if
   // available) so this can also be processed in parrellel.
-  if (!this->complete_.is_empty ())
+  if (!this->complete_.empty ())
     {
       int const retval = this->notify_reactor_now ();
       if (retval == 1)
@@ -511,7 +513,7 @@ TAO_UIPMC_Mcast_Transport::handle_input (
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - UIPMC_Mcast_Transport[%B]::")
-                      ACE_TEXT ("handle_input, processing MIOP message %@ (%d bytes)\n"),
+                      ACE_TEXT ("handle_input, processing MIOP message %@ (%u bytes)\n"),
                       this->id (), static_cast<void *> (complete), complete->data_length ()));
         }
 
@@ -581,7 +583,7 @@ TAO_UIPMC_Mcast_Transport::handle_input (
             {
               ORBSVCS_ERROR ((LM_ERROR,
                           ACE_TEXT ("TAO (%P|%t) - UIPMC_Mcast_Transport[%B]::")
-                          ACE_TEXT ("handle_input, read %d but expected %d\n"),
+                          ACE_TEXT ("handle_input, read %B but expected %B\n"),
                           this->id (),
                           message_block.length (),
                           mesg_length));

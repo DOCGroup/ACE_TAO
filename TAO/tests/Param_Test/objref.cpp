@@ -11,14 +11,8 @@
 //               Test_ObjRef
 
 Test_ObjRef::Test_ObjRef ()
-  : opname_ (CORBA::string_dup ("test_objref"))
+  : opname_ ("test_objref")
 {
-}
-
-Test_ObjRef::~Test_ObjRef ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -184,7 +178,9 @@ Test_ObjRef::check_validity ()
       if (!std::strcmp (in, inout) &&
           !std::strcmp (in, out) &&
           !std::strcmp (in, ret))
-        return 1; // success
+      {
+        return true; // success
+      }
     }
   catch (CORBA::Exception const& ex)
     {

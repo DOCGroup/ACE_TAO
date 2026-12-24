@@ -10,12 +10,12 @@
 #include "ace/Basic_Stats.h"
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
+
 #include <memory>
 
-
-int iterations = 1000;
-int do_dump_history {};
-ACE_TCHAR const *ec_ior = ACE_TEXT("file://ec.ior");
+static int iterations {1000};
+static bool do_dump_history {};
+static ACE_TCHAR const* ec_ior = ACE_TEXT("file://ec.ior");
 
 /// Parse the arguments.
 static int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -23,9 +23,9 @@ static int parse_args (int argc, ACE_TCHAR *argv[]);
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int priority {
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
-     + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
+     + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2};
   priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
                                                   priority);
 
@@ -210,7 +210,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_hrtime_t const elapsed_microseconds = (end - start) / gsf;
       double const elapsed_seconds = ACE_CU64_TO_CU32(elapsed_microseconds) / 1000000.0;
-      double const throughput = double(iterations) / elapsed_seconds;
+      double const throughput = static_cast<double> (iterations) / elapsed_seconds;
 
       ACE_DEBUG ((LM_DEBUG, "Throughtput: %f\n", throughput));
 
@@ -242,30 +242,32 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'h':
-        do_dump_history = 1;
-        break;
+        {
+      switch (c)
+        {
+        case 'h':
+          do_dump_history = true;
+          break;
 
-      case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'i':
+          iterations = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case 'k':
-        ec_ior = get_opts.opt_arg ();
-        break;
+        case 'k':
+          ec_ior = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-i <iterations>"
-                           "-k <IOR>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-i <iterations>"
+                             "-k <IOR>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+        }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -280,7 +282,7 @@ EC_Latency_Consumer::EC_Latency_Consumer (ACE_Sample_History *history,
 }
 
 int
-EC_Latency_Consumer::done ()
+EC_Latency_Consumer::done () const
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *this->mutex_, -1);
   return this->remaining_messages_ <= 0;
@@ -310,6 +312,7 @@ EC_Latency_Consumer::disconnect_push_consumer ()
 {
 }
 
+
 void
 EC_Latency_Supplier::disconnect_push_supplier ()
 {
@@ -323,7 +326,7 @@ Task::Task (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
 }
 
 int
-Task::done ()
+Task::done () const
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, 1);
   return this->remaining_messages_ == 0;

@@ -39,7 +39,7 @@ class Client_Request_Interceptor
     public virtual Request_Interceptor
 {
 public:
-  Client_Request_Interceptor (char const *name);
+  explicit Client_Request_Interceptor (char const *name);
   Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;

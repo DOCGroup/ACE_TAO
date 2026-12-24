@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/Naming/Persistent_Context_Index.h"
 #include "orbsvcs/Naming/Persistent_Naming_Context.h"
 #include "orbsvcs/Naming/Persistent_Naming_Context_Factory.h"
@@ -7,6 +6,7 @@
 #include "tao/debug.h"
 
 #include <memory>
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -18,14 +18,14 @@ TAO_Persistent_Context_Index::unbind (char const *poa_id)
 
   TAO_Persistent_Index_ExtId name (poa_id);
   TAO_Persistent_Index_IntId entry;
-  if (this->index_->unbind (name, entry, this->allocator_) != 0)
+  if (this->index_->unbind (name, entry, this->allocator_.get ()) != 0)
     {
       return -1;
     }
   else
     {
       // Free up the memory we allocated in bind().
-      this->allocator_->free ((void *) (entry.counter_));
+      this->allocator_->free (entry.counter_);
       return 0;
     }
 }
@@ -60,7 +60,7 @@ TAO_Persistent_Context_Index::bind (char const *poa_id,
 
       // Do a normal bind.  This will fail if there's already an
       // entry with the same name.
-      result = this->index_->bind (name, entry, this->allocator_);
+      result = this->index_->bind (name, entry, this->allocator_.get ());
 
       if (result == 1)
         {
@@ -71,13 +71,17 @@ TAO_Persistent_Context_Index::bind (char const *poa_id,
         }
 
       if (result == -1)
-        // Free our dynamically allocated memory.
-        this->allocator_->free (ptr);
+        {
+          // Free our dynamically allocated memory.
+          this->allocator_->free (ptr);
+        }
       else
-        // If bind() succeed, it will automatically sync
-        // up the map manager entry.  However, we must sync up our
-        // name/value memory.
-        this->allocator_->sync (ptr, poa_id_len + counter_len);
+        {
+          // If bind() succeed, it will automatically sync
+          // up the map manager entry.  However, we must sync up our
+          // name/value memory.
+          this->allocator_->sync (ptr, poa_id_len + counter_len);
+        }
 
       return result;
     }
@@ -87,11 +91,7 @@ TAO_Persistent_Context_Index::TAO_Persistent_Context_Index
   (CORBA::ORB_ptr orb,
    PortableServer::POA_ptr poa,
    TAO_Persistent_Naming_Context_Factory * context_impl_factory)
-  : allocator_ (0),
-    index_ (0),
-    index_file_ (0),
-    base_address_ (0),
-    orb_ (CORBA::ORB::_duplicate (orb)),
+  : orb_ (CORBA::ORB::_duplicate (orb)),
     poa_ (PortableServer::POA::_duplicate (poa)),
     context_impl_factory_ (context_impl_factory)
 {
@@ -99,15 +99,15 @@ TAO_Persistent_Context_Index::TAO_Persistent_Context_Index
 
 TAO_Persistent_Context_Index::~TAO_Persistent_Context_Index ()
 {
-  delete allocator_;
-  delete context_impl_factory_;
+  this->allocator_.reset ();
+  this->context_impl_factory_.reset ();
   ACE_OS::free (reinterpret_cast<void *> (const_cast<ACE_TCHAR *> (index_file_)));
 }
 
 ACE_Allocator*
 TAO_Persistent_Context_Index::allocator ()
 {
-  return allocator_;
+  return this->allocator_.get ();
 }
 
 CosNaming::NamingContext_ptr
@@ -145,7 +145,7 @@ TAO_Persistent_Context_Index::init (size_t context_size)
   // already registered with it.
 
   // Return value of this function (necessary to keep compilers quiet).
-  int status = 0;
+  int status {};
 
   if (index_->current_size () == 0)
     // CASE 1:there are no Naming Contexts registered.  We need to create
@@ -212,12 +212,12 @@ TAO_Persistent_Context_Index::recreate_all ()
                       TAO_Naming_Context (context_impl),
                       -1);
 
+      // Transfer ownership to TAO_Naming_Context after it was constructed.
+      temp.release ();
+
       // Let <implementation> know about it's <interface>.
       context_impl->interface (context);
 
-      // Release unique pointer and start using reference counting to
-      // control our servant.
-      temp.release ();
       PortableServer::ServantBase_var s = context;
 
       // Register with the POA.
@@ -263,11 +263,9 @@ TAO_Persistent_Context_Index::create_index ()
 
   // Create the allocator with the appropriate options.  The name used
   // for  the lock is the same as one used for the file.
-  ACE_NEW_RETURN (this->allocator_,
-                  ALLOCATOR (this->index_file_,
-                             this->index_file_,
-                             &options),
-                  -1);
+  ALLOCATOR *allocator {};
+  ACE_NEW_RETURN (allocator, ALLOCATOR (this->index_file_, this->index_file_, &options), -1);
+  this->allocator_.reset (allocator);
 
 #if !defined (ACE_LACKS_ACCESS)
   // Now check if the backing store has been created successfully.
@@ -313,7 +311,7 @@ TAO_Persistent_Context_Index::create_index ()
 int
 TAO_Persistent_Context_Index::create_index_helper (void *buffer)
 {
-  this->index_ = new (buffer) CONTEXT_INDEX (this->allocator_);
+  this->index_ = new (buffer) CONTEXT_INDEX (this->allocator_.get ());
   return 0;
 }
 

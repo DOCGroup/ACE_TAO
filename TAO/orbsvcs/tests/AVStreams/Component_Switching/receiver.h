@@ -7,6 +7,11 @@
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 
+#ifndef TAO_AV_COMPONENT_SWITCHING_RECEIVER_H
+#define TAO_AV_COMPONENT_SWITCHING_RECEIVER_H
+
+#include <cstddef>
+#include <string>
 
 #include "Connection_Manager.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -20,7 +25,7 @@
 class Signal_Handler : public ACE_Event_Handler
 {
 public:
-  Signal_Handler ();
+  Signal_Handler () = default;
   Signal_Handler (Signal_Handler const &) = delete;
   Signal_Handler &operator= (Signal_Handler const &) = delete;
   Signal_Handler (Signal_Handler &&) = delete;
@@ -40,7 +45,7 @@ public:
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  Receiver_Callback ();
+  Receiver_Callback () = default;
   Receiver_Callback (Receiver_Callback const &) = delete;
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
   Receiver_Callback (Receiver_Callback &&) = delete;
@@ -58,8 +63,8 @@ public:
   void flowname (ACE_CString const &flowname);
 
 private:
-  //// Keeping a count of the incoming frames.
-  int frame_count_;
+  /// Number of received frames.
+  size_t frame_count_ {1};
 
   /// Flow name associated with this callback.
   ACE_CString flowname_;
@@ -75,7 +80,12 @@ private:
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
-  /// Create a receiver application callback.
+  Receiver_StreamEndPoint () = default;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
+  /// Return the receiver callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -98,8 +108,7 @@ private:
 class Receiver
 {
 public:
-  Receiver ();
-  virtual ~Receiver ();
+  Receiver () = default;
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
@@ -113,11 +122,8 @@ public:
   int parse_args (int argc,
                   ACE_TCHAR **argv);
 
-  //// Name of the output file.
-  ACE_CString output_file_name ();
-
-  ACE_CString sender_name ();
-  ACE_CString receiver_name ();
+  /// Return the output file name.
+  std::string const &output_file_name () const;
 
   void shut_down ();
 
@@ -129,24 +135,21 @@ protected:
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
-  //// The receiver MMDevice.
-  AVStreams::MMDevice_var mmdevice_obj_;
-
-  //// Receiver MMDevice.
+  /// Non-owning pointer to the POA-managed receiver MMDevice servant.
   TAO_MMDevice *mmdevice_ {};
 
-  //// The sender MMDevice
-  AVStreams::MMDevice_var sender_mmdevice_;
+  /// Output file and Naming Service names.
+  struct Options
+  {
+    std::string output_file_name {"output"};
+    std::string sender_name {"distributer"};
+    std::string receiver_name {"receiver"};
+  };
 
-  //// File name of the file into which received data is written.
-  ACE_CString output_file_name_;
+  Options options_;
 
-  //// Sender name.
-  ACE_CString sender_name_;
-
-  //// Receiver name.
-  ACE_CString receiver_name_;
-
-  //// Reference to the signal handler.
+  /// Signal handler registered with the reactor.
   Signal_Handler signal_handler_;
 };
+
+#endif /* TAO_AV_COMPONENT_SWITCHING_RECEIVER_H */

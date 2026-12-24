@@ -1,13 +1,6 @@
 #include "Hello.h"
 #include "ace/ACE.h"
 
-Hello::Hello (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb))
-    , mutex_ ()
-    , latest_prime_ (0)
-{
-}
-
 CORBA::ULong
 Hello::next_prime ()
 {
@@ -21,20 +14,20 @@ Hello::next_prime ()
     ACE_OS::abort ();
   }
 
-  for (CORBA::Long ind = 0;
+  for (CORBA::Long ind {};
        ind != 400;
        ++ind)
     {
-      CORBA::Short bc = 0;
+      bool is_prime {};
 
-      while (bc == 0)
+      while (!is_prime)
         {
           ++this->latest_prime_;
           if (ACE::is_prime (this->latest_prime_,
                              2,
                              this->latest_prime_ / 2) == 0)
           {
-            bc = 1;
+            is_prime = true;
           }
         }
     }

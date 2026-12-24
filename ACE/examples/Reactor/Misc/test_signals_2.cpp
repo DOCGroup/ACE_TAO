@@ -99,8 +99,8 @@
 #include "ace/Select_Reactor.h"
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
-#include <memory>
 
+#include <memory>
 
 class Sig_Handler_1 : public ACE_Event_Handler
 {
@@ -249,7 +249,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
 #if defined (ACE_WIN32)
   ACE_WFMO_Reactor reactor_impl (argc > 1
                                  ? &multi_handlers
-                                 : (ACE_Sig_Handler *) 0);
+                                 : nullptr);
 #else
   ACE_Select_Reactor reactor_impl (argc > 1
                                    ? &multi_handlers
@@ -262,7 +262,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
       // Register an "external" signal handler so that the
       // ACE_Sig_Handlers code will have something to incorporate!
 
-      ACE_SignalHandler eh = (ACE_SignalHandler) external_handler;
+      ACE_SignalHandler eh = &external_handler;
       ACE_Sig_Action sa (eh);
 
       sa.register_action (SIGINT);

@@ -1,7 +1,8 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
-#include "ace/OS_NS_stdio.h"
+#include <cstdio>
+#include "ace/OS_Memory.h"
 
 #include "Messenger_i.h"
 #include "StructuredEventSupplier_i.h"
@@ -24,8 +25,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
   CosNotifyChannelAdmin::ChannelID id;
-  CosNotification::QoSProperties initial_qos;
-  CosNotification::AdminProperties initial_admin;
+  CosNotification::QoSProperties const initial_qos;
+  CosNotification::AdminProperties const initial_admin;
 
   CosNotifyChannelAdmin::EventChannel_var const ec = notify_factory->create_channel (initial_qos, initial_admin, id);
 
@@ -45,17 +46,19 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
-  StructuredEventSupplier_i *servant =
-    new StructuredEventSupplier_i(orb_.in());
+  // ACE_NEW_THROW_EX needs a writable raw pointer; servant_owner adopts it below.
+  StructuredEventSupplier_i *servant {};
+  ACE_NEW_THROW_EX (servant, StructuredEventSupplier_i (orb_.in ()), CORBA::NO_MEMORY ());
+  PortableServer::ServantBase_var const servant_owner (servant);
 
   CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
   PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
   mgr->activate ();
-  PortableServer::ObjectId_var objectId = poa->activate_object (servant);
+  PortableServer::ObjectId_var const object_id = poa->activate_object (servant);
 
-  CORBA::Object_var const supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var const supplier_obj = poa->id_to_reference (object_id.in ());
 
   CosNotifyComm::StructuredPushSupplier_var const supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
@@ -66,22 +69,13 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   consumer_proxy_->connect_structured_push_supplier (supplier.in ());
 }
 
-
-Messenger_i::~Messenger_i () = default;
-
 CORBA::Boolean Messenger_i::send_message (
     char const *user_name,
     char const *subject,
     char *& message)
 {
-  ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
-                 user_name, subject, message);
-  //cout << "Message from: " << user_name << endl;
-  //cout << "Subject:      " << subject << endl;
-  //cout << "Message:      " << message << endl;
-
-
-  // Event Definition
+  std::printf ("Message from: %s\nSubject:      %s\nMessage:      %s\n",
+               user_name, subject, message);
   CosNotification::StructuredEvent event;
 
   event.header.fixed_header.event_type.domain_name =

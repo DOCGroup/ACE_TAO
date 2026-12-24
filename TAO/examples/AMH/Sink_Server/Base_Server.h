@@ -14,6 +14,8 @@
 
 #include "tao/ORB.h"
 
+#include <string>
+
 // Forward declaration of the kind of servant we are willing to handle
 // in this server
 class AMH_Servant;
@@ -67,12 +69,13 @@ public:
   // Mayur: A separate file for just one method? AAAGH. OK.
 
   /// Accesor method (for servants) to the initialised ORB
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
 
 protected:
   int &argc_;
+  /// Borrowed from the process entry point; valid for this server's lifetime.
   ACE_TCHAR **argv_;
-  const ACE_TCHAR *ior_output_file_;
+  std::basic_string<ACE_TCHAR> ior_output_file_;
   CORBA::ORB_var orb_;
   PortableServer::POA_var root_poa_;
 

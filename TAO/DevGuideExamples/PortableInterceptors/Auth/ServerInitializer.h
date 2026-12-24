@@ -9,7 +9,7 @@ class ServerInitializer :
 public virtual PortableInterceptor::ORBInitializer,
 public virtual CORBA::LocalObject
 {
- public:
+public:
   ServerInitializer () = default;
   ServerInitializer (ServerInitializer const &) = delete;
   ServerInitializer (ServerInitializer &&) = delete;
@@ -19,9 +19,6 @@ public virtual CORBA::LocalObject
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-
- private:
-  int interceptor_type_;
 };
 
 #endif

@@ -1,12 +1,11 @@
 #include "test_i.h"
-#include <memory>
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdio.h"
 #include "tao/Strategies/advanced_resource.h"
-
-const ACE_TCHAR *ior_output_file = ACE_TEXT("server.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
@@ -38,6 +37,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      ACE_TString ior_output_file (ACE_TEXT ("server.ior"));
+      if (parse_args (argc, argv, ior_output_file) != 0)
+      {
+        return 1;
+      }
+
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
@@ -51,16 +56,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
-        return 1;
+      std::unique_ptr<test_i> test_impl = std::make_unique<test_i> ();
+      PortableServer::ServantBase_var const owner_transfer (test_impl.release ());
 
-      test_i *test_impl;
-      ACE_NEW_RETURN (test_impl,
-                      test_i (),
-                      1);
-      PortableServer::ServantBase_var owner_transfer(test_impl);
-
-      PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (owner_transfer.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -70,10 +69,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // If the ior_output_file exists, output the ior to it
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file.c_str ()), 1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
@@ -82,8 +83,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-      delete test_impl;
-
       root_poa->destroy (true, true);
 
       orb->destroy ();

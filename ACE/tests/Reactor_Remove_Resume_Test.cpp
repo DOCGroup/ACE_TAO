@@ -14,7 +14,6 @@
  */
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Pipe.h"
@@ -22,6 +21,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <iterator>
 
 int overall_result = 0;
 
@@ -278,7 +278,7 @@ send_data (ACE_HANDLE write_handle)
   // Trigger a read event on the pipe handle.  This shouldn't timeout
   // since the pipe should be able to hold such a small amount of
   // data.
-  size_t bytes_transferred = 0;
+  size_t bytes_transferred {};
   ssize_t const result =
     ACE::send_n (write_handle,
                  foo,
@@ -349,7 +349,7 @@ tp_reactor_factory ()
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("Creating ACE_TP_Reactor.\n")));
 
-  return std::unique_ptr<ACE_Reactor_Impl> (new ACE_TP_Reactor);
+  return std::make_unique<ACE_TP_Reactor> ();
 }
 
 /**

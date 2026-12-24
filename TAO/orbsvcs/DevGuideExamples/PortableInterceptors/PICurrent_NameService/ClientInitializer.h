@@ -10,8 +10,8 @@ class ClientInitializer :
   public virtual PortableInterceptor::ORBInitializer,
   public virtual ::CORBA::LocalObject
 {
- public:
-  ClientInitializer ();
+public:
+  ClientInitializer () = default;
   ClientInitializer (ClientInitializer const &) = delete;
   ClientInitializer (ClientInitializer &&) = delete;
   ClientInitializer &operator= (ClientInitializer const &) = delete;

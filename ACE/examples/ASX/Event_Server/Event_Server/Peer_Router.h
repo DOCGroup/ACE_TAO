@@ -26,31 +26,28 @@ class Peer_Router_Context;
 class Peer_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
-  Peer_Handler (Peer_Router_Context * = nullptr);
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
   Peer_Handler &operator= (Peer_Handler &&) = delete;
-  // Initialization method.
-
+  /// Initialization method.
+  explicit Peer_Handler (Peer_Router_Context * = nullptr);
+  /// Open the handler when the acceptor activates it.
   int open (void * = nullptr) override;
-  // Called by the ACE_Acceptor::handle_input() to activate this
-  // object.
 
+  /// Receive input from a peer.
   int handle_input (ACE_HANDLE) override;
-  // Receive input from a peer.
 
+  /**
+   * Send output to a peer. This implementation blocks if flow control occurs,
+   * which is undesirable for production applications. An active object, as in
+   * ACE's Gateway application, can avoid blocking here.
+   */
   int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
-  // Send output to a peer.  Note that this implementation "blocks" if
-  // flow control occurs.  This is undesirable for "real"
-  // applications.  The best way around this is to make the
-  // <Peer_Handler> an Active Object, e.g., as done in the
-  // $ACE_ROOT/apps/Gateway/Gateway application.
 
 protected:
+  /// Non-owning router context; reference counting keeps it alive.
   Peer_Router_Context *peer_router_context_ {};
-  // Pointer to router context.  This maintains the state that is
-  // shared by both Tasks in a <Peer_Router> Module.
 };
 
 /**
@@ -67,7 +64,7 @@ public:
   Peer_Router_Context (Peer_Router_Context &&) = delete;
   Peer_Router_Context &operator= (Peer_Router_Context const &) = delete;
   Peer_Router_Context &operator= (Peer_Router_Context &&) = delete;
-  Peer_Router_Context (u_short port);
+  explicit Peer_Router_Context (u_short port);
 
   /// Remove the peer handler associated with the routing key.
   virtual int unbind_peer (ROUTING_KEY);
@@ -87,7 +84,7 @@ public:
   /// @name Router task access
   /// @{
 
-  Peer_Router *peer_router ();
+  Peer_Router *peer_router () const;
   void peer_router (Peer_Router *);
 
   /// @}
@@ -99,8 +96,11 @@ public:
   void duplicate ();
 
 private:
+  /// Non-owning pointer to the router that this context accepts connections for.
   Peer_Router *peer_router_ {};
-  // Pointer to the <Peer_Router> that we are accepting for.
+
+  /// @name Peer map types
+  /// @{
 
   /// @name Peer map aliases
   /// @{
@@ -109,20 +109,19 @@ private:
   using PEER_ENTRY = ACE_Map_Entry<ROUTING_KEY, Peer_Handler *>;
   /// @}
 
+  /// @}
+
+  /// Non-owning index of active peer handlers.
   PEER_MAP peer_map_;
-  // Map used to keep track of active peers.
 
   /// Number of references held by the consumer and supplier routers.
   int reference_count_ {};
-  // Keep track of when we can delete ourselves.
 
   /// Private to ensure dynamic allocation.
   ~Peer_Router_Context ();
 
   /// Friend used to avoid compiler warnings for the private destructor.
   friend class Friend_Of_Peer_Router_Context;
-  // Declare a friend class to avoid compiler warnings because the
-  // destructor is private.
 };
 
 /**
@@ -135,16 +134,17 @@ private:
 class Peer_Router : public ACE_Task<ACE_SYNCH>
 {
 public:
+  Peer_Router (Peer_Router const &) = delete;
+  Peer_Router &operator= (Peer_Router const &) = delete;
   Peer_Router (Peer_Router &&) = delete;
   Peer_Router &operator= (Peer_Router &&) = delete;
 
 protected:
-  Peer_Router (Peer_Router_Context *prc);
-  // Initialization method.
+  /// Initialization method.
+  explicit Peer_Router (Peer_Router_Context *prc);
 
   /// Handle control messages arriving from adjacent modules.
   virtual int control (ACE_Message_Block *);
-  // Handle control messages arriving from adjacent Modules.
 
   /// Return the router's shared peer context.
   Peer_Router_Context *context () const;
@@ -153,13 +153,8 @@ protected:
   using inherited = ACE_Task<ACE_SYNCH>;
 
 private:
+  /// Non-owning context shared by the module's reader and writer.
   Peer_Router_Context *peer_router_context_ {};
-  // Reference to the context shared by the writer and reader Tasks,
-  // e.g., in the <Consumer_Router> and <Supplier_Router> Modules.
-
-  // = Prevent copies and pass-by-value.
-  Peer_Router (Peer_Router const &);
-  void operator= (Peer_Router const &);
 };
 
 #endif /* _PEER_ROUTER_H */

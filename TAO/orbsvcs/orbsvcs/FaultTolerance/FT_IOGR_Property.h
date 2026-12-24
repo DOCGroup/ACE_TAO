@@ -46,8 +46,7 @@ class TAO_FT_ORB_Utils_Export TAO_FT_IOGR_Property
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Our Constructor
-  TAO_FT_IOGR_Property (FT::TagFTGroupTaggedComponent &ft_group);
+  explicit TAO_FT_IOGR_Property (FT::TagFTGroupTaggedComponent &ft_group);
 
   TAO_FT_IOGR_Property ();
   ~TAO_FT_IOGR_Property () override;
@@ -85,14 +84,10 @@ public:
 
 private:
   /// An helper function that gets the primary profile from @a ior.
-  TAO_Profile *get_primary_profile (CORBA::Object_ptr ior);
+  TAO_Profile *get_primary_profile (CORBA::Object_ptr const ior) const;
 
   /// An helper method for encoding the proeprties
-  CORBA::Boolean encode_properties (
-      TAO_OutputCDR &cdr,
-      IOP::TaggedComponent& tagged_components);
-
-private:
+  CORBA::Boolean encode_properties (TAO_OutputCDR &cdr, IOP::TaggedComponent& tagged_components) const;
   /// Hold the reference to the FT group tagged component
   FT::TagFTGroupTaggedComponent *ft_group_tagged_component_ {};
 };

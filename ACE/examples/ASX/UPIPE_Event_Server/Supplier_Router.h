@@ -1,5 +1,3 @@
-// The interface between a supplier and an Event Service ACE_Stream.
-
 #ifndef _SUPPLIER_ROUTER_H
 #define _SUPPLIER_ROUTER_H
 
@@ -28,7 +26,7 @@ class Supplier_Handler
   : public Peer_Handler<SUPPLIER_ROUTER, SUPPLIER_KEY>
 {
 public:
-  Supplier_Handler (ACE_Thread_Manager *tm = nullptr);
+  explicit Supplier_Handler (ACE_Thread_Manager *tm = nullptr);
   Supplier_Handler (Supplier_Handler const &) = delete;
   Supplier_Handler (Supplier_Handler &&) = delete;
   Supplier_Handler &operator= (Supplier_Handler const &) = delete;
@@ -40,7 +38,7 @@ public:
 class Supplier_Router : public SUPPLIER_ROUTER
 {
 public:
-  Supplier_Router (ACE_Thread_Manager *);
+  explicit Supplier_Router (ACE_Thread_Manager *);
   Supplier_Router (Supplier_Router const &) = delete;
   Supplier_Router (Supplier_Router &&) = delete;
   Supplier_Router &operator= (Supplier_Router const &) = delete;

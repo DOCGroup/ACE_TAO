@@ -6,7 +6,7 @@ AppHelper::ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR con
 {
   CORBA::String_var ior = orb->object_to_string (obj);
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (ACE_OS::fopen(filename, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
 
   if (!ior_file)
     {
@@ -16,7 +16,7 @@ AppHelper::ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR con
       throw TestAppException ();
     }
 
-  ACE_OS::fprintf(ior_file.get (), "%s", ior.in());
+  ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
 }
 
 PortableServer::POA_ptr

@@ -2,15 +2,6 @@
 #include "AppHelper.h"
 #include "TestInf/TestAppExceptionC.h"
 
-
-template <typename T>
-ServantList<T>::ServantList() = default;
-
-
-template <typename T>
-ServantList<T>::~ServantList() = default;
-
-
 template <typename T>
 void
 ServantList<T>::create_and_activate (unsigned num_servants,
@@ -24,8 +15,8 @@ ServantList<T>::create_and_activate (unsigned num_servants,
       ACE_OS::sprintf (buf, ACE_TEXT ("%02d"), i + 1);
       ACE_TString filename = ACE_TString (ior_fname_prefix) + ACE_TEXT ("_") + buf + ACE_TEXT (".ior");
       ServantRecord record;
-      record.servant_ = new T();
-      record.safe_servant_ = record.servant_;
+      record.safe_servant_ = new T ();
+      record.servant_ = dynamic_cast<T *> (record.safe_servant_.in ());
 
       CORBA::Object_var obj
         = AppHelper::activate_servant (poa,
@@ -51,8 +42,8 @@ ServantList<T>::create_and_activate (unsigned num_servants, PortableServer::POA_
   for (unsigned i = 0; i < num_servants; ++i)
     {
       ServantRecord record;
-      record.servant_ = new T();
-      record.safe_servant_ = record.servant_;
+      record.safe_servant_ = new T ();
+      record.servant_ = dynamic_cast<T *> (record.safe_servant_.in ());
 
       CORBA::Object_var obj
         = AppHelper::activate_servant (poa,

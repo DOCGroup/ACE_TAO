@@ -20,12 +20,17 @@
 class Event_Analyzer : public ACE_Task<ACE_SYNCH>
 {
 public:
+  Event_Analyzer () = default;
+  Event_Analyzer (Event_Analyzer const &) = delete;
+  Event_Analyzer (Event_Analyzer &&) = delete;
+  Event_Analyzer &operator= (Event_Analyzer const &) = delete;
+  Event_Analyzer &operator= (Event_Analyzer &&) = delete;
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
 
+  /// Entry point into this task.
   int put (ACE_Message_Block *msg,
            ACE_Time_Value * = nullptr) override;
-  // Entry point into this task.
 
   /// @name Dynamic linking hooks
   /// @{
@@ -38,7 +43,6 @@ public:
 private:
   /// Process watermark control messages.
   virtual int control (ACE_Message_Block *);
-  // Implements the watermark control processing.
 };
 
 #endif /* _EVENT_ANALYZER_H */

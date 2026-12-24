@@ -3,37 +3,38 @@
 
 // Read and update employee records stored in an ACE_Malloc persistent pool.
 
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/Malloc_T.h"
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Lib_Find.h"
-
-// FUZZ: disable check_for_streams_include
-#include "ace/streams.h"
-
 #include "ace/Null_Mutex.h"
+#include "ace/OS_NS_stdlib.h"
+#include <cstdlib>
+#include <cstring>
+#include <iostream>
+#include <memory>
+#include <new>
+#include <string>
 
 using TEST_MALLOC = ACE_Malloc <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
 using MALLOC_LIFO_ITERATOR = ACE_Malloc_LIFO_Iterator <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
 using MALLOC_FIFO_ITERATOR = ACE_Malloc_FIFO_Iterator <ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
 
 // Shared memory manager.
-static TEST_MALLOC *shmem_allocator = nullptr;
+static std::unique_ptr<TEST_MALLOC> shmem_allocator;
 
 // Backing store name.
-static ACE_TCHAR backing_store[MAXPATHLEN + 1] = ACE_TEXT ("");
+static std::basic_string<ACE_TCHAR> backing_store;
 
 class Employee
 {
 public:
-  Employee () : name_ (nullptr), id_ (0) {}
+  Employee () = default;
 
   Employee (char const *name, u_long id) : id_ (id)
   {
     size_t const len = std::strlen (name) + 1;
-    this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
-    ACE_OS::strcpy (this->name_, name);
+    this->name_ = static_cast<char *> (shmem_allocator->malloc (len));
+    std::memcpy (this->name_, name, len);
   }
   ~Employee () { shmem_allocator->free (this->name_); }
   Employee (Employee const &) = delete;
@@ -45,14 +46,14 @@ public:
 
   void name (char const *name)
   {
-    if (this->name_)
+    if (this->name_ != nullptr)
     {
       shmem_allocator->free (this->name_);
     }
 
     size_t const len = std::strlen (name) + 1;
-    this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
-    ACE_OS::strcpy (this->name_, name);
+    this->name_ = static_cast<char *> (shmem_allocator->malloc (len));
+    std::memcpy (this->name_, name, len);
   }
 
   u_long id () const { return id_; }
@@ -73,7 +74,7 @@ public:
     shmem_allocator->free (p);
   }
 
-  void operator delete (void *pointer)
+  void operator delete (void *pointer) noexcept
   {
     shmem_allocator->free (pointer);
   }
@@ -82,7 +83,6 @@ private:
   // This raw pointer targets text allocated inside the persistent ACE_Malloc
   // pool; std::string would store a process-local heap pointer in the record.
   char *name_ {};
-  // Employee name.
 
   u_long id_ {};
   // Employee ID.
@@ -105,11 +105,9 @@ public:
 
   int service ()
   {
-    char option[BUFSIZ];
-    char buf1[BUFSIZ];
-    char buf2[BUFSIZ];
+    std::string option;
 
-    if (::scanf ("%s", option) <= 0)
+    if (!(std::cin >> option))
       {
         ACE_ERROR ((LM_ERROR,
                     "try again\n"));
@@ -121,28 +119,37 @@ public:
       {
       case 'I' :
       case 'i' :
-        if (::scanf ("%s %s", buf1, buf2) <= 0)
         {
-          break;
+          std::string name;
+          std::string id;
+          if (!(std::cin >> name >> id))
+          {
+            break;
+          }
+          result = insert_employee (name, std::atoi (id.c_str ()));
         }
-        result = insert_employee (buf1,
-                                  ACE_OS::atoi (buf2));
         break;
       case 'F' :
       case 'f' :
-        if (::scanf ("%s", buf1) <= 0)
         {
-          break;
+          std::string name;
+          if (!(std::cin >> name))
+          {
+            break;
+          }
+          result = find_employee (name);
         }
-        result = find_employee (buf1);
         break;
       case 'D' :
       case 'd' :
-        if (::scanf ("%s", buf1) <= 0)
         {
-          break;
+          std::string name;
+          if (!(std::cin >> name))
+          {
+            break;
+          }
+          result = delete_employee (name);
         }
-        result = delete_employee (buf1);
         break;
       case 'L' :
       case 'l' :
@@ -153,15 +160,15 @@ public:
         return -1;
         ACE_NOTREACHED(break);
       default :
-        cout << "unrecognized command" << endl;
+        std::cout << "unrecognized command" << std::endl;
       }
     if (result == 0)
     {
-      cout << "Last operation was successful!!" << endl;
+      std::cout << "Last operation was successful!!" << std::endl;
     }
     else
     {
-      cout << "Last operation failed!! " << endl;
+      std::cout << "Last operation failed!! " << std::endl;
     }
 
     menu ();
@@ -171,31 +178,29 @@ public:
 
   void menu ()
   {
-    cout << endl;
-    cout << "\t**************************                                  " << endl;
-    cout << "\tThe employee database menu                                  " << endl;
-    cout << endl;
-    cout << "\t<I> Insert    <name>   <id>                                 " << endl;
-    cout << "\t<D> Delete    <name>                                        " << endl;
-    cout << "\t<F> Find      <name>                                        " << endl;
-    cout << endl;
-    cout << "\t<L> List all employees                                      " << endl;
-    cout << endl;
-    cout << "\t<Q> Quit " << endl;
-    cout << "\t**************************                                  " << endl;
+    std::cout << std::endl
+              << "\t**************************                                  " << std::endl
+              << "\tThe employee database menu                                  " << std::endl
+              << std::endl
+              << "\t<I> Insert    <name>   <id>                                 " << std::endl
+              << "\t<D> Delete    <name>                                        " << std::endl
+              << "\t<F> Find      <name>                                        " << std::endl
+              << std::endl
+              << "\t<L> List all employees                                      " << std::endl
+              << std::endl
+              << "\t<Q> Quit " << std::endl
+              << "\t**************************                                  " << std::endl;
   }
 
 private:
-  int insert_employee (const char *name,
-                       u_long id);
-  int find_employee (const char *name);
+  int insert_employee (std::string const &name, u_long id);
+  int find_employee (std::string const &name);
   int list_employees ();
-  int delete_employee (const char *name);
+  int delete_employee (std::string const &name);
 };
 
 int
-GUI_Handler::insert_employee (const char *name,
-                              u_long id)
+GUI_Handler::insert_employee (std::string const &name, u_long id)
 {
   if (find_employee (name) == 0)
   {
@@ -206,29 +211,28 @@ GUI_Handler::insert_employee (const char *name,
 
   Employee *new_employee {};
 
-  ACE_NEW_RETURN (new_employee,
-                  Employee (name, id),
-                  -1);
+  ACE_NEW_RETURN (new_employee, Employee (name.c_str (), id), -1);
+  std::unique_ptr<Employee> employee (new_employee);
 
-  if (shmem_allocator->bind (name,
-                             new_employee) == -1)
+  if (shmem_allocator->bind (name.c_str (), employee.get ()) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "bind failed\n"),
                       -1);
   }
+  employee.release ();
   return 0;
 }
 
 int
-GUI_Handler::find_employee (const char *name)
+GUI_Handler::find_employee (std::string const &name)
 {
   void *temp {};
 
-  if (shmem_allocator->find (name,
-                             temp) == 0)
+  if (shmem_allocator->find (name.c_str (), temp) == 0)
     {
-      Employee *employee = reinterpret_cast<Employee *> (temp);
+      // find () leaves the allocator-owned record bound in the persistent pool.
+      Employee const *const employee = static_cast<Employee const *> (temp);
 
       ACE_DEBUG ((LM_DEBUG,
                   "The following employee was found.......\n\n"));
@@ -253,11 +257,11 @@ GUI_Handler::list_employees ()
                 "LIFO order:\n"));
     MALLOC_LIFO_ITERATOR iterator (*shmem_allocator);
 
-    for (void *temp = nullptr;
+    for (void *temp {};
          iterator.next (temp) != 0;
          iterator.advance ())
       {
-        Employee * const employee = reinterpret_cast<Employee *> (temp);
+        Employee *const employee = static_cast<Employee *> (temp);
         ACE_DEBUG ((LM_DEBUG,
                     "Employee name: %s\nEmployee id:   %d\n",
                     employee->name (),
@@ -270,11 +274,11 @@ GUI_Handler::list_employees ()
                 "FIFO order:\n"));
     MALLOC_FIFO_ITERATOR iterator (*shmem_allocator);
 
-    for (void *temp = nullptr;
+    for (void *temp {};
          iterator.next (temp) != 0;
          iterator.advance ())
       {
-        Employee * const employee = reinterpret_cast<Employee *> (temp);
+        Employee *const employee = static_cast<Employee *> (temp);
         ACE_DEBUG ((LM_DEBUG,
                     "Employee name: %s\nEmployee id:   %d\n",
                     employee->name (),
@@ -285,14 +289,14 @@ GUI_Handler::list_employees ()
 }
 
 int
-GUI_Handler::delete_employee (const char *name)
+GUI_Handler::delete_employee (std::string const &name)
 {
   void *temp {};
 
-  if (shmem_allocator->unbind (name,
-                               temp) == 0)
+  if (shmem_allocator->unbind (name.c_str (), temp) == 0)
     {
-      Employee *employee = reinterpret_cast<Employee *> (temp);
+      // unbind () transfers this allocator-owned record to this local owner.
+      std::unique_ptr<Employee> employee (static_cast<Employee *> (temp));
 
       ACE_DEBUG ((LM_DEBUG,
                   "The following employee was found and deleted.......\n\n"));
@@ -302,13 +306,10 @@ GUI_Handler::delete_employee (const char *name)
                   employee->name (),
                   employee->id ()));
 
-      delete employee;
       return 0;
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              "There is no employee with name %s",
-              name));
+  ACE_DEBUG ((LM_DEBUG, "There is no employee with name %s", name.c_str ()));
   return -1;
 }
 
@@ -317,7 +318,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   if (argc > 1)
   {
-    ACE_OS::strcpy (backing_store, argv[1]);
+    backing_store = argv[1];
   }
 }
 
@@ -326,41 +327,46 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   parse_args (argc, argv);
 
-  if (ACE_OS::strcmp (backing_store, ACE_TEXT ("")) == 0)
+  if (backing_store.empty ())
     {
 #if defined (ACE_DEFAULT_BACKING_STORE)
       // Create a temporary file.
-      ACE_OS::strcpy (backing_store,
-                      ACE_DEFAULT_BACKING_STORE);
+      backing_store = ACE_DEFAULT_BACKING_STORE;
 #else /* ACE_DEFAULT_BACKING_STORE */
-      if (ACE::get_temp_dir (backing_store,
+      ACE_TCHAR temp_dir[MAXPATHLEN + 1] {};
+      if (ACE::get_temp_dir (temp_dir,
                              MAXPATHLEN - 17) == -1) // -17 for ace-malloc-XXXXXX
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Temporary path too long, ")
                       ACE_TEXT ("defaulting to current directory\n")));
-          backing_store[0] = 0;
         }
+      else
+      {
+        backing_store = temp_dir;
+      }
 
       // Add the filename to the end
-      ACE_OS::strcat (backing_store, ACE_TEXT ("ace-malloc-XXXXXX"));
+      backing_store.append (ACE_TEXT ("ace-malloc-XXXXXX"));
 
 #endif /* ACE_DEFAULT_BACKING_STORE */
     }
 
-  ACE_NEW_RETURN (shmem_allocator,
-                  TEST_MALLOC (backing_store),
-                  -1);
+  TEST_MALLOC *raw_allocator {};
+  ACE_NEW_RETURN (raw_allocator, TEST_MALLOC (backing_store.c_str ()), -1);
+  shmem_allocator.reset (raw_allocator);
 
   GUI_Handler handler {};
 
   for (;;)
+  {
     if (handler.service () == -1)
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("closing down ....\n")));
         break;
       }
+  }
 
   return 0;
 }

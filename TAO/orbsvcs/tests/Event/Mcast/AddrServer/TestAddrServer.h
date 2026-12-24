@@ -15,8 +15,7 @@ public:
   TestAddrServer_i& operator= (TestAddrServer_i const&) = delete;
   TestAddrServer_i& operator= (TestAddrServer_i&&) = delete;
 
-  void get_addr (const RtecEventComm::EventHeader& header,
-                 RtecUDPAdmin::UDP_Addr& address) override;
+  void get_addr (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Addr& address) override;
 
   void get_address (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Address_out addr6) override;
 

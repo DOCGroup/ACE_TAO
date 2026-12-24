@@ -46,7 +46,11 @@ namespace TAO
       /// Constructor with provided servant - cancel requests that
       /// target the supplied servant.
       explicit TP_Cancel_Visitor(PortableServer::Servant servant);
-      ~TP_Cancel_Visitor() override;
+      ~TP_Cancel_Visitor() override = default;
+      TP_Cancel_Visitor (TP_Cancel_Visitor const &) = default;
+      TP_Cancel_Visitor (TP_Cancel_Visitor &&) = default;
+      TP_Cancel_Visitor &operator= (TP_Cancel_Visitor const &) = default;
+      TP_Cancel_Visitor &operator= (TP_Cancel_Visitor &&) = default;
 
       /// Returns true to continue visitation.  Returns false to stop
       /// visitation.  Sets the remove_flag to true if the request should

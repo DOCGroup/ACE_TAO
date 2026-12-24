@@ -1,5 +1,4 @@
 #include "tao/Transport.h"
-#include <cstring>
 #include <memory>
 
 #include "tao/LF_Follower.h"
@@ -34,6 +33,7 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/CORBA_macros.h"
 #include "ace/Truncate.h"
+#include <cstring>
 #include <chrono>
 
 #if !defined (__ACE_INLINE__)
@@ -67,7 +67,7 @@ dump_iov (iovec *iov, int iovcnt, size_t id,
 
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Transport[%B]::%s, ")
-                  ACE_TEXT ("buffer %d/%d has %d bytes\n"),
+                  ACE_TEXT ("buffer %d/%d has %B bytes\n"),
                   id, location,
                   i, iovcnt,
                   iov_len));
@@ -127,8 +127,6 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
   : tag_ (tag)
   , orb_core_ (orb_core)
   , cache_map_entry_ (nullptr)
-  , tms_ (nullptr)
-  , ws_ (nullptr)
   , bidirectional_flag_ (-1)
   , opening_connection_role_ (TAO::TAO_UNSPECIFIED_ROLE)
   , head_ (nullptr)
@@ -138,18 +136,16 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
   , last_activity_ (monotonic_milliseconds ())
   , transport_timer_ (this)
   , handler_lock_ (orb_core->resource_factory ()->create_cached_connection_lock ())
-  , id_ ((size_t) this)
+  , id_ (reinterpret_cast<size_t> (this))
   , purging_order_ (0)
   , recv_buffer_size_ (0)
   , sent_byte_count_ (0)
   , is_connected_ (false)
   , connection_closed_on_read_ (false)
-  , messaging_object_ (nullptr)
   , char_translator_ (nullptr)
   , wchar_translator_ (nullptr)
   , tcs_set_ (false)
   , first_request_ (true)
-  , partial_message_ (nullptr)
 #if TAO_HAS_SENDFILE == 1
     // The ORB has been configured to use the MMAP allocator, meaning
     // we could/should use sendfile() to send data.  Cast once rather
@@ -160,30 +156,23 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
       dynamic_cast<TAO_MMAP_Allocator *> (
         orb_core->output_cdr_buffer_allocator ()))
 #endif  /* TAO_HAS_SENDFILE==1 */
-#if TAO_HAS_TRANSPORT_CURRENT == 1
-  , stats_ (nullptr)
-#endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
   , flush_in_post_open_ (false)
 {
-  ACE_NEW (this->messaging_object_,
-            TAO_GIOP_Message_Base (orb_core,
-                                   this,
-                                   input_cdr_size));
+  this->messaging_object_ = std::make_unique<TAO_GIOP_Message_Base> (orb_core, this, input_cdr_size);
 
-  TAO_Client_Strategy_Factory *cf =
-    this->orb_core_->client_factory ();
+  TAO_Client_Strategy_Factory *cf = this->orb_core_->client_factory ();
 
   // Create WS now.
-  this->ws_ = cf->create_wait_strategy (this);
+  this->ws_.reset (cf->create_wait_strategy (this));
 
   // Create TMS now.
-  this->tms_ = cf->create_transport_mux_strategy (this);
+  this->tms_.reset (cf->create_transport_mux_strategy (this));
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
   // Allocate stats
-  ACE_NEW_THROW_EX (this->stats_,
-                    TAO::Transport::Stats,
-                    CORBA::NO_MEMORY ());
+  TAO::Transport::Stats *stats {};
+  ACE_NEW_THROW_EX (stats, TAO::Transport::Stats, CORBA::NO_MEMORY ());
+  this->stats_.reset (stats);
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
 }
 
@@ -195,13 +184,13 @@ TAO_Transport::~TAO_Transport ()
                   this->id_));
     }
 
-  delete this->messaging_object_;
+  this->messaging_object_.reset ();
 
-  delete this->ws_;
+  this->ws_.reset ();
 
-  delete this->tms_;
+  this->tms_.reset ();
 
-  delete this->handler_lock_;
+  this->handler_lock_.reset ();
 
   if (!this->is_connected_)
     {
@@ -212,7 +201,7 @@ TAO_Transport::~TAO_Transport ()
 
   // Release the partial message block, however we may
   // have never allocated one.
-  ACE_Message_Block::release (this->partial_message_);
+  this->partial_message_.reset ();
 
   // By the time the destructor is reached here all the connection stuff
   // *must* have been cleaned up.
@@ -223,7 +212,7 @@ TAO_Transport::~TAO_Transport ()
   ACE_ASSERT (this->cache_map_entry_ == nullptr);
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
-  delete this->stats_;
+  this->stats_.reset ();
 #endif /* TAO_HAS_TRANSPORT_CURRENT == 1 */
   if (TAO_debug_level > 9)
     {
@@ -596,11 +585,12 @@ TAO_Transport::handle_output (TAO::Transport::Drain_Constraints const & dc)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Transport[%B]::handle_output")
-                  ACE_TEXT (" - block_on_io=%d, timeout=%d.%06d\n"),
+                  ACE_TEXT (" - block_on_io=%d, timeout=%:.%06q\n"),
                   this->id (),
                   dc.block_on_io(),
                   dc.timeout() ? dc.timeout()->sec() : static_cast<time_t> (-1),
-                  dc.timeout() ? dc.timeout()->usec() : -1 ));
+                  static_cast<ACE_INT64> (
+                    dc.timeout() ? dc.timeout()->usec() : -1)));
     }
 
   // The flushing strategy (potentially via the Reactor) wants to send
@@ -1099,15 +1089,15 @@ TAO_Transport::drain_queue_helper (int &iovcnt, iovec iov[],
     }
   else
 #endif  /* TAO_HAS_SENDFILE==1 */
-    retval = this->send (iov, iovcnt, byte_count,
-                         this->io_timeout (dc));
+    {
+      retval = this->send (iov, iovcnt, byte_count, this->io_timeout (dc));
+    }
 
   this->touch_activity ();
 
   if (TAO_debug_level > 9)
     {
-      dump_iov (iov, iovcnt, this->id (),
-                byte_count, ACE_TEXT("drain_queue_helper"));
+      dump_iov (iov, iovcnt, this->id (), byte_count, ACE_TEXT("drain_queue_helper"));
     }
 
   if (retval == 0)
@@ -1155,7 +1145,7 @@ TAO_Transport::drain_queue_helper (int &iovcnt, iovec iov[],
     {
       TAOLIB_DEBUG ((LM_DEBUG,
          ACE_TEXT ("TAO (%P|%t) - Transport[%B]::drain_queue_helper, ")
-         ACE_TEXT ("byte_count = %d, head_is_empty = %d\n"),
+         ACE_TEXT ("byte_count = %B, head_is_empty = %d\n"),
          this->id(), byte_count, this->queue_is_empty_i ()));
     }
 
@@ -1313,7 +1303,7 @@ TAO_Transport::cleanup_queue_i ()
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Transport[%B]::cleanup_queue_i, ")
-                  ACE_TEXT ("discarded %d messages, %u bytes.\n"),
+                  ACE_TEXT ("discarded %d messages, %B bytes.\n"),
                   this->id (), msg_count, byte_count));
     }
 }
@@ -1329,7 +1319,7 @@ TAO_Transport::cleanup_queue (size_t byte_count)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
              ACE_TEXT ("TAO (%P|%t) - Transport[%B]::cleanup_queue, ")
-             ACE_TEXT ("byte_count = %d\n"),
+             ACE_TEXT ("byte_count = %B\n"),
              this->id (), byte_count));
         }
 
@@ -1340,7 +1330,7 @@ TAO_Transport::cleanup_queue (size_t byte_count)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
              ACE_TEXT ("TAO (%P|%t) - Transport[%B]::cleanup_queue, ")
-             ACE_TEXT ("after transfer, bc = %d, all_sent = %d, ml = %d\n"),
+             ACE_TEXT ("after transfer, bc = %B, all_sent = %d, ml = %B\n"),
              this->id (), byte_count, i->all_data_sent (),
              i->message_length ()));
         }
@@ -1384,7 +1374,7 @@ TAO_Transport::check_buffering_constraints_i (TAO_Stub *stub, bool &must_flush)
   TAO::Transport_Queueing_Strategy *queue_strategy =
     stub->transport_queueing_strategy ();
 
-  bool constraints_reached = true;
+  bool constraints_reached {true};
 
   if (queue_strategy)
     {
@@ -1434,8 +1424,10 @@ TAO_Transport::report_invalid_event_handler (char const *caller)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
          ACE_TEXT ("TAO (%P|%t) - Transport[%B]::report_invalid_event_handler")
-         ACE_TEXT ("(%C) no longer associated with handler [tag=%d]\n"),
-         this->id (), caller, this->tag_));
+         ACE_TEXT ("(%C) no longer associated with handler [tag=%u]\n"),
+         this->id (),
+         caller,
+         static_cast<unsigned int> (this->tag_)));
     }
 }
 
@@ -1504,7 +1496,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
 {
   // Let's figure out if the message should be queued without trying
   // to send first:
-  bool try_sending_first = true;
+  bool try_sending_first {true};
 
   bool const queue_empty = this->queue_is_empty_i ();
 
@@ -1540,7 +1532,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
              ACE_TEXT ("TAO (%P|%t) - Transport[%B]::send_asynchronous_message_i, ")
-             ACE_TEXT ("trying to send the message (ml = %d)\n"),
+             ACE_TEXT ("trying to send the message (ml = %B)\n"),
              this->id (), total_length));
         }
 
@@ -1548,9 +1540,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
       // we release it we need to recheck the status of the transport
       // after we return... once I understand the final form for this
       // code I will re-visit this decision
-      n = this->send_message_block_chain_i (message_block,
-                                            byte_count,
-                                            dc);
+      n = this->send_message_block_chain_i (message_block, byte_count, dc);
 
       if (n == -1)
         {
@@ -1617,7 +1607,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
              ACE_TEXT ("TAO (%P|%t) - Transport[%B]::send_asynchronous_message_i, ")
-             ACE_TEXT ("partial send %d / %d bytes\n"),
+             ACE_TEXT ("partial send %B / %B bytes\n"),
              this->id (), byte_count, total_length));
         }
 
@@ -2002,7 +1992,7 @@ TAO_Transport::handle_input_missing_data (TAO_Resume_Handle &rh,
     {
       TAOLIB_DEBUG ((LM_DEBUG,
          ACE_TEXT ("TAO (%P|%t) - Transport[%B]::handle_input_missing_data_message, ")
-         ACE_TEXT ("enter (missing data == %d)\n"),
+         ACE_TEXT ("enter (missing data == %B)\n"),
          this->id (), q_data->missing_data ()));
     }
 
@@ -2042,7 +2032,7 @@ TAO_Transport::handle_input_missing_data (TAO_Resume_Handle &rh,
     {
       TAOLIB_DEBUG ((LM_DEBUG,
          ACE_TEXT ("TAO (%P|%t) - Transport[%B]::handle_input_missing_data_message, ")
-         ACE_TEXT ("read bytes %d\n"),
+         ACE_TEXT ("read bytes %b\n"),
          this->id (), n));
     }
 
@@ -2128,7 +2118,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) std::memset (buf, '\0', sizeof buf);
+  std::memset (buf, '\0', sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block
@@ -2275,7 +2265,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
     {
       TAOLIB_DEBUG ((LM_DEBUG,
          ACE_TEXT ("TAO (%P|%t) - Transport[%B]::handle_input_parse_data, ")
-         ACE_TEXT ("read %d bytes\n"),
+         ACE_TEXT ("read %b bytes\n"),
          this->id (), n));
     }
 
@@ -2354,7 +2344,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
       TAO_Queued_Data qd (std::addressof (message_block),
                           this->orb_core_->transport_message_buffer_allocator ());
 
-      size_t mesg_length  = 0;
+      size_t mesg_length  {};
 
       if (this->messaging_object ()->parse_next_message (qd, mesg_length) == -1
           || (qd.missing_data () == 0
@@ -2556,7 +2546,7 @@ TAO_Transport::process_parsed_messages (TAO_Queued_Data *qd,
     {
       TAOLIB_DEBUG ((LM_DEBUG,
          ACE_TEXT ("TAO (%P|%t) - Transport[%B]::process_parsed_messages, ")
-         ACE_TEXT ("entering (missing data == %d)\n"),
+         ACE_TEXT ("entering (missing data == %B)\n"),
          this->id(), qd->missing_data ()));
     }
 
@@ -2671,24 +2661,23 @@ TAO_Transport::process_queue_head (TAO_Resume_Handle &rh)
   if (TAO_debug_level > 3)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-         ACE_TEXT ("TAO (%P|%t) - Transport[%B]::process_queue_head, %d enqueued\n"),
-         this->id (), this->incoming_message_queue_.queue_length () ));
+         ACE_TEXT ("TAO (%P|%t) - Transport[%B]::process_queue_head, %u enqueued\n"),
+         this->id (), static_cast<unsigned int> (this->incoming_message_queue_.queue_length ())));
     }
 
   // See if  message in queue ...
   if (this->incoming_message_queue_.queue_length () > 0)
     {
       // Get the message on the head of the queue..
-      TAO_Queued_Data *qd =
-        this->incoming_message_queue_.dequeue_head ();
+      TAO_Queued_Data *qd = this->incoming_message_queue_.dequeue_head ();
 
       if (TAO_debug_level > 3)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
              ACE_TEXT ("TAO (%P|%t) - Transport[%B]::process_queue_head, ")
-             ACE_TEXT ("the size of the queue is [%d]\n"),
+             ACE_TEXT ("the size of the queue is [%u]\n"),
              this->id (),
-             this->incoming_message_queue_.queue_length()));
+             static_cast<unsigned int> (this->incoming_message_queue_.queue_length ())));
         }
       // Now that we have pulled out out one message out of the queue,
       // check whether we have one more message in the queue...
@@ -2942,8 +2931,9 @@ TAO_Transport::allocate_partial_message_block ()
        // + this->messaging_object ()->fragment_header_length ();
        // deprecated, conflicts with not-single_read_opt.
 
-      ACE_NEW (this->partial_message_,
-               ACE_Message_Block (partial_message_size));
+      this->partial_message_ = ACE_Message_Block_Unique_Ptr {
+        new ACE_Message_Block (partial_message_size)
+      };
     }
 }
 
@@ -2953,8 +2943,7 @@ TAO_Transport::set_bidir_context_info (TAO_Operation_Details &)
 }
 
 ACE_Time_Value const *
-TAO_Transport::io_timeout(
-    TAO::Transport::Drain_Constraints const & dc) const
+TAO_Transport::io_timeout(TAO::Transport::Drain_Constraints const & dc) const
 {
   if (dc.block_on_io())
   {

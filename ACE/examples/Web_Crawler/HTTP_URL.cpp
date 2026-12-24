@@ -1,10 +1,10 @@
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "URL_Visitor.h"
 #include "Options.h"
 #include "HTTP_URL.h"
-#include <memory>
+#include <cstring>
 
 ACE_URL_Addr const &
 HTTP_URL::url_addr () const
@@ -17,7 +17,7 @@ HTTP_URL::HTTP_URL (ACE_URL_Addr const &url_addr,
   : url_addr_ (url_addr),
     containing_page_ (cp == nullptr ? this : cp)
 {
-  ACE_DEBUG ((LM_DEBUG, "HTTP_URL %s\n", url_addr.addr_to_string ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("HTTP_URL %s\n"), url_addr.addr_to_string ()));
 }
 
 ssize_t
@@ -43,10 +43,7 @@ HTTP_URL::send_request ()
                    ACE_TEXT_ALWAYS_CHAR (this->url_addr ().get_path_name ()));
 
   // Send the GET command to the connected server.
-  if (this->stream ().send_n (cmd_ptr.get (),
-                              std::strlen (cmd_ptr.get ()),
-                              const_cast<ACE_Time_Value *>
-                                (OPTIONS::instance ()->timeout ()))  > 0)
+  if (this->stream ().send_n (cmd_ptr.get (), std::strlen (cmd_ptr.get ()), OPTIONS::instance ()->timeout ()) > 0)
     {
       ACE_OS::sprintf (cmd_ptr.get (),
                        "Host: %s\r\n\r\n",
@@ -56,15 +53,13 @@ HTTP_URL::send_request ()
       ssize_t const retval =
         this->stream ().send_n (cmd_ptr.get (),
                                 std::strlen (cmd_ptr.get ()),
-                                const_cast<ACE_Time_Value *>
-                                  (OPTIONS::instance ()->timeout ()));
+                                OPTIONS::instance ()->timeout ());
       this->stream ().svc_handler ()->idle (0);
       if (retval <= 0)
         {
           return -1;
         }
-      else
-        return retval;
+      return retval;
     }
   else
     {

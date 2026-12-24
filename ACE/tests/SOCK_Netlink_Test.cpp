@@ -125,9 +125,7 @@ get_if_index (char const *const interface, int &if_index)
   struct ifreq if_req;
   ACE_OS::memset (std::addressof (if_req), 0, sizeof (struct ifreq));
 
-  ACE_OS::strncpy (if_req.ifr_name,
-                   static_cast<char const *> (interface),
-                   sizeof (if_req.ifr_name));
+  ACE_OS::strsncpy (if_req.ifr_name, static_cast<char const *> (interface), std::size (if_req.ifr_name));
 
   ACE_HANDLE const s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
 
@@ -369,12 +367,14 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
   if (this->socket ().open (this->address_,
                             ACE_PROTOCOL_FAMILY_NETLINK,
                             NETLINK_ROUTE) == -1)
-    //FUZZ: disable check_for_lack_ACE_OS
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open: - failed\n")
-                       ACE_TEXT("to initialize netlink socket bu open ().\n")),
-                      -1);
-    //FUZZ: enable check_for_lack_ACE_OS
+    {
+      //FUZZ: disable check_for_lack_ACE_OS
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT("(%P|%t) Secondary_Ipaddr_Handler::open: - failed\n")
+                         ACE_TEXT("to initialize netlink socket bu open ().\n")),
+                        -1);
+      //FUZZ: enable check_for_lack_ACE_OS
+    }
 
   // register with the reactor for input
   if (this->reactor ()->register_handler (this,
@@ -398,9 +398,9 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
 
   this->seq_ = ACE_OS::time (nullptr);
 
-  ACE_OS::strncpy (this->ip_buff_, ip_slash_mask, std::size (this->ip_buff_));
+  ACE_OS::strsncpy (this->ip_buff_, ip_slash_mask, std::size (this->ip_buff_));
 
-  ACE_OS::strncpy (this->if_buff_, if_name, std::size (this->if_buff_));
+  ACE_OS::strsncpy (this->if_buff_, if_name, std::size (this->if_buff_));
 
   return 0;
 }
@@ -515,9 +515,9 @@ Secondary_Ipaddr_Handler::handle_timeout (ACE_Time_Value const &,
                         -1);
     }
   else
-    {
-      this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
-    }
+  {
+    this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
+  }
 
   switch (this->state_)
     {
@@ -633,18 +633,18 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
   ACE_OS::memset (std::addressof (inet_prefix), 0, sizeof inet_prefix);
   char* slash =  const_cast <char *> (ACE_OS::strchr (ip_slash_netmask,  '/'));
   if (slash)
-    {
-      *slash = '\0'; // The idea from Igor Potulnitsky
-    }
+  {
+    *slash = '\0'; // The idea from Igor Potulnitsky
+  }
 
   inet_prefix.family = AF_INET; // another option is AF_UNSPEC
   inet_prefix.bytelen = 4;
   inet_prefix.bitlen = -1;
 
   char ip_buff[32];
-  ACE_OS::strncpy (ip_buff, ip_slash_netmask, std::size (ip_buff));
+  ACE_OS::strsncpy (ip_buff, ip_slash_netmask, std::size (ip_buff));
 
-  char* to_search = ip_buff, *dot = nullptr;
+  char* to_search = ip_buff, *dot {};
 
   for (int i = 0; i < 4; ++i)
     {
@@ -656,9 +656,9 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
               return -1;
             }
           else
-            {
-              *dot = '\0';
-            }
+          {
+            *dot = '\0';
+          }
         }
       int const num = ACE_OS::atoi (to_search);
       if (num < 0 || num > 255)
@@ -667,7 +667,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
         }
       else
       {
-        (reinterpret_cast<u_char *> (&inet_prefix.data))[i] = static_cast<u_char> (num);
+        reinterpret_cast<u_char *> (std::addressof (inet_prefix.data[0]))[i] = static_cast<u_char> (num);
       }
 
       if (i < 3)
@@ -699,7 +699,8 @@ Secondary_Ipaddr_Handler::fill_rtnetlink_request (
                                                   int data_length)
 {
   // points to the end of the aligned header
-  struct rtattr *rta = reinterpret_cast <struct rtattr*> (((reinterpret_cast <char*>(std::addressof (hdr))) + NLMSG_ALIGN (hdr.nlmsg_len)));
+  struct rtattr *rta = reinterpret_cast<struct rtattr *> (
+    reinterpret_cast<char *> (std::addressof (hdr)) + NLMSG_ALIGN (hdr.nlmsg_len));
 
   rta->rta_type = type;
   rta->rta_len = RTA_LENGTH (data_length);
@@ -729,7 +730,7 @@ Secondary_Ipaddr_Handler::dispatch_ip_operation (
 
   iovec iov_send =
     {
-      static_cast <void*> (std::addressof (this->netlink_request_.nhdr_)),
+      std::addressof (this->netlink_request_.nhdr_),
       this->netlink_request_.nhdr_.nlmsg_len
     };
 

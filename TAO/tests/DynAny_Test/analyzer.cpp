@@ -29,7 +29,7 @@
       { \
         ACE_DEBUG ((LM_DEBUG, "length = %u\n", len)); \
       } \
-    for (CORBA::ULong i = 0; i < len; ++i) \
+    for (CORBA::ULong i {}; i < len; ++i) \
       { \
         CORBA::CT b = seq[i]; \
         tab (level_); \
@@ -48,7 +48,6 @@ DynAnyAnalyzer::DynAnyAnalyzer (CORBA::ORB_ptr orb,
                                 bool debug)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     dynany_factory_ (DynamicAny::DynAnyFactory::_duplicate (dynany_factory)),
-    level_ (0),
     debug_ (debug)
 {
 }
@@ -57,7 +56,7 @@ void DynAnyAnalyzer::tab (int t)
 {
   if (debug_)
     {
-      for (int i = 0 ; i < t ; ++i)
+      for (int i {}; i < t ; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "\t"));
         }
@@ -142,7 +141,6 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
             DynamicAny::DynSequence_var ds =
               DynamicAny::DynSequence::_narrow (da);
 
-            int i = 0;
             tab(level_);
 
             if (debug_)
@@ -153,6 +151,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
             if (ds->seek (0UL))
               {
+                int i {};
                 ++level_;
 
                 do
@@ -196,7 +195,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
         CORBA::ULong const len =
           dup->length ();
 
-        for (CORBA::ULong i = 0 ; i < len; ++i)
+        for (CORBA::ULong i {}; i < len; ++i)
           {
             tab (level_);
 
@@ -297,12 +296,11 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (debug_)
           {
-            CORBA::TCKind const kind =
-              da->get_typecode ()->kind ();
+            CORBA::TCKind const value_typecode_kind = da->get_typecode ()->kind ();
 
             ACE_DEBUG ((LM_DEBUG,
                         "  Value (TypeCode) = %d\n",
-                        static_cast<int> (kind)));
+                        static_cast<int> (value_typecode_kind)));
           }
       }
       break;
@@ -313,12 +311,11 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (debug_)
           {
-            CORBA::TCKind const kind =
-              tc->kind ();
+            CORBA::TCKind const unhandled_typecode_kind = tc->kind ();
 
             ACE_DEBUG ((LM_DEBUG,
                         "  unhandled typecode = %d\n",
-                        static_cast<int> (kind)));
+                        static_cast<int> (unhandled_typecode_kind)));
           }
       }
       break;

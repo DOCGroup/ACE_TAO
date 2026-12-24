@@ -22,6 +22,9 @@
 #include "ace/Get_Opt.h"
 #include "Cache_Map_Manager_Test.h"     // Hash_Key class defined in here
 
+#include <memory>
+#include <new>
+
 using KEY = size_t;
 using VALUE = size_t;
 using ATTR = int;
@@ -73,6 +76,17 @@ using MAP_NULL_ADAPTER = ACSA<ATTR, MAP_CACHING_UTILITY, MAP_NULL>;
 using HASH_MAP_CACHE = ACE_Hash_Cache_Map_Manager<KEY, VALUE, Hash_Key, ACE_Equal_To<KEY>, HASH_MAP_CACHING_STRATEGY, ATTR>;
 using MAP_CACHE = ACMM<KEY, VALUE, MAP_MANAGER, MAP_ITERATOR, MAP_REVERSE_ITERATOR, MAP_CACHING_STRATEGY, ATTR>;
 
+static int cleanup_strategy_destruction_count = 0;
+
+class Tracking_Cleanup_Strategy : public ACE_Cleanup_Strategy<KEY, CACHE_VALUE, MAP_MANAGER>
+{
+public:
+  ~Tracking_Cleanup_Strategy () override
+  {
+    ++cleanup_strategy_destruction_count;
+  }
+};
+
 enum Caching_Strategy_Type
 {
   ACE_LFU,
@@ -88,13 +102,31 @@ static int randomize_lookups = 1;
 static int purge_percent = 10;
 static int debug = 0;
 static Caching_Strategy_Type caching_strategy_type = ACE_ALL;
-static KEY *lookup_array = nullptr;
+static std::unique_ptr<KEY[]> lookup_array;
+
+static void
+test_caching_utility_ownership ()
+{
+  int const initial_destruction_count = cleanup_strategy_destruction_count;
+  Tracking_Cleanup_Strategy borrowed_strategy;
+  {
+    MAP_CACHING_UTILITY utility (&borrowed_strategy, false);
+  }
+  ACE_TEST_ASSERT (cleanup_strategy_destruction_count == initial_destruction_count);
+
+  Tracking_Cleanup_Strategy *owned_strategy {};
+  ACE_NEW (owned_strategy, Tracking_Cleanup_Strategy);
+  {
+    MAP_CACHING_UTILITY utility (owned_strategy, true);
+  }
+  ACE_TEST_ASSERT (cleanup_strategy_destruction_count == initial_destruction_count + 1);
+}
 
 static void
 run_iterator_cache (MAP_CACHE &cache)
 {
   size_t const iterations = cache.current_size ();
-  size_t counter = 0;
+  size_t counter {};
   MAP_CACHE::iterator end = cache.end ();
 
   for (MAP_CACHE::iterator iter = cache.begin ();
@@ -102,10 +134,7 @@ run_iterator_cache (MAP_CACHE &cache)
        ++iter)
     {
       // Debugging info.
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%d|%d)"),
-                  (*iter).first (),
-                  (*iter).second ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
 
       ACE_TEST_ASSERT ((*iter).first () == (*iter).second ());
       ++counter;
@@ -121,7 +150,7 @@ static void
 run_iterator_hash_cache (HASH_MAP_CACHE &cache)
 {
   size_t const iterations = cache.current_size ();
-  size_t counter = 0;
+  size_t counter {};
   HASH_MAP_CACHE::iterator end = cache.end ();
 
   for (HASH_MAP_CACHE::iterator iter = cache.begin ();
@@ -129,10 +158,7 @@ run_iterator_hash_cache (HASH_MAP_CACHE &cache)
        ++iter)
     {
       // Debugging info.
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%d|%d)"),
-                  (*iter).first (),
-                  (*iter).second ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
 
       ACE_TEST_ASSERT ((*iter).first () == (*iter).second ());
       ++counter;
@@ -159,10 +185,7 @@ run_reverse_iterator_cache (MAP_CACHE &cache)
       // Debugging info.
       if (debug)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%d|%d)"),
-                      (*iter).first (),
-                      (*iter).second ()));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
         }
       --counter;
     }
@@ -190,10 +213,7 @@ run_reverse_iterator_hash_cache (HASH_MAP_CACHE &cache)
       // Debugging info.
       if (debug)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%d|%d)"),
-                      (*iter).first (),
-                      (*iter).second ()));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
         }
       --counter;
     }
@@ -211,7 +231,7 @@ find_test_cache (MAP_CACHE &cache)
 {
   for (size_t i = 0; i < no_of_lookups; ++i)
     {
-      VALUE j = 0;
+      VALUE j {};
       int result = cache.find (lookup_array[i], j);
       result = cache.find (lookup_array[i]);
       ACE_TEST_ASSERT (result != -1);
@@ -219,7 +239,7 @@ find_test_cache (MAP_CACHE &cache)
 
       if (debug)
       {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d  "), j));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%B  "), j));
       }
 
       // Once more, with only the key. Test Bugzilla #4029.
@@ -240,7 +260,7 @@ find_test_hash_cache (HASH_MAP_CACHE &cache)
 {
   for (size_t i = 0; i < no_of_lookups; ++i)
     {
-      VALUE j = 0;
+      VALUE j {};
       int const result = cache.find (lookup_array[i], j);
 
       ACE_TEST_ASSERT (result != -1);
@@ -248,7 +268,7 @@ find_test_hash_cache (HASH_MAP_CACHE &cache)
 
       if (debug)
       {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d  "), j));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%B  "), j));
       }
 
       ACE_UNUSED_ARG (result);
@@ -277,7 +297,7 @@ purge_test_cache (MAP_CACHE &cache)
   ACE_TEST_ASSERT (result != -1);
   ACE_UNUSED_ARG (result);
 
-  size_t resultant_size = 0;
+  size_t resultant_size {};
   if (caching_strategy_type == ACE_NULL)
     {
       resultant_size = current_map_size;
@@ -309,7 +329,7 @@ purge_test_hash_cache (HASH_MAP_CACHE &cache)
   ACE_TEST_ASSERT (result != -1);
   ACE_UNUSED_ARG (result);
 
-  size_t resultant_size = 0;
+  size_t resultant_size {};
   if (caching_strategy_type == ACE_NULL)
     {
       resultant_size = current_map_size;
@@ -328,8 +348,8 @@ static void
 functionality_test_cache (MAP_CACHING_STRATEGY &caching_strategy)
 {
   MAP_CACHE cache (caching_strategy);
-  KEY i = 0;
-  VALUE j = 0;
+  KEY i {};
+  VALUE j {};
 
   // Add it to the map now.
   for (size_t counter = 0;
@@ -342,7 +362,7 @@ functionality_test_cache (MAP_CACHING_STRATEGY &caching_strategy)
 
       if (debug)
         {
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("keys[%d]=%d value=[%d]=%d\n"),
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("keys[%B]=%B value=[%B]=%B\n"),
                       i, i, j, j));
         }
       ++counter;
@@ -350,7 +370,7 @@ functionality_test_cache (MAP_CACHING_STRATEGY &caching_strategy)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Number of entries in cache before purging: %d\n"),
+              ACE_TEXT ("Number of entries in cache before purging: %B\n"),
               cache.current_size ()));
 
   run_iterator_cache (cache);
@@ -364,7 +384,7 @@ functionality_test_cache (MAP_CACHING_STRATEGY &caching_strategy)
   run_reverse_iterator_cache (cache);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Number of entries in cache  after purging: %d\n"),
+              ACE_TEXT ("Number of entries in cache  after purging: %B\n"),
               cache.current_size ()));
 }
 
@@ -372,8 +392,8 @@ static void
 functionality_test_hash_cache (HASH_MAP_CACHING_STRATEGY &caching_strategy)
 {
   HASH_MAP_CACHE cache (caching_strategy);
-  KEY i = 0;
-  VALUE j = 0;
+  KEY i {};
+  VALUE j {};
 
   // Add it to the map now.
   for (size_t counter = 0;
@@ -387,7 +407,7 @@ functionality_test_hash_cache (HASH_MAP_CACHING_STRATEGY &caching_strategy)
       if (debug)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("keys[%d]=%d value=[%d]=%d\n"),
+                      ACE_TEXT ("keys[%B]=%B value=[%B]=%B\n"),
                       i, i, j, j));
         }
       ++counter;
@@ -395,7 +415,7 @@ functionality_test_hash_cache (HASH_MAP_CACHING_STRATEGY &caching_strategy)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Number of entries in cache before purging: %d\n"),
+              ACE_TEXT ("Number of entries in cache before purging: %B\n"),
               cache.current_size ()));
 
   run_iterator_hash_cache (cache);
@@ -409,7 +429,7 @@ functionality_test_hash_cache (HASH_MAP_CACHING_STRATEGY &caching_strategy)
   run_reverse_iterator_hash_cache (cache);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Number of entries in cache  after purging: %d\n"),
+              ACE_TEXT ("Number of entries in cache  after purging: %B\n"),
               cache.current_size ()));
 }
 
@@ -541,6 +561,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Start the test only if options are valid.
   ACE_START_TEST (ACE_TEXT ("Cache_Map_Manager_Test"));
 
+  test_caching_utility_ownership ();
+
   // Remove the extra debugging attributes from Log_Msg output.
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::VERBOSE_LITE);
 
@@ -548,9 +570,12 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
   // Create the lookup array.
-  ACE_NEW_RETURN (lookup_array,
-                  KEY[no_of_lookups],
-                  -1);
+  lookup_array.reset (new (std::nothrow) KEY[no_of_lookups]);
+  if (!lookup_array)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("\nLookup sequence: ")));
@@ -569,9 +594,7 @@ run_main (int argc, ACE_TCHAR *argv[])
           lookup_array[k] = k % iterations;
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%d  "),
-                  lookup_array[k]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%B  "), lookup_array[k]));
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -596,8 +619,6 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       test_caching_strategy_type ();
     }
-
-  delete[] lookup_array;
 
   ACE_LOG_MSG->set_flags (ACE_Log_Msg::VERBOSE_LITE);
   ACE_END_TEST;

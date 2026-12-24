@@ -27,16 +27,16 @@ public:
   ::CORBA::ValueBase *_copy_value () override;
 
   ::Message::AddrList *getAddresses () override;
-  void addAddress(char const*) override;
+  void addAddress (char const *address) override;
 
   char *user () override;
-  void user(char const*) override;
+  void user (char const *value) override;
 
   char *subject () override;
-  void subject(char const*) override;
+  void subject (char const *value) override;
 
   char *text () override;
-  void text(char const*) override;
+  void text (char const *value) override;
 
   void print () override;
 
@@ -48,8 +48,13 @@ class MessageFactory
   : public virtual CORBA::ValueFactoryBase
 {
 public:
+  MessageFactory () = default;
   static void register_new_factory (CORBA::ORB &orb);
 
+  MessageFactory (MessageFactory const &) = delete;
+  MessageFactory (MessageFactory &&) = delete;
+  MessageFactory &operator= (MessageFactory const &) = delete;
+  MessageFactory &operator= (MessageFactory &&) = delete;
 private:
   CORBA::ValueBase *create_for_unmarshal () override;
 };

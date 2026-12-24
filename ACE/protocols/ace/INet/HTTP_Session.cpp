@@ -20,9 +20,7 @@ namespace ACE
   {
     template <ACE_SYNCH_DECL>
     Session_T<ACE_SYNCH_USE>::Session_T (bool keep_alive)
-      : SessionBase (URL::HTTP_PORT, keep_alive),
-        connection_ (0),
-        sock_stream_ (0)
+      : SessionBase (URL::HTTP_PORT, keep_alive)
       {
         INET_TRACE ("ACE_HTTP_Session - ctor");
       }
@@ -31,9 +29,7 @@ namespace ACE
     Session_T<ACE_SYNCH_USE>::Session_T (ACE_Time_Value const& timeout,
                                          bool keep_alive,
                                          ACE_Time_Value const* alive_timeout)
-      : SessionBase (URL::HTTP_PORT, timeout, keep_alive, alive_timeout),
-        connection_ (0),
-        sock_stream_ (0)
+      : SessionBase (URL::HTTP_PORT, timeout, keep_alive, alive_timeout)
       {
         INET_TRACE ("ACE_HTTP_Session - ctor");
       }
@@ -84,8 +80,9 @@ namespace ACE
         this->connection_->reference_counting_policy ().value (
             ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
-        ACE_NEW_NORETURN (this->sock_stream_,
-                          sock_stream_type (this->connection_));
+        sock_stream_type* new_sock_stream {};
+        ACE_NEW_NORETURN (new_sock_stream, sock_stream_type (this->connection_));
+        this->sock_stream_.reset (new_sock_stream);
         if (this->sock_stream_)
           {
             this->cannot_reconnect_ = false;
@@ -124,8 +121,9 @@ namespace ACE
         this->connection_ = connection;
         this->connection_->add_reference ();
 
-        ACE_NEW_NORETURN (this->sock_stream_,
-                          sock_stream_type (this->connection_));
+        sock_stream_type* new_sock_stream {};
+        ACE_NEW_NORETURN (new_sock_stream, sock_stream_type (this->connection_));
+        this->sock_stream_.reset (new_sock_stream);
 
         if (this->sock_stream_)
           {
@@ -144,11 +142,7 @@ namespace ACE
     template <ACE_SYNCH_DECL>
     void Session_T<ACE_SYNCH_USE>::close_connection ()
       {
-        if (this->sock_stream_)
-          {
-            delete this->sock_stream_;
-            this->sock_stream_ = 0;
-          }
+        this->sock_stream_.reset ();
 
         if (this->connection_)
           {

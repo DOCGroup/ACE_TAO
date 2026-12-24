@@ -29,7 +29,11 @@ class TAO_Policy_Current
   , public ::CORBA::LocalObject
 {
 public:
-  TAO_Policy_Current ();
+  TAO_Policy_Current (TAO_Policy_Current const &) = delete;
+  TAO_Policy_Current &operator= (TAO_Policy_Current const &) = delete;
+  TAO_Policy_Current (TAO_Policy_Current &&) = delete;
+  TAO_Policy_Current &operator= (TAO_Policy_Current &&) = delete;
+  TAO_Policy_Current () = default;
 
   /// Obtain a single policy.
   CORBA::Policy_ptr get_policy (CORBA::PolicyType policy);
@@ -37,22 +41,15 @@ public:
   /// Obtain a single cached policy.
   CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
 
-  // = The CORBA::PolicyManager operations
-
   CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &ts) override;
 
   void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add) override;
 
-  // = Set and get the implementation.
   TAO_Policy_Current_Impl &implementation () const;
   TAO_Policy_Current_Impl &implementation (TAO_Policy_Current_Impl &);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-#if defined (__ACE_INLINE__)
-# include "tao/Policy_Current.inl"
-#endif /* __ACE_INLINE__ */
 
 #endif /* TAO_HAS_CORBA_MESSAGING == 1 */
 

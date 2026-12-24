@@ -347,9 +347,9 @@ max_throughput (test_ptr test,
                 RTCORBA::PriorityMapping &priority_mapping,
                 CORBA::ULong &max_rate)
 {
-  CORBA::ULong calls_made = 0;
-  CORBA::Short CORBA_priority = 0;
-  CORBA::Short native_priority = 0;
+  CORBA::ULong calls_made {};
+  CORBA::Short CORBA_priority {};
+  CORBA::Short native_priority {};
 
   try
     {
@@ -444,7 +444,7 @@ public:
   CORBA::ULong missed_start_deadlines_;
   CORBA::ULong missed_end_deadlines_;
 
-  typedef ACE_Array_Base<CORBA::ULong> Missed_Invocations;
+  using Missed_Invocations = ACE_Array_Base<CORBA::ULong>;
   Missed_Invocations missed_start_invocations_;
   Missed_Invocations missed_end_invocations_;
 };
@@ -493,14 +493,13 @@ Paced_Worker::reset_priority ()
 ACE_hrtime_t
 Paced_Worker::deadline_for_current_call (CORBA::ULong i)
 {
-  ACE_hrtime_t deadline_for_current_call =
-    this->interval_between_calls_;
+  ACE_hrtime_t deadline = this->interval_between_calls_;
 
-  deadline_for_current_call *= i;
+  deadline *= i;
 
-  deadline_for_current_call += test_start;
+  deadline += test_start;
 
-  return deadline_for_current_call;
+  return deadline;
 }
 
 void
@@ -653,13 +652,12 @@ Paced_Worker::svc ()
            i != this->history_.max_samples ();
            ++i)
         {
-          ACE_hrtime_t deadline_for_current_call =
-            this->deadline_for_current_call (i);
+          ACE_hrtime_t call_deadline = this->deadline_for_current_call (i);
 
           ACE_hrtime_t time_before_call =
             ACE_OS::gethrtime ();
 
-          if (time_before_call > deadline_for_current_call)
+          if (time_before_call > call_deadline)
             {
               this->missed_start_deadline (i + 1);
               continue;
@@ -672,18 +670,15 @@ Paced_Worker::svc ()
             ACE_OS::gethrtime ();
           this->history_.sample (time_after_call - time_before_call);
 
-          if (time_after_call > deadline_for_current_call)
+          if (time_after_call > call_deadline)
             {
               this->missed_end_deadline (i + 1);
               continue;
             }
 
-          ACE_hrtime_t sleep_time =
-            deadline_for_current_call - time_after_call;
+          ACE_hrtime_t sleep_time = call_deadline - time_after_call;
 
-          ACE_OS::sleep (ACE_Time_Value (0,
-                                         long (to_seconds (sleep_time, gsf) *
-                                               ACE_ONE_SECOND_IN_USECS)));
+          ACE_OS::sleep (ACE_Time_Value (0, long (to_seconds (sleep_time, gsf) * ACE_ONE_SECOND_IN_USECS)));
         }
 
       ACE_hrtime_t test_end = ACE_OS::gethrtime ();
@@ -967,7 +962,7 @@ Task::svc ()
           invocation_priorities.size () != rates.size ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Number of invocation priorities (%d) != Number of rates (%d)\n",
+                             "Number of invocation priorities (%B) != Number of rates (%B)\n",
                              invocation_priorities.size (),
                              rates.size ()),
                             -1);
@@ -976,12 +971,8 @@ Task::svc ()
       synchronizers.number_of_workers_ =
         rates.size () + continuous_workers;
 
-      CORBA::ULong max_rate = 0;
-      result =
-        max_throughput (test.in (),
-                        current.in (),
-                        priority_mapping,
-                        max_rate);
+      CORBA::ULong max_rate {};
+      result = max_throughput (test.in (), current.in (), priority_mapping, max_rate);
       if (result != 0)
       {
         return result;
@@ -992,7 +983,7 @@ Task::svc ()
 
       ACE_Thread_Manager paced_workers_manager;
 
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       Paced_Worker **paced_workers =
         new Paced_Worker *[rates.size ()];
 
@@ -1000,7 +991,7 @@ Task::svc ()
            i < rates.size ();
            ++i)
         {
-          CORBA::Short priority = 0;
+          CORBA::Short priority {};
 
           if (invocation_priorities.size () == 0)
             {
@@ -1052,7 +1043,7 @@ Task::svc ()
                             -1);
         }
 
-      int force_active = 0;
+      int force_active {};
 
       if (priority_setting == AT_THREAD_CREATION)
         {

@@ -15,15 +15,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::CSD::TP_Strategy::~TP_Strategy () = default;
-
-
 TAO::CSD::TP_Strategy::CustomRequestOutcome
 TAO::CSD::TP_Strategy::custom_synch_request(TP_Custom_Request_Operation* op)
 {
   TP_Servant_State::HandleType const servant_state = this->get_servant_state(op->servant());
 
-  TP_Custom_Synch_Request_Handle const request = new TP_Custom_Synch_Request(op, servant_state.in());
+  TP_Custom_Synch_Request_Handle const request {
+    new TP_Custom_Synch_Request(op, servant_state.in())};
 
   if (!this->task_.add_request(request.in()))
     {
@@ -40,7 +38,8 @@ TAO::CSD::TP_Strategy::custom_asynch_request(TP_Custom_Request_Operation* op)
 {
   TP_Servant_State::HandleType const servant_state = this->get_servant_state(op->servant());
 
-  TP_Custom_Asynch_Request_Handle const request = new TP_Custom_Asynch_Request(op, servant_state.in());
+  TP_Custom_Asynch_Request_Handle const request {
+    new TP_Custom_Asynch_Request(op, servant_state.in())};
 
   return (this->task_.add_request(request.in()))
          ? REQUEST_DISPATCHED : REQUEST_REJECTED;
@@ -66,7 +65,8 @@ TAO::CSD::TP_Strategy::poa_deactivated_event_i()
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_request,
+TAO::CSD::TP_Strategy::dispatch_remote_request_i (
+  TAO_ServerRequest &server_request,
   PortableServer::ObjectId const &object_id,
   PortableServer::POA_ptr poa,
   char const *operation,
@@ -78,7 +78,7 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_requ
   // before queuing the request and thus avoid delaying the client.
   // This is a problem if the servant ends up throwing a Location Forward
   // exception. If necessary, add an override config option here.
-  CORBA::Boolean const early_sync = true;
+  CORBA::Boolean const early_sync {true};
   server_request.is_queued (early_sync);
   server_request.sync_before_dispatch ();
 
@@ -87,13 +87,13 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_requ
   //
   // TBD-CSD: Need to use a Cached Allocator to "create" the
   //          TP_Remote_Request objects.  For now, use the heap.
-  TP_Remote_Request_Handle const request =
-                            new TP_Remote_Request(server_request,
-                                                  object_id,
-                                                  poa,
-                                                  operation,
-                                                  servant,
-                                                  servant_state.in());
+  TP_Remote_Request_Handle const request {
+    new TP_Remote_Request(server_request,
+                          object_id,
+                          poa,
+                          operation,
+                          servant,
+                          servant_state.in())};
 
   // Hand the request object to our task so that it can add the request
   // to its "request queue".
@@ -109,7 +109,8 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i (TAO_ServerRequest &server_requ
 }
 
 TAO::CSD::Strategy_Base::DispatchResult
-TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_request,
+TAO::CSD::TP_Strategy::dispatch_collocated_request_i (
+  TAO_ServerRequest &server_request,
   PortableServer::ObjectId const &object_id,
   PortableServer::POA_ptr poa,
   char const *operation,
@@ -179,7 +180,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_
   if (!synch_request.is_nil())
     {
       int const srw = synch_request->wait();
-      if (srw == false)
+      if (!srw)
         {
           // Raise exception when request was cancelled.
           throw ::CORBA::NO_IMPLEMENT();
@@ -188,7 +189,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (TAO_ServerRequest &server_
   else if (!synch_with_server_request.is_nil())
     {
       bool const swsr = synch_with_server_request->wait();
-      if (swsr == false)
+      if (!swsr)
         {
           // Raise exception when request was cancelled.
           throw ::CORBA::NO_IMPLEMENT();

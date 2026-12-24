@@ -184,9 +184,11 @@ int
 ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming, char const *name)
 {
   if (server_ != nullptr || TAO_SF_entry_count != -1)
-    // No errors, runtime execution simply takes precedence over
-    // config runs.
-    return 0;
+    {
+      // No errors, runtime execution simply takes precedence over
+      // config runs.
+      return 0;
+    }
 
   try
     {
@@ -413,8 +415,10 @@ int ACE_Scheduler_Factory::dump_schedule
           || info.enabled == RtecScheduler::RT_INFO_NON_VOLATILE)
         {
       if (i != 0)
-        // Finish previous line.
-        ACE_OS::fprintf(file, ",\n");
+        {
+          // Finish previous line.
+          ACE_OS::fprintf(file, ",\n");
+        }
 
       RtecScheduler::RT_Info const& info = infos[i];
 
@@ -516,8 +520,10 @@ int ACE_Scheduler_Factory::dump_schedule
        ++i)
     {
       if (i != 0)
-        // Finish previous line.
-        ACE_OS::fprintf (file, ",\n");
+        {
+          // Finish previous line.
+          ACE_OS::fprintf (file, ",\n");
+        }
 
       RtecScheduler::Config_Info const& config = configs[i];
       ACE_OS::fprintf (file,

@@ -166,7 +166,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
 #ifndef ACE_LACKS_ACCEPT
 
-  u_short max_listened_port = 0;
+  u_short max_listened_port {};
 
 #if defined (__Lynx__)
   // LynxOS can handle only 80 test iterations.
@@ -209,14 +209,15 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       if (ACE_Thread_Manager::instance ()->spawn_n
           (1,
-           ACE_THR_FUNC (client),
+           client,
            reinterpret_cast <void *> (&addr),
            THR_NEW_LWP | THR_DETACHED) == -1)
-
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) %p\n"),
-                           ACE_TEXT ("thread create failed")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) %p\n"),
+                             ACE_TEXT ("thread create failed")),
+                            1);
+        }
 
       ACE_Thread_Manager::instance ()->wait ();
 

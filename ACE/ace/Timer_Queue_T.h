@@ -81,8 +81,6 @@ public:
   ACE_Timer_Queue_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
                     TIME_POLICY const &time_policy = TIME_POLICY());
-  /// Destructor - make virtual for proper destruction of inherited
-  /// classes.
   ~ACE_Timer_Queue_T () override;
   ACE_Timer_Queue_T (ACE_Timer_Queue_T const &) = delete;
   ACE_Timer_Queue_T (ACE_Timer_Queue_T &&) = delete;
@@ -212,7 +210,7 @@ protected:
   /// @note The right name would be lock_, but HP/C++ will choke on that!
   ACE_LOCK mutex_;
 
-  /// Class that implements a free list
+  /// Borrowed when supplied to the constructor; otherwise owned by this queue.
   ACE_Free_List<ACE_Timer_Node_T<TYPE>> *free_list_ {};
 
   /// The policy to return the current time of day

@@ -26,7 +26,7 @@ ServerApp::ServerApp()
 int
 ServerApp::run_i(int argc, ACE_TCHAR* argv[])
 {
-  int const result = this->init(argc, argv);
+  const int result = this->init(argc, argv);
   if (result != 0)
     {
       return result;
@@ -59,13 +59,13 @@ ServerApp::init(int argc, ACE_TCHAR* argv[])
   // * Raises -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int const result = this->parse_args(argc, argv);
+  const int result = this->parse_args(argc, argv);
   if (result != 0)
     {
       return result;
     }
 
-  unsigned const num_clients = this->num_remote_clients_ + this->num_collocated_clients_;
+  const unsigned num_clients = this->num_remote_clients_ + this->num_collocated_clients_;
 
   TheAppShutdown->init(this->orb_.in(), num_clients);
 
@@ -106,9 +106,9 @@ ServerApp::collocated_setup()
 {
   int custom_client_id_start = this->num_remote_clients_;
 
-  unsigned servant_index = 0;
+  unsigned servant_index {};
 
-  for (unsigned i = 0; i < this->num_collocated_clients_; ++i)
+  for (unsigned i {}; i < this->num_collocated_clients_; ++i)
     {
       if (i > 0)
         {
@@ -159,7 +159,7 @@ ServerApp::run_orb_event_loop()
 void
 ServerApp::cleanup()
 {
-  for (unsigned i = 0; i < this->num_servants_; ++i)
+  for (unsigned i {}; i < this->num_servants_; ++i)
     {
       this->servants_.servant(i)->dump();
     }
@@ -182,7 +182,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   while ((c = get_opts()) != -1)
     {
-      int result = 0;
+      int result {};
       switch (c)
       {
         case 'p':
@@ -279,7 +279,7 @@ ServerApp::arg_dependency_checks()
 int
 ServerApp::set_arg(unsigned&   value, ACE_TCHAR const *arg, char        opt, char const *name, int         min)
 {
-  int const tmp = ACE_OS::atoi(arg);
+  const int tmp = ACE_OS::atoi(arg);
 
   if (tmp < min)
     {
@@ -331,7 +331,7 @@ ServerApp::check_validity ()
   Foo_C_ClientEngine::expected_results (stats);
   Foo_C_Custom_ClientEngine::expected_results (stats);
 
-  for (unsigned i = 0; i < this->num_servants_; ++i)
+  for (unsigned i {}; i < this->num_servants_; ++i)
     {
       this->servants_.servant(i)->gather_stats(stats);
     }

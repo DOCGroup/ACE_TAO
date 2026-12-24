@@ -24,7 +24,6 @@ ACE_TLI_Stream::dump () const
 }
 
 ACE_TLI_Stream::ACE_TLI_Stream ()
-  : rwflag_ (0)
 {
   ACE_TRACE ("ACE_TLI_Stream::ACE_TLI_Stream");
 }
@@ -114,7 +113,9 @@ ACE_TLI_Stream::close ()
     }
   else
 #endif /* ACE_WIN32 */
-    return ACE_OS::t_close (fd);
+    {
+      return ACE_OS::t_close (fd);
+    }
 }
 
 ssize_t
@@ -162,7 +163,7 @@ ACE_TLI_Stream::recv (void *buf,
                       ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_TLI_Stream::recv");
-  int f = 0;
+  int f {};
 
   if (flags == 0)
     {

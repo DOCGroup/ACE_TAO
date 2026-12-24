@@ -1,6 +1,7 @@
 #include "Stock_Factory_Locator_i.h"
-#include <cstring>
 #include "Stock_Factory_i.h"
+
+#include <cstring>
 
 Quoter_Stock_Factory_Locator_i::
 Quoter_Stock_Factory_Locator_i (CORBA::ORB_ptr orb)
@@ -21,21 +22,25 @@ Quoter_Stock_Factory_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
       CORBA::String_var oid_str =
         PortableServer::ObjectId_to_string (oid);
 
-    // Check if the ObjectId is valid
-    if (std::strcmp (oid_str.in (), "Quoter/Stock_Factory") != 0) {
-      // Create the required servant
-      PortableServer::Servant servant =
-        new Quoter_Stock_Factory_i ();
-      cookie = servant;
+      // Check if the ObjectId is valid
+      if (std::strcmp (oid_str.in (), "Quoter/Stock_Factory") != 0)
+        {
+          // Create the required servant
+          PortableServer::ServantBase_var servant_owner = new Quoter_Stock_Factory_i ();
+          PortableServer::Servant servant = servant_owner.in ();
+          cookie = servant;
 
-      return servant;
+          return servant_owner._retn ();
+        }
+      else
+        {
+          throw CORBA::OBJECT_NOT_EXIST ();
+        }
     }
-    else {
+  catch (CORBA::BAD_PARAM const &)
+    {
       throw CORBA::OBJECT_NOT_EXIST ();
     }
-  } catch (const CORBA::BAD_PARAM &) {
-    throw CORBA::OBJECT_NOT_EXIST ();
-  }
 }
 
 void
@@ -45,8 +50,9 @@ Quoter_Stock_Factory_Locator_i::postinvoke (PortableServer::ObjectId const &,
                                             void *cookie,
                                             PortableServer::Servant servant)
 {
-  // Delete the servant as it is no longer needed.
-  PortableServer::Servant my_servant = (PortableServer::Servant) cookie;
-  if (servant == my_servant)
-    delete servant;
+  // Release the servant as it is no longer needed.
+  if (servant == cookie)
+    {
+      PortableServer::ServantBase_var servant_owner (servant);
+    }
 }

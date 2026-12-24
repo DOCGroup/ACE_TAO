@@ -15,6 +15,7 @@
 #include "Options.h"
 #include "Search_Struct.h"
 #include "Protocol_Record.h"
+#include <memory>
 
 /**
  * @class Protocol_Manager
@@ -37,7 +38,7 @@ public:
 
 protected:
   int total_users {};
-  Search_Struct *ss;
+  std::unique_ptr<Search_Struct> ss;
 
   int friend_count ();
 

@@ -4,7 +4,6 @@
 #include "orbsvcs/Notify/Method_Request.h"
 #include "orbsvcs/Notify/Notify_Extensions.h"
 #include "orbsvcs/Notify/QoSProperties.h"
-#include "orbsvcs/Notify/Notify_Extensions.h"
 
 #include "orbsvcs/CosNotificationC.h"
 #include "orbsvcs/Time_Utilities.h"
@@ -31,12 +30,8 @@ TAO_Notify_Buffering_Strategy::TAO_Notify_Buffering_Strategy (
 , global_not_full_ (admin_properties->global_queue_not_full())
 , local_not_full_ (global_queue_lock_)
 , local_not_empty_ (global_queue_lock_)
-, shutdown_ (false)
-, tracker_ (0)
 {
 }
-
-TAO_Notify_Buffering_Strategy::~TAO_Notify_Buffering_Strategy () = default;
 
 void
 TAO_Notify_Buffering_Strategy::update_qos_properties
@@ -336,7 +331,7 @@ TAO_Notify_Buffering_Strategy::discard (TAO_Notify_Method_Request_Queueable* met
   ACE_Message_Block* mb {};
   int result = -1;
 
-  if (this->discard_policy_.is_valid() == 0 ||
+  if (!this->discard_policy_.is_valid() ||
       this->discard_policy_ == CosNotification::AnyOrder ||
       this->discard_policy_ == CosNotification::FifoOrder)
     {

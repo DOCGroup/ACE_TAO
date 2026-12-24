@@ -7,6 +7,7 @@
 #define ACEXML_SAXPRINT_HANDLER_H
 
 #include "ACEXML/common/DefaultHandler.h"
+#include <string>
 
 /**
  * @class ACEXML_SAXPrint_Handler
@@ -19,31 +20,23 @@
 class ACEXML_SAXPrint_Handler : public ACEXML_DefaultHandler
 {
 public:
-  /*
-   * Default constructor.
-   */
-  ACEXML_SAXPrint_Handler (ACEXML_Char const* name);
-  /*
-   * Default destructor.
-   */
-  ~ACEXML_SAXPrint_Handler () override;
+  explicit ACEXML_SAXPrint_Handler (ACEXML_Char const *name);
+  ~ACEXML_SAXPrint_Handler () override = default;
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler &&) = delete;
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler &operator= (ACEXML_SAXPrint_Handler &&) = delete;
 
-  // Methods inherit from ACEXML_ContentHandler.
+  /// @name ACEXML_ContentHandler operations
+  /// @{
 
   /// Receive notification of character data.
   void characters (ACEXML_Char const *ch,
                    size_t start,
                    size_t length) override;
 
-  /*
-   * Receive notification of the end of a document.
-   */
-  void endDocument () override
-    ;
+  /// Receive notification of the end of a document.
+  void endDocument () override;
 
   /// Receive notification of the end of an element.
   void endElement (ACEXML_Char const *namespaceURI,
@@ -80,8 +73,10 @@ public:
   /// Begin the scope of a prefix-URI Namespace mapping.
   void startPrefixMapping (ACEXML_Char const *prefix,
                            ACEXML_Char const *uri) override;
+  /// @}
 
-  // *** Methods inherit from ACEXML_DTDHandler.
+  /// @name ACEXML_DTDHandler operations
+  /// @{
 
   /// Receive notification of a notation declaration event.
   void notationDecl (ACEXML_Char const *name,
@@ -93,12 +88,14 @@ public:
                            ACEXML_Char const *publicId,
                            ACEXML_Char const *systemId,
                            ACEXML_Char const *notationName) override;
+  /// @}
 
   /// Allow the application to resolve external entities.
   ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
                                      ACEXML_Char const *systemId) override;
 
-  // Methods inherit from ACEXML_ErrorHandler.
+  /// @name ACEXML_ErrorHandler operations
+  /// @{
 
   /// Receive notification of a recoverable error.
   void error (ACEXML_SAXParseException &exception) override;
@@ -108,6 +105,7 @@ public:
 
   /// Receive notification of a warning.
   void warning (ACEXML_SAXParseException &exception) override;
+  /// @}
 
   void inc_indent ();
   void dec_indent ();
@@ -115,7 +113,8 @@ public:
 
 private:
   size_t indent_ {};
-  ACEXML_Char* fileName_;
+  std::basic_string<ACEXML_Char> file_name_;
+  /// Non-owning; the parser owns the locator.
   ACEXML_Locator *locator_ {};
 };
 

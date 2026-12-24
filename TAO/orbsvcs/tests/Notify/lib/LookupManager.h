@@ -81,10 +81,10 @@ public:
   /// @}
 
 protected:
-  /// Application Starter
+  /// Non-owning registered application starter.
   TAO_Notify_Tests_Driver_Base* app_ {};
 
-  /// Activation Manager
+  /// Non-owning registered activation manager.
   TAO_Notify_Tests_Activation_Manager* activation_manager_ {};
 
   /// Resolve to CORBA::Object
@@ -99,7 +99,7 @@ protected:
   /// A naming context.
   CosNaming::NamingContextExt_var naming_;
 
-  // Priority Mapping.
+  /// Non-owning registered priority mapping.
   TAO_Notify_Tests_Priority_Mapping* priority_mapping_ {};
 };
 

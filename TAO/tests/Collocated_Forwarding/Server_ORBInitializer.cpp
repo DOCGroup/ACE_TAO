@@ -7,7 +7,6 @@
 
 Server_ORBInitializer::Server_ORBInitializer (CORBA::ULong request_pass_count)
   : request_pass_count_ (request_pass_count)
-  , server_interceptor_ ()
 {
 }
 
@@ -37,7 +36,7 @@ Server_ORBInitializer::post_init (
 }
 
 PortableInterceptor::ServerRequestInterceptor_ptr
-Server_ORBInitializer::server_interceptor ()
+Server_ORBInitializer::server_interceptor () const
 {
   return
     PortableInterceptor::ServerRequestInterceptor::_duplicate (

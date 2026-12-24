@@ -4,9 +4,9 @@
  */
 
 #include "ClientTask.h"
-#include <cstring>
-#include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstddef>
+#include <cstring>
 
 ClientTask::ClientTask (CORBA::ORB_ptr orb,
                        Foo_ptr foo,
@@ -45,7 +45,7 @@ ClientTask::svc()
   {
     // Make sure the connection is established before making
     // remote invocations.
-    if (this->validate_connection () == false)
+    if (!this->validate_connection ())
       {
         ACE_ERROR((LM_ERROR, "(%P|%t)ClientTask::svc  " \
                             "client connect failed.\n"));
@@ -90,7 +90,7 @@ ClientTask::svc()
       if (result)
         {
           ACE_DEBUG((LM_DEBUG,
-                     "(%P|%t) ===> Message from op6() == %s\n",
+                     "(%P|%t) ===> Message from op6() == %C\n",
                      message.in ()));
         }
       else
@@ -113,7 +113,7 @@ ClientTask::svc()
 
       Fixed_Array fixed_array {};
 
-      for (CORBA::ULong m = 0; m < 20; m ++)
+      for (CORBA::ULong m = 0; m < 20; ++m)
         {
           fixed_array[m] = i + m;
         }
@@ -126,19 +126,16 @@ ClientTask::svc()
       var_array[2] = CORBA::string_dup( "STRING 3" );
       this->foo_->test_var_array_arg (var_array);
 
-      Bounded_Var_Size_var bd_var_size_string = new Bounded_Var_Size();
-      char*  buffer1 = CORBA::string_dup ("BOUNDED VAR SIZE CHAR");
-      bd_var_size_string->replace (ACE_OS::strlen (buffer1) + 1,
-                                   buffer1,
-                                   true);
+      Bounded_Var_Size_var bd_var_size_string (new Bounded_Var_Size ());
+      char const buffer1[] = "BOUNDED VAR SIZE CHAR";
+      bd_var_size_string->length (sizeof (buffer1));
+      std::memcpy (bd_var_size_string->get_buffer (), buffer1, sizeof (buffer1));
       this->foo_->test_bounded_var_size_arg (bd_var_size_string.in ());
 
-      char* buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
-      Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
-      ub_var_size_string->replace (ub_var_size_string->maximum (),
-                                   std::strlen (buffer2) + 1,
-                                   buffer2,
-                                   true);
+      CORBA::String_var buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
+      Unbounded_Var_Size_var ub_var_size_string (new Unbounded_Var_Size (100));
+      size_t const buffer2_length = std::strlen (buffer2.in ()) + 1;
+      ub_var_size_string->replace (buffer2_length, buffer2_length, buffer2._retn (), true);
       this->foo_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
       TimeOfDay t {};
@@ -176,7 +173,7 @@ ClientTask::svc()
   if (! collocated_)
     {
       ACE_OS::sleep (2);
-      this->orb_->shutdown(0);
+      this->orb_->shutdown (false);
     }
 
   ACE_DEBUG((LM_DEBUG,
@@ -194,7 +191,7 @@ ClientTask::close(u_long)
 }
 
 bool
-ClientTask::validate_connection ()
+ClientTask::validate_connection () const
 {
   for (CORBA::ULong j = 0; j != 1000; ++j)
     {

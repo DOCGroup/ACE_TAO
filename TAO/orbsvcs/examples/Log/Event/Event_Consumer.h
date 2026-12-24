@@ -26,16 +26,14 @@
 class Consumer : public POA_CosEventComm::PushConsumer
 {
 public:
-  Consumer () = default;
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
+  Consumer () = default;
 
+  /// Run the test.
   int run (int argc, ACE_TCHAR *argv[]);
-  // Run the test
-
-  // = The CosEventComm::PushConsumer methods
 
   void push (CORBA::Any const &event) override;
 
@@ -44,7 +42,6 @@ public:
 private:
   /// Number of events received.
   CORBA::ULong event_count_ {};
-  // Keep track of the number of events received.
 
   /// The ORB reference used by the disconnect callback.
   CORBA::ORB_var orb_;

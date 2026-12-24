@@ -1,12 +1,11 @@
 #include "Client_ORBInitializer.h"
-#include <cstring>
 
 #if TAO_HAS_INTERCEPTORS == 1
 
 #include "Client_Request_Interceptor.h"
 #include "tao/StringSeqC.h"
 #include "tao/ORB_Constants.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 void
 Client_ORBInitializer::pre_init (
@@ -27,22 +26,19 @@ Client_ORBInitializer::post_init (
 
   // Extract the last forward reference from the argument list.
   CORBA::ULong const args_len = args->length ();
-  for (CORBA::ULong i {}; i < args_len; ++i)
+  for (CORBA::ULong i {}; i + 1 < args_len; ++i)
     {
-      if (std::strcmp ("-f", args[i]) == 0
-          && i < (args_len - 1))
+      if (std::strcmp ("-f", args[i]) == 0)
         {
           first_forward_str = args[i + 1];
         }
-      if (std::strcmp ("-s", args[i]) == 0
-          && i < (args_len - 1))
+      if (std::strcmp ("-s", args[i]) == 0)
         {
           second_forward_str = args[i + 1];
         }
     }
 
-  PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
-    PortableInterceptor::ClientRequestInterceptor::_nil ();
+  PortableInterceptor::ClientRequestInterceptor_ptr interceptor {};
 
   // Install the client request interceptor.
   ACE_NEW_THROW_EX (interceptor,
@@ -55,8 +51,7 @@ Client_ORBInitializer::post_init (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::ClientRequestInterceptor_var
-    client_interceptor = interceptor;
+  PortableInterceptor::ClientRequestInterceptor_var const client_interceptor (interceptor);
 
   info->add_client_request_interceptor (client_interceptor.in ());
 }

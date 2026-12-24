@@ -1,18 +1,49 @@
+#include "ImR_IOR_File.h"
 #include "orbsvcs/Log_Macros.h"
-#include <cstdlib>
 #include "Locator_Repository.h"
 #include "ImR_Locator_i.h"
 
 #include "utils.h"
 #include "tao/ORB_Core.h"
 #include "tao/default_ports.h"
-#include "ace/Read_Buffer.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Vector_T.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <memory>
+#include <string>
+
+namespace
+{
+  bool ior_file_matches (ACE_TCHAR const *filename, char const *ior)
+  {
+    std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, ACE_TEXT ("r")), ACE_OS::fclose);
+    if (file == nullptr)
+      {
+        return false;
+      }
+
+    size_t const length = std::strlen (ior);
+    std::string existing (length, '\0');
+    if (ACE_OS::fread (existing.data (), 1, length, file.get ()) != length
+        || ACE_OS::strcasecmp (existing.c_str (), ior) != 0)
+      {
+        return false;
+      }
+
+    // Accept a single trailing newline, but require the complete file to match.
+    int next = ACE_OS::fgetc (file.get ());
+    if (next == '\n')
+      {
+        next = ACE_OS::fgetc (file.get ());
+      }
+    return next == EOF && std::feof (file.get ()) != 0;
+  }
+}
 
 Locator_Repository::Locator_Repository (const Options& opts,
                                         CORBA::ORB_ptr orb)
@@ -89,38 +120,12 @@ Locator_Repository::report_ior (PortableServer::POA_ptr )
     }
 
   // We write the ior file last so that the tests can know we are ready.
-  if (this->opts_.ior_filename ().length () > 0)
+  ACE_TString const &filename = this->opts_.ior_filename ();
+  if (filename.length () > 0 && !ior_file_matches (filename.c_str (), this->imr_ior_.in ()))
     {
-      FILE* orig_fp = ACE_OS::fopen(this->opts_.ior_filename ().c_str(),
-                                    ACE_TEXT("r"));
-
-      bool write_data = true;
-      if (orig_fp != nullptr)
+      if (ImR_IOR_File::write (filename.c_str (), this->imr_ior_.in ()) != 0)
         {
-          ACE_Read_Buffer reader (orig_fp, false);
-
-          char* string = reader.read ();
-
-          if (string != nullptr)
-            {
-              write_data =
-                (ACE_OS::strcasecmp (string, this->imr_ior_.in ()) != 0);
-              reader.alloc ()->free (string);
-            }
-          ACE_OS::fclose (orig_fp);
-        }
-
-      if (write_data)
-        {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-            ACE_OS::fopen (this->opts_.ior_filename ().c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
-          if (!ior_file)
-            {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) ImR: Could not open file: %s\n"),
-                this->opts_.ior_filename ().c_str ()), -1);
-            }
-          ACE_OS::fprintf (ior_file.get (), "%s", this->imr_ior_.in ());
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"), filename.c_str ()), -1);
         }
     }
 
@@ -318,11 +323,9 @@ Locator_Repository::unregister_if_address_reused (ACE_CString const& fqname,
       poa_name = si->active_info ()->poa_name;
     }
 
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::ITERATOR siit (servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
   {
-    Server_Info *info = sientry->int_id_->active_info ();
+    Server_Info *info = entry.int_id_->active_info ();
 
     if (this->opts_.debug() > 0)
     {
@@ -456,11 +459,9 @@ Locator_Repository::notify_remote_access (char const *,
 Server_Info_Ptr
 Locator_Repository::find_by_poa (ACE_CString const & name)
 {
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::ITERATOR siit (servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
   {
-    Server_Info_Ptr& info = sientry->int_id_;
+    Server_Info_Ptr const &info = entry.int_id_;
     if (info->poa_name == name)
       {
         return info;
@@ -550,7 +551,7 @@ Locator_Repository::remove_server (ACE_CString const& name,
     {
       // name is a peer to another and must be removed from other list
       bool found = false;
-      for (CORBA::ULong i {}; i < si->alt_info_->peers.length(); i++)
+      for (CORBA::ULong i {}; i < si->alt_info_->peers.length(); ++i)
         {
           if (!found && si->poa_name == si->alt_info_->peers[i])
             {
@@ -566,7 +567,7 @@ Locator_Repository::remove_server (ACE_CString const& name,
     }
   else if (si->peers.length () > 0)
     {
-      for (CORBA::ULong i {}; i < si->peers.length(); i++)
+      for (CORBA::ULong i {}; i < si->peers.length(); ++i)
         {
           ACE_CString key;
           ACE_CString const peer (si->peers[i]);
@@ -589,7 +590,7 @@ Locator_Repository::link_peers (Server_Info_Ptr base,
   sync_load ();
   CORBA::ULong const len = base->peers.length();
   base->peers.length (len + p.length());
-  for (CORBA::ULong i {}; i < p.length(); i++)
+  for (CORBA::ULong i {}; i < p.length(); ++i)
     {
       base->peers[len + i] =  p[i];
       Server_Info *si {};
@@ -639,11 +640,9 @@ Locator_Repository::remove_activator (ACE_CString const& name)
       return ret;
     }
 
-  Locator_Repository::SIMap::ENTRY* sientry {};
-  Locator_Repository::SIMap::ITERATOR siit (servers ());
-  for (; siit.next (sientry); siit.advance() )
+  for (SIMap::ENTRY const &entry : this->servers ())
   {
-    Server_Info *info = sientry->int_id_->active_info ();
+    Server_Info *info = entry.int_id_->active_info ();
 
     if (info->death_notify && info->activator == name)
       {

@@ -497,7 +497,7 @@ Annotation_Test::print_idl_with_line_numbers ()
     last_error_line : idl_global->err ()->last_warning_lineno;
   size_t const char_count = idl_.length ();
 
-  long line_number = 0;
+  long line_number {};
   for (size_t start = 0; start < char_count;)
     {
       ++line_number;
@@ -505,9 +505,9 @@ Annotation_Test::print_idl_with_line_numbers ()
       std::string const line = idl_.substr (start, end - start);
       bool const mark_line = line_number == marked_line;
       ACE_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("%C%4u: %C%C\n"),
+        ACE_TEXT ("%C%4q: %C%C\n"),
         mark_line ? start_marker : " ",
-        line_number, line.c_str (),
+        static_cast<ssize_t> (line_number), line.c_str (),
         mark_line ? end_marker : ""));
       if (end == std::string::npos) {
         break;

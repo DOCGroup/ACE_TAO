@@ -15,15 +15,16 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Malloc
 {
 public:
+  Malloc (Malloc const &) = delete;
+  Malloc (Malloc &&) = delete;
+  Malloc &operator= (Malloc const &) = delete;
+  Malloc &operator= (Malloc &&) = delete;
   /// Returns the static instance.
   static ACE_Allocator *instance ();
 
 private:
   /// Singleton-only constructor.
   Malloc ();
-
-  static ACE_Allocator *instance_;
-  // Malloc Singleton.
 };
 
 #endif /* MY_MALLOC_H */

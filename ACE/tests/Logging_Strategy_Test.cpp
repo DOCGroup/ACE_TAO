@@ -129,8 +129,8 @@ void print_till_death ()
 static void
 count_files ()
 {
-  int i = 0;
-  int error = 0;
+  int i {};
+  int error {};
   FILE *stream;
   ACE_TCHAR backup_ct[MAXPATHLEN+1];
   ACE_DEBUG ((LM_DEBUG,
@@ -219,8 +219,8 @@ get_statistics (ACE_TCHAR *f_name)
                   ACE_TEXT ("      File name     : %s\n"),
                   f_name));
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("      File size (B): %d\n"),
-                  buf.st_size));
+                  ACE_TEXT ("      File size (B): %q\n"),
+                  static_cast<ACE_INT64> (buf.st_size)));
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("      Time modified : %s\n"),
@@ -307,8 +307,8 @@ remove_files ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("-> removing existent files...\n")));
 
-  int error = 0;
-  int i = 0;
+  int error {};
+  int i {};
 
   do
     {
@@ -483,7 +483,7 @@ int run_main (int argc, ACE_TCHAR *argv [])
       // statically
   ACE_Logging_Strategy logging_strategy;
   unsigned char ls_argc = argc - 1;
-  std::unique_ptr<ACE_TCHAR *> ls_argv (new ACE_TCHAR *[ls_argc]);
+  std::unique_ptr<ACE_TCHAR *[]> ls_argv = std::make_unique<ACE_TCHAR *[]> (ls_argc);
 
   for (unsigned char c = 0; c < ls_argc; ++c)
     (ls_argv.get ())[c] = argv[c+1];
@@ -499,7 +499,7 @@ int run_main (int argc, ACE_TCHAR *argv [])
 
   // launch a new Thread
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (run_reactor)) == -1)
+      (run_reactor) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Spawning Reactor.\n"),

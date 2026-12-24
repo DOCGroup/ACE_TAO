@@ -87,20 +87,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Supplier starting sending of events" << std::endl;
 
-    while (true) {
-      consumer->push (events);
-      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
-      orb->run (tv);
-    }
-
-    orb->destroy();
-
-    return 0;
+    while (true)
+      {
+        consumer->push (events);
+        ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+        orb->run (tv);
+      }
   }
   catch (CORBA::Exception const &ex)
-  {
-    std::cerr << "Supplier::main() Caught CORBA::Exception" << std::endl << ex << std::endl;
-  }
+    {
+      std::cerr << "Supplier::main() Caught CORBA::Exception" << std::endl << ex << std::endl;
+    }
 
   return 1;
 }

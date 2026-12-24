@@ -4,7 +4,7 @@
 #include "Object_Factory_i.h"
 #include "ace/Synch.h"
 
-Object_Factory_i::Object_Factory_i (CORBA::ORB_ptr orb, CORBA::ULong len)
+Object_Factory_i::Object_Factory_i (CORBA::ORB_ptr const orb, CORBA::ULong const len)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     length_ (len)
 {
@@ -16,9 +16,7 @@ Object_Factory_i::create_first ()
 {
   First_i *first_impl {};
 
-  ACE_NEW_THROW_EX (first_impl,
-                    First_i (orb_.in(), two_way_done_ ),
-                    CORBA::NO_MEMORY());
+  ACE_NEW_THROW_EX (first_impl, First_i (two_way_done_), CORBA::NO_MEMORY());
   // Ownership is transfered to the POA.
   PortableServer::ServantBase_var safe (first_impl);
 

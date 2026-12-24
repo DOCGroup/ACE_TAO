@@ -20,7 +20,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Global_Macros.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_unistd.h"
 #include "ace/Addr.h"
 #include "ace/os_include/sys/os_socket.h"
 
@@ -89,7 +88,7 @@ private:
    */
   void reset ();
 
-  sockaddr_nl  nl_;
+  sockaddr_nl  nl_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

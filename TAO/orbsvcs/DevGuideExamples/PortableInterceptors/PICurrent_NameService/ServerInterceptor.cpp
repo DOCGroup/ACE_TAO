@@ -1,13 +1,14 @@
 #include "ServerInterceptor.h"
 #include "tao/PI_Server/ServerRequestInfoA.h"
-#include "ace/OS_NS_string.h"
+#include <array>
+#include <cstring>
 #include <iostream>
 
 constexpr IOP::ServiceId service_id = 0xdeed;
-constexpr unsigned int num_allowed_users = 4;
-char const * const allowed_users[num_allowed_users + 1] =
-  {"Ron Klein", "Scott Case", "Mark Hodge", "Greg Black", nullptr};
-char const * const restricted_interfaces[1] = {"IDL:Messenger:1.0"};
+constexpr std::array<char const *, 4> allowed_users {
+  "Ron Klein", "Scott Case", "Mark Hodge", "Greg Black"
+};
+constexpr char restricted_interface[] = "IDL:Messenger:1.0";
 
 ServerInterceptor::ServerInterceptor ()
   : myname_ ("Server_Authentication_Interceptor")
@@ -41,31 +42,31 @@ ServerInterceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr r
   bool permission_granted {};
   std::cout << "Calling receive_request()." << std::endl;
 
-  if (ri->target_is_a(restricted_interfaces[0])){
-    IOP::ServiceId id = service_id;
-    // Check that the request service context can be retrieved.
-    IOP::ServiceContext_var sc =
-      ri->get_request_service_context (id);
+  if (ri->target_is_a (restricted_interface))
+    {
+      IOP::ServiceContext_var const service_context = ri->get_request_service_context (service_id);
+      char const * const user_name = reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
-    CORBA::OctetSeq ocSeq = sc->context_data;
-
-    char const * buf =
-      reinterpret_cast<char const *> (ocSeq.get_buffer ());
-
-    for (unsigned int i=0; i<num_allowed_users; ++i) {
-      if (ACE_OS::strcmp (buf, allowed_users[i]) == 0)
+      for (char const * const allowed_user : allowed_users)
         {
-          permission_granted = true;
+          size_t const user_length = std::strlen (allowed_user) + 1;
+          if (service_context->context_data.length () == user_length
+              && std::memcmp (user_name, allowed_user, user_length) == 0)
+            {
+              permission_granted = true;
+              break;
+            }
         }
     }
-  }
 
-  if (permission_granted == true) {
-    std::cout << "Permission Granted " << std::endl;
-  }
-  else {
-    std::cout << "Permission Denied " << std::endl;
-  }
+  if (permission_granted)
+    {
+      std::cout << "Permission Granted " << std::endl;
+    }
+  else
+    {
+      std::cout << "Permission Denied " << std::endl;
+    }
 }
 
 void

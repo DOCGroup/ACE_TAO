@@ -23,7 +23,6 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::ACE_NonBlocking_Connect_Handler (A
                                                                                long id)
   : connector_ (connector),
     svc_handler_ (sh),
-    cleanup_svc_handler_ (0),
     timer_id_ (id)
 {
   ACE_TRACE ("ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::ACE_NonBlocking_Connect_Handler");
@@ -80,7 +79,7 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::dump () const
   ACE_TRACE ("ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("svc_handler_ = %x"), this->svc_handler_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("svc_handler_ = %@"), this->svc_handler_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ntimer_id_ = %d"), this->timer_id_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -97,10 +96,7 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::close (SVC_HANDLER *&sh)
 
   {
     // Exclusive access to the Reactor.
-    ACE_GUARD_RETURN (ACE_Lock,
-                      ace_mon,
-                      this->reactor ()->lock (),
-                      0);
+    ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, this->reactor ()->lock (), false);
 
     // Double check.
     if (!this->svc_handler_)
@@ -269,7 +265,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::activate_svc_handler (SVC_HANDLER *s
 
   // See if we should enable non-blocking I/O on the <svc_handler>'s
   // peer.
-  if (ACE_BIT_ENABLED (this->flags_, ACE_NONBLOCK) != 0)
+  if (ACE_BIT_ENABLED (this->flags_, ACE_NONBLOCK))
     {
       if (svc_handler->peer ().enable (ACE_NONBLOCK) == -1)
         {
@@ -429,7 +425,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_i
     }
 
   ACE_Time_Value *timeout {};
-  int const use_reactor = synch_options[ACE_Synch_Options::USE_REACTOR];
+  bool const use_reactor = synch_options[ACE_Synch_Options::USE_REACTOR] != 0;
 
   if (use_reactor)
     {
@@ -503,13 +499,15 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_i
       // leaks.
       if (sh_copy == nullptr)
         {
-          if (sh)
+          if (sh != nullptr)
             {
               sh->close (CLOSE_DURING_NEW_CONNECTION);
             }
         }
-      else if (*sh_copy)
-        (*sh_copy)->close (CLOSE_DURING_NEW_CONNECTION);
+      else if (*sh_copy != nullptr)
+        {
+          (*sh_copy)->close (CLOSE_DURING_NEW_CONNECTION);
+        }
     }
 
   return -1;
@@ -525,7 +523,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_n
 {
   int result {};
 
-  for (size_t i {}; i < n; i++)
+  for (size_t i {}; i < n; ++i)
     {
       if (this->connect (sh[i], remote_addrs[i], synch_options) == -1
           && !(synch_options[ACE_Synch_Options::USE_REACTOR]
@@ -533,12 +531,16 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_n
         {
           result = -1;
           if (failed_svc_handlers != nullptr)
-            // Mark this entry as having failed.
-            failed_svc_handlers[i] = 1;
+            {
+              // Mark this entry as having failed.
+              failed_svc_handlers[i] = 1;
+            }
         }
       else if (failed_svc_handlers != nullptr)
-        // Mark this entry as having succeeded.
-        failed_svc_handlers[i] = 0;
+        {
+          // Mark this entry as having succeeded.
+          failed_svc_handlers[i] = 0;
+        }
     }
 
   return result;
@@ -571,7 +573,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::cancel (SVC_HANDLER *sh)
 
   SVC_HANDLER *tmp_sh {};
 
-  if (nbch->close (tmp_sh) == false)
+  if (!nbch->close (tmp_sh))
     {
       return -1;
     }
@@ -597,7 +599,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
 
   ACE_HANDLE handle = sh->get_handle ();
   long timer_id = -1;
-  ACE_Time_Value *tv {};
+  ACE_Time_Value const *tv {};
   NBCH *nbch {};
 
   ACE_NEW_RETURN (nbch,
@@ -609,7 +611,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
   ACE_Event_Handler_var safe_nbch (nbch);
 
   // Exclusive access to the Reactor.
-  ACE_GUARD_RETURN (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
 
   // Register handle with the reactor for connection events.
   ACE_Reactor_Mask const mask = ACE_Event_Handler::CONNECT_MASK;
@@ -625,7 +627,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
 
   // If we're starting connection under timer control then we need to
   // schedule a timeout with the ACE_Reactor.
-  tv = const_cast<ACE_Time_Value *> (synch_options.time_value ());
+  tv = synch_options.time_value ();
   if (tv != nullptr)
     {
       timer_id =
@@ -710,7 +712,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::initialize_svc_handler
         }
       else // do the svc handler close below...
 #endif /* ACE_WIN32 */
-        svc_handler->close (NORMAL_CLOSE_OPERATION);
+        {
+          svc_handler->close (NORMAL_CLOSE_OPERATION);
+        }
     }
 }
 
@@ -742,7 +746,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::close ()
     }
 
   // Exclusive access to the Reactor.
-  ACE_GUARD_RETURN (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
 
   // Go through all the non-blocking handles.  It is necessary to
   // create a new iterator each time because we remove from the handle
@@ -837,12 +841,15 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::info (ACE_TCHAR **strp, size_t lengt
                     ACE_TEXT ("ACE_Connector"),
                     ACE_TEXT ("# connector factory\n"));
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (buf);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, buf, length);
+  ACE_OS::strsncpy (*strp, buf, length);
   return static_cast<int> (ACE_OS::strlen (buf));
 }
 
@@ -950,13 +957,7 @@ ACE_Strategy_Connector<SVC_HANDLER, PEER_CONNECTOR>::ACE_Strategy_Connector
  ACE_Connect_Strategy<SVC_HANDLER, PEER_CONNECTOR> *conn_s,
  ACE_Concurrency_Strategy<SVC_HANDLER> *con_s,
  int flags)
-  : base_type (reactor),
-    creation_strategy_ (0),
-    delete_creation_strategy_ (false),
-    connect_strategy_ (0),
-    delete_connect_strategy_ (false),
-    concurrency_strategy_ (0),
-    delete_concurrency_strategy_ (false)
+  : base_type (reactor)
 {
   ACE_TRACE ("ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::ACE_Strategy_Connector");
 

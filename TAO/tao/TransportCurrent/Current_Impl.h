@@ -44,46 +44,38 @@ namespace TAO
         Current_Impl &operator= (Current_Impl &&) = delete;
         Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
-        /**
-         * These are methods exposed by the
-         * PortableInterceptor::Current interface.
-         */
-        //@{
-        CORBA::Long id () override;
+      /// Methods exposed by the PortableInterceptor::Current interface.
+      CORBA::Long id () override;
 
-        CounterT bytes_sent () override;
+      CounterT bytes_sent () override;
 
-        CounterT bytes_received () override;
+      CounterT bytes_received () override;
 
-        CounterT messages_sent () override;
+      CounterT messages_sent () override;
 
-        CounterT messages_received () override;
+      CounterT messages_received () override;
 
-        ::TimeBase::TimeT open_since () override;
+      ::TimeBase::TimeT open_since () override;
 
-      protected:
+    protected:
       /// A (strategy) method used to obtain the transport pointer.
       TAO_Transport const *transport () const;
 
       /// A Stats instance. If protocol is unavailable (0) or the
       /// TAO_HAS_TRANSPORT_CURRENT macro is defined as anything but
       /// 1, a single static instance will be used.
-        TAO::Transport::Stats const *transport_stats () const;
-        //@}
+      TAO::Transport::Stats const *transport_stats () const;
 
-        /// Destructor is protected to enforce the fact this class is
-        /// reference counted, and should not be destroyed using
-        /// delete() by anything other than the reference counting
-        /// mechanism.
-        ~Current_Impl () override;
+      /// Protected because instances are reference counted.
+      ~Current_Impl () override = default;
 
-      private:
-        // The ORB (core) that owes us.
-        TAO_ORB_Core* core_;
+    private:
+      /// Borrowed from the ORB that owns this Current object.
+      TAO_ORB_Core * const core_;
 
       /// The ORB's TSS slot id for the Transport pointer.
-        size_t tss_slot_id_;
-      };
+      size_t const tss_slot_id_;
+    };
   }
 }
 

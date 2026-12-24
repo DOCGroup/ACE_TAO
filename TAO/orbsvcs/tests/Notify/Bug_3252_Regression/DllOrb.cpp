@@ -3,28 +3,26 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_unistd.h"
 #include "tao/TAO_Singleton_Manager.h"
-
-DllOrb::DllOrb () = default;
-
-DllOrb::~DllOrb () = default;
+#include <memory>
 
 int
 DllOrb::init (int argc, ACE_TCHAR *argv[])
 {
-  int threadCnt = 1;
+  int thread_count { 1 };
 
   try
   {
     ACE_Arg_Shifter as (argc, argv);
-    ACE_TCHAR const *currentArg = 0;
+    ACE_TCHAR const* current_arg {};
     while (as.is_anything_left ())
     {
-      if (0 != (currentArg = as.get_the_parameter (ACE_TEXT ("-NumThreads"))))
+      current_arg = as.get_the_parameter (ACE_TEXT ("-NumThreads"));
+      if (current_arg != nullptr)
       {
-        int const num = ACE_OS::atoi (currentArg);
+        int const num = ACE_OS::atoi (current_arg);
         if (num >= 1)
         {
-          threadCnt = num;
+          thread_count = num;
         }
         as.consume_arg ();
       }
@@ -71,11 +69,9 @@ DllOrb::init (int argc, ACE_TCHAR *argv[])
     return -1;
   }
 
-  ma_barrier_.reset (new ACE_Thread_Barrier (threadCnt + 1));
+  ma_barrier_ = std::make_unique<ACE_Thread_Barrier> (thread_count + 1);
 
-  this->activate(
-    THR_NEW_LWP|THR_JOINABLE|THR_INHERIT_SCHED,
-    threadCnt);
+  this->activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, thread_count);
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("init mp_barrier->wait() ...\n")));
   ma_barrier_->wait ();
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("init mp_barrier->wait() done\n")));
@@ -94,7 +90,7 @@ DllOrb::fini ()
     // attempt to protect against sporadic BAD_INV_ORDER exceptions
     ACE_OS::sleep (ACE_Time_Value (0, 500));
 
-      mv_rootPOA_->destroy (1, 1);
+    mv_rootPOA_->destroy (true, true);
 
       mv_rootPOA_ = PortableServer::POA::_nil ();
     mv_orb_->shutdown (true);
@@ -147,9 +143,9 @@ int DllOrb::svc ()
     }
     catch (CORBA::BAD_INV_ORDER const& rc_ex)
     {
-      CORBA::ULong const VMCID = rc_ex.minor() & 0xFFFFF000U;
-      CORBA::ULong const minorCode = rc_ex.minor() & 0xFFFU;
-      if (VMCID == CORBA::OMGVMCID && minorCode == 4)
+      CORBA::ULong const vmcid = rc_ex.minor () & 0xFFFFF000U;
+      CORBA::ULong const minor_code = rc_ex.minor () & 0xFFFU;
+      if (vmcid == CORBA::OMGVMCID && minor_code == 4)
       {
         ACE_DEBUG ((LM_INFO, ACE_TEXT ("ignored 'CORBA::BAD_INV_ORDER: ORB has shutdown.'\n")));
       }

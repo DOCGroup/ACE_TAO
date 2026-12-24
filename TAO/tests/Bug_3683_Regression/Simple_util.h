@@ -11,6 +11,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 #include "tao/Intrusive_Ref_Count_Handle_T.h"
+#include <memory>
+#include <string>
 
 /**
  * @class Server
@@ -32,7 +34,7 @@ public:
   Server &operator= (Server const &) = delete;
   Server &operator= (Server &&) = delete;
   Server ();
-  ~Server ();
+  ~Server () = default;
 
   /// Initialize the Server state - parsing arguments and waiting.
   /// interface_name is the name used to register the Servant.
@@ -60,13 +62,10 @@ private:
   TAO_ORB_Manager orb_manager_ {};
 
   /// File where the IOR of the server object is stored.
-  ACE_TCHAR *ior_output_file_ {};
-
-  /// Flag to indicate whether naming service could be used
-  int naming_ {};
+  std::basic_string<ACE_TCHAR> ior_output_file_ {};
 
   /// Used test the INS.
-  ACE_TCHAR *ins_ {};
+  std::basic_string<ACE_TCHAR> ins_ {};
 
   /// Number of command line arguments.
   int argc_ {};
@@ -92,32 +91,29 @@ public:
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
-  Client ();
+  Client () = default;
   ~Client ();
 
   /// Initialize the client communication endpoint with server.
   int init (char const *name, int argc, ACE_TCHAR *argv[]);
 
   /// Return the interface object pointer.
-  ServerInterface *operator-> () { return server_.in (); }
+  ServerInterface *operator-> () const { return server_.in (); }
 
   /// Returns the shutdown flag.
-  int do_shutdown ();
-
-  /// Fills in the shutdwon flag.
-  void do_shutdown (int);
+  bool do_shutdown () const;
 
   /// Initialize naming service
   int obtain_initial_references (char const *name);
 
-  CORBA::ORB_ptr orb ()
+  CORBA::ORB_ptr orb () const
     {
       return CORBA::ORB::_duplicate (this->orb_.in ());
     }
 
 private:
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -132,17 +128,14 @@ private:
   ACE_TCHAR **argv_ {};
 
   /// IOR of the obj ref of the server.
-  ACE_CString ior_;
+  std::string ior_ {};
 
   /// Server object
   using ServerInterface_var = TAO_Intrusive_Ref_Count_Handle<ServerInterface>;
   ServerInterface_var server_ {};
 
-  /// Flag to use the naming service
-  int naming_ {};
-
   /// Flag for shutting down the server
-  int do_shutdown_ {};
+  bool do_shutdown_ {};
 };
 
 #include "Simple_util.cpp"

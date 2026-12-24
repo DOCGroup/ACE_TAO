@@ -5,11 +5,11 @@
 #include "ace/Thread.h"
 #include "ace/Signal.h"
 #include "ace/Truncate.h"
+
 #include <memory>
 
-
 #if defined (ACE_HAS_THREADS)
-#define MAX_ITERATIONS 10000
+constexpr size_t MAX_ITERATIONS = 10000;
 
 class Thread_Handler : public ACE_Event_Handler
 {
@@ -39,15 +39,12 @@ public:
 
   /// Prints data from the main thread.
   int handle_exception (ACE_HANDLE) override;
-  // Print data from main thread.
 
   /// Prints data from the main thread.
   int handle_output (ACE_HANDLE) override;
-  // Print data from main thread.
 
-  int handle_timeout (ACE_Time_Value const &,
-                              void const *) override;
-  // Handle timeout events in the main thread.
+  /// Handles timeout events in the main thread.
+  int handle_timeout (ACE_Time_Value const &, void const *) override;
 
   /// Handles general notification messages to the Reactor.
   int handle_input (ACE_HANDLE) override;
@@ -57,16 +54,13 @@ public:
 
   /// Handles I/O events in a separate thread.
   virtual int svc ();
-  // Handle I/O events in a separate threads.
 
 private:
   /// Bridges the C thread API to the C++ thread entry point.
   static void *svc_run (void *);
-  // Glues C++ to C thread library functions.
 
   /// ID passed to the Thread_Handler constructor.
   size_t id_ {};
-  // ID passed in by Thread_Handler constructor.
 
   size_t iterations_ {};
 
@@ -84,13 +78,13 @@ private:
 };
 
 // Shutdown flag.
-sig_atomic_t Thread_Handler::shutdown_ = 0;
+sig_atomic_t Thread_Handler::shutdown_ {};
 
 // Delay factor for timer-driven I/O.
-ACE_Time_Value Thread_Handler::delay_;
+ACE_Time_Value Thread_Handler::delay_ {};
 
 // Interval factor for Event_Handler timer.
-ACE_Time_Value Thread_Handler::interval_;
+ACE_Time_Value Thread_Handler::interval_ {};
 
 Thread_Handler::Thread_Handler (size_t id,
                                 size_t max_iterations)
@@ -101,10 +95,12 @@ Thread_Handler::Thread_Handler (size_t id,
 
 Thread_Handler::~Thread_Handler ()
 {
-  // Cleanup resources so that we don't crash and burn when shutdown.
-  ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance (),
-                                           ACE_Thread_Manager::instance ());
-  ACE_Reactor::instance ()->cancel_timer (this);
+  if (this->id_ == 0)
+    {
+      // Only the main handler registers stdin and a timer.
+      ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance (), ACE_Thread_Manager::instance ());
+      ACE_Reactor::instance ()->cancel_timer (this);
+    }
 }
 
 Thread_Handler::Thread_Handler (
@@ -121,8 +117,6 @@ Thread_Handler::Thread_Handler (
 
   delay_.set (delay);
   interval_.set (interval);
-  this->id_ = 0;
-
   if (ACE_Event_Handler::register_stdin_handler (this,
                                                  ACE_Reactor::instance (),
                                                  ACE_Thread_Manager::instance ()) == -1)
@@ -157,19 +151,21 @@ Thread_Handler::Thread_Handler (
 
   for (size_t i = 0; i < n_threads; ++i)
     {
-      Thread_Handler *th;
-
-      ACE_NEW (th,
-               Thread_Handler (i + 1,
-                               this->iterations_));
+      Thread_Handler *thread_handler {};
+      ACE_NEW (thread_handler, Thread_Handler (i + 1, this->iterations_));
+      std::unique_ptr<Thread_Handler> th (thread_handler);
 
       if (ACE_Thread::spawn (reinterpret_cast<ACE_THR_FUNC> (&Thread_Handler::svc_run),
-                             reinterpret_cast<void *> (th),
+                             static_cast<void *> (th.get ()),
                              THR_NEW_LWP | THR_DETACHED) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "%p\n",
                       "ACE_Thread::spawn"));
+        }
+      else
+        {
+          th.release ();
         }
     }
 
@@ -217,18 +213,14 @@ Thread_Handler::handle_input (ACE_HANDLE handle)
 
   if (n > 0)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "input to (%t) %*s",
-                  n,
-                  buf));
+      ACE_DEBUG ((LM_DEBUG, "input to (%t) %.*s", static_cast<int> (n), buf));
 
       ACE_DEBUG ((LM_DEBUG,
-                  "%d more input to kill\n",
+                  "%B more input to kill\n",
                   this->iterations_));
 
       // Only wait up to 10 milliseconds to notify the Reactor.
-      ACE_Time_Value timeout (0,
-                              10 * 1000);
+      ACE_Time_Value timeout (0, 10 * 1000);
 
       if (this->notify (std::addressof (timeout)) == -1)
         {
@@ -314,12 +306,13 @@ int
 Thread_Handler::handle_timeout (ACE_Time_Value const &time, void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) received timeout at (%u, %u), iterations = %d\n",
+              "(%t) received timeout at (%:, %q), iterations = %B\n",
               time.sec (),
-              time.usec (),
+              static_cast<ACE_INT64> (time.usec ()),
               this->iterations_));
 
-  if (--this->iterations_ <= 0
+  if (this->iterations_ == 0
+      || --this->iterations_ == 0
       || Thread_Handler::interval_.sec () == 0)
   {
     ACE_Reactor::end_event_loop ();
@@ -334,7 +327,7 @@ int
 Thread_Handler::handle_exception (ACE_HANDLE)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) exception to id %d, iteration = %d\n",
+              "(%t) exception to id %B, iteration = %B\n",
               this->id_,
               this->iterations_));
   return 0;
@@ -346,7 +339,7 @@ int
 Thread_Handler::handle_output (ACE_HANDLE)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) output to id %d, iteration = %d\n",
+              "(%t) output to id %B, iteration = %B\n",
               this->id_,
               // This decrement must come last since
               // <handle_exception> is called before <handle_output>!
@@ -359,8 +352,7 @@ Thread_Handler::handle_output (ACE_HANDLE)
 void *
 Thread_Handler::svc_run (void *eh)
 {
-  Thread_Handler *this_handler =
-    reinterpret_cast<Thread_Handler *> (eh);
+  std::unique_ptr<Thread_Handler> this_handler (static_cast<Thread_Handler *> (eh));
 
   if (this_handler->svc () == 0)
     {

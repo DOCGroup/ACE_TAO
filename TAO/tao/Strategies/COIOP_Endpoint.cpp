@@ -6,8 +6,9 @@
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
 
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Strategies/COIOP_Endpoint.inl"
@@ -36,13 +37,12 @@ TAO_COIOP_Endpoint::addr_to_string (char *buffer, size_t length)
   size_t const actual_len =
     str->length ();
 
-  if (length < actual_len)
+  if (length <= actual_len)
     {
       return -1;
     }
 
-  ACE_OS::sprintf (buffer, "%s",
-                   str->c_str());
+  std::memcpy (buffer, str->c_str (), actual_len + 1);
 
   return 0;
 }
@@ -68,9 +68,7 @@ TAO_COIOP_Endpoint::duplicate ()
 CORBA::Boolean
 TAO_COIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
-  TAO_Endpoint *endpt = const_cast<TAO_Endpoint *> (other_endpoint);
-
-  TAO_COIOP_Endpoint *endpoint = dynamic_cast<TAO_COIOP_Endpoint *> (endpt);
+  TAO_COIOP_Endpoint const * const endpoint = dynamic_cast<TAO_COIOP_Endpoint const *> (other_endpoint);
   if (endpoint == nullptr)
     {
       return false;

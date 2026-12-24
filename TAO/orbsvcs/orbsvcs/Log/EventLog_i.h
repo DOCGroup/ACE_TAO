@@ -26,6 +26,7 @@
 #include "orbsvcs/Log/EventLogConsumer.h"
 
 #include "orbsvcs/Log/eventlog_serv_export.h"
+#include <memory>
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -92,7 +93,7 @@ protected:
 
 private:
   /// The Event Channel that the log uses.
-  TAO_CEC_EventChannel * event_channel_;
+  std::unique_ptr<TAO_CEC_EventChannel> event_channel_;
 
   /// The PushConsumer that consumes the events and stores them
   /// in the log.

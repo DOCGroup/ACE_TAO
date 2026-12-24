@@ -12,6 +12,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      // Keep this non-owning pointer to call the derived API after ownership
+      // transfers to ORBInitializer_var.
       ClientInitializer * const temp_initializer = new ClientInitializer;
 
       PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
@@ -25,34 +27,37 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // interceptor initializer.
       temp_initializer->set_slot_data ();
 
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references( "NameService" );
-      CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow( naming_obj.in() );
-      if ( CORBA::is_nil(root.in() ) ) {
-        std::cerr << "Couldn't find Naming Service." << std::endl;
-        return 1;
-      }
+      CORBA::Object_var const naming_object = orb->resolve_initial_references ("NameService");
+      CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow (naming_object.in ());
+      if (CORBA::is_nil (root.in ()))
+        {
+          std::cerr << "Couldn't find Naming Service." << std::endl;
+          return 1;
+        }
 
-      // get Messenger
       CosNaming::Name name {};
       name.length (1);
       name[0].id = CORBA::string_dup ("Messenger");
 
-      CORBA::Object_var obj = CORBA::Object::_nil();
-      while ( CORBA::is_nil( obj.in() ) ) {
-        try {
-          obj = root->resolve( name );
-        } catch (CosNaming::NamingContext::NotFound const &) {
-          // Sleep for a second and try again
-          ACE_OS::sleep (1);
+      CORBA::Object_var object {};
+      while (CORBA::is_nil (object.in ()))
+        {
+          try
+            {
+              object = root->resolve (name);
+            }
+          catch (CosNaming::NamingContext::NotFound const &)
+            {
+              ACE_OS::sleep (1);
+            }
         }
-      }
 
-      Messenger_var const messenger = Messenger::_narrow( obj.in() );
-      if( CORBA::is_nil( messenger.in() ) ) {
-        std::cerr << "Not a Messenger reference" << std::endl;
-        return 1;
-      }
+      Messenger_var const messenger = Messenger::_narrow (object.in ());
+      if (CORBA::is_nil (messenger.in ()))
+        {
+          std::cerr << "Not a Messenger reference" << std::endl;
+          return 1;
+        }
 
       CORBA::String_var message = CORBA::string_dup ("Hello!");
       messenger->send_message ("TAO User", "TAO Test", message.inout ());

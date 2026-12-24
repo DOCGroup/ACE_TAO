@@ -1,15 +1,6 @@
 // file      : Agent.cpp
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
-#include <ace/streams.h>
-#if defined(ACE_USES_OLD_IOSTREAMS)
-#  if defined(_MSC_VER)
-#    include <strstrea.h>
-#  else
-#    include <strstream.h>
-#  endif
-#else
-# include <sstream>
-#endif
+#include <sstream>
 
 #include "tao/corba.h"
 #include "ace/OS_NS_unistd.h"
@@ -41,15 +32,14 @@ public:
   Agent (char const *space_craft_name,
          char const *agent_name,
          EventChannel_ptr ch)
-      : space_craft_name_ (space_craft_name),
-        agent_name_ (agent_name),
-        counter_ (0)
+    : space_craft_name_ (space_craft_name),
+      agent_name_ (agent_name)
   {
     // Obtain a proxy consumer.
     //
-    ProxyConsumer_var pc (
+    ProxyConsumer_var pc {
       ch->default_supplier_admin ()->obtain_notification_push_consumer (
-        STRUCTURED_EVENT, consumer_id_));
+        STRUCTURED_EVENT, consumer_id_)};
 
     consumer_ = StructuredProxyPushConsumer::_narrow (pc.in ());
 
@@ -58,11 +48,11 @@ public:
 
     // Register as a consumer.
     //
-    StructuredPushConsumer_var ref (_this ()); // Activate on the default POA.
+    StructuredPushConsumer_var ref {_this ()}; // Activate on the default POA.
 
-    ProxySupplier_var ps (
+    ProxySupplier_var ps {
       ch->default_consumer_admin ()->obtain_notification_push_supplier (
-        STRUCTURED_EVENT, supplier_id_));
+        STRUCTURED_EVENT, supplier_id_)};
 
     supplier_ = StructuredProxyPushSupplier::_narrow (ps.in ());
 
@@ -83,7 +73,7 @@ private:
   static ACE_THR_FUNC_RETURN
   tracker_thunk (void* arg)
   {
-    Agent* const a = reinterpret_cast<Agent*> (arg);
+    Agent * const a = static_cast<Agent *> (arg);
     a->tracker ();
     return ACE_THR_FUNC_RETURN_NULL;
   }
@@ -103,18 +93,11 @@ private:
       // Make a unique "event id" by combining space_craft_name, agent_name,
       // and counter. This can be handy for debugging.
       //
-#if defined(ACE_USES_OLD_IOSTREAMS)
-      ostrstream ostr;
-#else
       std::ostringstream ostr;
-#endif
       ostr << space_craft_name_ << ":" << agent_name_ << ":" << counter_++;
 
-#if defined(ACE_USES_OLD_IOSTREAMS)
-      e.header.fixed_header.event_name = ostr.str ();
-#else
-      e.header.fixed_header.event_name = ostr.str ().c_str ();
-#endif
+      std::string const event_name = ostr.str ();
+      e.header.fixed_header.event_name = string_dup (event_name.c_str ());
 
       // Also add space_craft_name and agent_name fields separately
       // into variable_header. This will make filtering easier.
@@ -200,24 +183,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    ORB_var orb (ORB_init (argc, argv));
+    ORB_var orb {ORB_init (argc, argv)};
 
     if (argc < 2)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Usage: %s <agent-name> [<space-craft-name>={a, b, c}]\n",
+                  ACE_TEXT ("Usage: %s <agent-name> [<space-craft-name>={a, b, c}]\n"),
                   argv[0]));
       return 1;
     }
 
     // Activate the root POA.
     //
-    CORBA::Object_var obj (
-      orb->resolve_initial_references ("RootPOA"));
+    CORBA::Object_var obj {
+      orb->resolve_initial_references ("RootPOA")};
 
-    PortableServer::POA_var root_poa (PortableServer::POA::_narrow (obj.in ()));
+    PortableServer::POA_var root_poa {PortableServer::POA::_narrow (obj.in ())};
 
-    PortableServer::POAManager_var poa_manager (root_poa->the_POAManager ());
+    PortableServer::POAManager_var poa_manager {root_poa->the_POAManager ()};
 
     poa_manager->activate ();
 
@@ -228,7 +211,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (ns == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Notification Service not found! check svc.conf\n"));
+                  ACE_TEXT ("Notification Service not found! check svc.conf\n")));
       return -1;
     }
 
@@ -236,32 +219,27 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create the channel factory.
     //
-    EventChannelFactory_var factory (ns->create (root_poa.in ()));
+    EventChannelFactory_var factory {ns->create (root_poa.in ())};
 
     if (is_nil (factory.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Unable to create channel factory\n"));
+                  ACE_TEXT ("Unable to create channel factory\n")));
       return 1;
     }
 
     // Create the channel.
     //
-    QoSProperties qosp;
-    AdminProperties ap;
-    ChannelID id;
+    QoSProperties qosp {};
+    AdminProperties ap {};
+    ChannelID id {};
 
-    EventChannel_var channel (factory->create_channel (qosp, ap, id));
+    EventChannel_var channel {factory->create_channel (qosp, ap, id)};
 
     // Find which space craft we are on.
     //
-    ACE_INET_Addr addr;
-    ACE_TCHAR const *space_craft_name = 0;
-
-    if (argc < 3)
-      space_craft_name = ACE_TEXT("a");  // Default to spacecraft "a".
-    else
-      space_craft_name = argv[2];
+    ACE_INET_Addr addr {};
+    ACE_TCHAR const * const space_craft_name = argc < 3 ? ACE_TEXT ("a") : argv[2];
 
     // Do a quick mapping to mcast addresses.
     //
@@ -285,14 +263,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     default:
       {
         ACE_ERROR ((LM_ERROR,
-                    "Space craft name should be either 'a', 'b', or 'c'.\n"));
+                    ACE_TEXT ("Space craft name should be either 'a', 'b', or 'c'.\n")));
         return 1;
       }
     }
 
     // Create the gate.
     //
-    Gate gate (addr, channel.in ());
+    Gate gate {addr, channel.in ()};
 
     // Start the agent.
     //

@@ -81,7 +81,8 @@ THREAD FILE *debugfile = stderr;
 struct hostent  *master_phe;   /* IP addresses for webmaster */
 struct timeval sumedh_start, sumedh_end;
 
-void HostEntCpy(struct hostent *dest, struct hostent *src);
+int HostEntCpy(struct hostent *dest, struct hostent *src);
+void HostEntFree(struct hostent *host);
 
 static void
 usage(const char *progname)
@@ -204,7 +205,7 @@ void echo_client(void *stream)
     FILE *outfile;
     int which_stream = (int) stream;
     char buf[BUFSIZ];
-    int i, len, rv;
+    int i, len;
     fd_set readfds;
 
     /* This code which handles the timeout may need
@@ -227,12 +228,16 @@ void echo_client(void *stream)
          for SIGINT */
 
     while (1) {
+  int rv;
+
   FD_ZERO(&readfds);
   for (i = 0; i < num_rexecs; ++i)
+    {
       if (sockarr[i] != BADSOCKET_VALUE)
         {
           FD_SET(sockarr[i], &readfds);
         }
+    }
   rv = select(num_rexecs, &readfds, 0, 0, &timeout);
   if ( rv == 0)
     {
@@ -281,12 +286,12 @@ echo_client(char *hostname, const int fd)
    * WRITE TEXT FROM FILE DESCRIPTOR INTO STDOUT
    */
   char buf[BUFSIZ];
-  int  cc;
   D_PRINTF( "echo_client running\n" );
 
   while (getppid() != 1)
     {
-      cc = NETREAD(fd, buf, sizeof(buf));
+      int cc = NETREAD(fd, buf, sizeof(buf));
+
       if (cc > 0)
       {
     write(STDOUT_FILENO, buf, cc);
@@ -341,7 +346,6 @@ gotit:
 void ParseCmdLine(int argc, char **argv )
 {
 char    getoptch;
-int   currarg;
 extern char *optarg;
 extern int  optind;
 
@@ -451,7 +455,7 @@ extern int  optind;
      */
     if (uil_filelist_f == 0)
     {
-  currarg = optind;
+  int currarg = optind;
   number_of_pages = 0;
   while(currarg != argc)
   {
@@ -459,7 +463,15 @@ extern int  optind;
       * GET THE UILS TO RETRIEVE.
       */
 
-      sscanf(argv[currarg],"%s",filelist[number_of_pages]);
+      if (number_of_pages >= sizeof(filelist) / sizeof(filelist[0]))
+      {
+        errexit("Too many URL resources specified\n");
+      }
+      if (strlen(argv[currarg]) >= sizeof(filelist[0]))
+      {
+        errexit("URL resource exceeds maximum length\n");
+      }
+      strcpy(filelist[number_of_pages], argv[currarg]);
       ++number_of_pages;
       ++currarg;
   }
@@ -469,6 +481,10 @@ extern int  optind;
   /* have filelist; take a stab at the number of valid URLs */
   D_PRINTF( "About to parse filelist %s\n", uil_filelist );
   number_of_pages = count_file_list(uil_filelist);
+  if (number_of_pages < 0)
+  {
+      errexit("Could not count pages in filelist %s\n", uil_filelist);
+  }
     }
     if (number_of_pages == 0)
     {
@@ -523,7 +539,10 @@ char *commandline;
 {
     char tmpcommandline[NCCARGS];
     char hostname[MAXHOSTNAMELEN];
-    char *webclient_path, *temp;
+    char *webclient_path;
+#ifndef WIN32
+    char *temp;
+#endif
     int  cnt;
     struct hostent  *master_phe_tmp; /* temp. variable added by - Rajesh Shah*/
 
@@ -553,8 +572,18 @@ char *commandline;
 
   /* master_phe = gethostbyname(hostname); */
   master_phe_tmp = gethostbyname(hostname);
-  master_phe = (struct hostent *)malloc(sizeof(struct hostent));
-  HostEntCpy(master_phe, master_phe_tmp);
+  if (master_phe_tmp == 0)
+  {
+      errexit("Could not resolve local host name %s\n", hostname);
+  }
+  master_phe = (struct hostent *)calloc(1, sizeof(struct hostent));
+  if (master_phe == 0 || HostEntCpy(master_phe, master_phe_tmp) != 0)
+  {
+      HostEntFree(master_phe);
+      free(master_phe);
+      master_phe = 0;
+      errexit("Could not copy local host address information\n");
+  }
     }
 
     /* set up executable pathname */
@@ -567,8 +596,6 @@ char *commandline;
       strcpy(webclient_path, temp);
       strcat(webclient_path, "/webclient");
     } else
-#else
-    temp = temp;
 #endif /* WIN32 */
       webclient_path = PROGPATH;
 
@@ -694,8 +721,12 @@ struct sockaddr_in  *serveraddr;
     {
       break;
     }
-  num = sscanf(linebuf,"%s %s %s %d %s",clienthostname[cnt],login,password,
-              &numclients, webserver2);
+  if (cnt >= MAXCLIENTS || cnt >= FD_SETSIZE)
+  {
+    errexit("Number of Clients can't exceed %d\n", MAXCLIENTS);
+  }
+  num = sscanf(linebuf, "%63s %24s %19s %d %63s",
+               clienthostname[cnt], login, password, &numclients, webserver2);
   if (num < 4)
     {
       break;
@@ -758,10 +789,6 @@ struct sockaddr_in  *serveraddr;
 
 
   ++cnt;
-  if (cnt > MAXCLIENTS || cnt > FD_SETSIZE)
-  {
-      errexit("Number of Clients can't exceed %d\n", MAXCLIENTS);
-  }
     }
 
     num_rexecs = cnt;
@@ -821,8 +848,6 @@ int sock;
   {
       fd_set readfds;
       struct timeval timeout;
-      int rv;
-
       timeout.tv_sec = MAX_ACCEPT_SECS;
       timeout.tv_usec = 0;
       FD_ZERO(&readfds);
@@ -830,7 +855,8 @@ int sock;
 
       /* if we're hung, quit */
       D_PRINTF("Before select() on listen() socket\n");
-      if (!(rv = select(FD_SETSIZE, &readfds, 0, 0, &timeout)))  {
+      if (select(FD_SETSIZE, &readfds, 0, 0, &timeout) == 0)
+      {
     fprintf(stdout,
         "Listen timeout after %d seconds (%d clients so far)\n",
         MAX_ACCEPT_SECS, cnt);
@@ -878,7 +904,6 @@ int sock;
             abort_clients();
             errexit("Error accepting from one of the clients: %s\n",
       neterrstr());
-            break;
         }
 #else
     /* I don't see why a select is needed at all--all clients must respond
@@ -955,7 +980,7 @@ int *socknum;
 
 void GetResults(fdset, page_stats, endtime, timestr, totalnumclients,
     statarray)
-fd_set *fdset;
+const fd_set *fdset;
 page_stats_t **page_stats;
 time_t *endtime;
 char *timestr;
@@ -976,7 +1001,6 @@ stats_t statarray[MAXCLIENTS];
    * COPY THE FILE DESCRIPTORS TO A TMP LIST,
    * ALLOCATE MEMORY FOR STATS, PAGESTATS IN TEXT FORM
    */
-  leftfdset = *fdset;
   stats_as_text = (char *)mymalloc(SIZEOF_STATSTEXT+1);
   page_stats_as_text = (char *)mymalloc(SIZEOF_PAGESTATSTEXT+1);
 
@@ -1131,7 +1155,7 @@ page_stats_t *page_stats_total;
         {
             fprintf(stdout,"----------------------------------\n");
             /* fprintf(stdout,"Test for host: %s\n",statarray[cnt].hostname); */
-            fprintf(stdout,"Total number of pages retrieved from server: %u\n",
+            fprintf(stdout,"Total number of pages retrieved from server: %lu\n",
         statarray[cnt].totalpages);
 
       rqstat_fprint(stdout, &(statarray[cnt].rs));
@@ -1194,7 +1218,7 @@ page_stats_t *page_stats_total;
 
     printf ("===============================================================================\n");
     printf ("Page # %d\n\n", i);
-    printf ("Total number of times page was hit %u\n",
+    printf ("Total number of times page was hit %lu\n",
           pst->totalpages);
 
     rqstat_print(&(pst->rs));
@@ -1267,7 +1291,7 @@ page_stats_t *page_stats_total;
       masterstat.rs.totalresponsetime.tv_sec,
       masterstat.rs.totalresponsetime.tv_usec);
 
-    fprintf(stdout,"Total number of pages read:\t%u\n\n",
+    fprintf(stdout,"Total number of pages read:\t%lu\n\n",
         masterstat.totalpages);
 
     /* Remaining stats are the same as usual */
@@ -1418,19 +1442,83 @@ main(const int argc, char *argv[])
     free(page_stats);
     free(page_stats_total);
 
+    HostEntFree(master_phe);
+    free(master_phe);
+    master_phe = 0;
     exit(0);
 }
 
 /* Added by Rajesh Shah 5/18/96 */
-void
+int
 HostEntCpy(struct hostent *dest, struct hostent *src)
 {
+  size_t address_count = 0;
+  size_t i;
+
+  if (dest == 0 || src == 0 || src->h_name == 0 ||
+      src->h_addr_list == 0 || src->h_length <= 0)
+  {
+      return -1;
+  }
 
   dest->h_name = (char *)malloc(strlen(src->h_name) + 1);
+  if (dest->h_name == 0)
+  {
+      return -1;
+  }
   strcpy(dest->h_name, src->h_name);
   printf("WebMaster name = %s\n", dest->h_name);
-  dest->h_aliases = src->h_aliases;
+  dest->h_aliases = 0;
   dest->h_addrtype = src->h_addrtype;
   dest->h_length = src->h_length;
-  dest->h_addr_list = src->h_addr_list;
+
+  while (src->h_addr_list[address_count] != 0)
+  {
+      ++address_count;
+  }
+  if (address_count == 0)
+  {
+      return -1;
+  }
+
+  dest->h_addr_list = (char **)calloc(address_count + 1,
+                                      sizeof(*dest->h_addr_list));
+  if (dest->h_addr_list == 0)
+  {
+      return -1;
+  }
+
+  for (i = 0; i < address_count; ++i)
+  {
+      dest->h_addr_list[i] = (char *)malloc((size_t)src->h_length);
+      if (dest->h_addr_list[i] == 0)
+      {
+          return -1;
+      }
+      memcpy(dest->h_addr_list[i], src->h_addr_list[i],
+             (size_t)src->h_length);
+  }
+
+  return 0;
+}
+
+void
+HostEntFree(struct hostent *host)
+{
+  if (host == 0)
+  {
+      return;
+  }
+
+  free(host->h_name);
+  if (host->h_addr_list != 0)
+  {
+      size_t i;
+
+      for (i = 0; host->h_addr_list[i] != 0; ++i)
+      {
+          free(host->h_addr_list[i]);
+      }
+      free(host->h_addr_list);
+  }
 }

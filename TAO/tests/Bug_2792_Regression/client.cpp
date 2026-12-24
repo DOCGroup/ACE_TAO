@@ -1,4 +1,4 @@
-#include "tao/ORB_Core.h"
+#include "tao/ORB.h"
 #include "tao/StringSeqC.h"
 
 int
@@ -13,11 +13,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::StringSeq const &bar = foo;
       ACE_DEBUG ((LM_DEBUG, "String: %C\n", bar[0].in ()));
       CORBA::String_var const mystring = bar[0].in ();
+      orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR, "Exception caught: %s\"%s\"\n"
-                  , ex._name(), ex._rep_id ()));
+      ACE_ERROR ((LM_ERROR,
+                  "Exception caught: %s\"%s\"\n",
+                  ex._name (), ex._rep_id ()));
       return 1;
     }
 

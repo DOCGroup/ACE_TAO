@@ -4,7 +4,7 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int result {};
 
   CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
@@ -18,15 +18,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  // "as if" default constructed. I.e., the "ls" member
                  // should have a length of zero.
 
-  if (ns[0].ls.length() == 0) {
-    ACE_DEBUG ((LM_DEBUG, "Test passed\n"));
-  }
-  else {
-    ACE_ERROR ((LM_ERROR, "Test failed\n"));
-    retval = 1;
-  }
+  if (ns[0].ls.length () == 0)
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Test passed\n")));
+    }
+  else
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Test failed\n")));
+      result = 1;
+    }
 
   orb->destroy ();
 
-  return retval;
+  return result;
 }

@@ -32,6 +32,7 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
 #include <memory>
+#include <vector>
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
@@ -121,10 +122,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -162,7 +165,7 @@ Pipe::open ()
   ACE_SOCK_Connector connector;
   ACE_SOCK_Stream reader;
   ACE_SOCK_Stream writer;
-  int result = 0;
+  int result {};
 
   // Bind listener to any port and then find out what the port was.
   if (acceptor.open (ACE_Addr::sap_any) == -1
@@ -285,7 +288,7 @@ public:
     State state_;
   };
 
-  Entry *entries_;
+  std::vector<Entry> entries_;
 
   ACE_SYNCH_MUTEX lock_;
 };
@@ -302,8 +305,8 @@ Sender::Sender (ACE_HANDLE handle,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Sender::Sender() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Sender::Sender() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 }
 
@@ -312,8 +315,8 @@ Sender::~Sender ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   // Close the socket that we are responsible for.
@@ -326,8 +329,8 @@ Sender::handle_input (ACE_HANDLE)
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   //
@@ -427,8 +430,8 @@ Receiver::Receiver (ACE_Thread_Manager &thread_manager,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 }
 
@@ -437,8 +440,8 @@ Receiver::~Receiver ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   // Close the socket that we are responsible for.
@@ -453,7 +456,7 @@ Receiver::svc ()
   // thread.
   //
 
-  int result = 0;
+  int result {};
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%t) Receiver::svc commencing, handle = %H\n"),
               this->handle_));
@@ -489,7 +492,7 @@ Receiver::handle_input (ACE_HANDLE handle)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT("(%t) Receiver::handle input, ")
-                  ACE_TEXT("h = %H, result = %d %p\n"),
+                  ACE_TEXT("h = %H, result = %b %p\n"),
                   handle_, result, ACE_TEXT("ACE::recv_n")));
     }
 
@@ -606,7 +609,7 @@ Connector::connect (ACE_HANDLE &client_handle,
   //
 
   Pipe pipe;
-  int result = 0;
+  int result {};
 
   for (int i = 0; i < pipe_open_attempts; ++i)
     {
@@ -671,11 +674,8 @@ Connector::connect (ACE_HANDLE &client_handle,
 }
 
 Connection_Cache::Connection_Cache ()
+  : entries_ (number_of_connections)
 {
-  // Initialize the connection cache.
-  this->entries_ =
-    new Entry[number_of_connections];
-
   for (int i = 0; i < number_of_connections; ++i)
     {
       this->entries_[i].sender_ = nullptr;
@@ -796,8 +796,6 @@ Connection_Cache::~Connection_Cache ()
         this->remove_connection (this->entries_[i].sender_);
       }
     }
-
-  delete[] this->entries_;
 }
 
 class Invocation_Thread : public ACE_Task_Base
@@ -851,7 +849,7 @@ Invocation_Thread::Invocation_Thread (ACE_Thread_Manager &thread_manager,
 Sender *
 Invocation_Thread::create_connection ()
 {
-  int result = 0;
+  int result {};
 
   // Connector for creating new connections.
   Connector connector (this->thread_manager_,
@@ -912,7 +910,7 @@ Invocation_Thread::create_connection ()
 int
 Invocation_Thread::svc ()
 {
-  int connection_counter = 0;
+  int connection_counter {};
   ACE_DEBUG ((LM_DEBUG,
     ACE_TEXT("(%t) Invocation_Thread::svc commencing\n")));
 
@@ -1074,14 +1072,16 @@ Close_Socket_Thread::svc ()
       // Sleep for half a second.
       ACE_OS::sleep (timeout);
 
-      int close_client = 0;
+      int close_client {};
 
       // If the invocation thread is making invocations and if the
       // receiver is threaded, either socket can be closed.
       if (this->make_invocations_ &&
           this->run_receiver_thread_)
-        // Randomize which socket to close.
-        close_client = ACE_OS::rand_r (&seed) % 2;
+        {
+          // Randomize which socket to close.
+          close_client = ACE_OS::rand_r (&seed) % 2;
+        }
 
       // If the invocation thread is making invocations, only close
       // the client socket.
@@ -1242,7 +1242,7 @@ testing (ACE_Reactor *reactor,
 
   ACE_Thread_Manager thread_manager;
 
-  int result = 0;
+  int result {};
 
   // Create the connection cache.
   Connection_Cache connection_cache;
@@ -1477,10 +1477,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   disable_signal (SIGPIPE, SIGPIPE);
 
   int const ignore_nested_upcalls = 1;
-  int const perform_nested_upcalls = 0;
+  int const perform_nested_upcalls {};
 
   int const event_loop_thread_required = 1;
-  int const event_loop_thread_not_required = 0;
+  int const event_loop_thread_not_required {};
 
   if (test_select_reactor)
     {

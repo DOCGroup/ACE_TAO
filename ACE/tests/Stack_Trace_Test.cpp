@@ -4,10 +4,9 @@
 /// @author Chris Cleeland <cleeland @ ociweb . com>
 
 #include "ace/Stack_Trace.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "test_config.h"
 
+#include <cstring>
 
 /*
  * Ultra-basic test of stack trace.

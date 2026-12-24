@@ -1,6 +1,4 @@
 #include "orbsvcs/Log/Log_Constraint_Visitors.h"
-#include <cstring>
-#include <memory>
 
 #include "ace/ETCL/ETCL_Constraint.h"
 #include "ace/ETCL/ETCL_y.h"
@@ -16,7 +14,23 @@
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/CDR.h"
 
+#include <cstring>
+#include <deque>
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  void pop_queue_front (std::deque<TAO_ETCL_Literal_Constraint> &queue, TAO_ETCL_Literal_Constraint &value)
+  {
+    if (!queue.empty ())
+      {
+        value = queue.front ();
+        queue.pop_front ();
+      }
+  }
+}
 
 TAO_Log_Constraint_Visitor::TAO_Log_Constraint_Visitor (DsLogAdmin::LogRecord const & rec)
   : property_lookup_ (property_lookup_size_)
@@ -47,16 +61,16 @@ CORBA::Boolean
 TAO_Log_Constraint_Visitor::evaluate_constraint (ETCL_Constraint* root)
 {
   CORBA::Boolean result {};
-  this->queue_.reset ();
+  this->queue_.clear ();
 
   // Evaluate the constraint in root_;
   if (root != nullptr)
     {
       if ((root->accept (this) == 0) &&
-          (! this->queue_.is_empty ()))
+          (! this->queue_.empty ()))
         {
           TAO_ETCL_Literal_Constraint top;
-          this->queue_.dequeue_head (top);
+          pop_queue_front (this->queue_, top);
           result = static_cast<CORBA::Boolean> (top);
         }
     }
@@ -70,7 +84,7 @@ TAO_Log_Constraint_Visitor::visit_literal (
     ETCL_Literal_Constraint *literal)
 {
   TAO_ETCL_Literal_Constraint const lit (literal);
-  this->queue_.enqueue_head (lit);
+  this->queue_.push_front (lit);
   return 0;
 }
 
@@ -87,7 +101,7 @@ TAO_Log_Constraint_Visitor::visit_identifier (ETCL_Identifier *ident)
     {
       if (any.impl() != nullptr)
         {
-          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (std::addressof (any)));
+          this->queue_.emplace_front (std::addressof (any));
           return_value = 0;
         }
     }
@@ -104,20 +118,20 @@ TAO_Log_Constraint_Visitor::visit_union_value (
     case 0:
       {
         TAO_ETCL_Literal_Constraint const lit (union_value->string ());
-        this->queue_.enqueue_head (lit);
+        this->queue_.push_front (lit);
       }
       break;
     case -1:
       {
         CORBA::Long const value = -(*union_value->integer ());
         TAO_ETCL_Literal_Constraint const lit (value);
-        this->queue_.enqueue_head (lit);
+        this->queue_.push_front (lit);
       }
       break;
     case 1:
       {
         TAO_ETCL_Literal_Constraint const lit (union_value->integer ());
-        this->queue_.enqueue_head (lit);
+        this->queue_.push_front (lit);
       }
       break;
     default:
@@ -136,7 +150,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
       if (union_pos->union_value ()->accept (this) == 0)
         {
           TAO_ETCL_Literal_Constraint disc_val;
-          this->queue_.dequeue_head (disc_val);
+          pop_queue_front (this->queue_, disc_val);
 
           TAO_DynUnion_i dyn_union;
           dyn_union.init (this->current_member_.in ());
@@ -215,12 +229,11 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                 char const *name = static_cast<char const *> (disc_val);
                 CORBA::ULong const count = tc->member_count ();
 
-                const char *member_name = nullptr;
                 CORBA::ULong i {};
 
                 for (i = 0; i < count; ++i)
                   {
-                    member_name = tc->member_name (i);
+                    char const *member_name = tc->member_name (i);
 
                     if (std::strcmp (name, member_name) == 0)
                       {
@@ -250,7 +263,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
           if (nested == nullptr)
             {
               TAO_ETCL_Literal_Constraint const lit (this->current_member_.ptr ());
-              this->queue_.enqueue_head (lit);
+              this->queue_.push_front (lit);
               return 0;
             }
           else
@@ -292,7 +305,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
 
             success = dyn_enum.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }
@@ -309,7 +322,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
 
             success = dyn_struct.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }
@@ -332,7 +345,7 @@ TAO_Log_Constraint_Visitor::visit_component_pos (ETCL_Component_Pos *pos)
       if (comp == 0)
         {
           TAO_ETCL_Literal_Constraint const result (value.ptr ());
-          this->queue_.enqueue_head (result);
+          this->queue_.push_front (result);
           return 0;
         }
       else
@@ -375,7 +388,7 @@ TAO_Log_Constraint_Visitor::visit_component_assoc (
   if (comp == nullptr)
     {
       TAO_ETCL_Literal_Constraint const result (std::addressof (any));
-      this->queue_.enqueue_head (result);
+      this->queue_.push_front (result);
       return 0;
     }
 
@@ -411,7 +424,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
 
             success = dyn_array.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }
@@ -427,7 +440,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
 
             success = dyn_sequence.seek (slot);
 
-            if (success == 0)
+            if (!success)
               {
                 return -1;
               }
@@ -450,7 +463,7 @@ TAO_Log_Constraint_Visitor::visit_component_array (
       if (comp == 0)
         {
           TAO_ETCL_Literal_Constraint const result (value.ptr ());
-          this->queue_.enqueue_head (result);
+          this->queue_.push_front (result);
           return 0;
         }
       else
@@ -482,7 +495,7 @@ TAO_Log_Constraint_Visitor::visit_special (ETCL_Special *special)
             CORBA::ULong const length = tc->length ();
 
             TAO_ETCL_Literal_Constraint const lit (length);
-            this->queue_.enqueue_head (lit);
+            this->queue_.push_front (lit);
             return 0;
           }
         case ETCL_DISCRIMINANT:
@@ -498,7 +511,7 @@ TAO_Log_Constraint_Visitor::visit_special (ETCL_Special *special)
             CORBA::Any_var const disc_any = disc->to_any ();
 
             TAO_ETCL_Literal_Constraint const lit (disc_any.ptr ());
-            this->queue_.enqueue_head (lit);
+            this->queue_.push_front (lit);
             return 0;
           }
         case ETCL_TYPE_ID:
@@ -506,7 +519,7 @@ TAO_Log_Constraint_Visitor::visit_special (ETCL_Special *special)
             char const *name = tc->name ();
 
             TAO_ETCL_Literal_Constraint const lit (name);
-            this->queue_.enqueue_head (lit);
+            this->queue_.push_front (lit);
             return 0;
           }
         case ETCL_REPOS_ID:
@@ -514,7 +527,7 @@ TAO_Log_Constraint_Visitor::visit_special (ETCL_Special *special)
             char const *id = tc->id ();
 
             TAO_ETCL_Literal_Constraint const lit (id);
-            this->queue_.enqueue_head (lit);
+            this->queue_.push_front (lit);
             return 0;
           }
         default:
@@ -548,7 +561,7 @@ TAO_Log_Constraint_Visitor::visit_component (
   else
     {
       TAO_ETCL_Literal_Constraint id;
-      this->queue_.dequeue_head (id);
+      pop_queue_front (this->queue_, id);
 
       CORBA::Any *any_ptr {};
       ACE_NEW_RETURN (any_ptr,
@@ -605,14 +618,14 @@ TAO_Log_Constraint_Visitor::visit_default (ETCL_Default *def)
       if (default_index == -1)
         {
           TAO_ETCL_Literal_Constraint const result (false);
-          this->queue_.enqueue_head (result);
+          this->queue_.push_front (result);
           return 0;
         }
 
       // Okay, there's a default index, but is it active?
 
       TAO_ETCL_Literal_Constraint disc_value;
-      this->queue_.dequeue_head (disc_value);
+      pop_queue_front (this->queue_, disc_value);
       TAO_ETCL_Literal_Constraint const default_index_value (default_index);
       return (disc_value == default_index_value);
     }
@@ -630,14 +643,14 @@ TAO_Log_Constraint_Visitor::visit_exist (ETCL_Exist *exist)
   if (component->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint top;
-      this->queue_.dequeue_head (top);
+      pop_queue_front (this->queue_, top);
 
       char const *value = static_cast<char const *> (top);
       ACE_CString const key (value, 0, false);
 
       CORBA::Boolean const result = (this->property_lookup_.find (key) == 0);
 
-      this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+      this->queue_.emplace_front (result);
 
       return 0;
     }
@@ -660,16 +673,19 @@ TAO_Log_Constraint_Visitor::visit_unary_expr (
       switch (op_type)
       {
         case ETCL_NOT:
-          this->queue_.dequeue_head (subexpr_result);
+          pop_queue_front (this->queue_, subexpr_result);
           result = !static_cast<CORBA::Boolean> (subexpr_result);
-          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+          this->queue_.emplace_front (result);
           return 0;
         case ETCL_MINUS:
           // The leading '-' was parsed separately, so we have to pull
           // the literal constraint off the queue, apply the class' own
           // unary minus operator, and put it back.
-          this->queue_.dequeue_head (subexpr_result);
-          this->queue_.enqueue_head (-subexpr_result);
+          pop_queue_front (this->queue_, subexpr_result);
+          {
+            TAO_ETCL_Literal_Constraint negated_result = -subexpr_result;
+            this->queue_.push_front (negated_result);
+          }
           return 0;
         case ETCL_PLUS:
           // Leave the literal constraint on the queue. The leading
@@ -730,18 +746,18 @@ TAO_Log_Constraint_Visitor::visit_or (
   if (lhs->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint lhs_result;
-      this->queue_.dequeue_head (lhs_result);
+      pop_queue_front (this->queue_, lhs_result);
       result = static_cast<CORBA::Boolean> (lhs_result);
 
       // Short-circuiting OR.
-      if (result == 0)
+      if (!result)
         {
           ETCL_Constraint *rhs = binary->rhs ();
 
           if (rhs->accept (this) == 0)
             {
               TAO_ETCL_Literal_Constraint rhs_result;
-              this->queue_.dequeue_head (rhs_result);
+              pop_queue_front (this->queue_, rhs_result);
               result = static_cast<CORBA::Boolean> (rhs_result);
               return_value = 0;
             }
@@ -754,7 +770,7 @@ TAO_Log_Constraint_Visitor::visit_or (
 
   if (return_value == 0)
     {
-      this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+      this->queue_.emplace_front (result);
     }
 
   return return_value;
@@ -771,18 +787,18 @@ TAO_Log_Constraint_Visitor::visit_and (
   if (lhs->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint lhs_result;
-      this->queue_.dequeue_head (lhs_result);
+      pop_queue_front (this->queue_, lhs_result);
       result = static_cast<CORBA::Boolean> (lhs_result);
 
       // Short-circuiting AND.
-      if (result == 1)
+      if (result)
         {
           ETCL_Constraint *rhs = binary->rhs ();
 
           if (rhs->accept (this) == 0)
             {
               TAO_ETCL_Literal_Constraint rhs_result;
-              this->queue_.dequeue_head (rhs_result);
+              pop_queue_front (this->queue_, rhs_result);
               result = static_cast<CORBA::Boolean> (rhs_result);
               return_value = 0;
             }
@@ -795,7 +811,7 @@ TAO_Log_Constraint_Visitor::visit_and (
 
   if (return_value == 0)
     {
-      this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+      this->queue_.emplace_front (result);
     }
 
   return return_value;
@@ -816,52 +832,64 @@ TAO_Log_Constraint_Visitor::visit_binary_op (
   if (lhs->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint left_operand;
-      this->queue_.dequeue_head (left_operand);
+      pop_queue_front (this->queue_, left_operand);
       ETCL_Constraint *rhs = binary->rhs ();
 
       if (rhs->accept (this) == 0)
         {
           TAO_ETCL_Literal_Constraint right_operand;
-          this->queue_.dequeue_head (right_operand);
+          pop_queue_front (this->queue_, right_operand);
           return_value = 0;
 
           switch (op_type)
           {
             case ETCL_LT:
               result = left_operand < right_operand;
-              this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+              this->queue_.emplace_front (result);
               break;
             case ETCL_LE:
               result = left_operand <= right_operand;
-              this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+              this->queue_.emplace_front (result);
               break;
             case ETCL_GT:
               result = left_operand > right_operand;
-              this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+              this->queue_.emplace_front (result);
               break;
             case ETCL_GE:
               result = left_operand >= right_operand;
-              this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+              this->queue_.emplace_front (result);
               break;
             case ETCL_EQ:
               result = left_operand == right_operand;
-              this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+              this->queue_.emplace_front (result);
               break;
             case ETCL_NE:
               result = left_operand != right_operand;
-              this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+              this->queue_.emplace_front (result);
               break;
             case ETCL_PLUS:
-              this->queue_.enqueue_head (left_operand + right_operand);
+              {
+                TAO_ETCL_Literal_Constraint literal_result = left_operand + right_operand;
+                this->queue_.push_front (literal_result);
+              }
               break;
             case ETCL_MINUS:
-              this->queue_.enqueue_head (left_operand - right_operand);
+              {
+                TAO_ETCL_Literal_Constraint literal_result = left_operand - right_operand;
+                this->queue_.push_front (literal_result);
+              }
               break;
             case ETCL_MULT:
-              this->queue_.enqueue_head (left_operand * right_operand);
+              {
+                TAO_ETCL_Literal_Constraint literal_result = left_operand * right_operand;
+                this->queue_.push_front (literal_result);
+              }
               break;
             case ETCL_DIV:
-              this->queue_.enqueue_head (left_operand / right_operand);
+              {
+                TAO_ETCL_Literal_Constraint literal_result = left_operand / right_operand;
+                this->queue_.push_front (literal_result);
+              }
               break;
             default:
               return_value = -1;
@@ -883,17 +911,17 @@ TAO_Log_Constraint_Visitor::visit_twiddle (
   if (lhs->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint left;
-      this->queue_.dequeue_head (left);
+      pop_queue_front (this->queue_, left);
       ETCL_Constraint *rhs = binary->rhs ();
 
       if (rhs->accept (this) == 0)
         {
           TAO_ETCL_Literal_Constraint right;
-          this->queue_.dequeue_head (right);
+          pop_queue_front (this->queue_, right);
           CORBA::Boolean const result =
-            (ACE_OS::strstr (static_cast<char const *> (left),
+            (std::strstr (static_cast<char const *> (left),
                              static_cast<char const *> (right)) != nullptr);
-          this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+          this->queue_.emplace_front (result);
           return_value = 0;
         }
     }
@@ -913,21 +941,19 @@ TAO_Log_Constraint_Visitor::visit_in (
   if (lhs->accept (this) == 0)
     {
       TAO_ETCL_Literal_Constraint left;
-      this->queue_.dequeue_head (left);
+      pop_queue_front (this->queue_, left);
 
       ETCL_Constraint *rhs = binary->rhs ();
 
       if (rhs->accept (this) == 0)
         {
           TAO_ETCL_Literal_Constraint bag;
-          this->queue_.dequeue_head (bag);
+          pop_queue_front (this->queue_, bag);
 
           if (bag.expr_type () == ETCL_COMPONENT)
             {
               CORBA::Any_ptr any_ptr = nullptr;
-              ACE_NEW_RETURN (any_ptr,
-                              CORBA::Any,
-                              -1);
+              ACE_NEW_RETURN (any_ptr, CORBA::Any, -1);
 
               CORBA::Any_var component = any_ptr;
               component->replace (bag);
@@ -972,7 +998,7 @@ TAO_Log_Constraint_Visitor::visit_in (
                   return return_value;
               }
 
-              this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
+              this->queue_.emplace_front (result);
               return_value = 0;
             }
         }
@@ -1172,14 +1198,13 @@ TAO_Log_Constraint_Visitor::any_does_contain (
 
   *any >>= result;
 
-  TAO_ETCL_Literal_Constraint const element (const_cast<CORBA::Any *> (result));
+  TAO_ETCL_Literal_Constraint const element (result);
 
   return (item == element);
 }
 
 CORBA::Boolean
-TAO_Log_Constraint_Visitor::simple_type_match (int expr_type,
-                                               CORBA::TCKind tc_kind)
+TAO_Log_Constraint_Visitor::simple_type_match (int expr_type, CORBA::TCKind tc_kind)
 {
   switch (expr_type)
   {

@@ -45,7 +45,7 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      QOPPolicy (::Security::QOP qop);
+      explicit QOPPolicy (::Security::QOP qop);
       QOPPolicy (QOPPolicy const &) = delete;
       QOPPolicy (QOPPolicy &&) = delete;
       QOPPolicy &operator= (QOPPolicy const &) = delete;
@@ -71,7 +71,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechansim.
        */
-      ~QOPPolicy () override;
+      ~QOPPolicy () override = default;
 
     private:
       /// Quality of protection which can be specified for an object

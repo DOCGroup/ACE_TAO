@@ -3,42 +3,46 @@
 #include "tao/IORTable/IORTable.h"
 #include <iostream>
 #include <fstream>
-#include <fstream>
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const * ior_output_file1 = ACE_TEXT ("messenger1.ior");
-ACE_TCHAR const * ior_output_file2 = ACE_TEXT ("messenger2.ior");
+struct Command_Line_Options
+{
+  ACE_TCHAR const *ior_output_file1 { ACE_TEXT ("messenger1.ior") };
+  ACE_TCHAR const *ior_output_file2 { ACE_TEXT ("messenger2.ior") };
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Command_Line_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:i:"));
   int c;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'o':
-        ior_output_file1 = get_opts.opt_arg ();
+        options.ior_output_file1 = get_opts.opt_arg ();
         break;
 
       case 'i':
-        ior_output_file2 = get_opts.opt_arg ();
+        options.ior_output_file2 = get_opts.opt_arg ();
         break;
 
       case '?':
       default:
-      ;
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("usage: %s [-o <iorfile>] [-i <iorfile>]\n"),
+                           argv[0]),
+                          -1);
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
-PortableServer::POA_ptr
-createPersistentPOA (PortableServer::POA_ptr root_poa,
-                     char const * poa_name) {
-  PortableServer::LifespanPolicy_var life =
-    root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+PortableServer::POA_var
+create_persistent_poa (PortableServer::POA_ptr root_poa, char const *poa_name)
+{
+  PortableServer::LifespanPolicy_var life = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
   PortableServer::IdAssignmentPolicy_var assign =
     root_poa->create_id_assignment_policy (PortableServer::USER_ID);
@@ -48,17 +52,18 @@ createPersistentPOA (PortableServer::POA_ptr root_poa,
   pols[0] = PortableServer::LifespanPolicy::_duplicate (life.in ());
   pols[1] = PortableServer::IdAssignmentPolicy::_duplicate (assign.in ());
 
-  PortableServer::POAManager_var mgr = root_poa->the_POAManager();
-  PortableServer::POA_var poa =
-    root_poa->create_POA(poa_name, mgr.in(), pols);
+  PortableServer::POAManager_var const manager = root_poa->the_POAManager ();
+  PortableServer::POA_var poa = root_poa->create_POA (poa_name, manager.in (), pols);
 
   life->destroy ();
   assign->destroy ();
 
-  return poa._retn();
+  return poa;
 }
 
-void writeIORFile (char const * ior, ACE_TCHAR const * name) {
+void
+write_ior_file (char const *ior, ACE_TCHAR const *name)
+{
   std::ofstream out (ACE_TEXT_ALWAYS_CHAR (name));
   out << ior;
 }
@@ -66,10 +71,12 @@ void writeIORFile (char const * ior, ACE_TCHAR const * name) {
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try {
+  try
+  {
+    Command_Line_Options options;
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -77,11 +84,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-    PortableServer::POAManager_var mgr = root_poa->the_POAManager();
+    PortableServer::POAManager_var const manager = root_poa->the_POAManager ();
 
-    char const * poa_name = "MessengerService";
+    constexpr char poa_name[] = "MessengerService";
 
-    PortableServer::POA_var const poa = createPersistentPOA(root_poa.in(), poa_name);
+    PortableServer::POA_var const poa = create_persistent_poa (root_poa.in (), poa_name);
 
     PortableServer::Servant_var<Messenger_i> const servant1 = new Messenger_i;
     PortableServer::Servant_var<Messenger_i> const servant2 = new Messenger_i;
@@ -105,10 +112,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ior_table->bind ("MessengerService/Object1", direct_ior1.in ());
     ior_table->bind ("MessengerService/Object2", ior2.in ());
 
-    writeIORFile(ior1.in(), ior_output_file1);
-    writeIORFile(ior2.in(), ior_output_file2);
+    write_ior_file (ior1.in (), options.ior_output_file1);
+    write_ior_file (ior2.in (), options.ior_output_file2);
 
-    mgr->activate();
+    manager->activate ();
 
     std::cout << "Messenger server ready." << std::endl;
 
@@ -116,12 +123,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Messenger server shutting down." << std::endl;
 
-    root_poa->destroy(1,1);
+    root_poa->destroy (true, true);
     orb->destroy ();
 
     return 0;
-  } catch (CORBA::Exception const & ex) {
-    std::cerr << "Server main() Caught Exception" << ex << std::endl;
   }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Server main() Caught Exception" << ex << std::endl;
+    }
   return 1;
 }

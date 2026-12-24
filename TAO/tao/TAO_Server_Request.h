@@ -113,9 +113,7 @@ public:
                      int &parse_error);
 
   /// Constructor used by thru-POA collocated invocation path.
-  TAO_ServerRequest (TAO_ORB_Core * orb_core,
-                     TAO_Operation_Details const & details,
-                     CORBA::Object_ptr target);
+  TAO_ServerRequest (TAO_ORB_Core * orb_core, TAO_Operation_Details & details, CORBA::Object_ptr target);
 
   ~TAO_ServerRequest ();
 
@@ -128,7 +126,7 @@ public:
   char const *operation () const;
 
   /// Set the operation name.
-  void operation (char const *operation, size_t length, int release);
+  void operation (char const *operation, size_t length, bool release);
 
   /// Return the length of the operation.
   size_t operation_length () const;
@@ -241,6 +239,7 @@ public:
   void dsi_nvlist_align (ptrdiff_t alignment);
 
   /// Get the operation details for the current request.
+  TAO_Operation_Details * operation_details ();
   TAO_Operation_Details const * operation_details () const;
 
   /// Set the argument_flag
@@ -337,7 +336,7 @@ private:
   CORBA::Boolean is_dsi_ {};
 
   /// Reply status (will be NO_EXCEPTION in the majority of the cases).
-  GIOP::ReplyStatusType reply_status_;
+  GIOP::ReplyStatusType reply_status_ {GIOP::NO_EXCEPTION};
 
   /// A pointer to the ORB Core for the context where the request was
   /// created.
@@ -351,15 +350,15 @@ private:
   CORBA::ULong request_id_ {};
 
   /// The tagged profile that has the addressing information.
-  TAO_Tagged_Profile profile_;
+  TAO_Tagged_Profile profile_ {nullptr};
 
   /// Identifies the requester.
-  CORBA::OctetSeq_var requesting_principal_;
+  CORBA::OctetSeq_var requesting_principal_ {nullptr};
 
   /// Used to pad CDR stream if we have used DSI.
   ptrdiff_t dsi_nvlist_align_ {};
 
-  TAO_Operation_Details const * operation_details_ {};
+  TAO_Operation_Details * operation_details_ {};
 
   /**
    * An argument flag to indicate whether there is any data that is
@@ -367,7 +366,7 @@ private:
    * which indicates that we have some data that needs to be sent back
    * to the client.
    */
-  CORBA::Boolean argument_flag_;
+  CORBA::Boolean argument_flag_ {true};
 
 #if TAO_HAS_INTERCEPTORS == 1
   /// The number of interceptors pushed on to the current interceptor
@@ -382,7 +381,7 @@ private:
   CORBA::Exception * caught_exception_ {};
 
   /// Reply status for the current request.
-  PortableInterceptor::ReplyStatus pi_reply_status_;
+  PortableInterceptor::ReplyStatus pi_reply_status_ {-1};
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
   ///// Transport class.

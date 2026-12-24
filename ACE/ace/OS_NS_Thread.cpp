@@ -1,6 +1,4 @@
 #include "ace/OS_NS_Thread.h"
-#include <iterator>
-#include <cstring>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_Thread.inl"
@@ -22,6 +20,8 @@
 #endif
 #include <memory>
 #include <algorithm>
+#include <cstring>
+#include <iterator>
 
 #if defined (ACE_INTEGRITY) && !defined (ACE_HAS_PTHREADS)
 #  include <map>
@@ -178,7 +178,7 @@ ACE_TSS_Emulation::tss_base (void* ts_storage[], u_int *ts_created)
           // faster :-)
           void **tss_base_p = ts_storage;
 
-          for (u_int i = 0;
+          for (u_int i {};
                i < ACE_TSS_THREAD_KEYS_MAX;
                ++i)
             *tss_base_p++ = 0;
@@ -195,10 +195,12 @@ ACE_TSS_Emulation::tss_base (void* ts_storage[], u_int *ts_created)
           }
     }
   else
-    if (ts_created)
-      {
-        ts_created = 0;
-      }
+    {
+      if (ts_created)
+        {
+          ts_created = 0;
+        }
+    }
 
   return ts_storage  ?  ts_storage  :  old_ts_storage;
 }
@@ -231,14 +233,14 @@ ACE_TSS_Emulation::next_key (ACE_thread_key_t &key)
 
   if (total_keys_ < ACE_TSS_THREAD_KEYS_MAX)
     {
-       u_int counter = 0;
+       u_int counter {};
        // Loop through all possible keys and check whether a key is free
        for ( ;counter < ACE_TSS_THREAD_KEYS_MAX; ++counter)
          {
             ACE_thread_key_t localkey = counter;
             // If the key is not set as used, we can give out this key, if not
             // we have to search further
-            if (tss_keys_used_->is_set(localkey) == 0)
+            if (!tss_keys_used_->is_set (localkey))
             {
                tss_keys_used_->test_and_set(localkey);
                key = localkey;
@@ -273,7 +275,7 @@ ACE_TSS_Emulation::release_key (ACE_thread_key_t key)
   return 1;
 }
 
-int
+bool
 ACE_TSS_Emulation::is_key (ACE_thread_key_t key)
 {
   ACE_OS_Recursive_Thread_Mutex_Guard guard (
@@ -282,11 +284,11 @@ ACE_TSS_Emulation::is_key (ACE_thread_key_t key)
                         ACE_OS_Object_Manager::ACE_TSS_KEY_LOCK]));
 
   if (tss_keys_used_ != 0 &&
-      tss_keys_used_->is_set (key) == 1)
+      tss_keys_used_->is_set (key))
   {
-    return 1;
+    return true;
   }
-  return 0;
+  return false;
 }
 
 void *
@@ -298,7 +300,7 @@ ACE_TSS_Emulation::tss_open (void *ts_storage[ACE_TSS_THREAD_KEYS_MAX])
         // directly by the shell (without spawning a new task) after
         // another program has been run.
 
-  u_int ts_created = 0;
+  u_int ts_created {};
   tss_base (ts_storage, &ts_created);
   if (ts_created)
     {
@@ -309,7 +311,7 @@ ACE_TSS_Emulation::tss_open (void *ts_storage[ACE_TSS_THREAD_KEYS_MAX])
       // Zero the entire TSS array.  Do it manually instead of using
       // memset, for optimum speed.  Though, memset may be faster :-)
       void **tss_base_p = tss_base ();
-      for (u_int i = 0; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
+      for (u_int i {}; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
         {
           *tss_base_p = nullptr;
         }
@@ -433,7 +435,7 @@ ACE_TSS_Info::dump ()
 
 ACE_TSS_Keys::ACE_TSS_Keys ()
 {
-  for (u_int i = 0; i < ACE_WORDS; ++i)
+  for (u_int i {}; i < ACE_WORDS; ++i)
     {
       key_bit_words_[i] = 0;
     }
@@ -480,13 +482,13 @@ ACE_TSS_Keys::test_and_clear (ACE_thread_key_t const key)
     }
 }
 
-int
+bool
 ACE_TSS_Keys::is_set (ACE_thread_key_t const key) const
 {
   u_int word, bit;
   find (key, word, bit);
 
-  return word < ACE_WORDS ? ACE_BIT_ENABLED (key_bit_words_[word], 1 << bit) : 0;
+  return word < ACE_WORDS && ACE_BIT_ENABLED (key_bit_words_[word], 1 << bit);
 }
 
 /**
@@ -622,8 +624,6 @@ private:
 };
 
 TSS_Cleanup_Instance::TSS_Cleanup_Instance (Purpose purpose)
-  : ptr_(0)
-  , flags_(0)
 {
   // During static construction or construction of the ACE_Object_Manager,
   // there can be only one thread in this constructor at any one time, so
@@ -748,7 +748,7 @@ ACE_TSS_Cleanup::thread_exit ()
   void * tss_obj[ACE_DEFAULT_THREAD_KEYS];
   ACE_thread_key_t keys[ACE_DEFAULT_THREAD_KEYS];
   // count of items to be destroyed
-  unsigned int d_count = 0;
+  unsigned int d_count {};
 
   // scope the guard
   {
@@ -803,7 +803,7 @@ ACE_TSS_Cleanup::thread_exit ()
         ++d_count;
       }
   } // end of guard scope
-  for (unsigned int d_index = 0; d_index < d_count; ++d_index)
+  for (unsigned int d_index {}; d_index < d_count; ++d_index)
     {
       (*destructor[d_index])(tss_obj[d_index]);
 #if defined (ACE_HAS_TSS_EMULATION)
@@ -897,7 +897,7 @@ ACE_TSS_Cleanup::thread_detach_key (ACE_thread_key_t key)
 {
   // variables to hold the destructor and the object to be destructed
   // the actual call is deferred until the guard is released
-  ACE_TSS_Info::Destructor destructor = 0;
+  ACE_TSS_Info::Destructor destructor {};
   void * tss_obj {};
 
   // scope the guard
@@ -981,7 +981,7 @@ ACE_TSS_Cleanup::dump ()
   // Iterate through all the thread-specific items and dump them all.
 
   ACE_TSS_TABLE_ITERATOR key_info = table_;
-  for (unsigned int i = 0;
+  for (unsigned int i {};
        i < ACE_DEFAULT_THREAD_KEYS;
        ++key_info, ++i)
     key_info->dump ();
@@ -1140,7 +1140,7 @@ ACE_OS::cond_broadcast (ACE_cond_t *cv)
       return -1;
     }
 
-  int result = 0;
+  int result {};
   if (have_waiters)
     {
       // Wake up all the waiters.
@@ -1177,7 +1177,7 @@ ACE_OS::cond_destroy (ACE_cond_t *cv)
 #   elif defined (ACE_VXWORKS) || defined (ACE_MQX) || defined (ACE_INTEGRITY)
   ACE_OS::sema_destroy (&cv->waiters_done_);
 #   endif /* ACE_VXWORKS */
-  int result = 0;
+  int result {};
   if (ACE_OS::thread_mutex_destroy (&cv->waiters_lock_) != 0)
     {
       result = -1;
@@ -1223,7 +1223,7 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, char const *name, void *arg)
   cv->waiters_ = 0;
   cv->was_broadcast_ = 0;
 
-  int result = 0;
+  int result {};
   if (ACE_OS::sema_init (&cv->sema_, 0, type, name, arg) == -1)
     {
       result = -1;
@@ -1237,7 +1237,9 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, char const *name, void *arg)
 #   else
   else if (ACE_OS::event_init (&cv->waiters_done_) == -1)
 #   endif /* ACE_VXWORKS */
-    result = -1;
+    {
+      result = -1;
+    }
   return result;
 # else
   ACE_UNUSED_ARG (cv);
@@ -1257,7 +1259,7 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, wchar_t const *name, void *arg)
   cv->waiters_ = 0;
   cv->was_broadcast_ = 0;
 
-  int result = 0;
+  int result {};
   if (ACE_OS::sema_init (&cv->sema_, 0, type, name, arg) == -1)
     {
       result = -1;
@@ -1271,7 +1273,9 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, wchar_t const *name, void *arg)
 #     else
   else if (ACE_OS::event_init (&cv->waiters_done_) == -1)
 #     endif /* ACE_VXWORKS */
-    result = -1;
+    {
+      result = -1;
+    }
   return result;
 #   else
   ACE_UNUSED_ARG (cv);
@@ -1337,7 +1341,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
 
 #   if defined (ACE_HAS_SIGNAL_OBJECT_AND_WAIT)
   if (external_mutex->type_ == USYNC_PROCESS)
@@ -1388,29 +1392,33 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
     }
 
   if (result == -1)
-    // Bad things happened, so let's just return below.
-    /* NOOP */;
+    {
+      // Bad things happened, so let's just return below.
+      /* NOOP */;
+    }
 #   if defined (ACE_HAS_SIGNAL_OBJECT_AND_WAIT)
   else if (external_mutex->type_ == USYNC_PROCESS)
     {
       if (last_waiter)
-
-        // This call atomically signals the <waiters_done_> event and
-        // waits until it can acquire the mutex.  This is important to
-        // prevent unfairness.
-        ACE_WIN32CALL (ACE_ADAPT_RETVAL (::SignalObjectAndWait (cv->waiters_done_,
-                                                                external_mutex->proc_mutex_,
-                                                                INFINITE, FALSE),
-                                         result),
-                       int, -1, result);
+        {
+          // This call atomically signals the <waiters_done_> event and
+          // waits until it can acquire the mutex.  This is important to
+          // prevent unfairness.
+          ACE_WIN32CALL (ACE_ADAPT_RETVAL (::SignalObjectAndWait (cv->waiters_done_,
+                                                                  external_mutex->proc_mutex_,
+                                                                  INFINITE, FALSE),
+                                           result), int, -1, result);
+        }
       else
-        // We must always regain the <external_mutex>, even when
-        // errors occur because that's the guarantee that we give to
-        // our callers.
-        if (ACE_OS::mutex_lock (external_mutex) != 0)
-          {
-            return -1;
-          }
+        {
+          // We must always regain the <external_mutex>, even when
+          // errors occur because that's the guarantee that we give to
+          // our callers.
+          if (ACE_OS::mutex_lock (external_mutex) != 0)
+            {
+              return -1;
+            }
+        }
 
       return result;
       /* NOTREACHED */
@@ -1419,11 +1427,13 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
   // If we're the last waiter thread during this particular broadcast
   // then let all the other threads proceed.
   else if (last_waiter)
+    {
 #   if defined (ACE_VXWORKS) || defined (ACE_MQX) || defined (ACE_INTEGRITY)
       ACE_OS::sema_post (&cv->waiters_done_);
 #   else
       ACE_OS::event_signal (&cv->waiters_done_);
 #   endif /* ACE_VXWORKS */
+    }
 
   // We must always regain the <external_mutex>, even when errors
   // occur because that's the guarantee that we give to our callers.
@@ -1464,9 +1474,10 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
   ACE_Errno_Guard error (errno, 0);
-  int msec_timeout = 0;
+#     if defined (ACE_WIN32) || defined (ACE_VXWORKS)
+  int msec_timeout {};
 
   if (timeout != 0 && *timeout != ACE_Time_Value::zero)
     {
@@ -1482,15 +1493,15 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
           msec_timeout = relative_time.msec ();
         }
     }
+#     endif /* ACE_WIN32 || ACE_VXWORKS */
 
 #     if defined (ACE_HAS_SIGNAL_OBJECT_AND_WAIT)
   if (external_mutex->type_ == USYNC_PROCESS)
-    // This call will automatically release the mutex and wait on the
-    // semaphore.
-    result = ::SignalObjectAndWait (external_mutex->proc_mutex_,
-                                    cv->sema_,
-                                    msec_timeout,
-                                    FALSE);
+    {
+      // This call will automatically release the mutex and wait on the
+      // semaphore.
+      result = ::SignalObjectAndWait (external_mutex->proc_mutex_, cv->sema_, msec_timeout, FALSE);
+    }
   else
 #     endif /* ACE_HAS_SIGNAL_OBJECT_AND_WAIT */
     {
@@ -1572,14 +1583,15 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
   if (external_mutex->type_ == USYNC_PROCESS)
     {
       if (last_waiter)
-        // This call atomically signals the <waiters_done_> event and
-        // waits until it can acquire the mutex.  This is important to
-        // prevent unfairness.
-        ACE_WIN32CALL (ACE_ADAPT_RETVAL (::SignalObjectAndWait (cv->waiters_done_,
-                                                                external_mutex->proc_mutex_,
-                                                                INFINITE, FALSE),
-                                         result),
-                       int, -1, result);
+        {
+          // This call atomically signals the <waiters_done_> event and
+          // waits until it can acquire the mutex.  This is important to
+          // prevent unfairness.
+          ACE_WIN32CALL (ACE_ADAPT_RETVAL (::SignalObjectAndWait (cv->waiters_done_,
+                                                                  external_mutex->proc_mutex_,
+                                                                  INFINITE, FALSE),
+                                           result), int, -1, result);
+        }
       else
         {
           // We must always regain the <external_Mutex>, even when
@@ -1606,7 +1618,9 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
 #     else
       if (ACE_OS::sema_post (&cv->waiters_done_) != 0)
 #     endif /* ACE_WIN32 */
-        return -1;
+        {
+          return -1;
+        }
     }
 
   // We must always regain the <external_mutex>, even when errors
@@ -1661,8 +1675,8 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
     }
 
 #   if defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
-  int msec_timeout = 0;
-  int result = 0;
+  int msec_timeout {};
+  int result {};
 
   ACE_Time_Value relative_time = timeout->to_relative_time ();
   // Watchout for situations where a context switch has caused the
@@ -1672,10 +1686,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
       msec_timeout = relative_time.msec ();
     }
 
-  ACE_OSCALL (ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, external_mutex, msec_timeout),
-                                result),
-              int, result);
-  return result;
+  return ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, external_mutex, msec_timeout), result);
 #else
   // Prevent race conditions on the <waiters_> count.
   if (ACE_OS::thread_mutex_lock (&cv->waiters_lock_) != 0)
@@ -1690,9 +1701,9 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
-  int error = 0;
-  int msec_timeout = 0;
+  int result {};
+  int error {};
+  int msec_timeout {};
 
   if (timeout != 0 && *timeout != ACE_Time_Value::zero)
     {
@@ -1788,7 +1799,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
 #   if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, external_mutex, INFINITE), result), int);
+  return ACE_ADAPT_RETVAL (::SleepConditionVariableCS (cv, external_mutex, INFINITE), result);
 #else
   if (ACE_OS::thread_mutex_lock (&cv->waiters_lock_) != 0)
     {
@@ -1801,8 +1812,8 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
-  int error = 0;
+  int result {};
+  int error {};
 
   // We keep the lock held just long enough to increment the count of
   // waiters by one.  Note that we can't keep it held across the call
@@ -1908,8 +1919,8 @@ ACE_OS::mutex_init (ACE_mutex_t *m,
     {
       attributes = std::addressof (l_attributes);
     }
-  int result = 0;
-  int attr_init = 0;  // have we initialized the local attributes.
+  int result {};
+  int attr_init {};  // have we initialized the local attributes.
 
   // Only do these initializations if the <attributes> parameter
   // wasn't originally set.
@@ -2047,7 +2058,7 @@ ACE_OS::mutex_destroy (ACE_mutex_t *m)
   ACE_NOTSUP_RETURN (-1);
 #  else
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_mutex_destroy (m), result), int);
+  return ACE_ADAPT_RETVAL (::pthread_mutex_destroy (m), result);
 #  endif /* ACE_LACKS_PTHREAD_MUTEX_DESTROY */
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
@@ -2133,7 +2144,7 @@ ACE_OS::mutex_lock (ACE_mutex_t *m)
 # if defined (ACE_HAS_PTHREADS)
   // Note, don't use "::" here since the following call is often a macro.
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_mutex_lock (m), result), int);
+  return ACE_ADAPT_RETVAL (pthread_mutex_lock (m), result);
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
 {
@@ -2221,12 +2232,12 @@ ACE_OS::mutex_lock (ACE_mutex_t *m,
 
   // "timeout" should be an absolute time.
 
-  timespec_t ts = timeout;  // Calls ACE_Time_Value::operator timespec_t().
+  timespec_t const ts = timeout;  // Calls ACE_Time_Value::operator timespec_t().
 
   // Note that the mutex should not be a recursive one, i.e., it
   // should only be a standard mutex or an error checking mutex.
 
-  ACE_OSCALL (ACE_ADAPT_RETVAL (::pthread_mutex_timedlock (m, &ts), result), int, result);
+  result = ACE_ADAPT_RETVAL (::pthread_mutex_timedlock (m, &ts), result);
 
   // We need to adjust this to make the errno values consistent.
   if (result == -1 && errno == ETIMEDOUT)
@@ -2280,17 +2291,19 @@ ACE_OS::mutex_lock (ACE_mutex_t *m,
   int ticks = relative_time.sec() * ticks_per_sec +
       relative_time.usec () * ticks_per_sec / ACE_ONE_SECOND_IN_USECS;
   if (::semTake (*m, ticks) == ERROR)
-  {
-    if (errno == S_objLib_OBJ_TIMEOUT)
-        // Convert the VxWorks errno to one that's common for to ACE
-        // platforms.
-      errno = ETIME;
-    else if (errno == S_objLib_OBJ_UNAVAILABLE)
-      {
-        errno = EBUSY;
-      }
-    return -1;
-  }
+    {
+      if (errno == S_objLib_OBJ_TIMEOUT)
+        {
+          // Convert the VxWorks errno to one that's common for to ACE
+          // platforms.
+          errno = ETIME;
+        }
+      else if (errno == S_objLib_OBJ_UNAVAILABLE)
+        {
+          errno = EBUSY;
+        }
+      return -1;
+    }
   else
     {
       return 0;
@@ -2312,7 +2325,7 @@ ACE_OS::mutex_trylock (ACE_mutex_t *m)
 # if defined (ACE_HAS_PTHREADS)
   // Note, don't use "::" here since the following call is often a macro.
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_mutex_trylock (m), result), int);
+  return ACE_ADAPT_RETVAL (pthread_mutex_trylock (m), result);
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
 {
@@ -2344,18 +2357,24 @@ ACE_OS::mutex_trylock (ACE_mutex_t *m)
   /* NOTREACHED */
 # elif defined (ACE_VXWORKS)
   if (::semTake (*m, NO_WAIT) == ERROR)
-    if (errno == S_objLib_OBJ_UNAVAILABLE)
-{
+    {
+      if (errno == S_objLib_OBJ_UNAVAILABLE)
+        {
           // couldn't get the semaphore
-  errno = EBUSY;
-  return -1;
-}
-    else
-      // error
-      return -1;
-    else
-    // got the semaphore
+          errno = EBUSY;
+          return -1;
+        }
+      else
+        {
+          // error
+          return -1;
+        }
+    }
+  else
+    {
+      // got the semaphore
       return 0;
+    }
 # elif defined (ACE_INTEGRITY)
   return ::TryToObtainSemaphore (*m) == Success ? 0 : -1;
 # endif /* Threads variety case */
@@ -2412,7 +2431,7 @@ ACE_OS::mutex_unlock (ACE_mutex_t *m)
 # if defined (ACE_HAS_PTHREADS)
   // Note, don't use "::" here since the following call is often a macro.
   int result;
-  ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_mutex_unlock (m), result), int);
+  return ACE_ADAPT_RETVAL (pthread_mutex_unlock (m), result);
 # elif defined (ACE_HAS_WTHREADS)
   switch (m->type_)
 {
@@ -2647,7 +2666,7 @@ namespace {
 
     if (init_condition)
       {
-        const int result = attributes ?
+        int const result = attributes ?
           ACE_OS::cond_init (&evtdata->condition_, *attributes, name, arg) :
           ACE_OS::cond_init (&evtdata->condition_, static_cast<short> (type), name, arg);
 
@@ -2657,14 +2676,14 @@ namespace {
           }
       }
 
-    return init_mutex ? ACE_OS::mutex_init (&evtdata->lock_, type, name,
-                                            static_cast<ACE_mutexattr_t *> (arg)) : 0;
+    return init_mutex ?
+      ACE_OS::mutex_init (&evtdata->lock_, type, name, static_cast<ACE_mutexattr_t *> (arg)) : 0;
   }
 
   template <size_t N, size_t M>
   void format_name (char (&str)[N], char const *name, char const (&suffix)[M])
   {
-    ACE_OS::strncpy (str, name, N - M);
+    ACE_OS::strsncpy (str, name, N - M + 1);
     ACE_OS::strcat (str, suffix);
   }
 }
@@ -2723,7 +2742,9 @@ ACE_OS::event_init (ACE_event_t *event,
                                      ACE_DEFAULT_FILE_PERMS);
             }
           if (fd == ACE_INVALID_HANDLE)   // Still can't get it.
-            return -1;
+            {
+              return -1;
+            }
         }
       else
         {
@@ -2766,12 +2787,11 @@ ACE_OS::event_init (ACE_event_t *event,
             }
         }
 
-      int result = 0;
+  int result {};
 # if !ACE_EVENT_USE_COND_PSHARED
       char sem_name[128] {};
       format_name (sem_name, name, "._ACE_EVTSEM_");
-      result = ACE_OS::sema_init (&event->semaphore_, 0, type, attributes,
-                                  sem_name, arg);
+      result = ACE_OS::sema_init (&event->semaphore_, 0, type, attributes, sem_name, arg);
 # endif
 
 # if !ACE_EVENT_USE_MUTEX_PSHARED
@@ -2818,7 +2838,7 @@ ACE_OS::event_pulse (ACE_event_t *event)
 #if defined (ACE_WIN32)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::PulseEvent (*event), ace_result_), int, -1);
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
   if (result != 0)
     {
@@ -2835,7 +2855,7 @@ ACE_OS::event_pulse (ACE_event_t *event)
             {
               event->eventdata_->signal_count_ =
                 event->eventdata_->waiting_threads_;
-              for (unsigned long i = 0;
+              for (unsigned long i {};
                    i < event->eventdata_->signal_count_; ++i)
                 if (ACE_OS::sema_post (&event->semaphore_) != 0)
                   {
@@ -2845,9 +2865,11 @@ ACE_OS::event_pulse (ACE_event_t *event)
                   }
 
               if (result == 0)
-                while (event->eventdata_->signal_count_ != 0 &&
-                       event->eventdata_->waiting_threads_ != 0)
-                  ACE_OS::thr_yield ();
+                {
+                  while (event->eventdata_->signal_count_ != 0 &&
+                         event->eventdata_->waiting_threads_ != 0)
+                    ACE_OS::thr_yield ();
+                }
             }
           else
 #endif
@@ -2920,7 +2942,7 @@ ACE_OS::event_signal (ACE_event_t *event)
 #if defined (ACE_WIN32)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::SetEvent (*event), ace_result_), int, -1);
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
 
   if (result != 0)
@@ -2994,8 +3016,10 @@ ACE_OS::event_timedwait (ACE_event_t *event,
   DWORD result;
 
   if (timeout && *timeout == ACE_Time_Value::zero)
-    // Do a "poll".
-    result = ::WaitForSingleObject (*event, 0);
+    {
+      // Do a "poll".
+      result = ::WaitForSingleObject (*event, 0);
+    }
   else
     {
       // Wait for upto <relative_time> number of milliseconds.  Note
@@ -3004,7 +3028,7 @@ ACE_OS::event_timedwait (ACE_event_t *event,
       // WaitForSingleObjects() expects).
       // <timeout> parameter is given in absolute or relative value
       // depending on parameter <use_absolute_time>.
-      int msec_timeout = 0;
+      int msec_timeout {};
       if (!timeout)
         {
           msec_timeout = INFINITE;
@@ -3024,9 +3048,11 @@ ACE_OS::event_timedwait (ACE_event_t *event,
             }
         }
       else
-        // time is given in relative time, just convert it into
-        // milliseconds and use it
-        msec_timeout = timeout->msec ();
+        {
+          // time is given in relative time, just convert it into
+          // milliseconds and use it
+          msec_timeout = timeout->msec ();
+        }
       result = ::WaitForSingleObject (*event, msec_timeout);
     }
 
@@ -3043,7 +3069,7 @@ ACE_OS::event_timedwait (ACE_event_t *event,
       return -1;
     }
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
 
   if (result != 0)
@@ -3358,11 +3384,7 @@ ACE_OS::sched_params (ACE_Sched_Params const &sched_params,
       ACE_thread_t const thr_id = ACE_OS::thr_self ();
 
       int result;
-      ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_setschedparam (thr_id,
-                                                                    sched_params.policy (),
-                                                                    &param),
-                                           result),
-                         int);
+      return ACE_ADAPT_RETVAL (::pthread_setschedparam (thr_id, sched_params.policy (), &param), result);
     }
   else // sched_params.scope () == ACE_SCOPE_LWP, which isn't POSIX
     {
@@ -3519,7 +3541,7 @@ public:
   void *acquire (unsigned &slot)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < NUM_DYNAMIC_THREADS; ++i)
+    for (unsigned i {}; i < NUM_DYNAMIC_THREADS; ++i)
       {
         StackInfo &si = stack_pool_info_[i];
         if (!si.occupied)
@@ -3548,7 +3570,7 @@ public:
   bool release (ACE_hthread_t id)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < NUM_DYNAMIC_THREADS; ++i)
+    for (unsigned i {}; i < NUM_DYNAMIC_THREADS; ++i)
       {
         StackInfo &si = stack_pool_info_[i];
         if (si.id == id)
@@ -3637,6 +3659,7 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
 
   ACE_Base_Thread_Adapter *thread_args {};
   if (thread_adapter == nullptr)
+    {
 #if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
       ACE_NEW_RETURN (thread_args,
                       ACE_OS_Thread_Adapter (func, args,
@@ -3653,6 +3676,7 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
                       -1);
 
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
+    }
   else
     {
       thread_args = thread_adapter;
@@ -3868,13 +3892,15 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
               priority = ACE_THR_PRI_RR_DEF;
             }
           else // THR_SCHED_DEFAULT
-            priority = ACE_THR_PRI_OTHER_DEF;
+            {
+              priority = ACE_THR_PRI_OTHER_DEF;
+            }
         }
 #     endif /* ACE_HAS_PTHREADS */
       if (priority != ACE_DEFAULT_THREAD_PRIORITY)
         {
           struct sched_param sparam;
-          ACE_OS::memset ((void *) &sparam, 0, sizeof sparam);
+          std::memset (&sparam, 0, sizeof sparam);
 
 #     if defined (PTHREAD_MAX_PRIORITY) && !defined(ACE_HAS_PTHREADS)
           /* For MIT pthreads... */
@@ -3894,12 +3920,11 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
                             (std::max) (ACE_THR_PRI_RR_MIN, priority));
             }
           else // Default policy, whether set or not
-            sparam.sched_priority =
-              (std::min) (ACE_THR_PRI_OTHER_MAX,
-                       (std::max) (ACE_THR_PRI_OTHER_MIN, priority));
+            {
+              sparam.sched_priority = (std::min) (ACE_THR_PRI_OTHER_MAX, (std::max) (ACE_THR_PRI_OTHER_MIN, priority));
+            }
 #     elif defined (PRIORITY_MAX)
-          sparam.sched_priority = (std::min) (priority,
-                                           (long) PRIORITY_MAX);
+          sparam.sched_priority = (std::min) (priority, (long) PRIORITY_MAX);
 #     else
           sparam.sched_priority = priority;
 #     endif /*  PTHREAD_MAX_PRIORITY */
@@ -3990,12 +4015,16 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
           if (lwps == -1)
             {
               if (errno == ENOTSUP)
-                // Suppress the ENOTSUP because it's harmless.
-                errno = 0;
+                {
+                  // Suppress the ENOTSUP because it's harmless.
+                  errno = 0;
+                }
               else
-                // This should never happen on SunOS:
-                // ::thr_getconcurrency () should always succeed.
-                return -1;
+                {
+                  // This should never happen on SunOS:
+                  // ::thr_getconcurrency () should always succeed.
+                  return -1;
+                }
             }
           else if (ACE_OS::thr_setconcurrency (lwps + 1) == -1)
             {
@@ -4012,12 +4041,7 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
         }
     }
 
-  ACE_OSCALL (ACE_ADAPT_RETVAL (::pthread_create (thr_id,
-                                                  &attr,
-                                                  thread_args->entry_point (),
-                                                  thread_args),
-                                result),
-              int, result);
+  result = ACE_ADAPT_RETVAL (::pthread_create (thr_id, &attr, thread_args->entry_point (), thread_args), result);
   ::pthread_attr_destroy (&attr);
 
   // This is a SunOS or POSIX implementation of pthreads, where we
@@ -4035,10 +4059,7 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
 #     if defined (ACE_HAS_PTHREAD_SETNAME_NP)
   if (thr_name && *thr_name)
     {
-      ACE_OSCALL (ACE_ADAPT_RETVAL(::pthread_setname_np (*thr_id, *thr_name),
-                                   result),
-                  int,
-                  result);
+      result = ACE_ADAPT_RETVAL (::pthread_setname_np (*thr_id, *thr_name), result);
     }
 #     else
   ACE_UNUSED_ARG (thr_name);
@@ -4083,9 +4104,11 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
       int const start_suspended = ACE_BIT_ENABLED (flags, THR_SUSPENDED);
 
       if (priority != ACE_DEFAULT_THREAD_PRIORITY)
-        // If we need to set the priority, then we need to start the
-        // thread in a suspended mode.
-        ACE_SET_BITS (flags, THR_SUSPENDED);
+        {
+          // If we need to set the priority, then we need to start the
+          // thread in a suspended mode.
+          ACE_SET_BITS (flags, THR_SUSPENDED);
+        }
 
       *thr_handle = (void *) ACE_BEGINTHREADEX (0,
                                                 static_cast <u_int> (stacksize),
@@ -4515,7 +4538,7 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
       ACE_NOTSUP_RETURN (-1);
     }
 
-  int retval = 0;
+  int retval {};
   ACE_hthread_t current;
   ACE_OS::thr_self (current);
 
@@ -4525,7 +4548,7 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
     }
   else
     {
-      Semaphore join_sema = 0;
+      Semaphore join_sema {};
       std::map<ACE_hthread_t, ACE_sema_t>::iterator it = integrity_join_semas.end();
       {
         LockGuard guard (integrity_task_args_lock);
@@ -4626,7 +4649,7 @@ ACE_OS::thr_get_affinity (ACE_hthread_t thr_id,
   return 0;
 #elif defined (ACE_HAS_TASKCPUAFFINITYSET)
   ACE_UNUSED_ARG (cpu_set_size);
-  int result = 0;
+  int result {};
   if (ACE_ADAPT_RETVAL (::taskCpuAffinitySet (thr_id, *cpu_mask), result) == -1)
     {
       return -1;
@@ -4676,7 +4699,7 @@ ACE_OS::thr_set_affinity (ACE_hthread_t thr_id,
   return 0;
 #elif defined (ACE_HAS_TASKCPUAFFINITYSET)
   ACE_UNUSED_ARG (cpu_set_size);
-  int result = 0;
+  int result {};
   if (ACE_ADAPT_RETVAL (::taskCpuAffinitySet (thr_id, *cpu_mask), result) == -1)
     {
       return -1;
@@ -4722,9 +4745,7 @@ ACE_OS::thr_keycreate_native (ACE_OS_thread_key_t *key,
 # if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_PTHREADS)
     int result;
-    ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_key_create (key, dest),
-                                         result),
-                       int);
+    return ACE_ADAPT_RETVAL (::pthread_key_create (key, dest), result);
 #   elif defined (ACE_HAS_WTHREADS)
     ACE_UNUSED_ARG (dest);
     *key = ::TlsAlloc ();
@@ -4899,9 +4920,7 @@ ACE_OS::thr_setspecific_native (ACE_OS_thread_key_t key, void *data)
 #   if defined (ACE_HAS_THREADS)
 #     if defined (ACE_HAS_PTHREADS)
       int result;
-      ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (pthread_setspecific (key, data),
-                                           result),
-                         int);
+      return ACE_ADAPT_RETVAL (pthread_setspecific (key, data), result);
 #     elif defined (ACE_HAS_WTHREADS)
       ::TlsSetValue (key, data);
       return 0;
@@ -4924,7 +4943,7 @@ ACE_OS::thr_setspecific (ACE_thread_key_t key, void *data)
   // ACE_OS_TRACE ("ACE_OS::thr_setspecific");
 #if defined (ACE_HAS_THREADS)
 #   if defined (ACE_HAS_TSS_EMULATION)
-    if (ACE_TSS_Emulation::is_key (key) == 0)
+    if (!ACE_TSS_Emulation::is_key (key))
       {
         errno = EINVAL;
         data = 0;
@@ -5104,14 +5123,14 @@ spa (FUNCPTR entry, ...)
 static void
 add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
 {
-  char indouble   = 0;
-  size_t previous = 0;
   size_t length = std::strlen (string);
 
   if (length > 0)
     {
+  char indouble {};
+  size_t previous {};
       // We use <= to make sure that we get the last argument
-      for (size_t i = 0; i <= length; ++i)
+      for (size_t i {}; i <= length; ++i)
         {
           // Is it a double quote that hasn't been escaped?
           if (string[i] == '\"' && (i == 0 || string[i - 1] != '\\'))
@@ -5177,8 +5196,8 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
 int
 spae (FUNCPTR entry, ...)
 {
-  static int const WINDSH_ARGS = 10;
-  static ACE_VX_USR_ARG_T const ACE_MAX_ARGS = 128;
+  static constexpr int WINDSH_ARGS = 10;
+  static constexpr ACE_VX_USR_ARG_T ACE_MAX_ARGS = 128;
   static char* argv[ACE_MAX_ARGS]  = { const_cast<char*> ("ace_main"), 0 };
   va_list pvar;
   ACE_VX_USR_ARG_T argc = 1;
@@ -5189,7 +5208,7 @@ spae (FUNCPTR entry, ...)
   // the unused ones.
   va_start (pvar, entry);
 
-  int i = 0;
+  int i {};
   for (char* str = va_arg (pvar, char*);
        str != 0 && i < WINDSH_ARGS; str = va_arg (pvar, char*), ++i)
     {
@@ -5231,8 +5250,8 @@ spae (FUNCPTR entry, ...)
 int
 spaef (FUNCPTR entry, ...)
 {
-  static int const WINDSH_ARGS = 10;
-  static ACE_VX_USR_ARG_T const ACE_MAX_ARGS    = 128;
+  static constexpr int WINDSH_ARGS = 10;
+  static constexpr ACE_VX_USR_ARG_T ACE_MAX_ARGS = 128;
   static char* argv[ACE_MAX_ARGS]  = { const_cast<char*> ("ace_main"), 0 };
   va_list pvar;
   ACE_VX_USR_ARG_T argc = 1;
@@ -5243,7 +5262,7 @@ spaef (FUNCPTR entry, ...)
   // the unused ones.
   va_start (pvar, entry);
 
-  int i = 0;
+  int i {};
   for (char* str = va_arg (pvar, char*);
        str != 0 && i < WINDSH_ARGS; str = va_arg (pvar, char*), ++i)
     {
@@ -5284,7 +5303,7 @@ _vx_call_entry(FUNCPTR entry, int argc, char* argv[])
 int
 vx_execae (FUNCPTR entry, char* arg, int prio, int opt, size_t stacksz, ...)
 {
-  static ACE_VX_USR_ARG_T const ACE_MAX_ARGS = 128;
+  static constexpr ACE_VX_USR_ARG_T ACE_MAX_ARGS = 128;
   static char* argv[ACE_MAX_ARGS]  = { const_cast<char*> ("ace_main"), 0 };
   ACE_VX_USR_ARG_T argc = 1;
 

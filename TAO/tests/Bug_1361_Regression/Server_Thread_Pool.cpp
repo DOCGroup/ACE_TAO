@@ -2,8 +2,6 @@
 #include "TestC.h"
 #include "ace/OS_NS_unistd.h"
 
-time_t last_success;
-
 int
 Thread_Pool::close (u_long)
 {
@@ -24,7 +22,7 @@ Thread_Pool::Thread_Pool (CORBA::ORB_ptr orb,
     {
       ACE_ERROR ((LM_ERROR,
                   "%p\n",
-                  "activate failed\n"));
+                  ACE_TEXT ("activate failed\n")));
     }
 }
 
@@ -33,13 +31,14 @@ Thread_Pool::shutdown ()
 {
   thr_mgr_->cancel_grp (grp_id_);
 
-  int const n_threads = nt_.value ();
-  for (int i = 0; i < n_threads; ++i)
+  int const n_threads = this->nt_.load ();
+  for (int i {}; i < n_threads; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) eof, sending block for thread=%d\n",
                   i + 1));
       ACE_Message_Block *mb1 {};
+      // put() transfers ownership of the shutdown message block to the queue.
       ACE_NEW_RETURN (mb1,
                       ACE_Message_Block (reinterpret_cast<char *> (Test::Echo::_nil ())),
                       -1);
@@ -49,7 +48,7 @@ Thread_Pool::shutdown ()
         {
           ACE_ERROR ((LM_ERROR,
                       "(%t) %p\n",
-                      "put"));
+                      ACE_TEXT ("put")));
         }
 
       // this sleep helps to shutdown correctly -> was an error!
@@ -63,10 +62,12 @@ Thread_Pool::shutdown ()
 int
 Thread_Pool::put (Test::Echo_ptr echoptr)
 {
-  char * charData = reinterpret_cast<char *> (Test::Echo::_duplicate (echoptr));
+  // The message block stores the duplicated object reference until a worker
+  // wraps it in a Test::Echo_var after dequeueing it.
+  char *char_data = reinterpret_cast<char *> (Test::Echo::_duplicate (echoptr));
 
   ACE_Message_Block *mb {};
-  ACE_NEW_RETURN(mb, ACE_Message_Block(charData), -1);
+  ACE_NEW_RETURN (mb, ACE_Message_Block (char_data), -1);
   return this->put (mb);
 }
 
@@ -85,7 +86,7 @@ Thread_Pool::svc ()
   // Note that the <ACE_Task::svc_run> method automatically adds us to
   // the Thread_Manager when the thread begins.
 
-  int count = 1;
+  int count {1};
 
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.
@@ -122,6 +123,7 @@ Thread_Pool::svc ()
 
       Test::Echo_var const echo = reinterpret_cast<Test::Echo_ptr> (mb->base ());
 
+      // echo now owns the duplicate stored in this message block.
       mb->release ();
 
       if (CORBA::is_nil (echo.in ()))
@@ -167,8 +169,7 @@ Thread_Pool::svc ()
         }
     }
 
-  --nt_;
-  if (nt_ == 0)
+  if (--this->nt_ == 0)
     {
       orb_->shutdown (false);
     }

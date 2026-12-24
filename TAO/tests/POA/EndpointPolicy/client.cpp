@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
-int bad_ior = 0;
+bool bad_ior = false;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -18,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'b':
-        bad_ior = 1;
+        bad_ior = true;
         break;
 
       case '?':

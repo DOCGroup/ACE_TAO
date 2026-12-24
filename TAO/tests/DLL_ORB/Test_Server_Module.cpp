@@ -5,13 +5,11 @@
 #include "ace/Service_Config.h"
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include <memory>
 
-
-const ACE_TCHAR *ior_file = ACE_TEXT("test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
@@ -73,10 +71,8 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
       new_argv[0] = CORBA::string_dup ("dummy");
 
       // Copy the remaining arguments into the new argument vector.
-      for (int i = new_argc - argc, j = 0;
-           j < argc;
-           ++i, ++j)
-        new_argv[i] = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(argv[j]));
+      for (int i = 1; i < new_argc; ++i)
+        new_argv[i] = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (argv[i - 1]));
 
       // Initialize the ORB.
       this->orb_ = CORBA::ORB_init (new_argc,
@@ -105,7 +101,8 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
       this->poa_manager_->activate ();
 
       ACE_Argv_Type_Converter converter (new_argc, new_argv.get_buffer ());
-      if (::parse_args (new_argc, converter.get_TCHAR_argv ()) != 0)
+      ACE_TString ior_file {ACE_TEXT ("test.ior")};
+      if (::parse_args (new_argc, converter.get_TCHAR_argv (), ior_file) != 0)
       {
         return -1;
       }
@@ -121,13 +118,16 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
                   ior.in ()));
 
       // Write IOR to a file.
-      {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
-        if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s> for writing " "IOR: %s", ior.in ()), 1);
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      }
+      std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+        ACE_OS::fopen (ior_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+      if (!output_file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open output file <%s> for writing IOR\n"),
+                             ior_file.c_str ()),
+                            1);
+        }
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 
       this->servant_.orb (this->orb_.in ());
     }

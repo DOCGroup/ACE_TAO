@@ -1,12 +1,12 @@
 #include "test_i.h"
-#include <memory>
 #include "common.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/High_Res_Timer.h"
+#include <memory>
 
-void parse_args (int argc, ACE_TCHAR *argv[]);
-void write_ior_to_file (char const *ior);
+void parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file);
+void write_ior_to_file (ACE_TCHAR const *ior_output_file, char const *ior);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -20,18 +20,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   (void) ACE_High_Res_Timer::global_scale_factor ();
 
   try
-  {
-    CORBA::ORB_var const orb = initialize_orb_and_poa (argc, argv);
+    {
+      CORBA::ORB_var const orb = initialize_orb_and_poa (argc, argv);
+      ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
-    parse_args (argc, argv);
+      parse_args (argc, argv, ior_output_file);
 
-    test_i servant (orb.in ());
-    CORBA::String_var const ior = servant.create_and_activate_server ();
+      test_i servant (orb.in ());
+      CORBA::String_var const ior = servant.create_and_activate_server ();
 
-    write_ior_to_file (ior.in ());
+      write_ior_to_file (ior_output_file, ior.in ());
 
-    orb->run ();
-  }
+      orb->run ();
+    }
   catch (...)
     {
       report_exception ();
@@ -40,19 +41,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-namespace
-{
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
-}
-
 void
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-  {
     switch (c)
       {
       case 'o':
@@ -63,18 +58,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
       default:
         throw "Usage: server [-o iorfile]\n";
       }
-  }
 }
 
-void write_ior_to_file (char const *ior)
+void write_ior_to_file (ACE_TCHAR const *ior_output_file, char const *ior)
 {
   if (ior_output_file == nullptr)
   {
     return;
   }
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-    ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
   if (!output_file)
   {
     throw "Cannot open output file to write the IOR";

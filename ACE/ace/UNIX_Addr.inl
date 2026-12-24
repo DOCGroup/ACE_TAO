@@ -1,4 +1,3 @@
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 #if !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
@@ -26,7 +25,7 @@ ACE_UNIX_Addr::set (wchar_t const rendezvous_point[])
 ACE_INLINE bool
 ACE_UNIX_Addr::operator == (ACE_UNIX_Addr const &sap) const
 {
-  size_t i = 0;
+  size_t i {};
 #if defined (ACE_LINUX)
   if (!*this->unix_addr_.sun_path && !*sap.unix_addr_.sun_path)
     {

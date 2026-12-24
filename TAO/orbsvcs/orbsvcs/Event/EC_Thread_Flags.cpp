@@ -7,6 +7,8 @@
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Sched_Params.h"
 
+#include <string>
+#include <iterator>
 
 #define TETFSF(flag)  { #flag, flag }
 TAO_EC_Thread_Flags::Supported_Flag TAO_EC_Thread_Flags::supported_flags_[] = {
@@ -33,8 +35,6 @@ TAO_EC_Thread_Flags::Supported_Flag TAO_EC_Thread_Flags::supported_flags_[] = {
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Thread_Flags::~TAO_EC_Thread_Flags () = default;
-
 void
 TAO_EC_Thread_Flags::parse_symbols (char const *syms)
 {
@@ -56,14 +56,12 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
       return;
     }
 
-  static size_t num_flags = sizeof(supported_flags_)/sizeof(Supported_Flag);
-  char* s = ACE_OS::strdup (syms); // need a mutable string
-  if (s == nullptr)
-    return;
+  constexpr size_t num_flags = std::size (supported_flags_);
+  std::string s (syms);
 
   char const * const SEPARATORS = " |"; // this should probably be at class level
   char* ptr {};
-  char* tok = ACE_OS::strtok_r (s, SEPARATORS, &ptr);
+  char* tok = ACE_OS::strtok_r (s.data (), SEPARATORS, &ptr);
   while (tok != nullptr)
     {
       // This would allow for easy accomodation of flags that
@@ -80,7 +78,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
         }
       else
         {
-          int found {};
+          bool found {};
           for (size_t i {}; !found && i < num_flags; ++i)
             {
               if (ACE_OS::strcasecmp (tok, supported_flags_[i].n) == 0)
@@ -90,7 +88,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
                   // Can't use a switch for this b/c for some
                   // platforms the THR_* constants end up with
                   // the same values, and compiles get upset.
-                  long &sf = supported_flags_[i].v;
+                  long const &sf = supported_flags_[i].v;
                   if (sf == THR_SCHED_FIFO ||
                       sf == THR_SCHED_RR ||
                       sf == THR_SCHED_DEFAULT)
@@ -102,7 +100,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
                     {
                       this->scope_ = supported_flags_[i].v;
                     }
-                  found = 1;
+                  found = true;
                 }
             }
           if (!found)
@@ -116,8 +114,6 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
         }
       tok = ACE_OS::strtok_r (nullptr, SEPARATORS, &ptr);
     }
-
-  ACE_OS::free (s); // clean up after ourselves
 }
 
 long

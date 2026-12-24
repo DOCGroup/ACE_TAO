@@ -6,9 +6,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 ACE_SizeCDR::ACE_SizeCDR (ACE_CDR::Octet major_version,
                           ACE_CDR::Octet minor_version)
-    : good_bit_ (true),
-      size_ (0),
-      major_version_ (major_version),
+    : major_version_ (major_version),
       minor_version_ (minor_version)
 {
 }
@@ -452,7 +450,7 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_octet x)
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_string x)
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (x.val_ != nullptr)
     {
@@ -466,7 +464,7 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_string x)
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_wstring x)
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (x.val_ != nullptr)
     {

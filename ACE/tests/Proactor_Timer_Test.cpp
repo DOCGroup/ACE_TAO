@@ -89,14 +89,14 @@ Time_Handler::handle_time_out (ACE_Time_Value const &, void const *arg)
   if (current_counter != counter)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Expected timer %d, not %d\n"),
+                  ACE_TEXT ("Expected timer %B, not %B\n"),
                   counter,
                   current_counter));
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("[%@] Timer id %d with counter #%d|%d expired.\n"),
-              this,
+              ACE_TEXT ("[%@] Timer id %Ld with counter #%B|%B expired.\n"),
+              static_cast<void *> (this),
               this->timer_id (),
               counter,
               current_counter));
@@ -152,7 +152,7 @@ Repeat_Timer_Handler::handle_time_out (ACE_Time_Value const &, void const *)
   if (this->expirations_ == 2)
     {
       ACE_OS::sleep (this->repeat_secs_ + 1);
-      int const canceled = this->proactor ()->cancel_timer (*this);
+      const int canceled = this->proactor ()->cancel_timer (*this);
       if (canceled != 1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -179,9 +179,9 @@ test_registering_all_handlers ()
   Time_Handler rt[ACE_MAX_TIMERS];
   long t_id[ACE_MAX_TIMERS];
   size_t which[ACE_MAX_TIMERS];
-  long secs = 0;
-  size_t i = 0;
-  for ( ; i < ACE_MAX_TIMERS; i++, secs++)
+  long secs {};
+  size_t i {};
+  for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
       t_id[i] =
@@ -212,9 +212,9 @@ test_registering_one_handler ()
 
   done = 0;
   counter = 0;
-  long secs = 0;
-  size_t i = 0;
-  for ( ; i < ACE_MAX_TIMERS; i++, secs++)
+  long secs {};
+  size_t i {};
+  for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
       t_id[i] =
@@ -245,9 +245,9 @@ test_canceling_odd_timers ()
   done = 0;
   counter = 1;
   odd = 1;
-  size_t i = 0;
-  long secs = 0;
-  for ( ; i < ACE_MAX_TIMERS; i++, secs++)
+  size_t i {};
+  long secs {};
+  for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
       t_id[i] = ACE_Proactor::instance ()->schedule_timer
@@ -260,14 +260,16 @@ test_canceling_odd_timers ()
     }
 
   for (i = 0; i < ACE_MAX_TIMERS; ++i)
-    // Cancel handlers with odd numbered timer ids.
-    if (ACE_ODD (rt[i].timer_id ()))
-      {
-        if (ACE_Proactor::instance ()->cancel_timer (rt[i].timer_id ()) == -1)
-          {
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_timer")));
-          }
-      }
+    {
+      // Cancel handlers with odd numbered timer ids.
+      if (ACE_ODD (rt[i].timer_id ()))
+        {
+          if (ACE_Proactor::instance ()->cancel_timer (rt[i].timer_id ()) == -1)
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cancel_timer")));
+            }
+        }
+    }
 
   while (!done)
     {
@@ -280,7 +282,7 @@ test_cancel_repeat_timer ()
 {
   Repeat_Timer_Handler *handler = new Repeat_Timer_Handler;
   ACE_Time_Value const timeout (Repeat_Timer_Handler::REPEAT_INTERVAL);
-  long const t_id = ACE_Proactor::instance ()->schedule_repeating_timer (*handler, nullptr, timeout);
+  const long t_id = ACE_Proactor::instance ()->schedule_repeating_timer (*handler, nullptr, timeout);
   if (t_id == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -322,10 +324,11 @@ run_main (int argc, ACE_TCHAR *[])
       //
       using Timer_Queue = ACE_Timer_Heap_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX, ACE_FPointer_Time_Policy>;
 
-      std::unique_ptr<Timer_Queue> tq(new Timer_Queue);
+      std::unique_ptr<Timer_Queue> tq = std::make_unique<Timer_Queue> ();
       // ... notice how the policy is in the derived timer queue type.
       // The abstract timer queue does not have a time policy ...
-      tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);
+      ACE_FPointer_Time_Policy const time_policy (&ACE_High_Res_Timer::gettimeofday_hr);
+      tq->set_time_policy (time_policy);
       // ... and then the timer queue is replaced.  Strangely, the
       // Proactor does *not* copy the timers, it just deletes the
       // existing timer queue ....

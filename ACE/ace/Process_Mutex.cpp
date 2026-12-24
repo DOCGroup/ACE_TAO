@@ -2,7 +2,6 @@
 #include "ace/Log_Category.h"
 #include "ace/ACE.h"
 #include "ace/Guard_T.h"
-#include "ace/Process_Mutex.h"
 #include "ace/Malloc_T.h"
 
 #if !defined (__ACE_INLINE__)
@@ -56,7 +55,7 @@ ACE_Process_Mutex::ACE_Process_Mutex (char const *name, void *arg, mode_t mode)
   : lock_ (USYNC_PROCESS,
            name ?
              ACE_TEXT_CHAR_TO_TCHAR (name) : this->unique_name (),
-           (ACE_mutexattr_t *) arg,
+           static_cast<ACE_mutexattr_t *> (arg),
            mode)
 #endif /* _ACE_USE_SV_SEM */
 {
@@ -81,7 +80,7 @@ ACE_Process_Mutex::ACE_Process_Mutex (wchar_t const *name,
   : lock_ (USYNC_PROCESS,
            name ?
              ACE_TEXT_WCHAR_TO_TCHAR (name) : this->unique_name (),
-           (ACE_mutexattr_t *) arg,
+           static_cast<ACE_mutexattr_t *> (arg),
            mode)
 #endif /* _ACE_USE_SV_SEM */
 {

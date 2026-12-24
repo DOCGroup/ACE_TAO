@@ -32,7 +32,7 @@ ACE_RAPI_Session::session_id () const
 
 /// Set the RAPI session id.
 ACE_INLINE void
-ACE_RAPI_Session::session_id (const int session_id)
+ACE_RAPI_Session::session_id (int session_id)
 {
   this->session_id_ = session_id;
 }
@@ -62,7 +62,7 @@ ACE_RAPI_Session::flags () const
 
 /// Set the End Point Type (Sender/Receiver/Both).
 ACE_INLINE void
-ACE_RAPI_Session::flags (const ACE_End_Point_Type flags)
+ACE_RAPI_Session::flags (ACE_End_Point_Type flags)
 {
   this->flags_ = flags;
 }
@@ -90,7 +90,7 @@ ACE_RAPI_Session::source_port () const
 
 /// Set the source port for this RAPI session.
 ACE_INLINE void
-ACE_RAPI_Session::source_port (const u_short &source_port)
+ACE_RAPI_Session::source_port (u_short source_port)
 {
   this->source_port_ = source_port;
 }
@@ -98,18 +98,21 @@ ACE_RAPI_Session::source_port (const u_short &source_port)
 ACE_INLINE ACE_INET_Addr *
 ACE_RAPI_Session::source_addr () const
 {
-  return this->src_addr_;
+  return this->src_addr_.get ();
 }
 
 ACE_INLINE void
 ACE_RAPI_Session::source_addr (ACE_INET_Addr *source_addr)
 {
-  this->src_addr_ = source_addr;
+  if (source_addr != this->src_addr_.get ())
+    {
+      this->src_addr_.reset (source_addr);
+    }
 }
 
 /// RAPI version. Returned value = 100 * major-version + minor-version.
 ACE_INLINE int
-ACE_RAPI_Session::version ()
+ACE_RAPI_Session::version () const
 {
   return 0;
 }
@@ -146,7 +149,7 @@ ACE_GQoS_Session::session_id () const
 
 /// Set the GQoS session id.
 ACE_INLINE void
-ACE_GQoS_Session::session_id (const int session_id)
+ACE_GQoS_Session::session_id (int session_id)
 {
   this->session_id_ = session_id;
 }
@@ -169,7 +172,7 @@ ACE_GQoS_Session::flags () const
 
 /// Set the End Point Type (Sender/Receiver/Both).
 ACE_INLINE void
-ACE_GQoS_Session::flags (const ACE_End_Point_Type flags)
+ACE_GQoS_Session::flags (ACE_End_Point_Type flags)
 {
   this->flags_ = flags;
 }
@@ -197,7 +200,7 @@ ACE_GQoS_Session::source_port () const
 
 /// Set the source port for this RAPI session.
 ACE_INLINE void
-ACE_GQoS_Session::source_port (const u_short &source_port)
+ACE_GQoS_Session::source_port (u_short source_port)
 {
   this->source_port_ = source_port;
 }
@@ -205,18 +208,21 @@ ACE_GQoS_Session::source_port (const u_short &source_port)
 ACE_INLINE ACE_INET_Addr *
 ACE_GQoS_Session::source_addr () const
 {
-  return this->src_addr_;
+  return this->src_addr_.get ();
 }
 
 ACE_INLINE void
 ACE_GQoS_Session::source_addr (ACE_INET_Addr *source_addr)
 {
-  this->src_addr_ = source_addr;
+  if (source_addr != this->src_addr_.get ())
+    {
+      this->src_addr_.reset (source_addr);
+    }
 }
 
 /// GQoS version.
 ACE_INLINE int
-ACE_GQoS_Session::version ()
+ACE_GQoS_Session::version () const
 {
   return 0;
 }

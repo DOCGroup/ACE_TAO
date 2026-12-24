@@ -1,11 +1,11 @@
 #include "ace/Get_Opt.h"
-#include <cstring>
 #include "ace/Task.h"
 #include "tao/ORB_Core.h"
 #include "testS.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
+#include <cstring>
 #include <memory>
 
 class test_i :
@@ -61,22 +61,23 @@ test_i::_default_POA ()
   return PortableServer::POA::_duplicate (this->poa_.in ());
 }
 
-static CORBA::ULong stacksize {};
-static CORBA::ULong static_threads = 2;
-static CORBA::ULong dynamic_threads {};
-static CORBA::Boolean allow_request_buffering {};
-static CORBA::ULong max_buffered_requests {};
-static CORBA::ULong max_request_buffer_size {};
-static CORBA::Boolean allow_borrowing {};
-
-static ACE_TCHAR const *ior = ACE_TEXT("ior");
-static int debug = 1;
-
-static ACE_TCHAR const *bands_file = ACE_TEXT ("bands");
-static ACE_TCHAR const *lanes_file = ACE_TEXT ("lanes");
+struct Server_Options
+{
+  CORBA::ULong stacksize {};
+  CORBA::ULong static_threads { 2 };
+  CORBA::ULong dynamic_threads {};
+  CORBA::Boolean allow_request_buffering {};
+  CORBA::ULong max_buffered_requests {};
+  CORBA::ULong max_request_buffer_size {};
+  CORBA::Boolean allow_borrowing {};
+  ACE_TCHAR const *ior { ACE_TEXT ("ior") };
+  ACE_TCHAR const *bands_file { ACE_TEXT ("bands") };
+  ACE_TCHAR const *lanes_file { ACE_TEXT ("lanes") };
+  int debug { 1 };
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:b:d:l:"));
   int c {};
@@ -85,19 +86,19 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'o':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'b':
-        bands_file = get_opts.opt_arg ();
+        options.bands_file = get_opts.opt_arg ();
         break;
 
       case 'd':
-        debug = ACE_OS::atoi (get_opts.opt_arg ());
+        options.debug = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'l':
-        lanes_file = get_opts.opt_arg ();
+        options.lanes_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -121,28 +122,21 @@ write_iors_to_file (CORBA::Object_ptr object,
                     CORBA::ORB_ptr orb,
                     ACE_TCHAR const *filename)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
-  if (!ior_file)
-    {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
-      throw CORBA::INTERNAL ();
-    }
+  std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  ACE_ASSERT (file != nullptr);
 
   CORBA::String_var const ior = orb->object_to_string (object);
 
-  u_int result = 0;
-  result =
-    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
+  int const result = ACE_OS::fprintf (file.get (), "%s", ior.in ());
 
-  ACE_ASSERT (result == std::strlen (ior.in ()));
+  ACE_ASSERT (result >= 0 && static_cast<size_t> (result) == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 }
 
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -150,13 +144,16 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
+private:
+  CORBA::ORB_var const orb_;
+  Server_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb,
+            Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -181,10 +178,10 @@ Task::svc ()
 
       int result =
         get_priority_bands ("server",
-                            bands_file,
+                            this->options_.bands_file,
                             rt_orb.in (),
                             policies,
-                            debug);
+                            this->options_.debug);
       if (result != 0)
       {
         return result;
@@ -192,17 +189,17 @@ Task::svc ()
 
       result =
         get_priority_lanes ("server",
-                            lanes_file,
+                            this->options_.lanes_file,
                             rt_orb.in (),
-                            stacksize,
-                            static_threads,
-                            dynamic_threads,
-                            allow_request_buffering,
-                            max_buffered_requests,
-                            max_request_buffer_size,
-                            allow_borrowing,
+                            this->options_.stacksize,
+                            this->options_.static_threads,
+                            this->options_.dynamic_threads,
+                            this->options_.allow_request_buffering,
+                            this->options_.max_buffered_requests,
+                            this->options_.max_request_buffer_size,
+                            this->options_.allow_borrowing,
                             policies,
-                            debug);
+                            this->options_.debug);
       if (result != 0)
       {
         return result;
@@ -243,9 +240,7 @@ Task::svc ()
 
       test_var const test = test::_narrow (object_act.in ());
 
-      write_iors_to_file (test.in (),
-                          this->orb_.in (),
-                          ior);
+      write_iors_to_file (test.in (), this->orb_.in (), this->options_.ior);
 
       poa_manager->activate ();
 
@@ -267,12 +262,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      Server_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int result =
-        parse_args (argc, argv);
-      if (result != 0)
-        return result;
+      int const parse_args_result = parse_args (argc, argv, options);
+      if (parse_args_result != 0)
+      {
+        return parse_args_result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
@@ -285,16 +282,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in ());
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      result =
-        task.activate (flags);
-      if (result == -1)
+      int const activate_result = task.activate (flags);
+      if (activate_result == -1)
         {
           if (errno == EPERM)
             {
@@ -306,14 +301,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.
-      result =
-        thread_manager.wait ();
-      ACE_ASSERT (result != -1);
+      int const wait_result = thread_manager.wait ();
+      ACE_TEST_ASSERT (wait_result != -1);
     }
   catch (CORBA::Exception const &ex)
     {

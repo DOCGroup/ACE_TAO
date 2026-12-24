@@ -88,53 +88,69 @@
 /// @{
 /// SNMP-related types from RFC 1442 (SMI).
 
-typedef unsigned char    SmiBYTE,        *SmiLPBYTE;
+using SmiBYTE = unsigned char;
+using SmiLPBYTE = SmiBYTE *;
 
 /// Integer type.
-typedef long             SmiINT,         *SmiLPINT;
+using SmiINT = long;
+using SmiLPINT = SmiINT *;
 
 /// 32-bit integer type.
-typedef SmiINT           SmiINT32,       *SmiLPINT32;
+using SmiINT32 = SmiINT;
+using SmiLPINT32 = SmiINT32 *;
 
 /// Unsigned 32-bit integer type.
-typedef unsigned long    SmiUINT32,      *SmiLPUINT32;
+using SmiUINT32 = unsigned long;
+using SmiLPUINT32 = SmiUINT32 *;
 
 /// Octet string type.
-typedef struct {
+struct SmiOCTETS {
      SmiUINT32 len;
-     SmiLPBYTE ptr;}     SmiOCTETS,      *SmiLPOCTETS;
+     SmiLPBYTE ptr;
+};
+using SmiLPOCTETS = SmiOCTETS *;
 
 /// Bit string type.
-typedef SmiOCTETS        SmiBITS,        *SmiLPBITS;
+using SmiBITS = SmiOCTETS;
+using SmiLPBITS = SmiBITS *;
 
 /// SMI object identifier type.
-typedef struct {
+struct SmiOID {
      SmiUINT32   len;
-     SmiLPUINT32 ptr;}   SmiOID,         *SmiLPOID;
+     SmiLPUINT32 ptr;
+};
+using SmiLPOID = SmiOID *;
 
 /// IP address type.
-typedef SmiOCTETS        SmiIPADDR,      *SmiLPIPADDR;
+using SmiIPADDR = SmiOCTETS;
+using SmiLPIPADDR = SmiIPADDR *;
 
 /// 32-bit counter type.
-typedef SmiUINT32        SmiCNTR32,      *SmiLPCNTR32;
+using SmiCNTR32 = SmiUINT32;
+using SmiLPCNTR32 = SmiCNTR32 *;
 
 /// Gauge type.
-typedef SmiUINT32        SmiGAUGE32,     *SmiLPGAUGE32;
+using SmiGAUGE32 = SmiUINT32;
+using SmiLPGAUGE32 = SmiGAUGE32 *;
 
 /// TimeTicks type.
-typedef SmiUINT32        SmiTIMETICKS,   *SmiLPTIMETICKS;
+using SmiTIMETICKS = SmiUINT32;
+using SmiLPTIMETICKS = SmiTIMETICKS *;
 
 /// Opaque type.
-typedef SmiOCTETS        SmiOPAQUE,      *SmiLPOPAQUE;
+using SmiOPAQUE = SmiOCTETS;
+using SmiLPOPAQUE = SmiOPAQUE *;
 
 /// NSAP address type.
-typedef SmiOCTETS        SmiNSAPADDR,    *SmiLPNSAPADDR;
+using SmiNSAPADDR = SmiOCTETS;
+using SmiLPNSAPADDR = SmiNSAPADDR *;
 
 /// 64-bit counter type.
-typedef struct {
+struct SmiCNTR64 {
         SmiUINT32 hipart;
         SmiUINT32 lopart;
-} SmiCNTR64,    *SmiLPCNTR64;
+};
+using SmiLPCNTR64 = SmiCNTR64 *;
 /// @}
 
 #endif // SMIDEF_

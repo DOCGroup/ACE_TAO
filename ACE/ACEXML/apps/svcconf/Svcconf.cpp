@@ -43,10 +43,7 @@ ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
       ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: No filename specified\n"), -1);
     }
 
-  ACEXML_FileCharStream *fstm = 0;
-  ACE_NEW_RETURN (fstm,
-                  ACEXML_FileCharStream (),
-                  1);
+  std::unique_ptr<ACEXML_FileCharStream> fstm = std::make_unique<ACEXML_FileCharStream> ();
 
   if (fstm->open (file) != 0)
     {
@@ -56,7 +53,7 @@ ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
                         -1);
     }
 
-  this->input_stream_.setCharStream (fstm);
+  this->input_stream_.setCharStream (fstm.release ());
 
   try
     {
@@ -78,15 +75,14 @@ ACEXML_Svcconf_Parser::parse_string (ACE_TCHAR const str[])
       ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Can't parse a null string\n"), -1);
     }
 
-  ACEXML_StrCharStream *stm = 0;
-  ACE_NEW_RETURN (stm, ACEXML_StrCharStream, -1);
+  std::unique_ptr<ACEXML_StrCharStream> stm = std::make_unique<ACEXML_StrCharStream> ();
   if (stm->open (str, ACE_TEXT ("Svcconf")) < 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Unable to create "
                          "input stream.\n"), -1);
     }
 
-  this->input_stream_.setCharStream (stm);
+  this->input_stream_.setCharStream (stm.release ());
   try
     {
       this->parser_.parse (std::addressof (this->input_stream_));

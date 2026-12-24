@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Factory.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Acceptor.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Connector.h"
@@ -10,6 +9,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
+
 #if defined (ACE_WIN32)
 # include <conio.h>
 #elif defined (ACE_HAS_TERMIOS)
@@ -112,7 +113,7 @@ namespace TAO
 {
   namespace SSLIOP
   {
-    static const long ACCEPT_TIMEOUT = 10;  // Default accept timeout
+    constexpr long ACCEPT_TIMEOUT = 10;  // Default accept timeout
                                             // in seconds.
   }
 }
@@ -125,6 +126,11 @@ ACE_CString const key_env("env:");
 int
 TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *the_passwd)
 {
+  if (buf == nullptr || size <= 0)
+    {
+      return 0;
+    }
+
   char const *passwd_str = reinterpret_cast<char const *>(the_passwd);
   int len {};
   if (the_passwd != nullptr)
@@ -172,11 +178,11 @@ TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *t
           else
             {
               ACE_Read_Buffer reader (file, true);
-              char* string = reader.read ();
+              ACE_Read_Buffer_Unique_Ptr const string (
+                reader.read (), {reader.alloc ()});
               if (string != nullptr)
                 {
-                  pem_passwd_ = string;
-                  reader.alloc ()->free (string);
+                  pem_passwd_ = string.get ();
                 }
               else
                 {
@@ -189,7 +195,6 @@ TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *t
                     }
                   pem_passwd_ = "";
                 }
-              ACE_OS::fclose (file);
             }
         }
       else if (pem_passwd_.find (key_env) == 0)
@@ -234,23 +239,19 @@ TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *t
                                                 (void *) passwd_str);
     }
 
-  ACE_OS::strncpy (buf, pem_passwd_.c_str(), len);
-  buf[len] = 0;
+  ACE_OS::strsncpy (buf, pem_passwd_.c_str (), len + 1);
   return len;
 }
 
 TAO::SSLIOP::Protocol_Factory::Protocol_Factory ()
   :  TAO_Protocol_Factory (IOP::TAG_INTERNET_IOP),
      qop_ (::Security::SecQOPIntegrityAndConfidentiality),
-     timeout_ (TAO::SSLIOP::ACCEPT_TIMEOUT),
-     check_host_ (false)
+     timeout_ (TAO::SSLIOP::ACCEPT_TIMEOUT)
 {
 }
 
-TAO::SSLIOP::Protocol_Factory::~Protocol_Factory () = default;
-
 int
-TAO::SSLIOP::Protocol_Factory::match_prefix (const ACE_CString &prefix)
+TAO::SSLIOP::Protocol_Factory::match_prefix (std::string const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix[0]) == 0)

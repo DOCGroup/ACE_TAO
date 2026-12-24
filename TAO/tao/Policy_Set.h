@@ -16,6 +16,8 @@
 
 #include "tao/PolicyC.h"
 
+#include <array>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -40,14 +42,14 @@ public:
    * scope is used to determinate whether or not a given policy can
    * be set for the given Policy Manager Implementation.
    */
-  TAO_Policy_Set (TAO_Policy_Scope scope);
+  explicit TAO_Policy_Set (TAO_Policy_Scope scope);
 
   TAO_Policy_Set (TAO_Policy_Set const &rhs);
   ~TAO_Policy_Set ();
 
   /// Copy the state from @a source, it uses the copy() operator to
   /// obtain independent copies of all the policies.
-  void copy_from (TAO_Policy_Set* source);
+  void copy_from (TAO_Policy_Set const *source);
 
   /**
    * Modify the list of policies to include @a policies.
@@ -102,7 +104,7 @@ private:
   CORBA::PolicyList policy_list_;
 
   /// List of caches.
-  CORBA::Policy *cached_policies_[TAO_CACHED_POLICY_MAX_CACHED] {};
+  std::array<CORBA::Policy_ptr, TAO_CACHED_POLICY_MAX_CACHED> cached_policies_ {};
 
   /// Scope associated to the Policy Manager Impl
   TAO_Policy_Scope scope_;

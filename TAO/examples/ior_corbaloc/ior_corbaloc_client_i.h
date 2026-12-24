@@ -9,7 +9,7 @@
 #include "corbalocC.h"
 #include "orbsvcs/CosNamingC.h"
 
-#include "ace/SString.h"
+#include <string>
 
 /// Sends a corbaloc URL request and checks the server's response.
 class IOR_corbaloc_Client_i
@@ -29,8 +29,8 @@ class IOR_corbaloc_Client_i
   int init (int &argc, ACE_TCHAR *argv[]);
 
  private:
-  /// corbaloc url to test
-  ACE_TString corbaloc_url_;
+  /// Corbaloc URL to test.
+  std::basic_string<ACE_TCHAR> corbaloc_url_;
 
   /// Naming context used to resolve the test object.
   CosNaming::NamingContextExt_var naming_context_ {};

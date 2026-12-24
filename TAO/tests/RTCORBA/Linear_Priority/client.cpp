@@ -6,19 +6,24 @@
 #include "tao/Policy_ManagerC.h"
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
+
+#include <cstddef>
 #include <memory>
+#include <new>
+#include <vector>
 
-static int iterations = 5;
-static int shutdown_server = 0;
-static int debug = 1;
-
-static ACE_TCHAR const *ior = ACE_TEXT ("file://ior");
-
-static ACE_TCHAR const *invocation_priorities_file = ACE_TEXT ("invocation_priorities");
-static ACE_TCHAR const *bands_file = ACE_TEXT ("empty_file");
+struct Client_Options
+{
+  int iterations { 5 };
+  bool shutdown_server {};
+  int debug { 1 };
+  ACE_TCHAR const *ior { ACE_TEXT ("file://ior") };
+  ACE_TCHAR const *invocation_priorities_file { ACE_TEXT ("invocation_priorities") };
+  ACE_TCHAR const *bands_file { ACE_TEXT ("empty_file") };
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:d:p:k:i:x"));
   int c {};
@@ -27,27 +32,27 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'd':
-        debug = ACE_OS::atoi (get_opts.opt_arg ());
+        options.debug = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'x':
-        shutdown_server = 1;
+        options.shutdown_server = true;
         break;
 
       case 'p':
-        invocation_priorities_file = get_opts.opt_arg ();
+        options.invocation_priorities_file = get_opts.opt_arg ();
         break;
 
       case 'b':
-        bands_file = get_opts.opt_arg ();
+        options.bands_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -74,7 +79,8 @@ public:
   Worker_Thread (ACE_Thread_Manager &thread_manager,
                  test_ptr test,
                  RTCORBA::Current_ptr current,
-                 CORBA::Short priority);
+                 CORBA::Short priority,
+                 int iterations);
   Worker_Thread (Worker_Thread const &) = delete;
   Worker_Thread (Worker_Thread &&) = delete;
   Worker_Thread &operator= (Worker_Thread const &) = delete;
@@ -85,19 +91,22 @@ public:
   void validate_connection ();
 
 private:
-  test_var test_;
-  RTCORBA::Current_var current_;
-  CORBA::Short priority_;
+  test_var const test_;
+  RTCORBA::Current_var const current_;
+  CORBA::Short const priority_;
+  int const iterations_;
 };
 
 Worker_Thread::Worker_Thread (ACE_Thread_Manager &thread_manager,
                               test_ptr test,
                               RTCORBA::Current_ptr current,
-                              CORBA::Short priority)
+                              CORBA::Short priority,
+                              int iterations)
   : ACE_Task_Base (std::addressof (thread_manager)),
     test_ (test::_duplicate (test)),
     current_ (RTCORBA::Current::_duplicate (current)),
-    priority_ (priority)
+    priority_ (priority),
+    iterations_ (iterations)
 {
 }
 
@@ -146,7 +155,7 @@ Worker_Thread::svc ()
 
       this->validate_connection ();
 
-      for (int i = 0; i < iterations; i++)
+      for (int i {}; i < this->iterations_; ++i)
         {
           this->test_->method ();
         }
@@ -161,8 +170,7 @@ Worker_Thread::svc ()
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -170,13 +178,16 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
+private:
+  CORBA::ORB_var const orb_;
+  Client_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb,
+            Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -202,18 +213,17 @@ Task::svc ()
 
       CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
-      object =
-        this->orb_->string_to_object (ior);
+      object = this->orb_->string_to_object (this->options_.ior);
 
       test_var const test = test::_narrow (object.in ());
 
       ULong_Array priorities;
       int result =
         get_values ("client",
-                    invocation_priorities_file,
+                    this->options_.invocation_priorities_file,
                     "invocation priorities",
                     priorities,
-                    debug);
+                    this->options_.debug);
       if (result != 0)
       {
         return result;
@@ -221,12 +231,7 @@ Task::svc ()
 
       CORBA::PolicyList policies;
 
-      result =
-        get_priority_bands ("client",
-                            bands_file,
-                            rt_orb.in (),
-                            policies,
-                            debug);
+      result = get_priority_bands ("client", this->options_.bands_file, rt_orb.in (), policies, this->options_.debug);
       if (result != 0)
       {
         return result;
@@ -235,51 +240,38 @@ Task::svc ()
       policy_manager->set_policy_overrides (policies,
                                             CORBA::SET_OVERRIDE);
 
-      u_long i = 0;
-
       // Thread Manager for managing workers.
       ACE_Thread_Manager thread_manager;
 
-      // Workers.
-      Worker_Thread **workers = 0;
+      std::vector<std::unique_ptr<Worker_Thread>> workers;
+      workers.reserve (priorities.size ());
 
-      ACE_NEW_RETURN (workers,
-                      Worker_Thread *[priorities.size ()],
-                      -1);
-
-      for (i = 0;
-           i < priorities.size ();
-           ++i)
+      for (size_t i {}; i < priorities.size (); ++i)
         {
-          ACE_NEW_RETURN (workers[i],
-                          Worker_Thread (thread_manager,
-                                         test.in (),
-                                         current.in (),
-                                         priorities[i]),
-                          -1);
-
-          long flags =
-            THR_NEW_LWP |
-            THR_JOINABLE |
-            this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
-
-          result =
-            workers[i]->activate (flags);
-          if (result != 0)
-            return result;
+          workers.push_back (std::make_unique<Worker_Thread> (
+                               thread_manager,
+                               test.in (),
+                               current.in (),
+                               priorities[i],
+                               this->options_.iterations));
         }
 
-      thread_manager.wait ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
 
-      for (i = 0;
-           i < priorities.size ();
-           ++i)
+      for (std::unique_ptr<Worker_Thread> const &worker : workers)
         {
-          delete workers[i];
+          int const activate_result = worker->activate (flags);
+          if (activate_result != 0)
+            {
+              thread_manager.wait ();
+              return activate_result;
+            }
         }
-      delete[] workers;
 
-      if (shutdown_server)
+      int const wait_result = thread_manager.wait ();
+      ACE_TEST_ASSERT (wait_result != -1);
+      ACE_UNUSED_ARG (wait_result);
+      if (this->options_.shutdown_server)
         {
           test->shutdown ();
         }
@@ -287,6 +279,11 @@ Task::svc ()
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Unexpected exception!");
+      return -1;
+    }
+  catch (std::bad_alloc const &)
+    {
+      ACE_ERROR ((LM_ERROR, "Unable to allocate priority worker storage\n"));
       return -1;
     }
 
@@ -298,12 +295,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int result =
-        parse_args (argc, argv);
-      if (result != 0)
-        return result;
+      int const parse_args_result = parse_args (argc, argv, options);
+      if (parse_args_result != 0)
+      {
+        return parse_args_result;
+      }
 
       // Make sure we can support multiple priorities that are required
       // for this test.
@@ -316,16 +315,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in ());
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      result =
-        task.activate (flags);
-      if (result == -1)
+      int const activate_result = task.activate (flags);
+      if (activate_result == -1)
         {
           if (errno == EPERM)
             {
@@ -337,14 +334,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.
-      result =
-        thread_manager.wait ();
-      ACE_ASSERT (result != -1);
+      int const wait_result = thread_manager.wait ();
+      ACE_TEST_ASSERT (wait_result != -1);
+      ACE_UNUSED_ARG (wait_result);
     }
   catch (CORBA::Exception const &ex)
     {

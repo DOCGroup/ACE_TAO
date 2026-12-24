@@ -61,7 +61,7 @@ ACE_Basic_Stats::dump_results (
   ACE_UINT64 const l_avg = avg / sf;
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%s latency   : %Q[%d]/%Q/%Q[%d] (min/avg/max)\n"),
+              ACE_TEXT ("%s latency   : %Q[%u]/%Q/%Q[%u] (min/avg/max)\n"),
               msg,
               l_min, this->min_at_,
               l_avg,

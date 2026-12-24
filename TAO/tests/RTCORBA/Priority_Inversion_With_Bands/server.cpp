@@ -4,17 +4,21 @@
 #include "ace/Task.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+#include <cstdio>
 #include <memory>
+#include <string>
 
-static ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
-static int ior_count = 1;
-static CORBA::ULong static_threads = 1;
-static CORBA::ULong dynamic_threads {};
-static RTCORBA::Priority low_priority;
-static RTCORBA::Priority high_priority;
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT("ior")};
+  CORBA::ULong static_threads {1};
+  CORBA::ULong dynamic_threads {};
+  RTCORBA::Priority low_priority {};
+  RTCORBA::Priority high_priority {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:d:t:"));
   int c {};
@@ -23,15 +27,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case 's':
-        static_threads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.static_threads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'd':
-        dynamic_threads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.dynamic_threads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -43,9 +47,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\t-d <dynamic_threads> (defaults to %d)\n"
                            "\n",
                            argv [0],
-                           ior_output_file,
-                           static_threads,
-                           dynamic_threads),
+                           options.ior_output_file,
+                           options.static_threads,
+                           options.dynamic_threads),
                           -1);
       }
 
@@ -54,28 +58,24 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-write_ior_to_file (CORBA::ORB_ptr orb,
-                   test_ptr test)
+write_ior_to_file (CORBA::ORB_ptr orb, test_ptr test, Server_Options const &options)
 {
+  static int ior_count {1};
+
   CORBA::String_var const ior = orb->object_to_string (test);
 
-  char filename[BUFSIZ];
-  ACE_OS::sprintf (filename,
-                   "%s_%d",
-                   ACE_TEXT_ALWAYS_CHAR (ior_output_file),
-                   ior_count++);
+  std::string filename (ACE_TEXT_ALWAYS_CHAR (options.ior_output_file));
+  filename += '_';
+  filename += std::to_string (ior_count++);
 
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (std::fopen (filename.c_str (), "w"), std::fclose);
 
-    if (!output_file)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
-      }
+  if (output_file == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename.c_str ()), -1);
+    }
 
-    ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-  }
+  std::fprintf (output_file.get (), "%s", ior.in ());
 
   return 0;
 }
@@ -86,7 +86,8 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
                                  PortableServer::POAManager_ptr poa_manager,
                                  PortableServer::POA_ptr root_poa,
                                  CORBA::ORB_ptr orb,
-                                 RTCORBA::RTORB_ptr rt_orb)
+                                 RTCORBA::RTORB_ptr rt_orb,
+                                 Server_Options const &options)
 {
   // Policies for the firstPOA to be created.
   CORBA::PolicyList policies (3);
@@ -102,9 +103,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
     CORBA::Policy::_duplicate (threadpool_policy);
 
   // Priority Model policy.
-  policies[2] =
-    rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
-                                          0);
+  policies[2] = rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED, RTCORBA::minPriority);
 
   // Create the POA under the RootPOA.
   PortableServer::POA_var poa =
@@ -120,25 +119,19 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
       policies[i]->destroy ();
     }
 
-  test_i *servant =
+  PortableServer::ServantBase_var const safe_servant (
     new test_i (orb,
                 poa.in (),
-                low_priority,
-                high_priority);
+                options.low_priority,
+                options.high_priority));
 
-  PortableServer::ServantBase_var safe_servant (servant);
-  ACE_UNUSED_ARG (safe_servant);
-
-  PortableServer::ObjectId_var id =
-    poa->activate_object (servant);
+  PortableServer::ObjectId_var id = poa->activate_object (safe_servant.in ());
 
   CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
   test_var const test = test::_narrow (object.in ());
 
-  int const result =
-    write_ior_to_file (orb,
-                       test.in ());
+  int const result = write_ior_to_file (orb, test.in (), options);
 
   return result;
 }
@@ -146,8 +139,8 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
+
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -155,12 +148,15 @@ public:
 
   int svc () override;
 
+  Server_Options options_;
   CORBA::ORB_var orb_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb,
+            Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
+    options_ (options),
     orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
@@ -170,8 +166,7 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
@@ -182,16 +177,10 @@ Task::svc ()
 
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
-      object =
-        this->orb_->resolve_initial_references ("RTCurrent");
-
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
-
       RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
-      low_priority = default_thread_priority;
-      high_priority = default_thread_priority + 1;
+      this->options_.low_priority = default_thread_priority;
+      this->options_.high_priority = default_thread_priority + 1;
 
       poa_manager->activate ();
 
@@ -202,9 +191,9 @@ Task::svc ()
 
       RTCORBA::ThreadpoolId const threadpool_id_1 =
         rt_orb->create_threadpool (stacksize,
-                                   static_threads,
-                                   dynamic_threads,
-                                   low_priority,
+                                   this->options_.static_threads,
+                                   this->options_.dynamic_threads,
+                                   this->options_.low_priority,
                                    allow_request_buffering,
                                    max_buffered_requests,
                                    max_request_buffer_size);
@@ -215,13 +204,13 @@ Task::svc ()
       RTCORBA::ThreadpoolLanes lanes (2);
       lanes.length (2);
 
-      lanes[0].lane_priority = low_priority;
-      lanes[0].static_threads = static_threads;
-      lanes[0].dynamic_threads = dynamic_threads;
+      lanes[0].lane_priority = this->options_.low_priority;
+      lanes[0].static_threads = this->options_.static_threads;
+      lanes[0].dynamic_threads = this->options_.dynamic_threads;
 
-      lanes[1].lane_priority = high_priority;
-      lanes[1].static_threads = static_threads;
-      lanes[1].dynamic_threads = dynamic_threads;
+      lanes[1].lane_priority = this->options_.high_priority;
+      lanes[1].static_threads = this->options_.static_threads;
+      lanes[1].dynamic_threads = this->options_.dynamic_threads;
 
       RTCORBA::ThreadpoolId const threadpool_id_2 =
         rt_orb->create_threadpool_with_lanes (stacksize,
@@ -239,7 +228,8 @@ Task::svc ()
                                          poa_manager.in (),
                                          root_poa.in (),
                                          this->orb_.in (),
-                                         rt_orb.in ());
+                                         rt_orb.in (),
+                                         this->options_);
       if (result != 0)
       {
         return result;
@@ -251,7 +241,8 @@ Task::svc ()
                                          poa_manager.in (),
                                          root_poa.in (),
                                          this->orb_.in (),
-                                         rt_orb.in ());
+                                         rt_orb.in (),
+                                         this->options_);
       if (result != 0)
       {
         return result;
@@ -279,8 +270,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc,
                          argv);
 
-      int result =
-        parse_args (argc, argv);
+      Server_Options options;
+      int result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -297,8 +288,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in ());
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
@@ -311,15 +301,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (false);
+            }
         }
 
       // Wait for task to exit.

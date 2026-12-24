@@ -13,16 +13,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-EC_Connect::EC_Connect ()
-  : order_ (0)
-{
-}
 
 void
 EC_Connect::execute_test ()
-{
-  // this->EC_Driver::execute_test ();
-}
+{}
 
 int
 EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
@@ -47,15 +41,15 @@ EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
               ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("consumers")) == 0)
                 {
-                  this->order_ = 0;
+                  this->order_ = Order::consumers;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("suppliers")) == 0)
                 {
-                  this->order_ = 1;
+                  this->order_ = Order::suppliers;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("interleaved")) == 0)
                 {
-                  this->order_ = 2;
+                  this->order_ = Order::interleaved;
                 }
               else
                 {
@@ -96,7 +90,7 @@ EC_Connect::print_args () const
   ACE_DEBUG ((LM_DEBUG,
               "EC_Connect parameters:\n"
               "  order = <%d>\n",
-              this->order_));
+              static_cast<int> (this->order_)));
 }
 
 void
@@ -145,7 +139,7 @@ EC_Connect::allocate_consumer (int i)
 EC_Supplier*
 EC_Connect::allocate_supplier (int i)
 {
-  return new ECC_Supplier (this, this->consumers_ + i);
+  return new ECC_Supplier (this, this->suppliers_ + i);
 }
 
 void
@@ -154,24 +148,22 @@ EC_Connect::connect_clients ()
   this->start_time_ = ACE_OS::gethrtime ();
   switch (this->order_)
     {
-    default:
-    case 0:
+    case Order::consumers:
       this->connect_consumers ();
       this->connect_suppliers ();
       return;
 
-    case 1:
+    case Order::suppliers:
       this->connect_suppliers ();
       this->connect_consumers ();
       return;
 
-    case 2:
+    case Order::interleaved:
       break;
     }
 
-  int max = this->n_consumers_;
-  if (max < this->n_suppliers_)
-    max = this->n_suppliers_;
+  int const max = this->n_consumers_ > this->n_suppliers_
+                    ? this->n_consumers_ : this->n_suppliers_;
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     this->event_channel_->for_consumers ();
@@ -197,24 +189,22 @@ EC_Connect::disconnect_clients ()
 {
   switch (this->order_)
     {
-    default:
-    case 0:
+    case Order::consumers:
       this->disconnect_suppliers ();
       this->disconnect_consumers ();
       return;
 
-    case 1:
+    case Order::suppliers:
       this->disconnect_consumers ();
       this->disconnect_suppliers ();
       return;
 
-    case 2:
+    case Order::interleaved:
       break;
     }
 
-  int max = this->n_consumers_;
-  if (max < this->n_suppliers_)
-    max = this->n_suppliers_;
+  int const max = this->n_consumers_ > this->n_suppliers_
+                    ? this->n_consumers_ : this->n_suppliers_;
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     this->event_channel_->for_consumers ();

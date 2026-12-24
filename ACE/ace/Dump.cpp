@@ -48,8 +48,6 @@ ACE_Dumpable_Ptr::operator= (ACE_Dumpable const *dumper) const
 }
 
 ACE_ODB::ACE_ODB ()
-  // Let the Tuple default constructor initialize object_table_
-  : current_size_ (0)
 {
   ACE_TRACE ("ACE_ODB::ACE_ODB");
 }
@@ -66,7 +64,7 @@ ACE_ODB::instance ()
       ACE_MT (ACE_Thread_Mutex *lock =
         ACE_Managed_Object<ACE_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_DUMP_LOCK);
-        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
+        ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
 
       if (ACE_ODB::instance_ == nullptr)
         {
@@ -81,11 +79,13 @@ void
 ACE_ODB::dump_objects ()
 {
   ACE_TRACE ("ACE_ODB::dump_objects");
-  for (int i = 0; i < this->current_size_; ++i)
+  for (int i {}; i < this->current_size_; ++i)
     {
       if (this->object_table_[i].this_ != nullptr)
-        // Dump the state of the object.
-        this->object_table_[i].dumper_->dump ();
+        {
+          // Dump the state of the object.
+          this->object_table_[i].dumper_->dump ();
+        }
     }
 }
 
@@ -97,7 +97,7 @@ ACE_ODB::register_object (ACE_Dumpable const *dumper)
 {
   ACE_TRACE ("ACE_ODB::register_object");
   int i;
-  int slot = 0;
+  int slot {};
 
   for (i = 0; i < this->current_size_; ++i)
     {
@@ -142,6 +142,6 @@ ACE_ODB::remove_object (void const *this_ptr)
     }
 }
 
-ACE_ODB *ACE_ODB::instance_ = nullptr;
+ACE_ODB *ACE_ODB::instance_ {};
 
 ACE_END_VERSIONED_NAMESPACE_DECL

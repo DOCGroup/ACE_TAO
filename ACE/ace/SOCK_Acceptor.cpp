@@ -1,11 +1,10 @@
 #include "ace/SOCK_Acceptor.h"
-#include <cstring>
 
 #include "ace/Log_Category.h"
 #include "ace/OS_Errno.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_fcntl.h"
+#include <cstring>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -92,8 +91,10 @@ ACE_SOCK_Acceptor::shared_accept_finish (ACE_SOCK_Stream new_stream,
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   if (reset_new_handle)
-    // Reset the event association inherited by the new handle.
-    ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    {
+      // Reset the event association inherited by the new handle.
+      ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    }
 #else
   ACE_UNUSED_ARG (reset_new_handle);
 #endif /* ACE_WIN32 */
@@ -112,7 +113,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
 {
   ACE_TRACE ("ACE_SOCK_Acceptor::accept");
 
-  int in_blocking_mode = 0;
+  int in_blocking_mode {};
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
@@ -125,7 +126,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
       // pointer if we want to ignore the client's address.
       int *len_ptr {};
       sockaddr *addr {};
-      int len = 0;
+      int len {};
 
       if (remote_addr != nullptr)
         {
@@ -173,7 +174,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
 {
   ACE_TRACE ("ACE_SOCK_Acceptor::accept");
 
-  int in_blocking_mode = 0;
+  int in_blocking_mode {};
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
@@ -185,7 +186,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
       // On Win32 the third parameter to <accept> must be a NULL
       // pointer if we want to ignore the client's address.
       int *len_ptr {};
-      int len = 0;
+      int len {};
       sockaddr *addr {};
 
       if (remote_addr != nullptr)
@@ -236,7 +237,7 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
                                 int ipv6_only)
 {
   ACE_TRACE ("ACE_SOCK_Acceptor::shared_open");
-  int error = 0;
+  int error {};
 
 #if !defined (ACE_HAS_IPV6)
   ACE_UNUSED_ARG (ipv6_only);
@@ -274,15 +275,17 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
           error = 1;
         }
       else
-        // We probably don't need a bind_port written here.
-        // There are currently no supported OS's that define
-        // ACE_LACKS_WILDCARD_BIND.
-        if (ACE_OS::bind (this->get_handle (),
-                          reinterpret_cast<sockaddr *> (&local_inet6_addr),
-                          sizeof local_inet6_addr) == -1)
-          {
-            error = 1;
-          }
+        {
+          // We probably don't need a bind_port written here.
+          // There are currently no supported OS's that define
+          // ACE_LACKS_WILDCARD_BIND.
+          if (ACE_OS::bind (this->get_handle (),
+                            reinterpret_cast<sockaddr *> (&local_inet6_addr),
+                            sizeof local_inet6_addr) == -1)
+            {
+              error = 1;
+            }
+        }
     }
   else
 #endif /* ACE_HAS_IPV6 */

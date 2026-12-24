@@ -2,8 +2,8 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_TLI)
 // ACE_TLI Server
@@ -33,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_TLI_Stream new_stream;
 
   ACE_DEBUG ((LM_DEBUG,
-              "starting server at host %s\n",
+              "starting server at host %C\n",
               addr.get_host_name ()));
 
   // Performs the iterative server activities
@@ -55,20 +55,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "client %s connected\n",
+                  "client %C connected\n",
                   addr.get_host_name ()));
 
       // Read data from client (terminate on error).
 
       for (int r_bytes; (r_bytes = new_stream.recv (buf, sizeof buf)) > 0; )
-        if (ACE_OS::write (ACE_STDOUT,
-                           buf,
-                           r_bytes) != r_bytes)
-          {
-            ACE_ERROR ((LM_ERROR,
-                        "%p\n",
-                        "ACE::send_n"));
-          }
+        {
+          if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "%p\n",
+                          "ACE::send_n"));
+            }
+        }
 
       // Close new endpoint (listening endpoint stays open).
       if (new_stream.close () == -1)

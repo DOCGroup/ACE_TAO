@@ -3,8 +3,8 @@
 #include "ace/ATM_Addr.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/Log_Msg.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_ATM)
 // ACE_ATM Server
@@ -105,14 +105,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int recvd = 0;
 
-    for ( ;; )
-    {
-      total = 0;
-      timer.start_incr();
-
-      for (int r_bytes;
-           (r_bytes = new_stream.recv (buf, sizeof buf, 0)) > 0; )
+      for ( ;; )
         {
+          total = 0;
+          timer.start_incr();
+
+          for (int r_bytes;
+               (r_bytes = new_stream.recv (buf, sizeof buf, 0)) > 0; )
+            {
 //            ACE_OS::printf( "ATM_Server: received %dB\n", r_bytes );
 
 //            if (ACE_OS::write (ACE_STDOUT,
@@ -123,24 +123,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 //                          "ACE::send_n"));
               total += r_bytes;
 
-          if ( total > 10000000 )
-            {
-              break;
+              if ( total > 10000000 )
+                {
+                  break;
+                }
             }
+
+          timer.stop_incr();
+          timer.elapsed_time_incr( tv );
+          real_time = tv.sec() * ACE_ONE_SECOND_IN_USECS + tv.usec();
+          recvd += total;
+          actual_rate = ( double )recvd * ( double )8 / real_time;
+
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) bytes = %d, usec = %f, rate = %0.00f Mbps\n"),
+                      recvd,
+                      real_time,
+                      actual_rate < 0 ? 0 : actual_rate ));
         }
-
-      timer.stop_incr();
-      timer.elapsed_time_incr( tv );
-      real_time = tv.sec() * ACE_ONE_SECOND_IN_USECS + tv.usec();
-      recvd += total;
-      actual_rate = ( double )recvd * ( double )8 / real_time;
-
-      ACE_DEBUG ((LM_DEBUG,
-                 ACE_TEXT ("(%t) bytes = %d, usec = %f, rate = %0.00f Mbps\n"),
-                 recvd,
-                 real_time,
-                 actual_rate < 0 ? 0 : actual_rate ));
-    }
 
       // Close new endpoint (listening endpoint stays open).
       if (new_stream.close () == -1)

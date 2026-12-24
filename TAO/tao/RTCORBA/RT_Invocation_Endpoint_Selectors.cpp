@@ -13,10 +13,7 @@
 #include "tao/Profile.h"
 #include "tao/Endpoint.h"
 #include "tao/debug.h"
-#include "tao/Profile.h"
-#include "tao/Endpoint.h"
 #include "tao/Profile_Transport_Resolver.h"
-#include "tao/ORB_Core.h"
 #include "tao/SystemException.h"
 #include <memory>
 
@@ -46,7 +43,7 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint (
             return;
           }
         }
-      while (r->stub ()->next_profile_retry () != 0);
+      while (r->stub ()->next_profile_retry ());
 
       // If we get here, we completely failed to find an endpoint
       // that we know how to use. We used to throw an exception
@@ -99,7 +96,6 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint_based_on_client_protocol_po
        ++protocol_index)
     {
       // Find the profiles that match the current protocol.
-      TAO_Profile *profile = nullptr;
       TAO_MProfile &mprofile = (r.stub ()->forward_profiles() == nullptr) ?
         r.stub ()->base_profiles () : *r.stub ()->forward_profiles();
 
@@ -107,7 +103,7 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint_based_on_client_protocol_po
            i < mprofile.profile_count ();
            ++i)
         {
-          profile = mprofile.get_profile (i);
+          TAO_Profile *profile = mprofile.get_profile (i);
 
           if (profile->tag () == client_protocols[protocol_index].protocol_type)
             {
@@ -180,7 +176,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
       // Bands without priority model do not make sense.
       if (!CORBA::is_nil (bands_policy.in ()))
         {
-          CORBA::PolicyList *p = r.inconsistent_policies ();
+          CORBA::PolicyList * const p = r.inconsistent_policies ();
           if (p)
             {
               p->length (1);

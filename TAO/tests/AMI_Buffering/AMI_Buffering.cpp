@@ -3,10 +3,7 @@
 AMI_Buffering::AMI_Buffering (CORBA::ORB_ptr orb,
                               Test::AMI_Buffering_Admin_ptr admin)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-    admin_ (Test::AMI_Buffering_Admin::_duplicate (admin)),
-    nest_ (0),
-    max_nest_ (0),
-    must_shutdown_ (false)
+    admin_ (Test::AMI_Buffering_Admin::_duplicate (admin))
 {
 }
 
@@ -68,7 +65,7 @@ AMI_Buffering::try_shutdown ()
   }
   if (this->max_nest_ > 1)
   {
-    ACE_DEBUG ((LM_DEBUG, "(%P|%t) max nesting level: %d\n", max_nest_));
+    ACE_DEBUG ((LM_DEBUG, "(%P|%t) max nesting level: %d\n", this->max_nest_));
   }
   this->admin_->shutdown ();
 

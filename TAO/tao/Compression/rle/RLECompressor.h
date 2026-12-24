@@ -21,24 +21,21 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-    class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
-    {
-    public:
-        RLECompressor () = delete;
-        RLECompressor (RLECompressor const &) = delete;
-        RLECompressor &operator= (RLECompressor const &) = delete;
-        RLECompressor (RLECompressor &&) = delete;
-        RLECompressor &operator= (RLECompressor &&) = delete;
-        RLECompressor(::Compression::CompressorFactory_ptr);
+  class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
+  {
+  public:
+    RLECompressor () = delete;
+    RLECompressor (RLECompressor const &) = delete;
+    RLECompressor &operator= (RLECompressor const &) = delete;
+    RLECompressor (RLECompressor &&) = delete;
+    RLECompressor &operator= (RLECompressor &&) = delete;
 
-        void compress (
-            ::Compression::Buffer const &source,
-            ::Compression::Buffer &target) override;
+    explicit RLECompressor (::Compression::CompressorFactory_ptr);
 
-        void decompress (
-            ::Compression::Buffer const &source,
-            ::Compression::Buffer &target) override;
-    };
+    void compress (::Compression::Buffer const &source, ::Compression::Buffer &target) override;
+
+    void decompress (::Compression::Buffer const &source, ::Compression::Buffer &target) override;
+  };
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

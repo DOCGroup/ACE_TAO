@@ -1,5 +1,4 @@
 #include "ace/Log_Msg.h"
-#include <cstring>
 #include "ace/High_Res_Timer.h"
 #include "ace/Compression/rle/RLECompressor.h"
 
@@ -8,7 +7,9 @@
 #include "tao/Compression/Compression.h"
 #include "tao/Compression/rle/RLECompressor_Factory.h"
 
-#include <memory>
+#include <array>
+#include <cstddef>
+#include <cstring>
 
 /* This test produces the following output (RLECompressor)
 
@@ -139,7 +140,7 @@ TAO::RLECompression Ratio = 0.352185 : 1
 */
 
 // constants for Test256
-const ACE_Byte test256_array[] = {
+constexpr ACE_Byte test256_array[] = {
     '0',0,0,0,0,0,0,0,0,0,0,0,0,0,0,'0',
     0,'1',0,0,0,0,0,0,0,0,0,0,0,0,'1',0,
     0,0,'2',0,0,0,0,0,0,0,0,0,0,'2',0,0,
@@ -170,9 +171,10 @@ constexpr ACE_Byte comp_129B_out[] = {0xFF, 0x00, 0x00, comp_129B_char};
 
 struct HRTimer : ACE_High_Res_Timer
 {
-    ACE_TCHAR const* msg_;
-    HRTimer(ACE_TCHAR const* msg) : msg_(msg) {
-        this->reset(); this->start();
+    explicit HRTimer (ACE_TCHAR const *msg) : msg_ (msg)
+    {
+      this->reset ();
+      this->start ();
     }
     ~HRTimer ()
     {
@@ -183,6 +185,10 @@ struct HRTimer : ACE_High_Res_Timer
     HRTimer (HRTimer &&) = delete;
     HRTimer &operator= (HRTimer const &) = delete;
     HRTimer &operator= (HRTimer &&) = delete;
+
+  private:
+    // The caller passes static ACE_TEXT messages; this pointer is non-owning.
+    ACE_TCHAR const *msg_;
 };
 
 static int init_compressor(::CORBA::ORB_ptr orb)
@@ -227,7 +233,7 @@ static int test256_compressor (::Compression::Compressor_var const& compressor)
                     ));
 
     ::CORBA::ULong  in_len = static_cast<CORBA::ULong>(sizeof(test256_array));
-    ::CORBA::Octet const* in_buf = reinterpret_cast<CORBA::Octet const*>(test256_array);
+    ::CORBA::Octet const* in_buf = reinterpret_cast<::CORBA::Octet const*> (test256_array);
 
     ::Compression::Buffer in_data(in_len, in_len, const_cast<CORBA::Octet*>(in_buf), false);
 
@@ -272,55 +278,59 @@ static int testArray_compressor (::Compression::Compressor_var const& compressor
             ACE_TEXT("ERROR: nil Compressor.\n")),-1);
     }
 
-    struct COMP_RESULT {
-        Compression::Buffer out; // We compress to this buffer
+    struct COMP_RESULT
+    {
+        int out_max;             // Maximum compressed buffer length
         int len;                 // We expect this compressed Length
-        ACE_Byte hex[16];        // We expect this compressed Data
-    } comp_result[] = {
-        /*00*/ { Compression::Buffer (0), 0,
-                 {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
-        /*01*/ { Compression::Buffer (2), 2,
-                 {0x00,0x41,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A"
-        /*02*/ { Compression::Buffer (3), 3,
-                 {0x01,0x41,0x42,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".AB"
-        /*03*/ { Compression::Buffer (4), 4,
-                 {0x00,0x41,0x81,0x42,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B"
-        /*04*/ { Compression::Buffer (6), 6,
-                 {0x00,0x41,0x81,0x42,0x00,0x43,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C"
-        /*05*/ { Compression::Buffer (6), 6,
-                 {0x00,0x41,0x81,0x42,0x81,0x43,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C"
-        /*06*/ { Compression::Buffer (6), 6,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C"
-        /*07*/ { Compression::Buffer (8), 8,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x00,0x44,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D"
-        /*08*/ { Compression::Buffer (8), 8,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D"
-        /*09*/ { Compression::Buffer (10), 10,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x00,0x45,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D.E"
-        /*10*/ { Compression::Buffer (11), 11,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x01,0x45,0x46,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D.EF"
-        /*11*/ { Compression::Buffer (12), 12,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x02,0x45,0x46,0x47,0x00,0x00,0x00,0x00}}, //".A.B.C.D.EFG"
-        /*12*/ { Compression::Buffer (13), 13,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x03,0x45,0x46,0x47,0x48,0x00,0x00,0x00}}, //".A.B.C.D.EFGH"
-        /*13*/ { Compression::Buffer (14), 14,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x04,0x45,0x46,0x47,0x48,0x49,0x00,0x00}}, //".A.B.C.D.EFGHI"
-        /*14*/ { Compression::Buffer (15), 15,
-                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x05,0x45,0x46,0x47,0x48,0x49,0x4A,0x00}}, //".A.B.C.D.EFGHIJ"
-        /*15*/ { Compression::Buffer (16), 16,
-               {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x04,0x45,0x46,0x47,0x48,0x49,0x81,0x4A}}, //".A.B.C.D.EFGHI.J"
-        /*16*/ { Compression::Buffer (16), 16,
-               {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x04,0x45,0x46,0x47,0x48,0x49,0x82,0x4A}}, //".A.B.C.D.EFGHI.J"
+        std::array<ACE_Byte, 16> hex; // We expect this compressed Data
     };
+    std::array<COMP_RESULT, 17> const comp_result {{
+        /*00*/ { 0, 0,
+                 {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}},
+        /*01*/ { 2, 2,
+                 {0x00,0x41,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A"
+        /*02*/ { 3, 3,
+                 {0x01,0x41,0x42,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".AB"
+        /*03*/ { 4, 4,
+                 {0x00,0x41,0x81,0x42,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B"
+        /*04*/ { 6, 6,
+                 {0x00,0x41,0x81,0x42,0x00,0x43,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C"
+        /*05*/ { 6, 6,
+                 {0x00,0x41,0x81,0x42,0x81,0x43,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C"
+        /*06*/ { 6, 6,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C"
+        /*07*/ { 8, 8,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x00,0x44,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D"
+        /*08*/ { 8, 8,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D"
+        /*09*/ { 10, 10,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x00,0x45,0x00,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D.E"
+        /*10*/ { 11, 11,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x01,0x45,0x46,0x00,0x00,0x00,0x00,0x00}}, //".A.B.C.D.EF"
+        /*11*/ { 12, 12,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x02,0x45,0x46,0x47,0x00,0x00,0x00,0x00}}, //".A.B.C.D.EFG"
+        /*12*/ { 13, 13,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x03,0x45,0x46,0x47,0x48,0x00,0x00,0x00}}, //".A.B.C.D.EFGH"
+        /*13*/ { 14, 14,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x04,0x45,0x46,0x47,0x48,0x49,0x00,0x00}}, //".A.B.C.D.EFGHI"
+        /*14*/ { 15, 15,
+                 {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x05,0x45,0x46,0x47,0x48,0x49,0x4A,0x00}}, //".A.B.C.D.EFGHIJ"
+        /*15*/ { 16, 16,
+               {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x04,0x45,0x46,0x47,0x48,0x49,0x81,0x4A}}, //".A.B.C.D.EFGHI.J"
+        /*16*/ { 16, 16,
+               {0x00,0x41,0x81,0x42,0x82,0x43,0x81,0x44,0x04,0x45,0x46,0x47,0x48,0x49,0x82,0x4A}}, //".A.B.C.D.EFGHI.J"
+    }};
 
-    char comp_data[] = "ABBCCCDDEFGHIJJJ";  // Test String with compressor run switching
+    char const comp_data[] = "ABBCCCDDEFGHIJJJ";  // Test String with compressor run switching
 
     ACE_HEX_DUMP((LM_INFO, comp_data, (sizeof(comp_data) - 1), ACE_TEXT("Compression Data")));
 
-    for (unsigned i = 0; i < sizeof(comp_data); i++) {
-        COMP_RESULT &result = comp_result[i]; // Get A reference to our result for testing output
+    for (size_t i {}; i < comp_result.size (); ++i) {
+        COMP_RESULT const &result = comp_result[i]; // Get a reference to our result for testing output
 
-        Compression::Buffer in_data(i, i, reinterpret_cast<CORBA::Octet*>(comp_data), false), &out_data = result.out;
+        Compression::Buffer in_data (
+          i, i, const_cast<CORBA::Octet *> (reinterpret_cast<CORBA::Octet const *> (comp_data)), false);
+        Compression::Buffer out_data (result.out_max);
 
         compressor->compress(in_data, out_data);
 
@@ -335,7 +345,7 @@ static int testArray_compressor (::Compression::Compressor_var const& compressor
 
         // Now Make sure all is good and we can also expand back to what we had
         if (out_len == result.len) {    // Expected result length?
-            if (ACE_OS::memcmp(out_ptr, result.hex, out_len) == 0) { // Make sure its what we expected
+            if (std::memcmp (out_ptr, result.hex.data (), out_len) == 0) { // Make sure its what we expected
                 Compression::Buffer out_buf(i);     // Set maximum out space (exactly -> Ignored by TAO)
                 compressor->decompress(out_data, out_buf);
                 if (out_buf.length() == i) {        // Make sure we got our length back
@@ -346,7 +356,7 @@ static int testArray_compressor (::Compression::Compressor_var const& compressor
             }
         }
 
-        ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TESTArray - TestLoop %d ERROR!\n"),i), -1);
+        ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TESTArray - TestLoop %B ERROR!\n"),i), -1);
     }
 
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TESTArray - OK!\n")), 0);
@@ -361,18 +371,16 @@ static int test128_compressor (::Compression::Compressor_var const& compressor)
             ACE_TEXT("ERROR: nil Compressor.\n")),-1);
     }
 
-    std::unique_ptr<ACE_Byte[]> buff_128(new ACE_Byte[BUFF_128_SIZE]);
-
-    ACE_OS::memset(buff_128.get(), 0, BUFF_128_SIZE);  // Set Buffer to zero.
+    std::array<ACE_Byte, BUFF_128_SIZE> buff_128 {};
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<char const*>(buff_128.get()),
+                    reinterpret_cast<char const *> (buff_128.data ()),
                     BUFF_128_SIZE,
                     ACE_TEXT("Original (test128) Buffer")
                     ));
 
-    ::CORBA::ULong  in_len = static_cast< CORBA::ULong>(BUFF_128_SIZE);
-    ::CORBA::Octet* in_buf = reinterpret_cast<CORBA::Octet*>(buff_128.get());
+    ::CORBA::ULong const in_len = static_cast<::CORBA::ULong> (BUFF_128_SIZE);
+    ::CORBA::Octet * const in_buf = buff_128.data ();
 
     ::Compression::Buffer in_data(in_len, in_len, in_buf, false);
 
@@ -424,18 +432,16 @@ static int test129A_compressor (::Compression::Compressor_var const& compressor)
             ACE_TEXT("ERROR: nil Compressor.\n")),-1);
     }
 
-    const std::unique_ptr<ACE_Byte[]> buff_129(new ACE_Byte[BUFF_129_SIZE]);
-
-    ACE_OS::memset(buff_129.get(), 0, BUFF_129_SIZE);  // Set Buffer to zero.
+    std::array<ACE_Byte, BUFF_129_SIZE> buff_129 {};
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<char const*>(buff_129.get()),
+                    reinterpret_cast<char const *> (buff_129.data ()),
                     BUFF_129_SIZE,
                     ACE_TEXT("Original (test129A) Buffer")
                     ));
 
-    ::CORBA::ULong  in_len = static_cast< CORBA::ULong>(BUFF_129_SIZE);
-    ::CORBA::Octet* in_buf = reinterpret_cast< CORBA::Octet*>(buff_129.get());
+    ::CORBA::ULong const in_len = static_cast<::CORBA::ULong> (BUFF_129_SIZE);
+    ::CORBA::Octet * const in_buf = buff_129.data ();
 
     ::Compression::Buffer in_data(in_len, in_len, in_buf, false);
 
@@ -487,20 +493,18 @@ static int test129B_compressor (::Compression::Compressor_var const& compressor)
             ACE_TEXT("ERROR: nil Compressor.\n")),-1);
     }
 
-    const std::unique_ptr<ACE_Byte[]> buff_129(new ACE_Byte[BUFF_129_SIZE]);
+    std::array<ACE_Byte, BUFF_129_SIZE> buff_129 {};
 
-    ACE_OS::memset(buff_129.get(), 0, BUFF_129_SIZE);  // Set Buffer to zero.
-
-    buff_129.get()[128] = comp_129B_char; // Add a non Repeat Character
+    buff_129[128] = comp_129B_char; // Add a non Repeat Character
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<char const*>(buff_129.get()),
+                    reinterpret_cast<char const *> (buff_129.data ()),
                     BUFF_129_SIZE,
                     ACE_TEXT("Original (test129B) Buffer")
                     ));
 
-    ::CORBA::ULong  in_len = static_cast< CORBA::ULong>(BUFF_129_SIZE);
-    ::CORBA::Octet* in_buf = reinterpret_cast< CORBA::Octet*>(buff_129.get());
+    ::CORBA::ULong const in_len = static_cast<::CORBA::ULong> (BUFF_129_SIZE);
+    ::CORBA::Octet * const in_buf = buff_129.data ();
 
     ::Compression::Buffer in_data(in_len, in_len, in_buf, false);
 

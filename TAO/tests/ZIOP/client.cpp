@@ -1,5 +1,4 @@
 #include "TestC.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "tao/ZIOP/ZIOP.h"
 #include "tao/Compression/zlib/ZlibCompressor_Factory.h"
@@ -7,6 +6,8 @@
 #include "TestCompressor/TestCompressor_Factory.h"
 
 #include "common.h"
+#include <cstring>
+
 static ACE_TCHAR const *ior = ACE_TEXT("file://") DEFAULT_IOR_FILENAME;
 static ::Compression::CompressionManager_var compression_manager {};
 CORBA::ULong big_msg_size = 40000;
@@ -357,7 +358,7 @@ run_big_reply_test (Test::Hello_ptr hello)
   if (dummy->length () > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("get_big_reply, received = %d bytes\n"),
+                  ACE_TEXT("get_big_reply, received = %u bytes\n"),
                       dummy->length ()));
     }
   else
@@ -376,7 +377,7 @@ run_big_request_test (Test::Hello_ptr hello)
   Test::Octet_Seq send_msg(big_msg_size);
   send_msg.length (big_msg_size);
 
-  for (CORBA::ULong i = 0; i < big_msg_size; ++i)
+  for (CORBA::ULong i {}; i < big_msg_size; ++i)
     {
       send_msg[i]= static_cast<CORBA::Octet> (i & 0xff);
     }
@@ -397,7 +398,7 @@ run_big_request_test (Test::Hello_ptr hello)
 int
 start_tests (Test::Hello_ptr hello, CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   if (test != 4)
     {
       result += run_string_test (hello);
@@ -412,7 +413,7 @@ start_tests (Test::Hello_ptr hello, CORBA::ORB_ptr orb)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);

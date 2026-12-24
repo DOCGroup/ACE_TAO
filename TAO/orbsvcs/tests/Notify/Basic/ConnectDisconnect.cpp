@@ -67,7 +67,7 @@ ConnectDisconnect::on_entity_destroyed ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   "result_count = %d\n",
-                  this->result_count_.value ()));
+                  this->result_count_.load ()));
     }
 }
 
@@ -133,10 +133,9 @@ ConnectDisconnect::parse_args(int argc, ACE_TCHAR *argv[])
   ACE_Arg_Shifter arg_shifter (argc,
                               argv);
 
-    const ACE_TCHAR *current_arg {};
-
     while (arg_shifter.is_anything_left ())
     {
+      ACE_TCHAR const *current_arg {};
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-count"))))
         {
           this->count_ = ACE_OS::atoi (current_arg);
@@ -276,10 +275,10 @@ ConnectDisconnect::end_test ()
 int
 ConnectDisconnect::check_results ()
 {
-  ACE_DEBUG ((LM_DEBUG, "result_count_ = %d", this->result_count_.value ()));
+  ACE_DEBUG ((LM_DEBUG, "result_count_ = %d", this->result_count_.load ()));
   ACE_DEBUG ((LM_DEBUG, " expected_count_ = %d\n", this->expected_count_));
 
-  if (this->result_count_ != this->expected_count_)
+  if (this->result_count_.load () != this->expected_count_)
     {
       ACE_DEBUG ((LM_DEBUG, "ConnectDisconnect test failed\n"));
     }

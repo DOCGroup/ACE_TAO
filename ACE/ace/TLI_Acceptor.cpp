@@ -30,8 +30,8 @@ public:
   int dequeue (ACE_TLI_Request *&ptr);
   int remove (int sequence_number);
 
-  int is_empty () const;
-  int is_full () const;
+  bool is_empty () const;
+  bool is_full () const;
 
   ACE_TLI_Request *alloc ();
   void    free (ACE_TLI_Request *node);
@@ -61,14 +61,14 @@ ACE_TLI_Request_Queue::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-int
+bool
 ACE_TLI_Request_Queue::is_empty () const
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::is_empty");
   return this->current_count_ == 0;
 }
 
-int
+bool
 ACE_TLI_Request_Queue::is_full () const
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::is_full");
@@ -107,7 +107,6 @@ ACE_TLI_Acceptor::dump () const
 }
 
 ACE_TLI_Acceptor::ACE_TLI_Acceptor ()
-  : queue_ (0)
 {
   ACE_TRACE ("ACE_TLI_Acceptor::ACE_TLI_Acceptor");
 }
@@ -173,9 +172,9 @@ int
 ACE_TLI_Request_Queue::close ()
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::close");
-  int res = 0;
+  int res {};
 
-  for (int i = 0; i < this->size_; ++i)
+  for (int i {}; i < this->size_; ++i)
     {
       ACE_TLI_Request &item = this->base_[i];
 
@@ -203,7 +202,7 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
 
   // Initialize the ACE_Queue and the free list.
 
-  for (int i = 0; i < this->size_; ++i)
+  for (int i {}; i < this->size_; ++i)
     {
       ACE_TLI_Request *item = &this->base_[i];
       this->free (item);
@@ -224,11 +223,6 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
 }
 
 ACE_TLI_Request_Queue::ACE_TLI_Request_Queue ()
-  : size_ (0),
-    current_count_ (0),
-    base_ (0),
-    tail_ (0),
-    free_list_ (0)
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::ACE_TLI_Request_Queue");
 }
@@ -293,8 +287,10 @@ ACE_TLI_Request_Queue::remove (int sequence_number)
     prev = temp;
 
   if (temp == this->tail_)
-    // Sequence # was not found, since we're back at the dummy node!
-    return -1;
+    {
+      // Sequence # was not found, since we're back at the dummy node!
+      return -1;
+    }
   else
     {
       prev->next_ = temp->next_;
@@ -314,7 +310,7 @@ ACE_TLI_Acceptor::open (ACE_Addr const &remote_sap,
                         char const dev[])
 {
   ACE_TRACE ("ACE_TLI_Acceptor::open");
-  ACE_HANDLE res = 0;
+  ACE_HANDLE res {};
   int one = 1;
 
   this->disp_ = 0;
@@ -360,9 +356,11 @@ ACE_TLI_Acceptor::open (ACE_Addr const &remote_sap,
       req.addr.maxlen = remote_sap.get_size ();
 
       if (remote_sap == ACE_Addr::sap_any)
-        // Note that if addr.len == 0 then ACE_TLI selects the port
-        // number.
-        req.addr.len = 0;
+        {
+          // Note that if addr.len == 0 then ACE_TLI selects the port
+          // number.
+          req.addr.len = 0;
+        }
       else
         {
           req.addr.buf = (char *) remote_sap.get_addr ();
@@ -468,7 +466,7 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
   ACE_UNUSED_ARG (reset_new_handle);
 
   ACE_TLI_Request *req {};
-  int res = 0;
+  int res {};
   if (timeout != 0
       && ACE::handle_timed_accept (this->get_handle (),
                                    timeout,
@@ -512,15 +510,11 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
 
   if (udata != 0)
     {
-      ACE_OS::memcpy ((void *) &req->callp_->udata,
-                      (void *) udata,
-                      sizeof *udata);
+      ACE_OS::memcpy (&req->callp_->udata, udata, sizeof *udata);
     }
   if (opt != 0)
     {
-      ACE_OS::memcpy ((void *) &req->callp_->opt,
-                      (void *) opt,
-                      sizeof *opt);
+      ACE_OS::memcpy (&req->callp_->opt, opt, sizeof *opt);
     }
 
   while (res != -1)

@@ -21,10 +21,12 @@ void ACE_Vector<T, DEFAULT_SIZE>::resize (size_t const new_size, T const &t)
 {
   ACE_Array<T>::size (new_size);
   if (new_size > length_)
-    for (size_t i = length_; i < new_size; ++i)
-      {
-        (*this)[i]=t;
-      }
+    {
+      for (size_t i = length_; i < new_size; ++i)
+        {
+          (*this)[i]=t;
+        }
+    }
 
   curr_max_size_ = this->max_size ();
   length_ = new_size;
@@ -66,10 +68,12 @@ ACE_Vector<T, DEFAULT_SIZE>::operator== (ACE_Vector<T, DEFAULT_SIZE> const &s) c
     }
 
   size_t const len = s.size ();
-  for (size_t slot = 0; slot < len; ++slot)
-    if ((*this)[slot] != s[slot])
+  for (size_t slot {}; slot < len; ++slot)
       {
-        return false;
+        if ((*this)[slot] != s[slot])
+          {
+            return false;
+          }
       }
 
   return true;

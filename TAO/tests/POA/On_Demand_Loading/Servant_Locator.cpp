@@ -38,8 +38,7 @@ ServantLocator_i::preinvoke (PortableServer::ObjectId const &oid,
       cookie = servant;
       return servant;
     }
-  else
-    throw CORBA::OBJECT_NOT_EXIST ();
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 // Since the servant gets invoked per operation, the servant has to be

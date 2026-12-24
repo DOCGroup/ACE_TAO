@@ -1,19 +1,15 @@
 #include "Payload_Receiver.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
+#include <memory>
 
-namespace
+struct Options
 {
-  // defaults only
-  struct Options
-  {
-    ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
-    int expected {200};
-    int maybe_lost {400};
-  };
-}
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  int expected {200};
+  int maybe_lost {400};
+};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
@@ -48,7 +44,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   ACE_DEBUG ((LM_DEBUG, "(%P) Starting server\n"));
 
   try
@@ -68,6 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
         {
           return 1;
@@ -88,15 +84,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (payload_receiver.in ());
 
-      // If the ior_output_file exists, output the ior to it
+      // Write the IOR before activating the POA manager.
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                              "(%P) Server: Cannot open output file for writing IOR: %s",
-                              options.ior_output_file),
+                               ACE_TEXT ("(%P) Server: Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file),
                               1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -157,7 +153,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result {};
 
       if (count != options.expected)
-      {
+        {
           ACE_ERROR ((LM_ERROR,
                      "(%P) Server did not receive all of the SYNC_WITH_TARGET messages\n"));
           result = 1;
@@ -166,10 +162,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "(%P) Server got %d of %d SYNC_WITH_TARGET messages\n"
                   "        and %d of %d SYNC_WITH_TRANSPORT or SYNC_NONE messages\n"
-                  "        in %d.%06d sec\n",
+                  "        in %:.%q sec\n",
                   count, options.expected,
                   maybe_lost_count, options.maybe_lost,
-                  runtime.sec(), runtime.usec()));
+                  runtime.sec (), static_cast<ACE_INT64> (runtime.usec ())));
 
       root_poa->destroy (true, true);
 

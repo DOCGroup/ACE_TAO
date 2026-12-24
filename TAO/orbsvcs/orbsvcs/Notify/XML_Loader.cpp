@@ -1,7 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstdlib>
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/XML_Loader.h"
 #include "orbsvcs/Notify/Topology_Object.h"
 
@@ -12,6 +9,10 @@
 #include "ace/Containers_T.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <cstring>
+#include <cstdlib>
+#include <memory>
 
 //#define DEBUG_LEVEL 9
 #ifndef DEBUG_LEVEL
@@ -32,7 +33,7 @@ namespace {
   CORBA::Long makeNVPList (NVPList& nvp, ACEXML_Attributes* attrs)
   {
     CORBA::Long id {};
-    for (size_t i {}; i < attrs->getLength (); ++i)
+  for (size_t i {}; i < attrs->getLength (); ++i)
     {
       ACE_CString name = ACE_TEXT_ALWAYS_CHAR(attrs->getQName (i));
       ACE_CString value = ACE_TEXT_ALWAYS_CHAR(attrs->getValue (i));
@@ -73,7 +74,7 @@ namespace TAO_Notify
     if (result)
     {
       this->live_ = false;
-      std::unique_ptr<ACEXML_FileCharStream> fstm (new ACEXML_FileCharStream);
+      std::unique_ptr<ACEXML_FileCharStream> fstm = std::make_unique<ACEXML_FileCharStream> ();
       // xml input source will take ownership
 
       if (fstm->open (this->file_name_.c_str ()) == 0)
@@ -123,7 +124,7 @@ namespace TAO_Notify
     ACE_ASSERT (root != nullptr);
     this->live_ = true;
 
-    std::unique_ptr<ACEXML_FileCharStream> fstm (new ACEXML_FileCharStream);
+    std::unique_ptr<ACEXML_FileCharStream> fstm = std::make_unique<ACEXML_FileCharStream> ();
     // xml input source will take ownership
 
     if (fstm->open (this->file_name_.c_str ()) == 0)
@@ -140,11 +141,13 @@ namespace TAO_Notify
 
       try
       {
-        object_stack_.push (root);
+        object_stack_.push_back (root);
         parser.parse (&input);
         ACE_ASSERT (object_stack_.size () == 1);
-        Topology_Object* cur = nullptr;
-        object_stack_.pop (cur);
+        if (! object_stack_.empty ())
+        {
+          object_stack_.pop_back ();
+        }
       }
       catch (ACEXML_Exception const &ex)
       {
@@ -171,33 +174,31 @@ namespace TAO_Notify
     ACE_ASSERT (xml_attrs != nullptr);
     if (this->live_)
     {
-      ACE_ASSERT (object_stack_.size () > 0);
-      Topology_Object* cur = nullptr;
-      if (object_stack_.top (cur) == 0)
-      {
-        try
+      ACE_ASSERT (!object_stack_.empty ());
+      if (! object_stack_.empty ())
         {
-          NVPList attrs;
-          CORBA::Long id = makeNVPList (attrs, xml_attrs);
-
-          if (DEBUG_LEVEL > 5)
+          Topology_Object* cur = object_stack_.back ();
+          try
             {
-              ORBSVCS_DEBUG ((LM_INFO,
+              NVPList attrs;
+              CORBA::Long id = makeNVPList (attrs, xml_attrs);
+
+              if (DEBUG_LEVEL > 5) { ORBSVCS_DEBUG ((LM_INFO,
                 ACE_TEXT("(%P|%t) XML_Loader: Element %s\n"),
                 name
                 ));
-            }
+}
 
-          ACE_CString cname (ACE_TEXT_ALWAYS_CHAR(name));
-          Topology_Object* next = cur->load_child (cname, id, attrs);
-          ACE_ASSERT(next != nullptr);
-          object_stack_.push (next);
+              ACE_CString cname (ACE_TEXT_ALWAYS_CHAR(name));
+              Topology_Object* next = cur->load_child (cname, id, attrs);
+              ACE_ASSERT(next != nullptr);
+              object_stack_.push_back (next);
+            }
+          catch (CORBA::Exception const &ex)
+            {
+              throw ACEXML_SAXException (ACE_TEXT_CHAR_TO_TCHAR(ex._info ().c_str ()));
+            }
         }
-        catch (const CORBA::Exception& ex)
-        {
-          throw ACEXML_SAXException (ACE_TEXT_CHAR_TO_TCHAR(ex._info ().c_str ()));
-        }
-      }
     }
   }
 
@@ -207,15 +208,17 @@ namespace TAO_Notify
     ACE_UNUSED_ARG (name);
     if (this->live_)
     {
-      ACE_ASSERT (object_stack_.size () > 0);
+      ACE_ASSERT (!object_stack_.empty ());
       if (DEBUG_LEVEL > 5)
         {
           ORBSVCS_DEBUG ((LM_INFO,
                       ACE_TEXT("(%P|%t) XML_Loader: End Element %s\n"),
                       name));
         }
-      Topology_Object* cur = nullptr;
-      object_stack_.pop (cur);
+      if (! object_stack_.empty ())
+        {
+          object_stack_.pop_back ();
+        }
     }
   }
 } /* namespace TAO_Notify */

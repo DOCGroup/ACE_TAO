@@ -1,11 +1,12 @@
 #include "ORB_Objects.h"
 
 void
-TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
+TAO_Notify_ORB_Objects::init (CORBA::ORB_var const& orb)
 {
   this->orb_ = orb;
 
-  CORBA::Object_var object =  this->orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var object {};
+  object = this->orb_->resolve_initial_references ("RootPOA");
 
   this->root_poa_ = PortableServer::POA::_narrow (object.in ());
 
@@ -26,18 +27,13 @@ TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
 }
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr
-TAO_Notify_ORB_Objects::notify_factory ()
+TAO_Notify_ORB_Objects::notify_factory () const
 {
-  CosNotifyChannelAdmin::EventChannelFactory_var ecf;
-
   // Look for the Notification Service
   CosNaming::Name name (1);
   name.length (1);
   name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
 
   CORBA::Object_var const object = this->naming_->resolve (name);
-
-  ecf = CosNotifyChannelAdmin::EventChannelFactory::_narrow (object.in());
-
-  return ecf._retn ();
+  return CosNotifyChannelAdmin::EventChannelFactory::_narrow (object.in ());
 }

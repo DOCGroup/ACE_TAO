@@ -1,5 +1,5 @@
+#include "ImR_IOR_File.h"
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "tao_imr_i.h"
 
 #include "tao/PortableServer/PortableServer.h"
@@ -12,6 +12,13 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <algorithm>
+#include <cstring>
+#include <limits>
+#include <memory>
+#include <string>
+#include <string_view>
 
 TAO_IMR_i::TAO_IMR_i ()
   : argc_ (0),
@@ -28,7 +35,7 @@ TAO_IMR_i::~TAO_IMR_i () = default;
 int
 TAO_IMR_i::run ()
 {
-  if (this->op_.get () == nullptr)
+  if (!this->op_)
     {
       ORBSVCS_ERROR ((LM_ERROR, "Unknown operation"));
       return TAO_IMR_Op::UNKNOWN;
@@ -102,11 +109,11 @@ TAO_IMR_i::parse_args ()
       return -1;
     }
 
-  this->op_.reset (TAO_IMR_Op::make_op (this->argv_[1]));
+  this->op_ = TAO_IMR_Op::make_op (this->argv_[1]);
 
   // Check for unrecognized operation
 
-  if (this->op_.get () == nullptr)
+  if (!this->op_)
     {
       ORBSVCS_ERROR((LM_ERROR, "Error: Unknown operation '%s'.\n", this->argv_[1]));
       this->print_usage ();
@@ -139,60 +146,60 @@ TAO_IMR_i::print_usage ()
 
 // Factory for operations
 
-TAO_IMR_Op *
+std::unique_ptr<TAO_IMR_Op>
 TAO_IMR_Op::make_op (ACE_TCHAR const *op_name)
 {
   if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("activate")) == 0)
     {
       ORBSVCS_ERROR((LM_ERROR, "Warning: The activate option has been renamed to start.\n"));
-      return new TAO_IMR_Op_Activate ();
+      return std::make_unique<TAO_IMR_Op_Activate> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("start")) == 0)
     {
-      return new TAO_IMR_Op_Activate ();
+      return std::make_unique<TAO_IMR_Op_Activate> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("add")) == 0)
     {
-      return new TAO_IMR_Op_Register (true);
+      return std::make_unique<TAO_IMR_Op_Register> (true);
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("autostart")) == 0)
     {
-      return new TAO_IMR_Op_Autostart();
+      return std::make_unique<TAO_IMR_Op_Autostart> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("ior")) == 0)
     {
-      return new TAO_IMR_Op_IOR();
+      return std::make_unique<TAO_IMR_Op_IOR> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("kill")) == 0)
     {
-      return new TAO_IMR_Op_Kill ();
+      return std::make_unique<TAO_IMR_Op_Kill> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("link")) == 0)
     {
-      return new TAO_IMR_Op_Link ();
+      return std::make_unique<TAO_IMR_Op_Link> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("list")) == 0)
     {
-      return new TAO_IMR_Op_List ();
+      return std::make_unique<TAO_IMR_Op_List> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("remove")) == 0)
     {
-      return new TAO_IMR_Op_Remove ();
+      return std::make_unique<TAO_IMR_Op_Remove> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("shutdown")) == 0)
     {
-      return new TAO_IMR_Op_Shutdown ();
+      return std::make_unique<TAO_IMR_Op_Shutdown> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("shutdown-repo")) == 0)
     {
-      return new TAO_IMR_Op_ShutdownRepo ();
+      return std::make_unique<TAO_IMR_Op_ShutdownRepo> ();
     }
   else if (ACE_OS::strcasecmp (op_name, ACE_TEXT ("update")) == 0)
     {
-      return new TAO_IMR_Op_Register (false);
+      return std::make_unique<TAO_IMR_Op_Register> (false);
     }
 
-  return nullptr;
+  return {};
 }
 
 TAO_IMR_Op::~TAO_IMR_Op ()
@@ -204,6 +211,21 @@ void
 TAO_IMR_Op::set_imr (ImplementationRepository::Administration_ptr imr)
 {
   this->imr_ = imr;
+}
+
+namespace
+{
+  void log_command_line (std::basic_string_view<ACE_TCHAR> command)
+  {
+    constexpr size_t max_chunk = ACE_MAXLOGMSGLEN - 1;
+    static_assert (max_chunk > 0);
+    while (!command.empty ())
+      {
+        size_t const count = (std::min) (command.size (), max_chunk);
+        ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("%.*s"), static_cast<int> (count), command.data ()));
+        command.remove_prefix (count);
+      }
+  }
 }
 
 void
@@ -243,40 +265,18 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activator: %C\n", info.startup.activator.in ()));
 
   ORBSVCS_DEBUG ((LM_DEBUG, "  Command Line: "));
-  if (std::strlen(info.startup.command_line.in ()) <= ACE_MAXLOGMSGLEN)
-    {
-       ORBSVCS_DEBUG ((LM_DEBUG, "%C", info.startup.command_line.in ()));
-    }
-  else
-    {
-       char *cl = const_cast<char *>(info.startup.command_line.in ());
-       while (*cl)
-         {
-            char tmp = 0;
-            size_t len = std::strlen(cl);
-            if (len > ACE_MAXLOGMSGLEN)
-              {
-                 len = ACE_MAXLOGMSGLEN;
-                 tmp = cl[len+1];
-                 cl[len+1] = 0;
-              }
-            ORBSVCS_DEBUG ((LM_DEBUG, "%C", cl));
-            cl[len+1] = tmp;
-            cl += len;
-         }
-    }
+  log_command_line (ACE_TEXT_CHAR_TO_TCHAR (info.startup.command_line.in ()));
   ORBSVCS_DEBUG ((LM_DEBUG, "\n"));
-  ORBSVCS_DEBUG ((LM_DEBUG, "  Working Directory: %s\n", info.startup.working_directory.in ()));
+  ORBSVCS_DEBUG ((LM_DEBUG, "  Working Directory: %C\n", info.startup.working_directory.in ()));
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activation Mode: %C\n", act));
   ORBSVCS_DEBUG ((LM_DEBUG, "  Number of retries: %d\n%C", limit - 1, locked_out));
 
-
   for (CORBA::ULong i {}; i < info.startup.environment.length (); ++i)
-    {
+              {
       ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
       info.startup.environment[i].name.in (),
       info.startup.environment[i].value.in ()));
-    }
+              }
 
   if (info.startup.activation == ImplementationRepository::PER_CLIENT)
     {
@@ -289,32 +289,20 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
                   "  Running at endpoint: %C\n",
                   info.partial_ior.in ()));
     }
-  else   // I am assuming that a blank partial_ior means currently not running.
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "  Not currently running\n"));
+  else
+    {
+      // I am assuming that a blank partial_ior means currently not running.
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "  Not currently running\n"));
+    }
 
   ORBSVCS_DEBUG ((LM_DEBUG, "\n"));
 }
 
-TAO_IMR_Op_List::TAO_IMR_Op_List ()
-: verbose_server_information_ (0)
-, list_only_active_servers_ (0)
-, how_many_ (0)
-, terse_ (0)
-{
-  // Nothing
-}
-
 TAO_IMR_Op_Register::TAO_IMR_Op_Register (bool is_add)
 : is_add_ (is_add)
-, set_command_line_ (false)
-, set_environment_vars_(false)
-, set_working_dir_ (false)
-, set_activation_ (false)
 , activation_(ImplementationRepository::NORMAL)
-, set_retry_count_(false)
 , retry_count_ (0)
-, set_activator_ (false)
 {
   // Nothing
 }
@@ -474,7 +462,7 @@ TAO_IMR_Op_Kill::print_usage ()
 int
 TAO_IMR_Op_Kill::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -526,7 +514,7 @@ TAO_IMR_Op_Link::print_usage ()
 int
 TAO_IMR_Op_Link::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -545,28 +533,26 @@ TAO_IMR_Op_Link::parse (int argc, ACE_TCHAR **argv)
       {
       case 'p': //list of peers
         {
-          char *arg = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
-          CORBA::ULong last = this->peers_.length ();
-          CORBA::ULong num = 0;
-          char *c2 = arg;
-          while (c2 != 0)
+          std::string peer_list (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
+          size_t const count = 1 + static_cast<size_t> (std::count (peer_list.begin (), peer_list.end (), ','));
+          CORBA::ULong index = this->peers_.length ();
+          if (count > (std::numeric_limits<CORBA::ULong>::max) () - index)
             {
-              num++;
-              c2 = ACE_OS::strchr (c2, ',');
-              if (c2 != 0)
-                c2++;
+              ORBSVCS_ERROR_RETURN ((LM_ERROR, "Too many peer POAs.\n"), -1);
             }
-          num += last;
-          this->peers_.length (num);
-          while (last < num)
+          this->peers_.length (index + static_cast<CORBA::ULong> (count));
+          char *peer = peer_list.data ();
+          for (;;)
             {
-              if ((c2 = ACE_OS::strchr (arg, ',')) != 0)
-                *c2 = 0;
-              this->peers_[last++] = CORBA::string_dup (arg);
-              if (c2 != 0)
-              {
-                arg = c2+1;
-              }
+              char *const separator = std::strchr (peer, ',');
+              if (separator == nullptr)
+                {
+                  this->peers_[index] = CORBA::string_dup (peer);
+                  break;
+                }
+              *separator = '\0';
+              this->peers_[index++] = CORBA::string_dup (peer);
+              peer = separator + 1;
             }
           break;
         }
@@ -601,7 +587,7 @@ TAO_IMR_Op_List::print_usage ()
 int
 TAO_IMR_Op_List::parse (int argc, ACE_TCHAR **argv)
 {
-  int server_flag = 0;
+  int server_flag {};
 
   if (argc > 1 && argv[1][0] != '-')
   {
@@ -619,13 +605,13 @@ TAO_IMR_Op_List::parse (int argc, ACE_TCHAR **argv)
       switch (c)
       {
       case 'v': // verbose server display
-        this->verbose_server_information_ = 1;
+        this->verbose_server_information_ = true;
         break;
       case 't':
-        this->terse_ = 1;
+        this->terse_ = true;
         break;
       case 'a':
-        this->list_only_active_servers_ = 1;
+        this->list_only_active_servers_ = true;
         break;
       case 'n':
         this->how_many_ = ACE_OS::atoi (get_opts.opt_arg ());
@@ -789,19 +775,22 @@ TAO_IMR_Op_ShutdownRepo::parse (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-void
-TAO_IMR_Op_Register::addenv (ACE_TCHAR *opt)
+bool
+TAO_IMR_Op_Register::addenv (ACE_TCHAR const *opt)
 {
-  CORBA::ULong length = this->environment_vars_.length ();
-  // Increase the length of the sequence
-  this->environment_vars_.length (length + 1);
-  ACE_TString tokens (opt);
-  size_t index = tokens.find (ACE_TEXT("="));
-  // Insert at position length since that is our new element
-  this->environment_vars_ [length].name =
-    CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(tokens.substr (0, index).c_str ()));
-  this->environment_vars_ [length].value =
-    CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(tokens.substr (index + 1).c_str ()));
+  std::basic_string_view<ACE_TCHAR> const assignment (opt);
+  size_t const separator = assignment.find (ACE_TEXT ('='));
+  if (separator == assignment.npos || separator == 0)
+    {
+      return false;
+    }
+
+  std::basic_string<ACE_TCHAR> const name (assignment.substr (0, separator));
+  CORBA::ULong const index = this->environment_vars_.length ();
+  this->environment_vars_.length (index + 1);
+  this->environment_vars_[index].name = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (name.c_str ()));
+  this->environment_vars_[index].value = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (opt + separator + 1));
+  return true;
 }
 
 void
@@ -849,8 +838,11 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
         this->command_line_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
         break;
       case 'e':  // set environment variables
+        if (!this->addenv (get_opts.opt_arg ()))
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, "Option -e requires name=value.\n"), -1);
+          }
         this->set_environment_vars_ = true;
-        this->addenv( get_opts.opt_arg () );
         break;
       case 'w':  // Working Directory
         this->set_working_dir_ = true;
@@ -1022,65 +1014,47 @@ TAO_IMR_Op_IOR::run ()
           ), -1);
       }
 
-      CORBA::String_var imr_str =
-        this->imr_->_stubobj ()->
-        profile_in_use ()->to_string ();
-
-      // Search for "corbaloc:" alone, without the protocol.  This code
-      // should be protocol neutral.
-      char const corbaloc[] = "corbaloc:";
-      char *pos = ACE_OS::strstr (imr_str.inout (), corbaloc);
-
-      if (pos == 0)
-      {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not parse IMR IOR.\n"), -1);
-      }
-      else
-      {
-        pos = ACE_OS::strchr (pos + sizeof (corbaloc), ':');
-        pos = ACE_OS::strchr (pos + 1,
-          this->imr_->_stubobj ()->profile_in_use ()->object_key_delimiter ());
-
-        if (pos)
+      TAO_Profile const &profile = *this->imr_->_stubobj ()->profile_in_use ();
+      CORBA::String_var const imr_str = profile.to_string ();
+      constexpr std::string_view scheme = "corbaloc:";
+      if (imr_str.in () == nullptr)
         {
-          *(pos + 1) = 0;  // Crop the string
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not stringify ImR profile.\n"), -1);
         }
-        else
-        {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not parse IMR IOR.\n"), -1);
-        }
-      }
-      ACE_CString ior (imr_str.in ());
 
-      // Add the key
-      char const jacorb[] = "JACORB:";
-      char const *posjacorb = ACE_OS::strstr (server_name_.c_str (), jacorb);
-      if (posjacorb)
-      {
-        ior += posjacorb + sizeof(jacorb) - 1;
-      }
-      else
-      {
-        ior += this->server_name_;
-      }
+      std::string_view const address (imr_str.in ());
+      if (address.compare (0, scheme.size (), scheme) != 0)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Could not parse ImR IOR.\n"), -1);
+        }
+      size_t const protocol_end = address.find (':', scheme.size ());
+      if (protocol_end == address.npos)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Missing protocol in ImR IOR.\n"), -1);
+        }
+      size_t const delimiter = address.find (profile.object_key_delimiter (), protocol_end + 1);
+      if (delimiter == address.npos)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Missing object key delimiter in ImR IOR.\n"), -1);
+        }
+
+      std::string ior (address.substr (0, delimiter + 1));
+      std::string_view key (this->server_name_.c_str ());
+      constexpr std::string_view jacorb = "JACORB:";
+      if (key.compare (0, jacorb.size (), jacorb) == 0)
+        {
+          key.remove_prefix (jacorb.size ());
+        }
+      ior += key;
 
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\n"), ior.c_str ()));
 
-      if (this->filename_.length () > 0)
-      {
-        FILE *file = ACE_OS::fopen (this->filename_.c_str (), "w");
-
-        if (file == 0)
+      if (this->filename_.length () > 0
+          && ImR_IOR_File::write (this->filename_.c_str (), ior.c_str ()) != 0)
         {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-            ACE_TEXT ("Error: Unable to open %s for writing: %p\n"),
-            this->filename_.c_str ()),
-            -1);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not write IOR file: %p\n"),
+                                 this->filename_.c_str ()), -1);
         }
-
-        ACE_OS::fprintf (file, "%s", ior.c_str ());
-        ACE_OS::fclose (file);
-      }
     }
   catch (CORBA::Exception const& ex)
     {
@@ -1208,7 +1182,7 @@ TAO_IMR_Op_List::run ()
             return TAO_IMR_Op::NORMAL;
           }
 
-          for (CORBA::ULong i {}; i < server_list->length (); i++)
+          for (CORBA::ULong i {}; i < server_list->length (); ++i)
             {
               this->display_server_information (server_list[i]);
             }
@@ -1219,10 +1193,10 @@ TAO_IMR_Op_List::run ()
               for (bool done = false; !done; )
                 {
                   done = server_iter->next_n (this->how_many_, server_list.out());
-                  for (CORBA::ULong i {}; i < server_list->length (); i++)
-                  {
-                    this->display_server_information (server_list[i]);
-                  }
+                  for (CORBA::ULong i {}; i < server_list->length (); ++i)
+            {
+                      this->display_server_information (server_list[i]);
+            }
                 }
               server_iter->destroy ();
             }
@@ -1234,7 +1208,7 @@ TAO_IMR_Op_List::run ()
           this->imr_->find (this->server_name_.c_str (), si);
           if (std::strlen (si->server.in ()) > 0)
             {
-              this->verbose_server_information_ = 1;
+              this->verbose_server_information_ = true;
               this->display_server_information (si.in ());
             }
           else
@@ -1389,10 +1363,10 @@ TAO_IMR_Op_Register::run ()
 
   ImplementationRepository::ServerInformation_var server_information;
   ImplementationRepository::StartupOptions  local;
-  ImplementationRepository::StartupOptions* options {};
 
   try
     {
+      ImplementationRepository::StartupOptions* options {};
       this->imr_->find (this->server_name_.c_str (),
         server_information.out ());
 
@@ -1428,7 +1402,7 @@ TAO_IMR_Op_Register::run ()
 
       if (this->set_command_line_)
       {
-        options->command_line = CORBA::string_dup (this->command_line_.c_str ());
+        options->command_line = this->command_line_.c_str ();
       }
 
       if (this->set_environment_vars_)
@@ -1438,7 +1412,7 @@ TAO_IMR_Op_Register::run ()
 
       if (this->set_working_dir_)
       {
-        options->working_directory = CORBA::string_dup (this->working_dir_.c_str ());
+        options->working_directory = this->working_dir_.c_str ();
       }
 
       if (this->set_activation_ || is_add_)
@@ -1453,14 +1427,17 @@ TAO_IMR_Op_Register::run ()
 
       if (this->set_activator_)
         {
-          options->activator = CORBA::string_dup(this->activator_.c_str ());
+          options->activator = this->activator_.c_str ();
         }
       // If the command line is set, we must have an activator
       else if (this->set_command_line_ &&
               (options->activator.in () == 0 || *options->activator.in () == 0))
         {
           char host_name[MAXHOSTNAMELEN + 1] {};
-          ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
+          if (ACE_OS::hostname (host_name, MAXHOSTNAMELEN) == -1)
+            {
+              ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("tao_imr: %p\n"), ACE_TEXT ("hostname")), UNKNOWN);
+            }
           options->activator = CORBA::string_dup (host_name);
           if (!this->quiet_)
             {

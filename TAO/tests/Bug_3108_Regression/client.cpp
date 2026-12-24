@@ -5,21 +5,18 @@
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
-  bool server_shutdown {true};
   int task_count {45};
+  bool server_shutdown {true};
 };
-
-test_var global_client;
-int iterations = 100;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:c:x"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -46,7 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Client : public ACE_Task_Base
 {
 public:
-  Client (test_ptr server);
+  explicit Client (test_ptr server);
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;
@@ -55,7 +52,7 @@ public:
   int svc () override;
 
   /// The server.
-  test_var server_;
+  test_var const server_;
 };
 
 Client::Client (test_ptr server)
@@ -80,7 +77,7 @@ Client::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -93,12 +90,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj = orb->string_to_object (options.ior);
       test_var const server = test::_narrow (obj.in ());
       if (CORBA::is_nil (server.in ()))
-          {
-            ACE_ERROR_RETURN ((LM_DEBUG,
-                               "Nil reference <%s>\n",
-                               options.ior),
-                              1);
-          }
+      {
+        ACE_ERROR_RETURN ((LM_DEBUG, "Nil reference <%s>\n", options.ior), 1);
+      }
 
       Client client (server.in ());
       if (client.activate (THR_NEW_LWP | THR_JOINABLE, options.task_count) != 0)

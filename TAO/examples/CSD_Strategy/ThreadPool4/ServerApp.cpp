@@ -4,6 +4,8 @@
 #include "ClientTask.h"
 #include "OrbShutdownTask.h"
 #include "ace/Get_Opt.h"
+#include "ace/Log_Msg.h"
+#include "ace/OS_NS_unistd.h"
 #include "tao/CSD_ThreadPool/CSD_TP_Strategy.h"
 #include "tao/Intrusive_Ref_Count_Handle_T.h"
 #include "tao/Messaging/Messaging.h"
@@ -11,14 +13,6 @@
 // To force static load the service.
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
-
-
-ServerApp::ServerApp()
-: synch_with_server_ (0)
-{
-}
-
-
 
 int
 ServerApp::run (int argc, ACE_TCHAR* argv[])
@@ -37,36 +31,31 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   TheOrbShutdownTask::instance ()->orb (this->orb_.in ());
 
-  if (synch_with_server_)
-  {
-    CORBA::Object_var const manager_object = orb_->resolve_initial_references("ORBPolicyManager");
-
-    CORBA::PolicyManager_var const policy_manager
-      = CORBA::PolicyManager::_narrow(manager_object.in());
-
-    if (CORBA::is_nil (policy_manager.in ()))
+  if (this->synch_with_server_)
     {
-      ACE_ERROR ((LM_ERROR,
-                  " (%P|%t) Panic: nil PolicyManager\n"));
-      throw TestException ();
-    }
+      CORBA::Object_var const manager_object = this->orb_->resolve_initial_references ("ORBPolicyManager");
+
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (manager_object.in ());
+
+      if (CORBA::is_nil (policy_manager.in ()))
+        {
+          ACE_ERROR ((LM_ERROR, "(%P|%t) Panic: nil PolicyManager\n"));
+          throw TestException ();
+        }
 
       CORBA::Any policy_value;
       policy_value <<= Messaging::SYNC_WITH_SERVER;
       CORBA::PolicyList policies (1);
       policies.length (1);
 
-    policies[0] =
-      orb_->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
-                          policy_value);
+      policies[0] = this->orb_->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, policy_value);
 
       policy_manager->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
 
       policies[0]->destroy ();
     }
 
-  CORBA::Object_var const obj
-    = orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var const obj = this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
     {
@@ -119,7 +108,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   csd_tp_strategy->set_num_threads (2);
 
   // Tell the strategy to apply itself to the child poa.
-  if (csd_tp_strategy->apply_to(child_poa_1.in()) == false)
+  if (!csd_tp_strategy->apply_to (child_poa_1.in ()))
     {
       ACE_ERROR ((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
                   "Failed to apply custom dispatching strategy to child poa 1.\n"));
@@ -159,7 +148,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     }
 
   // Run the ORB event loop.
-  orb_->run();
+  this->orb_->run ();
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp ORB has stopped running.\n"));
 
@@ -177,11 +166,11 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp is destroying the Root POA.\n"));
 
   // Tear-down the root poa and orb_.
-  root_poa->destroy(1, 1);
+  root_poa->destroy (true, true);
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp is destroying the ORB.\n"));
 
-  orb_->destroy();
+  this->orb_->destroy ();
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) ServerApp has completed running successfully.\n"));
 
@@ -202,7 +191,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
       {
         case 's':
-          this->synch_with_server_ = 1;
+          this->synch_with_server_ = true;
           break;
 
         case '?':
@@ -221,8 +210,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 Foo_ptr
 ServerApp::create_foo (PortableServer::POA_ptr poa, char const *servant_name)
 {
-  PortableServer::ServantBase_var servant
-    = new Foo_i(servant_name);
+  PortableServer::ServantBase_var servant = new Foo_i;
 
   PortableServer::ObjectId_var id = PortableServer::string_to_ObjectId (servant_name);
 
@@ -232,9 +220,7 @@ ServerApp::create_foo (PortableServer::POA_ptr poa, char const *servant_name)
 
   if (CORBA::is_nil (obj.in ()))
     {
-      ACE_ERROR((LM_ERROR,
-                  "(%P|%t) Failed to activate servant (%s).\n",
-                  servant_name));
+      ACE_ERROR ((LM_ERROR, "(%P|%t) Failed to activate servant (%C).\n", servant_name));
       throw TestException ();
     }
 
@@ -246,8 +232,7 @@ ServerApp::create_foo (PortableServer::POA_ptr poa, char const *servant_name)
 Callback_ptr
 ServerApp::create_callback (PortableServer::POA_ptr poa, char const *servant_name)
 {
-  PortableServer::ServantBase_var servant
-    = new Callback_i();
+  PortableServer::ServantBase_var servant = new Callback_i;
 
   PortableServer::ObjectId_var id = PortableServer::string_to_ObjectId ("callback");
 
@@ -256,12 +241,10 @@ ServerApp::create_callback (PortableServer::POA_ptr poa, char const *servant_nam
   CORBA::Object_var obj = poa->id_to_reference (id.in ());
 
   if (CORBA::is_nil (obj.in ()))
-  {
-    ACE_ERROR((LM_ERROR,
-      "(%P|%t) Failed to activate servant (%s).\n",
-      servant_name));
-    throw TestException ();
-  }
+    {
+      ACE_ERROR ((LM_ERROR, "(%P|%t) Failed to activate servant (%C).\n", servant_name));
+      throw TestException ();
+    }
 
   Callback_var callback = Callback::_narrow (obj.in ());
 
@@ -269,13 +252,13 @@ ServerApp::create_callback (PortableServer::POA_ptr poa, char const *servant_nam
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
-             "Usage:  %s [options]\n\n"
-             "OPTIONS:\n\n"
-             "\t[-s <synch_with_server>]\n"
-             "\t[-?]\n\n",
-             this->exe_name_.c_str ()));
+              ACE_TEXT ("Usage:  %s [options]\n\n")
+              ACE_TEXT ("OPTIONS:\n\n")
+              ACE_TEXT ("\t[-s <synch_with_server>]\n")
+              ACE_TEXT ("\t[-?]\n\n"),
+              this->exe_name_.c_str ()));
 }
 

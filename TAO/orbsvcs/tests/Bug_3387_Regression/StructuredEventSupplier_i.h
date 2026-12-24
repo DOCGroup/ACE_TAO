@@ -7,7 +7,7 @@ class StructuredEventSupplier_i :
   public virtual POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-    StructuredEventSupplier_i (CORBA::ORB_ptr orb);
+  explicit StructuredEventSupplier_i (CORBA::ORB_ptr orb);
 
   StructuredEventSupplier_i (StructuredEventSupplier_i const &) = delete;
   StructuredEventSupplier_i (StructuredEventSupplier_i &&) = delete;

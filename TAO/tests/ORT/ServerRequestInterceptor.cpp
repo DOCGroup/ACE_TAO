@@ -1,8 +1,7 @@
 #include "ServerRequestInterceptor.h"
-#include <cstring>
 
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ServerRequestInterceptor::ServerRequestInterceptor (char const *orb_id, PortableServer::Current_ptr poa_current)
   : orb_id_ (orb_id),
@@ -62,28 +61,27 @@ ServerRequestInterceptor::receive_request (
   // RootPOA.
   ACE_ASSERT (!CORBA::is_nil (parent_poa.in ()));
 
-  PortableInterceptor::AdapterName_var name =
-    ri->adapter_name ();
+  PortableInterceptor::AdapterName_var adapter_name = ri->adapter_name ();
 
   ACE_DEBUG ((LM_INFO,
               "POA Hierarchy:\n"
               "==============\n"));
 
-  CORBA::ULong const len = name->length ();
+  CORBA::ULong const len = adapter_name->length ();
 
   // Make sure there is more than one AdapterName in the AdapterName
   // sequence since the servant should have been registered with a
   // child POA, not the RootPOA.
   ACE_ASSERT (len > 1);
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
-      for (CORBA::ULong j = 0; j < i; ++j)
+      for (CORBA::ULong j {}; j < i; ++j)
         ACE_DEBUG ((LM_INFO, "\t"));
 
       ACE_DEBUG ((LM_INFO,
                   "%C\n",
-                  static_cast<char const*>(name[i])));
+                  static_cast<char const*> (adapter_name[i])));
     }
 
   ACE_DEBUG ((LM_INFO,
@@ -92,7 +90,7 @@ ServerRequestInterceptor::receive_request (
 
   // Make sure the name of the RootPOA is the first in the AdapterName
   // sequence.
-  ACE_ASSERT (std::strcmp ("RootPOA", name[(CORBA::ULong) 0]) == 0);
+  ACE_ASSERT (std::strcmp ("RootPOA", adapter_name[(CORBA::ULong) 0]) == 0);
 
   CORBA::String_var orb_id = ri->orb_id ();
 

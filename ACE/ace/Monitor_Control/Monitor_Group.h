@@ -32,7 +32,7 @@ namespace ACE
     class MONITOR_CONTROL_Export Monitor_Group : public Monitor_Base
     {
     public:
-      Monitor_Group (char const* name);
+      explicit Monitor_Group (char const* name);
       Monitor_Group (Monitor_Group const &) = delete;
       Monitor_Group (Monitor_Group &&) = delete;
       Monitor_Group &operator= (Monitor_Group const &) = delete;
@@ -53,6 +53,7 @@ namespace ACE
       using MEMBERS = ACE_Unbounded_Queue<Monitor_Base *>;
       using MEMBERS_ITERATOR = ACE_Unbounded_Queue_Const_Iterator<Monitor_Base *>;
 
+      /// The group borrows these pointers; their owners must keep them alive.
       MEMBERS members_;
     };
   }

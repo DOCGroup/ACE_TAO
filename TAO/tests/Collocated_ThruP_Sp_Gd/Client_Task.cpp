@@ -13,23 +13,22 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
 int
 Client_Task::svc ()
 {
-  CORBA::Boolean exception = false;
   try
     {
-      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp {this->corb_->string_to_object (this->input_.c_str ())};
 
       Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
-                             input_),
-                             1);
+                             ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
+                             this->input_.c_str ()),
+                           1);
         }
       try
         {
-          CORBA::String_var const the_string = hello->get_string ();
+          CORBA::String_var const the_string {hello->get_string ()};
 
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                       the_string.in ()));
@@ -38,9 +37,8 @@ Client_Task::svc ()
         }
       catch (CORBA::INTERNAL const &)
         {
-          exception = true;
           ACE_DEBUG ((LM_DEBUG, "OK: Client_Task Expected exception received\n"));
-          corb_->destroy ();
+          this->corb_->destroy ();
           return 0;
         }
     }
@@ -49,9 +47,6 @@ Client_Task::svc ()
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-  if (!exception)
-    {
-      ACE_ERROR ((LM_ERROR, "(ERROR: Client_Task::svc Expected exception not received\n"));
-    }
+  ACE_ERROR ((LM_ERROR, "(ERROR: Client_Task::svc Expected exception not received\n"));
   return 0;
 }

@@ -105,7 +105,7 @@ ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::put (ACE_Message_Block *mb,
                                      ACE_Time_Value *tv)
 {
   ACE_TRACE ("ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::put");
-  int res = 0;
+  int res {};
 
   if (mb->msg_type () == ACE_Message_Block::MB_IOCTL
       && (res = this->control (mb)) == -1)
@@ -144,12 +144,15 @@ ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::info (ACE_TCHAR **strp, size_t leng
   ACE_TRACE ("ACE_Stream_Head<ACE_SYNCH_USE, TIME_POLICY>::info");
   ACE_TCHAR const * const name = this->name ();
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (name)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (name);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, name, length);
+  ACE_OS::strsncpy (*strp, name, length);
   return static_cast<int> (ACE_OS::strlen (name));
 }
 
@@ -292,12 +295,15 @@ ACE_Stream_Tail<ACE_SYNCH_USE, TIME_POLICY>::info (ACE_TCHAR **strp, size_t leng
   ACE_TRACE ("ACE_Stream_Tail<ACE_SYNCH_USE, TIME_POLICY>::info");
   ACE_TCHAR const * const name = this->name ();
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (name)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (name);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, name, length);
+  ACE_OS::strsncpy (*strp, name, length);
   return static_cast<int> (ACE_OS::strlen (name));
 }
 
@@ -373,12 +379,15 @@ ACE_Thru_Task<ACE_SYNCH_USE, TIME_POLICY>::info (ACE_TCHAR **strp,
   ACE_TRACE ("ACE_Thru_Task<ACE_SYNCH_USE, TIME_POLICY>::info");
   ACE_TCHAR const * const name = this->name ();
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (name)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (name);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*strp, name, length);
+  ACE_OS::strsncpy (*strp, name, length);
   return static_cast<int> (ACE_OS::strlen (name));
 }
 

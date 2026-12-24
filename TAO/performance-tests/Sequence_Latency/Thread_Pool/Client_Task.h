@@ -33,26 +33,21 @@ private:
   /// Make sure that the current thread has a connection available.
   void validate_connection ();
 
-  /// Some performance test methods
-  void test_octet_seq ();
-  void test_long_seq ();
-  void test_short_seq ();
-  void test_char_seq ();
-  void test_longlong_seq ();
-  void test_double_seq ();
+  template <typename Sequence, typename Operation>
+  void test_sequence (Operation const operation);
 
 private:
   /// The data type of the sequence load to be tested
   ACE_TCHAR const *data_type_;
 
   /// The size of the sequence data
-  int size_;
+  int const size_;
 
   /// The object reference used for this test
   Test::Roundtrip_var roundtrip_;
 
   /// The number of iterations
-  int niterations_;
+  int const niterations_;
 
   /// Keep track of the latency (minimum, average, maximum and jitter)
   ACE_Basic_Stats latency_;

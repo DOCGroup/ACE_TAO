@@ -9,6 +9,7 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/SOCK_Connector.h"
 #include "ace/INET_Addr.h"
+#include <memory>
 
 #define LOGGER_PORT 20009
 
@@ -16,25 +17,24 @@ class Callback : public ACE_Log_Msg_Callback
 {
 public:
   Callback ()
-    {
-      this->logger_ = new ACE_SOCK_Stream;
-      ACE_SOCK_Connector connector;
-      ACE_INET_Addr const addr (LOGGER_PORT, ACE_DEFAULT_SERVER_HOST);
+    : logger_ (std::make_unique<ACE_SOCK_Stream> ())
+  {
+    ACE_SOCK_Connector connector;
+    ACE_INET_Addr const addr (LOGGER_PORT, ACE_DEFAULT_SERVER_HOST);
 
-      if (connector.connect (*(this->logger_), addr) == -1)
-        {
-          delete this->logger_;
-          this->logger_ = 0;
-        }
-    }
+    if (connector.connect (*(this->logger_), addr) == -1)
+      {
+        this->logger_.reset ();
+      }
+  }
+
   ~Callback () override
-    {
-      if (this->logger_)
-        {
-          this->logger_->close ();
-        }
-      delete this->logger_;
-    }
+  {
+    if (this->logger_)
+      {
+        this->logger_->close ();
+      }
+  }
   Callback (Callback const &) = delete;
   Callback (Callback &&) = delete;
   Callback &operator= (Callback const &) = delete;
@@ -52,17 +52,16 @@ public:
         return;
       }
 
-      ACE_OutputCDR cdr;
-      cdr << log_record;
-      if (this->logger_->send_n (cdr.begin ()) == -1)
-        {
-          delete this->logger_;
-          this->logger_ = 0;
-        }
-    }
+    ACE_OutputCDR cdr;
+    cdr << log_record;
+    if (this->logger_->send_n (cdr.begin ()) == -1)
+      {
+        this->logger_.reset ();
+      }
+  }
 
 private:
-  ACE_SOCK_Stream *logger_;
+  std::unique_ptr<ACE_SOCK_Stream> logger_;
 };
 
 #endif /* APG_CALLBACK3_H */

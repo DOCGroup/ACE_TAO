@@ -2,13 +2,16 @@
 #define TAO_TRADER_INTERFACES_CPP
 
 #include "orbsvcs/Trader/Trader_Interfaces.h"
-#include <cstring>
-#include <memory>
 #include "orbsvcs/Trader/Trader_T.h"
 #include "ace/INET_Addr.h"
 #include "orbsvcs/Trader/Trader_Constraint_Visitors.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <cstring>
+#include <memory>
+#include <new>
+#include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -27,14 +30,7 @@ template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::~TAO_Lookup ()
 {
   ACE_GUARD (TRADER_LOCK_TYPE, trader_mon, this->lock_);
-  for (Request_Ids::ITERATOR riter (this->request_ids_);
-       ! riter.done ();
-       riter.advance ())
-    {
-      const CosTrading::Admin::OctetSeq** old_seq = nullptr;
-      riter.next (old_seq);
-      delete *old_seq;
-    }
+  this->request_ids_.clear ();
 }
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE> void
@@ -95,8 +91,7 @@ query (char const *type,
   // Retrieve the type description struct from the Service Type Repos.
   TAO_Support_Attributes_i const& support_attrs =
     this->trader_.support_attributes ();
-  CosTradingRepos::ServiceTypeRepository_ptr rep =
-    support_attrs.service_type_repos ();
+  CosTradingRepos::ServiceTypeRepository_ptr rep = support_attrs.service_type_repos ();
   CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
     rep->fully_describe_type (type);
 
@@ -294,7 +289,7 @@ lookup_all_subtypes (char const *type,
         super_types = type_struct->super_types;
       CORBA::ULong const num_super_types = super_types.length ();
 
-      for (CORBA::ULong j {}; j < num_super_types; j++)
+      for (CORBA::ULong j {}; j < num_super_types; ++j)
         {
           if (std::strcmp (type_struct->super_types[j], type) == 0)
             {
@@ -402,7 +397,7 @@ fill_receptacles (char const */* type */,
 
   // Clear the preference intrerpreter of superfluous items.
   size_t const num_offers = pref_inter.num_offers ();
-  for (size_t j {}; j < num_offers; j++)
+  for (size_t j {}; j < num_offers; ++j)
     {
       CosTrading::Offer* offer {};
       CosTrading::OfferId offer_id {};
@@ -740,6 +735,7 @@ seen_request_id (TAO_Policies& policies,
                  CosTrading::Admin::OctetSeq const*& seq)
 {
   CORBA::Boolean return_value {};
+  std::unique_ptr<CosTrading::Admin::OctetSeq const> request_id;
 
   seq = policies.request_id ();
 
@@ -748,6 +744,7 @@ seen_request_id (TAO_Policies& policies,
       CosTrading::Admin_ptr admin_if =
         this->trader_.trading_components ().admin_if ();
       seq = admin_if->request_id_stem ();
+      request_id.reset (seq);
     }
   else
     {
@@ -756,34 +753,35 @@ seen_request_id (TAO_Policies& policies,
       ACE_NEW_THROW_EX (seq,
                         CosTrading::Admin::OctetSeq (*seq),
                         CORBA::NO_MEMORY ());
+      request_id.reset (seq);
     }
 
   ACE_GUARD_RETURN (TRADER_LOCK_TYPE, trader_mon, this->lock_, 1);
 
-  for (Request_Ids::ITERATOR riter (this->request_ids_);
-       ! riter.done ();
-       riter.advance ())
+  for (std::unique_ptr<CosTrading::Admin::OctetSeq const> const &old_seq : this->request_ids_)
     {
-      const CosTrading::Admin::OctetSeq** old_seq = nullptr;
-      riter.next (old_seq);
-
-      if (**old_seq == *seq)
+      if (*old_seq == *seq)
         {
-          return_value = 1;
+          return_value = true;
           break;
         }
     }
 
   if (! return_value)
     {
-      if (this->request_ids_.size () == IDS_SAVED)
+      try
         {
-          const CosTrading::Admin::OctetSeq* octet_seq = nullptr;
-          this->request_ids_.dequeue_head (octet_seq);
-          delete octet_seq;
+          this->request_ids_.push_back (std::move (request_id));
+        }
+      catch (std::bad_alloc const&)
+        {
+          throw CORBA::NO_MEMORY ();
         }
 
-      this->request_ids_.enqueue_tail (seq);
+      if (this->request_ids_.size () > IDS_SAVED)
+        {
+          this->request_ids_.pop_front ();
+        }
     }
 
   return return_value;
@@ -817,10 +815,8 @@ _cxx_export (CORBA::Object_ptr reference,
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
 
   CosTrading::Offer* offer {};
-  TAO_Support_Attributes_i& support_attrs =
-    this->trader_.support_attributes ();
-  CosTradingRepos::ServiceTypeRepository_ptr rep =
-    support_attrs.service_type_repos ();
+  TAO_Support_Attributes_i& support_attrs = this->trader_.support_attributes ();
+  CosTradingRepos::ServiceTypeRepository_ptr rep = support_attrs.service_type_repos ();
 
   // Yank our friend, the type struct, and confirm that the given
   // properties match the type definition.
@@ -846,20 +842,9 @@ _cxx_export (CORBA::Object_ptr reference,
   // to their types and strength.
   this->validate_properties (type, type_struct.ptr (), properties);
 
-  // CORBA::ULong plength = properties.length ();
   ACE_NEW_THROW_EX (offer, CosTrading::Offer, CORBA::NO_MEMORY ());
 
-  // No copying, no memory leaks. Violates the "in" parameter semantics
-  // when this object is colocated with the client, however.
-  //  CosTrading::PropertySeq* hack_seq =
-  //    const_cast<CosTrading::PropertySeq*> (&properties);
-  //  CosTrading::Property* pbuf = hack_seq->get_buffer (1);
-
-  //  CosTrading::PropertySeq* hack_seq =
-  //    const_cast<CosTrading::PropertySeq*> (&properties);
-  //  CosTrading::Property* pbuf = hack_seq->get_buffer (0);
-  //  offer->properties.replace (plength, plength, pbuf, 0);
-  //  offer->properties._allocate_buffer (plength);
+  // Copy the properties so the offer owns its sequence independently.
   offer->properties = properties;
   offer->reference = reference->_duplicate (reference);
 
@@ -876,7 +861,7 @@ withdraw (char const *id)
 {
   // Get service type map.
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
-  offer_database.remove_offer ((CosTrading::OfferId) id);
+  offer_database.remove_offer (id);
 }
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
@@ -885,12 +870,11 @@ TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
 describe (char const *id)
 {
   // Get service type map.
-  char* type {};
+  char const* type {};
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
 
   // Perform a lookup to find the offer.
-  CosTrading::Offer* offer =
-    offer_database.lookup_offer ((CosTrading::OfferId) id, type);
+  CosTrading::Offer* offer = offer_database.lookup_offer (id, type);
 
   CosTrading::Register::OfferInfo* offer_info {};
   ACE_NEW_THROW_EX (offer_info, CosTrading::Register::OfferInfo, CORBA::NO_MEMORY ());
@@ -922,21 +906,19 @@ modify (char const *id,
       throw CosTrading::NotImplemented ();
     }
 
-  char* type {};
-  TAO_Support_Attributes_i& support_attrs =
-    this->trader_.support_attributes ();
+  char const* type {};
+  TAO_Support_Attributes_i& support_attrs = this->trader_.support_attributes ();
   CosTradingRepos::ServiceTypeRepository_ptr rep =
     support_attrs.service_type_repos ();
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
 
   CosTrading::Offer* offer = offer_database.
-    lookup_offer (const_cast<CosTrading::OfferId> (id), type);
+    lookup_offer (id, type);
 
   if (offer != nullptr)
     {
       // Yank our friend, the type struct.
-      CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
-        rep->fully_describe_type (type);
+      CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct = rep->fully_describe_type (type);
       TAO_Offer_Modifier offer_mod (type, type_struct.in (), offer);
 
       // Delete, add, and change properties of the offer.
@@ -994,21 +976,21 @@ withdraw_using_constraint (char const *type,
 
         TAO_Trader_Constraint_Evaluator evaluator (offer, dp_support);
         if (constr_inter.evaluate (evaluator))
-          ids.enqueue_tail (offer_iter.get_id ());
+          {
+            CORBA::String_var offer_id (offer_iter.get_id ());
+            ids.emplace_back (offer_id.in ());
+          }
 
         offer_iter.next_offer ();
       }
   }
 
-  if (ids.size () != 0)
+  if (! ids.empty ())
     {
-      while (! ids.is_empty ())
+      while (! ids.empty ())
         {
-          char* offer_id = nullptr;
-
-          ids.dequeue_head (offer_id);
-          offer_database.remove_offer (offer_id);
-          CORBA::string_free (offer_id);
+          offer_database.remove_offer (ids.front ().c_str ());
+          ids.pop_front ();
         }
     }
   else
@@ -1082,14 +1064,13 @@ validate_properties (char const *type,
                      CosTradingRepos::ServiceTypeRepository::TypeStruct const* type_struct,
                      CosTrading::PropertySeq const& properties)
 {
-  CORBA::ULong length = properties.length ();
   CosTradingRepos::ServiceTypeRepository::PropStructSeq const&prop_types = type_struct->props;
   TAO_Property_Evaluator_By_Name prop_eval (properties);
 
   // Perform property validation
-  length = prop_types.length ();
+  CORBA::ULong const length = prop_types.length ();
 
-  for (CORBA::ULong i {}; i < length; i++)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       CosTradingRepos::ServiceTypeRepository::PropStruct const&
         prop_struct = prop_types[i];
@@ -1423,6 +1404,7 @@ list_offers (CORBA::ULong how_many,
 
   TAO_Offer_Database<MAP_LOCK_TYPE>& type_map = this->trader_.offer_database ();
   TAO_Offer_Id_Iterator* offer_id_iter = type_map.retrieve_all_offer_ids ();
+  PortableServer::ServantBase_var offer_id_iter_owner = offer_id_iter;
 
   id_itr = CosTrading::OfferIdIterator::_nil ();
   if (how_many > 0)
@@ -1432,10 +1414,7 @@ list_offers (CORBA::ULong how_many,
       if (check == 1)
         {
           id_itr = offer_id_iter->_this ();
-          offer_id_iter->_remove_ref ();
         }
-      else
-        delete offer_id_iter;
     }
   else
     {

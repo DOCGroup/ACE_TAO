@@ -42,9 +42,9 @@ public:
   explicit TAO_ETCL_Literal_Constraint (CORBA::Boolean boolean);
   explicit TAO_ETCL_Literal_Constraint (CORBA::Double doub);
   explicit TAO_ETCL_Literal_Constraint (char const *str);
-  explicit TAO_ETCL_Literal_Constraint (CORBA::Any* any);
+  explicit TAO_ETCL_Literal_Constraint (CORBA::Any const *any);
   TAO_ETCL_Literal_Constraint (TAO_ETCL_Literal_Constraint const &lit);
-  TAO_ETCL_Literal_Constraint (ETCL_Literal_Constraint const* lit);
+  explicit TAO_ETCL_Literal_Constraint (ETCL_Literal_Constraint const *lit);
   ~TAO_ETCL_Literal_Constraint () override;
 
   void operator= (TAO_ETCL_Literal_Constraint const &co);
@@ -82,6 +82,8 @@ public:
   /// Ensure both operands are of the same simple numeric type.
   Literal_Type widest_type (ETCL_Literal_Constraint const &rhs) override;
 
+  Literal_Type expr_type () const override;
+
   /// Determine the comparable Expression Type from the CORBA type
   static Literal_Type
   comparable_type (CORBA::TypeCode_ptr type);
@@ -91,6 +93,8 @@ private:
   void copy (TAO_ETCL_Literal_Constraint const &co);
 
   /// Possible literal type not covered by the base class.
+  /// This pointer owns one intrusive reference, managed by copy() and the
+  /// destructor using Any_Impl::_add_ref() and Any_Impl::_remove_ref().
   TAO::Any_Impl *any_ {};
 };
 

@@ -11,11 +11,11 @@
 #include "wchar_reference.h"
 #include "ace/Log_Msg.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
+#include <cwchar>
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
 
-ACE_OS::WChar
+ACE_OS::WChar const
 wchar_reference::ref_wchar[NUM_KEYS] =
   {1234};
 
@@ -31,50 +31,49 @@ ACE_OS::WChar const *
 wchar_reference::ref_except[NUM_KEYS] =
   {L"TEST EXCEPTION"};
 
-wchar_reference::wchar_reference(int v)
-  : verbose_ (v)
+wchar_reference::wchar_reference (bool verbose)
+  : verbose_ (verbose)
 {
 }
 
 void
-wchar_reference::set_verbose(int v)
+wchar_reference::set_verbose (bool verbose)
 {
-  this->verbose_ = v;
+  this->verbose_ = verbose;
 }
 
 ACE_OS::WChar
-wchar_reference::get_wchar (short key)
+wchar_reference::get_wchar (short key) const
 {
   return wchar_reference::ref_wchar[key];
 }
 
 ACE_OS::WChar const *
-wchar_reference::get_wstring (short key)
+wchar_reference::get_wstring (short key) const
 {
   return wchar_reference::ref_wstring[key];
 }
 
 ACE_OS::WChar *
-wchar_reference::get_warray (short key)
+wchar_reference::get_warray (short key) const
 {
   return wchar_reference::ref_warray[key];
 }
 
 void
-wchar_reference::assign_warray (short key,
-                                ACE_OS::WChar *warray)
+wchar_reference::assign_warray (short key, ACE_OS::WChar *warray) const
 {
   std::memcpy (warray, wchar_reference::ref_warray[key], WARRAY_LENGTH * sizeof (ACE_OS::WChar));
 }
 
 ACE_OS::WChar const *
-wchar_reference::get_except (short key)
+wchar_reference::get_except (short key) const
 {
   return wchar_reference::ref_except[key];
 }
 
 bool
-wchar_reference::match_wchar (short key, ACE_OS::WChar test)
+wchar_reference::match_wchar (short key, ACE_OS::WChar test) const
 {
   if (verbose_)
     {
@@ -86,7 +85,7 @@ wchar_reference::match_wchar (short key, ACE_OS::WChar test)
 }
 
 bool
-wchar_reference::match_wstring (short key, ACE_OS::WChar const *test)
+wchar_reference::match_wstring (short key, ACE_OS::WChar const *test) const
 {
   if (key == -1)
     {
@@ -94,10 +93,10 @@ wchar_reference::match_wstring (short key, ACE_OS::WChar const *test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT("match_wstring: expecting nul string, ")
-                      ACE_TEXT("got string length %d\n"),
-                      ACE_OS::strlen (test)));
+                      ACE_TEXT("got string length %B\n"),
+                      std::wcslen (test)));
         }
-      return (ACE_OS::strlen (test) == 0);
+      return std::wcslen (test) == 0;
     }
   if (verbose_)
     {
@@ -105,18 +104,18 @@ wchar_reference::match_wstring (short key, ACE_OS::WChar const *test)
                   ACE_TEXT("match_wstring: expecting %W, got %W for key %d\n"),
                   wchar_reference::ref_wstring[key],test,key));
     }
-  return ACE_OS::strcmp(wchar_reference::ref_wstring[key],test) == 0;
+  return std::wcscmp (wchar_reference::ref_wstring[key], test) == 0;
 }
 
 bool
-wchar_reference::match_warray (short key, ACE_OS::WChar const *test)
+wchar_reference::match_warray (short key, ACE_OS::WChar const *test) const
 {
   if (verbose_)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT("match_warray: key %d\n"),key));
     }
-  for (size_t i = 0; i < WARRAY_LENGTH; i++)
+  for (size_t i = 0; i < WARRAY_LENGTH; ++i)
     {
       if (verbose_)
         {
@@ -134,7 +133,7 @@ wchar_reference::match_warray (short key, ACE_OS::WChar const *test)
 }
 
 bool
-wchar_reference::match_except(short key, ACE_OS::WChar const *test)
+wchar_reference::match_except (short key, ACE_OS::WChar const *test) const
 {
   if (verbose_)
     {
@@ -142,70 +141,69 @@ wchar_reference::match_except(short key, ACE_OS::WChar const *test)
                   ACE_TEXT("match_except: expecting %W, got %W for key %d\n"),
                   wchar_reference::ref_except[key],test,key));
     }
-  return ACE_OS::strcmp(wchar_reference::ref_except[key],test) == 0;
+  return std::wcscmp (wchar_reference::ref_except[key], test) == 0;
 }
 #else // ACE_HAS_WCHAR
-wchar_reference::wchar_reference(int v)
-  : verbose_ (v)
+wchar_reference::wchar_reference (bool verbose)
+  : verbose_ (verbose)
 {
 }
 
 void
-wchar_reference::set_verbose(int v)
+wchar_reference::set_verbose (bool verbose)
 {
-  this->verbose_ = v;
+  this->verbose_ = verbose;
 }
 
 ACE_OS::WChar
-wchar_reference::get_wchar (short )
+wchar_reference::get_wchar (short) const
 {
-  return 0;
+  return {};
 }
 
 ACE_OS::WChar const *
-wchar_reference::get_wstring (short )
+wchar_reference::get_wstring (short) const
 {
-  return 0;
+  return {};
 }
 
 ACE_OS::WChar *
-wchar_reference::get_warray (short )
+wchar_reference::get_warray (short) const
 {
-  return 0;
+  return {};
 }
 
 void
-wchar_reference::assign_warray (short ,
-                                ACE_OS::WChar *)
+wchar_reference::assign_warray (short, ACE_OS::WChar *) const
 {
 }
 
-const ACE_OS::WChar *
-wchar_reference::get_except (short )
+ACE_OS::WChar const *
+wchar_reference::get_except (short) const
 {
-  return nullptr;
+  return {};
 }
 
 bool
-wchar_reference::match_wchar (short , ACE_OS::WChar )
+wchar_reference::match_wchar (short, ACE_OS::WChar) const
 {
   return false;
 }
 
 bool
-wchar_reference::match_wstring (short , ACE_OS::WChar const *)
+wchar_reference::match_wstring (short, ACE_OS::WChar const *) const
 {
   return false;
 }
 
 bool
-wchar_reference::match_warray (short , ACE_OS::WChar const *)
+wchar_reference::match_warray (short, ACE_OS::WChar const *) const
 {
   return false;
 }
 
 bool
-wchar_reference::match_except (short, ACE_OS::WChar const *)
+wchar_reference::match_except (short, ACE_OS::WChar const *) const
 {
   return false;
 }

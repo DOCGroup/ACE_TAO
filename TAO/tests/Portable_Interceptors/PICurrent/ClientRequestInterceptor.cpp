@@ -1,8 +1,7 @@
 #include "ClientRequestInterceptor.h"
-#include <cstring>
 #include "tao/CORBA_String.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ClientRequestInterceptor::ClientRequestInterceptor (
   PortableInterceptor::SlotId id,
@@ -29,9 +28,9 @@ ClientRequestInterceptor::send_request (PortableInterceptor::ClientRequestInfo_p
   CORBA::String_var op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
-    {
-      return; // Don't mess with PICurrent if not invoking test method.
-    }
+  {
+    return; // Don't mess with PICurrent if not invoking test method.
+  }
 
   try
     {
@@ -66,7 +65,7 @@ ClientRequestInterceptor::send_request (PortableInterceptor::ClientRequestInfo_p
 
       // Now retrieve the data from the RSC again.  It should not have
       // changed!
-      CORBA::Long number2 = -1;
+      CORBA::Long number2 (-1);
 
       CORBA::Any_var data2 =
         ri->get_slot (this->slot_id_);

@@ -1,17 +1,16 @@
 #include "ace/Get_Opt.h"
 #include "ace/Synch.h"
 #include "testC.h"
-
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+#include <iterator>
 
 int
-parse_args (int argc, ACE_TCHAR * argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -20,7 +19,7 @@ parse_args (int argc, ACE_TCHAR * argv[])
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("usage:  %s ")
-                           ACE_TEXT ("-v ")
+                           ACE_TEXT ("-k <iorfile> ")
                            ACE_TEXT ("\n"),
                            argv [0]),
                           -1);
@@ -102,7 +101,7 @@ call_seq_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::seq_bd_str_var res =
+      ::Test::seq_bd_str_var const res =
         server->seq_method (where,
                             arg1,
                             arg2,
@@ -138,7 +137,7 @@ call_seq_method_s (::Test::A_ptr server,
 {
   try
     {
-      ::Test::seq_bds_str_var res =
+      ::Test::seq_bds_str_var const res =
         server->seq_method_s (where,
                               arg1,
                               arg2,
@@ -174,7 +173,7 @@ call_arr_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::arr_bd_str_var res =
+      ::Test::arr_bd_str_var const res =
         server->arr_method (where,
                             arg1,
                             arg2,
@@ -210,7 +209,7 @@ call_arr_method_s (::Test::A_ptr server,
 {
   try
     {
-      ::Test::arr_bds_str_var res =
+      ::Test::arr_bds_str_var const res =
         server->arr_method_s (where,
                               arg1,
                               arg2,
@@ -246,7 +245,7 @@ call_sct_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::sct_var res =
+      ::Test::sct_var const res =
         server->sct_method (where,
                             arg1,
                             arg2,
@@ -282,7 +281,7 @@ call_unn_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::unn_var res =
+      ::Test::unn_var const res =
         server->unn_method (where,
                             arg1,
                             arg2,
@@ -318,7 +317,7 @@ call_vbx_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::val_bd_str_var res =
+      ::Test::val_bd_str_var const res =
         server->vbx_method (where,
                             arg1,
                             arg2,
@@ -354,7 +353,7 @@ call_vbx_method_s (::Test::A_ptr server,
 {
   try
     {
-      ::Test::val_bds_str_var res =
+      ::Test::val_bds_str_var const res =
         server->vbx_method_s (where,
                               arg1,
                               arg2,
@@ -390,7 +389,7 @@ call_vtp_method (::Test::A_ptr server,
 {
   try
     {
-      ::Test::vtp_var res =
+      ::Test::vtp_var const res =
         server->vtp_method (where,
                             arg1,
                             arg2,
@@ -1304,13 +1303,13 @@ int test_exceptions (::Test::A_ptr server)
 {
   int status {};
 
-  ::Test::string_field all[] = {
+  ::Test::string_field const all[] = {
     ::Test::BOUNDED,
     ::Test::TYPEDEFED
   };
 
   for (unsigned int i {};
-       i < sizeof (all) / sizeof (::Test::string_field);
+       i < std::size (all);
        ++i)
     {
       try
@@ -1347,6 +1346,12 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+      if (parse_args (argc, argv, ior) != 0)
+      {
+        return 1;
+      }
+
       ::Test::vtp_init *vtp_factory {};
       ACE_NEW_THROW_EX (vtp_factory,
                         ::Test::vtp_init,
@@ -1356,9 +1361,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       orb->register_value_factory (vtp_factory->tao_repository_id (),
                                    vtp_factory);
-
-      if (parse_args (argc, argv) != 0)
-        return 1;
 
       CORBA::Object_var const object = orb->string_to_object (ior);
 

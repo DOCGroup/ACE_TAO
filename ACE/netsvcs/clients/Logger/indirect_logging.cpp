@@ -16,7 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_TCHAR const * const logger_key = argc < 3 ? ACE_DEFAULT_LOGGER_KEY : argv[2];
   int const verbose = argc < 4 ? 0 : ACE_Log_Msg::VERBOSE;
 
-  ACE_OS::srand (static_cast<u_int> (ACE_OS::time (0)));
+  ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
   if (ACE_LOG_MSG->open (prog_name, ACE_Log_Msg::LOGGER, logger_key) == -1)
     {
@@ -32,9 +32,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (int i = 0; i < iterations; ++i)
     {
-      size_t priority = ACE_OS::rand () % int (LM_MAX);
+      int priority = ACE_OS::rand () % static_cast<int> (LM_MAX);
       ACE_POW (priority);
-      ACE_Log_Priority const log_priority = ACE_Log_Priority (priority);
+      ACE_Log_Priority const log_priority = static_cast<ACE_Log_Priority> (priority);
       ACE_DEBUG ((log_priority,
                   "random message %s (%d)...\n",
                   ACE_Log_Record::priority_name (log_priority),

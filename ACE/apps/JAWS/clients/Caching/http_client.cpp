@@ -8,10 +8,10 @@
  */
 
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_ctype.h"
 #include "http_handler.h"
+#include <cstdio>
+#include <cstring>
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
@@ -32,7 +32,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       char *s = buf;
 
       // get rid of trailing '\n'
-      int len = std::strlen (s);
+      size_t const len = std::strlen (s);
 
       if (len > 0 && s[len - 1] == '\n')
         {
@@ -47,7 +47,9 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       if (*s == '!')
         {
           do
-          ++s;
+            {
+              ++s;
+            }
           while (ACE_OS::ace_isspace (*s));
 
           // Shell command.

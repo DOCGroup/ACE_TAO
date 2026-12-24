@@ -1,14 +1,12 @@
 #include "orbsvcs/CosNamingC.h"
-#include <memory>
 #include "orbsvcs/CosTypedEventChannelAdminC.h"
 #include "Country_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
-
-const ACE_TCHAR *ior_output_file = ACE_TEXT("Consumer.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
@@ -23,9 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <ior_output_file> "
-                           "\n",
+                           ACE_TEXT ("usage:  %s -o <ior_output_file>\n"),
                            argv [0]),
                           -1);
       }
@@ -38,10 +34,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      // ORB initialization...
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      ACE_TCHAR const *ior_output_file = ACE_TEXT ("Consumer.ior");
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
@@ -82,19 +78,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const str = orb->object_to_string (typed_consumer.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), ACE_TEXT("w")), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), ior_output_file), 1);
+          }
 
         ACE_OS::fprintf (output_file.get (), "%s", str.in ());
       }
 
       // Wait for events.
-      ACE_DEBUG ((LM_DEBUG, "Waiting on orb->run for events...\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Waiting on orb->run for events...\n")));
       orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "...ORB shutdown\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("...ORB shutdown\n")));
 
       // Destroy the POA
       poa->destroy (true, false);
@@ -104,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("main");
+      ex._tao_print_exception (ACE_TEXT ("main"));
       return 1;
     }
   return 0;

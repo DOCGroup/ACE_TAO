@@ -11,7 +11,7 @@ ACE_INLINE int
 ACE_Semaphore::remove ()
 {
 // ACE_TRACE ("ACE_Semaphore::remove");
-  int result = 0;
+  int result {};
   if (!this->removed_)
     {
       this->removed_ = true;

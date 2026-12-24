@@ -12,7 +12,7 @@
 #include "ace/Thread.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Get_Opt.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Guard_T.h"
 #include "ace/RW_Thread_Mutex.h"
@@ -49,8 +49,8 @@ static ACE_thread_t shared_data;
 static ACE_RW_Thread_Mutex rw_mutex;
 
 // Count of the number of readers and writers.
-static ACE_Atomic_Op<ACE_Thread_Mutex, long> current_readers;
-static ACE_Atomic_Op<ACE_Thread_Mutex, long> current_writers;
+static std::atomic<long> current_readers;
+static std::atomic<long> current_writers;
 
 // Explain usage and exit.
 static void
@@ -69,21 +69,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'r':
-      n_readers = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'w':
-      n_writers = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'n':
-      n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'r':
+          n_readers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'w':
+          n_writers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'n':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 // Iterate <n_iterations> each time checking that nobody modifies the data
@@ -184,7 +186,7 @@ reader (void *)
       //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) done with reading guarded data\n")));
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) reader finished %d iterations at %T\n"),
+                  ACE_TEXT ("(%t) reader finished %B iterations at %T\n"),
                   iterations));
     }
   return ACE_THR_FUNC_RETURN_NULL;
@@ -240,7 +242,7 @@ writer (void *)
 
       --current_writers;
 
-      ACE_DEBUG((LM_DEBUG, ACE_TEXT (" (%t) write %d done at %T\n"), iterations));
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT (" (%t) write %B done at %T\n"), iterations));
     }
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -262,19 +264,13 @@ int run_main (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" (%t) main thread starting\n")));
 
-  if (ACE_Thread_Manager::instance ()->spawn_n (n_readers,
-                                               ACE_THR_FUNC (reader),
-                                               nullptr,
-                                               THR_NEW_LWP) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_readers, reader, nullptr, THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("spawn_n")), 1);
     }
-  else if (ACE_Thread_Manager::instance ()->spawn_n (n_writers,
-                                                    ACE_THR_FUNC (writer),
-                                                    nullptr,
-                                                    THR_NEW_LWP) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn_n (n_writers, writer, nullptr, THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

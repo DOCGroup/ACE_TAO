@@ -1,12 +1,12 @@
 #include "receiver.h"
 #include "ace/Get_Opt.h"
+#include <cstddef>
 #include <memory>
 
+// Borrowed from the receiver's unique_ptr while the ORB processes stream callbacks.
 static FILE *output_file {};
-// File handle of the file into which received data is written.
 
-static const ACE_TCHAR *output_file_name = ACE_TEXT ("output");
-// File name of the file into which received data is written.
+static ACE_TString output_file_name {ACE_TEXT ("output")};
 
 int
 Receiver_StreamEndPoint::get_callback (char const *,
@@ -16,11 +16,6 @@ Receiver_StreamEndPoint::get_callback (char const *,
   // future upcalls.
   callback = std::addressof (this->callback_);
   return 0;
-}
-
-Receiver_Callback::Receiver_Callback ()
-  : frame_count_ (1)
-{
 }
 
 int
@@ -39,9 +34,9 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), frame->length (), 1, output_file);
+      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), 1, frame->length (), output_file);
 
-      if (result == frame->length ())
+      if (result != frame->length ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Receiver_Callback::fwrite failed\n"),
@@ -72,10 +67,6 @@ Receiver_Callback::handle_destroy ()
     }
 
   return 0;
-}
-
-Receiver::~Receiver ()
-{
 }
 
 int
@@ -185,17 +176,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Make sure we have a valid <output_file>
-      output_file = ACE_OS::fopen (output_file_name,
-                                   "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %s\n",
-                           output_file_name),
-                          -1);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file_owner (
+        ACE_OS::fopen (output_file_name.c_str (), ACE_TEXT ("wb")), ACE_OS::fclose);
+      // The receive callback borrows the file handle while the ORB is running.
+      output_file = output_file_owner.get ();
+      if (!output_file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open output file %s\n"),
+                             output_file_name.c_str ()),
+                            -1);
+        }
 
-      else
-        ACE_DEBUG ((LM_DEBUG,
-                    "File Opened Successfully\n"));
+      ACE_DEBUG ((LM_DEBUG,
+                  "File Opened Successfully\n"));
 
       Receiver receiver;
       result =
@@ -219,8 +213,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
-
-  ACE_OS::fclose (output_file);
 
   return 0;
 }

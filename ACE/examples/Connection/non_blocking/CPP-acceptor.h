@@ -15,7 +15,7 @@ template <typename PEER_STREAM>
 class Svc_Handler : public ACE_Svc_Handler <PEER_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  Svc_Handler (ACE_Reactor *r);
+  explicit Svc_Handler (ACE_Reactor *r);
   Svc_Handler (Svc_Handler const &) = delete;
   Svc_Handler (Svc_Handler &&) = delete;
   Svc_Handler &operator= (Svc_Handler const &) = delete;
@@ -41,25 +41,25 @@ private:
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 class IPC_Server : public ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>
 {
-  // = TITLE
-  //     This class illustrates how the <ACE_Oneshot_Acceptor> works.
 public:
   IPC_Server ();
-  ~IPC_Server () override;
   IPC_Server (IPC_Server const &) = delete;
   IPC_Server (IPC_Server &&) = delete;
   IPC_Server &operator= (IPC_Server const &) = delete;
   IPC_Server &operator= (IPC_Server &&) = delete;
 
-  // = Demultiplexing hooks.
+  ~IPC_Server () override = default;
+  /// @name Demultiplexing hooks
+  /// @{
+  /// Keeps the handle open when it is removed from the reactor.
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask mask) override;
-  // Make sure not to close down the <handle> if we're removed from
-  // the <Reactor>.
+  /// @}
 
-  // = Dynamic linking hooks.
+  /// @name Dynamic linking hooks
+  /// @{
+  /// Initializes the network server.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialize the network server.
 
   /// Closes down the server.
   int fini () override;

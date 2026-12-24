@@ -43,7 +43,7 @@ ACE_Thread_Exit::instance ()
       ACE_MT (ACE_Thread_Mutex *lock =
               ACE_Managed_Object<ACE_Thread_Mutex>::get_preallocated_object
                 (ACE_Object_Manager::ACE_THREAD_EXIT_LOCK);
-              ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
+              ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
 
       if (!ACE_Thread_Exit::is_constructed_)
         {
@@ -94,29 +94,27 @@ ACE_Thread_Exit::~ACE_Thread_Exit ()
 ACE_ALLOC_HOOK_DEFINE(ACE_Thread_Exit)
 
 ACE_Thread_Exit_Maybe::ACE_Thread_Exit_Maybe (int flag)
-  : instance_ (nullptr)
 {
   if (flag)
     {
-      ACE_NEW (instance_, ACE_Thread_Exit);
+      ACE_Thread_Exit *instance {};
+      ACE_NEW (instance, ACE_Thread_Exit);
+      this->instance_.reset (instance);
     }
 }
 
-ACE_Thread_Exit_Maybe::~ACE_Thread_Exit_Maybe ()
-{
-  delete this->instance_;
-}
+ACE_Thread_Exit_Maybe::~ACE_Thread_Exit_Maybe () = default;
 
 ACE_Thread_Exit *
 ACE_Thread_Exit_Maybe::operator -> () const
 {
-  return this->instance_;
+  return this->instance_.get ();
 }
 
 ACE_Thread_Exit *
 ACE_Thread_Exit_Maybe::instance () const
 {
-  return this->instance_;
+  return this->instance_.get ();
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

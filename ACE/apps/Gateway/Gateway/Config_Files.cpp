@@ -24,15 +24,17 @@ Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
   // have our connection id.
 
   while ((result = this->getint (entry.connection_id_)) != FPRT::RT_SUCCESS)
-    if (result == FPRT::RT_EOFILE)
-      {
-        return FPRT::RT_EOFILE;
-      }
-    else if (result == FPRT::RT_EOLINE
-             || result == FPRT::RT_COMMENT)
-      {
-        ++line_number;
-      }
+    {
+      if (result == FPRT::RT_EOFILE)
+        {
+          return FPRT::RT_EOFILE;
+        }
+      else if (result == FPRT::RT_EOLINE
+               || result == FPRT::RT_COMMENT)
+        {
+          ++line_number;
+        }
+    }
 
   // Get the payload type.
   result = this->getint (entry.type_);
@@ -74,15 +76,17 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
   // have our connection id
 
   while ((result = this->getint (entry.connection_id_)) != FPRT::RT_SUCCESS)
-    if (result == FPRT::RT_EOFILE)
-      {
-        return FPRT::RT_EOFILE;
-      }
-    else if (result == FPRT::RT_EOLINE
-             || result == FPRT::RT_COMMENT)
-      {
-        ++line_number;
-      }
+    {
+      if (result == FPRT::RT_EOFILE)
+        {
+          return FPRT::RT_EOFILE;
+        }
+      else if (result == FPRT::RT_EOLINE
+               || result == FPRT::RT_COMMENT)
+        {
+          ++line_number;
+        }
+    }
 
   // Get the hostname.
   result = this->getword (entry.host_);
@@ -117,8 +121,10 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
           entry.remote_port_ = Options::instance ()->supplier_connector_port ();
         }
       else
-        // Yikes, this is a *weird* error!
-        entry.remote_port_ = 0;
+        {
+          // Yikes, this is a *weird* error!
+          entry.remote_port_ = 0;
+        }
     }
   else if (result != FPRT::RT_SUCCESS)
     {
@@ -191,44 +197,44 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   {
     Connection_Config_Info entry;
-    Connection_Config_File_Parser connection_config_file;
+    Connection_Config_File_Parser connection_parser;
 
-    connection_config_file.open (argc > 1 ? argv[1] : "connection_config");
-
-    int line_number = 0;
+    connection_parser.open (argc > 1 ? argv[1] : "connection_config");
 
     ACE_DEBUG ((LM_DEBUG,
                 "ConnID\tHost\t\tRPort\tRole\tRetry\tLPort\tPriority\n"));
 
     // Read config file line at a time.
-    while ((result = connection_config_file.read_entry (entry, line_number)) != FPRT::RT_EOFILE)
-      if (result == FPRT::RT_PARSE_ERROR)
-        {
-          ACE_DEBUG ((LM_DEBUG,
-                      "Error line %d.\n",
-                      line_number));
-        }
-      else
-        {
-          ACE_DEBUG ((LM_DEBUG,
-                      "%d\t%s\t%d\t%c\t%d\t%d\t%d\n",
-                      entry.connection_id_,
-                      entry.host_,
-                      entry.remote_port_,
-                      entry.connection_role_,
-                      entry.max_retry_timeout_,
-                      entry.local_port_,
-                      entry.priority_));
-        }
+    while ((result = connection_parser.read_entry (entry, line_number)) != FPRT::RT_EOFILE)
+      {
+        if (result == FPRT::RT_PARSE_ERROR)
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "Error line %d.\n",
+                        line_number));
+          }
+        else
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        "%d\t%s\t%d\t%c\t%d\t%d\t%d\n",
+                        entry.connection_id_,
+                        entry.host_,
+                        entry.remote_port_,
+                        entry.connection_role_,
+                        entry.max_retry_timeout_,
+                        entry.local_port_,
+                        entry.priority_));
+          }
+      }
 
-    connection_config_file.close ();
+    connection_parser.close ();
   }
 
   {
     Consumer_Config_Info entry;
-    Consumer_Config_File_Parser consumer_config_file;
+    Consumer_Config_File_Parser consumer_parser;
 
-    consumer_config_file.open (argc > 2 ? argv[2] : "consumer_config");
+    consumer_parser.open (argc > 2 ? argv[2] : "consumer_config");
 
     line_number = 0;
 
@@ -236,29 +242,33 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 "\nConnID\tLogic\tPayload\tDestinations\n"));
 
     // Read config file line at a time.
-    while ((result = consumer_config_file.read_entry (entry, line_number)) != FPRT::RT_EOFILE)
-      if (result == FPRT::RT_PARSE_ERROR)
+    while ((result = consumer_parser.read_entry (entry, line_number)) != FPRT::RT_EOFILE)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      "Error line %d.\n",
-                      line_number));
-        }
-      else
-        {
-          ACE_DEBUG ((LM_DEBUG,
-                      "%d\t%d\t",
-                      entry.connection_id_,
-                      entry.type_));
+          if (result == FPRT::RT_PARSE_ERROR)
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Error line %d.\n",
+                          line_number));
+            }
+          else
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "%d\t%d\t",
+                          entry.connection_id_,
+                          entry.type_));
 
-          while (--entry.total_consumers_ >= 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "%d,",
-                        entry.consumers_[entry.total_consumers_]));
-          ACE_DEBUG ((LM_DEBUG,
-                      "\n"));
+              ACE_INT32 consumer_index = entry.total_consumers_;
+              while (consumer_index > 0)
+                {
+                  --consumer_index;
+                  ACE_DEBUG ((LM_DEBUG, "%d,", entry.consumers_[consumer_index]));
+                }
+              ACE_DEBUG ((LM_DEBUG,
+                          "\n"));
+            }
         }
 
-    consumer_config_file.close ();
+    consumer_parser.close ();
   }
 
   return 0;

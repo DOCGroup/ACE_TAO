@@ -37,14 +37,13 @@ public:
   /// Shutdown the server.
   void shutdown () override;
 
+  Echo_i &operator= (Echo_i const &) = delete;
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);
 
 private:
   /// ORB pointer.
   CORBA::ORB_var orb_ {};
-
-  void operator= (const Echo_i&);
 };
 
 #endif /* ECHO_I_H */

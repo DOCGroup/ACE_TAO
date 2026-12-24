@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <memory>
 #include "Notify_Logging_Service.h"
 #include "ace/Get_Opt.h"
 #include "tao/debug.h"
@@ -8,19 +7,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
-Notify_Logging_Service::Notify_Logging_Service ()
-  : notify_service_ (nullptr),
-    notify_log_factory_ (nullptr),
-    service_name_ (NOTIFY_KEY),
-    ior_file_name_ (nullptr),
-    pid_file_name_ (nullptr),
-    bind_to_naming_service_ (true),
-    nthreads_ (0)
-{
-  // No-Op.
-}
-
-Notify_Logging_Service::~Notify_Logging_Service () = default;
+#include <memory>
 
 int
 Notify_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
@@ -122,48 +109,70 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
   this->notify_factory_ =
     notify_service_->create (this->poa_.in ());
 
-  ACE_NEW_THROW_EX (this->notify_log_factory_,
-                      TAO_NotifyLogFactory_i (this->notify_factory_.in ()),
-                      CORBA::NO_MEMORY ());
+  TAO_NotifyLogFactory_i *notify_log_factory {};
+  ACE_NEW_THROW_EX (notify_log_factory, TAO_NotifyLogFactory_i (this->notify_factory_.in ()), CORBA::NO_MEMORY ());
+  this->notify_log_factory_owner_ = notify_log_factory;
 
-  DsNotifyLogAdmin::NotifyLogFactory_var const obj = notify_log_factory_->activate (this->orb_.in (), this->poa_.in ());
-
+  DsNotifyLogAdmin::NotifyLogFactory_var const obj = notify_log_factory->activate (this->orb_.in (), this->poa_.in ());
 
   CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
-  if (true)
+  CORBA::Object_var const table_object = this->orb_->resolve_initial_references ("IORTable");
+
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
+
+  adapter->bind ("NotifyLogService", ior.in ());
+
+  if (this->ior_file_name_)
     {
-      CORBA::Object_var table_object =
-        this->orb_->resolve_initial_references ("IORTable");
-
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (table_object.in ());
-
-      adapter->bind ("NotifyLogService", ior.in ());
-    }
-
-  if (this->ior_file_name_ != nullptr)
-    {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-        ACE_OS::fopen (this->ior_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
-      if (!ior_file)
+      std::unique_ptr<FILE, int (*) (FILE *)> iorf (
+        ACE_OS::fopen (this->ior_file_name_->c_str (), ACE_TEXT ("w")),
+        ACE_OS::fclose);
+      if (!iorf)
         {
+          this->poa_->destroy (true, true);
+          this->orb_->destroy ();
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             this->ior_file_name_),
+                             ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                             this->ior_file_name_->c_str ()),
                             -1);
         }
 
-      ACE_OS::fprintf (ior_file.get (), "%s\n", ior.in ());
+      int const write_result = ACE_OS::fprintf (iorf.get (), "%s\n", ior.in ());
+      int const close_result = ACE_OS::fclose (iorf.release ());
+      if (write_result < 0 || close_result != 0)
+        {
+          this->poa_->destroy (true, true);
+          this->orb_->destroy ();
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot write IOR file: %s\n"),
+                                 this->ior_file_name_->c_str ()), -1);
+        }
     }
 
-  if (this->pid_file_name_ != nullptr)
+  if (this->pid_file_name_)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
-        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
-      if (pid_file)
+      std::unique_ptr<FILE, int (*) (FILE *)> pidf (
+        ACE_OS::fopen (this->pid_file_name_->c_str (), ACE_TEXT ("w")),
+        ACE_OS::fclose);
+      if (!pidf)
         {
-          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
+          this->poa_->destroy (true, true);
+          this->orb_->destroy ();
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open PID file: %s\n"),
+                                 this->pid_file_name_->c_str ()), -1);
+        }
+      int const write_result = ACE_OS::fprintf (pidf.get (), "%ld\n",
+                                                static_cast<long> (ACE_OS::getpid ()));
+      int const close_result = ACE_OS::fclose (pidf.release ());
+      if (write_result < 0 || close_result != 0)
+        {
+          this->poa_->destroy (true, true);
+          this->orb_->destroy ();
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot write PID file: %s\n"),
+                                 this->pid_file_name_->c_str ()), -1);
         }
     }
 

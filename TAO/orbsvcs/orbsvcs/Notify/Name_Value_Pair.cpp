@@ -1,9 +1,10 @@
 #include "orbsvcs/Notify/Name_Value_Pair.h"
+#include "orbsvcs/Notify/Property_T.h"
+#include "ace/OS_NS_ctype.h"
+
 #include <cstdlib>
 #include <cstring>
-#include "orbsvcs/Notify/Property_T.h"
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_ctype.h"
+#include <string>
 
 namespace
 {
@@ -37,23 +38,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  NVP::NVP() = default;
-
   NVP::NVP(TAO_Notify_Property_Short const& p)
     : name(p.name())
   {
-    char buf[64];
-    ACE_OS::sprintf (buf, "%d", p.value ());
-    value = buf;
+    std::string const string_value = std::to_string (p.value ());
+    value = string_value.c_str ();
   }
 
   NVP::NVP(TAO_Notify_Property_Long const& p)
     : name(p.name())
   {
-    char buf[64];
-    long temp = static_cast<long> (p.value ());
-    ACE_OS::sprintf (buf, "%ld", temp);
-    value = buf;
+    std::string const string_value = std::to_string (static_cast<long> (p.value ()));
+    value = string_value.c_str ();
   }
 
   NVP::NVP(TAO_Notify_Property_Time const& p)
@@ -74,10 +70,8 @@ namespace TAO_Notify
   NVP::NVP(char const *n, CORBA::Long v)
     : name(n)
   {
-    char buf[64];
-    long temp = v;
-    ACE_OS::sprintf (buf, "%ld", temp);
-    value = buf;
+    std::string const string_value = std::to_string (static_cast<long> (v));
+    value = string_value.c_str ();
   }
 
   NVP::NVP(char const *n, char const *v)
@@ -164,7 +158,7 @@ namespace TAO_Notify
       }
       else
       {
-        p = nullptr;
+        p = false;
       }
     }
   }

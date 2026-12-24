@@ -8,7 +8,6 @@
  */
 
 #include "Logging_Sup.h"
-#include <cstring>
 #include "NavWeapC.h"
 
 #include "orbsvcs/Event_Utilities.h"
@@ -22,10 +21,12 @@
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 
-static const char usage [] =
+#include <cstring>
+#include <memory>
+
+constexpr char usage [] =
 "[[-?]\n"
 "                 [-O[RBport] ORB port number]\n"
 "                 [-m <count> of messages to send [100]\n"
@@ -59,15 +60,13 @@ Logging_Supplier::init ()
 void
 Logging_Supplier::start_generating_events ()
 {
-  unsigned long total_sent = 0;
+  unsigned long total_sent {};
 
   // Load the scheduling data for the simulation.
-  ACE_Unbounded_Queue<Schedule_Viewer_Data *> schedule_data;
+  std::vector<Schedule_Viewer_Data *> schedule_data;
   this->load_schedule_data (schedule_data);
-  ACE_Unbounded_Queue_Iterator<Schedule_Viewer_Data *>
-    schedule_iter (schedule_data);
 
-  if (schedule_iter.done ())
+  if (schedule_data.empty ())
     {
       ACE_ERROR ((LM_ERROR,
                   "DOVE_Supplier::start_generating_events: "
@@ -76,12 +75,12 @@ Logging_Supplier::start_generating_events ()
     }
 
   CORBA::Any any;
+  size_t schedule_index {};
 
   do
   {
   // Insert the event data
-    this->insert_event_data (any,
-                             schedule_iter);
+    this->insert_event_data (any, schedule_data, schedule_index);
 
     // deliver it over the wire
     dOVE_Supplier_.notify (any);
@@ -100,17 +99,15 @@ Logging_Supplier::start_generating_events ()
   while (++total_sent < this->total_messages_);
 
   // clean up the scheduling data
-  Schedule_Viewer_Data **data_temp;
-  for (schedule_iter.first ();
-       schedule_iter.done () == 0;
-       schedule_iter.advance ())
-    if (schedule_iter.next (data_temp) && data_temp)
-      delete (*data_temp);
+  for (Schedule_Viewer_Data * const data : schedule_data)
+    {
+      delete data;
+    }
 }
 
 void
 Logging_Supplier::load_schedule_data
-      (ACE_Unbounded_Queue<Schedule_Viewer_Data *> &schedule_data)
+      (std::vector<Schedule_Viewer_Data *> &schedule_data)
 {
   Schedule_Viewer_Data *data {};
 
@@ -118,16 +115,14 @@ Logging_Supplier::load_schedule_data
     {
       // Open the scheduler data input file and read its contents into
       // a queue.
-      FILE *input_file;
-
-      int scan_count = 0;
-      input_file = ACE_OS::fopen(this->input_file_name_, "r");
+      std::unique_ptr<FILE, int (*) (FILE *)> const input_file {
+        ACE_OS::fopen (this->input_file_name_, "r"), ACE_OS::fclose};
 
       if (input_file)
         {
           // Get a line at a time from the data file and parse it.
           char input_buf[BUFSIZ];
-          while (ACE_OS::fgets (input_buf, BUFSIZ, input_file))
+          while (ACE_OS::fgets (input_buf, BUFSIZ, input_file.get ()))
             {
               // Run through leading whitespace.
               char *temp = input_buf;
@@ -142,7 +137,7 @@ Logging_Supplier::load_schedule_data
               if (std::strlen (temp) > 0)
                 {
                   ACE_NEW (data, Schedule_Viewer_Data);
-                  scan_count = sscanf (temp, "%s %lf %lf %lu %lu %lu %lu",
+                  int const scan_count = sscanf (temp, "%s %lf %lf %lu %lu %lu %lu",
                                        data->operation_name,
                                        &data->utilitzation,
                                        &data->overhead,
@@ -161,7 +156,7 @@ Logging_Supplier::load_schedule_data
                     }
 
                   // Insert the data into the queue.
-                  schedule_data.enqueue_tail (data);
+                  schedule_data.push_back (data);
                 }
             }
         }
@@ -176,7 +171,7 @@ Logging_Supplier::load_schedule_data
     }
   else
   {
-    u_long last_completion = 0;
+    u_long last_completion {};
 
     // Just create 10 dummy scheduling records and use them.
     for (int i = 0; i < 10; ++i)
@@ -204,9 +199,7 @@ Logging_Supplier::load_schedule_data
         break;
       }
 
-      ACE_OS::strncpy (data->operation_name,
-                       oper_name,
-                       BUFSIZ-1);
+      std::strcpy (data->operation_name, oper_name);
 
       data->utilitzation = (double)(20.0+ACE_OS::rand() %10);
       data->overhead = (double)(ACE_OS::rand() %20);
@@ -225,7 +218,7 @@ Logging_Supplier::load_schedule_data
       data->deadline_time = data->completion_time + (ACE_OS::rand() % 200) - 50;
 
       // insert the data into the queue.
-      schedule_data.enqueue_tail (data);
+      schedule_data.push_back (data);
     }
   }
 }
@@ -235,9 +228,10 @@ Logging_Supplier::load_schedule_data
 
 void
 Logging_Supplier::insert_event_data (CORBA::Any &data,
-                                  ACE_Unbounded_Queue_Iterator<Schedule_Viewer_Data *> &schedule_iter)
+                                     std::vector<Schedule_Viewer_Data *> const &schedule_data,
+                                     size_t &schedule_index)
 {
-  static u_long last_completion = 0;
+  static u_long last_completion {};
 
   // constants for periods (in units of one hundred nanoseconds)
   const TimeBase::TimeT ONE_HZ_PERIOD = 10000000;
@@ -247,9 +241,9 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
 
   try
   {
-    Schedule_Viewer_Data **sched_data;
+    Schedule_Viewer_Data * const *sched_data = &schedule_data[schedule_index];
 
-    if ((schedule_iter.next (sched_data)) && (sched_data) && (*sched_data))
+    if (sched_data != nullptr && *sched_data != nullptr)
     {
       if ((std::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
            (std::strcmp((*sched_data)->operation_name, "low_20") == 0)  ||
@@ -374,10 +368,10 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
                     "Could Not access scheduling data"));
       }
 
-    schedule_iter.advance ();
-
-    if (schedule_iter.done ())
-      schedule_iter.first ();
+    if (++schedule_index == schedule_data.size ())
+    {
+      schedule_index = 0;
+    }
   }
   catch (CORBA::Exception const &)
   {
@@ -418,7 +412,7 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
         case 'f':
           this->input_file_name_ = get_opt.opt_arg ();
 
-          if (!this->input_file_name_ || ACE_OS::strlen (this->input_file_name_) > 0)
+          if (!this->input_file_name_ || std::strlen (this->input_file_name_) > 0)
             {
               ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
             }
@@ -434,7 +428,7 @@ Logging_Supplier::get_options (int argc, ACE_TCHAR *argv [])
         case 'd':
           this->schedule_file_name_ = get_opt.opt_arg ();
 
-          if (!this->schedule_file_name_ || ACE_OS::strlen (this->schedule_file_name_) > 0)
+          if (!this->schedule_file_name_ || std::strlen (this->schedule_file_name_) > 0)
             {
               ACE_DEBUG ((LM_DEBUG,"Dumping file!\n"));
             }

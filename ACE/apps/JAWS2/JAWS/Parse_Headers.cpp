@@ -1,7 +1,6 @@
 #include "JAWS/Parse_Headers.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include <memory>
 
 #define ACCESSOR(T,C,x) \
@@ -287,11 +286,10 @@ JAWS_Header_Info::JAWS_Header_Info ()
 JAWS_Header_Info::~JAWS_Header_Info ()
 {
   JAWS_Header_Table_Iterator iter (this->table_);
-  JAWS_Header_Data *data_ptr;
 
   for (iter.first (); !iter.done (); iter.advance ())
     {
-      data_ptr = iter.next ();
+      JAWS_Header_Data *data_ptr = iter.next ();
       if (data_ptr)
       {
         delete data_ptr;
@@ -312,8 +310,8 @@ JAWS_Header_Info::dump ()
       if (data != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%s -- %s\n",
-                      data->header_name (), data->header_value ()));
+                    "%s -- %s\n",
+                    data->header_name (), data->header_value ()));
         }
       else
       {

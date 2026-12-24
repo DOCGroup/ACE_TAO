@@ -34,6 +34,8 @@
 
 #include "ace/Null_Mutex.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Forward declarations
@@ -59,7 +61,7 @@ public:
   void const *act () const override;
 
   /// Did the operation succeed?
-  int success () const override;
+  bool success () const override;
 
   /**
    * This is the ACT associated with the handle on which the
@@ -131,7 +133,7 @@ protected:
   size_t bytes_transferred_ {};
 
   /// Success indicator.
-  int success_;
+  bool success_ {};
 
   /// ACT associated with handle.
   void const *completion_key_ {};
@@ -625,7 +627,7 @@ class ACE_Export ACE_POSIX_Asynch_Accept :
   public ACE_Event_Handler
 {
 public:
-  ACE_POSIX_Asynch_Accept (ACE_POSIX_Proactor * posix_proactor);
+  explicit ACE_POSIX_Asynch_Accept (ACE_POSIX_Proactor * posix_proactor);
 
   ~ACE_POSIX_Asynch_Accept () override;
 
@@ -763,7 +765,7 @@ class ACE_Export ACE_POSIX_Asynch_Connect :
   public ACE_Event_Handler
 {
 public:
-  ACE_POSIX_Asynch_Connect (ACE_POSIX_Proactor * posix_proactor);
+  explicit ACE_POSIX_Asynch_Connect (ACE_POSIX_Proactor * posix_proactor);
 
   ~ACE_POSIX_Asynch_Connect () override;
 
@@ -841,7 +843,7 @@ private:
   /// true  - Connect is registered in ACE_Asynch_Pseudo_Task
   /// false - Aceept is deregisted in ACE_Asynch_Pseudo_Task
 
-  using MAP_MANAGER = ACE_Map_Manager<ACE_HANDLE, ACE_POSIX_Asynch_Connect_Result *, ACE_MT_SYNCH::NULL_MUTEX>;
+  using MAP_MANAGER = ACE_Map_Manager<ACE_HANDLE, ACE_POSIX_Asynch_Connect_Result *, ACE_SYNCH::NULL_MUTEX>;
 
   /// Map of Result pointers that correspond to all the pending connects.
   MAP_MANAGER result_map_;
@@ -1027,7 +1029,6 @@ public:
                         int signal_number) override;
 
 protected:
-  /// Do-nothing constructor.
   ACE_POSIX_Asynch_Read_Dgram ();
 };
 
@@ -1147,7 +1148,6 @@ public:
                         int signal_number) override;
 
 protected:
-  /// Do-nothing constructor.
   ACE_POSIX_Asynch_Write_Dgram ();
 };
 
@@ -1214,7 +1214,7 @@ protected:
   ACE_Message_Block *message_block_;
 
   /// The address of where the packet came from
-  ACE_Addr *remote_address_;
+  std::unique_ptr<ACE_Addr> remote_address_;
 
   int addr_len_ {};
 

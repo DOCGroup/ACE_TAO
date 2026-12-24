@@ -11,6 +11,8 @@
 #include /**/ "ace/config-all.h"
 #include "ace/Caching_Utility_T.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -106,7 +108,11 @@ class ACE_Caching_Strategy_Adapter
 public:
   ACE_Caching_Strategy_Adapter (IMPLEMENTATION *implementation = nullptr,
                                 bool delete_implementation = false);
-  ~ACE_Caching_Strategy_Adapter () override;
+  ~ACE_Caching_Strategy_Adapter () override = default;
+  ACE_Caching_Strategy_Adapter (ACE_Caching_Strategy_Adapter const &) = delete;
+  ACE_Caching_Strategy_Adapter &operator= (ACE_Caching_Strategy_Adapter const &) = delete;
+  ACE_Caching_Strategy_Adapter (ACE_Caching_Strategy_Adapter &&) = delete;
+  ACE_Caching_Strategy_Adapter &operator= (ACE_Caching_Strategy_Adapter &&) = delete;
 
   /// Accessor method for the timer attributes.
   ATTRIBUTES attributes () override;
@@ -159,11 +165,11 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  /// Implementation class.
-  IMPLEMENTATION *implementation_ {};
+  /// Owns the implementation when this adapter created or was given it.
+  std::unique_ptr<IMPLEMENTATION> owned_implementation_ {};
 
-  /// Do we need to delete the implementation?
-  bool delete_implementation_;
+  /// Views the implementation, which may be borrowed.
+  IMPLEMENTATION *implementation_ {};
 };
 
 //////////////////////////////////////////////////////////////////////////
@@ -264,10 +270,10 @@ public:
 private:
   /// This element is the one which is the deciding factor for purging
   /// of an ITEM.
-  ATTRIBUTES timer_;
+  ATTRIBUTES timer_ {0};
 
   /// The level about which the purging will happen automagically.
-  double purge_percent_;
+  double purge_percent_ {10};
 
   /// This is the helper class which will decide and expunge entries
   /// from the cache.
@@ -370,7 +376,7 @@ public:
 
 private:
   /// The level about which the purging will happen automagically.
-  double purge_percent_;
+  double purge_percent_ {10};
 
   /// This is the helper class which will decide and expunge entries
   /// from the cache.
@@ -468,10 +474,10 @@ public:
 private:
   /// The order is the deciding factor for the item to be removed from
   /// the cache.
-  ATTRIBUTES order_;
+  ATTRIBUTES order_ {0};
 
   /// The level about which the purging will happen automagically.
-  double purge_percent_;
+  double purge_percent_ {10};
 
   /// This is the helper class which will decide and expunge entries
   /// from the cache.

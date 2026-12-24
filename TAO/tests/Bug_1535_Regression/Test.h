@@ -9,7 +9,7 @@ class Hello
   : public virtual POA_Test
 {
 public:
-  Hello (PortableServer::POA_ptr poa);
+  explicit Hello (PortableServer::POA_ptr poa);
   Hello (Hello const &) = delete;
   Hello &operator= (Hello const &) = delete;
   Hello (Hello &&) = delete;
@@ -23,7 +23,7 @@ public:
   /// @}
 
 private:
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var const poa_;
 };
 
 #include /**/ "ace/post.h"

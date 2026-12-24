@@ -12,7 +12,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Implementation skeleton constructor
 TAO_Notify_FilterAdmin::TAO_Notify_FilterAdmin () = default;
 
 TAO_Notify_FilterAdmin::~TAO_Notify_FilterAdmin () = default;

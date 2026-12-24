@@ -7,6 +7,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/os_include/os_netdb.h"
 #include <memory>
+#include <iterator>
 
 ACE_TS_Clerk_Handler::ACE_TS_Clerk_Handler (ACE_TS_Clerk_Processor *processor,
                                             ACE_INET_Addr &addr)
@@ -262,7 +263,7 @@ ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("****************** recv_reply returned -1\n")));
           ACE_FALLTHROUGH;
         default:
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p got %d bytes, expected %d bytes\n"),
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p got %b bytes, expected %d bytes\n"),
                       ACE_TEXT ("recv failed"), n, bytes_expected));
           ACE_FALLTHROUGH;
         case 0:
@@ -272,8 +273,10 @@ ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
         }
     }
   else if (reply.decode () == -1)       // Decode the request into host byte order.
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("decode failed")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("decode failed")), -1);
+    }
   return 0;
 }
 
@@ -282,7 +285,6 @@ ACE_TS_Clerk_Handler::send_request (ACE_UINT32 sequence_num, ACE_Time_Info &time
 {
   ACE_TRACE ("ACE_TS_Clerk_Handler::send_request");
   void    *buffer;
-  ssize_t length;
 
   // Update current sequence number
   this->cur_sequence_num_ = sequence_num;
@@ -294,7 +296,8 @@ ACE_TS_Clerk_Handler::send_request (ACE_UINT32 sequence_num, ACE_Time_Info &time
   // Now prepare a new time update request
   ACE_Time_Request request (ACE_Time_Request::TIME_UPDATE, 0, nullptr);
 
-  if ((length = request.encode (buffer)) == -1)
+  ssize_t const length = request.encode (buffer);
+  if (length == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("encode failed")), -1);
@@ -461,8 +464,10 @@ ACE_TS_Clerk_Processor::fini ()
        set_iterator.advance ())
     {
       if ((*handler)->state () != ACE_TS_Clerk_Handler::IDLE)
-        // Mark state as DISCONNECTING so we don't try to reconnect...
-        (*handler)->state (ACE_TS_Clerk_Handler::DISCONNECTING);
+        {
+          // Mark state as DISCONNECTING so we don't try to reconnect...
+          (*handler)->state (ACE_TS_Clerk_Handler::DISCONNECTING);
+        }
 
       // Deallocate resources.
       (*handler)->destroy (); // Will trigger a delete
@@ -617,9 +622,7 @@ ACE_TS_Clerk_Processor::parse_args (int argc, ACE_TCHAR *argv[])
           break;
         case 'p':
           // Get the poolname
-          ACE_OS::strncpy (this->poolname_,
-                           get_opt.opt_arg (),
-                           sizeof this->poolname_ / sizeof (ACE_TCHAR));
+          ACE_OS::strsncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
           break;
         case 'b':
           // Blocking semantics

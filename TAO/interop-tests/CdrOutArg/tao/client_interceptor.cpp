@@ -2,11 +2,10 @@
 #include "tao/OctetSeqC.h"
 
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 constexpr IOP::ServiceId service_id = 0xdeadbeef;
-const char *request_msg = "12345678";
+constexpr char request_msg[] = "12345678";
 
 Echo_Client_Request_Interceptor::
 Echo_Client_Request_Interceptor (char const *id)
@@ -79,16 +78,12 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
-
-  if (ACE_OS::strcmp (buf2, request_msg) != 0)
+  if (sc2->context_data.length () != string_len
+      || std::memcmp (sc2->context_data.get_buffer (), request_msg, string_len) != 0)
     {
         ACE_ERROR ((LM_ERROR,
-                    "ERROR: Expected request service context to be: %C.\n"
-                    "  Got: %C\n",
-                    request_msg,
-                    buf2));
+                    "ERROR: Expected request service context to be: %C.\n",
+                    request_msg));
     }
 }
 

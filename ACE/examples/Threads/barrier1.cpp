@@ -20,18 +20,16 @@ struct Tester_Args
 
   /// Number of iterations to run.
   int n_iterations_;
-  // Number of iterations to run.
 };
 
 // Iterate <n_iterations> time printing off a message and "waiting"
 // for all other threads to complete this iteration.
 
-static void *
-tester (Tester_Args *args)
+static ACE_THR_FUNC_RETURN
+tester (void *arg)
 {
-  for (int iterations = 1;
-       iterations <= args->n_iterations_;
-       ++iterations)
+  Tester_Args * const args = static_cast<Tester_Args *> (arg);
+  for (int iterations = 1; iterations <= args->n_iterations_; ++iterations)
     {
       ACE_DEBUG ((LM_DEBUG, "(%t) in iteration %d\n", iterations));
 
@@ -39,7 +37,7 @@ tester (Tester_Args *args)
       args->tester_barrier_.wait ();
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Default number of threads to spawn.
@@ -58,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Tester_Args args (tester_barrier, n_iterations);
 
   if (ACE_Thread_Manager::instance ()->spawn_n
-      (int(n_threads), ACE_THR_FUNC (tester),
+      (n_threads, tester,
        &args, THR_NEW_LWP | THR_DETACHED) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);

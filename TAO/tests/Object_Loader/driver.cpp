@@ -12,9 +12,9 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
   try
     {
-      for (int i = 0; i != niterations; ++i)
+      for (int i {}; i != niterations; ++i)
         {
-          for (int j = 0; j != norbs; ++j)
+          for (int j {}; j != norbs; ++j)
             {
               char buf[16] {};
               ACE_OS::sprintf (buf, "ORB_%4.4d", j);
@@ -39,18 +39,19 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
               CORBA::Long const count = test->instance_count ();
 
-              if (count != norbs*i + j + 1)
+              CORBA::Long const expected_count = norbs * i + j + 1;
+              if (count != expected_count)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               "Incorrect number of objects "
                               "(%d != %d)\n",
-                              count, norbs * i + j + 1));
+                              count, expected_count));
                 }
               test->destroy ();
             }
         }
 
-      for (int j = 0; j != norbs; ++j)
+      for (int j {}; j != norbs; ++j)
         {
           char buf[16] {};
           ACE_OS::sprintf (buf, "ORB_%4.4d", j);

@@ -1,5 +1,4 @@
 #include "tao/Strategies/SHMIOP_Transport.h"
-#include <cstring>
 
 #if defined (TAO_HAS_SHMIOP) && (TAO_HAS_SHMIOP != 0)
 
@@ -14,11 +13,10 @@
 #include "tao/debug.h"
 #include "tao/Resume_Handle.h"
 #include "tao/GIOP_Message_Base.h"
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_SHMIOP_Transport::~TAO_SHMIOP_Transport () = default;
 
 TAO_SHMIOP_Transport::TAO_SHMIOP_Transport (TAO_SHMIOP_Connection_Handler *handler,
                                             TAO_ORB_Core *orb_core)
@@ -115,12 +113,12 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
                   this->id ()));
     }
 
-   // The buffer on the stack which will be used to hold the input
+  // The buffer on the stack which will be used to hold the input
   // messages, compensate shrink due to alignment
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) std::memset (buf, '\0', sizeof buf);
+  std::memset (buf, '\0', sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block

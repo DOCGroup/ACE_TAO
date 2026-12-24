@@ -1,5 +1,4 @@
 #include "tao/AnyTypeCode/TypeCode.h"
-#include <cstring>
 #include "tao/AnyTypeCode/DynamicC.h"
 
 #include "tao/DynamicInterface/DII_Invocation.h"
@@ -17,7 +16,7 @@
 #include "tao/ORB_Constants.h"
 #include "tao/SystemException.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if TAO_HAS_INTERCEPTORS == 1
 # include "tao/PI/RequestInfo_Util.h"

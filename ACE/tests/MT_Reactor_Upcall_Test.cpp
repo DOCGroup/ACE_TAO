@@ -9,8 +9,6 @@
  */
 
 #include "test_config.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
@@ -20,8 +18,9 @@
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
-#include <memory>
 
+#include <cstring>
+#include <memory>
 
 int number_of_event_loop_threads = 3;
 int number_of_messages = 10;
@@ -127,7 +126,7 @@ Handler::handle_input (ACE_HANDLE fd)
                  sizeof (message.type_));
   if (result != static_cast<ssize_t> (sizeof (message.type_)))
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %b, %p\n"),
                   result,
                   ACE_TEXT ("recv 1")));
     }
@@ -137,7 +136,7 @@ Handler::handle_input (ACE_HANDLE fd)
                  sizeof (message.size_));
   if (result != static_cast<ssize_t> (sizeof (message.size_)))
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %b, %p\n"),
                   result,
                   ACE_TEXT ("recv 2")));
     }
@@ -162,7 +161,7 @@ Handler::handle_input (ACE_HANDLE fd)
                  message.size_);
   if (result != static_cast<ssize_t> (message.size_))
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %d, %p\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t): read %b, %p\n"),
                   result,
                   ACE_TEXT ("recv 3")));
     }
@@ -306,40 +305,38 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 't':
-        number_of_event_loop_threads =
-          ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'm':
-        number_of_messages =
-          ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 's':
-        sleep_time_in_msec =
-          ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'l':
-        lock_upcall =
-          ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        ACE_ERROR_RETURN
-          ((LM_ERROR,
-            ACE_TEXT ("usage:  %s\n")
-            ACE_TEXT ("\t-m <number of messages> (defaults to %d)\n")
-            ACE_TEXT ("\t-t <number of event loop threads> (defaults to %d)\n")
-            ACE_TEXT ("\t-s <sleep time in msec> (defaults to %d)\n")
-            ACE_TEXT ("\t-l <lock upcall> (defaults to %d)\n")
-            ACE_TEXT ("\n"),
-            argv [0],
-            number_of_messages,
-            number_of_event_loop_threads,
-            sleep_time_in_msec,
-            lock_upcall),
-           -1);
-      }
+    {
+      switch (c)
+        {
+        case 't':
+          number_of_event_loop_threads = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'm':
+          number_of_messages = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 's':
+          sleep_time_in_msec = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'l':
+          lock_upcall = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          ACE_ERROR_RETURN
+            ((LM_ERROR,
+              ACE_TEXT ("usage:  %s\n")
+              ACE_TEXT ("\t-m <number of messages> (defaults to %d)\n")
+              ACE_TEXT ("\t-t <number of event loop threads> (defaults to %d)\n")
+              ACE_TEXT ("\t-s <sleep time in msec> (defaults to %d)\n")
+              ACE_TEXT ("\t-l <lock upcall> (defaults to %d)\n")
+              ACE_TEXT ("\n"),
+              argv [0],
+              number_of_messages,
+              number_of_event_loop_threads,
+              sleep_time_in_msec,
+              lock_upcall),
+             -1);
+        }
+    }
 
   return 0;
 }

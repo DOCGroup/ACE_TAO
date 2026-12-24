@@ -13,10 +13,7 @@ TAO::ObjectKey_Table::bind (TAO::ObjectKey const &key,
   int retval {};
 
   {
-    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                      ace_mon,
-                      this->lock_,
-                      0);
+    ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
 
     // This is a tradeoff.. We could avoid this two stage process of
     // using a find () and then a bind () , which would make things
@@ -41,10 +38,7 @@ int
 TAO::ObjectKey_Table::unbind (TAO::Refcounted_ObjectKey *&key_new)
 
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    ace_mon,
-                    this->lock_,
-                    0);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
 
   // If the refcount has dropped to 1, just go ahead and unbind it
   // from the table.

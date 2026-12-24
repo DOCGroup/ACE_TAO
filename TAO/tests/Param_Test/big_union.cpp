@@ -13,14 +13,8 @@
 size_t Test_Big_Union::counter = 0;
 
 Test_Big_Union::Test_Big_Union ()
-  : opname_ (CORBA::string_dup ("test_big_union"))
+  : opname_ ("test_big_union")
 {
-}
-
-Test_Big_Union::~Test_Big_Union ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -89,7 +83,7 @@ Test_Big_Union::reset_parameters ()
     case 0:
       {
         Param_Test::Fixed_Array x;
-        for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
+        for (CORBA::ULong i {}; i < Param_Test::DIM1; ++i)
           {
             x[i] = gen->gen_long ();
           }
@@ -114,7 +108,7 @@ Test_Big_Union::reset_parameters ()
       {
         Param_Test::short_array x;
 
-        for (int i = 0; i < 32; ++i)
+        for (int i {}; i < 32; ++i)
           {
             x[i] = gen->gen_short ();
           }
@@ -133,7 +127,7 @@ Test_Big_Union::reset_parameters ()
       {
         CORBA::ShortSeq seq;
         seq.length (gen->gen_short () % 50);
-        for (size_t i = 0; i < seq.length (); ++i)
+        for (size_t i {}; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_.the_sequence (seq);
         this->inout_.the_sequence (seq);
@@ -179,7 +173,7 @@ Test_Big_Union::reset_parameters ()
         var_struct.dummy2 = gen->gen_string ();
         CORBA::ULong const len = gen->gen_long () % 10 + 1;
         var_struct.seq.length (len);
-        for (CORBA::ULong i = 0; i != len; ++i)
+        for (CORBA::ULong i {}; i != len; ++i)
           {
             var_struct.seq[i] = gen->gen_string ();
           }
@@ -244,7 +238,7 @@ Test_Big_Union::check_validity ()
         Param_Test::Fixed_Array_slice* inout_array = this->inout_.the_array ();
         Param_Test::Fixed_Array_slice* out_array   = this->out_->the_array ();
         Param_Test::Fixed_Array_slice* ret_array   = this->ret_->the_array ();
-        for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
+        for (CORBA::ULong i {}; i < Param_Test::DIM1; ++i)
           {
             if (in_array[i] != inout_array[i]
                 || in_array[i] != out_array[i]
@@ -320,7 +314,7 @@ Test_Big_Union::check_validity ()
         Param_Test::short_array_slice* ret_array   =
           this->ret_->another_array ();
 
-        for (int i = 0; i != 32; ++i)
+        for (int i {}; i != 32; ++i)
           {
             if (in_array[i] != inout_array[i]
                 || in_array[i] != out_array[i]
@@ -364,7 +358,7 @@ Test_Big_Union::check_validity ()
           return false;
         }
 
-        for (CORBA::ULong i = 0; i != in.length (); ++i)
+        for (CORBA::ULong i {}; i != in.length (); ++i)
           {
             if (in[i] != out[i]
                 || in[i] != inout[i]
@@ -472,7 +466,7 @@ Test_Big_Union::check_validity ()
 
         CORBA::ULong const len = in.seq.length ();
 
-        for (CORBA::ULong i = 0; i != len; ++i)
+        for (CORBA::ULong i {}; i != len; ++i)
           {
             if (std::strcmp (in.seq[i], inout.seq[i])
                 || std::strcmp (in.seq[i], out.seq[i])

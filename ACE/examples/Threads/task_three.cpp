@@ -20,11 +20,14 @@
 #include "ace/streams.h"
 
 #include "ace/Signal.h"
-
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
 static ACE_OSTREAM_TYPE *out_stream {};
+#if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
+static std::unique_ptr<ofstream> owned_out_stream;
+#endif
 static sig_atomic_t done {};
 static constexpr size_t NUM_INVOCATIONS = 100;
 static constexpr size_t TASK_COUNT = 130;
@@ -48,7 +51,7 @@ public:
 
   int handle_input (ACE_HANDLE fd) override;
 
-  ACE_Reactor *r_ {};
+  ACE_Reactor *r_ {}; // Non-owning; the reactor outlives its task threads.
   size_t handled_ {};
   static size_t current_count_;
   static size_t done_cnt_;
@@ -63,10 +66,9 @@ Test_Task::Test_Task ()
 {
   ACE_GUARD (ACE_Thread_Mutex, ace_mon, Lock);
 
-  this->handled_ = 0;
-  Test_Task::current_count_++;
+  ++Test_Task::current_count_;
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Test_Task constructed, current_count_ = %d\n"),
+              ACE_TEXT ("Test_Task constructed, current_count_ = %B\n"),
               Test_Task::current_count_));
 }
 
@@ -75,14 +77,14 @@ Test_Task::~Test_Task ()
   ACE_GUARD (ACE_Thread_Mutex, ace_mon, Lock);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Test_Task destroyed, current_count_ = %d\n"),
+              ACE_TEXT ("Test_Task destroyed, current_count_ = %B\n"),
               Test_Task::current_count_));
 }
 
 int
 Test_Task::open (void *args)
 {
-  r_ = reinterpret_cast <ACE_Reactor *> (args);
+  this->r_ = static_cast<ACE_Reactor *> (args);
   return ACE_Task<ACE_MT_SYNCH>::activate (THR_NEW_LWP);
 }
 
@@ -91,9 +93,9 @@ Test_Task::close (u_long)
 {
   ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, Lock, -1);
 
-  Test_Task::current_count_--;
+  --Test_Task::current_count_;
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Test_Task::close () current_count_ = %d.\n"),
+              ACE_TEXT ("Test_Task::close () current_count_ = %B.\n"),
               Test_Task::current_count_));
   return 0;
 }
@@ -108,7 +110,7 @@ Test_Task::svc ()
       ACE_LOG_MSG->msg_ostream (out_stream);
     }
 
-  for (size_t index = 0; index < NUM_INVOCATIONS; ++index)
+  for (size_t index {}; index < NUM_INVOCATIONS; ++index)
     {
       ACE_OS::thr_yield ();
 
@@ -135,9 +137,9 @@ Test_Task::handle_input (ACE_HANDLE)
   if (this->handled_ == NUM_INVOCATIONS)
     {
       ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, Lock, -1);
-      Test_Task::done_cnt_++;
+      ++Test_Task::done_cnt_;
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT (" (%t) Test_Task: handle_input done_cnt_ = %d.\n"),
+                  ACE_TEXT (" (%t) Test_Task: handle_input done_cnt_ = %B.\n"),
                   Test_Task::done_cnt_));
     }
 
@@ -156,14 +158,14 @@ dispatch (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) Dispatcher Thread started!\n")));
-  ACE_Reactor * const r = reinterpret_cast <ACE_Reactor *> (arg);
-  int result;
+  // The caller-owned reactor remains alive until the process is terminated.
+  ACE_Reactor * const r = static_cast<ACE_Reactor *> (arg);
 
   r->owner (ACE_OS::thr_self ());
 
   while (true)
     {
-      result = r->handle_events ();
+      int const result = r->handle_events ();
 
       if (result <= 0)
       {
@@ -189,12 +191,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
     {
       // Send output to file.
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
-      ACE_NEW_RETURN (out_stream,
-                      ofstream ("test_task_three.out",
-                                ios::trunc|ios::out),
-                      -1);
+      ofstream *stream {};
+      ACE_NEW_RETURN (stream, ofstream ("test_task_three.out", ios::trunc | ios::out), -1);
+      owned_out_stream.reset (stream);
+      out_stream = owned_out_stream.get ();
 #else
-      if ((out_stream = ACE_OS::fopen ("test_task_three.out", "w")) == 0)
+      out_stream = ACE_OS::fopen ("test_task_three.out", "w");
+      if (out_stream == nullptr)
         {
           return -1;
         }
@@ -208,20 +211,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
   ACE_UNUSED_ARG (sa);
 
   ACE_Reactor * const reactor1 = ACE_Reactor::instance ();
-  ACE_Reactor *reactor2 = new ACE_Reactor ();
+  std::unique_ptr<ACE_Reactor> reactor2 = std::make_unique<ACE_Reactor> ();
 
   Test_Task t1[TASK_COUNT];
   Test_Task t2[TASK_COUNT];
 
-  ACE_Thread::spawn (ACE_THR_FUNC (dispatch),
-                     reactor2);
+  ACE_Thread::spawn (dispatch, reactor2.get ());
 
   reactor1->owner (ACE_OS::thr_self ());
 
-  for (size_t index = 0; index < TASK_COUNT; ++index)
+  for (size_t index {}; index < TASK_COUNT; ++index)
     {
       t1[index].open (reactor1);
-      t2[index].open (reactor2);
+      t2[index].open (reactor2.get ());
     }
 
   ACE_OS::sleep (3);
@@ -251,7 +253,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
     {
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
       *out_stream << flush;
-      delete out_stream;
+      owned_out_stream.reset ();
+      out_stream = nullptr;
 #else
       ACE_OS::fflush(out_stream);
       ACE_OS::fclose(out_stream);

@@ -39,9 +39,9 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_2820_Regression_Test"));
 
-  int result = 0;
+  int result {};
 
-  std::unique_ptr<ACE_Reactor> reactor(new ACE_Reactor(new ACE_Select_Reactor, true));
+  std::unique_ptr<ACE_Reactor> reactor = std::make_unique<ACE_Reactor> (new ACE_Select_Reactor, true);
   ACE_Event_Handler_var const v = ACE::make_event_handler<Simple_Handler> (reactor.get());
 
   ACE_Event_Handler::Reference_Count const pre_notify_count = v->add_reference();

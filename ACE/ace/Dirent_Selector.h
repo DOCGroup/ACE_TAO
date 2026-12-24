@@ -29,6 +29,10 @@ class ACE_Export ACE_Dirent_Selector
 {
 public:
   ACE_Dirent_Selector () = default;
+  ACE_Dirent_Selector (ACE_Dirent_Selector const &) = delete;
+  ACE_Dirent_Selector (ACE_Dirent_Selector &&) = delete;
+  ACE_Dirent_Selector &operator= (ACE_Dirent_Selector const &) = delete;
+  ACE_Dirent_Selector &operator= (ACE_Dirent_Selector &&) = delete;
 
   virtual ~ACE_Dirent_Selector ();
 
@@ -48,7 +52,7 @@ public:
             ACE_SCANDIR_COMPARATOR comparator = nullptr);
 
 protected:
-  /// Ptr to the namelist array.
+  /// Owns the scandir namelist and entries, released with ACE_OS allocator semantics in close().
   ACE_DIRENT **namelist_ {};
 
   /// Number of entries in the array.

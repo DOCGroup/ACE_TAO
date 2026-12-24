@@ -8,7 +8,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 #include "tao/LocalObject.h"
 #include "tao/PortableInterceptorC.h"
-#include "tao/ORB.h"
 #include "tao/PI/PI.h"
 #include "tao/PI_Server/PI_Server.h"
 
@@ -17,13 +16,13 @@ class TAO249_ServerRequest_Interceptor
   public virtual ::CORBA::LocalObject
 {
 public:
-TAO249_ServerRequest_Interceptor ();
+  TAO249_ServerRequest_Interceptor () = default;
 
   TAO249_ServerRequest_Interceptor (TAO249_ServerRequest_Interceptor const &) = delete;
   TAO249_ServerRequest_Interceptor (TAO249_ServerRequest_Interceptor &&) = delete;
   TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor const &) = delete;
   TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor &&) = delete;
-~TAO249_ServerRequest_Interceptor () override;
+  ~TAO249_ServerRequest_Interceptor () override = default;
 
   /**
    * @name Methods Required by the Server Request Interceptor Interface
@@ -49,9 +48,7 @@ char * name () override;
   /// @}
 
 private:
-CORBA::ORB_var orb_;
-
-CORBA::Long client_id_ {};
+  CORBA::Long client_id_ {};
 };
 
 #endif  /* TAO249_SERVER_REQUEST_INTERCEPTOR_H */

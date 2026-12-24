@@ -2,6 +2,7 @@
 #include "tao/Strategies/advanced_resource.h"
 
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Sched_Params.h"
 #include "ace/Stats.h"
 #include "ace/Throughput_Stats.h"
@@ -17,39 +18,37 @@ Client_Task::Client_Task (int &argc, ACE_TCHAR **argv)
 int
 Client_Task::parse_args ()
 {
-    ACE_Get_Opt get_opts (this->argc_, this->argv_, "k:n:O:");
-    int c;
+  ACE_Get_Opt get_opts (this->argc_, this->argv_, "k:n:O:");
+  int c {};
 
-    while ((c = get_opts ()) != -1)
-      {
-        switch (c)
+  while ((c = get_opts ()) != -1)
+    {
+      switch (c)
+        {
+        case 'k':
+          this->ior_ = get_opts.opt_arg ();
+          break;
+        case 'n':
           {
-          case 'k':
+            int const iterations = ACE_OS::atoi (get_opts.opt_arg ());
+            if (iterations >= 0)
             {
-              this->ior_ = get_opts.opt_arg ();
-              break;
+              this->iterations_ = iterations;
             }
-          case 'n':
-            {
-              int const iterations = ACE_OS::atoi (get_opts.opt_arg ());
-              if (iterations >= 0)
-              {
-                this->iterations_ = iterations;
-              }
-              break;
-            }
-          case '?':
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "usage:  %s "
-                               "-k <file that contains IOR> "
-                               "-n <iterations> "
-                               "\n",
-                               this->argv_ [0]),
-                              -1);
-          default:
             break;
           }
-      }
+        case '?':
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <file that contains IOR> "
+                             "-n <iterations> "
+                             "\n",
+                             this->argv_ [0]),
+                            -1);
+        default:
+          break;
+        }
+    }
   // Indicates successful parsing of the command line
   return 1;
 }
@@ -87,8 +86,7 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
 {
   try
     {
-      CORBA::Object_var object =
-        orb->string_to_object (this->ior_);
+      CORBA::Object_var object = orb->string_to_object (this->ior_.c_str ());
 
       this->roundtrip_ =
         Test::Roundtrip::_narrow (object.in ());
@@ -97,7 +95,7 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Nil Test::Roundtrip reference <%s>\n",
-                             this->ior_),
+                             this->ior_.c_str ()),
                             0);
         }
     }

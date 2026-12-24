@@ -2,9 +2,11 @@
 #define TAO_OFFER_DATABASE_CPP
 
 #include "orbsvcs/Trader/Offer_Database.h"
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <string>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -22,7 +24,7 @@ TAO_Offer_Database<LOCK_TYPE>::~TAO_Offer_Database ()
        ! type_iter.done ();
        ++type_iter)
     {
-      Offer_Map_Entry* offer_map_entry = (*type_iter).int_id_;
+      std::unique_ptr<Offer_Map_Entry> offer_map_entry ((*type_iter).int_id_);
 
       {
         // Artificial scope, so the guard will release the lock before
@@ -34,14 +36,9 @@ TAO_Offer_Database<LOCK_TYPE>::~TAO_Offer_Database ()
              ++offer_iter)
           {
             // Delete all the offers in the offer map.
-            CosTrading::Offer* offer = (*offer_iter).int_id_;
-            delete offer;
+            std::unique_ptr<CosTrading::Offer> offer ((*offer_iter).int_id_);
           }
-
-        delete offer_map_entry->offer_map_;
       }
-
-      delete offer_map_entry;
     }
 }
 
@@ -50,6 +47,7 @@ TAO_Offer_Database<LOCK_TYPE>::
 insert_offer (char const *type, CosTrading::Offer* offer)
 {
   CosTrading::OfferId return_value {};
+  std::unique_ptr<CosTrading::Offer> offer_owner (offer);
   typename Offer_Database::ENTRY* database_entry {};
   CORBA::String_var service_type (type);
 
@@ -61,7 +59,11 @@ insert_offer (char const *type, CosTrading::Offer* offer)
 
       Offer_Map_Entry* new_offer_map_entry {};
       ACE_NEW_RETURN (new_offer_map_entry, Offer_Map_Entry, nullptr);
-      ACE_NEW_RETURN (new_offer_map_entry->offer_map_, TAO_Offer_Map, 0);
+      // Keep ownership until the database map accepts the new entry.
+      std::unique_ptr<Offer_Map_Entry> new_offer_map_entry_owner (new_offer_map_entry);
+      TAO_Offer_Map* offer_map {};
+      ACE_NEW_RETURN (offer_map, TAO_Offer_Map, nullptr);
+      new_offer_map_entry->offer_map_.reset (offer_map);
       new_offer_map_entry->counter_ = 1;
 
       if (this->db_lock_.release () == -1)
@@ -72,9 +74,15 @@ insert_offer (char const *type, CosTrading::Offer* offer)
         {
           // Add the new entry; upgrade lock.
           ACE_WRITE_GUARD_RETURN (LOCK_TYPE, ace_mon, this->db_lock_, 0);
-          this->offer_db_.bind (service_type,
-                                new_offer_map_entry,
-                                database_entry);
+          int const bind_result = this->offer_db_.bind (service_type, new_offer_map_entry, database_entry);
+          if (bind_result == 0)
+            {
+              new_offer_map_entry_owner.release ();
+            }
+          else if (bind_result == -1)
+            {
+              return 0;
+            }
         }
 
       if (this->db_lock_.acquire_read () == -1)
@@ -88,10 +96,10 @@ insert_offer (char const *type, CosTrading::Offer* offer)
   ACE_WRITE_GUARD_RETURN (LOCK_TYPE, ace_mon2, offer_map_entry->lock_, 0);
 
   // Add the offer to the service offer table for this service type.
-  offer_map_entry->offer_map_->bind (offer_map_entry->counter_,
-                                     offer);
-  return_value = this->generate_offer_id (type,
-                                          offer_map_entry->counter_);
+  if (offer_map_entry->offer_map_->bind (offer_map_entry->counter_, offer_owner.get ()) != 0) return 0;
+
+  offer_owner.release ();
+  return_value = this->generate_offer_id (type, offer_map_entry->counter_);
   ++offer_map_entry->counter_;
 
   return return_value;
@@ -118,7 +126,7 @@ remove_offer (char const *type, CORBA::ULong id)
         }
 
       return_value = offer_map_entry->offer_map_->unbind (id, offer);
-      delete offer;
+      std::unique_ptr<CosTrading::Offer> offer_owner (offer);
 
       // If the service type has no more offers, free the map, lest
       // the memory forever persist.
@@ -138,16 +146,21 @@ remove_offer (char const *type, CORBA::ULong id)
                 }
 
               // Unbind the service type from the database.
-              this->offer_db_.unbind (service_type);
+              if (this->offer_db_.unbind (service_type) != 0)
+                {
+                  offer_map_entry->lock_.release ();
+                  return -1;
+                }
+
+              std::unique_ptr<Offer_Map_Entry> offer_map_entry_owner (offer_map_entry);
 
               // Now that the type has been removed, we can release
               // its lock.
               if (offer_map_entry->lock_.release () == -1)
-                return -1;
-
-              // Delete the database resources for this type.
-              delete offer_map_entry->offer_map_;
-              delete offer_map_entry;
+                {
+                  offer_map_entry_owner.release ();
+                  return -1;
+                }
             }
         }
       else if (offer_map_entry->lock_.release () == -1)
@@ -161,32 +174,27 @@ remove_offer (char const *type, CORBA::ULong id)
 
 template <class LOCK_TYPE> int
 TAO_Offer_Database<LOCK_TYPE>::
-remove_offer (const CosTrading::OfferId offer_id)
+remove_offer (char const* offer_id)
 {
-  char* stype {};
+  char const* stype {};
   CORBA::ULong index;
 
-  this->parse_offer_id (offer_id,
-                        stype,
-                        index);
+  this->parse_offer_id (offer_id, stype, index);
 
-  if (this->remove_offer (stype,
-                          index) == -1)
-    throw CosTrading::UnknownOfferId (offer_id);
+  if (this->remove_offer (stype, index) == -1) throw CosTrading::UnknownOfferId (offer_id);
 
   return 0;
 }
 
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
-lookup_offer (const CosTrading::OfferId offer_id,
-              char*& type_name)
+lookup_offer (char const* offer_id, char const*& type_name)
 {
   CORBA::ULong index;
-  CosTrading::Offer* offer = nullptr;
   this->parse_offer_id (offer_id, type_name, index);
 
-  if ((offer = this->lookup_offer (type_name, index)) == nullptr)
+  CosTrading::Offer* const offer = this->lookup_offer (type_name, index);
+  if (offer == nullptr)
     {
       throw CosTrading::UnknownOfferId (offer_id);
     }
@@ -196,15 +204,14 @@ lookup_offer (const CosTrading::OfferId offer_id,
 
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
-lookup_offer (const CosTrading::OfferId offer_id)
+lookup_offer (char const* offer_id)
 {
-  char* type_name;
+  char const* type_name;
   CORBA::ULong index;
-  CosTrading::Offer* offer = nullptr;
-
   this->parse_offer_id (offer_id, type_name, index);
 
-  if ((offer = this->lookup_offer (type_name, index)) == nullptr)
+  CosTrading::Offer* const offer = this->lookup_offer (type_name, index);
+  if (offer == nullptr)
     {
       throw CosTrading::UnknownOfferId (offer_id);
     }
@@ -277,21 +284,14 @@ TAO_Offer_Database<LOCK_TYPE>::retrieve_all_offer_ids ()
 
 template <class LOCK_TYPE> void
 TAO_Offer_Database<LOCK_TYPE>::
-parse_offer_id (const CosTrading::OfferId offer_id,
-                char*&service_type,
-                CORBA::ULong& id)
+parse_offer_id (char const* offer_id, char const*& service_type, CORBA::ULong& id)
 {
   // Get service type: it is everything from 17th character to the end.
   service_type = offer_id + 16;
 
-  // Get id: temporarily put the end of string character where the service
-  // type starts, convert to number, replace the character back.
-  char* start_of_type =  (char *) (offer_id + 16);
-  char temp = *start_of_type;
-  *start_of_type = '\0';
-  id = ACE_OS::atoi (offer_id);
-
-  *start_of_type = temp;
+  // Convert the fixed-width numeric prefix without modifying offer_id.
+  std::string id_string (offer_id, 16);
+  id = std::atoi (id_string.c_str ());
 
   if (! TAO_Trader_Base::is_valid_identifier_name (service_type))
     {
@@ -303,19 +303,10 @@ template <class LOCK_TYPE> CosTrading::OfferId
 TAO_Offer_Database<LOCK_TYPE>::
 generate_offer_id (char const* service_type_name, CORBA::ULong id)
 {
-  // holds final id string.
   size_t const total_size = 16 + std::strlen (service_type_name);
-
-  // hold portions of id string.
-  CosTrading::OfferId offer_id =
-     CORBA::string_alloc (static_cast<CORBA::ULong> (total_size));
-  char* return_value = nullptr;
-  ACE_OS::sprintf (offer_id, "%016u%s", id, service_type_name);
-
-  return_value = CORBA::string_dup (offer_id);
-  delete [] offer_id;
-
-  return return_value;
+  CosTrading::OfferId offer_id = CORBA::string_alloc (static_cast<CORBA::ULong> (total_size));
+  std::snprintf (offer_id, total_size + 1, "%016u%s", id, service_type_name);
+  return offer_id;
 }
 
 template <class LOCK_TYPE>
@@ -323,7 +314,6 @@ TAO_Service_Offer_Iterator<LOCK_TYPE>::
 TAO_Service_Offer_Iterator (char const *type, TAO_Offer_Database<LOCK_TYPE>& offer_database)
   : stm_ (offer_database),
     lock_ (nullptr),
-    offer_iter_ (nullptr),
     type_ (type)
 {
   CORBA::String_var service_type (type);
@@ -346,8 +336,9 @@ TAO_Service_Offer_Iterator (char const *type, TAO_Offer_Database<LOCK_TYPE>& off
           return;
         }
 
-      ACE_NEW (offer_iter_,
-               TAO_Offer_Map::iterator (*entry->offer_map_));
+      TAO_Offer_Map::iterator* offer_iter {};
+      ACE_NEW (offer_iter, TAO_Offer_Map::iterator (*entry->offer_map_));
+      this->offer_iter_.reset (offer_iter);
     }
 }
 
@@ -359,7 +350,6 @@ TAO_Service_Offer_Iterator<LOCK_TYPE>::~TAO_Service_Offer_Iterator ()
   if (this->lock_ != nullptr)
     {
       this->lock_->release ();
-      delete this->offer_iter_;
     }
 }
 
@@ -371,7 +361,7 @@ TAO_Service_Offer_Iterator<LOCK_TYPE>::get_id ()
     : nullptr;
 }
 
-template <class LOCK_TYPE> int
+template <class LOCK_TYPE> bool
 TAO_Service_Offer_Iterator<LOCK_TYPE>::has_more_offers ()
 {
   return (this->offer_iter_ != nullptr) ? ! this->offer_iter_->done () : false;

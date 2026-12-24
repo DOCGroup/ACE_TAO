@@ -5,18 +5,18 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Task.h"
+#include "tao/Utils/PolicyList_Destroyer.h"
+
 #include <memory>
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR * argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -42,38 +42,37 @@ parse_args (int argc, ACE_TCHAR * argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker &&) = delete;
-
+  explicit Worker (CORBA::ORB_ptr orb);
   int svc () override;
   // The thread entry point.
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
   // The orb
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
-  int result = 1;
+  int result {1};
+  ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (ior);
+      CORBA::Object_var const server_object = orb->string_to_object (ior);
 
-      Test::Server_var const test_server = Test::Server::_narrow(tmp.in ());
+      Test::Server_var const test_server = Test::Server::_narrow (server_object.in ());
 
       if (CORBA::is_nil (test_server.in ()))
         {
@@ -83,20 +82,19 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                             1);
         }
 
-      CORBA::Any scope_as_any;
-      scope_as_any <<= Messaging::SYNC_NONE;
+      CORBA::Object_var object_with_policy;
+      {
+        CORBA::Any scope_as_any;
+        scope_as_any <<= Messaging::SYNC_NONE;
 
-      CORBA::PolicyList policies (1);
-      policies.length (1);
-      policies[0] =
-        orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
-                            scope_as_any);
+        TAO::Utils::PolicyList_Destroyer policies (1);
+        policies.length (1);
+        policies[0] = orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, scope_as_any);
 
-      tmp = test_server->_set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
+        object_with_policy = test_server->_set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
+      }
 
-      policies[0]->destroy ();
-
-      Test::Server_var const test_server_no_sync = Test::Server::_narrow(tmp.in ());
+      Test::Server_var const test_server_no_sync = Test::Server::_narrow (object_with_policy.in ());
 
       if (CORBA::is_nil (test_server_no_sync.in ()))
         {
@@ -130,13 +128,14 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Test starting . . .\n"));
 
+      // The RootPOA borrows this servant until it is destroyed.
       Client client_impl;
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (client_impl));
 
-      tmp = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const client_object = root_poa->id_to_reference (id.in ());
 
-      Test::Client_var const test_client = Test::Client::_narrow (tmp.in ());
+      Test::Client_var const test_client = Test::Client::_narrow (client_object.in ());
 
       // setup client callback at server
       test_server_no_sync->setup (test_client.in ());

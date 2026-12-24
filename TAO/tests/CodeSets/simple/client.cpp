@@ -6,25 +6,28 @@
 
 // IDL generated headers
 #include "simpleC.h"
-#include <cstring>
 #include "ace/ace_wchar.h"
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
-#include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 #include "ace/Get_Opt.h"
+
+#include <climits>
+#include <cstring>
+#include <cwchar>
 
 struct Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  bool test_supplementary_character {};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:w"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -34,11 +37,16 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         options.ior = get_opts.opt_arg ();
         break;
 
+      case 'w':
+        options.test_supplementary_character = true;
+        break;
+
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
+                           "[-w] "
                            "\n",
                            argv [0]),
                           -1);
@@ -47,32 +55,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   return 0;
 }
 
-wchar_t *
-make_wstring (const char *str)
-{
-  // Short circuit null pointer case
-  if (str == 0)
-    return 0;
-
-  size_t len = ACE_OS::strlen (str) + 1;
-  wchar_t *wstr = new wchar_t[len];
-  ACE_DEBUG ((LM_DEBUG,
-              "make_wstring: str = %C\n", str));
-  for (size_t i = 0; i < len; i++)
-    {
-      char *t = const_cast<char *> (str);
-      wstr[i] = static_cast<wchar_t> (*(t + i));
-      ACE_DEBUG ((LM_DEBUG,
-                  "wstr[%d] = %d\n", i, (short)wstr[i]));
-    }
-  return wstr;
-}
-
-// ------------------------------------------------------------
 // Client
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   int error_count {};
 
   try
@@ -81,6 +66,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get IOR from command line (or file)
+      Options options {};
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -122,13 +108,39 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
 #if defined (ACE_HAS_WCHAR)
-      wchar_t *wide_string = ACE_OS::strdup(ACE_TEXT_ALWAYS_WCHAR(ACE_TEXT ("Wide String")));
-      wchar_t *wide_reply = server->op2 (wide_string);
+      ACE_CDR::WChar const * const wide_string = L"Wide String";
+      CORBA::WString_var const wide_reply = server->op2 (wide_string);
       ACE_DEBUG ((LM_DEBUG,
-                  "sent %W, got %W\n", wide_string, wide_reply));
+                  "sent %W, got %W\n", wide_string, wide_reply.in ()));
+      if (wide_reply.in () == nullptr)
+        {
+          ACE_ERROR ((LM_ERROR, "Wide string round trip returned null\n"));
+          ++error_count;
+        }
+      else if (std::wcscmp (wide_string, wide_reply.in ()) != 0)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "Wide string round trip mismatch: input first unit %d, reply first unit %d\n",
+                      static_cast<int> (wide_string[0]),
+                      static_cast<int> (wide_reply.in ()[0])));
+          ++error_count;
+        }
 
-      ACE_OS::free (wide_string);
-      CORBA::wstring_free (wide_reply);
+#if WCHAR_MAX > 0xFFFF
+      if (options.test_supplementary_character)
+        {
+          ACE_CDR::WChar const * const supplementary_string = L"\U0001F600";
+          CORBA::WString_var const supplementary_reply = server->op2 (supplementary_string);
+          if (supplementary_reply.in () == nullptr ||
+              std::wcscmp (supplementary_string, supplementary_reply.in ()) != 0)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "Supplementary wide character round trip failed\n"));
+              ++error_count;
+            }
+        }
+#endif /* WCHAR_MAX > 0xFFFF */
+
 #endif /* ACE_HAS_WCHAR */
 
       server->shutdown ();

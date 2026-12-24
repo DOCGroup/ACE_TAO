@@ -62,7 +62,7 @@ map_test ()
 {
   // Map of size 3.
   LAZY_MAP map (3);
-  int i = 0;
+  int i {};
 
   // Insert a few entries.
   for (i = 0; i < 3; ++i)
@@ -105,7 +105,7 @@ map_test ()
          iter != map.end ();
          ++iter)
     {
-      LAZY_MAP::ENTRY &entry = *iter;
+      LAZY_MAP::ENTRY const &entry = *iter;
       if (entry.int_id_ == 1)
         {
           map.unbind (1);
@@ -122,7 +122,7 @@ map_test ()
          iter != map.end ();
          ++iter)
       {
-        LAZY_MAP::ENTRY &entry = *iter;
+        LAZY_MAP::ENTRY const &entry = *iter;
         if (entry.int_id_ == 0)
           {
             map.unbind (0);
@@ -139,7 +139,7 @@ map_test ()
          iter != map.end ();
          ++iter)
       {
-        LAZY_MAP::ENTRY &entry = *iter;
+        LAZY_MAP::ENTRY const &entry = *iter;
         if (entry.int_id_ == 2)
           {
             map.unbind (2);
@@ -220,7 +220,7 @@ active_map_test ()
   // Map of size 3.
   ACTIVE_MAP map (3);
   ACE_Active_Map_Manager_Key keys[4];
-  int i = 0;
+  int i {};
 
   // Insert a few entries.
   for (i = 0; i < 3; ++i)
@@ -263,7 +263,7 @@ active_map_test ()
          iter != map.end ();
          ++iter)
     {
-      ACTIVE_MAP::ENTRY &entry = *iter;
+      ACTIVE_MAP::ENTRY const &entry = *iter;
       if (entry.int_id_ == 1)
         {
           map.unbind (keys[1]);
@@ -280,7 +280,7 @@ active_map_test ()
          iter != map.end ();
          ++iter)
       {
-        ACTIVE_MAP::ENTRY &entry = *iter;
+        ACTIVE_MAP::ENTRY const &entry = *iter;
         if (entry.int_id_ == 0)
           {
             map.unbind (keys[0]);
@@ -297,7 +297,7 @@ active_map_test ()
          iter != map.end ();
          ++iter)
       {
-        ACTIVE_MAP::ENTRY &entry = *iter;
+        ACTIVE_MAP::ENTRY const &entry = *iter;
         if (entry.int_id_ == 2)
           {
             map.unbind (keys[2]);

@@ -31,11 +31,10 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Event
 {
 public:
   /// Construct from event
-  TAO_Notify_Method_Request_Event (TAO_Notify_Event const *);
+  explicit TAO_Notify_Method_Request_Event (TAO_Notify_Event const *);
 
   /// Construct from a delivery request
-  TAO_Notify_Method_Request_Event (
-    TAO_Notify::Delivery_Request_Ptr const & delivery_request);
+  explicit TAO_Notify_Method_Request_Event (TAO_Notify::Delivery_Request_Ptr const & delivery_request);
 
   /// Construct from another Method Request
   /// Event is passed separately because it may be a copy of the one in request.
@@ -74,9 +73,8 @@ public:
     TAO_Notify_Method_Request_Event const & prev_request,
     TAO_Notify_Event::Ptr const & event);
 
-  TAO_Notify_Method_Request_Event_Queueable (
-    TAO_Notify::Delivery_Request_Ptr & request);
-  ~TAO_Notify_Method_Request_Event_Queueable () override;
+  explicit TAO_Notify_Method_Request_Event_Queueable (TAO_Notify::Delivery_Request_Ptr & request);
+  ~TAO_Notify_Method_Request_Event_Queueable () override = default;
 
   /// satisfy the pure virtual method.  Should never be called.
   int execute () override;

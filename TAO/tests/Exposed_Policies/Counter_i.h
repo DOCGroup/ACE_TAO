@@ -14,16 +14,15 @@
 class Counter_Servant : public POA_Counter
 {
 public:
-  // = Ctor-Dtor Declaration
-  Counter_Servant (Policy_Tester *policy_tester);
+  explicit Counter_Servant (Policy_Tester *policy_tester);
   ~Counter_Servant () override = default;
   Counter_Servant (Counter_Servant const &) = delete;
   Counter_Servant (Counter_Servant &&) = delete;
   Counter_Servant &operator= (Counter_Servant const &) = delete;
   Counter_Servant &operator= (Counter_Servant &&) = delete;
 
-  // = Counter Interface Methods Overloading.
-
+  /// @name Counter interface operations
+  /// @{
   void increment () override;
 
   CORBA::Long get_count () override;
@@ -31,10 +30,12 @@ public:
   void reset () override;
 
   void shutdown () override;
+  /// @}
 
 protected:
   CORBA::Long count_ {};
-  Policy_Tester *policy_tester_;
+  /// Borrowed; Policy_Tester outlives the servant.
+  Policy_Tester *const policy_tester_;
 };
 
 #endif /*COUNTER_I_H_*/

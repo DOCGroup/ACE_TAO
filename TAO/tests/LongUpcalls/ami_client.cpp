@@ -1,18 +1,19 @@
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "Controller.h"
 #include "Manager_Handler.h"
 #include <memory>
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
 };
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -36,22 +37,21 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      if (CORBA::is_nil (object.in ()))
+      if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Unable to initialize the POA.\n"),
                             1);
         }
 
-      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -62,16 +62,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Controller controller_impl;
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (controller_impl));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (controller_impl));
 
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const controller_object = root_poa->id_to_reference (id.in ());
 
-      Test::Controller_var const controller = Test::Controller::_narrow (object_act.in ());
+      Test::Controller_var const controller = Test::Controller::_narrow (controller_object.in ());
 
-      object = orb->string_to_object (options.ior);
+      CORBA::Object_var const manager_object = orb->string_to_object (options.ior.c_str ());
 
-      Test::Manager_var const manager = Test::Manager::_narrow (object.in ());
+      Test::Manager_var const manager = Test::Manager::_narrow (manager_object.in ());
 
       if (CORBA::is_nil (manager.in ()))
         {
@@ -82,11 +81,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Manager_Handler handler_impl (manager.in (), controller.in ());
 
-      id = root_poa->activate_object (std::addressof (handler_impl));
+      PortableServer::ObjectId_var const handler_id = root_poa->activate_object (std::addressof (handler_impl));
 
-      object_act = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const handler_object = root_poa->id_to_reference (handler_id.in ());
 
-      Test::AMI_ManagerHandler_var const handler = Test::AMI_ManagerHandler::_narrow (object_act.in ());
+      Test::AMI_ManagerHandler_var const handler = Test::AMI_ManagerHandler::_narrow (handler_object.in ());
 
       poa_manager->activate ();
 

@@ -33,77 +33,67 @@ public:
     {
       ACE_DEBUG ((LM_DEBUG,
                   "client: parentMethod reply %d @ %T\n",
-                  ++parentMethod_count));
+                  ++this->parent_method_count_));
     }
 
   void parentMethod_excep (Messaging::ExceptionHolder *excep_holder) override
     {
       try
         {
-          ++parentMethod_excep_count;
+          ++this->parent_method_excep_count_;
           excep_holder->raise_exception ();
         }
       catch (CORBA::INTERNAL const &)
         {
-          ACE_DEBUG ((LM_DEBUG, "Successfully received an Internal Excep*ion as expected.\n"));
+          ACE_DEBUG ((LM_DEBUG, "Successfully received an Internal Exception as expected.\n"));
         }
       catch (CORBA::SystemException const &ex)
         {
-          ex._tao_print_exception ("Reply_Handler::childMethod_excep: ");
+          ex._tao_print_exception ("Reply_Handler::parentMethod_excep: ");
         }
     }
 
-   CORBA::ULong reply_count () const { return parentMethod_count + parentMethod_excep_count; }
+  CORBA::ULong reply_count () const
+  {
+    return this->parent_method_count_ + this->parent_method_excep_count_;
+  }
 
- private:
-   // Count of replies and excep
-   CORBA::ULong parentMethod_count {};
-   CORBA::ULong parentMethod_excep_count {};
+private:
+  CORBA::ULong parent_method_count_ {};
+  CORBA::ULong parent_method_excep_count_ {};
 };
 
-// Server ior.
-static ACE_TCHAR const *server_ior = ACE_TEXT ("file://server.ior");
-
 static int
-client_parse_args (int argc, ACE_TCHAR *argv[])
+client_parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&server_ior)
 {
-   ACE_Get_Opt
-   get_opts (argc, argv, "f:");
-   int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:"));
+  int c {};
 
-   while ((c = get_opts ()) != -1)
-   {
-      switch (c)
+  while ((c = get_opts ()) != -1) switch (c)
       {
       case 'f':
         server_ior = get_opts.opt_arg ();
         break;
       case '?':
       default:
-         ACE_DEBUG((LM_ERROR,
-                           "usage:  %s "
-                           "-f server IOR file\n"));
-         return 1;
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "usage: %s -f <server IOR file>\n",
+                           argv[0]),
+                          1);
       }
-   }
 
-   // Indicates successful parsing of the command line
-   return 0;
+  return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb;
-
+  ACE_TCHAR const *server_ior = ACE_TEXT ("file://server.ior");
   try
     {
-      // Initialize the ORB.
-      orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      // Initialize options based on command-line arguments.
-      int parse_args_result = client_parse_args (argc, argv);
-      if (parse_args_result != 0)
+      if (client_parse_args (argc, argv, server_ior) != 0)
         {
           return 1;
         }

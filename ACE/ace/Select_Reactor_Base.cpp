@@ -6,6 +6,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Timer_Queue.h"
 #include "ace/Log_Category.h"
+#include "ace/OS_Errno.h"
 #include "ace/Signal.h"
 #include "ace/OS_NS_fcntl.h"
 
@@ -104,9 +105,6 @@ ACE_Select_Reactor_Handler_Repository::open (size_type size)
 
 ACE_Select_Reactor_Handler_Repository::ACE_Select_Reactor_Handler_Repository (ACE_Select_Reactor_Impl &select_reactor)
   : select_reactor_ (select_reactor)
-#ifndef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
-  , max_handlep1_ (0)
-#endif  /* !ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 {
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::ACE_Select_Reactor_Handler_Repository");
 }
@@ -138,7 +136,7 @@ ACE_Select_Reactor_Handler_Repository::unbind_all ()
   map_type::iterator pos =
     this->event_handlers_.begin ();  // iterator == ACE_Event_Handler*
 
-  for (ACE_HANDLE handle = 0;
+  for (ACE_HANDLE handle {};
        handle < this->max_handlep1_;
        ++handle)
     {
@@ -300,6 +298,7 @@ ACE_Select_Reactor_Handler_Repository::unbind (
   ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::unbind");
+  ACE_Errno_Guard error (errno);
 
   // Retrieve event handler before unbinding it from the map.  The
   // iterator pointing to it will no longer be valid once the handler
@@ -330,13 +329,13 @@ ACE_Select_Reactor_Handler_Repository::unbind (
   // then we can totally shut down the Event_Handler.
 
   bool const has_any_wait_mask =
-    (this->select_reactor_.wait_set_.rd_mask_.is_set (handle)
-     || this->select_reactor_.wait_set_.wr_mask_.is_set (handle)
-     || this->select_reactor_.wait_set_.ex_mask_.is_set (handle));
+    (this->select_reactor_.wait_set_.rd_mask_.is_set_checked (handle) == 1
+     || this->select_reactor_.wait_set_.wr_mask_.is_set_checked (handle) == 1
+     || this->select_reactor_.wait_set_.ex_mask_.is_set_checked (handle) == 1);
   bool const has_any_suspend_mask =
-    (this->select_reactor_.suspend_set_.rd_mask_.is_set (handle)
-     || this->select_reactor_.suspend_set_.wr_mask_.is_set (handle)
-     || this->select_reactor_.suspend_set_.ex_mask_.is_set (handle));
+    (this->select_reactor_.suspend_set_.rd_mask_.is_set_checked (handle) == 1
+     || this->select_reactor_.suspend_set_.wr_mask_.is_set_checked (handle) == 1
+     || this->select_reactor_.suspend_set_.ex_mask_.is_set_checked (handle) == 1);
 
   bool complete_removal = false;
 
@@ -530,18 +529,17 @@ ACE_Select_Reactor_Handler_Repository::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::dump");
 
-# ifdef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
-#  define ACE_MAX_HANDLEP1_FORMAT_SPECIFIER ACE_TEXT("%B")
-# else
-#  define ACE_MAX_HANDLEP1_FORMAT_SPECIFIER ACE_TEXT("%H")
-# endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
-
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
+# ifdef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("max_handlep1_ = ")
-              ACE_MAX_HANDLEP1_FORMAT_SPECIFIER
-              ACE_TEXT ("\n"),
+              ACE_TEXT ("%B\n"),
               this->max_handlep1 ()));
+# else
+  ACELIB_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("max_handlep1_ = %H\n"),
+              this->max_handlep1 ()));
+# endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("[")));
 
   ACE_Event_Handler *event_handler {};
@@ -549,11 +547,19 @@ ACE_Select_Reactor_Handler_Repository::dump () const
   for (ACE_Select_Reactor_Handler_Repository_Iterator iter (this);
        iter.next (event_handler) != 0;
        iter.advance ())
+# ifdef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT (" (event_handler = %@,")
                 ACE_TEXT (" event_handler->handle_ = %H\n"),
                 event_handler,
                 event_handler->get_handle ()));
+# else
+    ACELIB_DEBUG ((LM_DEBUG,
+                ACE_TEXT (" (event_handler = %@,")
+                ACE_TEXT (" event_handler->handle_ = %H\n"),
+                event_handler,
+                event_handler->get_handle ()));
+# endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" ]\n")));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -561,8 +567,7 @@ ACE_Select_Reactor_Handler_Repository::dump () const
 }
 
 ACE_Select_Reactor_Notify::ACE_Select_Reactor_Notify ()
-  : select_reactor_ (nullptr)
-  , max_notify_iterations_ (-1)
+  : max_notify_iterations_ (-1)
 {
 }
 
@@ -616,7 +621,7 @@ ACE_Select_Reactor_Notify::dump () const
   ACE_TRACE ("ACE_Select_Reactor_Notify::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("select_reactor_ = %x"), this->select_reactor_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("select_reactor_ = %@"), this->select_reactor_));
   this->notification_pipe_.dump ();
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -789,10 +794,10 @@ ACE_Select_Reactor_Notify::dispatch_notifications (int &number_of_active_handles
     this->notification_pipe_.read_handle ();
 
   if (read_handle != ACE_INVALID_HANDLE
-      && rd_mask.is_set (read_handle))
+      && rd_mask.is_set_checked (read_handle) == 1)
     {
       --number_of_active_handles;
-      rd_mask.clr_bit (read_handle);
+      (void) rd_mask.clr_bit_checked (read_handle);
       return this->handle_input (read_handle);
     }
   else
@@ -836,7 +841,7 @@ ACE_Select_Reactor_Notify::is_dispatchable (ACE_Notification_Buffer &buffer)
 int
 ACE_Select_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
 {
-  int result = 0;
+  int result {};
 
 #if defined (ACE_HAS_REACTOR_NOTIFICATION_QUEUE)
   // Dispatch one message from the notify queue, and put another in
@@ -858,7 +863,7 @@ ACE_Select_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
   if(more_messages_queued)
     {
       (void) ACE::send(this->notification_pipe_.write_handle(),
-            (char *)&next, sizeof(ACE_Notification_Buffer));
+                       &next, sizeof(ACE_Notification_Buffer));
     }
 #endif /* ACE_HAS_REACTOR_NOTIFICATION_QUEUE */
 
@@ -896,7 +901,7 @@ ACE_Select_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
         default:
           // Should we bail out if we get an invalid mask?
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("invalid mask = %d\n"),
+                      ACE_TEXT ("invalid mask = %Lu\n"),
                       buffer.mask_));
         }
 
@@ -953,9 +958,7 @@ ACE_Select_Reactor_Notify::read_notify_pipe (ACE_HANDLE handle,
           // doesn't work we're in big trouble since the input stream
           // won't be aligned correctly.  I'm not sure quite what to
           // do at this point.  It's probably best just to return -1.
-          if (ACE::recv_n (handle,
-                           (reinterpret_cast<char *> (&buffer)) + n,
-                           remainder) != remainder)
+          if (ACE::recv_n (handle, reinterpret_cast<char *> (&buffer) + n, remainder) != remainder)
           {
             return -1;
           }
@@ -980,8 +983,8 @@ ACE_Select_Reactor_Notify::handle_input (ACE_HANDLE handle)
   // Precondition: this->select_reactor_.token_.current_owner () ==
   // ACE_Thread::self ();
 
-  int number_dispatched = 0;
-  int result = 0;
+  int number_dispatched {};
+  int result {};
   ACE_Notification_Buffer buffer;
 
   // If there is only one buffer in the pipe, this will loop and call
@@ -1061,20 +1064,20 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
                     this->mask_signals_); // Block out all signals until method returns.
 #endif /* ACE_WIN32 */
 
-  ACE_FDS_PTMF ptmf  = &ACE_Handle_Set::set_bit;
+  ACE_FDS_PTMF ptmf  = &ACE_Handle_Set::set_bit_checked;
   u_long omask = ACE_Event_Handler::NULL_MASK;
 
   // Find the old reactor masks.  This automatically does the work of
   // the GET_MASK operation.
-  if (handle_set.rd_mask_.is_set (handle))
+  if (handle_set.rd_mask_.is_set_checked (handle) == 1)
     {
       ACE_SET_BITS (omask, ACE_Event_Handler::READ_MASK);
     }
-  if (handle_set.wr_mask_.is_set (handle))
+  if (handle_set.wr_mask_.is_set_checked (handle) == 1)
     {
       ACE_SET_BITS (omask, ACE_Event_Handler::WRITE_MASK);
     }
-  if (handle_set.ex_mask_.is_set (handle))
+  if (handle_set.ex_mask_.is_set_checked (handle) == 1)
     {
       ACE_SET_BITS (omask, ACE_Event_Handler::EXCEPT_MASK);
     }
@@ -1086,7 +1089,7 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
       // beginning of the function.
       break;
     case ACE_Reactor::CLR_MASK:
-      ptmf = &ACE_Handle_Set::clr_bit;
+      ptmf = &ACE_Handle_Set::clr_bit_checked;
       // State was changed. we need to reflect that change in the
       // dispatch_mask I assume that only ACE_Reactor::CLR_MASK should
       // be treated here  which means we need to clear the handle|mask
@@ -1110,11 +1113,14 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
           || ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK)
           || ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
         {
-          (handle_set.rd_mask_.*ptmf) (handle);
+          if ((handle_set.rd_mask_.*ptmf) (handle) == -1)
+            {
+              return -1;
+            }
         }
       else if (ops == ACE_Reactor::SET_MASK)
         {
-          handle_set.rd_mask_.clr_bit (handle);
+          (void) handle_set.rd_mask_.clr_bit_checked (handle);
         }
 
       // WRITE and CONNECT flag will place the handle in the write set
@@ -1123,11 +1129,14 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
           || ACE_BIT_ENABLED (mask,
                               ACE_Event_Handler::CONNECT_MASK))
         {
-          (handle_set.wr_mask_.*ptmf) (handle);
+          if ((handle_set.wr_mask_.*ptmf) (handle) == -1)
+            {
+              return -1;
+            }
         }
       else if (ops == ACE_Reactor::SET_MASK)
         {
-          handle_set.wr_mask_.clr_bit (handle);
+          (void) handle_set.wr_mask_.clr_bit_checked (handle);
         }
 
       // EXCEPT (and CONNECT on Win32) flag will place the handle in
@@ -1138,11 +1147,14 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
 #endif /* ACE_WIN32 */
           )
         {
-          (handle_set.ex_mask_.*ptmf) (handle);
+          if ((handle_set.ex_mask_.*ptmf) (handle) == -1)
+            {
+              return -1;
+            }
         }
       else if (ops == ACE_Reactor::SET_MASK)
         {
-          handle_set.ex_mask_.clr_bit (handle);
+          (void) handle_set.ex_mask_.clr_bit_checked (handle);
         }
       break;
     default:
@@ -1179,15 +1191,15 @@ ACE_Select_Reactor_Impl::clear_dispatch_mask (ACE_HANDLE handle,
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK) ||
       ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
     {
-      this->dispatch_set_.rd_mask_.clr_bit (handle);
+      (void) this->dispatch_set_.rd_mask_.clr_bit_checked (handle);
     }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
     {
-      this->dispatch_set_.wr_mask_.clr_bit (handle);
+      (void) this->dispatch_set_.wr_mask_.clr_bit_checked (handle);
     }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
     {
-      this->dispatch_set_.ex_mask_.clr_bit (handle);
+      (void) this->dispatch_set_.ex_mask_.clr_bit_checked (handle);
     }
 
   // That will make the dispatch_io_set iterator re-start and rescan

@@ -98,13 +98,13 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_START_TEST (ACE_TEXT ("Log_Msg_Backend_Test"));
 
-  int status = 0;
+  int status {};
 
   if (old_b != nullptr)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Old backend (%@) not 0 at start\n"),
-                  old_b));
+                  static_cast<void *> (old_b)));
       ++status;
     }
 

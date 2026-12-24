@@ -21,14 +21,13 @@ class Echo_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side echo interceptor.  For checking interceptor visually only.
 public:
   Echo_Client_Request_Interceptor ();
-  ~Echo_Client_Request_Interceptor () override = default;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
+  ~Echo_Client_Request_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -50,7 +49,7 @@ public:
   // Some identifiers that are used for error checking
   static CORBA::ULong client_interceptor_check_;
 private:
-  char const *myname_;
+  char const *const myname_;
 };
 
 /// Server-side echo interceptor.  For checking interceptor visually only.
@@ -58,16 +57,13 @@ class Echo_Server_Request_Interceptor
   : public PortableInterceptor::ServerRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Server-side echo interceptor.  For checking interceptor visually only.
 public:
   Echo_Server_Request_Interceptor ();
-  // cotr.
-  ~Echo_Server_Request_Interceptor () override = default;
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor &&) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor &&) = delete;
-  // dotr.
+  ~Echo_Server_Request_Interceptor () override = default;
 
   /// Canonical name of the interceptor.
   char * name () override;
@@ -88,7 +84,7 @@ public:
   static CORBA::ULong server_interceptor_check_;
 
 private:
-  char const *myname_;
+  char const *const myname_;
 };
 
 #if defined (_MSC_VER)

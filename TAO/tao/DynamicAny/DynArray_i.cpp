@@ -11,8 +11,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DynArray_i::~TAO_DynArray_i () = default;
-
 TAO_DynArray_i::TAO_DynArray_i (CORBA::Boolean allow_truncation)
   : TAO_DynCommon (allow_truncation)
 {
@@ -196,7 +194,7 @@ TAO_DynArray_i::get_elements ()
   CORBA::Any_var tmp;
 
   // Initialize each Any.
-  for (CORBA::ULong i {}; i < length; i++)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       tmp = this->da_members_[i]->to_any ();
 
@@ -221,13 +219,12 @@ TAO_DynArray_i::set_elements (DynamicAny::AnySeq const &value)
       throw DynamicAny::DynAny::InvalidValue ();
     }
 
-  CORBA::TypeCode_var value_tc;
   CORBA::TypeCode_var const element_type = this->get_element_type ();
 
-  for (CORBA::ULong i {}; i < length; i++)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       // Check each arg element for type match.
-      value_tc = value[i].type ();
+      CORBA::TypeCode_var const value_tc = value[i].type ();
       CORBA::Boolean const equivalent = value_tc->equivalent (element_type.in ());
 
       if (equivalent)
@@ -278,9 +275,8 @@ TAO_DynArray_i::get_elements_as_dyn_any ()
 
 void
 TAO_DynArray_i::set_elements_as_dyn_any (
-    DynamicAny::DynAnySeq const & values
+    DynamicAny::DynAnySeq const &values)
 
-  )
 {
   if (this->destroyed_)
     {
@@ -296,15 +292,10 @@ TAO_DynArray_i::set_elements_as_dyn_any (
 
   CORBA::TypeCode_var const element_type = this->get_element_type ();
 
-  CORBA::TypeCode_var val_type;
-  CORBA::Boolean equivalent;
-
   for (CORBA::ULong i {}; i < length; ++i)
     {
-      val_type = values[i]->type ();
-
-      equivalent = val_type->equivalent (element_type.in ());
-
+      CORBA::TypeCode_var const val_type = values[i]->type ();
+      CORBA::Boolean const equivalent = val_type->equivalent (element_type.in ());
 
       if (equivalent)
         {

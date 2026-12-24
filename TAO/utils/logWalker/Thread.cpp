@@ -3,8 +3,10 @@
 #include "PeerProcess.h"
 #include "GIOP_Buffer.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_string.h"
 #include <stack>
 #include <deque>
+#include <string>
 
 Thread::Thread (long tid, const char *alias, size_t offset)
   : id_(tid),
@@ -42,23 +44,26 @@ Thread::add_time (const ACE_CString &time)
 void
 Thread::push_new_connection (PeerProcess *pp)
 {
-  this->new_connection_.push (pp);
+  this->new_connection_.push_back (pp);
 }
 
 PeerProcess *
 Thread::pop_new_connection ()
 {
-  PeerProcess *pp = 0;
-  this->new_connection_.pop (pp);
+  if (this->new_connection_.empty ())
+  {
+    return nullptr;
+  }
+
+  PeerProcess *pp = this->new_connection_.back ();
+  this->new_connection_.pop_back ();
   return pp;
 }
 
 PeerProcess *
 Thread::peek_new_connection () const
 {
-  PeerProcess *pp = 0;
-  this->new_connection_.top (pp);
-  return pp;
+  return this->new_connection_.empty () ? nullptr : this->new_connection_.back ();
 }
 
 void
@@ -86,7 +91,7 @@ Thread::handle_request ()
 void
 Thread::enter_wait (PeerProcess *pp)
 {
-  this->pending_.push (pp);
+  this->pending_.push_back (pp);
   ++this->client_encounters_;
   if (this->pending_.size() > this->max_depth_)
   {
@@ -101,24 +106,30 @@ Thread::enter_wait (PeerProcess *pp)
 void
 Thread::exit_wait (PeerProcess *pp, size_t linenum)
 {
-  PeerProcess *old;
-  if (this->pending_.pop(old) == -1)
+  if (this->pending_.empty ())
   {
     return;
   }
+
+  PeerProcess *old = this->pending_.back ();
+  this->pending_.pop_back ();
   while (old != pp)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Line %d, Ending an invocation to peer %s, but most recent started"
-                  " is to peer %s\n", linenum, pp->id(), old->id()));
+                  "Line %B, Ending an invocation to peer %C, but most recent started"
+                  " is to peer %C\n", linenum, pp->id(), old->id()));
       //      this->pending_.push(old);
-      if (this->pending_.pop(old) == -1)
+      if (this->pending_.empty ())
       {
         return;
       }
+
+      old = this->pending_.back ();
+      this->pending_.pop_back ();
     }
-  if (this->pending_.top (old) == 0)
+  if (! this->pending_.empty ())
     {
+      old = this->pending_.back ();
       this->active_handle (old->last_transport ()->handle_);
     }
   else
@@ -148,11 +159,24 @@ Thread::alias () const
 void
 Thread::split_filename (char *buff, size_t len) const
 {
-  strncpy (buff, this->alias_.c_str(), len);
-  char *c = strchr(buff, '[');
-  *c = '_';
-  c = strchr (c, ']');
-  strcpy (c, ".txt");
+  if (buff == nullptr || len == 0)
+    {
+      return;
+    }
+
+  std::string filename (this->alias_.c_str ());
+  std::string::size_type const open_bracket = filename.find ('[');
+  if (open_bracket != std::string::npos)
+    {
+      filename[open_bracket] = '_';
+      std::string::size_type const close_bracket = filename.find (']', open_bracket);
+      if (close_bracket != std::string::npos)
+        {
+          filename.erase (close_bracket, 1);
+        }
+    }
+  filename += ".txt";
+  ACE_OS::strsncpy (buff, filename.c_str (), len);
 }
 
 void
@@ -214,11 +238,13 @@ Thread::swap_target ()
     {
       if (target_dup_ == nullptr)
         {
-          ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_ == 0\n"));
+          ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_ == nullptr\n"));
         }
       else
         {
-          ACE_ERROR ((LM_ERROR, "Thread::swap_target, target_dup_.id = %d, giop_target == 0\n", target_dup_->id()));
+          ACE_ERROR ((LM_ERROR,
+                      "Thread::swap_target, target_dup_.id = %Ld, giop_target == nullptr\n",
+                      target_dup_->id()));
         }
     }
 }
@@ -249,23 +275,22 @@ Thread::add_invocation (Invocation *inv)
 void
 Thread::push_invocation (Invocation *inv)
 {
-  this->current_invocation_.push(inv);
+  this->current_invocation_.push_back (inv);
 }
 
 void
 Thread::pop_invocation ()
 {
-  Invocation *inv;
-  this->current_invocation_.pop (inv);
+  if (! this->current_invocation_.empty ())
+  {
+    this->current_invocation_.pop_back ();
+  }
 }
 
 Invocation *
 Thread::current_invocation () const
 {
-  Invocation *inv = 0;
-  if (this->current_invocation_.size() > 0)
-    this->current_invocation_.top(inv);
-  return inv;
+  return this->current_invocation_.empty () ? nullptr : this->current_invocation_.back ();
 }
 
 void
@@ -410,10 +435,9 @@ Thread::count_nesting ()
     {
       Invocation *inv {};
       i.next(inv);
-      size_t level = 0;
       while (!nested.empty ())
         {
-          level = nested.size();
+          size_t const level = nested.size();
           if (level > this->nested_)
           {
             this->nested_ = level;

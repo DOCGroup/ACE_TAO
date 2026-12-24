@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/IFRService/IRObject_i.h"
 #include "orbsvcs/IFRService/Repository_i.h"
 #include "orbsvcs/IFRService/IDLType_i.h"
@@ -57,9 +56,7 @@ TAO_IRObject_i::update_key ()
       return;
     }
 
-  ACE_TString path (oid_string,
-                    0,
-                    false);
+  ACE_TString path (ACE_TEXT_CHAR_TO_TCHAR (oid_string));
 
   status =
     this->repo_->config ()->expand_path (this->repo_->root_key (),

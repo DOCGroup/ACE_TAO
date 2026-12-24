@@ -22,7 +22,7 @@ static char const *proc_self_fd = "/proc/self/fd/";
 int
 test_setenv ()
 {
-  int status = 0;
+  int status {};
   ACE_Process_Options opts;
   ACE_TCHAR bigval[5010] = ACE_TEXT ("");
   for (int i = 0; i < 100; ++i)
@@ -90,7 +90,7 @@ check_temp_file (ACE_TString const &tmpfilename)
 
       if (S_ISLNK (stat.st_mode))
         {
-          ssize_t size = 0;
+          ssize_t size {};
           if ((size= ACE_OS::readlink (fullp.c_str (),
                                        filename,
                                        MAXPATHLEN + 1)) == -1)
@@ -114,7 +114,7 @@ check_temp_file (ACE_TString const &tmpfilename)
 int
 run_parent (bool inherit_files)
 {
-  int status = 0;
+  int status {};
 
   ACE_TCHAR t[] = ACE_TEXT ("ace_testXXXXXX");
 
@@ -200,14 +200,15 @@ run_parent (bool inherit_files)
 int
 run_main (int argc, ACE_TCHAR *argv[])
 {
-  int c = 0;
-  int handle_inherit = 0; /* Disable inheritance by default */
+  int c {};
+  int handle_inherit {}; /* Disable inheritance by default */
   bool ischild = false;
   ACE_TString temp_file_name;
 
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("ch:f:"));
 
   while ((c = getopt ()) != -1)
+    {
       switch ((char) c)
         {
         case 'c':
@@ -226,6 +227,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                             -1);
           break;
         }
+    }
 
   if (ischild)
     {

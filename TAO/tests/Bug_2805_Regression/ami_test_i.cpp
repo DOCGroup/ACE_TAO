@@ -6,8 +6,9 @@
  */
 
 #include "ami_test_i.h"
-#include <cstring>
 #include "tao/debug.h"
+
+#include <cstring>
 
 AMI_Test_i::AMI_Test_i (CORBA::ORB_ptr orb,
                         CORBA::Long in_l,

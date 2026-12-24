@@ -21,10 +21,9 @@
 =====================================================================*/
 
 #include "asnmp/timetick.h"            // include header file for timetick class
+#include <cstdio>
 #include <memory>
-#include "ace/OS_NS_stdio.h"
 
-// constructor with a value
 TimeTicks::TimeTicks (unsigned long const i): SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
@@ -37,9 +36,7 @@ TimeTicks::TimeTicks (TimeTicks const &t)
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
 
-TimeTicks::~TimeTicks() = default;
-
-// syntax type
+/// Syntax type.
 SmiUINT32 TimeTicks::get_syntax()
 {
   return sNMP_SYNTAX_TIMETICKS;
@@ -48,11 +45,11 @@ SmiUINT32 TimeTicks::get_syntax()
 /// Create a new instance of this value.
 SnmpSyntax *TimeTicks::clone() const
 {
-  return (SnmpSyntax *) new TimeTicks(*this);
+  return new TimeTicks (*this);
 }
 
-// overloaded assignment from ulong
-TimeTicks& TimeTicks::operator=( const unsigned long int i)
+/// Overloaded assignment from an unsigned long.
+TimeTicks &TimeTicks::operator= (unsigned long const i)
 {
   smival.value.uNumber = i;
   return *this;
@@ -73,7 +70,7 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;
   if (in_val.valid()) {
     switch (in_val.get_syntax()) {
       case sNMP_SYNTAX_UINT32:
@@ -91,7 +88,7 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
 }
 
 /// Otherwise, behave like an unsigned long.
-TimeTicks::operator unsigned long()
+TimeTicks::operator unsigned long() const
 {
   return smival.value.uNumber;
 }
@@ -100,40 +97,38 @@ TimeTicks::operator unsigned long()
 char const *TimeTicks::to_string ()
   /* Should do something nicer like days:hours:minutes... */
 {
-  unsigned long tt, hseconds, seconds, minutes, hours, days;
-  tt = this->smival.value.uNumber;
+  unsigned long remaining = smival.value.uNumber;
 
   // days
-  days = tt / 8640000;
-  tt %= 8640000;
+  unsigned long const days = remaining / 8640000;
+  remaining %= 8640000;
 
   // hours
-  hours = tt / 360000;
-  tt %= 360000;
+  unsigned long const hours = remaining / 360000;
+  remaining %= 360000;
 
   // minutes
-  minutes = tt / 6000;
-  tt %= 6000;
+  unsigned long const minutes = remaining / 6000;
+  remaining %= 6000;
 
-  seconds = tt / 100;
-  tt %= 100;
+  unsigned long const seconds = remaining / 100;
+  remaining %= 100;
 
-  hseconds = tt;
+  unsigned long const hseconds = remaining;
 
   if (days == 0)
     {
-      ACE_OS::sprintf( output_buffer,"%ld:%02ld:%02ld.%02ld", hours,
-                       minutes,seconds,hseconds);
+      std::snprintf (output_buffer, sizeof output_buffer, "%lu:%02lu:%02lu.%02lu", hours, minutes, seconds, hseconds);
     }
   else if (days == 1)
     {
-      ACE_OS::sprintf( output_buffer,"1 day %ld:%02ld:%02ld.%02ld", hours,
-                       minutes,seconds,hseconds);
+      std::snprintf (output_buffer, sizeof output_buffer, "1 day %lu:%02lu:%02lu.%02lu",
+                     hours, minutes, seconds, hseconds);
     }
   else
     {
-      ACE_OS::sprintf( output_buffer,"%ld days, %ld:%02ld:%02ld.%02ld",
-                       days, hours, minutes, seconds, hseconds);
+      std::snprintf (output_buffer, sizeof output_buffer, "%lu days, %lu:%02lu:%02lu.%02lu",
+                     days, hours, minutes, seconds, hseconds);
     }
 
   return output_buffer;

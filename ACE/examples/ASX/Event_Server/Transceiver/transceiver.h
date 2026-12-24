@@ -3,6 +3,7 @@
 
 #include "ace/SOCK_Stream.h"
 #include "ace/Svc_Handler.h"
+#include <string>
 
 /**
  * @class Event_Transceiver
@@ -16,19 +17,23 @@ public:
   /// Perform the actual initialization.
   Event_Transceiver (int argc, ACE_TCHAR *argv[]);
 
-  // No-op constructor (required by the <ACE_Connector>).
-  Event_Transceiver ();
+  /// No-op constructor required by ACE_Connector.
+  Event_Transceiver () = default;
   Event_Transceiver (Event_Transceiver const &) = delete;
   Event_Transceiver (Event_Transceiver &&) = delete;
   Event_Transceiver &operator= (Event_Transceiver const &) = delete;
   Event_Transceiver &operator= (Event_Transceiver &&) = delete;
 
-  // = Svc_Handler hook called by the <ACE_Connector>.
-  // Initialize the transceiver when we are connected.
+  /// @name Service handler hooks
+  /// @{
+  /// Initialize the transceiver when it is connected.
   int open (void *) override;
 
-  // = Demultplexing hooks from the <ACE_Reactor>.
-  // Receive data from STDIN or socket.
+  /// @}
+
+  /// @name Reactor hooks
+  /// @{
+  /// Receive data from standard input or the socket.
   int handle_input (ACE_HANDLE) override;
 
   /// Close down via SIGINT.
@@ -37,8 +42,23 @@ public:
   /// Close down the event loop.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 
+  /// @}
+
 private:
-  // Reads data from socket and writes to ACE_STDOUT.
+  enum class Role
+  {
+    Consumer,
+    Supplier
+  };
+
+  struct Options
+  {
+    u_short port_number {ACE_DEFAULT_SERVER_PORT};
+    std::basic_string<ACE_TCHAR> host_name {ACE_DEFAULT_SERVER_HOST};
+    Role role {Role::Supplier};
+  };
+
+  /// Read data from the socket and write it to ACE_STDOUT.
   int receiver ();
 
   /// Write data from ACE_STDIN to the socket.
@@ -47,14 +67,9 @@ private:
   /// Parse the command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  // Port number of event server.
-  u_short port_number_;
+  ACE_TCHAR const *role_name () const;
 
-  // Name of event server.
-  ACE_TCHAR const *host_name_;
-
-  // Are we playing the Consumer or Supplier role?
-  const ACE_TCHAR *role_;
+  Options options_;
 };
 
 #endif /* ACE_TRANSCEIVER_H */

@@ -42,7 +42,7 @@ namespace TAO
     int gen_case_typecodes (be_union * node);
 
     /// Generate union branch related TypeCode code.
-    int visit_cases (be_union * node);
+    int visit_cases (be_union * node, ACE_CDR::Long &default_index);
 
   private:
     /// @c true if the union is recursive.

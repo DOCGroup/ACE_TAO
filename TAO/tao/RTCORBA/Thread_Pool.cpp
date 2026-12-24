@@ -16,6 +16,7 @@
 #include "tao/RTCORBA/Priority_Mapping_Manager.h"
 #include "tao/LF_Follower.h"
 #include "tao/Leader_Follower.h"
+#include <cstdio>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -192,7 +193,7 @@ TAO_Thread_Lane::new_dynamic_thread ()
                     this->lock_,
                     false);
 
-  TAO_Thread_Pool_Manager &manager = this->pool_.manager ();
+  TAO_Thread_Pool_Manager const &manager = this->pool_.manager ();
 
   if (!manager.orb_core ().has_shutdown () && !this->shutdown_&&
       this->dynamic_threads_.thr_count () < this->dynamic_threads_number_)
@@ -299,40 +300,32 @@ TAO_Thread_Lane::open ()
   TAO_EndpointSet endpoint_set;
 
   // Create a string just *:* which means all pools all thread id's
-  ACE_OS::sprintf (pool_lane_id,
-                   "*:*");
+  std::sprintf (pool_lane_id, "*:*");
 
   // Get the endpoints for all
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with pool:* which means all lanes for this pool
-  ACE_OS::sprintf (pool_lane_id,
-                   "%d:*",
-                   this->pool ().id ());
+  std::sprintf (pool_lane_id, "%d:*", this->pool ().id ());
 
   // Get the endpoints for this pool.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with *:lane which means a lan of all pools
-  ACE_OS::sprintf (pool_lane_id,
-                   "*:%d",
-                   this->id ());
+  std::sprintf (pool_lane_id, "*:%d", this->id ());
 
   // Get the endpoints for this lane.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with the pool:thread id.
-  ACE_OS::sprintf (pool_lane_id,
-                   "%d:%d",
-                   this->pool ().id (),
-                   this->id ());
+  std::sprintf (pool_lane_id, "%d:%d", this->pool ().id (), this->id ());
 
   // Get the endpoints for this lane.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   bool ignore_address {};
 
-  if (endpoint_set.is_empty ())
+  if (endpoint_set.empty ())
     {
       // If endpoints are not specified for this lane, use the
       // endpoints specified for the default lane but ignore their
@@ -382,7 +375,7 @@ TAO_Thread_Lane::wait ()
   this->dynamic_threads_.wait ();
 }
 
-int
+bool
 TAO_Thread_Lane::is_collocated (TAO_MProfile const &mprofile)
 {
   return this->resources_.is_collocated (mprofile);
@@ -433,7 +426,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
                                    long thread_flags)
 {
   // Overwritten parameters.
-  int const force_active = 1;
+  int const force_active {1};
 
   // Default parameters.
   int const default_grp_id = -1;
@@ -446,8 +439,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
   ACE_NEW_RETURN (stack_size_array,
                   size_t[number_of_threads],
                   -1);
-  size_t index;
-  for (index = 0;
+  for (size_t index {};
        index != number_of_threads;
        ++index)
     {
@@ -503,8 +495,6 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
     max_buffered_requests_ (max_buffered_requests),
     max_request_buffer_size_ (max_request_buffer_size),
     dynamic_thread_time_ (dynamic_thread_time),
-    lanes_ (nullptr),
-    number_of_lanes_ (1),
     with_lanes_ (false)
 {
   // No support for buffering.
@@ -513,17 +503,14 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
       throw ::CORBA::NO_IMPLEMENT ();
     }
 
-  // Create one lane.
-  ACE_NEW (this->lanes_,
-           TAO_Thread_Lane *[this->number_of_lanes_]);
-  ACE_NEW (this->lanes_[0],
-           TAO_Thread_Lane (*this,
-                            0,
-                            default_priority,
-                            static_threads,
-                            dynamic_threads,
-                            lifespan,
-                            dynamic_thread_time));
+  this->lanes_.push_back (
+    std::make_unique<TAO_Thread_Lane> (*this,
+                                       0,
+                                       default_priority,
+                                       static_threads,
+                                       dynamic_threads,
+                                       lifespan,
+                                       dynamic_thread_time));
 }
 
 TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
@@ -544,8 +531,6 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
     max_buffered_requests_ (max_buffered_requests),
     max_request_buffer_size_ (max_request_buffer_size),
     dynamic_thread_time_ (dynamic_thread_time),
-    lanes_ (nullptr),
-    number_of_lanes_ (lanes.length ()),
     with_lanes_ (true)
 {
   // No support for buffering or borrowing.
@@ -555,95 +540,70 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
     throw ::CORBA::NO_IMPLEMENT ();
   }
 
-  // Create multiple lane.
-  ACE_NEW (this->lanes_,
-           TAO_Thread_Lane *[this->number_of_lanes_]);
+  this->lanes_.reserve (lanes.length ());
   for (CORBA::ULong i {};
-       i != this->number_of_lanes_;
+       i != lanes.length ();
        ++i)
-    ACE_NEW (this->lanes_[i],
-             TAO_Thread_Lane (*this,
-                              i,
-                              lanes[i].lane_priority,
-                              lanes[i].static_threads,
-                              lanes[i].dynamic_threads,
-                              lifespan,
-                              dynamic_thread_time));
+    {
+      this->lanes_.push_back (
+        std::make_unique<TAO_Thread_Lane> (*this,
+                                           i, lanes[i].lane_priority,
+                                           lanes[i].static_threads,
+                                           lanes[i].dynamic_threads,
+                                           lifespan,
+                                           dynamic_thread_time));
+    }
 }
 
 void
 TAO_Thread_Pool::open ()
 {
   // Open all the lanes.
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
-    {
-      this->lanes_[i]->open ();
-    }
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->lanes_)
+    lane->open ();
 }
 
-TAO_Thread_Pool::~TAO_Thread_Pool ()
-{
-  // Delete all the lanes.
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
-    delete this->lanes_[i];
-
-  delete[] this->lanes_;
-}
+TAO_Thread_Pool::~TAO_Thread_Pool () = default;
 
 void
 TAO_Thread_Pool::finalize ()
 {
   // Finalize all the lanes.
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
-    this->lanes_[i]->finalize ();
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->lanes_)
+    lane->finalize ();
 }
 
 void
 TAO_Thread_Pool::shutdown_reactor ()
 {
   // Finalize all the lanes.
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
-    this->lanes_[i]->shutdown_reactor ();
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->lanes_)
+    lane->shutdown_reactor ();
 }
 
 void
 TAO_Thread_Pool::shutting_down ()
 {
   // Finalize all the lanes.
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
-    this->lanes_[i]->shutting_down ();
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->lanes_)
+    lane->shutting_down ();
 }
 
 void
 TAO_Thread_Pool::wait ()
 {
   // Finalize all the lanes.
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
-    this->lanes_[i]->wait ();
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->lanes_)
+    lane->wait ();
 }
 
-int
+bool
 TAO_Thread_Pool::is_collocated (TAO_MProfile const &mprofile)
 {
   // Finalize all the lanes.
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->lanes_)
     {
-      int result =
-        this->lanes_[i]->is_collocated (mprofile);
+      bool const result = lane->is_collocated (mprofile);
 
       if (result)
         {
@@ -651,18 +611,16 @@ TAO_Thread_Pool::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
 TAO_Thread_Pool::create_static_threads ()
 {
-  for (CORBA::ULong i = 0;
-       i != this->number_of_lanes_;
-       ++i)
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->lanes_)
     {
       // Ask each lane to create its set of static threads.
-      int const result = this->lanes_[i]->create_static_threads ();
+      int const result = lane->create_static_threads ();
 
       // Return on failure.
       if (result != 0)
@@ -741,7 +699,7 @@ TAO_Thread_Pool_Manager::wait ()
     }
 }
 
-int
+bool
 TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
 {
   // Finalize all the pools.
@@ -749,7 +707,7 @@ TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
        iterator != this->thread_pools_.end ();
        ++iterator)
     {
-      int const result = (*iterator).int_id_->is_collocated (mprofile);
+      bool const result = (*iterator).int_id_->is_collocated (mprofile);
 
       if (result)
         {
@@ -757,7 +715,7 @@ TAO_Thread_Pool_Manager::is_collocated (TAO_MProfile const &mprofile)
         }
     }
 
-  return 0;
+  return false;
 }
 
 RTCORBA::ThreadpoolId

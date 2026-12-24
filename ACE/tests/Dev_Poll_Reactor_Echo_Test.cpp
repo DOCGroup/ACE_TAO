@@ -119,7 +119,7 @@ Client::handle_output (ACE_HANDLE handle)
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Client::handle_output; handle = %H")
-              ACE_TEXT (" bytes sent %d\n"),
+              ACE_TEXT (" bytes sent %b\n"),
               handle,
               bytes_sent));
 
@@ -311,7 +311,7 @@ Server::handle_output (ACE_HANDLE handle)
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Server::handle_output; handle = %H")
-                  ACE_TEXT (" bytes sent %d\n"),
+                  ACE_TEXT (" bytes sent %b\n"),
                   handle, bytes_sent));
 
       if (bytes_sent == -1)
@@ -484,10 +484,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -510,7 +512,7 @@ run_main (int, ACE_TCHAR *[])
 
   TestConnector client;
 
-  int flags = 0;
+  int flags {};
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 

@@ -15,9 +15,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_POA_Strategy::~TAO_DTP_POA_Strategy () = default;
-
-
 TAO_DTP_POA_Strategy::CustomRequestOutcome
 TAO_DTP_POA_Strategy::custom_synch_request (TAO::CSD::TP_Custom_Request_Operation* op)
 {
@@ -68,8 +65,8 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
   if (!this->config_initialized_)
     {
       TAO_DTP_Config_Registry * const config_repo =
-      ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
-        ("DTP_Config_Registry");
+        ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
+          (ACE_TEXT ("DTP_Config_Registry"));
 
       if (config_repo == nullptr)
         {
@@ -81,24 +78,16 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
             }
           return false;
         }
-      else
+
+      TAO_DTP_Definition config_entry {};
+      if (!config_repo->find (this->dynamic_tp_config_name_, config_entry))
         {
-          TAO_DTP_Definition config_entry;
-          if (!config_repo->find (this->dynamic_tp_config_name_, config_entry))
-            {
-              TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy - ")
-                          ACE_TEXT ("warning: config not found...using ")
-                          ACE_TEXT ("defaults!\n")));
-            }
-          this->set_dtp_config (config_entry);
-          //this->dtp_task_.set_init_pool_threads(config_entry.init_threads_);
-          //this->dtp_task_.set_min_pool_threads(config_entry.min_threads_);
-          //this->dtp_task_.set_max_pool_threads(config_entry.max_threads_);
-          //this->dtp_task_.set_thread_idle_time(config_entry.timeout_);
-          //this->dtp_task_.set_thread_stack_size(config_entry.stack_size_);
-          //this->dtp_task_.set_max_request_queue_depth(config_entry.queue_depth_);
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy - ")
+                         ACE_TEXT ("warning: config not found...using ")
+                         ACE_TEXT ("defaults!\n")));
         }
+      this->set_dtp_config (config_entry);
     }
   return (this->dtp_task_.open () == 0);
 }
@@ -122,8 +111,7 @@ TAO_DTP_POA_Strategy::dispatch_remote_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state (servant);
+  TAO::CSD::TP_Servant_State::HandleType const servant_state = this->get_servant_state (servant);
 
   // Handle the one ways that are SYNC_WITH_SERVER and not collocated.
   // before queuing the request and thus avoid delaying the client.
@@ -171,8 +159,7 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state (servant);
+  TAO::CSD::TP_Servant_State::HandleType const servant_state = this->get_servant_state (servant);
 
   bool const is_sync_with_server = server_request.sync_with_server ();
   bool const is_synchronous = server_request.response_expected ();
@@ -253,8 +240,8 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
   // synchronous request.
   if (!synch_request.is_nil ())
     {
-      int srw = synch_request->wait ();
-      if (srw == false)
+      bool const dispatched = synch_request->wait ();
+      if (!dispatched)
         {
           // Raise exception when request was cancelled.
           throw ::CORBA::NO_IMPLEMENT ();
@@ -262,8 +249,8 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
     }
   else if (!synch_with_server_request.is_nil ())
     {
-      bool swsr = synch_with_server_request->wait();
-      if (swsr == false)
+      bool const dispatched = synch_with_server_request->wait ();
+      if (!dispatched)
         {
           // Raise exception when request was cancelled.
           throw ::CORBA::NO_IMPLEMENT ();
@@ -321,7 +308,7 @@ TAO_DTP_POA_Strategy::get_servant_state (PortableServer::Servant servant)
 }
 
 void
-TAO_DTP_POA_Strategy::set_dtp_config (TAO_DTP_Definition &tp_config)
+TAO_DTP_POA_Strategy::set_dtp_config (TAO_DTP_Definition const &tp_config)
 {
   if (tp_config.min_threads_ <= 0)
     {
@@ -390,13 +377,13 @@ TAO_DTP_POA_Strategy::set_dtp_config (TAO_DTP_Definition &tp_config)
         ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy: ")
         ACE_TEXT ("Initialized with:\n")
         ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy initial_pool_threads_=")
-        ACE_TEXT ("[%d]\n")
-        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy min_pool_threads_=[%d]\n")
-        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy max_pool_threads_=[%d]\n")
+        ACE_TEXT ("[%B]\n")
+        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy min_pool_threads_=[%B]\n")
+        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy max_pool_threads_=[%B]\n")
         ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy max_request_queue_depth_=")
-        ACE_TEXT ("[%d]\n")
-        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy thread_stack_size_=[%d]\n")
-        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy thread_idle_time_=[%d]\n"),
+        ACE_TEXT ("[%B]\n")
+        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy thread_stack_size_=[%B]\n")
+        ACE_TEXT ("TAO (%P|%t) - DTP_POA_Strategy thread_idle_time_=[%:]\n"),
         this->dtp_task_.get_init_pool_threads(),
         this->dtp_task_.get_min_pool_threads(),
         this->dtp_task_.get_max_pool_threads(),

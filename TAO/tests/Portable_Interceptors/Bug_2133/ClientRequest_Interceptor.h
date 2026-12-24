@@ -25,16 +25,16 @@ class ClientRequest_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-ClientRequest_Interceptor ();
-~ClientRequest_Interceptor () override;
+  ClientRequest_Interceptor () = default;
   ClientRequest_Interceptor (ClientRequest_Interceptor const &) = delete;
   ClientRequest_Interceptor (ClientRequest_Interceptor &&) = delete;
   ClientRequest_Interceptor &operator= (ClientRequest_Interceptor const &) = delete;
   ClientRequest_Interceptor &operator= (ClientRequest_Interceptor &&) = delete;
 
-/// Canonical name of the interceptor.
-char * name () override;
+  ~ClientRequest_Interceptor () override = default;
 
+  /// Canonical name of the interceptor.
+  char * name () override;
 
   void destroy () override;
 
@@ -51,8 +51,8 @@ char * name () override;
   static CORBA::Boolean success_flag_;
 
 private:
-/// Name of the interceptor
-char const *name_;
+  /// Name of the interceptor.
+  char const *const name_ { "ClientRequest_Interceptor" };
 };
 #if defined(_MSC_VER)
 #pragma warning(pop)

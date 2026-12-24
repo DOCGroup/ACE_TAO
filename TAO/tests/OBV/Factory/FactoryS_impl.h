@@ -20,7 +20,6 @@
 class Test_impl : public POA_OBV_FactoryTest::Test
 {
 public:
-  /// ctor
   Test_impl (CORBA::ORB_ptr orb);
 
   OBV_FactoryTest::BaseValue *get_base_value () override;

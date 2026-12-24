@@ -9,7 +9,11 @@
 
 #include "tao/Utils/ORB_Manager.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdio.h"
 #include "ace/Read_Buffer.h"
+
+#include <memory>
+#include <string>
 
 /**
  * @class Server
@@ -26,8 +30,8 @@ template <class Servant>
 class Server
 {
 public:
-  Server ();
-  ~Server ();
+  Server () = default;
+  ~Server () = default;
   Server (Server const&) = delete;
   Server (Server&&) = delete;
   Server& operator= (Server const&) = delete;
@@ -39,19 +43,12 @@ public:
             int argc,
             ACE_TCHAR *argv[]);
 
-  // int register_name ();
-  // After calling <init>, this method will register the server with
-  // the TAO Naming Service using the servant_name passed to <init>.
-
   /// Run the orb.
   int run ();
 
  protected:
   /// Servant class
   Servant servant_;
-
-  /// name of the servant to be used for TAO Naming Service
-  const char *name;
 
   /// Parses the commandline arguments.
   int parse_args ();
@@ -60,16 +57,19 @@ public:
   /// registering objects.
   TAO_ORB_Manager orb_manager_;
 
+  using FILE_ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+
   /// File where the IOR of the server object is stored.
-  FILE *ior_output_file_;
+  FILE_ptr ior_output_file_ {nullptr, &ACE_OS::fclose};
 
   /// Memory pool name that stores the state
-  ACE_TCHAR* mem_pool_name_ {};
+  /// Borrowed from argv and valid for the lifetime of this server.
+  ACE_TCHAR const *mem_pool_name_ {};
 
   /// Number of command line arguments.
   int argc_ {};
 
-  /// The command line arguments.
+  /// Borrowed command-line argument vector, kept alive by main().
   ACE_TCHAR **argv_ {};
 };
 
@@ -88,8 +88,8 @@ template <class InterfaceObj, class Var>
 class Client
 {
 public:
-  Client ();
-  ~Client ();
+  Client () = default;
+  ~Client () = default;
   Client (Client const&) = delete;
   Client (Client&&) = delete;
   Client& operator= (Client const&) = delete;
@@ -99,10 +99,10 @@ public:
   int init (char const *name, int argc, ACE_TCHAR *argv[]);
 
   /// Return the interface object pointer.
-  InterfaceObj *operator-> () { return server_.in ();};
+  InterfaceObj *operator-> () const { return this->server_.in (); }
 
   /// Returns the shutdown flag.
-  int shutdown ();
+  int shutdown () const;
 
   /// Fills in the shutdwon flag.
   void shutdown (int);
@@ -112,7 +112,7 @@ public:
 
 protected:
   /// Function to read the server IOR from a file.
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -123,17 +123,14 @@ protected:
   /// # of arguments on the command line.
   int argc_ {};
 
-  /// arguments from command line.
+  /// Borrowed command-line argument vector, kept alive by main().
   ACE_TCHAR **argv_ {};
 
   /// IOR of the obj ref of the server.
-  char *ior_;
-
-  /// Flag to use the naming service
-  int naming_;
+  std::string ior_;
 
   /// Flag for shutting down the server
-  int shutdown_;
+  bool shutdown_ {};
 
   /// Server object
   Var server_;

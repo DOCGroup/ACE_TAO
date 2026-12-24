@@ -117,7 +117,7 @@ inline int ace_sigsuspend_helper (const sigset_t *s)
 # if !defined (ACE_HAS_SIGINFO_T)
 struct ACE_Export siginfo_t
 {
-  siginfo_t (ACE_HANDLE handle);
+  explicit siginfo_t (ACE_HANDLE handle);
 
   /// Win32 HANDLE that has become signaled.
   ACE_HANDLE si_handle_;
@@ -127,13 +127,13 @@ struct ACE_Export siginfo_t
 #if !defined (ACE_WIN32)
 extern "C"
 {
-  typedef void (*ACE_SIGNAL_C_FUNC)(int, siginfo_t *, void *);
+  using ACE_SIGNAL_C_FUNC = void (*)(int, siginfo_t *, void *);
 }
 #endif /* ACE_WIN32 */
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef struct sigaction ACE_SIGACTION;
+using ACE_SIGACTION = struct ::sigaction;
 
 namespace ACE_OS {
   /// @name A set of wrappers for Signals.

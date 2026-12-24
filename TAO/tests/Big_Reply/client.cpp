@@ -1,14 +1,13 @@
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
 
-
 struct Client_Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
   bool server_shutdown {};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:x"));
@@ -26,10 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior>"
-                           "-x shutdown"
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior> [-x]\n"),
                            argv [0]),
                           -1);
       }
@@ -40,24 +36,24 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb (CORBA::ORB_init (argc, argv));
+      Client_Options options;
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object (options.ior);
+      CORBA::Object_var const tmp (orb->string_to_object (options.ior));
 
-      Test::Big_Reply_var const reply_gen = Test::Big_Reply::_narrow (tmp.in ());
+      Test::Big_Reply_var const reply_gen (Test::Big_Reply::_narrow (tmp.in ()));
 
       if (CORBA::is_nil (reply_gen.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil coordinator reference <%s>\n",
+                             ACE_TEXT ("Nil coordinator reference <%s>\n"),
                              options.ior),
                             1);
         }
@@ -66,13 +62,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                10,
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }
       ACE_Thread_Manager::instance ()->wait ();
 
-      ACE_DEBUG ((LM_DEBUG, "Got all the replies...\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Got all the replies...\n")));
 
       if (options.server_shutdown)
         {

@@ -7,7 +7,7 @@
 #include "ace/Signal.h"
 #include <memory>
 
-inline void
+[[maybe_unused]] static void
 end_client_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 {
   ACE_Reactor::end_event_loop ();
@@ -31,6 +31,7 @@ Peer_Handler<PEER_STREAM>::open (void *)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("please enter input..: ")));
 
   if (this->reactor ())
+    {
 
 #if defined (ACE_WIN32)
       // On Win32, the stdin HANDLE must be registered directly (and not
@@ -44,10 +45,12 @@ Peer_Handler<PEER_STREAM>::open (void *)
                                           this,
                                           ACE_Event_Handler::READ_MASK);
 #endif /* ACE_WIN32 */
+    }
   else
     {
       while (this->connected () != -1)
-        continue;
+        {
+        }
 
       this->handle_close (ACE_INVALID_HANDLE,
                           ACE_Event_Handler::READ_MASK);
@@ -169,7 +172,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
                                      ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("closing down handle %H with mask %d\n"),
+              ACE_TEXT ("closing down handle %H with mask %Lu\n"),
               h,
               mask));
 
@@ -186,6 +189,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
       ACE_OS::rewind (stdin);
 
       if (this->reactor ())
+        {
 #if defined (ACE_WIN32)
           // On Win32, the std handle must be registered directly (and not
           // as a socket)
@@ -198,8 +202,10 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
                                                      this,
                                                      ACE_Event_Handler::READ_MASK);
 #endif /* ACE_WIN32 */
+        }
       else
         {
+          // No reactor is responsible for closing this handler.
           delete this;
         }
     }
@@ -256,6 +262,7 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
   this->options_.set (ACE_Synch_Options::USE_REACTOR,
                       timeout);
 
+  // ACE_Connector owns this handler and may destroy it through close() on failure.
   SVC_HANDLER *sh {};
   ACE_NEW_RETURN (sh,
                   SVC_HANDLER (this->reactor ()),
@@ -277,8 +284,5 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
       return 0;
     }
 }
-
-template <typename SVC_HANDLER, typename PEER_CONNECTOR>
-IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::~IPC_Client () = default;
 
 #endif /* CPP_CONNECTOR_C */

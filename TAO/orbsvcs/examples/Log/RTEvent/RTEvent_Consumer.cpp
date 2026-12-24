@@ -1,10 +1,11 @@
 #include "RTEvent_Consumer.h"
 #include "orbsvcs/RtecEventChannelAdminC.h"
 #include "orbsvcs/Event_Service_Constants.h"
+#include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
 
-#define NAMING_SERVICE_NAME "NameService"
-#define EVENT_TLS_LOG_FACTORY_NAME "RTEventLogFactory"
+constexpr char naming_service_name[] = "NameService";
+constexpr char event_tls_log_factory_name[] = "RTEventLogFactory";
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -25,31 +26,13 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
       // Do *NOT* make a copy because we don't want the ORB to outlive
       // the run() method.
       this->orb_ = orb.in ();
-/*
-      if (argc <= 1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "Usage: Consumer <event_channel_ior>\n"));
-          return 1;
-        }
-*/
       CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
-      // Obtain the event channel, we could use a naming service, a
-      // command line argument or resolve_initial_references(), but
-      // this is simpler...
-/*      object =
-        orb->string_to_object (argv[1]);
-
-      RtecEventChannelAdmin::EventChannel_var event_channel =
-        RtecEventChannelAdmin::EventChannel::_narrow (object.in ());
-*/
-
-     // Obtain the event channel
-      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+      // Obtain the event channel.
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -62,7 +45,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 
       CosNaming::Name name (1);
       name.length (1);
-      name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);
+      name[0].id = CORBA::string_dup (event_tls_log_factory_name);
 
       CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
@@ -112,15 +95,13 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 }
 
 void
-Consumer::push (RtecEventComm::EventSet const& events)
+Consumer::push (RtecEventComm::EventSet const &)
 {
-  ACE_UNUSED_ARG (events);
+  ++this->event_count_;
 
-  this->event_count_ ++;
-
-      ACE_DEBUG ((LM_DEBUG,
-                  "Consumer (%P|%t): %d log generated events received\n",
-                  this->event_count_));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("Consumer (%P|%t): %u log generated events received\n"),
+              this->event_count_));
 }
 
 void

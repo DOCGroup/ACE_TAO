@@ -35,22 +35,20 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// Hash key used as the `EXT_ID` for `ACE_Hash_Map_Manager`.
 class TAO_Property_Serv_Export CosProperty_Hash_Key
 {
-  // = TITLE
-  //     Key for the Hash Table. The EXT_ID of the
-  //     ACE_Hash_Map_Manager.
 public:
-  CosProperty_Hash_Key ();
-  CosProperty_Hash_Key (char const * & name);
-  // Constructor from a const string.
+  CosProperty_Hash_Key () = default;
 
-  CosProperty_Hash_Key (CosPropertyService::PropertyName const & name);
-  // Costructor that takes PropertyName.
+  /// Constructs a key from a string.
+  explicit CosProperty_Hash_Key (char const * name);
+
+  /// Constructs a key from a property name.
+  explicit CosProperty_Hash_Key (CosPropertyService::PropertyName const & name);
 
   CosProperty_Hash_Key (CosProperty_Hash_Key const & hash_key);
 
   CosProperty_Hash_Key &operator= (CosProperty_Hash_Key const &) = default;
 
-  virtual ~CosProperty_Hash_Key ();
+  virtual ~CosProperty_Hash_Key () = default;
 
   /// Compares keys for hash-table lookup.
   virtual bool operator == (CosProperty_Hash_Key const & hash_key) const;
@@ -66,12 +64,10 @@ public:
 class TAO_Property_Serv_Export CosProperty_Hash_Value
 {
 public:
-  CosProperty_Hash_Value ();
+  CosProperty_Hash_Value () = default;
 
   /// Constructs a value from a property value and mode.
-  CosProperty_Hash_Value (CORBA::Any const & any,
-                          CosPropertyService::PropertyModeType const & mode);
-  // Constructor with the property_value and the property_mode.
+  CosProperty_Hash_Value (CORBA::Any const & any, CosPropertyService::PropertyModeType mode);
 
   CosProperty_Hash_Value (CosProperty_Hash_Value const & hash_value);
 
@@ -82,8 +78,8 @@ public:
   /// The property value.
   CORBA::Any pvalue_;
 
-  CosPropertyService::PropertyModeType pmode_;
-  // Property Mode.
+  /// The property mode.
+  CosPropertyService::PropertyModeType pmode_ {CosPropertyService::undefined};
 };
 
 /// @}
@@ -99,7 +95,7 @@ public:
   TAO_PropertySetFactory (TAO_PropertySetFactory &&) = delete;
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory const &) = delete;
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory &&) = delete;
-  TAO_PropertySetFactory ();
+  TAO_PropertySetFactory () = default;
   ~TAO_PropertySetFactory () override;
 
   /// Creates a property set without initial properties.
@@ -114,14 +110,10 @@ public:
   /// Creates a property set with initial properties using fixed-normal modes.
   CosPropertyService::PropertySet_ptr
   create_initial_propertyset (CosPropertyService::Properties const & initial_properties) override;
-  // Allows a client to create a new TAO_PropertySet with specific
-  // initial properties."All the properties will have *fixed-normal"
-  // modes".
 
 private:
+  /// Property sets created for clients and owned by this factory.
   TAO::unbounded_value_sequence<TAO_PropertySet*> propertyset_products_;
-  // The PropertySet objects new'ed and given to the client. Let us
-  // keep track all of them so that we can delete them at the end.
 };
 
 class TAO_PropertySetDef;
@@ -135,7 +127,7 @@ public:
   TAO_PropertySetDefFactory (TAO_PropertySetDefFactory &&) = delete;
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory const &) = delete;
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory &&) = delete;
-  TAO_PropertySetDefFactory();
+  TAO_PropertySetDefFactory () = default;
   ~TAO_PropertySetDefFactory () override;
 
   /// Creates a property-set definition without initial properties.
@@ -149,13 +141,10 @@ public:
   /// Creates a property-set definition with initial properties.
   CosPropertyService::PropertySetDef_ptr
   create_initial_propertysetdef (CosPropertyService::PropertyDefs const & initial_property_defs) override;
-  // Allows a client to create a new TAO_PropertySetDef with specific
-  // initial properties.
 
 private:
+  /// Property-set definitions created for clients and owned by this factory.
   TAO::unbounded_value_sequence<TAO_PropertySetDef*> propertysetdef_products_;
-  // The PropertySet objects new'ed and given to the client. Let us
-  // keep track all of them so that we can delete them at the end.
 };
 
 /// Implements operations for defining, deleting, enumerating, and checking
@@ -170,20 +159,19 @@ public:
   friend class TAO_PropertyNamesIterator;
   friend class TAO_PropertiesIterator;
 
-  TAO_PropertySet ();
+  TAO_PropertySet () = default;
+  /// Initializes the property set with factory-specified values.
+  TAO_PropertySet (CosPropertyService::PropertyTypes const &allowed_property_types,
+                   CosPropertyService::Properties const &allowed_properties);
 
-  TAO_PropertySet (CosPropertyService::PropertyTypes const allowed_property_types,
-                   CosPropertyService::Properties const allowed_properties);
-  // Init values that the PropertySetFactory will want to specify.
+  /// Constructs a property set with initial properties.
+  explicit TAO_PropertySet (CosPropertyService::Properties const &initial_properties);
 
-  TAO_PropertySet (CosPropertyService::Properties const initial_properties);
-  // PropertySetFactory needs this constructor.
+  /// Constructs a definition property set with the specified number of allowed definitions.
+  TAO_PropertySet (CosPropertyService::PropertyTypes const &allowed_property_types,
+                   CORBA::ULong number_of_allowed_propertydefs);
 
-  TAO_PropertySet (CosPropertyService::PropertyTypes const allowed_property_types,
-                   CORBA::ULong const number_of_allowed_propertydefs);
-  // PropertySetDef's construction needs this.
-  ~TAO_PropertySet () override;
-  // Destructor function.
+  ~TAO_PropertySet () override = default;
 
   /// Stores a property after validating its name, uniqueness, and value type.
   void define_property (char const *property_name,
@@ -231,17 +219,14 @@ protected:
   using COSPROPERTY_HASH_ITERATOR =
     ACE_Hash_Map_Iterator<CosProperty_Hash_Key, CosProperty_Hash_Value, ACE_Null_Mutex>;
   /// Checks whether a value type is allowed in this property set.
-  CORBA::Boolean is_type_allowed (CORBA::TypeCode_ptr type);
+  CORBA::Boolean is_type_allowed (CORBA::TypeCode_ptr type) const;
 
   /// Checks whether the named property is allowed in this property set.
-  CORBA::Boolean is_property_allowed (char const *name);
-  // Tells  whether this property is allowed in this property set or
-  // no.
+  CORBA::Boolean is_property_allowed (char const *name) const;
 
 public: // @todo make private
   /// Hash table storing the properties.
   COSPROPERTY_HASH_MAP hash_table_;
-  // This Hash_Table manages storage for our properties.
 
 protected:
   /// Property types allowed in this set.
@@ -264,14 +249,16 @@ public:
   TAO_PropertySetDef (TAO_PropertySetDef &&) = delete;
   TAO_PropertySetDef &operator= (TAO_PropertySetDef const &) = delete;
   TAO_PropertySetDef &operator= (TAO_PropertySetDef &&) = delete;
-  TAO_PropertySetDef ();
-  TAO_PropertySetDef (CosPropertyService::PropertyTypes const allowed_property_types,
-                      CosPropertyService::PropertyDefs const allowed_property);
-  // The factory uses this constructor.
+  TAO_PropertySetDef () = default;
 
-  TAO_PropertySetDef (CosPropertyService::PropertyDefs const initial_property_defs);
-  // This is also for the factory.
-  ~TAO_PropertySetDef () override;
+  /// Constructs a definition set with the factory's allowed property types
+  /// and definitions.
+  TAO_PropertySetDef (CosPropertyService::PropertyTypes const &allowed_property_types,
+                      CosPropertyService::PropertyDefs const &allowed_property);
+
+  /// Constructs a definition set with initial property definitions.
+  explicit TAO_PropertySetDef (CosPropertyService::PropertyDefs const &initial_property_defs);
+  ~TAO_PropertySetDef () override = default;
 
   /// Returns the property types supported by this set. An empty sequence
   /// means unrestricted types unless allowed properties are specified.
@@ -321,8 +308,8 @@ public:
   TAO_PropertyNamesIterator (TAO_PropertyNamesIterator &&) = delete;
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator const &) = delete;
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
-  TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
-  ~TAO_PropertyNamesIterator () override;
+  explicit TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
+  ~TAO_PropertyNamesIterator () override = default;
 
   /// Resets the iterator to the first property name, if one exists.
   void reset () override;
@@ -359,8 +346,8 @@ public:
   TAO_PropertiesIterator (TAO_PropertiesIterator &&) = delete;
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator const &) = delete;
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
-  TAO_PropertiesIterator (TAO_PropertySet &property_set);
-  ~TAO_PropertiesIterator () override;
+  explicit TAO_PropertiesIterator (TAO_PropertySet &property_set);
+  ~TAO_PropertiesIterator () override = default;
 
   /// Resets the iterator to the first property, if one exists.
   void reset () override;

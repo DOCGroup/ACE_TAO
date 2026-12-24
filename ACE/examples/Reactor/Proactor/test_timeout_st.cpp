@@ -33,7 +33,7 @@ public:
                                 void const *arg)
     {
       // Print out when timeouts occur.
-      ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %d.\n",
+      ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %:.\n",
                   ++count_,
                   static_cast<char const *> (arg),
                   (tv - this->start_time_).sec ()));

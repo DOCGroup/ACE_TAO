@@ -26,7 +26,7 @@ PortableServer::ObjectId StubFaultNotifier::objectId()const
 
 int StubFaultNotifier::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  int optionError = 0;
+  int optionError {};
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:r:d:n:"));
   int c;
   while ((c = get_opts ()) != -1)
@@ -65,14 +65,14 @@ int StubFaultNotifier::parse_args (int argc, ACE_TCHAR * argv[])
 
   if(! optionError)
   {
-    if (iorReplicaFiles_.size() == 0)
+    if (iorReplicaFiles_.empty ())
     {
       ACE_ERROR ((LM_ERROR,
         "-r option is required.\n"
         ));
       optionError = -1;
     }
-    if (0 == this->detector_ior_)
+    if (this->detector_ior_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-d option is required.\n"
@@ -129,7 +129,7 @@ int StubFaultNotifier::fini ()
  */
 int StubFaultNotifier::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // Use the ROOT POA for now
@@ -186,8 +186,8 @@ int StubFaultNotifier::init (CORBA::ORB_ptr orb)
     for(size_t nRep = 0; result == 0 && nRep < replicaCount; ++nRep)
     {
       char const *iorName = this->iorReplicaFiles_[nRep];
-      CORBA::Object_var obj = this->orb_->string_to_object(iorName);
-      FT::PullMonitorable_var replica = FT::PullMonitorable::_narrow(obj.in ());
+      CORBA::Object_var replica_object = this->orb_->string_to_object(iorName);
+      FT::PullMonitorable_var replica = FT::PullMonitorable::_narrow(replica_object.in ());
       if (CORBA::is_nil(replica.in ()))
       {
         ACE_OS::fprintf (stderr, "Can't resolve Replica IOR %s\n", iorName);
@@ -212,7 +212,7 @@ int StubFaultNotifier::init (CORBA::ORB_ptr orb)
         value <<= replica.in ();
         encoder.add(::FT::FT_MONITORABLE, value);
 
-        FT::FTDomainId domain_id = 0;
+        FT::FTDomainId domain_id {};
         value <<= domain_id;
         encoder.add(::FT::FT_DOMAIN_ID, value);
 
@@ -222,11 +222,11 @@ int StubFaultNotifier::init (CORBA::ORB_ptr orb)
         value <<= object_location;
         encoder.add(::FT::FT_LOCATION, value);
 
-        PortableGroup::TypeId object_type = 0;
+        PortableGroup::TypeId object_type {};
         value <<= object_type;
         encoder.add(::FT::FT_TYPE_ID, value);
 
-        PortableGroup::ObjectGroupId group_id = 0;
+        PortableGroup::ObjectGroupId group_id {};
         value <<= group_id;
         encoder.add(::FT::FT_GROUP_ID, value);
 
@@ -358,7 +358,6 @@ void StubFaultNotifier::push_sequence_fault (CosNotification::EventBatch const &
 {
   ACE_UNUSED_ARG (constraint_grammar);
   throw CORBA::NO_IMPLEMENT();
-  return 0;
 }
 
 FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_structured_fault_consumer (
@@ -369,7 +368,6 @@ FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_structured_fault_consum
   ACE_UNUSED_ARG(filter);
 
   throw CORBA::NO_IMPLEMENT();
-  return 0;
 }
 
 FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_sequence_fault_consumer (
@@ -380,7 +378,6 @@ FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_sequence_fault_consumer
   ACE_UNUSED_ARG(filter);
 
   throw CORBA::NO_IMPLEMENT();
-  return 0;
 }
 
 void StubFaultNotifier::disconnect_consumer (FT::FaultNotifier::ConsumerId connection)
@@ -398,7 +395,7 @@ CORBA::Boolean StubFaultNotifier::is_alive ()
 int StubFaultNotifier::idle(int & result)
 {
   ACE_UNUSED_ARG(result);
-  int quit = 0;
+  int quit {};
   try
   {
     if(!CORBA::is_nil(this->factory_.in ()))

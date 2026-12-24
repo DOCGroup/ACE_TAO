@@ -43,9 +43,8 @@ class ACE_Sig_Set;
 class ACE_Export ACE_Reactor : public ACE_Reactor_Timer_Interface
 {
 public:
-  /// Deny access since member-wise won't work...
-  ACE_Reactor (const ACE_Reactor &) = delete;
-  ACE_Reactor &operator = (const ACE_Reactor &) = delete;
+  ACE_Reactor (ACE_Reactor const &) = delete;
+  ACE_Reactor &operator= (ACE_Reactor const &) = delete;
   /// Operations on the "ready" mask and the "dispatch" mask.
   enum
   {
@@ -788,7 +787,7 @@ public:
 
   /// Returns true if Reactor has been successfully initialized, else
   /// false.
-  int initialized ();
+  bool initialized ();
 
   /// Returns the current size of the Reactor's internal descriptor
   /// table.

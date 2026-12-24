@@ -32,15 +32,14 @@ public:
   /// Uses the same default options as ACE_SOCK_Dgram_Mcast.
   ACE_SOCK_Dgram_Mcast_QoS (options opts = DEFOPTS);
 
-  // Note that there is no public <open> method.  Therefore, this
-  // class cannot be used unless you <subscribe> to a multicast group.
-  // If you just want to send (and not listen) to a multicast group,
-  // use <ACE_SOCK_Dgram> or <ACE_SOCK_CODgram> instead.
-
-  /// Default dtor.
   ~ACE_SOCK_Dgram_Mcast_QoS ();
 
-  // = Multicast group management routines.
+  ACE_SOCK_Dgram_Mcast_QoS (ACE_SOCK_Dgram_Mcast_QoS const &) = delete;
+  ACE_SOCK_Dgram_Mcast_QoS &operator= (ACE_SOCK_Dgram_Mcast_QoS const &) = delete;
+  ACE_SOCK_Dgram_Mcast_QoS (ACE_SOCK_Dgram_Mcast_QoS &&) = delete;
+  ACE_SOCK_Dgram_Mcast_QoS &operator= (ACE_SOCK_Dgram_Mcast_QoS &&) = delete;
+  /// @name Multicast group management
+  /// @{
   /**
    * This is a QoS-enabled method for joining a multicast group, which
    * passes @a qos_params via @c ACE_OS::join_leaf(). The network
@@ -73,10 +72,12 @@ public:
                  u_long flags = 0,
                  ACE_QoS_Session *qos_session = nullptr);
 
-  // = Data transfer routines.
+  /// @}
 
-  /// Send <buffer_count> worth of @a buffers to @a addr using overlapped
-  /// I/O (uses <WSASentTo>).  Returns 0 on success.
+  /// @name Data transfer
+  /// @{
+  /// Send @a buffer_count buffers from @a buffers to @a addr using overlapped
+  /// I/O (uses @c WSASendTo()). Returns 0 on success.
   ssize_t send (iovec const buffers[],
                 int buffer_count,
                 size_t &number_of_bytes_sent,
@@ -92,6 +93,8 @@ public:
                 int flags,
                 ACE_OVERLAPPED *overlapped,
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
+
+  /// @}
 
   /// Returns the QoS manager for this socket.
   ACE_QoS_Manager qos_manager ();
@@ -109,8 +112,6 @@ public:
             int reuse_addr = 0);
 
 private:
-  // = Disable public <open> method to ensure class used properly.
-
   /// Subscribe to the multicast interface using QoS-enabled semantics.
   int subscribe_ifs (ACE_INET_Addr const &mcast_addr,
                      ACE_QoS_Params const &qos_params,

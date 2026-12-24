@@ -12,6 +12,8 @@
 
 #include "orbsvcs/Trader/trading_serv_export.h"
 
+#include <memory>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning (disable:4250)
@@ -67,7 +69,7 @@ public:
 class TAO_Trading_Serv_Export TAO_Noop_Constraint : public TAO_Constraint
 {
 public:
-  TAO_Noop_Constraint (TAO_Expression_Type type)
+  explicit TAO_Noop_Constraint (TAO_Expression_Type type)
     : type_ (type) {}
 
   int accept (TAO_Constraint_Visitor* visitor) override;
@@ -133,8 +135,8 @@ private:
   TAO_Expression_Type op_;
 
   /// The operands of the expression
-  TAO_Constraint* left_;
-  TAO_Constraint* right_;
+  std::unique_ptr<TAO_Constraint> left_;
+  std::unique_ptr<TAO_Constraint> right_;
 };
 
 /**
@@ -166,7 +168,7 @@ private:
   TAO_Expression_Type op_;
 
   /// The operand of the expression
-  TAO_Constraint* operand_;
+  std::unique_ptr<TAO_Constraint> operand_;
 };
 
 /**
@@ -182,7 +184,7 @@ public:
   TAO_Property_Constraint& operator= (TAO_Property_Constraint const&) = delete;
   TAO_Property_Constraint (TAO_Property_Constraint&&) = delete;
   TAO_Property_Constraint& operator= (TAO_Property_Constraint&&) = delete;
-  TAO_Property_Constraint (char const* name);
+  explicit TAO_Property_Constraint (char const* name);
   ~TAO_Property_Constraint () override;
 
   int accept (TAO_Constraint_Visitor* visitor) override;
@@ -208,14 +210,12 @@ class TAO_Trading_Serv_Export TAO_Literal_Constraint : public TAO_Constraint
 public:
   TAO_Literal_Constraint ();
 
-  // = Constructors for each of the various types of literals.
-
-  TAO_Literal_Constraint (CORBA::Any* any);
-  TAO_Literal_Constraint (CORBA::ULongLong uinteger);
-  TAO_Literal_Constraint (CORBA::LongLong integer);
-  TAO_Literal_Constraint (CORBA::Boolean boolean);
-  TAO_Literal_Constraint (CORBA::Double doub);
-  TAO_Literal_Constraint (char const* str);
+  explicit TAO_Literal_Constraint (CORBA::Any const* any);
+  explicit TAO_Literal_Constraint (CORBA::ULongLong uinteger);
+  explicit TAO_Literal_Constraint (CORBA::LongLong integer);
+  explicit TAO_Literal_Constraint (CORBA::Boolean boolean);
+  explicit TAO_Literal_Constraint (CORBA::Double doub);
+  explicit TAO_Literal_Constraint (char const* str);
 
   TAO_Literal_Constraint (TAO_Literal_Constraint const& lit);
   ~TAO_Literal_Constraint () override;
@@ -306,7 +306,7 @@ public:
   union
   {
     char* str_;
-    CORBA::Any_ptr any_;
+    CORBA::Any const* any_;
     CORBA::ULongLong uinteger_;
     CORBA::LongLong integer_;
     CORBA::Boolean bool_;

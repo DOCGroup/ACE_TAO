@@ -11,7 +11,7 @@ ACE_TCHAR const *
 config_file_name ()
 {
   // ASCII (UTF-8) encoded Service Configurator file.
-  static const ACE_TCHAR svc_conf[] =
+  static constexpr ACE_TCHAR svc_conf[] =
 #ifdef TEST_WITH_SSLIOP
     ACE_TEXT ("primary-ssl")
 #else
@@ -42,8 +42,7 @@ testLoadingTwoOrbs (int, ACE_TCHAR *argv[])
       return -1;
     }
 
-  if (ACE_Service_Config::instance() ->open (new_argv.argc (),
-                                             new_argv.argv ()) == -1)
+  if (ACE_Service_Config::current ()->open (new_argv.argc (), new_argv.argv ()) == -1)
     {
       if (errno == ENOENT)
       {

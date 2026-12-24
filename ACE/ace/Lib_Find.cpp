@@ -1,14 +1,15 @@
 #include "ace/Lib_Find.h"
-#include <iterator>
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_fcntl.h"
+
+#include <cstring>
+#include <iterator>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -130,7 +131,7 @@ ACE::ldfind (ACE_TCHAR const * filename,
       ACE_OS::strcpy (searchfilename + len_searchfilename, decorator);
     }
 
-  for (int tag = 1; tag >= 0; tag --)
+  for (int tag = 1; tag >= 0; --tag)
     {
       if (tag == 0)
         {
@@ -263,7 +264,7 @@ ACE::ldfind (ACE_TCHAR const * filename,
                 ACE::strsplit_r (ld_path,
                                  ACE_LD_SEARCH_PATH_SEPARATOR_STR,
                                  nextholder);
-              int result = 0;
+              int result {};
 
               for (;;)
                 {
@@ -357,8 +358,8 @@ ACE::ldopen (ACE_TCHAR const *filename,
     {
       return nullptr;
     }
-  else
-    return ACE_OS::fopen (buf, type);
+
+  return ACE_OS::fopen (buf, type);
 }
 
 ACE_TCHAR *
@@ -485,9 +486,9 @@ ACE::open_temp_file (ACE_TCHAR const *name, int mode, int perm)
       ACE_OS::close (handle);
       return ACE_INVALID_HANDLE;
     }
-  else
-    // Return the handle.
-    return handle;
+
+  // Return the handle.
+  return handle;
 }
 
 size_t
@@ -495,14 +496,16 @@ ACE::strrepl (char *s, char search, char replace)
 {
   ACE_TRACE ("ACE::strrepl");
 
-  size_t replaced = 0;
+  size_t replaced {};
 
-  for (size_t i = 0; s[i] != '\0'; i++)
-    if (s[i] == search)
-      {
-        s[i] = replace;
-        ++replaced;
-      }
+  for (size_t i {}; s[i] != '\0'; ++i)
+    {
+      if (s[i] == search)
+        {
+          s[i] = replace;
+          ++replaced;
+        }
+    }
 
   return replaced;
 }
@@ -586,14 +589,16 @@ ACE::strrepl (wchar_t *s, wchar_t search, wchar_t replace)
 {
   ACE_TRACE ("ACE::strrepl");
 
-  size_t replaced = 0;
+  size_t replaced {};
 
-  for (size_t i = 0; s[i] != '\0'; i++)
-    if (s[i] == search)
-      {
-        s[i] = replace;
-        ++replaced;
-      }
+  for (size_t i {}; s[i] != '\0'; ++i)
+    {
+      if (s[i] == search)
+        {
+          s[i] = replace;
+          ++replaced;
+        }
+    }
 
   return replaced;
 }

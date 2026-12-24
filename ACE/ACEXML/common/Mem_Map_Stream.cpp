@@ -5,13 +5,7 @@
 
 #include "ACEXML/common/Mem_Map_Stream.h"
 
-ACEXML_Mem_Map_Stream::ACEXML_Mem_Map_Stream ()
-  : svc_handler_ (0),
-    recv_pos_ (0),
-    get_pos_ (0),
-    end_of_mapping_plus1_ (0)
-{
-}
+ACEXML_Mem_Map_Stream::ACEXML_Mem_Map_Stream () = default;
 
 ACE_SOCK_Stream &
 ACEXML_Mem_Map_Stream::stream ()
@@ -55,10 +49,12 @@ ACEXML_Mem_Map_Stream::peek_char (size_t offset)
 {
   // We may need to iterate if the size of <n> is large.
   while (this->get_pos_ + offset >= this->end_of_mapping_plus1_)
-    if (this->grow_file_and_remap () == -1)
-      {
-        return EOF;
-      }
+    {
+      if (this->grow_file_and_remap () == -1)
+        {
+          return EOF;
+        }
+    }
 
   return this->get_pos_[offset];
 }
@@ -95,10 +91,12 @@ ACEXML_Mem_Map_Stream::peek_str (size_t offset,
 {
   // We will iterate if the size of <offset> is large.
   while (this->get_pos_ + (offset + size) > this->end_of_mapping_plus1_)
-    if (this->grow_file_and_remap () == -1)
-      {
-        return nullptr;
-      }
+    {
+      if (this->grow_file_and_remap () == -1)
+        {
+          return nullptr;
+        }
+    }
 
   return &this->get_pos_[offset];
 }
@@ -127,10 +125,12 @@ ACEXML_Mem_Map_Stream::seek (ACE_OFF_T offset, int whence)
 
   // Make sure that the backing store will cover this.
   while (this->get_pos_ > this->end_of_mapping_plus1_)
-    if (this->grow_file_and_remap () == -1)
-      {
-        this->get_pos_ = this->end_of_mapping_plus1_;
-      }
+    {
+      if (this->grow_file_and_remap () == -1)
+        {
+          this->get_pos_ = this->end_of_mapping_plus1_;
+        }
+    }
 
   this->recv_pos_ = this->get_pos_;
 
@@ -142,7 +142,7 @@ ACEXML_Mem_Map_Stream::seek (ACE_OFF_T offset, int whence)
 Svc_Handler *
 ACEXML_Mem_Map_Stream::svc_handler ()
 {
-  return this->svc_handler_;
+  return this->svc_handler_.get ();
 }
 
 size_t
@@ -155,17 +155,20 @@ int
 ACEXML_Mem_Map_Stream::open (Connector *connector,
                              ACE_INET_Addr const &addr)
 {
-  svc_handler_ = 0;
+  this->svc_handler_.reset ();
+
+  Svc_Handler *svc_handler {};
+  int const status = connector->connect (svc_handler, addr);
+  this->svc_handler_.reset (svc_handler);
 
   // Connect to the server at <addr>. If the handler has to be
   // connected to the server again, the Caching strategy takes care
   // and uses the same connection.
-  if (connector->connect (svc_handler_,
-                          addr) == -1)
+  if (status == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p %s %d\n",
-                         "Connect failed",
+                         "%p %C %d\n",
+                         ACE_TEXT ("Connect failed"),
                          addr.get_host_name (),
                          addr.get_port_number ()),
                         -1);
@@ -255,10 +258,7 @@ ACEXML_Mem_Map_Stream::grow_file_and_remap ()
 //                           -1);
 
   // Grow the memory-mapping to encompass the entire temporary file.
-  if (this->mem_map_.map (static_cast<size_t> (-1),
-                          PROT_RDWR,
-                          ACE_MAP_PRIVATE,
-                          (void*)0) == -1)
+  if (this->mem_map_.map (static_cast<size_t> (-1), PROT_RDWR, ACE_MAP_PRIVATE, nullptr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -283,6 +283,5 @@ ACEXML_Mem_Map_Stream::~ACEXML_Mem_Map_Stream ()
 {
   // Remove the mapping and the file.
   this->mem_map_.remove ();
-  delete this->svc_handler_;
 }
 

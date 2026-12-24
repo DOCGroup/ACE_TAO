@@ -114,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int const parse_args_result = parse_args (argc, argv);
+      const int parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
       {
         return parse_args_result;
@@ -140,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // We start an ACE_Profile_Timer here...
       timer.start ();
 
-      int i = 0;
+      int i {};
 
       for (i = 0; i < iterations; ++i)
         {

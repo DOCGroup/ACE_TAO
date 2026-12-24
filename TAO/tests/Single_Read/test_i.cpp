@@ -1,10 +1,10 @@
 #include "test_i.h"
-#include <memory>
+#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
-test_i::test_i (CORBA::ORB_ptr orb, const ACE_TCHAR *file_name)
+test_i::test_i (CORBA::ORB_ptr orb, ACE_TString const& file_name)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-    client_done_ (false),
     client_done_file_ (file_name)
 {
 }
@@ -13,13 +13,13 @@ void
 test_i::method (CORBA::ULong request_number, test::data const&)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("server: Iteration %d @ %T\n"),
+              ACE_TEXT ("server: Iteration %u @ %T\n"),
               request_number));
 
   if (!client_done_)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const input_file (
-        ACE_OS::fopen (client_done_file_, "r"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> const input_file (
+        ACE_OS::fopen (client_done_file_.c_str (), ACE_TEXT ("r")), ACE_OS::fclose);
       if (!input_file)
         {
           // Time required to process this request.
@@ -40,7 +40,6 @@ test_i::method (CORBA::ULong request_number, test::data const&)
 void
 test_i::shutdown ()
 {
-  ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) About to invoke shudown... "));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) About to invoke shutdown... ")));
   this->orb_->shutdown (false);
 }

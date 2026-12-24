@@ -7,6 +7,7 @@
 #ifndef _ACEXML_BASIC_PARSER_H_
 #define _ACEXML_BASIC_PARSER_H_
 
+#include <memory>
 #include /**/ "ace/pre.h"
 #include "ACEXML/parser/parser/Parser_export.h"
 
@@ -85,11 +86,8 @@ public:
   /// Parse an XML document.
   void parse (ACEXML_InputSource *input) override;
 
-  /*
-   * Parse an XML document from a system identifier (URI).
-   */
-  void parse (const ACEXML_Char *systemId) override
-    ;
+  /// Parse an XML document from a system identifier (URI).
+  void parse (ACEXML_Char const *systemId) override;
 
   /// Allow an application to register a content event handler.
   void setContentHandler (ACEXML_ContentHandler *handler) override;
@@ -182,8 +180,8 @@ protected:
   /**
    * Parse a reference name, i.e., foo in "&foo;" or "%foo;". The first
    * character encountered should be the character following '&' or '%'.
-   * Effectively the same as @sa parse_name but we don't use the parser's
-   * obstack. Caller is responsible for deleting the memory.
+   * Effectively the same as @sa parse_name but uses the parser's alternate
+   * obstack. The returned pointer remains owned by that obstack.
    *
    * @retval  A pointer to name of reference, 0 otherwise.
    */
@@ -487,7 +485,8 @@ protected:
   virtual ACEXML_Char peek ();
 
 private:
-  // *** Helper functions for parsing XML
+  /// @name XML parsing helpers
+  /// @{
 
   /**
    * Skip any whitespaces encountered until the first non-whitespace
@@ -513,7 +512,7 @@ private:
    *
    * @sa skip_whitespace
    */
-  int skip_whitespace_count (ACEXML_Char *peek = nullptr);
+  size_t skip_whitespace_count (ACEXML_Char *peek = nullptr);
 
   /**
    * Skip an equal sign.
@@ -582,14 +581,18 @@ private:
   /**
    *  Create a new ACEXML_CharStream from @a systemId and @a publicId and
    *  replace the current input stream with the newly created stream.
+   *  Takes ownership of @a cstream.
    */
-  virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId,
+  virtual int switch_input (ACEXML_CharStream* cstream,
+                            ACEXML_Char const *systemId,
                             ACEXML_Char const *publicId = nullptr);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
+   *  Takes ownership of @a input.
    */
-  virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId,
+  virtual int switch_input (ACEXML_InputSource* input,
+                            ACEXML_Char const *systemId,
                             ACEXML_Char const *publicId = nullptr);
 
   /**
@@ -600,7 +603,7 @@ private:
    *
    * @retval Number of whitespace characters skipped.
    */
-  int check_for_PE_reference ();
+  size_t check_for_PE_reference ();
 
   /**
    *  Reset the parser state.
@@ -612,9 +615,8 @@ private:
    * Very trivial, non-conformant normalization of a systemid.
    *
    */
-  ACEXML_Char* normalize_systemid (ACEXML_Char const* systemId);
-
-  // Feature names:
+  std::unique_ptr<ACEXML_Char[]> normalize_systemid (ACEXML_Char const *systemId);
+  /// @}
 
   /**
    * \addtogroup acexml_parser_features
@@ -669,13 +671,13 @@ private:
   ACEXML_ContentHandler *content_handler_ {};
   ACEXML_ErrorHandler *error_handler_ {};
 
-  /// Document Type
+  /// Non-owning pointer into obstack_ used to validate the root element.
   ACEXML_Char *doctype_ {};
 
-  /// Current parser context
+  /// Non-owning alias to the context at the top of ctx_stack_.
   ACEXML_Parser_Context* current_ {};
 
-  /// Stack used to hold the Parser_Context
+  /// Owns contexts pushed here; pop_context() and reset() delete removed contexts.
   ACE_Unbounded_Stack<ACEXML_Parser_Context*> ctx_stack_;
 
   /*
@@ -685,10 +687,10 @@ private:
    * both fall under different namespaces.
    *
    */
-  /// Set used to hold the general entity references that are active.
+  /// Non-owning references into alt_stack_ for active general entities.
   ACE_Unbounded_Stack<ACEXML_Char*> GE_reference_;
 
-  /// Set used to hold the parameter entity references that are active.
+  /// Non-owning references into alt_stack_ for active parameter entities.
   ACE_Unbounded_Stack<ACEXML_Char*> PE_reference_;
 
   /// Obstack used by the parser to hold all the strings parsed
@@ -699,9 +701,6 @@ private:
 
   /// Namespace stack used by the parser to implement support for Namespaces
   ACEXML_NamespaceSupport xml_namespace_;
-
-  /// T => We are processing a nested namespace
-  int nested_namespace_;
 
   /// Set of internal parsed general entities in the document
   ACEXML_Entity_Manager internal_GE_;
@@ -725,39 +724,39 @@ private:
   ACEXML_Entity_Manager notations_;
 
   /// State of the parser when it encounters a reference.
-  ACEXML_ParserInt::ReferenceState ref_state_;
+  ACEXML_ParserInt::ReferenceState ref_state_ {ACEXML_ParserInt::INVALID};
 
   /// T => We are parsing an external subset
-  int external_subset_;
+  bool external_subset_ {};
 
   /// T => We are parsing an external entity value
   int external_entity_ {};
 
   /// T => Internal DTD has parameter entity references
-  int has_pe_refs_;
+  bool has_pe_refs_ {};
 
   /// If set, the document is a standalone XML document
-  int standalone_;
+  bool standalone_ {};
 
   /// If set, the document has an external DTD subset
-  int external_dtd_;
+  bool external_dtd_ {};
 
   /// If set, the document has an internal DTD
-  int internal_dtd_;
+  bool internal_dtd_ {};
 
   /// Feature flags
   /// If set, the parser should parse a document without a prolog
-  int simple_parsing_;
+  bool simple_parsing_ {};
 
   /// If set, the parser should also validate
-  int validate_;
+  bool validate_ {true};
 
   /// If set, the parser should allow access by namespace qualified names.
-  int namespaces_;
+  bool namespaces_ {true};
 
   /// If set, the parser should include namespace declarations in the list
   /// of attributes of an element.
-  int namespace_prefixes_;
+  bool namespace_prefixes_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

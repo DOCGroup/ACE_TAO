@@ -11,8 +11,8 @@
 #include <QtGui/qboxlayout.h>
 #include <QtGui/qslider.h>
 #include "ace/OS_NS_stdio.h"
-#include <memory>
 
+#include <memory>
 
 ACE_TCHAR const *ior_output_file {};
 

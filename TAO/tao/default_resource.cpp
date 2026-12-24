@@ -36,29 +36,17 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Codeset_Parameters::TAO_Codeset_Parameters ()
   : translators_ ()
-  , native_ (nullptr)
+  , native_ ()
+  , native_set_ (false)
 {
 }
 
-TAO_Codeset_Parameters::~TAO_Codeset_Parameters ()
-{
-  for (TAO_Codeset_Parameters::iterator i =
-         this->translators ();
-       !i.done ();
-       i.advance ())
-    {
-      ACE_TCHAR** element = nullptr;
-      if (i.next (element))
-        ACE_OS::free (*element);
-    }
-
-  ACE_OS::free (this->native_);
-}
+TAO_Codeset_Parameters::~TAO_Codeset_Parameters () = default;
 
 ACE_TCHAR const *
 TAO_Codeset_Parameters::native ()
 {
-  return (this->native_);
+  return this->native_set_ ? this->native_.c_str () : nullptr;
 }
 
 void
@@ -69,32 +57,36 @@ TAO_Codeset_Parameters::apply_to (TAO_Codeset_Descriptor_Base *csd)
     return;
   }
 
-  if (this->native () != nullptr)
+  if (this->native_set_)
   {
     csd->ncs (this->native ());
   }
 
-  ACE_TCHAR** element = nullptr;
-  for (TAO_Codeset_Parameters::iterator i = this->translators ();
-       !i.done ();
-       i.advance ())
+  for (std::basic_string<ACE_TCHAR> const& translator : this->translators_)
     {
-      if (i.next (element))
-        csd->add_translator (*element);
+      csd->add_translator (translator.c_str ());
     }
 }
 
 void
 TAO_Codeset_Parameters::native (ACE_TCHAR const *n)
 {
-  ACE_OS::free (this->native_);
-  this->native_ = ACE_OS::strdup (n);
+  if (n == nullptr)
+    {
+      this->native_.clear ();
+    }
+  else
+    {
+      this->native_ = n;
+    }
+
+  this->native_set_ = n != nullptr;
 }
 
 void
 TAO_Codeset_Parameters::add_translator (ACE_TCHAR const *name)
 {
-  this->translators_.enqueue_tail (ACE_OS::strdup (name));
+  this->translators_.emplace_back (name);
 }
 
 TAO_Codeset_Parameters::iterator
@@ -187,9 +179,7 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
 
   this->parser_names_count_ = 0;
 
-  int curarg {};
-
-  for (curarg = 0; curarg < argc; ++curarg)
+  for (int curarg {}; curarg < argc; ++curarg)
     {
     // Parse thro' and find the number of Parsers to be loaded.
     if (ACE_OS::strcasecmp (argv[curarg],
@@ -218,7 +208,7 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
       }
   }
 
-  for (curarg = 0; curarg < argc; ++curarg)
+  for (int curarg {}; curarg < argc; ++curarg)
     {
       if (ACE_OS::strcasecmp (argv[curarg],
                                  ACE_TEXT("-ORBReactorMaskSignals")) == 0)
@@ -250,17 +240,20 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
         ++curarg;
         if (curarg < argc)
           {
-            TAO_Protocol_Item *item = nullptr;
-            ACE_NEW_RETURN (item,
-                            TAO_Protocol_Item (ACE_TEXT_ALWAYS_CHAR(argv[curarg])),
-                            -1);
-            if (pset->insert (item) == -1)
+            TAO_Protocol_Item *raw_item {};
+            ACE_NEW_RETURN (raw_item, TAO_Protocol_Item (ACE_TEXT_ALWAYS_CHAR(argv[curarg])), -1);
+            std::unique_ptr<TAO_Protocol_Item> item (raw_item);
+            if (pset->insert (item.get ()) == -1)
               {
                 TAOLIB_ERROR ((LM_ERROR,
                             ACE_TEXT ("(%P|%t) Unable to add protocol factories ")
                             ACE_TEXT ("for %s: %m\n"),
                             argv[curarg]));
               }
+            else
+            {
+              item.release ();
+            }
           }
       }
 
@@ -736,7 +729,7 @@ TAO_Default_Resource_Factory::init_protocol_factories ()
 
   for (; factory != end; ++factory)
     {
-      const ACE_CString &name = (*factory)->protocol_name ();
+      std::string const &name = (*factory)->protocol_name ();
       (*factory)->factory (
         ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (name.c_str ()));
       if ((*factory)->factory () == nullptr)
@@ -849,7 +842,7 @@ TAO_Default_Resource_Factory::allocate_reactor_impl () const
   TAO_RSF_Timer_Queue_Ptr tmq (*this, this->create_timer_queue ());
   ACE_NEW_RETURN (impl,
                   ACE_TP_Reactor (ACE::max_handles (),
-                                  1,
+                                  true,
                                   nullptr,
                                   tmq.get (),
                                   this->reactor_mask_signals_,
@@ -863,25 +856,20 @@ TAO_Default_Resource_Factory::allocate_reactor_impl () const
 ACE_Reactor *
 TAO_Default_Resource_Factory::get_reactor ()
 {
-  ACE_Reactor *reactor = nullptr;
-  ACE_NEW_RETURN (reactor,
-                  ACE_Reactor (this->allocate_reactor_impl (), 1),
-                  nullptr);
+  ACE_Reactor *raw_reactor {};
+  ACE_NEW_RETURN (raw_reactor, ACE_Reactor (this->allocate_reactor_impl (), true), nullptr);
+  std::unique_ptr<ACE_Reactor> reactor (raw_reactor);
 
   if (reactor->initialized () == 0)
     {
-      // backup timer queue
-      ACE_Timer_Queue *tmq = reactor->timer_queue ();
-      // clean up reactor
-      delete reactor;
-      reactor = nullptr;
-      // clean up timer queue in case it was created by time policy
-      this->destroy_timer_queue (tmq);
+      ACE_Timer_Queue * const timer_queue = reactor->timer_queue ();
+      reactor.reset ();
+      this->destroy_timer_queue (timer_queue);
+      return nullptr;
     }
-  else
-    this->dynamically_allocated_reactor_ = true;
 
-  return reactor;
+  this->dynamically_allocated_reactor_ = true;
+  return reactor.release ();
 }
 
 void
@@ -889,12 +877,10 @@ TAO_Default_Resource_Factory::reclaim_reactor (ACE_Reactor *reactor)
 {
   if (this->dynamically_allocated_reactor_)
     {
-      // backup timer queue
-      ACE_Timer_Queue *tmq = reactor->timer_queue ();
-      // clean up reactor
-      delete reactor;
-      // clean up timer queue in case it was created by time policy
-      this->destroy_timer_queue (tmq);
+      ACE_Timer_Queue * const timer_queue = reactor->timer_queue ();
+      std::unique_ptr<ACE_Reactor> reactor_owner (reactor);
+      reactor_owner.reset ();
+      this->destroy_timer_queue (timer_queue);
     }
 }
 
@@ -1216,7 +1202,7 @@ TAO_Default_Resource_Factory::create_fragmentation_strategy (
   // +  8   Smallest payload, including padding.
   //  ---
   //   24
-  static CORBA::ULong const min_message_size = 24;
+  static constexpr CORBA::ULong min_message_size = 24;
 
   // GIOP fragments are supported in GIOP 1.1 and better, but TAO only
   // supports them in 1.2 or better since GIOP 1.1 fragments do not

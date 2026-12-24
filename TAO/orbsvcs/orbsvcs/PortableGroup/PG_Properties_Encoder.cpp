@@ -14,10 +14,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_PG::Properties_Encoder::Properties_Encoder ()
-{
-}
-
 void TAO_PG::Properties_Encoder::add (
   char const * name,
   PortableGroup::Value const & value)

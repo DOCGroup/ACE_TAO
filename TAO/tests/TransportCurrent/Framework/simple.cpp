@@ -14,8 +14,7 @@ testCurrentORBInitializer (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to create orb\n")), -1);
     }
 
-  CORBA::Object_var obj =
-    orb->resolve_initial_references ("TAO::Transport::Current");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("TAO::Transport::Current");
 
   if (obj.in () == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -28,43 +27,36 @@ testCurrentORBInitializer (int argc, ACE_TCHAR *argv[])
 int
 testCurrentLoader (int, char *[])
 {
-  ACE_Service_Object *factory = 0;
-
-  factory = ACE_Dynamic_Service<ACE_Service_Object>::instance
+  ACE_Service_Object *factory = ACE_Dynamic_Service<ACE_Service_Object>::instance
     (ACE_TEXT ("TAO_Transport_Current_Loader"));
 
-  int done =
-#if defined (TAO_AS_STATIC_LIBS)
-    true;
-#else
-  (factory != 0);
-#endif /* TAO_AS_STATIC_LIBS */
-
-  if (factory == 0)
+  if (factory == nullptr)
     {
-      if (done)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Unable to instantiate TAO::Transport::Current_Factory\n")),
-                          -1);
-      else
-        {
 #if !defined (TAO_AS_STATIC_LIBS)
-          int ret = ACE_Service_Config::process_directive
-            (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("TAO_Transport_Current_Loader",
-                                           "TAO_Transport_Current",
-                                           TAO_VERSION
-                                           "_make_TAO_Transport_Current_Loader",
-                                           ""));
-          ACE_ASSERT (ret == 0);
+      int ret = ACE_Service_Config::process_directive
+        (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE(
+           "TAO_Transport_Current_Loader",
+           "TAO_Transport_Current",
+           TAO_VERSION,
+           "_make_TAO_Transport_Current_Loader",
+           ""));
+      ACE_ASSERT (ret == 0);
 
       factory = ACE_Dynamic_Service<ACE_Service_Object>::instance
         (ACE_TEXT ("TAO_Transport_Current_Loader"));
 
+#else
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Unable to instantiate TAO::Transport::Current_Factory\n")),
+                        -1);
 #endif /* !TAO_AS_STATIC_LIBS */
-        }
     }
 
-  //  ACE_ASSERT (factory != 0);
+  if (factory == nullptr)
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Unable to find TAO_Transport_Current_Loader\n")),
+                      -1);
+
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testCurrentLoader: OK\n")));
   return 0;
 }

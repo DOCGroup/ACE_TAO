@@ -23,36 +23,31 @@ public:
   void send ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
-            , void *act = nullptr
-            );
+            , void *act = nullptr) override;
 
   void recv ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
-            , void *act = nullptr
-            );
+            , void *act = nullptr) override;
 
   void transmit ( ACE_HANDLE handle
                 , ACE_HANDLE source
                 , JAWS_Event_Completer *completer
                 , void *act = nullptr
                 , ACE_Message_Block *header = nullptr
-                , ACE_Message_Block *trailer = nullptr
-                );
+                , ACE_Message_Block *trailer = nullptr) override;
 
   void send ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
             , ACE_Time_Value const &tv
-            , void *act = nullptr
-            );
+            , void *act = nullptr) override;
 
   void recv ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
             , ACE_Time_Value const &tv
-            , void *act = nullptr
-            );
+            , void *act = nullptr) override;
 
   void transmit ( ACE_HANDLE handle
                 , ACE_HANDLE source
@@ -60,8 +55,7 @@ public:
                 , ACE_Time_Value const &tv
                 , void *act = nullptr
                 , ACE_Message_Block *header = nullptr
-                , ACE_Message_Block *trailer = nullptr
-                );
+                , ACE_Message_Block *trailer = nullptr) override;
 };
 
 #endif /* JAWS_ASYNCH_IO_H */

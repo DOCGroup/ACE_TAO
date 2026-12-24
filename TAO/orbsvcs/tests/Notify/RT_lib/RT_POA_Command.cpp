@@ -5,14 +5,9 @@
 #include "../lib/Name.h"
 
 TAO_Notify_Tests_RT_POA_Command::TAO_Notify_Tests_RT_POA_Command ()
-  :priority_model_ (RTCORBA::CLIENT_PROPAGATED)
-  , server_priority_ (0)
-  , thread_pool_static_threads_ (0)
-  , thread_pool_default_priority_ (0)
+  : TAO_Notify_Tests_Command ()
 {
 }
-
-TAO_Notify_Tests_RT_POA_Command::~TAO_Notify_Tests_RT_POA_Command () = default;
 
 char const*
 TAO_Notify_Tests_RT_POA_Command::get_name ()
@@ -29,8 +24,6 @@ TAO_Notify_Tests_RT_POA_Command::name ()
 void
 TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR *current_arg {};
-
   if (arg_shifter.is_anything_left ())
     {
       if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Create")) == 0)
@@ -45,7 +38,9 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 
           while (arg_shifter.is_anything_left ())
             {
-              if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-PriorityModel"))))
+              ACE_TCHAR const *current_arg {};
+              current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-PriorityModel"));
+              if (current_arg != nullptr)
                 {
                   if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("CLIENT")) == 0)
                     {
@@ -63,7 +58,8 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   continue;
                 }
               // -Lanes lane-count -Lane prio statc_thr dyn_thr
-              if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Lanes"))))
+              current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-Lanes"));
+              if (current_arg != nullptr)
                 {
                   int const lanecount = ACE_OS::atoi (current_arg);
                   lanes_.length (lanecount);
@@ -107,7 +103,8 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   continue;
                 } /* if -Lanes */
 
-              if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Bands"))))
+              current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-Bands"));
+              if (current_arg != nullptr)
                 {
                   int const bandcount = ACE_OS::atoi (current_arg);
                   bands_.length (bandcount);
@@ -217,7 +214,7 @@ TAO_Notify_Tests_RT_POA_Command::execute_i ()
 
       LOOKUP_MANAGER->resolve (poa, this->POA_name_.c_str ());
 
-      poa->destroy (1,0);
+      poa->destroy (true, false);
 
       ACE_DEBUG ((LM_DEBUG, "Destroyed RT POA %s\n", this->POA_name_.c_str ()));
     }

@@ -18,8 +18,7 @@ TAO_CEC_ProxyPullConsumer::
 TAO_CEC_ProxyPullConsumer (TAO_CEC_EventChannel* ec,
                            ACE_Time_Value const &timeout)
   : event_channel_ (ec),
-    timeout_ (timeout),
-    refcount_ (1)
+    timeout_ (timeout)
 {
   this->lock_ =
     this->event_channel_->create_consumer_lock ();
@@ -87,9 +86,9 @@ TAO_CEC_ProxyPullConsumer::try_pull_from_supplier (
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      {
-        return nullptr; // ACE_THROW (CosEventComm::Disconnected ());????
-      }
+    {
+      return nullptr; // ACE_THROW (CosEventComm::Disconnected ());????
+    }
 
     supplier =
       CosEventComm::PullSupplier::_duplicate (this->supplier_.in ());
@@ -135,9 +134,9 @@ TAO_CEC_ProxyPullConsumer::pull_from_supplier ()
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      {
-        return nullptr; // ACE_THROW (CosEventComm::Disconnected ());????
-      }
+    {
+      return nullptr; // ACE_THROW (CosEventComm::Disconnected ());????
+    }
 
     supplier =
       CosEventComm::PullSupplier::_duplicate (this->supplier_.in ());
@@ -270,7 +269,7 @@ TAO_CEC_ProxyPullConsumer::connect_pull_supplier (
 
     if (this->is_connected_i ())
       {
-        if (this->event_channel_->supplier_reconnect () == 0)
+        if (!this->event_channel_->supplier_reconnect ())
         {
           throw CosEventChannelAdmin::AlreadyConnected ();
         }
@@ -343,9 +342,9 @@ TAO_CEC_ProxyPullConsumer::disconnect_pull_consumer ()
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      {
-        throw CORBA::BAD_INV_ORDER (); // @@ add user exception?
-      }
+    {
+      throw CORBA::BAD_INV_ORDER (); // @@ add user exception?
+    }
 
     supplier = this->supplier_._retn ();
 

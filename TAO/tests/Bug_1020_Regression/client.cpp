@@ -5,12 +5,11 @@
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
 #include "ace/Reactor.h"
+
 #include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[]);
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior);
 
 class Crasher : public ACE_Event_Handler
 {
@@ -30,6 +29,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -66,7 +67,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       policies[0]->destroy ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
@@ -112,11 +113,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       reactor->schedule_timer (std::addressof (crasher), nullptr, interval, interval);
 
       ORB_Task task (orb.in ());
-      task.activate(THR_NEW_LWP | THR_JOINABLE, 4, 1);
+      task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true);
 
       Test::Payload payload (16);
       payload.length (16);
-      for (int i = 0; i != 4; ++i)
+      for (int i {}; i != 4; ++i)
         {
           server->start_task (echo.in ());
         }
@@ -139,7 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c {};

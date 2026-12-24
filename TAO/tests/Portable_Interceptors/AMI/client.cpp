@@ -6,14 +6,15 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
-#include <iostream>
+#include "ace/SString.h"
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior { ACE_TEXT ("file://test.ior") };
 };
+
 static int exit_status {};
-const unsigned long ITERATIONS = 100;
+constexpr unsigned long ITERATIONS { 100 };
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
@@ -22,7 +23,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
+    {
+      switch (c)
       {
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -37,6 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
                            argv [0]),
                           -1);
       }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -49,7 +52,6 @@ static void test_ami (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       {
@@ -60,6 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -81,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.ior.c_str ());
 
       Test::Echo_var echo = Test::Echo::_narrow (tmp.in ());
 
@@ -92,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Echo reference <%s>\n",
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -115,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: Mismatched count of requests and responses "
-                      " (request = %d, response = %d)\n",
+                      " (request = %Lu, response = %Lu)\n",
                       request_count, response_count));
         }
 
@@ -157,9 +159,9 @@ test_synchronous (Test::Echo_ptr echo)
   if (total_request_count != ITERATIONS || total_reply_count != ITERATIONS)
     {
       ACE_ERROR ((LM_ERROR,
-                 "ERROR: Invalid or mismatched request/reply "
-                 "count (request = %d, reply = %d)\n",
-                 total_request_count, total_reply_count));
+                  "ERROR: Invalid or mismatched request/reply "
+                  "count (request = %Lu, reply = %Lu)\n",
+                  total_request_count, total_reply_count));
       exit_status = 1;
     }
 
@@ -181,6 +183,7 @@ test_ami (CORBA::ORB_ptr orb,
           Test::Echo_ptr echo)
 {
   Test::AMI_EchoHandler_var echo_handler;
+  // Keep the servant pointer for _this and replies while the var owns it.
   Echo_Handler *const echo_handler_impl = new Echo_Handler;
 
   PortableServer::ServantBase_var safe_echo_handler = echo_handler_impl;
@@ -209,9 +212,9 @@ test_ami (CORBA::ORB_ptr orb,
   if (total_request_count != ITERATIONS || total_other_count != ITERATIONS)
     {
       ACE_ERROR ((LM_ERROR,
-                 "ERROR: In test_ami () unexpected request/other "
-                 "count (request = %d, other = %d)\n",
-                 total_request_count, total_other_count));
+                  "ERROR: In test_ami () unexpected request/other "
+                  "count (request = %Lu, other = %Lu)\n",
+                  total_request_count, total_other_count));
       exit_status = 1;
     }
 
@@ -235,9 +238,9 @@ test_ami (CORBA::ORB_ptr orb,
   if (total_request_count != 2 * ITERATIONS || total_reply_count != ITERATIONS)
     {
       ACE_ERROR ((LM_ERROR,
-                 "ERROR: In test_ami () unexpected request/reply "
-                 "count (request = %d, reply = %d)\n",
-                 total_request_count, total_reply_count));
+                  "ERROR: In test_ami () unexpected request/reply "
+                  "count (request = %Lu, reply = %Lu)\n",
+                  total_request_count, total_reply_count));
       exit_status = 1;
     }
 }

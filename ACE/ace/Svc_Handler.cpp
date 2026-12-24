@@ -96,12 +96,14 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::destroy ()
 
   // Only delete ourselves if we're not owned by a module and have
   // been allocated dynamically.
-  if (this->mod_ == nullptr && this->dynamic_ && this->closing_ == false)
-    // Will call the destructor, which automatically calls <shutdown>.
-    // Note that if we are *not* allocated dynamically then the
-    // destructor will call <shutdown> automatically when it gets run
-    // during cleanup.
-    delete this;
+  if (this->mod_ == nullptr && this->dynamic_ && !this->closing_)
+    {
+      // Will call the destructor, which automatically calls <shutdown>.
+      // Note that if we are *not* allocated dynamically then the
+      // destructor will call <shutdown> automatically when it gets run
+      // during cleanup.
+      delete this;
+    }
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> void
@@ -118,10 +120,7 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS>
 ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Svc_Handler (ACE_Thread_Manager *tm,
                                                           ACE_Message_Queue<SYNCH_TRAITS> *mq,
                                                           ACE_Reactor *reactor)
-  : ACE_Task<SYNCH_TRAITS> (tm, mq),
-    closing_ (false),
-    recycler_ (nullptr),
-    recycling_act_ (nullptr)
+  : ACE_Task<SYNCH_TRAITS> (tm, mq)
 {
   ACE_TRACE ("ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Svc_Handler");
 
@@ -137,8 +136,10 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Svc_Handler (ACE_Thread_Manager 
   this->dynamic_ = ACE_Dynamic::instance ()->is_dynamic ();
 
   if (this->dynamic_)
-    // Make sure to reset the flag.
-    ACE_Dynamic::instance ()->reset ();
+    {
+      // Make sure to reset the flag.
+      ACE_Dynamic::instance ()->reset ();
+    }
 }
 
 // Default behavior for a ACE_Svc_Handler object is to be registered
@@ -201,8 +202,10 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::shutdown ()
       this->reactor ()->cancel_timer (this);
 
       if (this->peer ().get_handle () != ACE_INVALID_HANDLE)
-        // Remove self from reactor.
-        this->reactor ()->remove_handler (this, mask);
+        {
+          // Remove self from reactor.
+          this->reactor ()->remove_handler (this, mask);
+        }
     }
 
   // Remove self from the recycler.
@@ -279,7 +282,7 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::~ACE_Svc_Handler ()
 {
   ACE_TRACE ("ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::~ACE_Svc_Handler");
 
-  if (this->closing_ == false)
+  if (!this->closing_)
     {
       // We're closing down now, so make sure not to call ourselves
       // recursively via other calls to handle_close() (e.g., from the
@@ -423,7 +426,6 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Buffered_Svc_Handler (A
                                                                             ACE_Time_Value *timeout)
   : ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS> (tm, mq, reactor),
     maximum_buffer_size_ (maximum_buffer_size),
-    current_buffer_size_ (0),
     timeoutp_ (timeout)
 {
   ACE_TRACE ("ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::ACE_Buffered_Svc_Handler");
@@ -477,11 +479,17 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush ()
 }
 
 template <typename PEER_STREAM, typename SYNCH_TRAITS> int
+ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush (u_long flag)
+{
+  return ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush (flag);
+}
+
+template <typename PEER_STREAM, typename SYNCH_TRAITS> int
 ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush_i ()
 {
   ACE_Message_Queue_Iterator<SYNCH_TRAITS> iterator (*this->msg_queue ());
   ACE_Message_Block *mblk {};
-  ssize_t result = 0;
+  ssize_t result {};
 
   // Get the first <ACE_Message_Block> so that we can write everything
   // out via the <send_n>.
@@ -497,8 +505,10 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush_i ()
     }
 
   if (this->timeoutp_ != nullptr)
-    // Update the next timeout period by adding the interval.
-    this->next_timeout_ += this->interval_;
+    {
+      // Update the next timeout period by adding the interval.
+      this->next_timeout_ += this->interval_;
+    }
 
   this->current_buffer_size_ = 0;
 
@@ -513,17 +523,17 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::dump () const
 
   ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::dump ();
   ACELIB_DEBUG ((LM_DEBUG,
-              "maximum_buffer_size_ = %d\n",
+              "maximum_buffer_size_ = %B\n",
               this->maximum_buffer_size_));
   ACELIB_DEBUG ((LM_DEBUG,
-              "current_buffer_size_ = %d\n",
+              "current_buffer_size_ = %B\n",
               this->current_buffer_size_));
   if (this->timeoutp_ != 0)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  "next_timeout_.sec = %d, next_timeout_.usec = %d\n",
-                  this->next_timeout_.sec (),
-                  this->next_timeout_.usec ()));
+                     "next_timeout_.sec = %:, next_timeout_.usec = %q\n",
+                     this->next_timeout_.sec (),
+                     static_cast<ACE_INT64> (this->next_timeout_.usec ())));
     }
 #endif /* ACE_HAS_DUMP */
 }

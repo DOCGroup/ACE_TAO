@@ -8,7 +8,7 @@
 class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
 {
  public:
-  Quoter_Stock_Factory_Locator_i (CORBA::ORB_ptr orb);
+  explicit Quoter_Stock_Factory_Locator_i (CORBA::ORB_ptr orb);
   Quoter_Stock_Factory_Locator_i (Quoter_Stock_Factory_Locator_i const &) = delete;
   Quoter_Stock_Factory_Locator_i (Quoter_Stock_Factory_Locator_i &&) = delete;
   Quoter_Stock_Factory_Locator_i &operator= (Quoter_Stock_Factory_Locator_i const &) = delete;
@@ -20,10 +20,10 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
                                      char const *operation,
                                      void *&cookie) override;
 
-  // Postinvoke function
-  void postinvoke (const PortableServer::ObjectId & oid,
+  /// Postinvoke function
+  void postinvoke (PortableServer::ObjectId const &oid,
                    PortableServer::POA_ptr poa,
-                   const char * operation,
+                   char const *operation,
                    void *cookie,
                    PortableServer::Servant servant) override;
 

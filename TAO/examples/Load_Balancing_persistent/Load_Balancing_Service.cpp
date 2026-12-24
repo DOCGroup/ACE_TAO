@@ -50,20 +50,22 @@ Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 int
 Load_Balancing_Service::init (int argc, ACE_TCHAR* argv[])
 {
-  int result;
   CORBA::String_var ior;
 
   try
     {
-      result = this->orb_manager_.init (argc, argv);
-      if (result == -1)
-        return result;
+      int const init_result = this->orb_manager_.init (argc, argv);
+      if (init_result == -1)
+      {
+        return init_result;
+      }
 
       // Check the non-ORB arguments.
-      result = this->parse_args (argc, argv);
-      if (result < 0)
-        return result;
-
+      int const parse_result = this->parse_args (argc, argv);
+      if (parse_result < 0)
+      {
+        return parse_result;
+      }
 
       CORBA::PolicyList policies (2);
       policies.length (2);
@@ -110,7 +112,7 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR* argv[])
       else if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Object Group Factory ior: %s\n",
+                      "Object Group Factory ior: %C\n",
                       ior.in ()));
         }
     }
@@ -143,7 +145,7 @@ Load_Balancing_Service::run ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   Load_Balancing_Service factory;
 
   if (factory.init (argc, argv) == -1)

@@ -37,13 +37,17 @@ Handle_L_Dgram::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcpy (buf, ACE_TEXT_CHAR_TO_TCHAR (sa.get_path_name ()));
   ACE_OS::strcat (buf, ACE_TEXT (" # tests local datagram\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
   return ACE_OS::strlen (buf);
 }
@@ -65,7 +69,7 @@ Handle_L_Dgram::init (int argc, ACE_TCHAR *argv[])
         break;
       }
 
-  ACE_OS::strncpy (this->rendezvous, r, MAXPATHLEN);
+  ACE_OS::strsncpy (this->rendezvous, r, std::size (this->rendezvous));
   ACE_OS::unlink (this->rendezvous);
   sudg.set (this->rendezvous);
   if (this->open (sudg) == -1)
@@ -115,7 +119,7 @@ Handle_L_Dgram::handle_input (int)
   ACE_OS::puts ("----------------------------------------");
   ACE_OS::write (ACE_STDOUT, buf, n);
 
-  if (buf[n - 1] != '\n')
+  if (n > 0 && buf[n - 1] != '\n')
     {
       putchar ('\n');
     }

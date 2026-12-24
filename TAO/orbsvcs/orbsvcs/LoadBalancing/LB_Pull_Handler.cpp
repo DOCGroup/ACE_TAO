@@ -26,9 +26,9 @@ TAO_LB_Pull_Handler::handle_timeout (
   TAO_LB_MonitorMap::iterator end   = this->monitor_map_->end ();
 
   if (begin == end)
-    {
-      return 0;       // No work to be done.
-    }
+  {
+    return 0;       // No work to be done.
+  }
 
   try
     {

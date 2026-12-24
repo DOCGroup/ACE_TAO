@@ -13,8 +13,6 @@ namespace TAO_Notify
 {
 Standard_Event_Persistence::Standard_Event_Persistence ()
   : filename_ (ACE_TEXT ("__PERSISTENT_EVENT__.DB"))
-  , block_size_ (512)
-  , factory_ (nullptr)
 {
 }
 
@@ -26,28 +24,24 @@ Standard_Event_Persistence::get_factory ()
 {
   //@@todo guard? ; doublecheck?
   if (this->factory_ == nullptr)
-  {
-    ACE_NEW_NORETURN (
-      this->factory_,
-      Standard_Event_Persistence_Factory ());
-
-    if (this->factory_ != nullptr)
     {
-      if (!this->factory_->open (this->filename_.c_str ()))
+      Standard_Event_Persistence_Factory *factory {};
+      ACE_NEW_NORETURN (factory, Standard_Event_Persistence_Factory ());
+
+      std::unique_ptr<Standard_Event_Persistence_Factory> new_factory (factory);
+      if (new_factory != nullptr && new_factory->open (this->filename_.c_str ()))
       {
-        this->factory_ = nullptr;
+        this->factory_.reset (new_factory.release ());
       }
     }
-  }
-  return this->factory_;
+  return this->factory_.get ();
 }
 
 // release the current factory so a new one can be created
 void
 Standard_Event_Persistence::reset ()
 {
-  delete this->factory_;
-  this->factory_ = nullptr;
+  this->factory_.reset ();
 }
 
 int
@@ -83,7 +77,7 @@ Standard_Event_Persistence::init (int argc, ACE_TCHAR *argv[])
       if (TAO_debug_level > 0 || verbose)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("(%P|%t) Standard_Event_Persistence: Setting -block_size: %d\n"),
+          ACE_TEXT ("(%P|%t) Standard_Event_Persistence: Setting -block_size: %u\n"),
           this->block_size_
         ));
       }
@@ -104,17 +98,12 @@ Standard_Event_Persistence::init (int argc, ACE_TCHAR *argv[])
 int
 Standard_Event_Persistence::fini ()
 {
-  delete this->factory_;
-  this->factory_ = nullptr;
+  this->factory_.reset ();
   return 0;
 }
 
 Standard_Event_Persistence_Factory::Standard_Event_Persistence_Factory ()
-  : allocator_()
-  , root_(this)
-  , psb_(nullptr)
-  , serial_number_(ROUTING_SLIP_ROOT_SERIAL_NUMBER + 1)
-  , is_reloading_ (false)
+  : root_(this)
 {
 }
 

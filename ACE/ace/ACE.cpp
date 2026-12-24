@@ -1,5 +1,4 @@
 #include "ace/ACE.h"
-#include <iterator>
 
 #include "ace/Basic_Types.h"
 #include "ace/Handle_Set.h"
@@ -10,7 +9,6 @@
 #include "ace/Flag_Manip.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_stdio.h"
@@ -24,6 +22,10 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_TLI.h"
 #include "ace/Truncate.h"
+
+#include <cstring>
+#include <cwchar>
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/ACE.inl"
@@ -42,14 +44,14 @@ namespace ACE
   //  Used internally so not exported.
 
   // Size of allocation granularity.
-  size_t allocation_granularity_ = 0;
+  size_t allocation_granularity_ {};
 
   // Size of a VM page.
-  size_t pagesize_ = 0;
+  size_t pagesize_ {};
 
   // Are we debugging ACE?
   // Keeps track of whether we're in some global debug mode.
-  bool debug_ = false;
+  bool debug_ {};
 }
 
 int
@@ -186,7 +188,7 @@ ACE::select (int width,
                                timeout);
   if (result > 0)
     {
-#if !defined (ACE_WIN32)
+# if !defined (ACE_WIN32)
       // This isn't needed for Windows... it's a no-op anyway.
       if (readfds)
         {
@@ -326,9 +328,9 @@ ACE::execname (ACE_TCHAR const *old_name)
 u_long
 ACE::hash_pjw (char const *str, size_t len)
 {
-  u_long hash = 0;
+  u_long hash {};
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       char const temp = str[i];
       hash = (hash << 4) + (temp * 13);
@@ -355,9 +357,9 @@ ACE::hash_pjw (char const *str)
 u_long
 ACE::hash_pjw (const wchar_t *str, size_t len)
 {
-  u_long hash = 0;
+  u_long hash {};
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       // @@ UNICODE: Does this function do the correct thing with wchar's?
 
@@ -379,7 +381,7 @@ ACE::hash_pjw (const wchar_t *str, size_t len)
 u_long
 ACE::hash_pjw (const wchar_t *str)
 {
-  return ACE::hash_pjw (str, ACE_OS::strlen (str));
+  return ACE::hash_pjw (str, std::wcslen (str));
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -470,7 +472,7 @@ ACE::recv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) ==-1)
         {
           return -1;
@@ -499,7 +501,7 @@ ACE::t_rcv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) ==-1)
         {
           return -1;
@@ -528,7 +530,7 @@ ACE::recv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -554,7 +556,7 @@ ACE::recvmsg (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -583,7 +585,7 @@ ACE::recvfrom (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -660,10 +662,10 @@ ACE::recv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -784,10 +786,10 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -904,10 +906,10 @@ ACE::recv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -990,7 +992,7 @@ ACE::recv (ACE_HANDLE handle, size_t n, ...)
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; ++i)
+  for (int i {}; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);
@@ -1021,7 +1023,7 @@ ACE::recvv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1045,7 +1047,7 @@ ACE::recvv_n_i (ACE_HANDLE handle,
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
 
-  for (int s = 0; s < iovcnt; )
+  for (int s {}; s < iovcnt; )
     {
       // Try to transfer as much of the remaining data as possible.
       ssize_t n = ACE_OS::recvv (handle, iov + s, iovcnt - s);
@@ -1106,13 +1108,13 @@ ACE::recvv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
-  for (int s = 0; s < iovcnt; )
+  for (int s {}; s < iovcnt; )
     {
       // Try to transfer as much of the remaining data as possible.
       // Since the socket is in non-blocking mode, this call will not
@@ -1184,7 +1186,7 @@ ACE::recv_n (ACE_HANDLE handle,
   bytes_transferred = 0;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
+  int iovcnt {};
 
   while (message_block != nullptr)
     {
@@ -1219,7 +1221,7 @@ ACE::recv_n (ACE_HANDLE handle,
               // as 16.
               if (iovcnt == ACE_IOV_MAX)
                 {
-                  size_t current_transfer = 0;
+                  size_t current_transfer {};
 
                   ssize_t const result = ACE::recvv_n (handle,
                                                        iov,
@@ -1253,7 +1255,7 @@ ACE::recv_n (ACE_HANDLE handle,
   // ACE_IOV_MAX is not a multiple of the number of message blocks.
   if (iovcnt != 0)
     {
-      size_t current_transfer = 0;
+      size_t current_transfer {};
 
       ssize_t const result = ACE::recvv_n (handle,
                                            iov,
@@ -1288,7 +1290,7 @@ ACE::send (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1318,7 +1320,7 @@ ACE::t_snd (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1347,7 +1349,7 @@ ACE::send (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1373,7 +1375,7 @@ ACE::sendmsg (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1403,7 +1405,7 @@ ACE::sendto (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1485,10 +1487,10 @@ ACE::send_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -1608,10 +1610,10 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -1729,10 +1731,10 @@ ACE::send_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -1814,7 +1816,7 @@ ACE::send (ACE_HANDLE handle, size_t n, ...)
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; ++i)
+  for (int i {}; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);
@@ -1845,7 +1847,7 @@ ACE::sendv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1871,7 +1873,7 @@ ACE::sendv_n_i (ACE_HANDLE handle,
 
   iovec *iov = const_cast<iovec *> (i);
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
@@ -1935,15 +1937,15 @@ ACE::sendv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   iovec *iov = const_cast<iovec *> (i);
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
@@ -2018,7 +2020,7 @@ ACE::write_n (ACE_HANDLE handle,
   bytes_transferred = 0;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
+  int iovcnt {};
 
   while (message_block != nullptr)
     {
@@ -2053,7 +2055,7 @@ ACE::write_n (ACE_HANDLE handle,
               // as 16.
               if (iovcnt == ACE_IOV_MAX)
                 {
-                  size_t current_transfer = 0;
+                  size_t current_transfer {};
 
                   ssize_t const result = ACE::writev_n (handle,
                                                         iov,
@@ -2086,7 +2088,7 @@ ACE::write_n (ACE_HANDLE handle,
   // ACE_IOV_MAX is not a multiple of the number of message blocks.
   if (iovcnt != 0)
     {
-      size_t current_transfer = 0;
+      size_t current_transfer {};
 
       ssize_t const result = ACE::writev_n (handle,
                                             iov,
@@ -2118,7 +2120,7 @@ ACE::send_n (ACE_HANDLE handle,
   bytes_transferred = 0;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
+  int iovcnt {};
 
   while (message_block != nullptr)
     {
@@ -2153,7 +2155,7 @@ ACE::send_n (ACE_HANDLE handle,
               // as 16.
               if (iovcnt == ACE_IOV_MAX)
                 {
-                  size_t current_transfer = 0;
+                  size_t current_transfer {};
 
                   ssize_t const result = ACE::sendv_n (handle,
                                                        iov,
@@ -2187,7 +2189,7 @@ ACE::send_n (ACE_HANDLE handle,
   // ACE_IOV_MAX is not a multiple of the number of message blocks.
   if (iovcnt != 0)
     {
-      size_t current_transfer = 0;
+      size_t current_transfer {};
 
       ssize_t const result = ACE::sendv_n (handle,
                                            iov,
@@ -2219,7 +2221,7 @@ ACE::readv_n (ACE_HANDLE handle,
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
@@ -2264,7 +2266,7 @@ ACE::writev_n (ACE_HANDLE handle,
 
   iovec *iov = const_cast<iovec *> (i);
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
@@ -2321,15 +2323,26 @@ ACE::handle_ready (ACE_HANDLE handle,
 
   int const result = ACE_OS::poll (&fds, 1, timeout);
 #else
+#if !defined (ACE_WIN32)
+  if (handle < 0 || handle >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return -1;
+    }
+#endif /* ! ACE_WIN32 */
+
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (handle);
+  if (handle_set.set_bit_checked (handle) == -1)
+    {
+      return -1;
+    }
 
   // Wait for data or for the timeout to elapse.
   int const select_width = handle_set.select_width ();
   int result = ACE_OS::select (select_width,
-                               read_ready ? handle_set.fdset () : nullptr, // read_fds.
-                               write_ready ? handle_set.fdset () : nullptr, // write_fds.
-                               exception_ready ? handle_set.fdset () : nullptr, // exception_fds.
+                               read_ready ? handle_set.fdset () : 0, // read_fds.
+                               write_ready ? handle_set.fdset () : 0, // write_fds.
+                               exception_ready ? handle_set.fdset () : 0, // exception_fds.
                                timeout);
 
 #endif /* ACE_HAS_POLL */
@@ -2390,9 +2403,11 @@ ACE::record_and_set_non_blocking_mode (ACE_HANDLE handle, int &val)
   val = ACE::get_flags (handle);
 
   if (ACE_BIT_DISABLED (val, ACE_NONBLOCK))
-    // Set the handle into non-blocking mode if it's not already in
-    // it.
-    ACE::set_flags (handle, ACE_NONBLOCK);
+    {
+      // Set the handle into non-blocking mode if it's not already in
+      // it.
+      ACE::set_flags (handle, ACE_NONBLOCK);
+    }
 }
 
 void
@@ -2419,9 +2434,9 @@ ACE::format_hexdump (char const *buffer,
 {
   ACE_TRACE ("ACE::format_hexdump");
 
-  size_t const bytes_per_line = 16;
-  size_t const bytes_per_group = bytes_per_line / 2;
-  size_t const output_chars_per_line = 68;
+  constexpr size_t bytes_per_line = 16;
+  constexpr size_t bytes_per_group = bytes_per_line / 2;
+  constexpr size_t output_chars_per_line = 68;
 
   u_char c;
   ACE_TCHAR textver[bytes_per_line + 1];
@@ -2444,7 +2459,7 @@ ACE::format_hexdump (char const *buffer,
 
       for (j = 0 ; j < bytes_per_line; ++j)
         {
-          c = (u_char) buffer[(i * bytes_per_line) + j];
+          c = static_cast<u_char> (buffer[(i * bytes_per_line) + j]);
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
                            ACE_TEXT ("%02x "),
                            c);
@@ -2472,7 +2487,7 @@ ACE::format_hexdump (char const *buffer,
     {
       for (i = 0 ; i < size % bytes_per_line; ++i)
         {
-          c = (u_char) buffer[size - size % bytes_per_line + i];
+          c = static_cast<u_char> (buffer[size - size % bytes_per_line + i]);
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
                            ACE_TEXT ("%02x "),
                            c);
@@ -2558,7 +2573,7 @@ ACE::timestamp (ACE_Time_Value const& time_value,
                     tms.tm_sec,
                     static_cast<long> (cur_time.usec()));
   date_and_time[date_and_timelen - 1] = '\0';
-  return &date_and_time[10 + (return_pointer_to_first_digit != 0)];
+  return date_and_time + 10 + return_pointer_to_first_digit;
 }
 
 /// This function rounds the request to a multiple of the page size.
@@ -2604,10 +2619,21 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   fds.revents = 0;
 
 #else
+#if !defined (ACE_WIN32)
+  if (h < 0 || h >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return ACE_INVALID_HANDLE;
+    }
+#endif /* ! ACE_WIN32 */
+
   ACE_Handle_Set rd_handles;
   ACE_Handle_Set wr_handles;
-  rd_handles.set_bit (h);
-  wr_handles.set_bit (h);
+  if (rd_handles.set_bit_checked (h) == -1
+      || wr_handles.set_bit_checked (h) == -1)
+    {
+      return ACE_INVALID_HANDLE;
+    }
 #endif /* !ACE_WIN32 && ACE_HAS_POLL */
 
 #if defined (ACE_WIN32)
@@ -2615,40 +2641,31 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   // unlike other platforms, where the write bit is set for both success
   // and fail.
   ACE_Handle_Set ex_handles;
-  ex_handles.set_bit (h);
+  if (ex_handles.set_bit_checked (h) == -1)
+    {
+      return ACE_INVALID_HANDLE;
+    }
 #endif /* ACE_WIN32 */
 
   bool need_to_check = false;
   bool known_failure = false;
 
 #if defined (ACE_WIN32)
-  int n = ACE_OS::select (wr_handles.select_width (),
-                          nullptr,
-                          wr_handles,
-                          ex_handles,
-                          timeout);
+  int n = ACE_OS::select (wr_handles.select_width (), 0, wr_handles, ex_handles, timeout);
 #else
 # if defined (ACE_HAS_POLL)
 
   int const n = ACE_OS::poll (&fds, 1, timeout);
 
 # else
-  int n = 0;
+  int n {};
   if (is_tli)
     {
-      n = ACE_OS::select (wr_handles.select_width (),
-                          rd_handles,
-                          wr_handles,
-                          nullptr,
-                          timeout);
+      n = ACE_OS::select (wr_handles.select_width (), rd_handles, wr_handles, 0, timeout);
     }
   else
     {
-      n = ACE_OS::select (wr_handles.select_width (),
-                          nullptr,
-                          wr_handles,
-                          nullptr,
-                          timeout);
+      n = ACE_OS::select (wr_handles.select_width (), 0, wr_handles, 0, timeout);
     }
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
@@ -2679,18 +2696,20 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   // On Win32, ex_handle set indicates a failure. We'll do the check
   // to try and get an errno value, but the connect failed regardless of
   // what getsockopt says about the error.
-  if (ex_handles.is_set (h))
+  if (ex_handles.is_set_checked (h) == 1)
     {
       need_to_check = true;
       known_failure = true;
     }
 #else
   if (is_tli)
+    {
 # if defined (ACE_HAS_POLL)
       need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
 # else
-    need_to_check = rd_handles.is_set (h) && !wr_handles.is_set (h);
+      need_to_check = rd_handles.is_set_checked (h) == 1 && wr_handles.is_set_checked (h) == 0;
 # endif /* ACE_HAS_POLL */
+    }
 
   else
 # if defined (ACE_HAS_POLL)
@@ -2702,17 +2721,19 @@ ACE::handle_timed_complete (ACE_HANDLE h,
       known_failure = (fds.revents & POLLERR);
     }
 # else
-    need_to_check = true;
+    {
+      need_to_check = true;
+    }
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
 
   if (need_to_check)
     {
 #if defined (SOL_SOCKET) && defined (SO_ERROR)
-      int sock_err = 0;
+      int sock_err {};
       int sock_err_len = sizeof (sock_err);
       int const sockopt_ret = ACE_OS::getsockopt (h, SOL_SOCKET, SO_ERROR,
-                                                  reinterpret_cast<char *> (&sock_err), &sock_err_len);
+                                            reinterpret_cast<char *> (&sock_err), &sock_err_len);
       if (sockopt_ret < 0)
         {
           h = ACE_INVALID_HANDLE;
@@ -2778,8 +2799,19 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 
 #else
   // Use the select() implementation rather than poll().
+#if !defined (ACE_WIN32)
+  if (listener < 0 || listener >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return -1;
+    }
+#endif /* ! ACE_WIN32 */
+
   ACE_Handle_Set rd_handle;
-  rd_handle.set_bit (listener);
+  if (rd_handle.set_bit_checked (listener) == -1)
+    {
+      return -1;
+    }
 #endif /* ACE_HAS_POLL */
 
   // We need a loop here if <restart> is enabled.
@@ -2792,9 +2824,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 
 #else
       int const select_width = rd_handle.select_width ();
-      int n = ACE_OS::select (select_width,
-                              rd_handle, nullptr, nullptr,
-                              timeout);
+      int n = ACE_OS::select (select_width, rd_handle, 0, 0, timeout);
 #endif /* ACE_HAS_POLL */
 
       switch (n)
@@ -2847,7 +2877,9 @@ ACE::daemonize (ACE_TCHAR const pathname[],
       return -1;
     }
   else if (pid != 0)
-    ACE_OS::exit (0); // Parent exits.
+    {
+      ACE_OS::exit (0); // Parent exits.
+    }
 
   // 1st child continues.
   ACE_OS::setsid (); // Become session leader.
@@ -2864,8 +2896,10 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   // Second child continues.
 
   if (pathname != nullptr)
-    // change working directory.
-    ACE_OS::chdir (pathname);
+    {
+      // change working directory.
+      ACE_OS::chdir (pathname);
+    }
 
   ACE_OS::umask (0); // clear our file mode creation mask.
 
@@ -3017,7 +3051,7 @@ ACE::set_handle_limit (int new_limit,
 #if !defined (ACE_LACKS_RLIMIT) && defined (RLIMIT_NOFILE)
   struct rlimit rl;
 
-  ACE_OS::memset ((void *) &rl, 0, sizeof rl);
+  std::memset (&rl, 0, sizeof rl);
   int const r = ACE_OS::getrlimit (RLIMIT_NOFILE, &rl);
   if (r == 0)
     {
@@ -3128,13 +3162,17 @@ ACE::is_prime (u_long const n,
                u_long const max_factor)
 {
   if (n > 3)
-    for (u_long factor = min_factor;
-         factor <= max_factor;
-         ++factor)
-      if (n / factor * factor == n)
-        {
-          return factor;
-        }
+    {
+      for (u_long factor = min_factor;
+           factor <= max_factor;
+           ++factor)
+      {
+        if (n / factor * factor == n)
+          {
+            return factor;
+          }
+      }
+    }
 
   return 0;
 }
@@ -3522,7 +3560,7 @@ ACE::strnew (const wchar_t *s)
       return nullptr;
     }
 
-  size_t const n = ACE_OS::strlen (s) + 1;
+  size_t const n = std::wcslen (s) + 1;
   wchar_t *t {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (t,
@@ -3534,7 +3572,7 @@ ACE::strnew (const wchar_t *s)
   ACE_NEW_RETURN (t, wchar_t[n], nullptr);
 #endif  /* ACE_HAS_ALLOC_HOOKS */
 
-  return ACE_OS::strcpy (t, s);
+  return std::wcscpy (t, s);
 }
 #endif /* ACE_HAS_WCHAR */
 
@@ -3669,7 +3707,9 @@ ACE::wild_match(char const *str, char const *pat, bool case_sensitive,
         }
     }
   if (*p == '*')
+  {
     while (*++p == '*') {}
+  }
 
   return *p == '\0';
 }

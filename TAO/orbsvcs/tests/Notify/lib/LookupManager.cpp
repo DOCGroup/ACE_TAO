@@ -1,9 +1,7 @@
 #include "LookupManager.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
-
-
 #include "Name.h"
+
+#include <cstring>
 
 TAO_Notify_Tests_LookupManager::TAO_Notify_Tests_LookupManager () = default;
 

@@ -7,11 +7,9 @@
 // variables, as compared with the bounded_buffer.C example.
 
 #include "ace/OS_main.h"
-#include <iterator>
 #include "ace/OS_NS_stdio.h"
-#include <memory>
-#include "ace/OS_NS_string.h"
 #include <cstring>
+#include <memory>
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"
@@ -19,8 +17,11 @@
 #include "ace/Module.h"
 #include "ace/Task.h"
 #include "ace/Truncate.h"
+#include <iterator>
 
 #if defined (ACE_HAS_THREADS)
+
+using Message_Block_Owner = ACE_Message_Block_Unique_Ptr;
 
 using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;
 using MT_Module = ACE_Module<ACE_MT_SYNCH>;
@@ -43,7 +44,6 @@ public:
   Common_Task &operator= (Common_Task &&) = delete;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // ACE_Task hooks
   int open (void * = nullptr) override;
   int close (u_long = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
@@ -78,14 +78,10 @@ public:
   Consumer &operator= (Consumer &&) = delete;
 
   /// Enqueue a message for processing by svc().
-  int put (ACE_Message_Block *mb,
-           ACE_Time_Value *tv = nullptr) override;
-  // Enqueue the message on the ACE_Message_Queue for subsequent
-  // handling in the svc() method.
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
   /// Receive messages from the producer and write them to standard output.
   int svc () override;
-  // Receive message from producer and print to stdout.
 
 private:
   /// Timeout used while waiting for the next message.
@@ -97,24 +93,20 @@ private:
  * @brief Prepends a line number to each input line.
  */
 class Filter : public MT_Task
-  // = TITLE
-  //    Defines a Filter that prepends a line number in front of each
-  //    line.
 {
 public:
-  Filter (): count_ (1) {}
+  Filter () = default;
   Filter (Filter const &) = delete;
   Filter (Filter &&) = delete;
   Filter &operator= (Filter const &) = delete;
   Filter &operator= (Filter &&) = delete;
 
-  virtual int put (ACE_Message_Block *mb,
-                   ACE_Time_Value *tv = nullptr);
-  // Change the size of the message before passing it downstream.
+  /// Change the message size before passing it downstream.
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
 private:
-  size_t count_;
-  // Count the number of lines passing through the filter.
+  /// Number of lines passed through the filter.
+  size_t count_ {1};
 };
 
 // Spawn off a new thread.
@@ -136,7 +128,7 @@ int
 Common_Task::close (u_long exit_status)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) thread is exiting with status %d in module %s\n"),
+              ACE_TEXT ("(%t) thread is exiting with status %Lu in module %s\n"),
               exit_status,
               this->name ()));
 
@@ -157,7 +149,7 @@ Producer::svc ()
 {
   // Keep reading stdin, until we reach EOF.
 
-  for (int n; ; )
+  for (;;)
     {
       // Allocate a new message (add one to avoid nasty boundary
       // conditions).
@@ -167,19 +159,25 @@ Producer::svc ()
       ACE_NEW_RETURN (mb,
                       ACE_Message_Block (BUFSIZ + 1),
                       -1);
+      Message_Block_Owner message {mb};
 
-      n = ACE_OS::read (ACE_STDIN, mb->wr_ptr (), BUFSIZ);
+      int const n = ACE_OS::read (ACE_STDIN, mb->wr_ptr (), BUFSIZ);
 
       if (n <= 0)
         {
           // Send a shutdown message to the other thread and exit.
           mb->length (0);
 
-          if (this->put_next (mb) == -1)
+          int const result = this->put_next (mb);
+          if (result == -1)
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("(%t) %p\n"),
                           ACE_TEXT ("put_next")));
+            }
+          else
+            {
+              message.release ();
             }
           break;
         }
@@ -193,9 +191,15 @@ Producer::svc ()
           mb->rd_ptr ()[n] = '\0';
 
           if (this->put_next (mb) == -1)
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%t) %p\n"),
-                      ACE_TEXT ("put_next")));
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%t) %p\n"),
+                          ACE_TEXT ("put_next")));
+            }
+          else
+            {
+              message.release ();
+            }
         }
     }
 
@@ -238,6 +242,7 @@ Consumer::svc ()
         break;
       }
 
+      Message_Block_Owner message {mb};
       int const length = ACE_Utils::truncate_cast<int> (mb->length ());
 
       if (length > 0)
@@ -246,8 +251,6 @@ Consumer::svc ()
                          mb->rd_ptr (),
                          std::strlen (mb->rd_ptr ()));
         }
-
-      mb->release ();
 
       if (length == 0)
       {
@@ -275,10 +278,10 @@ Filter::put (ACE_Message_Block *mb,
     }
   else
     {
-      char buf[BUFSIZ];
+      char buf[BUFSIZ + 1] {};
 
       // Stash a copy of the buffer away.
-      ACE_OS::strncpy (buf, mb->rd_ptr (), std::size (buf));
+      ACE_OS::strsncpy (buf, mb->rd_ptr (), std::size (buf));
 
       // Increase the size of the buffer large enough that it will be
       // reallocated (in order to test the reallocation mechanisms).
@@ -287,11 +290,7 @@ Filter::put (ACE_Message_Block *mb,
       mb->length (mb->size ());
 
       // Prepend the line count in front of the buffer.
-      ACE_OS::sprintf (mb->rd_ptr (),
-                       ACE_SIZE_T_FORMAT_SPECIFIER
-                       ": %s",
-                       this->count_++,
-                       buf);
+      ACE_OS::sprintf (mb->rd_ptr (), ACE_SIZE_T_FORMAT_SPECIFIER_ASCII ": %s", this->count_++, buf);
       return this->put_next (mb, tv);
     }
 }
@@ -306,43 +305,60 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
   // This Stream controls hierachically-related active objects.
   MT_Stream stream;
 
-  MT_Module *pm {};
-  MT_Module *fm {};
+  // Each module owns its task with the default M_DELETE policy.
+  std::unique_ptr<Consumer> consumer_task = std::make_unique<Consumer> ();
+  std::unique_ptr<MT_Module> consumer_module;
   MT_Module *cm {};
 
-  ACE_NEW_RETURN (cm,
-                  MT_Module (ACE_TEXT ("Consumer"),
-                             new Consumer),
-                  -1);
-  ACE_NEW_RETURN (fm,
-                  MT_Module (ACE_TEXT ("Filter"),
-                             new Filter),
-                  -1);
-  ACE_NEW_RETURN (pm,
-                  MT_Module (ACE_TEXT ("Producer"),
-                             new Producer),
-                  -1);
+  ACE_NEW_RETURN (cm, MT_Module (ACE_TEXT ("Consumer"), consumer_task.get ()), -1);
+  consumer_task.release ();
+  consumer_module.reset (cm);
+
+  std::unique_ptr<Filter> filter_task = std::make_unique<Filter> ();
+  std::unique_ptr<MT_Module> filter_module;
+  MT_Module *fm {};
+  ACE_NEW_RETURN (fm, MT_Module (ACE_TEXT ("Filter"), filter_task.get ()), -1);
+  filter_task.release ();
+  filter_module.reset (fm);
+
+  std::unique_ptr<Producer> producer_task = std::make_unique<Producer> ();
+  std::unique_ptr<MT_Module> producer_module;
+  MT_Module *pm {};
+  ACE_NEW_RETURN (pm, MT_Module (ACE_TEXT ("Producer"), producer_task.get ()), -1);
+  producer_task.release ();
+  producer_module.reset (pm);
 
   // Create Consumer, Filter, and Producer Modules and push them onto
   // the Stream.  All processing is performed in the Stream.
 
-  if (stream.push (cm) == -1)
+  int const consumer_push_result = stream.push (consumer_module.get ());
+  // push() links the module before opening its task, even when it returns an error.
+  consumer_module.release ();
+  if (consumer_push_result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("push")),
                         1);
     }
-  else if (stream.push (fm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push")),
-                      1);
-  else if (stream.push (pm) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("push")),
-                      1);
+  int const filter_push_result = stream.push (filter_module.get ());
+  filter_module.release ();
+  if (filter_push_result == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push")),
+                        1);
+    }
+  int const producer_push_result = stream.push (producer_module.get ());
+  producer_module.release ();
+  if (producer_push_result == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("push")),
+                        1);
+    }
   // Barrier synchronization: wait for the threads to exit, then exit
   // ourselves.
   ACE_Thread_Manager::instance ()->wait ();

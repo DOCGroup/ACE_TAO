@@ -2,18 +2,13 @@
 #include "CB.h"
 #include "TimerDispatcher.h"
 
-CB::CB () : count_(0)
-{
-  ACE_TRACE ("CB::CB");
-}
-
 // Listing 1 code/ch20
 int CB::handle_timeout (ACE_Time_Value const &,
                         void const *arg)
 {
   ACE_TRACE ("CB::handle_timeout");
 
-  int const *val = static_cast<int const *> (arg);
+  long const *val = static_cast<long const *> (arg);
   ACE_ASSERT ((*val) == timerID_);
 
   ACE_UNUSED_ARG (val);
@@ -21,25 +16,23 @@ int CB::handle_timeout (ACE_Time_Value const &,
   if (count_ == 5)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Reseting interval for timer %d\n"),
+                  ACE_TEXT ("Resetting interval for timer %Ld\n"),
                   timerID_));
 
       // New interval is 10 ms.
-      ACE_Time_Value const interval (0L, 1000L);
-      int status = Timer::instance ()->reset_interval
-                                         (timerID_, interval);
-#if defined (ACE_NDEBUG)
-      ACE_UNUSED_ARG (status);
-#else
-      ACE_ASSERT (status != -1);
-#endif
+      ACE_Time_Value const interval (0, 10000);
+      if (Timer::instance ()->reset_interval (timerID_, interval) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot reset interval for timer %Ld\n"), timerID_), -1);
+        }
     }
 
   if (count_++ == 10)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %d\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Canceling %Ld\n"),
                   timerID_));
-      ACE_ASSERT ((Timer::instance ()->cancel (this)) != 0);
+      int const cancel_result = Timer::instance ()->cancel (this);
+      ACE_TEST_ASSERT (cancel_result != 0);
     }
 
   return 0;
@@ -54,7 +47,7 @@ CB::setID (long timerID)
 }
 
 long
-CB::getID ()
+CB::getID () const
 {
   ACE_TRACE ("CB::getID");
   return timerID_;

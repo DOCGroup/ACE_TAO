@@ -4,7 +4,6 @@
  *  @author Fred Kuhns and David L. Levine
  */
 #include "ace/OS_main.h"
-#include <cstring>
 #include "ace/Reactor.h"
 #include "ace/SOCK_Dgram.h"
 #include "ace/INET_Addr.h"
@@ -13,40 +12,37 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_ctype.h"
-#include "ace/OS_NS_arpa_inet.h"
-#include "ace/OS_NS_string.h"
-#include "ace/os_include/os_netdb.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
-// FUZZ: disable check_for_math_include
-#include <math.h>
+#include <array>
+#include <cmath>
+#include <cstring>
+#include <memory>
+#include <string>
+#include <vector>
 
 // Global variables (evil).
 static constexpr u_short DEFPORT = 5050;
 static constexpr int MAXPKTSZ = 65536;
 static constexpr int DEFPKTSZ = 64;
 static constexpr int DEFITERATIONS = 1000;
-static const int DEFINTERVAL = 1000; // 1000 usecs.
-static const int DEFWINDOWSZ = 10; // 10 microsecond.
-static char SendBuf[MAXPKTSZ];
-static char RxBuf[MAXPKTSZ];
-static ACE_TCHAR **cmd {};
-static ACE_TCHAR datafile[MAXHOSTNAMELEN];
+static constexpr int DEFINTERVAL = 1000; // 1000 usecs.
+static constexpr int DEFWINDOWSZ = 10; // 10 microsecond.
+static std::array<char, MAXPKTSZ> SendBuf {};
+static std::array<char, MAXPKTSZ> RxBuf {};
+static ACE_TCHAR *const *cmd {};
+static std::basic_string<ACE_TCHAR> datafile;
 
-static ACE_UINT32 nsamples = DEFITERATIONS;
-static int usdelay = DEFINTERVAL;
-static int bufsz = DEFPKTSZ;
-static int window = DEFWINDOWSZ;
-static int VERBOSE {};
-static int logfile {};
-static int server {};
-static int client {};
-static u_int use_reactor {};
-ACE_hrtime_t max_allow {};
-ACE_hrtime_t total_ltime;
-ACE_hrtime_t ltime;
+static int nsamples {DEFITERATIONS};
+static int usdelay {DEFINTERVAL};
+static int bufsz {DEFPKTSZ};
+static int window {DEFWINDOWSZ};
+static bool VERBOSE {};
+static bool logfile {};
+static bool server {};
+static bool client {};
+static bool use_reactor {};
+static ACE_hrtime_t max_allow {};
 
 static void
 usage ()
@@ -68,12 +64,6 @@ usage ()
               "  targethost\n",
               *cmd));
 }
-
-static ACE_hrtime_t *Samples;
-static u_int *Dist;
-static ACE_TCHAR sumfile[30];
-static ACE_TCHAR distfile[30];
-static ACE_TCHAR sampfile[30];
 
 class Client : public ACE_Event_Handler
 {
@@ -135,6 +125,7 @@ Client::Client (ACE_INET_Addr const &addr,
 
 Client::~Client ()
 {
+  this->endpoint_.close ();
 }
 
 ACE_HANDLE
@@ -146,23 +137,23 @@ Client::get_handle () const
 int
 Client::handle_input (ACE_HANDLE)
 {
-  char buf[BUFSIZ];
+  std::array<char, MAXPKTSZ> buf {};
   ACE_INET_Addr from_addr;
 
-  ssize_t const n = endpoint_.recv (buf, sizeof buf, from_addr);
+  ssize_t const n = endpoint_.recv (buf.data (), buf.size (), from_addr);
 
   if (n == -1)
     {
-      ACE_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "handle_input"));
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "handle_input"),
+                        -1);
     }
-  else
-    ACE_DEBUG ((LM_DEBUG,
-                "(%P|%t) buf of size %d = %*s\n",
-                n,
-                n,
-                buf));
+  ACE_DEBUG ((LM_DEBUG,
+              "(%P|%t) buf of size %b = %*s\n",
+              n,
+              static_cast<int> (n),
+              buf.data ()));
 
   return 0;
 }
@@ -191,54 +182,58 @@ Client::get_response (char *buf, size_t len)
 int
 Client::run ()
 {
-  int ndist = 0;
   int i {};
   int j {};
-  int n;
   int maxindx {};
   int minindx {};
-  char * const sbuf = SendBuf;
-  char * const rbuf = RxBuf;
+  char *const sbuf = SendBuf.data ();
+  char *const rbuf = RxBuf.data ();
 
   ACE_High_Res_Timer timer;
   ACE_hrtime_t sample {};
 
-  int d;
   double std_dev {};
   double std_err {};
   double sample_mean {};
 
-  int                tracking_last_over {};
+  bool tracking_last_over {};
   ACE_High_Res_Timer since_over;
   ACE_hrtime_t psum {};
   ACE_hrtime_t sum {};
   ACE_hrtime_t max {};
-  ACE_hrtime_t min = (ACE_hrtime_t) (u_int) -1;
-  FILE *sumfp = 0;
-  FILE *distfp = 0;
-  FILE *sampfp = 0;
-  pid_t *pid = (pid_t *) sbuf;
-  int *seq = (int *) (sbuf + sizeof (int));
+  ACE_hrtime_t min {};
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr sumfp {nullptr, ACE_OS::fclose};
+  File_Ptr distfp {nullptr, ACE_OS::fclose};
+  File_Ptr sampfp {nullptr, ACE_OS::fclose};
+  pid_t const pid = ACE_OS::getpid ();
+  int seq {};
 
   std::memset (sbuf, 0, bufsz);
   std::memset (rbuf, 0, bufsz);
 
-  *pid = ACE_OS::getpid ();
-  *seq = 0;
+  std::memcpy (sbuf, std::addressof (pid), sizeof pid);
+  std::memcpy (sbuf + sizeof pid, std::addressof (seq), sizeof seq);
 
   ACE_DEBUG ((LM_DEBUG,
               "PID = %d, Starting SEQ = %d\n",
-              *pid,
-              *seq));
+              pid,
+              seq));
 
   // Allocate memory to hold samples.
-  Samples = (ACE_hrtime_t *) ACE_OS::calloc (nsamples,
-                                             sizeof (ACE_hrtime_t));
+  std::vector<ACE_hrtime_t> samples (nsamples);
 
-  for (i = -1, *seq = 0, j = 0;
-       i < static_cast<ACE_INT32> (nsamples);
-       (*seq)++, i++, j++, timer.reset ())
+  for (i = -1, seq = 0, j = 0;
+       i < nsamples;
+       ++seq, ++i, ++j, timer.reset ())
     {
+      int n {};
+      std::memcpy (sbuf + sizeof pid, std::addressof (seq), sizeof seq);
+      if (i >= 0 && usdelay > 0)
+        {
+          ACE_Time_Value const delay {0, usdelay};
+          ACE_OS::sleep (delay);
+        }
       timer.start ();
       if (this->send (sbuf, bufsz) <= 0)
       {
@@ -273,8 +268,8 @@ Client::run ()
           ACE_DEBUG ((LM_DEBUG, "Sample # %i = "
                       "%u msec is over the limit (%u)!\n",
                       i,
-                      (ACE_UINT32) (sample / (ACE_UINT32) 1000000),
-                      (ACE_UINT32) (max_allow / (ACE_UINT32) 1000000)));
+                      static_cast<ACE_UINT32> (sample / 1000000),
+                      static_cast<ACE_UINT32> (max_allow / 1000000)));
 
           if (tracking_last_over)
             {
@@ -282,34 +277,39 @@ Client::run ()
               ACE_Time_Value over_time;
               since_over.elapsed_time (over_time);
               ACE_DEBUG ((LM_DEBUG,
-                          "\tTime since last over = %u msec!\n",
+                          "\tTime since last over = %Lu msec!\n",
                           over_time.msec ()));
               since_over.reset ();
             }
 
-          tracking_last_over = 1;
+          tracking_last_over = true;
           since_over.start ();
           --i;
           continue;
         }
 
-      Samples[i] = sample;
+      samples[i] = sample;
       sum += sample;
 
-      if (min == (ACE_hrtime_t) (u_int) -1)
-        {
-          min = sample;
-          minindx = i;
-        }
-      if (sample > max)
+      if (i == 0)
         {
           max = sample;
           maxindx = i;
-        }
-      if (sample < min)
-        {
           min = sample;
           minindx = i;
+        }
+      else
+        {
+          if (sample > max)
+            {
+              max = sample;
+              maxindx = i;
+            }
+          if (sample < min)
+            {
+              min = sample;
+              minindx = i;
+            }
         }
 
       if (VERBOSE)
@@ -320,58 +320,62 @@ Client::run ()
               ACE_DEBUG ((LM_DEBUG,
                           "(%i) Partial (running) mean %u usecs\n",
                           i + 1,
-                          (ACE_UINT32) (psum / (ACE_UINT32) (1000 * 500))));
+                          static_cast<ACE_UINT32> (psum / (1000 * 500))));
               j = 0;
               psum = 0;
             }
         }
     }
 
-  sample_mean = ((double) ACE_U64_TO_U32 (sum)) / static_cast<double> (nsamples);
+  sample_mean = static_cast<double> (sum) / static_cast<double> (nsamples);
 
   if (logfile)
     {
-      ACE_OS::sprintf (sumfile, ACE_TEXT("%s.sum"), datafile);
-      ACE_OS::sprintf (distfile, ACE_TEXT("%s.dist"), datafile);
-      ACE_OS::sprintf (sampfile, ACE_TEXT("%s.samp"), datafile);
+      std::basic_string<ACE_TCHAR> const sumfile = datafile + ACE_TEXT (".sum");
+      std::basic_string<ACE_TCHAR> const distfile = datafile + ACE_TEXT (".dist");
+      std::basic_string<ACE_TCHAR> const sampfile = datafile + ACE_TEXT (".samp");
 
-      distfp = ACE_OS::fopen(distfile, ACE_TEXT("w"));
+      distfp.reset (ACE_OS::fopen (distfile.c_str (), ACE_TEXT("w")));
 
-      if (distfp == 0)
+      if (!distfp)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Unable to open dist file!\n\n"));
-          logfile = 0;
+          logfile = false;
         }
-      if (logfile && (sampfp = ACE_OS::fopen (sampfile, ACE_TEXT("w"))) == 0)
+      if (logfile)
         {
-          ACE_OS::fclose (distfp);
-          ACE_DEBUG ((LM_DEBUG,
-                      "Unable to open sample file!\n\n"));
-          logfile = 0;
+          sampfp.reset (ACE_OS::fopen (sampfile.c_str (), ACE_TEXT("w")));
+          if (!sampfp)
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Unable to open sample file!\n\n"));
+              logfile = false;
+            }
         }
-      if (logfile && (sumfp = ACE_OS::fopen (sumfile, ACE_TEXT("w"))) == 0)
+      if (logfile)
         {
-          ACE_OS::fclose (distfp);
-          ACE_OS::fclose (sampfp);
-          ACE_DEBUG ((LM_DEBUG,
-                      "Unable to open sample file!\n\n"));
-          logfile = 0;
+          sumfp.reset (ACE_OS::fopen (sumfile.c_str (), ACE_TEXT("w")));
+          if (!sumfp)
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "Unable to open sample file!\n\n"));
+              logfile = false;
+            }
         }
     }
 
-  window = window * 1000; // convert to nsec.
-  ndist = (int)((max-min) / window) + 1;
-  Dist = (u_int *) ACE_OS::calloc (ndist,
-                                   sizeof (u_int));
+  ACE_hrtime_t const window_ns {static_cast<ACE_hrtime_t> (window) * 1000};
+  int const ndist {static_cast<int> ((max - min) / window_ns) + 1};
+  std::vector<u_int> dist (ndist);
 
-  for (i = 0; i < (ACE_INT32) nsamples; i++)
+  for (i = 0; i < nsamples; ++i)
     {
-      std_dev += ((double) ACE_U64_TO_U32 (Samples[i]) - sample_mean) *
-        ((double) ACE_U64_TO_U32 (Samples[i]) - sample_mean);
-      d = (int)((Samples[i] - min)/window);
+      double const difference {static_cast<double> (samples[i]) - sample_mean};
+      std_dev += difference * difference;
+      int const d = static_cast<int> ((samples[i] - min) / window_ns);
 
-      if (d < 0 || d > ndist)
+      if (d < 0 || d >= ndist)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "\nError indexing into dist array %d (%d)\n\n",
@@ -379,32 +383,32 @@ Client::run ()
                       ndist));
           ACE_OS::exit (1);
         }
-      Dist[d] += 1;
+      ++dist[d];
       if (logfile)
         {
-          ACE_OS::fprintf (sampfp,
+          ACE_OS::fprintf (sampfp.get (),
                            "%u\n",
-                           ACE_U64_TO_U32 (Samples[i]));
+                           ACE_U64_TO_U32 (samples[i]));
         }
     }
 
   if (logfile)
     {
       ACE_hrtime_t tmp;
-      tmp = min + (window / 2);
+      tmp = min + (window_ns / 2);
 
       for (i = 0; i < ndist; ++i)
         {
-          ACE_OS::fprintf (distfp,
+          ACE_OS::fprintf (distfp.get (),
                            "%u %d\n",
-                           (ACE_UINT32) (tmp / (ACE_UINT32) 1000),
-                           Dist[i]);
-          tmp += window;
+                           static_cast<ACE_UINT32> (tmp / 1000),
+                           dist[i]);
+          tmp += window_ns;
         }
     }
 
-  std_dev = (double) sqrt (std_dev / (double) (nsamples - 1.0));
-  std_err = (double) std_dev / sqrt (static_cast<double> (nsamples));
+  std_dev = std::sqrt (std_dev / static_cast<double> (nsamples - 1));
+  std_err = std_dev / std::sqrt (static_cast<double> (nsamples));
 
   ACE_DEBUG ((LM_DEBUG,
               "\nResults for %i samples (usec):\n"
@@ -415,25 +419,25 @@ Client::run ()
               "\tStandard Error = %f\n",
               nsamples,
               sample_mean / 1000.0,
-              (u_int) (max / (ACE_UINT32) 1000),
+              static_cast<u_int> (max / 1000),
               maxindx,
-              (u_int) (min / (ACE_UINT32) 1000),
+              static_cast<u_int> (min / 1000),
               minindx,
               std_dev / 1000.0,
               std_err / 1000.0));
 
   if (logfile)
     {
-      ACE_OS::fprintf (sumfp,
+      ACE_OS::fprintf (sumfp.get (),
                        "Command executed:\n");
-      for (; *cmd; cmd++)
-        ACE_OS::fprintf (sumfp,
-                         "%s ",
-                         ACE_TEXT_ALWAYS_CHAR (*cmd));
-      ACE_OS::fprintf (sumfp,
+      for (ACE_TCHAR *const *arg = cmd; *arg; ++arg)
+        {
+          ACE_OS::fprintf (sumfp.get (), "%s ", ACE_TEXT_ALWAYS_CHAR (*arg));
+        }
+      ACE_OS::fprintf (sumfp.get (),
                        "\n");
 
-      ACE_OS::fprintf (sumfp,
+      ACE_OS::fprintf (sumfp.get (),
                        "\nResults for %i samples (usec):"
                        "\tSample Mean = %f,\n"
                        "\tSample Max = %u, Max index = %d,\n"
@@ -442,9 +446,9 @@ Client::run ()
                        "\tStandard Error = %f\n",
                        nsamples,
                        sample_mean / 1000.0,
-                       (ACE_UINT32) (max / (ACE_UINT32) 1000),
+                       static_cast<ACE_UINT32> (max / 1000),
                        maxindx,
-                       (ACE_UINT32) (min / (ACE_UINT32) 1000),
+                       static_cast<ACE_UINT32> (min / 1000),
                        minindx,
                        std_dev / 1000.0,
                        std_err / 1000.0);
@@ -481,7 +485,7 @@ public:
   Server () = delete;
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
-  Server (ACE_INET_Addr const &addr);
+  explicit Server (ACE_INET_Addr const &addr);
   ~Server () override;
 
   // Overrides ACE_Event_Handler methods.
@@ -512,6 +516,7 @@ Server::Server (ACE_INET_Addr const &addr)
 
 Server::~Server ()
 {
+  this->endpoint_.close ();
 }
 
 ACE_HANDLE
@@ -523,20 +528,21 @@ Server::get_handle () const
 int
 Server::handle_input (ACE_HANDLE)
 {
-  char buf[BUFSIZ];
+  std::array<char, MAXPKTSZ> buf {};
   ACE_INET_Addr from_addr;
 
-  ssize_t const n = endpoint_.recv (buf, sizeof buf, from_addr);
+  ssize_t const n = endpoint_.recv (buf.data (), buf.size (), from_addr);
 
   if (n == -1)
     {
-      ACE_DEBUG ((LM_ERROR,
-                  "%p\n",
-                  "handle_input: recv"));
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "handle_input: recv"),
+                        -1);
     }
 
   // Send the message back as the response.
-  if (endpoint_.send (buf, n, from_addr) == n)
+  if (endpoint_.send (buf.data (), n, from_addr) == n)
     {
       if (n == 1 && buf[0] == 'S')
         {
@@ -582,7 +588,8 @@ Server::handle_close (ACE_HANDLE,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int c, dstport = DEFPORT;
+  int c {};
+  int dstport {DEFPORT};
   int so_bufsz {};
 
   cmd = argv;
@@ -608,19 +615,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           break;
         case 'f':
-          ACE_OS::strcpy (datafile, getopt.opt_arg ());
-          logfile = 1;
+          datafile = getopt.opt_arg ();
+          logfile = true;
           break;
         case 'v':
-          VERBOSE = 1;
+          VERBOSE = true;
           break;
         case 'b':
           bufsz = ACE_OS::atoi (getopt.opt_arg ());
 
-          if (bufsz <= 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "\nBuffer size must be greater than 0!\n\n"),
-                              1);
+          if (bufsz <= 0 || bufsz > MAXPKTSZ)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "\nBuffer size must be between 1 and %d!\n\n",
+                                 MAXPKTSZ),
+                                1);
+            }
           break;
         case 'n':
           nsamples = ACE_OS::atoi (getopt.opt_arg ());
@@ -632,7 +642,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           break;
         case 'a':
-          use_reactor = 1;
+          use_reactor = true;
           break;
         case 's':
           so_bufsz = ACE_OS::atoi (getopt.opt_arg ());
@@ -647,7 +657,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         case 'I':
           usdelay = ACE_OS::atoi (getopt.opt_arg ());
 
-          if (usdelay == 0)
+          if (usdelay <= 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%s: bad usdelay: %s\n",
@@ -666,12 +676,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           break;
         case 't':
-          server = 0;
-          client = 1;
+          server = false;
+          client = true;
           break;
         case 'r':
-          client = 0;
-          server = 1;
+          client = false;
+          server = true;
           break;
         default:
           usage ();
@@ -679,7 +689,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  if ((getopt.opt_ind () >= argc && client != 0) || argc == 1)
+  if ((getopt.opt_ind () >= argc && client) || argc == 1)
     {
       usage ();
       return 1;
@@ -689,7 +699,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (server)
     {
-      Server server (addr);
+      Server server_instance (addr);
 
       if (use_reactor)
         {
@@ -698,55 +708,52 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           // Handle input in the current thread.
-          while (server.handle_input (0) != 1)
+          int result {};
+          while ((result = server_instance.handle_input (0)) == 0)
             {
-              continue;
             }
+          if (result == -1)
+          {
+            return 1;
+          }
         }
     }
   else
     {
-      if ((u_int) bufsz < sizeof (ACE_hrtime_t))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "\nbufsz must be >= %d\n",
-                           sizeof (ACE_hrtime_t)),
-                          1);
+      if (static_cast<size_t> (bufsz) < sizeof (pid_t) + sizeof (int))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "\nbufsz must be >= %B\n",
+                             sizeof (pid_t) + sizeof (int)),
+                            1);
+        }
       ACE_INET_Addr remote_addr;
 
-      if (ACE_OS::ace_isdigit(argv[getopt.opt_ind ()][0]))
+      if (remote_addr.set (dstport, argv[getopt.opt_ind ()]) == -1)
         {
-          if (remote_addr.set (dstport,
-                               (ACE_UINT32) ACE_OS::inet_addr
-                                 (ACE_TEXT_ALWAYS_CHAR(argv[getopt.opt_ind ()]))) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "invalid IP address: %s\n",
-                               argv[getopt.opt_ind ()]),
-                              1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "invalid IP address: %s\n",
+                             argv[getopt.opt_ind ()]),
+                            1);
         }
-      else
-        {
-          if (remote_addr.set (dstport, argv[getopt.opt_ind ()]) == -1)
-            {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "invalid IP address: %s\n",
-                                 argv[getopt.opt_ind ()]),
-                                1);
-            }
-        }
-      getopt.opt_ind ()++;
+      ++getopt.opt_ind ();
 
-      Client client (addr, remote_addr);
+      Client client_instance (addr, remote_addr);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\nSending %d byte packets to %s:%d "
+                  "\nSending %d byte packets to %C:%d "
                   "with so_bufsz = %d\n\n",
                   bufsz,
                   addr.get_host_name (),
                   dstport,
                   so_bufsz));
 
-      client.run ();
-      client.shutdown ();
+      int const run_status = client_instance.run ();
+      int const shutdown_status = client_instance.shutdown ();
+      if (run_status == -1 || shutdown_status == -1)
+      {
+        return 1;
+      }
     }
 
   return 0;

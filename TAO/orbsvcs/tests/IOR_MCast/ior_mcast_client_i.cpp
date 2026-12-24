@@ -1,6 +1,4 @@
 #include "ior_mcast_client_i.h"
-#include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
 
 int
 ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
@@ -31,7 +29,7 @@ ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
       // Invoke a request on the server
       CORBA::Boolean const ret_value = mcast_srvr->connect_server ();
 
-      if (ret_value != 0)
+      if (ret_value)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "The server has not been contacted. Error!!\n"),

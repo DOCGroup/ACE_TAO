@@ -2,12 +2,12 @@
 #define FOO_I_H
 
 #include "FooS.h"
-
+#include <atomic>
 
 class Foo_i
 {
   public:
-    Foo_i(unsigned num_clients);
+    explicit Foo_i (unsigned num_clients);
     virtual ~Foo_i () = default;
     Foo_i (Foo_i const &) = delete;
     Foo_i (Foo_i &&) = delete;
@@ -26,18 +26,15 @@ class Foo_i
 
     virtual void done ();
 
-
   private:
-    CORBA::Long value_;
-    unsigned num_clients_;
+    std::atomic<CORBA::Long> value_ {};
+    std::atomic<unsigned> num_clients_ {};
 
-    CORBA::ORB_var orb_;
-
-    unsigned count_op1_;
-    unsigned count_op2_;
-    unsigned count_op3_;
-    unsigned count_op4_;
-    unsigned count_op5_;
+    std::atomic<unsigned> count_op1_ {};
+    std::atomic<unsigned> count_op2_ {};
+    std::atomic<unsigned> count_op3_ {};
+    std::atomic<unsigned> count_op4_ {};
+    std::atomic<unsigned> count_op5_ {};
 };
 
 #endif

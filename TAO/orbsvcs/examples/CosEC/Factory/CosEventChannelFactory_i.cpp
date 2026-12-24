@@ -1,14 +1,6 @@
 #include "CosEventChannelFactory_i.h"
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
 #include "tao/PortableServer/PortableServer.h"
-#include <memory>
-
-TAO_CosEventChannelFactory_i::TAO_CosEventChannelFactory_i ()
-  :poa_ (PortableServer::POA::_nil ()),
-   naming_ (CosNaming::NamingContext::_nil ())
-{
-}
-
 int
 TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
                                     char const *child_poa_name,
@@ -63,30 +55,26 @@ TAO_CosEventChannelFactory_i::create (char const *channel_id, CORBA::Boolean sto
 
       // let all those contained in FactoryEC use the default POA.
       // We only need the FactoryEC's to be unique!
-      PortableServer::POA_ptr defPOA = this->_default_POA ();
+      PortableServer::POA_ptr const default_poa = this->_default_POA ();
 
-      TAO_CEC_EventChannel_Attributes attr (defPOA, defPOA);
+      TAO_CEC_EventChannel_Attributes const attr (default_poa, default_poa);
 
       TAO_CEC_EventChannel *impl {};
-      ACE_NEW_THROW_EX (impl,
-                        TAO_CEC_EventChannel (attr, 0, 0),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (impl, TAO_CEC_EventChannel (attr, nullptr, false), CORBA::NO_MEMORY ());
 
-      std::unique_ptr <TAO_CEC_EventChannel> ec (impl);
+      // Use TAO's reference-counted servant ownership while activating the channel.
+      PortableServer::ServantBase_var const event_channel_owner (impl);
 
       impl->activate ();
 
-      this->poa_->activate_object_with_id (oid.in (),
-                                           ec.get ());
-
-      ec.release ();
+      this->poa_->activate_object_with_id (oid.in (), event_channel_owner.in ());
 
       CORBA::Object_var const obj = this->poa_->id_to_reference (oid.in ());
 
       if (store_in_naming_service &&
           !CORBA::is_nil (this->naming_.in ()))
         {
-          CosNaming::Name name (1);
+          CosNaming::Name name;
           name.length (1);
           name[0].id = CORBA::string_dup (channel_id);
 
@@ -154,7 +142,7 @@ TAO_CosEventChannelFactory_i::destroy
       if (unbind_from_naming_service &&
           !CORBA::is_nil (this->naming_.in ()))
         {
-          CosNaming::Name name (1);
+          CosNaming::Name name;
           name.length (1);
           name[0].id = CORBA::string_dup (channel_id);
 

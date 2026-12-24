@@ -45,6 +45,8 @@ static const char usage [] = "[-? |\n"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_errno.h"
 
+#include <atomic>
+
 #if defined (ACE_HAS_THREADS)
 
 #if !defined (ACE_DEBUG_CST)
@@ -52,11 +54,11 @@ static const char usage [] = "[-? |\n"
 #endif /* ACE_DEBUG_CST */
 
 static u_int const LOW_PRIORITY = ACE_THR_PRI_FIFO_DEF;
-static u_int HIGH_PRIORITY;
+static u_int HIGH_PRIORITY {};
 
 // Global test configuration parameters.
-static ACE_UINT32 counter = 1;
-static ACE_UINT32 num_iterations = 1000;
+static ACE_UINT32 counter {1};
+static ACE_UINT32 num_iterations {1000};
 static ACE_UINT32 new_lwp {};
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -68,6 +70,8 @@ static ACE_UINT32 new_lwp {};
 class Low_Priority_Null_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Low_Priority_Null_Task (Low_Priority_Null_Task const&) = delete;
+  Low_Priority_Null_Task& operator= (Low_Priority_Null_Task const&) = delete;
   Low_Priority_Null_Task (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task& operator= (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task ();
@@ -83,13 +87,9 @@ public:
 
   ACE_hthread_t thread_id () const { return thread_id_; }
 private:
-  ACE_hthread_t thread_id_;
+  ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Blocks until thread_id_ is assigned.
   ACE_Semaphore blocked_semaphore_;
-
-  // Force proper construction of independent instances.
-  Low_Priority_Null_Task (Low_Priority_Null_Task const &);
-  Low_Priority_Null_Task &operator= (Low_Priority_Null_Task const &);
 };
 
 inline
@@ -153,10 +153,12 @@ Low_Priority_Null_Task::done ()
 class Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Suspend_Resume_Test (Suspend_Resume_Test const&) = delete;
+  Suspend_Resume_Test& operator= (Suspend_Resume_Test const&) = delete;
   Suspend_Resume_Test () = delete;
   Suspend_Resume_Test (Suspend_Resume_Test&&) = delete;
   Suspend_Resume_Test& operator= (Suspend_Resume_Test&&) = delete;
-  Suspend_Resume_Test (ACE_UINT32 const iterations);
+  explicit Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Suspend_Resume_Test () override = default;
 
   int svc () override;
@@ -170,10 +172,6 @@ private:
   ACE_High_Res_Timer timer_;
 
   ACE_hrtime_t elapsed_time_ {};
-
-  // Force proper construction of independent instances.
-  Suspend_Resume_Test (Suspend_Resume_Test const &);
-  Suspend_Resume_Test &operator= (Suspend_Resume_Test const &);
 };
 
 Suspend_Resume_Test::Suspend_Resume_Test (ACE_UINT32 const iterations) :
@@ -254,6 +252,8 @@ Suspend_Resume_Test::svc ()
 class High_Priority_Simple_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  High_Priority_Simple_Task (High_Priority_Simple_Task const&) = delete;
+  High_Priority_Simple_Task& operator= (High_Priority_Simple_Task const&) = delete;
   High_Priority_Simple_Task (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task& operator= (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task ();
@@ -272,20 +272,14 @@ public:
 private:
   ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Block until thread_id_ is assigned.
-  int terminate_;
+  std::atomic<bool> terminate_ {};
   ACE_UINT32 iterations_ {};
-
-  // Force proper construction of independent instances.
-  High_Priority_Simple_Task (High_Priority_Simple_Task const &);
-  High_Priority_Simple_Task &operator= (High_Priority_Simple_Task const &);
 };
 
 inline
 High_Priority_Simple_Task::High_Priority_Simple_Task() :
   ACE_Task<ACE_MT_SYNCH> (ACE_Thread_Manager::instance ()),
-  initialized_ (0),  // Initialize to locked, then unlock when ready.
-  terminate_ (0),
-  iterations_ (0)
+  initialized_ (0)  // Initialize to locked, then unlock when ready.
 {
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "High_Priority_Simple_Task ctor\n"));
@@ -316,7 +310,7 @@ High_Priority_Simple_Task::svc ()
   ACE_DEBUG ((LM_DEBUG, "; thread ID is %u\n", thread_id_));
 #endif /* ACE_DEBUG_CST */
 
-  for (ACE_UINT32 i = 0; ! terminate_; ++i)
+  for (ACE_UINT32 i = 0; !terminate_.load (std::memory_order_relaxed); ++i)
     {
 #if ACE_DEBUG_CST > 0
       ACE_DEBUG ((LM_DEBUG, "High_Priority_Simple_Task::svc, suspend self ("
@@ -348,7 +342,7 @@ inline
 void
 High_Priority_Simple_Task::done ()
 {
-  terminate_ = 1;
+  terminate_.store (true, std::memory_order_relaxed);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -360,10 +354,12 @@ High_Priority_Simple_Task::done ()
 class Ping_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test const&) = delete;
+  Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test const&) = delete;
   Ping_Suspend_Resume_Test () = delete;
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test&&) = delete;
   Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test&&) = delete;
-  Ping_Suspend_Resume_Test (ACE_UINT32 const iterations);
+  explicit Ping_Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Ping_Suspend_Resume_Test () override = default;
 
   int svc () override;
@@ -377,10 +373,6 @@ private:
   ACE_High_Res_Timer timer_;
 
   ACE_hrtime_t elapsed_time_ {};
-
-  // Force proper construction of independent instances.
-  Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test const &);
-  Ping_Suspend_Resume_Test &operator= (Ping_Suspend_Resume_Test const &);
 };
 
 Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
@@ -395,8 +387,7 @@ Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
   ACE_DEBUG ((LM_DEBUG, "Ping_Suspend_Resume_Test ctor\n"));
 #endif /* ACE_DEBUG_CST */
 
-  if (this->activate (THR_BOUND | THR_DETACHED | THR_SCHED_FIFO | new_lwp,
-                  1, 0, LOW_PRIORITY))
+  if (this->activate (THR_BOUND | THR_DETACHED | THR_SCHED_FIFO | new_lwp, 1, 0, LOW_PRIORITY))
   {
     ACE_OS::perror (ACE_TEXT("activate"));
   }
@@ -417,7 +408,7 @@ Ping_Suspend_Resume_Test::svc ()
   high_.ready ();
 
 #if ACE_DEBUG_CST > 0
-  int priority, high_priority;
+  int priority {}, high_priority {};
   ACE_OS::thr_getprio (thread_id, priority);
   ACE_OS::thr_getprio (high_.thread_id (), high_priority);
   ACE_DEBUG ((LM_DEBUG, "Ping_Suspend_Resume_Test::svc (), priority is %d, "
@@ -427,9 +418,7 @@ Ping_Suspend_Resume_Test::svc ()
 
   timer_.start ();
 
-  ACE_UINT32 i;
-
-  for (i = 0; i < iterations_; ++i)
+  for (ACE_UINT32 i = 0; i < iterations_; ++i)
     {
 #if ACE_DEBUG_CST > 0
       if (i % (iterations_ >= 10  ?  iterations_ / 10  :  1) ==  0)
@@ -460,8 +449,10 @@ Ping_Suspend_Resume_Test::svc ()
 
   // Resume the thread until thr_continue fails, indicating that it has
   // finished.
-  for (i = 0; i < 10000  &&  ! ACE_OS::thr_continue (high_.thread_id ());
-       ++i) /* null */;
+  for (ACE_UINT32 i = 0; i < 10000  &&  ! ACE_OS::thr_continue (high_.thread_id ());
+       ++i)
+    {
+    }
 
   // Don't count the one iteration that was used to allow the high-priority
   // thread to terminate.
@@ -491,7 +482,9 @@ public:
   Yield_Test () = delete;
   Yield_Test (Yield_Test&&) = delete;
   Yield_Test& operator= (Yield_Test&&) = delete;
-  Yield_Test (ACE_UINT32 const iterations);
+  Yield_Test (Yield_Test const&) = delete;
+  Yield_Test& operator= (Yield_Test const&) = delete;
+  explicit Yield_Test (ACE_UINT32 const iterations);
   ~Yield_Test () override = default;
 
   int svc () override;
@@ -508,10 +501,6 @@ private:
 #endif /* ! VXWORKS */
   ACE_High_Res_Timer timer_;
   ACE_hrtime_t elapsed_time_ {};
-
-  // Force proper construction of independent instances.
-  Yield_Test (Yield_Test const &);
-  Yield_Test &operator= (Yield_Test const &);
 };
 
 Yield_Test::Yield_Test (ACE_UINT32 const iterations) :
@@ -519,8 +508,6 @@ Yield_Test::Yield_Test (ACE_UINT32 const iterations) :
   iterations_ (iterations),
 #if defined (VXWORKS)
   mutex_ (),
-  started_ (0),
-  stopped_ (0),
 #else  /* ! VXWORKS */
   timer_barrier_ (3),
 #endif /* ! VXWORKS */
@@ -630,13 +617,15 @@ Yield_Test::svc ()
 class Mutex_Acquire_Release_Test
 {
 public:
+  Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test const&) = delete;
+  Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test const&) = delete;
   Mutex_Acquire_Release_Test () = delete;
   Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test&&) = delete;
   Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test&&) = delete;
-  Mutex_Acquire_Release_Test (ACE_UINT32 const iterations);
-  virtual ~Mutex_Acquire_Release_Test () = default;
+  explicit Mutex_Acquire_Release_Test (ACE_UINT32 const iterations);
+  ~Mutex_Acquire_Release_Test () = default;
 
-  virtual int svc ();
+  int svc ();
 
   ACE_hrtime_t elapsed_time () const { return elapsed_time_; }
 private:
@@ -651,10 +640,6 @@ private:
   ACE_High_Res_Timer timer_;
 
   ACE_hrtime_t elapsed_time_ {};
-
-  // Force proper construction of independent instances.
-  Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test const &);
-  Mutex_Acquire_Release_Test &operator= (Mutex_Acquire_Release_Test const &);
 };
 
 Mutex_Acquire_Release_Test::Mutex_Acquire_Release_Test (
@@ -709,6 +694,8 @@ Mutex_Acquire_Release_Test::svc ()
 class High_Priority_Synchronized_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  High_Priority_Synchronized_Task (High_Priority_Synchronized_Task const&) = delete;
+  High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task const&) = delete;
   High_Priority_Synchronized_Task () = delete;
   High_Priority_Synchronized_Task (High_Priority_Synchronized_Task&&) = delete;
   High_Priority_Synchronized_Task& operator= (High_Priority_Synchronized_Task&&) = delete;
@@ -730,10 +717,10 @@ public:
   ACE_hthread_t thread_id () const { return thread_id_; }
   ACE_UINT32 iterations () const { return iterations_; }
 private:
-  ACE_hthread_t thread_id_;
+  ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Block until thread_id_ is assigned.
-  int terminate_;
-  ACE_UINT32 iterations_;
+  std::atomic<bool> terminate_ {};
+  ACE_UINT32 iterations_ {};
 
   /// Semaphore used to resume the task.
   ACE_Thread_Semaphore &sem_;
@@ -745,12 +732,7 @@ private:
   ACE_High_Res_Timer &timer_;
 
   /// Running total context switch time, nsec.
-  ACE_hrtime_t total_time_;
-
-  // Force proper construction of independent instances.
-  High_Priority_Synchronized_Task (High_Priority_Synchronized_Task const &);
-  High_Priority_Synchronized_Task &
-    operator= (High_Priority_Synchronized_Task const &);
+  ACE_hrtime_t total_time_ {};
 };
 
 High_Priority_Synchronized_Task::High_Priority_Synchronized_Task (
@@ -759,12 +741,7 @@ High_Priority_Synchronized_Task::High_Priority_Synchronized_Task (
     ACE_High_Res_Timer &timer) :
   ACE_Task<ACE_MT_SYNCH> (ACE_Thread_Manager::instance ()),
   initialized_ (0),  // Initialize to locked, then unlock when ready.
-  terminate_ (0),
-  iterations_ (0),
-  sem_ (sem),
-  mutex_ (mutex),
-  timer_ (timer),
-  total_time_ (0)
+  sem_ (sem), mutex_ (mutex), timer_ (timer)
 {
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "High_Priority_Synchronized_Task ctor\n"));
@@ -809,7 +786,7 @@ High_Priority_Synchronized_Task::svc ()
   ACE_DEBUG ((LM_DEBUG, "; thread ID is %u\n", thread_id_));
 #endif /* ACE_DEBUG_CST */
 
-  for (ACE_UINT32 i = 0; ! terminate_; ++i)
+  for (ACE_UINT32 i = 0; !terminate_.load (std::memory_order_relaxed); ++i)
     {
 #if ACE_DEBUG_CST > 0
       ACE_DEBUG ((LM_DEBUG,
@@ -861,7 +838,7 @@ inline
 void
 High_Priority_Synchronized_Task::done ()
 {
-  terminate_ = 1;
+  terminate_.store (true, std::memory_order_relaxed);
 }
 
 ACE_UINT32
@@ -880,10 +857,12 @@ High_Priority_Synchronized_Task:: average_context_switch_time () const
 class Synchronized_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test const&) = delete;
+  Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test const&) = delete;
   Synchronized_Suspend_Resume_Test () = delete;
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test&&) = delete;
   Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test&&) = delete;
-  Synchronized_Suspend_Resume_Test (ACE_UINT32 const iterations);
+  explicit Synchronized_Suspend_Resume_Test (ACE_UINT32 const iterations);
   ~Synchronized_Suspend_Resume_Test () override = default;
 
   int svc () override;
@@ -909,23 +888,12 @@ private:
   ACE_hrtime_t elapsed_time_ {};
 
   ACE_UINT32 mutex_acquire_release_time_ {};
-
-  // Force proper construction of independent instances.
-  Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test const &);
-  Synchronized_Suspend_Resume_Test &
-    operator= (Synchronized_Suspend_Resume_Test const &);
 };
 
 Synchronized_Suspend_Resume_Test::Synchronized_Suspend_Resume_Test (
   ACE_UINT32 const iterations)
 :
-  ACE_Task<ACE_MT_SYNCH> (),
-  iterations_ (iterations),
-  sem_ (0),
-  mutex_ (),
-  timer_ (),
-  high_ (sem_, mutex_, timer_),
-  mutex_acquire_release_time_ (0)
+  ACE_Task<ACE_MT_SYNCH> (), iterations_ (iterations), sem_ (0), mutex_ (), timer_ (), high_ (sem_, mutex_, timer_)
 {
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "Synchronized_Suspend_Resume_Test ctor\n"));
@@ -965,7 +933,7 @@ Synchronized_Suspend_Resume_Test::svc ()
   high_.ready ();
 
 #if ACE_DEBUG_CST > 0
-  int priority, high_priority;
+  int priority {}, high_priority {};
   ACE_OS::thr_getprio (thread_id, priority);
   ACE_OS::thr_getprio (high_.thread_id (), high_priority);
   ACE_DEBUG ((LM_DEBUG,
@@ -974,9 +942,7 @@ Synchronized_Suspend_Resume_Test::svc ()
               priority, high_priority));
 #endif /* ACE_DEBUG_CST */
 
-  ACE_UINT32 i;
-
-  for (i = 0; i < iterations_; ++i)
+  for (ACE_UINT32 i = 0; i < iterations_; ++i)
     {
 #if ACE_DEBUG_CST > 0
       if (i % (iterations_ >= 10  ?  iterations_ / 10  :  1) ==  0)
@@ -1025,8 +991,10 @@ Synchronized_Suspend_Resume_Test::svc ()
 
   // Resume the thread until thr_continue fails, indicating that it has
   // finished.
-  for (i = 0; i < 10000  &&  ! ACE_OS::thr_continue (high_.thread_id ());
-       ++i) /* null */;
+  for (ACE_UINT32 i = 0; i < 10000  &&  ! ACE_OS::thr_continue (high_.thread_id ());
+       ++i)
+    {
+    }
 
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "Synchronized_Suspend_Resume_Test::svc, finishing\n"));
@@ -1052,19 +1020,24 @@ u_int
 get_options (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("c:n?"));
-  int opt;
-  while ((opt = get_opt ()) != EOF) {
-    switch (opt) {
+  int opt {};
+  while ((opt = get_opt ()) != EOF)
+    {
+      switch (opt)
+        {
     case 'c':
-      if (ACE_OS::atoi (get_opt.opt_arg ()) >= 0)
-        {
-          counter = ACE_OS::atoi (get_opt.opt_arg ());
-        }
-      else
-        {
-          ACE_DEBUG ((LM_ERROR, "%n: count must be >= 0\n"));
-          return 1;
-        }
+      {
+        int const parsed_count = ACE_OS::atoi (get_opt.opt_arg ());
+        if (parsed_count >= 0)
+          {
+            counter = static_cast<ACE_UINT32> (parsed_count);
+          }
+        else
+          {
+            ACE_DEBUG ((LM_ERROR, "%n: count must be >= 0\n"));
+            return 1;
+          }
+      }
       break;
     case 'n':
       new_lwp = THR_NEW_LWP;
@@ -1073,25 +1046,30 @@ get_options (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_ERROR, "usage: %n %s\n", usage));
       ACE_OS::exit (1);
       break;
-    default:
-      ACE_DEBUG ((LM_ERROR, "%n: unknown arg, %c\n", opt));
-      ACE_DEBUG ((LM_ERROR, "usage: %n %s\n", usage));
-      return 1;
+        default:
+          ACE_DEBUG ((LM_ERROR, "%n: unknown arg, %c\n", opt));
+          ACE_DEBUG ((LM_ERROR, "usage: %n %s\n", usage));
+          return 1;
+        }
     }
-  }
 
   switch (argc - get_opt.opt_ind ()) {
   case 0:
     // use default number of iterations
     break;
   case 1:
-    if (ACE_OS::atoi (argv [get_opt.opt_ind ()]) > 0)
-      num_iterations = ACE_OS::atoi (argv [get_opt.opt_ind ()]);
+    {
+      int const parsed_iterations = ACE_OS::atoi (argv[get_opt.opt_ind ()]);
+      if (parsed_iterations > 0)
+        {
+          num_iterations = static_cast<ACE_UINT32> (parsed_iterations);
+        }
     else
       {
         ACE_DEBUG ((LM_ERROR, "%n: iterations must be > 0\n"));
         return 1;
       }
+    }
     break;
   default:
     ACE_DEBUG ((LM_ERROR, "%n: too many arguments\n"));
@@ -1157,7 +1135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   // the test threads.  That might help avoid problems when waiting on
   // those threads, below.  It also seems to help the times
   // significantly on LynxOS.
-  ACE_hthread_t self;
+  ACE_hthread_t self {};
   ACE_OS::thr_self (self);
   ACE_OS::thr_setprio (ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
                                                         HIGH_PRIORITY));
@@ -1176,8 +1154,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     suspend_resume_supported = true;
   }
 
- while (forever  ||  counter-- > 0)
+  while (forever || counter > 0)
     {
+      if (!forever)
+      {
+        --counter;
+      }
       if (suspend_resume_supported)
         {
           // Run suspend/resume test first . . .

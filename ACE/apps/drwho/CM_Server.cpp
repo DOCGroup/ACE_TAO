@@ -3,7 +3,6 @@
 #include "CM_Server.h"
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_arpa_inet.h"
 #include <memory>
@@ -17,12 +16,11 @@ CM_Server::open (short port_number)
 
   this->sokfd_ = ACE_OS::socket (PF_INET, SOCK_DGRAM, 0);
 
-  if (this->sokfd_ < 0)
+  if (this->sokfd_ == ACE_INVALID_HANDLE)
   {
     return -1;
   }
 
-  ACE_OS::memset (&this->sin_, 0, sizeof this->sin_);
   this->sin_.sin_family = AF_INET;
   this->sin_.sin_port = htons (port_number);
   this->sin_.sin_addr.s_addr = INADDR_ANY;
@@ -52,7 +50,7 @@ CM_Server::receive (int)
 {
   int sin_len = sizeof this->sin_;
 
-  if (Options::get_opt (Options::DEBUGGING) != 0)
+  if (Options::get_opt (Options::DEBUGGING))
   {
     ACE_DEBUG ((LM_DEBUG, "waiting for client to send...\n"));
   }
@@ -68,7 +66,7 @@ CM_Server::receive (int)
     return -1;
   }
 
-  if (Options::get_opt (Options::DEBUGGING) != 0)
+  if (Options::get_opt (Options::DEBUGGING))
     {
       ACE_DEBUG ((LM_DEBUG,
                   "receiving from client host %s\n",
@@ -86,7 +84,7 @@ CM_Server::receive (int)
 int
 CM_Server::send ()
 {
-  int  packet_length = 0;
+  int  packet_length {};
 
   if (this->mux (this->send_packet_,
                  packet_length) < 0)
@@ -94,7 +92,7 @@ CM_Server::send ()
     return -1;
   }
 
-  if (Options::get_opt (Options::DEBUGGING) != 0)
+  if (Options::get_opt (Options::DEBUGGING))
     {
       ACE_DEBUG ((LM_DEBUG,
                   "sending to client host %s\n",
@@ -122,5 +120,8 @@ CM_Server::~CM_Server ()
                   "CM_Server\n"));
     }
 
-  ACE_OS::closesocket (this->sokfd_);
+  if (this->sokfd_ != ACE_INVALID_HANDLE)
+  {
+    ACE_OS::closesocket (this->sokfd_);
+  }
 }

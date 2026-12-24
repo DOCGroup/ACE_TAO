@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  bool test_failed {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           CORBA::String_var sm_ior = orb->object_to_string (server.in ());
           if (Smart_Test_Proxy::fake_ior () != sm_ior.in ())
             {
-              status = 1;
+              test_failed = true;
               ACE_ERROR ((LM_ERROR,
                           "ERROR: The Smart Proxy IOR is:\n%C\n"
                           "but should have been: %C\n",
@@ -92,7 +92,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       catch (CORBA::MARSHAL const &ex)
         {
-          status = 1;
+          test_failed = true;
           ex._tao_print_exception ("Unexpected MARSHAL exception:");
         }
 
@@ -111,8 +111,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Client-side exception:");
-      status = 1;
+      test_failed = true;
     }
 
-  return status;
+  return test_failed;
 }

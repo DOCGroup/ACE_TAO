@@ -1,14 +1,11 @@
 #include "Hello.h"
-#include <memory>
 #include "Server_Task.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
-
-ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
-
-bool simulate_crashes = true;
-
-int nthreads = 1;
+#include <memory>
+  ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
+  bool simulate_crashes {true};
+  int nthreads {1};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -91,8 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), -1);

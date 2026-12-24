@@ -1,7 +1,6 @@
 #include "tao/PortableServer/PortableServer_WFunctions.h"
-#include <cstring>
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,7 +22,10 @@ namespace PortableServer
     CORBA::Octet * const buffer = PortableServer::ObjectId::allocbuf (buffer_size);
 
     // Copy contents
-    std::memcpy (buffer, string, buffer_size);
+    if (buffer_size != 0)
+      {
+        std::memcpy (buffer, string, buffer_size);
+      }
 
     // Create a new ID
     PortableServer::ObjectId *id {};
@@ -55,7 +57,10 @@ namespace PortableServer
     CORBA::WChar* string = CORBA::wstring_alloc (string_length);
 
     // Copy the data
-    std::memcpy (string, id.get_buffer (), id.length ());
+    if (id.length () != 0)
+      {
+        std::memcpy (string, id.get_buffer (), id.length ());
+      }
 
     // Null terminate the string
     string[string_length] = '\0';

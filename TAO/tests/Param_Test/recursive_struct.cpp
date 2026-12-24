@@ -13,16 +13,8 @@ CORBA::ULong const MAX_SEQ_LENGTH = 3;
 //               Test_Recursive_Struct
 
 Test_Recursive_Struct::Test_Recursive_Struct ()
-  : opname_ (CORBA::string_dup ("test_recursive_struct"))
+  : opname_ ("test_recursive_struct")
 {
-}
-
-Test_Recursive_Struct::~Test_Recursive_Struct ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -183,7 +175,7 @@ Test_Recursive_Struct::deep_init (Param_Test::Recursive_Struct &rs,
       rs.children.length (len);
 
       // We recurse for each element of the member sequence.
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           this->deep_init (rs.children[i],
                            gen,
@@ -217,7 +209,7 @@ Test_Recursive_Struct::deep_check (const Param_Test::Recursive_Struct &in_struct
 
   // At the bottom level, the length is 0 and we skip this part.
   // Otherwise recurse.
-  for (CORBA::ULong i = 0; i < in_struct.children.length (); ++i)
+  for (CORBA::ULong i {}; i < in_struct.children.length (); ++i)
     {
       if (!this->deep_check (in_struct.children[i],
                              test_struct.children[i]))

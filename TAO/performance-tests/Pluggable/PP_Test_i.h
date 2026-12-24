@@ -20,7 +20,7 @@
 class PP_Test_i : public POA_Pluggable_Test
 {
 public:
-  PP_Test_i (CORBA::ORB_ptr orb);
+  explicit PP_Test_i (CORBA::ORB_ptr orb);
   ~PP_Test_i () = default;
   PP_Test_i (PP_Test_i const &) = delete;
   PP_Test_i (PP_Test_i &&) = delete;
@@ -51,8 +51,8 @@ protected:
 class Pluggable_Test_Factory_i: public POA_Pluggable_Test_Factory
 {
 public:
-  Pluggable_Test_Factory_i (CORBA::ORB_ptr orb);
-  ~Pluggable_Test_Factory_i ();
+  explicit Pluggable_Test_Factory_i (CORBA::ORB_ptr orb);
+  ~Pluggable_Test_Factory_i () = default;
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i const &) = delete;
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i &&) = delete;
   Pluggable_Test_Factory_i &operator= (Pluggable_Test_Factory_i const &) = delete;

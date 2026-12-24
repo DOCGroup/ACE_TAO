@@ -127,31 +127,33 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::insert (ACE_TCHAR const *prev_name,
   for (ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *prev_mod = this->stream_head_;
        prev_mod != nullptr;
        prev_mod = prev_mod->next ())
-    if (ACE_OS::strcmp (prev_mod->name (), prev_name) == 0)
-      {
-        ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *next_mod = prev_mod->next ();
+    {
+      if (ACE_OS::strcmp (prev_mod->name (), prev_name) == 0)
+        {
+          ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *next_mod = prev_mod->next ();
 
-        // We can't insert a module below <stream_tail_>.
-        if (next_mod == nullptr)
-          {
-            return -1;
-          }
+          // We can't insert a module below <stream_tail_>.
+          if (next_mod == nullptr)
+            {
+              return -1;
+            }
 
-        mod->link (next_mod);
-        prev_mod->link (mod);
+          mod->link (next_mod);
+          prev_mod->link (mod);
 
-        if (mod->reader ()->open (mod->arg ()) == -1)
-          {
-            return -1;
-          }
+          if (mod->reader ()->open (mod->arg ()) == -1)
+            {
+              return -1;
+            }
 
-        if (mod->writer ()->open (mod->arg ()) == -1)
-          {
-            return -1;
-          }
+          if (mod->writer ()->open (mod->arg ()) == -1)
+            {
+              return -1;
+            }
 
-        return 0;
-      }
+          return 0;
+        }
+    }
 
   return -1;
 }
@@ -167,53 +169,55 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::replace (ACE_TCHAR const *replace_name,
   for (ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *rep_mod = this->stream_head_;
        rep_mod != nullptr;
        rep_mod = rep_mod->next ())
-    if (ACE_OS::strcmp (rep_mod->name (), replace_name) == 0)
-      {
-        ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *next_mod = rep_mod->next ();
+    {
+      if (ACE_OS::strcmp (rep_mod->name (), replace_name) == 0)
+        {
+          ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *next_mod = rep_mod->next ();
 
-        if (next_mod)
-          {
-            mod->link (next_mod);
-          }
-        else // In case the <next_mod> is <stream_tail_>.
-          {
-            mod->writer ()->next (nullptr);
-            mod->next (nullptr);
-            this->stream_tail_ = mod;
-          }
+          if (next_mod)
+            {
+              mod->link (next_mod);
+            }
+          else // In case the <next_mod> is <stream_tail_>.
+            {
+              mod->writer ()->next (nullptr);
+              mod->next (nullptr);
+              this->stream_tail_ = mod;
+            }
 
-        if (prev_mod)
-          {
-            prev_mod->link (mod);
-          }
-        else // In case the <rep_mod> is <stream_head_>.
-          {
-            mod->reader ()->next (nullptr);
-            this->stream_head_ = mod;
-          }
+          if (prev_mod)
+            {
+              prev_mod->link (mod);
+            }
+          else // In case the <rep_mod> is <stream_head_>.
+            {
+              mod->reader ()->next (nullptr);
+              this->stream_head_ = mod;
+            }
 
-        if (mod->reader ()->open (mod->arg ()) == -1)
-          {
-            return -1;
-          }
+          if (mod->reader ()->open (mod->arg ()) == -1)
+            {
+              return -1;
+            }
 
-        if (mod->writer ()->open (mod->arg ()) == -1)
-          {
-            return -1;
-          }
+          if (mod->writer ()->open (mod->arg ()) == -1)
+            {
+              return -1;
+            }
 
-        if (flags != ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::M_DELETE_NONE)
-          {
-            rep_mod->close (flags);
-            delete rep_mod;
-          }
+          if (flags != ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::M_DELETE_NONE)
+            {
+              rep_mod->close (flags);
+              delete rep_mod;
+            }
 
-        return 0;
-      }
-    else
-      {
-        prev_mod = rep_mod;
-      }
+          return 0;
+        }
+      else
+        {
+          prev_mod = rep_mod;
+        }
+    }
 
   return -1;
 }
@@ -317,10 +321,12 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::find (ACE_TCHAR const *name)
   for (ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *mod = this->stream_head_;
        mod != nullptr;
        mod = mod->next ())
-    if (ACE_OS::strcmp (mod->name (), name) == 0)
-      {
-        return mod;
-      }
+    {
+      if (ACE_OS::strcmp (mod->name (), name) == 0)
+        {
+          return mod;
+        }
+    }
 
   return nullptr;
 }
@@ -335,12 +341,11 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::push_module (ACE_Module<ACE_SYNCH_USE, T
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::push_module");
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *nt_reader = new_top->reader ();
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *nt_writer = new_top->writer ();
-  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *ct_reader = nullptr;
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *ct_writer {};
 
   if (current_top)
     {
-      ct_reader = current_top->reader ();
+      ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *ct_reader = current_top->reader ();
       ct_writer = current_top->writer ();
       ct_reader->next (nt_reader);
     }
@@ -379,10 +384,10 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open (void *a,
                                  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *tail)
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
-  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *h1 = nullptr, *h2 = nullptr;
-  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *t1 = nullptr, *t2 = nullptr;
+  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *h1 {}, *h2 {};
+  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *t1 {}, *t2 {};
 
   if (head == nullptr)
     {
@@ -449,7 +454,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::close (int flags)
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::close");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->stream_head_ != nullptr
       && this->stream_tail_ != nullptr)
@@ -457,15 +462,17 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::close (int flags)
       // Don't bother checking return value here.
       this->unlink_i ();
 
-      int result = 0;
+      int result {};
 
       // Remove and cleanup all the intermediate modules.
 
       while (this->stream_head_->next () != this->stream_tail_)
-        if (this->pop (flags) == -1)
-          {
-            result = -1;
-          }
+        {
+          if (this->pop (flags) == -1)
+            {
+              result = -1;
+            }
+        }
 
       // Clean up the head and tail of the stream.
       if (this->stream_head_->close (flags) == -1)
@@ -542,7 +549,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::control (ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cm
     }
   else
     {
-      result = (reinterpret_cast<ACE_IO_Cntl_Msg *> (cb->rd_ptr ()))->rval ();
+      result = reinterpret_cast<ACE_IO_Cntl_Msg *> (cb->rd_ptr ())->rval ();
     }
 
   // This will also release db if it's reference count == 0.
@@ -601,7 +608,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::link (ACE_Stream<ACE_SYNCH_USE, TIME_POL
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::link");
 
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   return this->link_i (us);
 }
@@ -662,7 +669,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::unlink ()
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::unlink");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
   return this->unlink_i ();
 }
 
@@ -670,13 +677,10 @@ template <ACE_SYNCH_DECL, class TIME_POLICY>
 ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream (void * a,
                                        ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *head,
                                        ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *tail)
-  : stream_head_ (0),
-    stream_tail_ (0),
-    linked_us_ (0),
 #if defined (ACE_HAS_THREADS)
-    final_close_ (lock_, cond_attr_)
+  : final_close_ (lock_, cond_attr_)
 #else
-    final_close_ (lock_)
+  : final_close_ (lock_)
 #endif
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream");

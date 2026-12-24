@@ -3,11 +3,12 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Default_Constants.h"
 #include "ace/os_include/os_fcntl.h"
 #include "ace/os_include/os_string.h"
+
+#include <cstring>
 
 #if defined (ACE_USES_ASM_SYMBOL_IN_DLSYM)
 #  include "ace/OS_Memory.h"
@@ -27,9 +28,7 @@ ACE_OS::dlclose (ACE_SHLIB_HANDLE handle)
 
 # if !defined (ACE_HAS_AUTOMATIC_INIT_FINI)
   // SunOS4 does not automatically call _fini()!
-  void *ptr;
-
-  ACE_OSCALL (::dlsym (handle, ACE_TEXT ("_fini")), void *, ptr);
+  void *const ptr = ::dlsym (handle, "_fini");
 
   if (ptr != nullptr)
     {
@@ -50,16 +49,15 @@ ACE_OS::dlerror ()
 {
   ACE_OS_TRACE ("ACE_OS::dlerror");
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
-  char const *err {};
-  ACE_OSCALL (::dlerror (), char const *, err);
+  char const *const err = ::dlerror ();
   if (err == nullptr)
     {
       return nullptr;
     }
 #   if defined (ACE_USES_WCHAR)
-  size_t const BufLen = 256;
+  constexpr size_t BufLen = 256;
   static wchar_t buf[BufLen];
-  ACE_OS::strncpy (buf, ACE_TEXT_CHAR_TO_TCHAR (err), BufLen);
+  ACE_OS::strsncpy (buf, ACE_TEXT_CHAR_TO_TCHAR (err), BufLen);
   return buf;
 #   else
   return const_cast <char *> (err);
@@ -84,16 +82,14 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
   ACE_OS_TRACE ("ACE_OS::dlopen");
 
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
-  void *handle;
-  ACE_OSCALL (::dlopen (ACE_TEXT_ALWAYS_CHAR (fname), mode), void *, handle);
+  void *const handle = ::dlopen (ACE_TEXT_ALWAYS_CHAR (fname), mode);
 #   if !defined (ACE_HAS_AUTOMATIC_INIT_FINI)
   if (handle != nullptr)
     {
-      void *ptr;
       // Some systems (e.g., SunOS4) do not automatically call _init(), so
       // we'll have to call it manually.
 
-      ACE_OSCALL (::dlsym (handle, ACE_TEXT ("_init")), void *, ptr);
+      void *const ptr = ::dlsym (handle, "_init");
 
       if (ptr != nullptr && (*((int (*)(void)) ptr)) () == -1) // Call _init hook explicitly.
         {
@@ -110,31 +106,22 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
   ACE_WIN32CALL_RETURN (ACE_TEXT_LoadLibrary (fname), ACE_SHLIB_HANDLE, nullptr);
 # elif defined (ACE_VXWORKS) && !defined (__RTP__)
   ACE_UNUSED_ARG (mode);
-  MODULE* handle {};
-  // Open readonly
-  ACE_HANDLE filehandle = ACE_OS::open (fname,
-                                        O_RDONLY,
-                                        ACE_DEFAULT_FILE_PERMS);
-
-  if (filehandle != ACE_INVALID_HANDLE)
+  ACE_HANDLE const filehandle = ACE_OS::open (fname, O_RDONLY, ACE_DEFAULT_FILE_PERMS);
+  if (filehandle == ACE_INVALID_HANDLE)
     {
-      ACE_OS::last_error (0);
-      ACE_OSCALL ( ::loadModule (filehandle, LOAD_GLOBAL_SYMBOLS|LOAD_COMMON_MATCH_ALL ), MODULE *, handle);
-      int loaderror = ACE_OS::last_error();
-      ACE_OS::close (filehandle);
-
-      if ( (loaderror != 0) && (handle != nullptr) )
-        {
-          // ouch something went wrong most likely unresolved externals
-          if (handle)
-            ::unldByModuleId (handle, 0);
-          handle = nullptr;
-        }
+      return nullptr;
     }
-  else
+
+  ACE_OS::last_error (0);
+  MODULE *const handle = ::loadModule (filehandle, LOAD_GLOBAL_SYMBOLS | LOAD_COMMON_MATCH_ALL);
+  int const loaderror = ACE_OS::last_error ();
+  ACE_OS::close (filehandle);
+
+  if (loaderror != 0 && handle != nullptr)
     {
-      // couldn't open file
-      handle = nullptr;
+      // A partially loaded module can have unresolved externals.
+      ::unldByModuleId (handle, 0);
+      return nullptr;
     }
   return handle;
 # else
@@ -169,13 +156,12 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
 
 #   if defined (ACE_USES_ASM_SYMBOL_IN_DLSYM)
-  int const l = std::strlen (symbolname) + 2;
+  size_t const length = std::strlen (symbolname) + 2;
   char *asm_symbolname {};
-  ACE_NEW_RETURN (asm_symbolname, char[l], nullptr);
-  ACE_OS::strcpy (asm_symbolname, "_") ;
-  ACE_OS::strcpy (asm_symbolname + 1, symbolname) ;
-  void *ace_result;
-  ACE_OSCALL (::dlsym (handle, asm_symbolname), void *, ace_result);
+  ACE_NEW_RETURN (asm_symbolname, char[length], nullptr);
+  std::strcpy (asm_symbolname, "_");
+  std::strcpy (asm_symbolname + 1, symbolname);
+  void *const ace_result = ::dlsym (handle, asm_symbolname);
   delete [] asm_symbolname;
   return ace_result;
 #   else
@@ -191,19 +177,15 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 #if (ACE_VXWORKS < 0x690)
   SYM_TYPE symtype;
   char *value {};
-  STATUS status;
-  ACE_OSCALL (::symFindByName(sysSymTbl, symbolname, &value, &symtype), int, status);
+  STATUS const status = ::symFindByName (sysSymTbl, symbolname, &value, &symtype);
 
-  return status == OK ? reinterpret_cast <void*>(value) : nullptr;
+  return status == OK ? value : nullptr;
 #else
-  STATUS status;
-
-  SYMBOL_DESC symbolDesc;     /* symFind() descriptor */
-  ACE_OS::memset (&symbolDesc, 0, sizeof (SYMBOL_DESC));
+  SYMBOL_DESC symbolDesc {};
   symbolDesc.mask = SYM_FIND_BY_NAME;
   symbolDesc.name = symbolname;
 
-  ACE_OSCALL (::symFind(sysSymTbl, &symbolDesc), int, status);
+  STATUS const status = ::symFind (sysSymTbl, &symbolDesc);
 
   return status == OK ? reinterpret_cast<void *> (symbolDesc.value) : nullptr;
 #endif /* (ACE_VXWORKS < 0x690) */

@@ -2,16 +2,14 @@
 #include "ace/Get_Opt.h"
 #include "tao/ORB.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -33,7 +31,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ServerImpl : public POA_MasterClient::Server
 {
 public:
-  ServerImpl (CORBA::ORB_ptr orb) : orb_ (CORBA::ORB::_duplicate (orb)) {}
+  explicit ServerImpl (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
+  {
+  }
   ServerImpl (ServerImpl const &) = delete;
   ServerImpl (ServerImpl &&) = delete;
   ServerImpl &operator= (ServerImpl const &) = delete;
@@ -46,7 +47,7 @@ public:
     this->orb_->shutdown (false);
   }
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 int
@@ -55,7 +56,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-      if (parse_args (argc, argv) != 0)
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
@@ -68,6 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       ServerImpl (orb.in ()),
                       1);
+      // ServantBase_var takes ownership of this pointer.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);

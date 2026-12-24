@@ -1,21 +1,23 @@
 #include "Receiver.h"
-#include <memory>
 #include "Server_Task.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdio.h"
+#include <memory>
+#include <string>
 
 struct Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("test.ior")};
 };
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -36,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
       CORBA::ORB_var const orb =
@@ -60,11 +62,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      Receiver *receiver_impl;
-      ACE_NEW_RETURN (receiver_impl,
-                      Receiver (orb.in ()),
-                      1);
-      PortableServer::ServantBase_var const receiver_owner_transfer(receiver_impl);
+      std::unique_ptr<Receiver> servant = std::make_unique<Receiver> (orb.in ());
+      Receiver *const receiver_impl = servant.get ();
+      // ServantBase_var takes ownership of the servant reference.
+      PortableServer::ServantBase_var const receiver_owner_transfer (servant.release ());
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (receiver_impl);
 
@@ -76,10 +77,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // If the ior_output_file exists, output the ior to it
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s",
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
@@ -88,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Server_Task server_task (orb.in (),
                                ACE_Thread_Manager::instance ());
 
-      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating server task\n"));
         }

@@ -12,6 +12,7 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
+#include <array>
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
@@ -27,6 +28,12 @@ private:
   ACE_SOCK_Stream logging_peer_;
 
 public:
+  Logging_Client () = default;
+  Logging_Client (Logging_Client const &) = delete;
+  Logging_Client (Logging_Client &&) = delete;
+  Logging_Client &operator= (Logging_Client const &) = delete;
+  Logging_Client &operator= (Logging_Client &&) = delete;
+
   ACE_SOCK_Stream &peer () { return logging_peer_; }
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -58,14 +65,14 @@ public:
     // Store the size of the payload that follows
     header << ACE_CDR::ULong (length);
     // Use an iovec to send both buffer and payload simultaneously.
-    iovec iov[2];
+    std::array<iovec, 2> iov {};
     iov[0].iov_base = header.begin ()->rd_ptr ();
     iov[0].iov_len  = 8;
     iov[1].iov_base = payload.begin ()->rd_ptr ();
     iov[1].iov_len  = length;
 
     // Send header and payload efficiently using "gather-write".
-    return logging_peer_.sendv_n (iov, 2);
+    return logging_peer_.sendv_n (iov.data (), static_cast<int> (iov.size ()));
   }
 
   ~Logging_Client () { logging_peer_.close (); }
@@ -74,25 +81,24 @@ public:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   u_short const logger_port = argc > 1 ? ACE_OS::atoi (argv[1]) : 0;
-  const char *logger_host =
-    argc > 2 ? argv[2] : ACE_DEFAULT_SERVER_HOST;
+  std::string const logger_host = ACE_TEXT_ALWAYS_CHAR (argc > 2 ? argv[2] : ACE_DEFAULT_SERVER_HOST);
   int result {};
 
   ACE_INET_Addr server_addr;
 
   if (logger_port != 0)
   {
-    result = server_addr.set (logger_port, logger_host);
+    result = server_addr.set (logger_port, logger_host.c_str ());
   }
   else
   {
-    result = server_addr.set ("ace_logger", logger_host);
+    result = server_addr.set ("ace_logger", logger_host.c_str ());
   }
   if (result == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "lookup %s, %p\n",
-                       logger_port == 0 ? "ace_logger" : argv[1],
-                       logger_host), 1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("lookup %s, %p\n"),
+                       logger_port == 0 ? ACE_TEXT ("ace_logger") : argv[1],
+                       ACE_TEXT_CHAR_TO_TCHAR (logger_host.c_str ())), 1);
   }
 
   ACE_SOCK_Connector connector;
@@ -100,24 +106,24 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (connector.connect (logging_client.peer (), server_addr) < 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "connect()"), 1);
+    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", ACE_TEXT ("connect()")), 1);
   }
 
 #if defined (ACE_WIN32) && defined (ACE_USES_OLD_IOSTREAMS)
   for (;;) {
-    char user_input[ACE_Log_Record::MAXLOGMSGLEN];
-    if (!gets (user_input))
+    std::array<char, ACE_Log_Record::MAXLOGMSGLEN> user_input {};
+    if (!cin.getline (user_input.data (), static_cast<int> (user_input.size ())))
       {
         break;
       }
 
     ACE_Time_Value const now (ACE_OS::gettimeofday ());
     ACE_Log_Record log_record (LM_INFO, now, ACE_OS::getpid ());
-    log_record.msg_data (user_input);
+    log_record.msg_data (ACE_TEXT_CHAR_TO_TCHAR (user_input.data ()));
     if (logging_client.send (log_record) == -1)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n", "logging_client.send()"), 1);
+                           "%p\n", ACE_TEXT ("logging_client.send()")), 1);
       }
   }
 #else
@@ -135,11 +141,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_Time_Value const now (ACE_OS::gettimeofday ());
     ACE_Log_Record log_record (LM_INFO, now, ACE_OS::getpid ());
-    log_record.msg_data (user_input.c_str ());
+    log_record.msg_data (ACE_TEXT_CHAR_TO_TCHAR (user_input.c_str ()));
     if (logging_client.send (log_record) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n", "logging_client.send()"), 1);
+                         "%p\n", ACE_TEXT ("logging_client.send()")), 1);
     }
   }
 #endif

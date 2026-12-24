@@ -28,25 +28,11 @@ public:
   /// Registers an RT_Info.
   static int register_rt_info (ACE_DynScheduler &scheduler,
                                RtecScheduler::RT_Info &info);
-  // Registers an RT_Info.
-
-
-#if 0 /* not currently used */
-  static void setup_conjunction (RtecScheduler::RT_Info &info,
-                                 const char *entry_point);
-  // Sets up a conjunction.
-
-  static void setup_disjunction (RtecScheduler::RT_Info &info,
-                                 const char *entry_point);
-  // Sets up a disjunction.
-
-#endif /* not currently used */
 
   /// Creates a schedule and writes its timeline.
   static int run_schedule (ACE_Scheduler_Strategy &strategy,
                            char const *output_filename,
                            char const *heading);
-  // Creates the schedule, runs timelines.
 };
 
 void
@@ -94,72 +80,13 @@ DynSched_Test::register_rt_info (ACE_DynScheduler &scheduler,
   return result;
 }
 
-#if 0 /* not currently used */
-
-// Sets up a conjunction.
-
-void
-DynSched_Test::setup_conjunction (RtecScheduler::RT_Info &info,
-                                  const char *entry_point)
-{
-  // copy the passed entry point string into the RT_Info
-  info.entry_point = CORBA::string_dup (entry_point);
-
-  // initialize other values
-  info.handle = 0;
-  info.worst_case_execution_time = ORBSVCS_Time::zero ();
-  info.typical_execution_time = ORBSVCS_Time::zero ();
-  info.cached_execution_time = ORBSVCS_Time::zero ();
-  info.period = 0;
-  info.criticality = RtecScheduler::VERY_LOW_CRITICALITY;
-  info.importance = RtecScheduler::VERY_LOW_IMPORTANCE;
-  info.quantum = ORBSVCS_Time::zero ();
-  info.threads = 0;
-  info.priority = 0;
-  info.preemption_subpriority = 0;
-  info.preemption_priority = 0;
-  info.info_type = RtecScheduler::CONJUNCTION;
-  info.volatile_token = 0;
-}
-
-
-// Sets up a disjunction.
-
-void
-DynSched_Test::setup_disjunction (RtecScheduler::RT_Info &info,
-                                  const char *entry_point)
-{
-  // copy the passed entry point string into the RT_Info
-  info.entry_point = CORBA::string_dup (entry_point);
-
-  // initialize other values
-  info.handle = 0;
-  info.worst_case_execution_time = ORBSVCS_Time::zero ();
-  info.typical_execution_time = ORBSVCS_Time::zero ();
-  info.cached_execution_time = ORBSVCS_Time::zero ();
-  info.period = 0;
-  info.criticality = RtecScheduler::VERY_LOW_CRITICALITY;
-  info.importance = RtecScheduler::VERY_LOW_IMPORTANCE;
-  info.quantum = ORBSVCS_Time::zero ();
-  info.threads = 0;
-  info.priority = 0;
-  info.preemption_subpriority = 0;
-  info.preemption_priority = 0;
-  info.info_type = RtecScheduler::DISJUNCTION;
-  info.volatile_token = 0;
-}
-#endif /* not currently used */
-
-
-// Creates the schedule, runs timelines.
-
 int
 DynSched_Test::run_schedule (ACE_Scheduler_Strategy &strategy,
                              char const *output_filename,
                              char const *heading)
 {
-  RtecScheduler::RT_Info low_1, low_5, low_10, low_20;
-  RtecScheduler::RT_Info high_1, high_5, high_10, high_20;
+  RtecScheduler::RT_Info low_1 {}, low_5 {}, low_10 {}, low_20 {};
+  RtecScheduler::RT_Info high_1 {}, high_5 {}, high_10 {}, high_20 {};
 
   ACE_Strategy_Scheduler scheduler (strategy);
 

@@ -8,6 +8,11 @@
 class ACE_Svc_Export Sema_Test : public Benchmark_Performance
 {
 public:
+  Sema_Test () = default;
+  Sema_Test (Sema_Test const &) = delete;
+  Sema_Test (Sema_Test &&) = delete;
+  Sema_Test &operator= (Sema_Test const &) = delete;
+  Sema_Test &operator= (Sema_Test &&) = delete;
   int svc () override;
 
 private:

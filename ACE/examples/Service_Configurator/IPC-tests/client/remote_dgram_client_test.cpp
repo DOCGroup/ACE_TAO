@@ -12,13 +12,13 @@
 static ACE_TCHAR const * program_name {};
 
 // Port number to use.
-static u_short port_number = ACE_DEFAULT_SERVER_PORT;
+static u_short port_number { ACE_DEFAULT_SERVER_PORT };
 
 // Name of remote host.
-static ACE_TCHAR const *host_name = ACE_DEFAULT_SERVER_HOST;
+static ACE_TCHAR const *host_name { ACE_DEFAULT_SERVER_HOST };
 
 // Name of file to send.
-static ACE_TCHAR const *file_name = ACE_TEXT("./remote_data");
+static ACE_TCHAR const *file_name { ACE_TEXT ("./remote_data") };
 
 static void print_usage_and_die ()
 {
@@ -36,7 +36,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("f:h:p:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
+    {
+      switch (c)
       {
         case 'f':
           file_name = get_opt.opt_arg ();
@@ -51,6 +52,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           print_usage_and_die ();
           break;
       }
+    }
 }
 
 int

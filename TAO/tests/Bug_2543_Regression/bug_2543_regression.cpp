@@ -1,6 +1,6 @@
 #include "TestC.h"
-#include <cstring>
 #include "tao/CodecFactory/CodecFactory.h"
+#include <cstring>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -8,16 +8,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      orb->register_value_factory (
+      CORBA::ValueFactory_var const base_factory (new Base_init);
+      CORBA::ValueFactory_var const previous_base_factory = orb->register_value_factory (
         Base::_tao_obv_static_repository_id (),
-        new Base_init);
-      orb->register_value_factory (
+        base_factory.in ());
+      CORBA::ValueFactory_var const value_factory (new Value_init);
+      CORBA::ValueFactory_var const previous_value_factory = orb->register_value_factory (
         Value::_tao_obv_static_repository_id (),
-        new Value_init);
+        value_factory.in ());
 
-       CORBA::Object_var const object = orb->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const object = orb->resolve_initial_references ("CodecFactory");
 
-       IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (object.in ());
+      IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (object.in ());
       IOP::Encoding const encoding {IOP::ENCODING_CDR_ENCAPS, 1, 2};
 
       IOP::Codec_var const codec = codec_factory->create_codec (encoding);

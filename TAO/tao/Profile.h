@@ -18,6 +18,7 @@
 #include "tao/Refcounted_ObjectKey.h"
 #include "tao/Service_Callbacks.h"
 #include <atomic>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Lock;
@@ -353,7 +354,7 @@ protected:
   CORBA::Short addressing_mode_ {};
 
   /// Our tagged profile
-  IOP::TaggedProfile *tagged_profile_;
+  std::unique_ptr<IOP::TaggedProfile> tagged_profile_;
 
   /// Object_key associated with this profile.
   TAO::Refcounted_ObjectKey *ref_object_key_ {};
@@ -370,7 +371,7 @@ private:
   TAO_MProfile *forward_to_ {};
 
   /// Number of outstanding references to this object.
-  std::atomic<uint32_t> refcount_;
+  std::atomic<uint32_t> refcount_ {1};
 
   /// A lock that protects creation of the tagged profile
   TAO_SYNCH_MUTEX tagged_profile_lock_;
@@ -411,7 +412,6 @@ public:
   TAO_Unknown_Profile (CORBA::ULong tag,
                        TAO_ORB_Core *orb_core);
 
-  // = The TAO_Profile methods look above
   void parse_string (char const *string) override;
   char object_key_delimiter () const override;
   char *to_string () const override;
@@ -434,8 +434,8 @@ protected:
 private:
   void create_profile_body (TAO_OutputCDR &encap) const override;
 
-  void parse_string_i (const char *string) override;
-private:
+  void parse_string_i (char const *string) override;
+
   TAO_opaque body_;
 };
 

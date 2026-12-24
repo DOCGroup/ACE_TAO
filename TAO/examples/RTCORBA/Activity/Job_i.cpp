@@ -5,13 +5,13 @@
 #include "Activity.h"
 
 ACE_CString const &
-Job_i::name ()
+Job_i::name () const
 {
   return job_name_;
 }
 
 ACE_CString const &
-Job_i::poa ()
+Job_i::poa () const
 {
   return POA_name_;
 }
@@ -38,14 +38,15 @@ Job_i::work (CORBA::ULong work)
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "test_i::method: %hd units of work\n",
+                  "test_i::method: %u units of work\n",
                   work));
     }
 
-  for (; work != 0; work--)
-    ACE::is_prime (prime_number,
-                   2,
-                   prime_number / 2);
+  while (work != 0)
+    {
+      ACE::is_prime (prime_number, 2, prime_number / 2);
+      --work;
+    }
 }
 
 void

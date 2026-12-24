@@ -39,7 +39,7 @@ public:
    * variable name or a default value.  Before being useful it must
    * open()'d.
    */
-  ACE_Env_Value ();
+  ACE_Env_Value () = default;
 
   /// Constructor that calls open().
   ACE_Env_Value (ACE_TCHAR const *varname, T const &vardefault);

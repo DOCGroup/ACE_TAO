@@ -2,15 +2,7 @@
 #include "AppShutdown.h"
 #include "CustomExceptionC.h"
 
-
-Foo_C_i::Foo_C_i()
-{
-  for (unsigned i = 0; i < 10; i++)
-    {
-      this->count_[i] = 0;
-    }
-}
-
+Foo_C_i::Foo_C_i() = default;
 
 Foo_C_i::~Foo_C_i() = default;
 
@@ -93,7 +85,7 @@ Foo_C_i::cust_op5()
 void
 Foo_C_i::gather_stats(Foo_C_Statistics& stats)
 {
-  for (unsigned i = 0; i < 10; ++i)
+  for (unsigned i {}; i < 10; ++i)
     {
       stats.actual (i + 1, this->count_[i]);
       stats.actual_in_values (i + 1, this->in_values_[i]);
@@ -103,7 +95,7 @@ Foo_C_i::gather_stats(Foo_C_Statistics& stats)
 void
 Foo_C_i::dump()
 {
-  static unsigned id = 0;
+  static unsigned id {};
 
   ++id;
 

@@ -1,11 +1,11 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {};
+  ACE_TString ior_output_file {};
 };
 
 int
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
+  Server_Options options;
   try
     {
       CORBA::ORB_var const orb =
@@ -63,17 +63,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      Simple_Server_i *server_impl;
+      Simple_Server_i server_impl (orb.in ());
 
-      ACE_NEW_RETURN (server_impl,
-                      Simple_Server_i (orb.in ()),
-                      1);
-
-
-      PortableServer::ServantBase_var server_owner_transfer(server_impl);
-
-
-      PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (server_impl));
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -84,15 +76,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
+      if (!options.ior_output_file.empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+            ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               options.ior_output_file),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                 options.ior_output_file.c_str ()),
+                                1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 

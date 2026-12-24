@@ -2,23 +2,17 @@
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
 
-POA_Holder::POA_Holder ()
-  : priority_model_ (RTCORBA::CLIENT_PROPAGATED),
-    server_priority_ (0)
-{
-}
-
 int
 POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR *current_arg {};
-
   POA_name_ = ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ()); // Read the name of the POA
   arg_shifter.consume_arg ();
 
   while (arg_shifter.is_anything_left ())
     {
-      if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-PriorityModel"))))
+      ACE_TCHAR const *current_arg {};
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-PriorityModel"));
+      if (current_arg != nullptr)
         {
           if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("CLIENT")) == 0)
             {
@@ -32,14 +26,16 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
 
           server_priority_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Lanes"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Lanes"));
+      if (current_arg != nullptr)
         {
           int lanecount = ACE_OS::atoi (current_arg);
           lanes_.length (lanecount);
           arg_shifter.consume_arg ();
 
-          int l_index = 0;
+          int l_index {};
           //parse lane values ...
           while (arg_shifter.is_anything_left ())
             {
@@ -60,7 +56,7 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
                   arg_shifter.consume_arg ();
 
                   //if (TAO_debug_level > 0)
-                  ACE_DEBUG ((LM_DEBUG, "lane parsed - %d, %d, %d\n",
+                  ACE_DEBUG ((LM_DEBUG, "lane parsed - %d, %u, %u\n",
                               lanes_[l_index].lane_priority,
                               lanes_[l_index].static_threads,
                               lanes_[l_index].dynamic_threads));
@@ -71,14 +67,16 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
                 break;
               }
             } /* while -- lane values */
+          continue;
         } /* if -Lanes */
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Bands"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Bands"));
+      if (current_arg != nullptr)
         {
           int bandcount = ACE_OS::atoi (current_arg);
           bands_.length (bandcount);
           arg_shifter.consume_arg ();
 
-          int b_index = 0;
+          int b_index {};
           //parse band values ...
           while (arg_shifter.is_anything_left ())
             {
@@ -104,11 +102,11 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
                 break;
               }
             } /* while -- Band values */
+
+          continue;
         } /* if -Bands */
-      else // something else is showing up ...
-        {
-          return 0;
-        }
+      // Something else is showing up.
+      return 0;
     }
   return 0;
 }
@@ -144,10 +142,10 @@ POA_Holder::activate (RTCORBA::RTORB_ptr rt_orb, PortableServer::POA_ptr parent_
   if (lanes_.length () != 0)
     {
       // Create a thread-pool.
-      CORBA::ULong stacksize = 0;
+      CORBA::ULong stacksize {};
       CORBA::Boolean allow_request_buffering = false;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
       CORBA::Boolean allow_borrowing = false;
       // CORBA::ULong static_threads = 1;
       // CORBA::ULong dynamic_threads = 0;

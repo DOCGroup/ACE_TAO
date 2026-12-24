@@ -7,13 +7,13 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "tao/PortableServer/ServantActivatorC.h"
+#include <cstring>
 
 class test_i : public POA_test
 {
 public:
+  test_i () = default;
   void method () override
   {
   }
@@ -22,12 +22,17 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i called\n"));
   }
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 };
 
 class test_i_with_reference_counting :
   public virtual POA_test
 {
 public:
+  test_i_with_reference_counting () = default;
   void method () override
   {
   }
@@ -36,11 +41,21 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i_with_reference_counting called\n"));
   }
+  test_i_with_reference_counting (test_i_with_reference_counting const &) = delete;
+  test_i_with_reference_counting (test_i_with_reference_counting &&) = delete;
+  test_i_with_reference_counting &operator= (test_i_with_reference_counting const &) = delete;
+  test_i_with_reference_counting &operator= (test_i_with_reference_counting &&) = delete;
 };
 
 class Servant_Activator : public PortableServer::ServantActivator
 {
 public:
+  Servant_Activator () = default;
+  Servant_Activator (Servant_Activator const &) = delete;
+  Servant_Activator (Servant_Activator &&) = delete;
+  Servant_Activator &operator= (Servant_Activator const &) = delete;
+  Servant_Activator &operator= (Servant_Activator &&) = delete;
+
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa) override;
 
@@ -63,10 +78,12 @@ Servant_Activator::incarnate (PortableServer::ObjectId const &id,
 
   if (std::strcmp (object_name.in (), "without reference counting") == 0)
     {
+      // The POA assumes ownership of the non-reference-counted servant.
       return new test_i;
     }
   else
     {
+      // The POA and etherealize callback manage this servant's reference count.
       return new test_i_with_reference_counting;
     }
 }

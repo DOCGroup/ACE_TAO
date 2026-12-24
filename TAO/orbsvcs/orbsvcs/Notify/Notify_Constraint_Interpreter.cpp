@@ -16,10 +16,9 @@ TAO_Notify_Constraint_Interpreter::build_tree (
 {
   if (ETCL_Interpreter::is_empty_string (constraints))
     {
-      // Root is deleted in the TAO_Interpreter's destructor.
-      ACE_NEW_THROW_EX (this->root_,
-                        ETCL_Literal_Constraint (true),
-                        CORBA::NO_MEMORY ());
+      ETCL_Constraint *root {};
+      ACE_NEW_THROW_EX (root, ETCL_Literal_Constraint (true), CORBA::NO_MEMORY ());
+      this->root_.reset (root);
     }
   else
     {
@@ -60,7 +59,7 @@ TAO_Notify_Constraint_Interpreter::build_tree (
     }
     et_exp += "(";
 
-    has_et_exp = has_et_exp || 1;
+    has_et_exp = true;
 
     if (! d)
     {
@@ -114,7 +113,7 @@ TAO_Notify_Constraint_Interpreter::build_tree (
 CORBA::Boolean
 TAO_Notify_Constraint_Interpreter::evaluate (TAO_Notify_Constraint_Visitor &evaluator)
 {
-  return evaluator.evaluate_constraint (this->root_);
+  return evaluator.evaluate_constraint (this->root_.get ());
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

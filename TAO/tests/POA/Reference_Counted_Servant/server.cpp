@@ -9,11 +9,10 @@
  *  @author Irfan Pyarali
  */
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
+#include <memory>
 
 // This is to remove "inherits via dominance" warnings from MSVC.
 // MSVC is being a little too paranoid.
@@ -25,7 +24,6 @@ class reference_counted_test_i :
   public virtual test_i
 {
 public:
-  /// Constructor - takes a POA and a value parameter
   reference_counted_test_i (CORBA::ORB_ptr orb,
                             PortableServer::POA_ptr poa);
   reference_counted_test_i (reference_counted_test_i const &) = delete;
@@ -71,27 +69,27 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_iors_to_file (char const *ior)
+write_iors_to_file (ACE_TCHAR const *filename, char const *ior)
 {
-  u_int result {};
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
 
-    if (!output_file)
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %s\n", ior_output_file), -1);
+  if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %s\n",
+                         filename),
+                        -1);
+    }
 
-    result = ACE_OS::fprintf (output_file.get (),
-                              "%s",
-                              ior);
-  }
+  int const result = ACE_OS::fprintf (output_file.get (), "%s", ior);
 
-  if (result != std::strlen (ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       ior,
-                       ior_output_file),
-                      -1);
+  if (result < 0 || static_cast<size_t> (result) != std::strlen (ior))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_OS::fprintf failed while writing %C to %s\n",
+                         ior,
+                         filename),
+                        -1);
+    }
 
   return 0;
 }
@@ -128,13 +126,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       reference_counted_test_i (orb.in (),
                                                 root_poa.in ()),
                       -1);
+      PortableServer::ServantBase_var servant_owner (servant);
 
       // Get Object Reference for the servant object.
       test_var test = servant->_this ();
 
-      // This means that the ownership of <servant> now belongs to
-      // the POA.
-      servant->_remove_ref ();
+      // The local servant reference is released when servant_owner goes
+      // out of scope; the POA keeps its own reference to the active servant.
 
       // Stringyfy all the object references and print them out.
       CORBA::String_var ior = orb->object_to_string (test.in ());
@@ -143,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "%C\n",
                   ior.in ()));
 
-      int const write_result = write_iors_to_file (ior.in ());
+      int const write_result = write_iors_to_file (ior_output_file, ior.in ());
       if (write_result != 0)
       {
         return write_result;

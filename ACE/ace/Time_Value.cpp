@@ -8,12 +8,11 @@
 #include "ace/Time_Value.inl"
 #endif /* __ACE_INLINE__ */
 
-#include "ace/Numeric_Limits.h"
-#include "ace/If_Then_Else.h"
+#include <limits>
+#include <type_traits>
 #include "ace/OS_NS_math.h"
 #include "ace/Time_Policy.h"
 #include <iomanip>
-#include <cstdlib>
 #include <cmath>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -28,9 +27,9 @@ ACE_Time_Value const ACE_Time_Value::zero;
 /// Its primary use is in time computations such as those used by the
 /// dynamic subpriority strategies in the ACE_Dynamic_Message_Queue class.
 /// @note This object requires static construction.
-ACE_Time_Value const ACE_Time_Value::max_time (
-  ACE_Numeric_Limits<time_t>::max (),
-  ACE_ONE_SECOND_IN_USECS - 1);
+ACE_Time_Value const ACE_Time_Value::max_time ((std::numeric_limits<time_t>::max) (), ACE_ONE_SECOND_IN_USECS - 1);
+
+ACE_Time_Value::ACE_Time_Value () = default;
 
 ACE_ALLOC_HOOK_DEFINE (ACE_Time_Value)
 
@@ -117,9 +116,9 @@ ACE_Time_Value::operator FILETIME () const
   // ACE_OS_TRACE ("ACE_Time_Value::operator FILETIME");
 
   ULARGE_INTEGER _100ns;
-  _100ns.QuadPart = ((static_cast<DWORDLONG> (this->tv_.tv_sec) * (10000 * 1000) +
-                     this->tv_.tv_usec * 10) +
-                     ACE_Time_Value::FILETIME_to_timval_skew);
+  _100ns.QuadPart = static_cast<DWORDLONG> (this->tv_.tv_sec) * (10000 * 1000) +
+                    this->tv_.tv_usec * 10 +
+                    ACE_Time_Value::FILETIME_to_timval_skew;
 
   file_time.dwLowDateTime = _100ns.LowPart;
   file_time.dwHighDateTime = _100ns.HighPart;
@@ -131,21 +130,21 @@ ACE_Time_Value::operator FILETIME () const
 ACE_Time_Value
 ACE_Time_Value::now () const
 {
-  ACE_System_Time_Policy systp;
+  ACE_System_Time_Policy const systp;
   return systp ();
 }
 
 ACE_Time_Value
 ACE_Time_Value::to_relative_time () const
 {
-  ACE_System_Time_Policy systp;
+  ACE_System_Time_Policy const systp;
   return (*this) - systp ();
 }
 
 ACE_Time_Value
 ACE_Time_Value::to_absolute_time () const
 {
-  ACE_System_Time_Policy systp;
+  ACE_System_Time_Policy const systp;
   return (*this) + systp ();
 }
 
@@ -169,19 +168,19 @@ ACE_Time_Value::normalize (bool saturate)
   if (this->tv_.tv_usec >= ACE_ONE_SECOND_IN_USECS ||
       this->tv_.tv_usec <= -ACE_ONE_SECOND_IN_USECS)
     {
-      time_t const sec = std::abs (this->tv_.tv_usec) / ACE_ONE_SECOND_IN_USECS * (this->tv_.tv_usec > 0 ? 1 : -1);
-      suseconds_t const usec = static_cast<suseconds_t> (this->tv_.tv_usec - sec * ACE_ONE_SECOND_IN_USECS);
+      time_t const sec = this->tv_.tv_usec / ACE_ONE_SECOND_IN_USECS;
+      suseconds_t const usec = this->tv_.tv_usec % ACE_ONE_SECOND_IN_USECS;
 
       if (saturate && this->tv_.tv_sec > 0 && sec > 0 &&
-          ACE_Numeric_Limits<time_t>::max() - this->tv_.tv_sec < sec)
+          (std::numeric_limits<time_t>::max) () - this->tv_.tv_sec < sec)
         {
-          this->tv_.tv_sec = ACE_Numeric_Limits<time_t>::max();
+          this->tv_.tv_sec = (std::numeric_limits<time_t>::max) ();
           this->tv_.tv_usec = ACE_ONE_SECOND_IN_USECS - 1;
         }
       else if (saturate && this->tv_.tv_sec < 0 && sec < 0 &&
-               ACE_Numeric_Limits<time_t>::min() - this->tv_.tv_sec > sec)
+               (std::numeric_limits<time_t>::min) () - this->tv_.tv_sec > sec)
         {
-          this->tv_.tv_sec = ACE_Numeric_Limits<time_t>::min();
+          this->tv_.tv_sec = (std::numeric_limits<time_t>::min) ();
           this->tv_.tv_usec = -ACE_ONE_SECOND_IN_USECS + 1;
         }
       else
@@ -209,6 +208,11 @@ ACE_Time_Value::normalize (bool saturate)
 ACE_Time_Value &
 ACE_Time_Value::operator *= (double d)
 {
+  if (d == 1.0)
+    {
+      return *this;
+    }
+
   // To work around the lack of precision of a long double to contain
   // a 64-bits time_t + 6 digits after the decimal point for the usec part,
   // we perform the multiplication of the 2 timeval parts separately.
@@ -223,24 +227,25 @@ ACE_Time_Value::operator *= (double d)
   // Since this is a costly operation, we try to detect as soon as
   // possible if we are having a saturation in order to abort the rest
   // of the computation.
-  using float_type = ACE::If_Then_Else<(sizeof(double) > sizeof(time_t)), double, long double>::result_type;
+  using float_type = std::conditional_t<(sizeof (double) > sizeof (time_t)), double, long double>;
 
   float_type sec_total = static_cast<float_type> (this->sec());
   sec_total *= d;
 
   // shall we saturate the result?
-  static float_type const max_int =
-    ACE_Numeric_Limits<time_t>::max() + 0.999999;
-  static float_type const min_int =
-    ACE_Numeric_Limits<time_t>::min() - 0.999999;
+  // The exclusive upper bound is exact even when float_type cannot
+  // distinguish the maximum time_t from the next integer.
+  static float_type const seconds_limit =
+    std::ldexp (float_type {1}, std::numeric_limits<time_t>::digits);
+  static float_type const min_int = (std::numeric_limits<time_t>::min) () - 0.999999;
 
-  if (sec_total > max_int)
+  if (sec_total >= seconds_limit)
     {
-      this->set(ACE_Numeric_Limits<time_t>::max(), ACE_ONE_SECOND_IN_USECS-1);
+      this->set((std::numeric_limits<time_t>::max) (), ACE_ONE_SECOND_IN_USECS-1);
     }
   else if (sec_total < min_int)
     {
-      this->set(ACE_Numeric_Limits<time_t>::min(), -ACE_ONE_SECOND_IN_USECS+1);
+      this->set((std::numeric_limits<time_t>::min) (), -ACE_ONE_SECOND_IN_USECS+1);
     }
   else
     {
@@ -271,30 +276,20 @@ ACE_Time_Value::operator *= (double d)
       sec_total += time_sec;
 
       // recheck for saturation
-      if (sec_total > max_int)
+      if (sec_total >= seconds_limit)
         {
-          this->set (ACE_Numeric_Limits<time_t>::max(), ACE_ONE_SECOND_IN_USECS - 1);
+          this->set ((std::numeric_limits<time_t>::max) (), ACE_ONE_SECOND_IN_USECS - 1);
         }
       else if (sec_total < min_int)
         {
-          this->set (ACE_Numeric_Limits<time_t>::min(), -ACE_ONE_SECOND_IN_USECS + 1);
+          this->set ((std::numeric_limits<time_t>::min) (), -ACE_ONE_SECOND_IN_USECS + 1);
         }
       else
         {
           time_sec = static_cast<time_t> (sec_total);
-          suseconds_t time_usec = static_cast<suseconds_t> (usec_total);
-
-          // round up the result to save the last usec
-          if (time_usec > 0 && (usec_total - time_usec) >= 0.5)
-            {
-              ++time_usec;
-            }
-          else if (time_usec < 0 && (usec_total - time_usec) <= -0.5)
-            {
-              --time_usec;
-            }
-
-          this->set (time_sec, time_usec);
+          this->tv_.tv_sec = time_sec;
+          this->tv_.tv_usec = static_cast<suseconds_t> (std::round (usec_total));
+          this->normalize (true);
         }
     }
   return *this;

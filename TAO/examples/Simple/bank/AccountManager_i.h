@@ -40,6 +40,10 @@ public:
   AccountManager_i () = default;
   ~AccountManager_i () override = default;
 
+  AccountManager_i (AccountManager_i const &) = delete;
+  AccountManager_i &operator= (AccountManager_i const &) = delete;
+  AccountManager_i (AccountManager_i &&) = delete;
+  AccountManager_i &operator= (AccountManager_i &&) = delete;
   /// Return the Account interface with the given name from the server.
   /// Put the initial balance specified in the new account.
   Bank::Account_ptr open (char const *name,
@@ -79,8 +83,6 @@ private:
    * return a previously bound entry.
    */
   MAP_MANAGER_TYPE hash_map_;
-
-  void operator= (const AccountManager_i &);
 };
 
 #endif /* ACCOUNTMANAGER_I_H */

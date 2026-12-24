@@ -1,7 +1,6 @@
 #include "ace/Message_Block.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/Filecache.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_sys_socket.h"
@@ -20,38 +19,11 @@
 JAWS_IO::JAWS_IO ()
   : handle_ (ACE_INVALID_HANDLE),
     handler_ (nullptr),
-    inet_addr_ (0),
     acceptor_ (nullptr)
 {
 }
 
 JAWS_IO::~JAWS_IO () = default;
-
-#if 0
-ACE_HANDLE
-JAWS_IO::handle ()
-{
-  return this->handle_;
-}
-
-void
-JAWS_IO::handle (ACE_HANDLE handle)
-{
-  this->handle_ = handle;
-}
-
-void
-JAWS_IO::handler (JAWS_IO_Handler *handler)
-{
-  this->handler_ = handler;
-}
-
-void
-JAWS_IO::acceptor (JAWS_IO_Acceptor *acceptor)
-{
-  this->acceptor_ = acceptor;
-}
-#endif /* 0 */
 
 JAWS_Synch_IO::JAWS_Synch_IO ()
 {
@@ -153,7 +125,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
                               char const *trailer,
                               unsigned int trailer_size)
 {
-  int result = 0;
+  int result {};
 
   if (handle != ACE_INVALID_HANDLE)
     {
@@ -210,7 +182,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
                               char const *trailer,
                               unsigned int trailer_size)
 {
-  int result = 0;
+  int result {};
 
   if (filename == nullptr)
     {
@@ -253,7 +225,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
       // Attempting to use writev
       // Is this faster?
       iovec iov[3];
-      int iovcnt = 0;
+  int iovcnt {};
       if (header_size > 0)
         {
           iov[iovcnt].iov_base = const_cast<char*> (header);
@@ -465,7 +437,7 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
 
   ACE_Asynch_Transmit_File::Header_And_Trailer *header_and_trailer {};
 
-  int result = 0;
+  int result {};
 
   if (handle != ACE_INVALID_HANDLE)
     {
@@ -510,7 +482,7 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
                                char const *trailer,
                                unsigned int trailer_size)
 {
-  int result = 0;
+  int result {};
 
   JAWS_TRACE ("JAWS_Asynch_IO::transmit_file");
 

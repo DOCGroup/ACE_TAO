@@ -30,10 +30,11 @@
 #include "ace/Auto_Event.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Log_Msg.h"
+#include <atomic>
 #include <memory>
 
 // Globals for this test
-bool stop_test = false;
+std::atomic<bool> stop_test {};
 ACE_Reactor reactor;
 
 class Simple_Handler : public ACE_Event_Handler
@@ -100,7 +101,7 @@ Simple_Handler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask)
 // Globals for this test
 Simple_Handler simple_handler;
 
-ACE_THR_FUNC_RETURN
+static ACE_THR_FUNC_RETURN
 worker (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));

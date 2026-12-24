@@ -17,6 +17,7 @@
 
 #include "ace/Containers.h"
 #include "ace/SString.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -64,7 +65,7 @@ public:
 
   struct ACE_Export Binding
   {
-    /// Empty (default) constructor
+    /// Create an invalid binding.
     Binding ();
 
     /// (Name version)
@@ -97,7 +98,7 @@ public:
     ACE_TString name_;
 
     /// .... and a type
-    Binding_Type type_;
+    Binding_Type type_ {INVALID};
   };
 
   /// A list of bindings
@@ -174,11 +175,15 @@ public:
     /// Max size of context name
     static constexpr int MAX_CONTEXT_NAME_SIZE = MAXPATHLEN + 1;
 
-    /// Empty constructor: keys will be NULL
+    /// Start with null registry keys.
     Naming_Context ();
+    Naming_Context (Naming_Context const &) = delete;
+    Naming_Context &operator= (Naming_Context const &) = delete;
+    Naming_Context (Naming_Context &&) = delete;
+    Naming_Context &operator= (Naming_Context &&) = delete;
 
     /// Constructor: key_ will be set to @a key
-    Naming_Context (HKEY const &key);
+    explicit Naming_Context (HKEY const &key);
 
     /// Destructor will call @c Naming_Context::close.
     ~Naming_Context ();
@@ -259,7 +264,7 @@ public:
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
-                          LPSECURITY_ATTRIBUTES security_attributes = 0);
+                          LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Insert @c naming_context with @a name relative to @c this context
     /// This will fail if @a name already exists
@@ -267,7 +272,7 @@ public:
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
-                          LPSECURITY_ATTRIBUTES security_attributes = 0);
+                          LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /**
      * Insert or update @c naming_context with @a name relative to @c this context
@@ -278,7 +283,7 @@ public:
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
-                      LPSECURITY_ATTRIBUTES security_attributes = 0);
+                      LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Insert or update @c naming_context with @a name relative to @c this context
     /// This will not fail if @a name already exists
@@ -286,7 +291,7 @@ public:
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
-                      LPSECURITY_ATTRIBUTES security_attributes = 0);
+                      LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Rename @c naming_context to @a name
     /// (Name version)
@@ -381,17 +386,11 @@ public:
     void name (ACE_TString const &name);
 
   private:
-    /// Disallow copy constructors
-    Naming_Context (const Naming_Context &rhs);
-
-    /// Disallow assignment
-    const Naming_Context &operator= (const Naming_Context &rhs);
-
     /// Key for self
-    HKEY key_;
+    HKEY key_ {};
 
     /// Key for parent
-    HKEY parent_key_;
+    HKEY parent_key_ {};
 
     /// Name of self
     ACE_TString name_;
@@ -411,6 +410,10 @@ public:
     friend class Naming_Context;
 
     Binding_Iterator ();
+    Binding_Iterator (Binding_Iterator const &) = delete;
+    Binding_Iterator &operator= (Binding_Iterator const &) = delete;
+    Binding_Iterator (Binding_Iterator &&) = delete;
+    Binding_Iterator &operator= (Binding_Iterator &&) = delete;
 
     /// Next entry
     int next_one (Binding &binding);
@@ -433,7 +436,7 @@ public:
     void naming_context (Naming_Context& naming_context);
 
     /// Reference to context
-    Naming_Context *naming_context_;
+    Naming_Context *naming_context_ {};
 
   public:
     // This should really be private
@@ -448,7 +451,6 @@ public:
       {
       public:
         Iteration_State ();
-
         virtual ~Iteration_State ();
 
         /// Set the iterator reference.
@@ -472,24 +474,21 @@ public:
     class ACE_Export Object_Iteration : public Iteration_State
       {
         /// Next @c how_many entries
-        int next_n (u_long how_many,
-                    Binding_List &list);
+        int next_n (u_long how_many, Binding_List &list) override;
       };
 
     class ACE_Export Context_Iteration : public Iteration_State
     {
     public:
       /// Next @a how_many entries
-      int next_n (u_long how_many,
-                  Binding_List &list);
+      int next_n (u_long how_many, Binding_List &list) override;
     };
 
     class ACE_Export Iteration_Complete : public Iteration_State
     {
     public:
       /// Next @a how_many entries
-      int next_n (u_long how_many,
-                  Binding_List &list);
+      int next_n (u_long how_many, Binding_List &list) override;
     };
 
     /// Friend states
@@ -503,8 +502,8 @@ public:
     Context_Iteration context_iteration_;
     Iteration_Complete iteration_complete_;
 
-    /// Pointer to current state
-    Iteration_State *current_enumeration_;
+    /// Current state within this iterator.
+    Iteration_State *current_enumeration_ {std::addressof (this->iteration_complete_)};
 
     /// Set current_enumeration
     void current_enumeration (Iteration_State& current_enumeration);
@@ -538,7 +537,7 @@ public:
 
 private:
   /// Check if @a machine_name is the local host
-  static int is_local_host (ACE_TCHAR const *machine_name);
+  static bool is_local_host (ACE_TCHAR const *machine_name);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

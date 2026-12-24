@@ -7,22 +7,16 @@
 #include "tao/Timeprobe.h"
 #include "tao/debug.h"
 
-#include "ace/Get_Opt.h"
-#include <memory>
-#include "ace/Sched_Params.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_unistd.h"
 
-Test_Supplier::Test_Supplier (ECT_Driver *driver)
-  :  driver_ (driver),
-     supplier_ (this),
-     burst_count_ (0),
-     burst_size_ (0),
-     event_size_ (0),
-     burst_pause_ (0),
-     type_start_ (ACE_ES_EVENT_UNDEFINED),
-     type_count_ (1)
+#include <memory>
+
+Test_Supplier::Test_Supplier ()
+  : supplier_ (this),
+    type_start_ (ACE_ES_EVENT_UNDEFINED),
+    type_count_ (1)
 {
 }
 
@@ -155,7 +149,7 @@ Test_Supplier::svc ()
 
       // Now copy over each byte.
       char* base = mb.data_block ()->base ();
-      for(CORBA::ULong i {}; i < static_cast<CORBA::ULong> (this->event_size_); i++)
+      for (CORBA::ULong i {}; i < static_cast<CORBA::ULong> (this->event_size_); ++i)
         {
           event[0].data.payload[i] = base[i];
         }
@@ -222,7 +216,7 @@ Test_Supplier::disconnect_push_supplier ()
 {
 }
 
-int Test_Supplier::supplier_id () const
+RtecEventComm::EventSourceID Test_Supplier::supplier_id () const
 {
   return this->supplier_id_;
 }

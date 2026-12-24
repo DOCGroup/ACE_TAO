@@ -21,7 +21,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 void
 ACE_Logging_Strategy::priorities (ACE_TCHAR *priority_string, ACE_Log_Msg::MASK_TYPE mask)
 {
-  u_long priority_mask = 0;
+  u_long priority_mask {};
 
   // Choose priority mask to change.
 
@@ -394,7 +394,7 @@ ACE_Logging_Strategy::init (int argc, ACE_TCHAR *argv[])
       // Check if OSTREAM bit is set
       if (ACE_BIT_ENABLED (this->flags_, ACE_Log_Msg::OSTREAM))
         {
-          int delete_ostream = 0;
+          int delete_ostream {};
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)
           FILE *output_file = this->log_msg_->msg_ostream ();
           if (wipeout_logfile_)
@@ -480,7 +480,7 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
     {
       // Lock out any other logging.
-      ACE_GUARD_RETURN (ACE_Log_Msg, guard, *this->log_msg_, -1);
+      ACE_GUARD_RETURN_CONST (ACE_Log_Msg, guard, *this->log_msg_, -1);
 
       // Close the current ostream.
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)
@@ -549,10 +549,12 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
               // number) watch if we reached max_file_number_.
               int max_num;
               if (fixed_number_ && count_ > max_file_number_)
-                // count_ will always be bigger than max_file_number_,
-                // so do nothing so to always reorder files from
-                // max_file_number_.
-                max_num = max_file_number_;
+                {
+                  // count_ will always be bigger than max_file_number_,
+                  // so do nothing so to always reorder files from
+                  // max_file_number_.
+                  max_num = max_file_number_;
+                }
               else
               {
                 max_num = count_;

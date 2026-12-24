@@ -1,13 +1,14 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+#include "ace/SString.h"
 #include "tao/debug.h"
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
   int iterations {100};
-  int do_shutdown {1};
+  bool do_shutdown {true};
 };
 
 int
@@ -20,7 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.do_shutdown = 0;
+        options.do_shutdown = false;
         break;
 
       case 'k':
@@ -34,22 +35,18 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "-i <niterations> "
-                           "-x (disable shutdown) "
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior> -i <niterations> "
+                                     "-x (disable shutdown)\n"),
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -59,15 +56,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
       if (CORBA::is_nil (roundtrip.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Nil Test::Roundtrip reference <%s>\n",
-                             options.ior),
+                             ACE_TEXT ("Nil Test::Roundtrip reference <%s>\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -78,11 +75,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           if (TAO_debug_level > 0)
           {
-            ACE_DEBUG ((LM_DEBUG, "test return value: %Q\n", retval));
+            ACE_DEBUG ((LM_DEBUG, "test return value: %Q\n", static_cast<ACE_UINT64> (retval)));
           }
         }
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
-
 
       if (options.do_shutdown)
         {

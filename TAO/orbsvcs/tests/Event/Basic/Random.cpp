@@ -100,7 +100,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             {
               arg_shifter.consume_arg ();
 
-              this->verbose_ = 1;
+              this->verbose_ = true;
             }
           else
           {
@@ -235,11 +235,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 void
 RND_Driver::timer (RtecEventComm::Event const &e)
 {
-  int r = ACE_OS::rand ();
-  if (r < 0)
-    r = -r;
-
-  int n = r% 20;
+  int const n = ACE_OS::rand () % 20;
 
   switch (n)
     {
@@ -249,11 +245,11 @@ RND_Driver::timer (RtecEventComm::Event const &e)
         // ACE_DEBUG ((LM_DEBUG, "Pushing an event\n"));
         if (e.header.source < this->max_recursion_)
           {
-            RtecEventComm::EventSet event (1);
-            event.length (1);
-            event[0] = e;
-            event[0].header.source ++;
-            this->supplier_.push (event);
+            RtecEventComm::EventSet event_set (1);
+            event_set.length (1);
+            event_set[0] = e;
+            ++event_set[0].header.source;
+            this->supplier_.push (event_set);
           }
       }
       break;
@@ -268,21 +264,20 @@ RND_Driver::timer (RtecEventComm::Event const &e)
 
     case 6:
       {
-        int n = ACE_OS::rand () % this->nsuppliers_;
+        int const supplier_index = ACE_OS::rand () % this->nsuppliers_;
 
         // ACE_DEBUG ((LM_DEBUG, "Connecting supplier %d\n", supplier_index));
 
         ACE_SupplierQOS_Factory qos;
         qos.insert (0, base_type, 0, 1);
 
-        this->suppliers_[n]->connect (this->supplier_admin_.in (),
-                                      qos.get_SupplierQOS ());
+        this->suppliers_[supplier_index]->connect (this->supplier_admin_.in (), qos.get_SupplierQOS ());
       }
       break;
 
     case 7:
       {
-        int n = ACE_OS::rand () % this->nconsumers_;
+        int const consumer_index = ACE_OS::rand () % this->nconsumers_;
 
         // ACE_DEBUG ((LM_DEBUG, "Connecting consumer %d\n", consumer_index));
 
@@ -290,28 +285,27 @@ RND_Driver::timer (RtecEventComm::Event const &e)
         qos.start_disjunction_group ();
         qos.insert_type (base_type, 0);
 
-        this->consumers_[n]->connect (this->consumer_admin_.in (),
-                                      qos.get_ConsumerQOS ());
+        this->consumers_[consumer_index]->connect (this->consumer_admin_.in (), qos.get_ConsumerQOS ());
       }
       break;
 
     case 8:
       {
-        int n = ACE_OS::rand () % this->nsuppliers_;
+        int const supplier_index = ACE_OS::rand () % this->nsuppliers_;
 
         // ACE_DEBUG ((LM_DEBUG, "Disconnecting supplier %d\n", supplier_index));
 
-        this->suppliers_[n]->disconnect ();
+        this->suppliers_[supplier_index]->disconnect ();
       }
       break;
 
     case 9:
       {
-        int n = ACE_OS::rand () % this->nconsumers_;
+        int const consumer_index = ACE_OS::rand () % this->nconsumers_;
 
         // ACE_DEBUG ((LM_DEBUG, "Disconnecting consumer %d\n", consumer_index));
 
-        this->consumers_[n]->disconnect ();
+        this->consumers_[consumer_index]->disconnect ();
       }
       break;
     }

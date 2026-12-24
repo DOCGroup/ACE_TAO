@@ -16,7 +16,7 @@ class Control
 {
  public:
   /// Stopwatch constructor
-  Control (Widget &parent);
+  explicit Control (Widget parent);
   virtual ~Control () = default;
   Control (Control const &) = delete;
   Control &operator= (Control const &) = delete;
@@ -27,10 +27,10 @@ class Control
   virtual void manage ();
 
   /// Return the start widget
-  Widget& startwidget ();
+  Widget startwidget () const;
 
   /// Return the stop widget..
-  Widget& stopwidget ();
+  Widget stopwidget () const;
 
  private:
   /// A frame widget...

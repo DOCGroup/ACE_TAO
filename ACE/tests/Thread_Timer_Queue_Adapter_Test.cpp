@@ -123,7 +123,7 @@ class CTestEventHandler : public ICustomEventHandler
             long const iParameter = ACE_Utils::truncate_cast<long> ((intptr_t)p_vParameter);
 
             ACE_DEBUG((LM_DEBUG,
-                       ACE_TEXT("%I(%t) Incrementing test event handler call count by %d.\n"),
+                       ACE_TEXT("%I(%t) Incrementing test event handler call count by %Ld.\n"),
                        iParameter));
 
             m_Mutex.acquire();
@@ -160,7 +160,7 @@ run_main (int, ACE_TCHAR *[])
     // Single timer
     {
         // Create a test event handler
-        long iCallCount = 0;
+        long iCallCount {};
         CTestEventHandler* p_TestEventHandler {};
         ACE_NEW_RETURN(p_TestEventHandler, CTestEventHandler(&iCallCount), -1);
 
@@ -182,7 +182,7 @@ run_main (int, ACE_TCHAR *[])
     // Single timer with cancellation
     {
         // Create a test event handler
-        long iCallCount = 0;
+        long iCallCount {};
         CTestEventHandler* p_TestEventHandler {};
         ACE_NEW_RETURN(p_TestEventHandler, CTestEventHandler(&iCallCount), -1);
 
@@ -209,7 +209,7 @@ run_main (int, ACE_TCHAR *[])
     // Repeating timer with cancellation
     {
         // Create a test event handler
-        long iCallCount = 0;
+        long iCallCount {};
         CTestEventHandler* p_TestEventHandler {};
         ACE_NEW_RETURN(p_TestEventHandler, CTestEventHandler(&iCallCount), -1);
 
@@ -238,7 +238,7 @@ run_main (int, ACE_TCHAR *[])
     // Multiple timers
     {
         // Create a test event handler
-        long iCallCount = 0;
+        long iCallCount {};
         CTestEventHandler* p_TestEventHandler {};
         ACE_NEW_RETURN(p_TestEventHandler, CTestEventHandler(&iCallCount), -1);
 

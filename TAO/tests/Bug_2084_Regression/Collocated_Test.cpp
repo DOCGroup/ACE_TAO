@@ -2,16 +2,16 @@
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
-#include "ace/SString.h"
 #include "ace/Manual_Event.h"
 #include <ace/ARGV.h>
 #include <iostream>
+#include <string>
+  // These argv-backed paths are borrowed until both worker threads complete.
+  ACE_TCHAR const *output = ACE_TEXT("test.ior");
+  ACE_TCHAR const *input = ACE_TEXT("file://test.ior");
+  std::string server_orb;
+  std::string client_orb;
 
-const ACE_TCHAR *output = ACE_TEXT("test.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://test.ior");
-// static int named_orbs = 0;
-ACE_CString server_orb;
-ACE_CString client_orb;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -28,9 +28,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
         input = get_opts.opt_arg ();
         break;
       case 'n':
-        // named_orbs = 1;
-        server_orb.set ("server_orb");
-        client_orb.set ("client_orb");
+        server_orb = "server_orb";
+        client_orb = "client_orb";
         break;
       case '?':
       default:
@@ -85,6 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       argc = orb_args.argc ();
       for (int i = 1; i < argc; ++i)
         {
+          // ACE_ARGV owns the copied arguments; its indexed accessor is const.
           argv[i] = const_cast<ACE_TCHAR*> (orb_args[i]);
         }
       ACE_Argv_Type_Converter catc (argc, argv);

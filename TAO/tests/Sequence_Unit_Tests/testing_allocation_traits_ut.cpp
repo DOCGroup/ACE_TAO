@@ -9,8 +9,14 @@
 #include "tao/SystemException.h"
 
 #define CHECK_NO_THROW(statement) \
-try { statement; } catch(...) { \
-  return 1; }
+try \
+  { \
+    statement; \
+  } \
+catch (...) \
+  { \
+    return 1; \
+  }
 
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO::details;
 
@@ -143,7 +149,7 @@ struct Tester
   Tester () = default;
 };
 
-struct Foo { int y; };
+struct Foo { int y {}; };
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {

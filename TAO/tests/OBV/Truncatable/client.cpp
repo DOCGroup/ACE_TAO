@@ -1,14 +1,15 @@
 #include "TruncatableC.h"
-#include <cstring>
-#include <memory>
 #include "ExtraC.h"
 #include "ace/Get_Opt.h"
+
+#include <cstring>
+#include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int fail = 0;
 int pretest = 0;
-int verbose = 0;
+bool verbose = false;
 
 #if defined (VERIFY)
 #undef VERIFY
@@ -16,9 +17,9 @@ int verbose = 0;
 
 #define VERIFY(Condition) \
 { \
-    if ((Condition)==0) \
+    if (!(Condition)) \
     { \
-        fail++; \
+        ++fail; \
         if (!verbose) \
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client - Failure at line %l\n"))); \
     } \
@@ -31,23 +32,25 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.optarg;
-        break;
-      case 'v':
-        verbose = 1;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'k':
+          ior = get_opts.optarg;
+          break;
+        case 'v':
+          verbose = true;
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -404,8 +407,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           = test->op4 ("case8", v1.in (), 5, v2.in (), v3.in (), v4.in (), desc.inout ());
 
         VERIFY (! std::strcmp (desc.in (),
-                               "case8: multiple IN truncatable valuetype parameters"
-                               " and return truncatable valuetype"));
+                 "case8: multiple IN truncatable valuetype parameters"
+                        " and return truncatable valuetype"));
         CORBA::ULong const total = 5 * (v1->basic_data () + v2->basic_data () + v3->basic_data () + v4->basic_data ());
         VERIFY (ov->basic_data () == total);
         if (verbose)

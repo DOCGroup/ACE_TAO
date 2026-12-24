@@ -20,7 +20,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char const* address6 = "FF01::ABCD";
       u_short const port = 12345;
 
-      for (int i = 0; argv[i] != nullptr; i++)
+      for (int i = 1; argv[i] != nullptr; ++i)
         {
           if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-o")) == 0)
             {
@@ -53,8 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_file_name, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_file_name, "w"), ACE_OS::fclose);
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file %s for writing IOR: %C\n",

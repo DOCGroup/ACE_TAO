@@ -55,8 +55,8 @@ public:
   /// @{
   ACE_MEM_Stream ();
 
-  /// Constructor (sets the underlying ACE_HANDLE with <h>).
-  ACE_MEM_Stream (ACE_HANDLE h);
+  /// Constructor (sets the underlying ACE_HANDLE with @a h).
+  explicit ACE_MEM_Stream (ACE_HANDLE h);
 
   ~ACE_MEM_Stream ();
   /// @}
@@ -65,7 +65,9 @@ public:
   /// @{
 
   /// Send n bytes, keep trying until n are sent.
-  ssize_t send_n (const void *buf, size_t n);
+  ssize_t send_n (void const *buf, size_t n);
+
+  /// Recv n bytes, keep trying until n are received.
   ssize_t recv_n (void *buf, size_t n);
   /// @}
 
@@ -73,7 +75,7 @@ public:
   /// @{
 
   /// Send n bytes, keep trying until n are sent.
-  ssize_t send_n (const void *buf, size_t n, int flags);
+  ssize_t send_n (void const *buf, size_t n, int flags);
 
   /// Recv n bytes, keep trying until n are received.
   ssize_t recv_n (void *buf, size_t n, int flags);

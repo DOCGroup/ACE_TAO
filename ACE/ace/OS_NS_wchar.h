@@ -147,8 +147,7 @@ namespace ACE_OS
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSTR)
   /// Find the first occurrence of @a charset in @a string.
   extern ACE_Export
-  wchar_t *wcsstr_emulation (const wchar_t *string,
-                             const wchar_t *charset);
+  wchar_t *wcsstr_emulation (wchar_t const *string, wchar_t const *substring);
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSTR */
 
   /// These are named wrong; they should be wcslen, etc. (dhinton).

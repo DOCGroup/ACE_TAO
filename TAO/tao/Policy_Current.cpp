@@ -3,11 +3,8 @@
 #if (TAO_HAS_CORBA_MESSAGING == 1)
 
 #include "tao/TSS_Resources.h"
-#include <memory>
 
-#if !defined (__ACE_INLINE__)
-# include "tao/Policy_Current.inl"
-#endif /* ! __ACE_INLINE__ */
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

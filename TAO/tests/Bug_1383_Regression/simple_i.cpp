@@ -3,7 +3,7 @@
 #include "ace/Reactor.h"
 
 Simple_i::Simple_i (CORBA::ORB_ptr orb)
-  : m_orb (orb->_duplicate (orb))
+  : m_orb (CORBA::ORB::_duplicate (orb))
 {
 }
 

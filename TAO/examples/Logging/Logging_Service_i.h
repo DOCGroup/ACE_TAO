@@ -37,8 +37,8 @@
 class Logger_Server
 {
 public:
-  Logger_Server ();
-  ~Logger_Server ();
+  Logger_Server () = default;
+  ~Logger_Server () = default;
   Logger_Server (Logger_Server const&) = delete;
   Logger_Server (Logger_Server&&) = delete;
   Logger_Server& operator= (Logger_Server const&) = delete;
@@ -83,7 +83,7 @@ private:
 
   /// The id to give the Logger_Factory instance (defaults to
   /// "LoggingService")
-  ACE_TCHAR const* service_name_;
+  ACE_TCHAR const *service_name_ {ACE_TEXT("LoggingService")};
 };
 
 #endif /* _LOG_SERVER_H */

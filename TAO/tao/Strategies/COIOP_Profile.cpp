@@ -8,11 +8,10 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "tao/Strategies/COIOP_EndpointsC.h"
-#include <memory>
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <cstdio>
 #include <cstring>
+#include <memory>
 
 static char const the_prefix[] = "niop";
 
@@ -116,7 +115,7 @@ TAO_COIOP_Profile::parse_string_i (char const *ior)
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
 
   // Skip the trailing '/'
-  ACE_OS::strncpy (tmp.inout (), ior, length_host);
+  std::memcpy (tmp.inout (), ior, length_host);
   tmp[length_host] = '\0';
 
   this->endpoint_.uuid_.from_string (tmp._retn ());
@@ -230,7 +229,7 @@ TAO_COIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s%c%s",
                    ::the_prefix,
                    digits [this->version_.major],
@@ -308,8 +307,7 @@ TAO_COIOP_Profile::encode_endpoints ()
 
   // Encode the data structure.
   TAO_OutputCDR out_cdr;
-  if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)
-       == 0)
+  if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)) == 0
       || (out_cdr << endpoints) == 0)
     {
       return -1;

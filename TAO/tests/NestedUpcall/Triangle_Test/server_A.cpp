@@ -9,12 +9,8 @@
 #include "server_A.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
-#include <memory>
 
-Object_A_Server::Object_A_Server ()
-  : ior_output_file_ (0)
-{
-}
+#include <memory>
 
 int
 Object_A_Server::parse_args ()
@@ -29,8 +25,8 @@ Object_A_Server::parse_args ()
         ++TAO_debug_level;
         break;
       case 'o': // output the IOR to a file.
-        this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
-        if (this->ior_output_file_ == 0)
+        this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), "w"));
+        if (!this->ior_output_file_)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Unable to open %s for writing: %p\n",
@@ -65,8 +61,10 @@ Object_A_Server::init (int argc,
   this->argc_ = argc;
   this->argv_ = argv;
 
-  this->parse_args ();
-  // ~~ check for the return value here
+  if (this->parse_args () != 0)
+  {
+    return -1;
+  }
 
   CORBA::String_var const str =
     this->orb_manager_.activate_under_child_poa ("object_A",
@@ -74,10 +72,10 @@ Object_A_Server::init (int argc,
 
   if (this->ior_output_file_)
     {
-      ACE_OS::fprintf (this->ior_output_file_,
+      ACE_OS::fprintf (this->ior_output_file_.get (),
                        "%s",
                        str.in ());
-      ACE_OS::fclose (this->ior_output_file_);
+      this->ior_output_file_.reset ();
     }
   return 0;
 }
@@ -112,10 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
-      else
-        {
-          object_A_Server.run ();
-        }
+      return object_A_Server.run () == 0 ? 0 : 1;
     }
   catch (CORBA::SystemException const &sysex)
     {

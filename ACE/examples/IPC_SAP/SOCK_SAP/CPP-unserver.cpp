@@ -6,13 +6,13 @@
 #include "ace/Thread_Manager.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <memory>
 
 #if !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 
 // Are we running verbosely?
-static int verbose = 1;
+static bool verbose = true;
 
 // Entry point into the server task.
 

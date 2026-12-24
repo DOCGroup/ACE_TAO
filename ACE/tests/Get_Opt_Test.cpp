@@ -4,13 +4,12 @@
 ///
 /// @author Don Hinton <dhinton@dresystems.com>
 
-#include "test_config.h"
 #include "ace/Get_Opt.h"
+#include "test_config.h"
 #include "ace/ARGV.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_stdlib.h"
-#include "test_config.h"
 
+#include <string>
 
 /*
  * This is the heart of the test. It sets up the optstring, instantiates
@@ -38,8 +37,8 @@ parse_args (int test_number,
   if (skip_argv > 0)
     {
       test = ACE_TEXT ("Test_");
-      ACE_TCHAR s[20];
-      test += ACE_OS::itoa (test_number, s, 10);
+      std::string const test_number_string = std::to_string (test_number);
+      test += ACE_TEXT_CHAR_TO_TCHAR (test_number_string.c_str ());
       test += ACE_TEXT (" ");
     }
 
@@ -130,7 +129,7 @@ parse_args (int test_number,
               get_opt.optstring (),  skip_argv));
 
   // Now, let's parse it...
-  int c = 0;
+  int c {};
   while ((c = get_opt ()) != EOF)
     {
       switch (c)
@@ -216,7 +215,7 @@ parse_args (int test_number,
     }
 
   // Print out the rest of the arguments left in the command line (if any).
-  int index = 0;
+  int index {};
   for (index = get_opt.opt_ind (); index < args.argc (); ++index)
     {
       ACE_DEBUG ((LM_INFO, "   Found non-option argument \"%s\"\n",
@@ -225,8 +224,10 @@ parse_args (int test_number,
 
   // Now print them all so we can examine the permuted cmd line.
   for (index = 0; index < args.argc (); ++index)
-    ACE_DEBUG ((LM_INFO, "   argv[%u] \"%s\"\n",
-                index, args.argv ()[index]));
+    {
+      ACE_DEBUG ((LM_INFO, "   argv[%d] \"%s\"\n",
+                  index, args.argv ()[index]));
+    }
   return 0;
 }
 
@@ -241,7 +242,7 @@ parse_args (int test_number,
 static int
 run_test (int& test_number, int ordering)
 {
-  int retval = 0;
+  int retval {};
 
   ACE_DEBUG ((LM_INFO,
               " ##########   Running Tests with ordering = %C   ##########\n",
@@ -307,7 +308,7 @@ run_test (int& test_number, int ordering)
 
   // Now, let's test some error conditions (we turn off report_errors since they are
   // intentional, we don't want to break the test script)
-  int const report_errors = 0;
+  int const report_errors {};
 
   // Bad short option.
   retval += parse_args (test_number++, ordering, ACE_TEXT ("-X"), 1, report_errors);
@@ -340,8 +341,8 @@ run_main (int, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Get_Opt_Test"));
   ACE_UNUSED_ARG (argv);
-  int retval = 0;
-  int test_number = 0;
+  int retval {};
+  int test_number {};
 
   // Run the tests for each type of ordering.
   retval = run_test (test_number, ACE_Get_Opt::PERMUTE_ARGS);

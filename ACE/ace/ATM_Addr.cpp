@@ -1,10 +1,13 @@
 // Defines the Internet domain address family address format.
 
 #include "ace/ATM_Addr.h"
-#include <cstring>
+#include <iterator>
 #if defined (ACE_HAS_ATM)
 
 #include "ace/Log_Category.h"
+#include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_string.h"
+#include <cstring>
 #include <memory>
 
 #if defined (ACE_HAS_FORE_ATM_WS2)
@@ -21,25 +24,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_ATM_Addr)
 
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
 #define BHLI_MAGIC "FORE_ATM"
-// This is line rate in cells/s for an OC-3 MM interface.
-const long ACE_ATM_Addr::LINE_RATE = 353207;
-const int ACE_ATM_Addr::OPT_FLAGS_CPID = 0x1;
-const int ACE_ATM_Addr::OPT_FLAGS_PMP = 0x2;
-const int ACE_ATM_Addr::DEFAULT_SELECTOR = 0x99;
-#elif defined (ACE_HAS_LINUX_ATM)
-//pbrandao:for Linux:
-//pbrandao:for now stick with current definitions
-//pbrandao:see if later need to change
-const long ACE_ATM_Addr::LINE_RATE = 353207;
-const int ACE_ATM_Addr::OPT_FLAGS_CPID = 0;
-const int ACE_ATM_Addr::OPT_FLAGS_PMP = 0;
-const int ACE_ATM_Addr::DEFAULT_SELECTOR = 0x99;
-#else
-const long ACE_ATM_Addr::LINE_RATE = 0L;
-const int ACE_ATM_Addr::OPT_FLAGS_CPID = 0;
-const int ACE_ATM_Addr::OPT_FLAGS_PMP = 0;
-const int ACE_ATM_Addr::DEFAULT_SELECTOR = 0x0;
-#endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 || ACE_HAS_LINUX_ATM */
+#endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
 
 ACE_ATM_Addr::ACE_ATM_Addr (u_char selector)
 #if defined (ACE_HAS_FORE_ATM_XTI) || defined (ACE_HAS_FORE_ATM_WS2)
@@ -52,7 +37,7 @@ ACE_ATM_Addr::ACE_ATM_Addr (u_char selector)
               sizeof this->atm_addr_)
 {
   // ACE_TRACE ("ACE_ATM_Addr::ACE_ATM_Addr");
-  (void) ACE_OS::memset (&this->atm_addr_, 0, sizeof this->atm_addr_);
+  std::memset (&this->atm_addr_, 0, sizeof this->atm_addr_);
   this->init (selector);
 }
 
@@ -185,7 +170,7 @@ ACE_ATM_Addr::set (ACE_ATM_Addr const &sap,
   ACE_ASSERT (sap.get_type () == PF_ATMSVC);
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
 
-  (void) ACE_OS::memcpy (&this->atm_addr_, &sap.atm_addr_, sizeof this->atm_addr_);
+  std::memcpy (&this->atm_addr_, &sap.atm_addr_, sizeof this->atm_addr_);
   return 0;
 }
 
@@ -206,7 +191,7 @@ ACE_ATM_Addr::set (const ATM_Addr *sap,
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
                             sizeof (*sap));
 
-  (void) ACE_OS::memcpy (&this->atm_addr_, sap, sizeof this->atm_addr_);
+  std::memcpy (&this->atm_addr_, sap, sizeof this->atm_addr_);
   return 0;
 }
 
@@ -245,30 +230,31 @@ ACE_ATM_Addr::string_to_addr (ACE_TCHAR const sap[])
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 || ACE_HAS_LINUX_ATM */
                             sizeof this->atm_addr_);
 #if defined (ACE_HAS_FORE_ATM_XTI)
-  struct hostent *entry;
-  struct atmnsap_addr *nsap;
-
   // Yow, someone gave us a NULL ATM address!
   if (sap == nullptr)
     {
       errno = EINVAL;
       return -1;
     }
-  else if ((entry = gethostbyname_atmnsap (const_cast<ACE_TCHAR *> (sap))) != 0)
+
+  struct hostent *entry = gethostbyname_atmnsap (const_cast<ACE_TCHAR *> (sap));
+  if (entry != nullptr)
     {
       ACE_OS::memcpy (atm_addr_.sap.t_atm_sap_addr.address,
                       entry->h_addr_list[0],
                       ATMNSAP_ADDR_LEN - 1);
     }
-  else if ((nsap = atmnsap_addr (sap)) != 0)
+  else
     {
+      struct atmnsap_addr *nsap = atmnsap_addr (sap);
+      if (nsap == nullptr)
+        {
+          errno = EINVAL;
+          return -1;
+        }
       ACE_OS::memcpy (atm_addr_.sap.t_atm_sap_addr.address,
                       nsap->atmnsap,
                       ATMNSAP_ADDR_LEN);
-    }
-  else {
-      errno = EINVAL;
-      return -1;
     }
 #elif defined (ACE_HAS_FORE_ATM_WS2)
    DWORD dwValue;
@@ -329,7 +315,7 @@ ACE_ATM_Addr::string_to_addr (ACE_TCHAR const sap[])
      return -1;
    }
 
-   if (text2atm ((ACE_TCHAR *)sap,
+   if (text2atm (ACE_TEXT_ALWAYS_CHAR (sap),
  (struct sockaddr *)& (atm_addr_.sockaddratmsvc),
                  sizeof (atm_addr_.sockaddratmsvc),
                  T2A_SVC | T2A_NAME) < 0) {
@@ -381,19 +367,22 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
   return 0;
 #elif defined (ACE_HAS_FORE_ATM_WS2)
   ACE_TCHAR buffer[MAXNAMELEN + 1];
-  int i;
+  size_t const required_len = ATM_ADDR_SIZE * 3;
 
-  if (addrlen < ATM_ADDR_SIZE + 1)
+  if (required_len > std::size (buffer) ||
+      addrlen < required_len)
     {
       return -1;
     }
 
-  for (i = 0; i < ATM_ADDR_SIZE; i++) {
-    buffer[ i * 3 ] = '\0';
-          ACE_OS::sprintf (buffer, ACE_TEXT ("%s%02x."),
-                     buffer,
-                     atm_addr_.satm_number.Addr[ i ]);
-  }
+  for (size_t i {}; i < ATM_ADDR_SIZE; ++i)
+    {
+      ACE_OS::sprintf (buffer + i * 3,
+                       ACE_TEXT ("%02x."),
+                       static_cast<unsigned int> (
+                         static_cast<unsigned char> (
+                           atm_addr_.satm_number.Addr[i])));
+    }
 
   buffer[ ATM_ADDR_SIZE * 3 - 1 ] = '\0';
   ACE_OS::strcpy (addr, buffer);

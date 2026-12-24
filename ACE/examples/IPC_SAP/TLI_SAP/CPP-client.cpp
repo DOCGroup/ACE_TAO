@@ -4,8 +4,8 @@
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Time_Value.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_TLI)
 
@@ -62,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("connected to %s\n"),
+                      ACE_TEXT ("connected to %C\n"),
                       remote_addr.get_host_name ()));
         }
     }
@@ -72,15 +72,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (int r_bytes;
        (r_bytes = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0;
        )
-    if (cli_stream.send_n (buf,
-                           r_bytes,
-                           0) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("send_n")),
-                          1);
-      }
+    {
+      if (cli_stream.send_n (buf, r_bytes, 0) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("send_n")),
+                            1);
+        }
+    }
 
   // Explicitly close the connection.
   if (cli_stream.close () == -1)

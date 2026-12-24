@@ -24,24 +24,23 @@ class TestHandler
   : public ACE_Event_Handler
 {
 public:
-  TestHandler (CORBA::ORB_ptr orb)
+  explicit TestHandler (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb)),
-      timeout_triggered_ (false)
+      timeout_triggered_ {}
   {}
   TestHandler (TestHandler const &) = delete;
   TestHandler (TestHandler &&) = delete;
   TestHandler & operator= (TestHandler const &) = delete;
   TestHandler & operator= (TestHandler &&) = delete;
 
-  int handle_timeout (const ACE_Time_Value &tv,
-                      const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
 
   bool trigger_in (ACE_Time_Value const &delay);
 
-  bool timeout_triggered () { return this->timeout_triggered_; }
+  bool timeout_triggered () const { return this->timeout_triggered_; }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
   bool timeout_triggered_;
 };
 
@@ -78,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          for (int i = 0; i < argc; ++i)
+          for (int i {}; i < argc; ++i)
             my_argv.add (argv[i]);
         }
 
@@ -94,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (tv_diff.sec () != 10)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Incorrect time offset (%us). Time policy doesn't seem to be loaded\n", tv_diff.sec ()),
+                           "Incorrect time offset (%:s). Time policy doesn't seem to be loaded\n", tv_diff.sec ()),
                           1);
       }
 
@@ -116,7 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TestHandler test_handler (orb.in ());
 
       // trigger in 2 seconds
-      if (!test_handler.trigger_in (ACE_Time_Value (2, 0)))
+      if (!test_handler.trigger_in (ACE_Time_Value (2)))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to schedule trigger.\n"),
@@ -124,7 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // run for max. 4 seconds
-      ACE_Time_Value timeout (4, 0);
+      ACE_Time_Value timeout (4);
       orb->run (timeout);
 
       root_poa->destroy (true,  // ethernalize objects

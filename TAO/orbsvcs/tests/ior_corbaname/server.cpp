@@ -34,7 +34,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CosNaming::NamingContext::_narrow (naming_context_object.in ());
 
       // Bind Status to the Naming Context
-      CosNaming::Name name (1);
+      CosNaming::Name name {};
       name.length (1);
       name[0].id = CORBA::string_dup ("STATUS");
 
@@ -47,9 +47,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("CORBA exception raised in server!");
+      ex._tao_print_exception (ACE_TEXT ("CORBA exception raised in server!"));
+      return 1;
     }
 
   return 0;

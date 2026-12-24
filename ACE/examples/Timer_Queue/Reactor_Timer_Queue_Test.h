@@ -59,7 +59,7 @@ public:
    * exiting the program.A value of 0 indicates that we are NOT done,
    * 1 otherwise.
    */
-  int done ();
+  bool done () const;
 
   /// @name Hook methods called from Reactor_Timer_Queue_Test_Driver
   /// @{
@@ -85,7 +85,7 @@ private:
   ACE_Timer_Queue *tq_ {};
 
   /// Flag used to close down program.
-  int done_;
+  bool done_ {};
 
   /// Test driver.  Used to call hook methods that are common code for
   /// all drivers.
@@ -141,6 +141,11 @@ private:
 class Reactor_Timer_Handler : public ACE_Event_Handler
 {
 public:
+  Reactor_Timer_Handler (Reactor_Timer_Handler const &) = delete;
+  Reactor_Timer_Handler (Reactor_Timer_Handler &&) = delete;
+  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler const &) = delete;
+  Reactor_Timer_Handler &operator= (Reactor_Timer_Handler &&) = delete;
+  Reactor_Timer_Handler () = default;
   /// Hook method that is called by the reactor when a timer expires.
   /// It prints the timer ID and the time it expired.
   int handle_timeout (ACE_Time_Value const &tv,

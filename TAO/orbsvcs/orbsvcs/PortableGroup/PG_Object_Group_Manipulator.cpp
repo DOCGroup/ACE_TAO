@@ -16,7 +16,6 @@ TAO::PG_Object_Group_Manipulator::PG_Object_Group_Manipulator ()
   , poa_ (PortableServer::POA::_nil ())
   , iorm_ ()
   , lock_ogid_ ()
-  , next_ogid_ (1)   // don't use ogid 0
 {
 }
 
@@ -50,7 +49,7 @@ TAO::PG_Object_Group_Manipulator::create_object_group (
   char const * domain_id,
   PortableGroup::ObjectGroupId & group_id)
 {
-   allocate_ogid(group_id);
+   this->allocate_ogid (group_id);
    return this->create_object_group_using_id (type_id, domain_id, group_id);
 }
 
@@ -73,7 +72,7 @@ TAO::PG_Object_Group_Manipulator::create_object_group_using_id(
   tag_component.component_version.minor = static_cast<CORBA::Octet> (0);
   tag_component.group_domain_id = domain_id;
   tag_component.object_group_id = group_id;
-  tag_component.object_group_ref_version = 0;
+  tag_component.object_group_ref_version = {};
 
   // Set the property
   TAO::PG_Utils::set_tagged_component (object_group,

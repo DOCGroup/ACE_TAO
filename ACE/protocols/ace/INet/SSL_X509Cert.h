@@ -10,6 +10,7 @@
 
 #include <openssl/x509.h>
 #include <openssl/crypto.h>
+#include <memory>
 #include "ace/INet/INet_SSL_Export.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -29,7 +30,7 @@ namespace ACE
           {
             public:
               SSL_X509Cert ();
-              SSL_X509Cert (::X509* ssl_cert);
+              explicit SSL_X509Cert (::X509* ssl_cert);
               SSL_X509Cert (SSL_X509Cert const& cert);
               ~SSL_X509Cert ();
 

@@ -185,16 +185,20 @@ protected:
 
   virtual ~Filter_StructuredPushConsumer ();
 
-  // = NotifyPublish method
-    void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed) override;
+  /// @name NotifyPublish operations
+  /// @{
+  void offer_change (
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
+  /// @}
 
-  // = StructuredPushSupplier methods
+  /// @name StructuredPushConsumer operations
+  /// @{
   void push_structured_event (
         CosNotification::StructuredEvent const & notification) override;
 
   void disconnect_structured_push_consumer () override;
+  /// @}
 };
 
  /**

@@ -31,6 +31,7 @@
 #include "ace/Cached_Connect_Strategy_T.h"
 #include "ace/Handle_Gobbler.h"
 
+
 #if defined(_MSC_VER)
 #pragma warning(disable:4503)
 #endif /* _MSC_VER */
@@ -67,7 +68,7 @@ using NULL_CREATION_STRATEGY = ACE_NOOP_Creation_Strategy<Svc_Handler>;
 
 using NULL_ACTIVATION_STRATEGY = ACE_NOOP_Concurrency_Strategy<Svc_Handler>;
 
-using CACHED_CONNECT_STRATEGY = ACCSE<Svc_Handler, ACE_SOCK_Connector, CACHING_STRATEGY, ATTRIBUTES, ACE_MT_SYNCH::NULL_MUTEX>;
+using CACHED_CONNECT_STRATEGY = ACCSE<Svc_Handler, ACE_SOCK_Connector, CACHING_STRATEGY, ATTRIBUTES, ACE_SYNCH::NULL_MUTEX>;
 
 #endif /* CACHED_CONNECT_TEST */
 
@@ -85,7 +86,7 @@ Svc_Handler::open (void *)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("opening Svc_Handler %@ with handle %H\n"),
-                  this,
+                  static_cast<void *> (this),
                   this->peer ().get_handle ()));
     }
 
@@ -97,7 +98,7 @@ Svc_Handler::close (u_long flags)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Closing Svc_Handler %@ with handle %H\n"),
-              this,
+              static_cast<void *> (this),
               this->peer ().get_handle ()));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::close (flags);
 }
@@ -197,7 +198,7 @@ server (ACCEPTOR *acceptor)
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("client %s connected from %d\n"),
+                  ACE_TEXT ("client %C connected from %d\n"),
                   cli_addr.get_host_name (),
                   cli_addr.get_port_number ()));
     }
@@ -344,58 +345,59 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int cc;
 
   while ((cc = get_opt ()) != -1)
-    switch (cc)
-      {
-      case 'd':
-        debug = 1;
-        break;
-      case 'l':
-        listen_once = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'i':
-        iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        user_has_specified_iterations = 1;
-        break;
-      case 'p':
-        purge_percentage = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'c':
+        {
+      switch (cc)
+        {
+        case 'd':
+          debug = 1;
+          break;
+        case 'l':
+          listen_once = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'i':
+          iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          user_has_specified_iterations = 1;
+          break;
+        case 'p':
+          purge_percentage = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'c':
           // Note that if null caching strategy is used then this test
           // will fail if the number of servers exceed number of open
           // files allowed for the process.
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
-          {
-            caching_strategy_type = ACE_NULL;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)
-          {
-            caching_strategy_type = ACE_LRU;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lfu")) == 0)
-          {
-            caching_strategy_type = ACE_LFU;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("fifo")) == 0)
-          {
-            caching_strategy_type = ACE_FIFO;
-          }
-        break;
-      case 'a':
-        keep_handles_available = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case '?':
-      case 'h':
-      default:
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("usage: %s ")
-                    ACE_TEXT ("[-c (caching strategy: lru / lfu / fifo / null [default = all])] ")
-                    ACE_TEXT ("[-i (iterations)] ")
-                    ACE_TEXT ("[-l (listen once)] ")
-                    ACE_TEXT ("[-d (addition debugging output)] ")
-                    ACE_TEXT ("[-p (purge percent)] ")
-                    ACE_TEXT ("[-a (keep handles available)] "),
-                    ACE_TEXT ("Cached_Conn_Test")));
-        return -1;
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
+            {
+              caching_strategy_type = ACE_NULL;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)
+            {
+              caching_strategy_type = ACE_LRU;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lfu")) == 0)
+            {
+              caching_strategy_type = ACE_LFU;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("fifo")) == 0)
+            {
+              caching_strategy_type = ACE_FIFO;
+            }
+          break;
+        case 'a':
+          keep_handles_available = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case '?':
+        case 'h':
+        default:
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("usage: %s ")
+                      ACE_TEXT ("[-c (caching strategy: lru / lfu / fifo / null [default = all])] ")
+                      ACE_TEXT ("[-i (iterations)] ")
+                      ACE_TEXT ("[-l (listen once)] ")
+                      ACE_TEXT ("[-d (addition debugging output)] ")
+                      ACE_TEXT ("[-p (purge percent)] ")
+                      ACE_TEXT ("[-a (keep handles available)] "), ACE_TEXT ("Cached_Conn_Test")));
+          return -1;
+        }
       }
 
   return 0;

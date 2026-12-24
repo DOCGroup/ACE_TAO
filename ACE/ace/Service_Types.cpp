@@ -1,4 +1,5 @@
 #include "ace/Service_Types.h"
+#include "ace/ACE.h"
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Service_Types.inl"
@@ -25,13 +26,25 @@ ACE_Service_Type_Impl::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
+void
+ACE_Service_Type_Impl::Name_Deleter::operator() (ACE_TCHAR *name) const
+{
+  if (name != nullptr)
+    {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+      ACE_Allocator::instance ()->free (name);
+#else
+      delete [] name;
+#endif /* ACE_HAS_ALLOC_HOOKS */
+    }
+}
+
 ACE_Service_Type_Impl::ACE_Service_Type_Impl (void *so,
                                               ACE_TCHAR const *s_name,
                                               u_int f,
                                               ACE_Service_Object_Exterminator gobbler,
                                               int stype)
-  : name_ (nullptr),
-    obj_ (so),
+  : obj_ (so),
     gobbler_ (gobbler),
     flags_ (f),
     service_type_ (stype)
@@ -43,14 +56,13 @@ ACE_Service_Type_Impl::ACE_Service_Type_Impl (void *so,
 ACE_Service_Type_Impl::~ACE_Service_Type_Impl ()
 {
   ACE_TRACE ("ACE_Service_Type_Impl::~ACE_Service_Type_Impl");
+}
 
-  // It's ok to call this, even though we may have already deleted it
-  // in the fini() method since it would then be NULL.
-#if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free(const_cast <ACE_TCHAR *> (this->name_));
-#else
-  delete [] const_cast <ACE_TCHAR *> (this->name_);
-#endif /* ACE_HAS_ALLOC_HOOKS */
+void
+ACE_Service_Type_Impl::name (ACE_TCHAR const *name)
+{
+  ACE_TRACE ("ACE_Service_Type_Impl::name");
+  this->name_.reset (ACE::strnew (name));
 }
 
 int
@@ -58,12 +70,7 @@ ACE_Service_Type_Impl::fini () const
 {
   ACE_TRACE ("ACE_Service_Type_Impl::fini");
 
-#if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free(const_cast <ACE_TCHAR *> (this->name_));
-#else
-  delete [] const_cast <ACE_TCHAR *> (this->name_);
-#endif /* ACE_HAS_ALLOC_HOOKS */
-  (const_cast <ACE_Service_Type_Impl *> (this))->name_ = nullptr;
+  this->name_.reset ();
 
   if (ACE_BIT_ENABLED (this->flags_,
                        ACE_Service_Type::DELETE_OBJ))
@@ -73,8 +80,9 @@ ACE_Service_Type_Impl::fini () const
           gobbler_ (this->object ());
         }
       else
-        // Cast to remove const-ness.
-        operator delete (this->object ());
+        {
+          operator delete (this->object ());
+        }
     }
 
   if (ACE_BIT_ENABLED (this->flags_,
@@ -179,7 +187,6 @@ ACE_Module_Type::ACE_Module_Type (void *m,
                                   u_int f,
                                   int stype)
   : ACE_Service_Type_Impl (m, m_name, f, nullptr, stype)
-  , link_ (nullptr)
 {
   ACE_TRACE ("ACE_Module_Type::ACE_Module_Type");
 }
@@ -203,7 +210,7 @@ ACE_Module_Type::init (int argc, ACE_TCHAR *argv[]) const
   // remove fail, we end up with a double delete during
   // shutdown. Bugzilla #3847
   //
-  mod->name (this->name_);
+  mod->name (this->name_.get ());
   MT_Task *reader = mod->reader ();
   MT_Task *writer = mod->writer ();
 
@@ -296,12 +303,15 @@ ACE_Module_Type::info (ACE_TCHAR **str, size_t len) const
                     this->name (),
                     ACE_TEXT ("# ACE_Module\n"));
 
-  if (*str == nullptr && (*str = ACE_OS::strdup (buf)) == nullptr)
+  if (*str == nullptr)
     {
-      return -1;
+      *str = ACE_OS::strdup (buf);
+      if (*str == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*str, buf, len);
+  ACE_OS::strsncpy (*str, buf, len);
   return static_cast<int> (ACE_OS::strlen (buf));
 }
 
@@ -370,8 +380,7 @@ ACE_Stream_Type::ACE_Stream_Type (void *s,
                                   ACE_TCHAR const *s_name,
                                   u_int f,
                                   int stype)
-  : ACE_Service_Type_Impl (s, s_name, f, nullptr, stype),
-    head_ (nullptr)
+  : ACE_Service_Type_Impl (s, s_name, f, nullptr, stype)
 {
   ACE_TRACE ("ACE_Stream_Type::ACE_Stream_Type");
 }
@@ -392,12 +401,15 @@ ACE_Stream_Type::info (ACE_TCHAR **str, size_t len) const
                     this->name (),
                     ACE_TEXT ("# STREAM\n"));
 
-  if (*str == nullptr && (*str = ACE_OS::strdup (buf)) == nullptr)
+  if (*str == nullptr)
     {
-      return -1;
+      *str = ACE_OS::strdup (buf);
+      if (*str == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    ACE_OS::strsncpy (*str, buf, len);
+  ACE_OS::strsncpy (*str, buf, len);
   return static_cast<int> (ACE_OS::strlen (buf));
 }
 
@@ -432,7 +444,7 @@ ACE_Stream_Type::remove (ACE_Module_Type *mod)
   ACE_Module_Type *prev {};
   void *obj = this->object ();
   MT_Stream *str = (MT_Stream *) obj;
-  int result = 0;
+  int result {};
 
   for (ACE_Module_Type *m = this->head_; m != nullptr; )
     {
@@ -492,10 +504,12 @@ ACE_Stream_Type::find (ACE_TCHAR const *module_name) const
   for (ACE_Module_Type *m = this->head_;
        m != nullptr;
        m = m->link ())
-    if (ACE_OS::strcmp (m->name (), module_name) == 0)
-      {
-        return m;
-      }
+    {
+      if (ACE_OS::strcmp (m->name (), module_name) == 0)
+        {
+          return m;
+        }
+    }
 
   return nullptr;
 }

@@ -1,12 +1,10 @@
-#include "ace/Get_Opt.h"
 #include <memory>
+#include "ace/Get_Opt.h"
 #include "tao/IORTable/IORTable.h"
 #include "Messenger_i.h"
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
@@ -34,6 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
   try
     {
       // Initialize the ORB.
@@ -45,7 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
@@ -59,22 +58,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get an object id for the name.
       PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("Messenger");
 
-      //activate the object for the given id
+      // The POA borrows this stack servant for the lifetime of the event loop.
       Messenger_i messenger (orb.in ());
       poa->activate_object_with_id (oid.in (), std::addressof (messenger));
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
 
-      //bind the ior string to the name
+      // Bind the IOR string to the name.
       CORBA::String_var const messenger_ior_string = orb->object_to_string (messenger_obj.in ());
       table->bind ("Messenger", messenger_ior_string.in ());
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", messenger_ior_string.in ());
       }

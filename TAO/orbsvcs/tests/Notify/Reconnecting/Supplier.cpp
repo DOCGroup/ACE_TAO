@@ -1,6 +1,4 @@
 #include "Supplier.h"
-#include <cstdlib>
-#include <cstring>
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "tao/debug.h"
 #include "tao/PortableServer/PortableServerC.h"
@@ -8,6 +6,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_strings.h"
 
+#include <cstdlib>
+#include <cstring>
 
 static constexpr char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
 static constexpr char NAMING_SERVICE_NAME[] = "NameService";
@@ -86,8 +86,6 @@ AnyPushSupplier_i::disconnect_push_supplier ()
 
 ReconnectionCallback_i::ReconnectionCallback_i (Supplier_Main & supplier_main)
   : supplier_main_ (supplier_main)
-  , id_is_valid_ (false)
-  , reconnect_count_ (0)
 {
 }
 
@@ -169,21 +167,7 @@ ReconnectionCallback_i::init (
 // Supplier_Main
 
 Supplier_Main::Supplier_Main ()
-  : verbose_ (false)
-  , mode_ (MODE_ANY)
-  , send_ (10)
-  , use_naming_service_ (true)
-  , serial_number_ (0)
-  , disconnect_on_exit_ (false)
-  , id_file_ (ACE_TEXT ("supplier.ids"))
-  , pause_ (0)
-  , ec_id_ (0)
-  , sa_id_(0)
-  , structured_proxy_id_(0)
-  , sequence_proxy_id_(0)
-  , any_proxy_id_(0)
-  , reconnection_callback_ (*this)
-  , reconnecting_ (false)
+  : reconnection_callback_ (*this)
 {
 }
 
@@ -412,20 +396,24 @@ Supplier_Main::load_ids()
   {
     int field {};
 
-    char buffer[100] = ""; // because ACE fgets doesn't put a null if the file is empty
+    char buffer[100] {}; // Keep the buffer terminated if the file is empty.
     ACE_OS::fgets (buffer, sizeof(buffer), idf);
     ACE_OS::fclose (idf);
     char * pb = buffer;
-    while (!ok && *pb != 0)
+    while (!ok && *pb != '\0')
     {
-      char * eb = ACE_OS::strchr (pb, ',');
-      char * nb = eb + 1;
+      char * eb = std::strchr (pb, ',');
+      char * nb {};
       if (eb == nullptr)
       {
         eb = pb + std::strlen (pb);
         nb = eb;
       }
-      *eb = 0;
+      else
+      {
+        nb = eb + 1;
+      }
+      *eb = '\0';
       if (pb < eb)
       {
         int const value = std::atoi (pb);
@@ -615,7 +603,7 @@ Supplier_Main::init_event_channel ()
     qosprops[i].name = CORBA::string_dup(CosNotification::Timeout);
     qosprops[i++].value <<= (TimeBase::TimeT) 42 * 1000000; // 4.2s
     qosprops[i].name = CORBA::string_dup(CosNotification::StopTimeSupported);
-    qosprops[i++].value <<= CORBA::Any::from_boolean(1);
+    qosprops[i++].value <<= CORBA::Any::from_boolean (true);
     qosprops[i].name = CORBA::string_dup(CosNotification::MaximumBatchSize);
     qosprops[i++].value <<= (CORBA::Long) 2;
     qosprops[i].name = CORBA::string_dup(CosNotification::PacingInterval);
@@ -631,7 +619,7 @@ Supplier_Main::init_event_channel ()
     adminprops[i].name = CORBA::string_dup(CosNotification::MaxSuppliers);
     adminprops[i++].value <<= (CORBA::Long) 1000;
     adminprops[i].name = CORBA::string_dup(CosNotification::RejectNewEvents);
-    adminprops[i++].value <<= CORBA::Any::from_boolean(1);
+    adminprops[i++].value <<= CORBA::Any::from_boolean (true);
 
     ec_ = this->ecf_->create_channel (
           qosprops,

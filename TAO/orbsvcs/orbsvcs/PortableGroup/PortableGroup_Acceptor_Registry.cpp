@@ -10,6 +10,8 @@
 #include "tao/Leader_Follower.h"
 #include "tao/SystemException.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_PortableGroup_Acceptor_Registry::~TAO_PortableGroup_Acceptor_Registry ()
@@ -54,23 +56,19 @@ TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const *profile, TAO_ORB_C
               this->open_i (profile,
                             orb_core,
                             factory);
-
-              // found = 1;  // A usable protocol was found.
             }
-          else
-            continue;
         }
     }
 }
 
-#define MAX_ADDR_LENGTH   (32)
+constexpr int MAX_ADDR_LENGTH = 32;
 
 void
 TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
                                              TAO_ORB_Core &orb_core,
                                              TAO_ProtocolFactorySetItor &factory)
 {
-  TAO_Acceptor *acceptor = (*factory)->factory ()->make_acceptor ();
+  std::unique_ptr<TAO_Acceptor> acceptor ((*factory)->factory ()->make_acceptor ());
 
   if (acceptor != nullptr)
     {
@@ -91,16 +89,14 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
                           buffer,
                           0) == -1)
         {
-          delete acceptor;
-
           if (TAO_debug_level > 0)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) ")
-                          ACE_TEXT ("unable to open acceptor ")
-                          ACE_TEXT ("for <%s>%p\n"),
-                          buffer,
-                          ""));
+                        ACE_TEXT ("TAO (%P|%t) ")
+                        ACE_TEXT ("unable to open acceptor ")
+                        ACE_TEXT ("for <%C>%p\n"),
+                        buffer,
+                        ACE_TEXT ("")));
             }
 
           throw CORBA::BAD_PARAM (
@@ -112,30 +108,32 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
 
       // Add acceptor to list.
       Entry tmp_entry;
-      tmp_entry.acceptor = acceptor;
-      tmp_entry.endpoint = nc_profile->endpoint ()->duplicate ();
+      tmp_entry.acceptor = acceptor.get ();
+      std::unique_ptr<TAO_Endpoint> endpoint (nc_profile->endpoint ()->duplicate ());
+      tmp_entry.endpoint = endpoint.get ();
       tmp_entry.cnt = 1;
 
       if (this->registry_.enqueue_tail (tmp_entry) == -1)
         {
-          delete acceptor;
-
           if (TAO_debug_level > 0)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) ")
-                          ACE_TEXT ("unable to add acceptor to registry")
-                          ACE_TEXT ("for <%s>%p\n"),
-                          buffer,
-                          ""));
+                        ACE_TEXT ("TAO (%P|%t) ")
+                        ACE_TEXT ("unable to add acceptor to registry")
+                        ACE_TEXT ("for <%C>%p\n"),
+                        buffer,
+                        ACE_TEXT ("")));
             }
 
-          throw CORBA::BAD_PARAM (
+          throw CORBA::NO_MEMORY (
             CORBA::SystemException::_tao_minor_code (
               TAO_ACCEPTOR_REGISTRY_OPEN_LOCATION_CODE,
-              EINVAL),
+              ENOMEM),
             CORBA::COMPLETED_NO);
         }
+
+      acceptor.release ();
+      endpoint.release ();
     }
   else
     {

@@ -19,11 +19,11 @@ My_DII_Reply_Handler::handle_response (TAO_InputCDR &incoming)
   CORBA::NVList_var opList {};
 
   if (!CORBA::is_nil (this->response_handler_.in ()))
-  {
-    int const org_byte_order = this->response_handler_->_tao_byte_order ();
-    try
     {
-      this->orb_->create_list (0, opList.out ());
+      int const org_byte_order = this->response_handler_->_tao_byte_order ();
+      try
+        {
+          this->orb_->create_list (0, opList.out ());
 
           bool lazy_evaluation = true;
           opList->_tao_incoming_cdr (incoming,
@@ -33,29 +33,26 @@ My_DII_Reply_Handler::handle_response (TAO_InputCDR &incoming)
           // Send the response using the byte order of the original request.
           this->response_handler_->_tao_byte_order (incoming.byte_order ());
 
-      this->response_handler_->invoke_reply (opList.in(),
-                                             nullptr); // result
-    }
-    catch (CORBA::SystemException const &ex)
-    {
-      // in this case the response originates locally so we
-      // need to reset the byte order again
-      this->response_handler_->_tao_byte_order (org_byte_order);
-
-      TAO_AMH_DSI_Exception_Holder h (ex._tao_duplicate ());
-      response_handler_->invoke_excep(&h);
-    }
-    catch (...)
-    {
+          this->response_handler_->invoke_reply (opList.in (), nullptr);
+        }
+      catch (CORBA::SystemException const &ex)
+        {
           // The response originates locally, so restore the original byte order.
           this->response_handler_->_tao_byte_order (org_byte_order);
 
-      ACE_ERROR ((LM_ERROR,
-                  "ERROR: Unknown Exception\n"));
-      TAO_AMH_DSI_Exception_Holder h (new CORBA::UNKNOWN ());
-      response_handler_->invoke_excep(&h);
+          TAO_AMH_DSI_Exception_Holder h (ex._tao_duplicate ());
+          this->response_handler_->invoke_excep (&h);
+        }
+      catch (...)
+        {
+          // The response originates locally, so restore the original byte order.
+          this->response_handler_->_tao_byte_order (org_byte_order);
+
+          ACE_ERROR ((LM_ERROR, "ERROR: Unknown Exception\n"));
+          TAO_AMH_DSI_Exception_Holder h (new CORBA::UNKNOWN ());
+          this->response_handler_->invoke_excep (&h);
+        }
     }
-  }
 }
 
 void

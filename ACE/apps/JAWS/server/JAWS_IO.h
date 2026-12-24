@@ -182,8 +182,8 @@ public:
   JAWS_Asynch_IO &operator= (JAWS_Asynch_IO const &) = delete;
   JAWS_Asynch_IO &operator= (JAWS_Asynch_IO &&) = delete;
 
-  void handle (ACE_HANDLE h) override { ACE_Handler::handle (h); };
-  ACE_HANDLE handle () const override { return ACE_Handler::handle (); };
+  void handle (ACE_HANDLE h) override { ACE_Handler::handle (h); }
+  ACE_HANDLE handle () const override { return ACE_Handler::handle (); }
 
   void read (ACE_Message_Block& mb, int size) override;
 

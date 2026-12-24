@@ -1,8 +1,9 @@
-#include "receiver.h"
+#include <cstdio>
 #include <memory>
+#include "receiver.h"
 #include "ace/Get_Opt.h"
 
-static FILE *output_file = nullptr;
+static std::unique_ptr<FILE, int (*) (FILE *)> output_file {nullptr, std::fclose};
 // File handle of the file into which received data is written.
 
 static ACE_TCHAR const *output_file_name = ACE_TEXT ("output");
@@ -37,12 +38,6 @@ Receiver_StreamEndPoint::get_callback (char const *,
   return 0;
 }
 
-Receiver_Callback::Receiver_Callback ()
-  : frame_count_ (0),
-    streamctrl_ (nullptr)
-{
-}
-
 void
 Receiver_Callback::streamctrl (AVStreams::StreamCtrl_ptr streamctrl)
 {
@@ -61,7 +56,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   // the sender.
   //
   ACE_DEBUG ((LM_DEBUG,
-              "Receiver_Callback::receive_frame for frame %d\n",
+              "Receiver_Callback::receive_frame for frame %B\n",
               ++this->frame_count_));
 
   if (this->streamctrl_ != nullptr)
@@ -102,19 +97,15 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                     "No Stream Ctrl\n"));
+                  "No Stream Ctrl\n"));
     }
 
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t result =
-        ACE_OS::fwrite (frame->rd_ptr (),
-                        frame->length (),
-                        1,
-                        output_file);
+      size_t const written = std::fwrite (frame->rd_ptr (), frame->length (), 1, output_file.get ());
 
-      if (result == frame->length ())
+      if (written != 1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Receiver_Callback::fwrite failed\n"),
@@ -146,9 +137,6 @@ Receiver_Callback::handle_destroy ()
 
   return 0;
 }
-
-Receiver::~Receiver () = default;
-
 
 int
 Receiver::init (int,
@@ -260,9 +248,8 @@ ACE_TMAIN (int argc,
       }
 
       // Make sure we have a valid <output_file>
-      output_file = ACE_OS::fopen (output_file_name,
-                                   "w");
-      if (output_file == nullptr)
+      output_file.reset (ACE_OS::fopen (output_file_name, "w"));
+      if (!output_file)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Cannot open output file %s\n",
@@ -298,8 +285,6 @@ ACE_TMAIN (int argc,
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
-
-  ACE_OS::fclose (output_file);
 
   return 0;
 }

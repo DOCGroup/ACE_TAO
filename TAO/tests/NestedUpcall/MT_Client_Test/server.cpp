@@ -21,7 +21,7 @@ public:
   TestShutdown (TestShutdown &&) = delete;
   TestShutdown &operator= (TestShutdown const &) = delete;
   TestShutdown &operator= (TestShutdown &&) = delete;
-  TestShutdown (CORBA::ORB_ptr orb)
+  explicit TestShutdown (CORBA::ORB_ptr orb)
     : orb_(CORBA::ORB::_duplicate (orb))
   {
 #if !defined(ACE_LACKS_UNIX_SIGNALS)
@@ -53,11 +53,6 @@ private:
   ACE_Sig_Handler shutdown_;
 };
 
-MT_Object_Server::MT_Object_Server ()
-  : ior_output_file_ (0)
-{
-}
-
 int
 MT_Object_Server::parse_args ()
 {
@@ -71,11 +66,13 @@ MT_Object_Server::parse_args ()
         ++TAO_debug_level;
         break;
       case 'o': // output the IOR to a file.
-        this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
-        if (this->ior_output_file_ == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             get_opts.opt_arg ()), -1);
+        this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), "w"));
+        if (!this->ior_output_file_)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing\n",
+                               get_opts.opt_arg ()), -1);
+          }
         break;
       case '?':
       default:
@@ -84,7 +81,7 @@ MT_Object_Server::parse_args ()
                            " [-d]"
                            " [-o] <ior_output_file>"
                            "\n",
-                           argv_ [0]),
+                           this->argv_[0]),
                           1);
       }
 
@@ -97,32 +94,27 @@ MT_Object_Server::init (int argc, ACE_TCHAR** argv)
 {
   // Call the init of TAO_ORB_Manager to create a child POA
   // under the root POA.
-  this->orb_manager_.init_child_poa (argc,
-                                     argv,
-                                     "child_poa");
+  if (this->orb_manager_.init_child_poa (argc, argv, "child_poa") == -1)
+  {
+    return -1;
+  }
 
   this->argc_ = argc;
   this->argv_ = argv;
 
-  this->parse_args ();
-  // ~~ check for the return value here
+  if (this->parse_args () == -1)
+  {
+    return -1;
+  }
 
   CORBA::String_var str;
   str = this->orb_manager_.activate_under_child_poa ("MT_Object",
                                                      &this->mT_Object_i_);
 
-#if 0
-  ACE_DEBUG ((LM_DEBUG,
-              "The IOR is: <%s>\n",
-              str.in ()));
-#endif /*if 0*/
-
   if (this->ior_output_file_)
     {
-      ACE_OS::fprintf (this->ior_output_file_,
-                       "%s",
-                       str.in ());
-      ACE_OS::fclose (this->ior_output_file_);
+      ACE_OS::fprintf (this->ior_output_file_.get (), "%s", str.in ());
+      this->ior_output_file_.reset ();
     }
   return 0;
 }
@@ -152,16 +144,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      MT_Object_Server MT_Object_Server;
+      MT_Object_Server mt_object_server {};
 
-      int r = MT_Object_Server.init (argc,argv);
+      int const init_result = mt_object_server.init (argc, argv);
 
-      if (r == -1)
-        return 1;
-      else
-        {
-          MT_Object_Server.run ();
-        }
+      if (init_result == -1)
+      {
+        return init_result;
+      }
+      return mt_object_server.run ();
     }
   catch (CORBA::SystemException const &sysex)
     {

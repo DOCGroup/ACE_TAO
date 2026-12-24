@@ -13,14 +13,16 @@
 #define FT_FAULTDETECTORFACTORY_I_H_
 #include /**/ "ace/pre.h"
 #include "ace/ACE.h"
-#include "ace/SString.h"
+#include <memory>
+#include <string>
+#include <vector>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 /////////////////////////////////
 // Includes needed by this header
-#include <ace/Vector_T.h>
 #include <orbsvcs/FT_FaultDetectorFactoryS.h>
 #include <orbsvcs/FT_ReplicationManagerC.h>
 #include <ace/Thread_Manager.h>
@@ -82,7 +84,7 @@ namespace TAO
   // Class Declarations
   class  FT_FaultDetectorFactory_i : public virtual POA_FT::FaultDetectorFactory
   {
-    using DetectorVec = ACE_Vector<Fault_Detector_i *>;
+    using DetectorVec = std::vector<std::unique_ptr<Fault_Detector_i>>;
 
     //////////////////////
     // non-CORBA interface
@@ -183,9 +185,8 @@ namespace TAO
     void shutdown_i ();
     /// @}
 
-    ///////////////
-    // Data Members
-  private:
+    /// @name Data members
+    /// @{
     /**
      * Protect internal state.
      * Mutex should be locked by corba methods, or by
@@ -219,7 +220,8 @@ namespace TAO
     /**
      * A file to which the factory's IOR should be written.
      */
-    ACE_TCHAR const * ior_output_file_;
+    std::basic_string<ACE_TCHAR> ior_output_file_;
+    bool ior_written_ {};
 
     /// Optional Naming Service registration state.
     char const * ns_name_ {};
@@ -229,7 +231,7 @@ namespace TAO
     /**
      * Quit on idle flag.
      */
-    int quit_on_idle_;
+    bool quit_on_idle_ {};
 
     /**
      * the FT::Domain where we're operating
@@ -251,7 +253,7 @@ namespace TAO
      * bool: if true, register with ReplicationManager.
      * default is true.  -x turns it off.
      */
-    int rm_register_;
+    bool rm_register_ {true};
 
     /**
      * the replication manager
@@ -261,7 +263,7 @@ namespace TAO
     /**
      * bool: if true the registration with ReplicationManager was successful.
      */
-    int registered_;
+    bool registered_ {};
 
     /**
      * The factory registry with which to register.
@@ -271,7 +273,7 @@ namespace TAO
     /**
      * A human-readable string to distinguish this from other Notifiers.
      */
-    ACE_CString identity_;
+    std::string identity_;
 
     /**
      * A manager for all FaultDetector threads.
@@ -294,7 +296,8 @@ namespace TAO
     /**
      * boolean: starts false.  Set to true when it's time to quit.
      */
-    int quit_requested_;
+    bool quit_requested_ {};
+    /// @}
   };
 }   // namespace TAO
 

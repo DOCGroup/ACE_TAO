@@ -13,7 +13,9 @@ Quoter_Stock_Factory_i::get_stock (char const *symbol)
   if (std::strcmp (symbol, "RHAT") == 0)
   {
     return this->rhat_._this ();
-  } else if (std::strcmp (symbol, "MSFT") == 0) {
+  }
+  if (std::strcmp (symbol, "MSFT") == 0)
+  {
     return this->msft_._this ();
   }
 

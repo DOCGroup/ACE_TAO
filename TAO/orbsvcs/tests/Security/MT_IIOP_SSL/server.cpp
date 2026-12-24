@@ -1,37 +1,55 @@
 #include "ace/Get_Opt.h"
-#include <memory>
+#include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
 #include "test_i.h"
 #include "Server_Worker.h"
+#include <memory>
 
-ACE_TCHAR const *ior_output_file {};
-int nthreads = 4;
+struct Server_Options
+{
+  ACE_TString ior_output_file {};
+  int nthreads {4};
+};
+
+static int
+write_ior (ACE_TCHAR const *filename, char const *ior)
+{
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
+    }
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Wrote IOR to %s\n"), filename));
+  ACE_OS::fprintf (output_file.get (), "%s", ior);
+  return 0;
+}
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
 
-      case 'n':
-        nthreads = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'n':
+          options.nthreads = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage: %s -o <iorfile> -n <nthreads>\n"),
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -39,11 +57,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options;
   try
     {
       // Initialize the ORB
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");
@@ -62,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -78,23 +96,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (!options.ior_output_file.empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-          if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
-                              1);
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          if (write_ior (options.ior_output_file.c_str (), ior.in ()) != 0)
+          {
+            return 1;
+          }
         }
 
       poa_manager->activate ();
 
       Server_Worker worker (orb.in ());
-      if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
-                           nthreads) != 0)
+      if (worker.activate (THR_NEW_LWP | THR_JOINABLE, options.nthreads) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot activate client threads\n"),

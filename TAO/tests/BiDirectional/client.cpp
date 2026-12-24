@@ -2,16 +2,13 @@
 #include "test_i.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
+
 #include <memory>
 
 struct Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
 };
-
-void do_nothing ()
-{
-}
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
@@ -42,7 +39,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -83,7 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {
@@ -92,6 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;

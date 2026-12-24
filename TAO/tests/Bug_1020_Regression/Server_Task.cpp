@@ -12,9 +12,10 @@ Server_Task::Server_Task (Test::Echo_ptr echo)
 int
 Server_Task::svc ()
 {
-  Test::Payload pload(16); pload.length(16);
-  int stop_loop {};
-  for (int i = 0; i != 1000000 && !stop_loop; ++i)
+  Test::Payload pload (16);
+  pload.length (16);
+  bool stop_loop {};
+  for (int i {}; i != 1000000 && !stop_loop; ++i)
     {
       try
         {
@@ -22,7 +23,7 @@ Server_Task::svc ()
         }
       catch (CORBA::Exception const &)
         {
-          stop_loop = 1;
+          stop_loop = true;
         }
     }
   return 0;

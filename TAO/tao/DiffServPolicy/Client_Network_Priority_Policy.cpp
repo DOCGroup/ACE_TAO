@@ -32,7 +32,7 @@ TAO_Client_Network_Priority_Policy::TAO_Client_Network_Priority_Policy (TAO_Clie
 CORBA::Policy_ptr
 TAO_Client_Network_Priority_Policy::create (CORBA::Any const &)
 {
-  CORBA::Policy_ptr policy = CORBA::Policy::_nil ();
+  CORBA::Policy_ptr policy {};
 
   ACE_NEW_THROW_EX (policy,
                     TAO_Client_Network_Priority_Policy (),

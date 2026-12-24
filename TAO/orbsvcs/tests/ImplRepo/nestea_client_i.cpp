@@ -1,19 +1,6 @@
 #include "nestea_client_i.h"
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
-#include "ace/ACE.h"
-
-
-Nestea_Client_i::Nestea_Client_i ()
-  : argc_ (0)
-  , argv_ (0)
-  , server_key_ (ACE::strnew (ACE_TEXT("key0")))
-  , server_ (Nestea_Bookshelf::_nil ())
-  , shutdown_server_(false)
-{
-}
-
 
 // Parses the command line arguments and returns an error status.
 
@@ -30,8 +17,7 @@ Nestea_Client_i::parse_args ()
         ++TAO_debug_level;
         break;
       case 'k':  // ior provide on command line
-        delete [] this->server_key_;
-        this->server_key_ = ACE::strnew (get_opts.opt_arg ());
+        this->server_key_ = get_opts.opt_arg ();
         break;
       case 's': // shutdown server before exiting
         this->shutdown_server_ = true;
@@ -63,7 +49,7 @@ Nestea_Client_i::run ()
 
   CORBA::String_var praise = this->server_->get_praise ();
   ACE_DEBUG ((LM_DEBUG, "Cans: %d\n"
-                        "Praise: %s\n",
+                        "Praise: %C\n",
                         this->server_->bookshelf_size (),
                         praise.in ()));
 
@@ -72,24 +58,17 @@ Nestea_Client_i::run ()
 
   praise = this->server_->get_praise ();
   ACE_DEBUG ((LM_DEBUG, "Cans: %d\n"
-                        "Praise: %s\n",
+                        "Praise: %C\n",
                         this->server_->bookshelf_size (),
                         praise.in ()));
 
-  if (shutdown_server_)
-    server_->shutdown();
+  if (this->shutdown_server_)
+  {
+    this->server_->shutdown ();
+  }
 
   return 0;
 }
-
-Nestea_Client_i::~Nestea_Client_i ()
-{
-  // Free resources
-  CORBA::release (this->server_);
-
-  delete [] this->server_key_;
-}
-
 
 int
 Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
@@ -110,21 +89,14 @@ Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
         return -1;
       }
 
-      if (this->server_key_ == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%s: no server key specified\n",
-                           this->argv_[0]),
-                          -1);
-
-      CORBA::Object_var server_object =
-        this->orb_->string_to_object (this->server_key_);
+      CORBA::Object_var server_object = this->orb_->string_to_object (this->server_key_.c_str ());
 
       this->server_ = Nestea_Bookshelf::_narrow (server_object.in ());
 
       if (CORBA::is_nil (server_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-            "Error: invalid server key <%s>\n", this->server_key_), -1);
+            "Error: invalid server key <%s>\n", this->server_key_.c_str ()), -1);
         }
     }
   catch (CORBA::Exception const &ex)

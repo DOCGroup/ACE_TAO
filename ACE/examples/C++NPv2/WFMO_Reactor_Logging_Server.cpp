@@ -3,15 +3,14 @@
 */
 
 #include "ace/config-all.h"
-#include <cstring>
 
 #if defined (ACE_WIN32)
 
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Thread_Manager.h"
+#include <cstring>
 #include <memory>
-#include "ace/OS_NS_string.h"
 
 #include "Reactor_Logging_Server_T.h"
 #include "Logging_Acceptor_Ex.h"
@@ -22,7 +21,7 @@ private:
   ACE_Manual_Event quit_seen_;
 
 public:
-  Quit_Handler (ACE_Reactor *r) : ACE_Event_Handler (r) {
+  explicit Quit_Handler (ACE_Reactor *r) : ACE_Event_Handler (r) {
     SetConsoleMode (ACE_STDIN, ENABLE_LINE_INPUT
                                | ENABLE_ECHO_INPUT
                                | ENABLE_PROCESSED_INPUT);
@@ -70,7 +69,7 @@ public:
 class Logging_Event_Handler_WFMO : public Logging_Event_Handler_Ex
 {
 public:
-  Logging_Event_Handler_WFMO (ACE_Reactor *r)
+  explicit Logging_Event_Handler_WFMO (ACE_Reactor *r)
     : Logging_Event_Handler_Ex (r) {}
 
 protected:
@@ -86,7 +85,7 @@ class Logging_Acceptor_WFMO : public Logging_Acceptor_Ex
 {
 public:
   // Simple constructor to pass ACE_Reactor to base class.
-  Logging_Acceptor_WFMO (ACE_Reactor *r = ACE_Reactor::instance ())
+  explicit Logging_Acceptor_WFMO (ACE_Reactor *r = ACE_Reactor::instance ())
     : Logging_Acceptor_Ex (r) {};
 
 protected:
@@ -112,7 +111,7 @@ static ACE_THR_FUNC_RETURN event_loop (void *arg) {
 
   reactor->owner (ACE_OS::thr_self ());
   reactor->run_reactor_event_loop ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 using Server_Logging_Daemon = Reactor_Logging_Server<Logging_Acceptor_WFMO>;

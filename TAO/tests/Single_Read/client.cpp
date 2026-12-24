@@ -1,25 +1,17 @@
 #include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
+#include "ace/SString.h"
 #include "testC.h"
 
-// Name of file contains ior.
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};
-  u_long iterations {20};
+  ACE_TString ior {ACE_TEXT ("file://ior")};
+  CORBA::ULong iterations {20};
   CORBA::ULong data_bytes {1000};
-  int shutdown_server {};
+  bool shutdown_server {};
 };
 
-// Default iterations.
-
-// Default number of bytes to send as data.
-
-// Flag indicates whether to shutdown remote server or not upon client
-// shutdown.
-
 static int
-parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:d:x"));
   int c {};
@@ -37,69 +29,66 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
         options.data_bytes = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'x':
-        options.shutdown_server = 1;
+        options.shutdown_server = true;
         break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k IOR "
-                           "-i iterations "
-                           "-d data bytes "
-                           "-x shutdown server "
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior> -i <iterations> -d <data bytes> -x\n"),
                            argv[0]),
                           -1);
       }
 
-  if (options.ior == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR for the servant\n"), -1);
+  if (options.ior.empty ())
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Please specify the IOR for the servant\n")), -1);
+    }
 
   if (options.data_bytes < 10)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify a value of more than 10 bytes\n"),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Please specify a value of at least 10 bytes\n")),
+                        -1);
+    }
 
-  // Indicates successful parsing of command line.
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
-      // Initialize the ORB.
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      // Initialize options based on command-line arguments.
-      int parse_args_result = parse_args (argc, argv, options);
-      if (parse_args_result != 0)
-        return parse_args_result;
+      if (parse_args (argc, argv, options) != 0)
+      {
+        return 1;
+      }
 
-      // Get an object reference from the argument string.
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      // Try to narrow the object reference to a <test> reference.
       test_var const test_object = test::_narrow (object.in ());
 
-      test::data the_data0 (options.data_bytes);
-      the_data0.length (options.data_bytes);
+      CORBA::ULong const data_bytes0 = options.data_bytes;
+      CORBA::ULong const data_bytes1 = options.data_bytes * 10;
+      CORBA::ULong const data_bytes2 = data_bytes1 / 100;
 
-      options.data_bytes *= 10;
-      test::data the_data1 (options.data_bytes);
-      the_data1.length (options.data_bytes);
+      test::data the_data0 (data_bytes0);
+      the_data0.length (data_bytes0);
 
-      options.data_bytes /= 100;
-      test::data the_data2 (options.data_bytes);
-      the_data2.length (options.data_bytes);
+      test::data the_data1 (data_bytes1);
+      the_data1.length (data_bytes1);
 
-      for (CORBA::ULong i = 1; i <= options.iterations; ++i)
+      test::data the_data2 (data_bytes2);
+      the_data2.length (data_bytes2);
+
+      for (CORBA::ULong i {1}; i <= options.iterations; ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "client: Iteration %d @ %T\n",
+                      ACE_TEXT ("client: Iteration %u @ %T\n"),
                       i));
 
           // Invoke the oneway method.
@@ -119,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (options.shutdown_server)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P|%t) Sending a shutdown call..\n"));
+                      ACE_TEXT ("(%P|%t) Sending a shutdown call..\n")));
           test_object->shutdown ();
         }
 

@@ -43,18 +43,16 @@ TAO_RT_Collocation_Resolver::is_collocated (CORBA::Object_ptr object) const
     }
 
   /// Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources &tss =
-    *orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources const &tss = *orb_core->get_tss_resources ();
 
   // Get the lane for this thread.
   TAO_Thread_Lane * const current_thread_lane = static_cast <TAO_Thread_Lane *> (tss.lane_);
 
-  TAO_Thread_Pool *current_thread_pool = nullptr;
-
   // If we don't have a lane, we don't have a pool.
-  if (current_thread_lane)
-    current_thread_pool =
-      std::addressof (current_thread_lane->pool ());
+  TAO_Thread_Pool * const current_thread_pool =
+    current_thread_lane != nullptr
+      ? std::addressof (current_thread_lane->pool ())
+      : nullptr;
 
   // If the pools don't match, then the current thread belongs to a
   // different pool than POA.  Therefore, this object is not
@@ -103,10 +101,7 @@ TAO_RT_Collocation_Resolver::is_collocated (CORBA::Object_ptr object) const
 
   // If it matches the current thread's priority, then we are
   // collocated.  Otherwise we are not.
-  if (target_priority == current_thread_lane->lane_priority ())
-    return true;
-  else
-    return false;
+  return target_priority == current_thread_lane->lane_priority ();
 }
 
 ACE_STATIC_SVC_DEFINE (TAO_RT_Collocation_Resolver,

@@ -11,10 +11,7 @@ Web_Server::Iterator_Factory_ptr
 get_iterator (CORBA::ORB_ptr orb);
 
 // Perform file requests
-void invoke_requests (int argc,
-                      ACE_TCHAR *argv[],
-                      int *request_count,
-                      Web_Server::Iterator_Factory_ptr f);
+void invoke_requests (int argc, ACE_TCHAR *argv[], int &request_count, Web_Server::Iterator_Factory_ptr f);
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -67,15 +64,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ::invoke_requests (argc,
                          argv,
-                         &request_count,
+                         request_count,
                          factory.in ());
 
       // Run the ORB event loop.
       while (request_count > 0)
         {
-          CORBA::Boolean more_work;
-
-          more_work = orb->work_pending ();
+          bool const more_work = orb->work_pending ();
 
           if (more_work)
             {
@@ -146,10 +141,7 @@ get_iterator (CORBA::ORB_ptr o)
   return factory;
 }
 
-void invoke_requests (int argc,
-                      ACE_TCHAR *argv[],
-                      int *request_count,
-                      Web_Server::Iterator_Factory_ptr f)
+void invoke_requests (int argc, ACE_TCHAR *argv[], int &request_count, Web_Server::Iterator_Factory_ptr f)
 {
   Web_Server::Iterator_Factory_var factory =
     Web_Server::Iterator_Factory::_duplicate (f);
@@ -160,16 +152,12 @@ void invoke_requests (int argc,
        ++i)
     {
       Iterator_Handler *handler {};
-      ACE_NEW_THROW_EX (handler,
-                        Iterator_Handler,
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (handler, Iterator_Handler (request_count), CORBA::NO_MEMORY ());
 
       // Transfer ownership to the POA.
       PortableServer::ServantBase_var tmp (handler);
 
       // This ends up being an AMI call, so it won't block.
-      handler->run (request_count,
-                    ACE_TEXT_ALWAYS_CHAR(argv[i + 1]),
-                    factory.in ());
+      handler->run (ACE_TEXT_ALWAYS_CHAR (argv[i + 1]), factory.in ());
     }
 }

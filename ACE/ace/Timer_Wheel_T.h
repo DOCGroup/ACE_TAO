@@ -9,6 +9,8 @@
 
 #include "ace/Timer_Queue_T.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -36,7 +38,10 @@ public:
   using Wheel = ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
   using Node = ACE_Timer_Node_T<TYPE>;
 
-  ACE_Timer_Wheel_Iterator_T (Wheel &);
+  explicit ACE_Timer_Wheel_Iterator_T (Wheel &);
+  ACE_Timer_Wheel_Iterator_T (ACE_Timer_Wheel_Iterator_T const &) = default;
+  ACE_Timer_Wheel_Iterator_T &operator= (ACE_Timer_Wheel_Iterator_T const &) = delete;
+  ACE_Timer_Wheel_Iterator_T &operator= (ACE_Timer_Wheel_Iterator_T &&) = delete;
   ~ACE_Timer_Wheel_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -58,7 +63,7 @@ protected:
   /// Current position in the timing wheel
   u_int spoke_;
 
-  /// Pointer to the current node in the list indexed by @c spoke_.
+  /// Pointer to the current node in the list indexed by @c pos_.
   ACE_Timer_Node_T<TYPE> *current_node_ {};
 private:
   void goto_next(u_int start_spoke);
@@ -182,7 +187,7 @@ private:
   int power2bits (int n, int min_bits, int max_bits);
 
   /// Timing Wheel.
-  ACE_Timer_Node_T<TYPE>** spokes_;
+  std::unique_ptr<ACE_Timer_Node_T<TYPE> *[]> spokes_ {};
   /// Size of the timing wheel.
   u_int spoke_count_ {};
   /// Number of timer_id bits used for the spoke

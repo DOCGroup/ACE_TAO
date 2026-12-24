@@ -9,8 +9,8 @@
 #include "test_config.h"
 #include "Reactor_Performance_Test.h"
 
-#include "ace/Acceptor.h"
 #include <memory>
+#include "ace/Acceptor.h"
 #include "ace/Connector.h"
 #include "ace/Get_Opt.h"
 #include "ace/Profile_Timer.h"
@@ -19,7 +19,6 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Select_Reactor.h"
 #include "ace/WFMO_Reactor.h"
-#include <utility>
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
@@ -177,8 +176,7 @@ client (void *arg)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) running client\n")));
 
-  ACE_INET_Addr *connection_addr =
-    reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *connection_addr = static_cast<ACE_INET_Addr *> (arg);
   CONNECTOR connector;
 
   int i;
@@ -212,21 +210,23 @@ client (void *arg)
 
   // Connection all <opt_nconnections> svc_handlers
   int const result = connector.connect_n (opt_nconnections,
-                                          writers.get (),
-                                          addresses.get (),
-                                          failed_svc_handlers.get ());
+                                    writers.get (),
+                                    addresses.get (),
+                                    failed_svc_handlers.get ());
   if (result == -1)
     {
       // Print out the connections that failed...
       for (i = 0; i < opt_nconnections; ++i)
-        if (failed_svc_handlers.get ()[i])
-          {
-            ACE_INET_Addr failed_addr = addresses.get()[i];
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%t) connection failed to %s, %d\n"),
-                        failed_addr.get_host_name (),
-                        failed_addr.get_port_number ()));
-          }
+        {
+          if (failed_svc_handlers.get ()[i])
+            {
+              ACE_INET_Addr failed_addr = addresses.get()[i];
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%t) connection failed to %C, %d\n"),
+                          failed_addr.get_host_name (),
+                          failed_addr.get_port_number ()));
+            }
+        }
       return ACE_THR_FUNC_RETURN_NULL;
     }
 
@@ -234,12 +234,18 @@ client (void *arg)
   // ACE_Svc_handler pointers in each writers[] position.  Iterate to
   // send data
   for (int j = 0; j < opt_nloops; ++j)
-    for (i = 0; i < opt_nconnections; ++i)
-      if (writers[i]->send_data () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("writer::send_data")),
-                          0);
+    {
+      for (i = 0; i < opt_nconnections; ++i)
+        {
+          if (writers[i]->send_data () == -1)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%t) %p\n"),
+                          ACE_TEXT ("writer::send_data")));
+              return ACE_THR_FUNC_RETURN_NULL;
+            }
+        }
+    }
   // Cleanup
   for (i = 0; i < opt_nconnections; ++i)
     {
@@ -326,9 +332,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("dswc:l:"), 1);
   for (int c; (c = getopt ()) != -1; )
-  //FUZZ: enble check_for_lack_ACE_OS
-    switch (c)
-      {
+    {
+      //FUZZ: enble check_for_lack_ACE_OS
+      switch (c)
+        {
       case 's':
         opt_select_reactor = 1;
         break;
@@ -344,22 +351,14 @@ run_main (int argc, ACE_TCHAR *argv[])
       case 'd':
         opt_debug = 1;
         break;
-      }
+        }
+    }
 
   // Sets up the correct reactor (based on platform and options).
   create_reactor ();
 
   // Manage memory automagically.
   std::unique_ptr<ACE_Reactor> reactor (ACE_Reactor::instance ());
-  std::unique_ptr<ACE_Reactor_Impl> impl;
-
-  // If we are using other that the default implementation, we must
-  // clean up.
-  if (opt_select_reactor || opt_wfmo_reactor)
-    {
-      std::unique_ptr<ACE_Reactor_Impl> auto_impl (ACE_Reactor::instance ()->implementation ());
-      impl = std::move(auto_impl);
-    }
 
   Read_Handler::set_countdown (opt_nconnections);
 
@@ -386,7 +385,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                                  ACE_DEFAULT_SERVER_HOST);
 
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (client),
+      (client,
        &connection_addr,
        THR_NEW_LWP | THR_DETACHED) == -1)
     {

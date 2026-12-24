@@ -3,14 +3,15 @@
 
 #include "FooS.h"
 #include "CallbackC.h"
-#include "ace/SString.h"
+#include "ace/Thread_Mutex.h"
+#include <atomic>
 
 class FooServantList;
 
 class Foo_i : public virtual POA_Foo
 {
   public:
-    Foo_i(const char* servant_name, FooServantList* mgr);
+    explicit Foo_i (FooServantList *mgr);
     ~Foo_i () override = default;
     Foo_i (Foo_i const &) = delete;
     Foo_i (Foo_i &&) = delete;
@@ -66,25 +67,23 @@ class Foo_i : public virtual POA_Foo
 
     void done () override;
 
-    void active (bool flag);
+    void active (bool const flag);
 
-    bool active ();
+    bool active () const;
 
   private:
-    using AtomicLong = ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long>;
-    using AtomicUnsigned = ACE_Atomic_Op <TAO_SYNCH_MUTEX, unsigned>;
-    using AtomicBool = ACE_Atomic_Op <TAO_SYNCH_MUTEX, bool>;
+    using AtomicLong = std::atomic<CORBA::Long>;
+    using AtomicUnsigned = std::atomic<unsigned>;
+    using AtomicBool = std::atomic<bool>;
 
-    AtomicLong value_;
-    AtomicUnsigned count_op1_;
-    AtomicUnsigned count_op2_;
-    AtomicUnsigned count_op3_;
-    AtomicUnsigned count_op4_;
-    AtomicUnsigned count_op5_;
+    AtomicLong value_ {0};
+    AtomicUnsigned count_op3_ {0};
+    AtomicUnsigned count_op4_ {0};
 
-    ACE_CString     servant_name_;
+    // Borrowed manager pointer; FooServantList outlives its activated servants.
     FooServantList *mgr_;
-    AtomicBool      active_;
+    AtomicBool active_ {true};
+    TAO_SYNCH_MUTEX callback_lock_;
     Callback_var callback_;
 };
 

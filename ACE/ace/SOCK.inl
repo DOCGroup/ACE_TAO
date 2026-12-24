@@ -9,8 +9,7 @@ ACE_SOCK::set_option (int level,
                       int optlen) const
 {
   ACE_TRACE ("ACE_SOCK::set_option");
-  return ACE_OS::setsockopt (this->get_handle (), level,
-                             option, (char *) optval, optlen);
+  return ACE_OS::setsockopt (this->get_handle (), level, option, static_cast<char *> (optval), optlen);
 }
 
 /// Provides access to the ACE_OS::getsockopt system call.
@@ -22,8 +21,7 @@ ACE_SOCK::get_option (int level,
                       int *optlen) const
 {
   ACE_TRACE ("ACE_SOCK::get_option");
-  return ACE_OS::getsockopt (this->get_handle (), level,
-                             option, (char *) optval, optlen);
+  return ACE_OS::getsockopt (this->get_handle (), level, option, static_cast<char *> (optval), optlen);
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

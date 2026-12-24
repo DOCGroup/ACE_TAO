@@ -1,8 +1,7 @@
 #include "orbsvcs/Event/EC_RTCORBA_Dispatching.h"
 #include "tao/RTCORBA/Priority_Mapping.h"
+
 #include <memory>
-
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_RTCORBA_Dispatching::
@@ -14,17 +13,14 @@ TAO_EC_RTCORBA_Dispatching::
     , current_ (RTCORBA::Current::_duplicate (current))
 {
   CORBA::ULong const number_lanes = this->lanes_.length ();
-  ACE_NEW (this->tasks_, TAO_EC_Dispatching_Task[number_lanes]);
+  this->tasks_ = std::make_unique<TAO_EC_Dispatching_Task[]> (number_lanes);
   for (CORBA::ULong i {}; i != this->lanes_.length (); ++i)
     {
       this->tasks_[i].thr_mgr (std::addressof (this->thread_manager_));
     }
 }
 
-TAO_EC_RTCORBA_Dispatching::~TAO_EC_RTCORBA_Dispatching ()
-{
-  delete[] this->tasks_;
-}
+TAO_EC_RTCORBA_Dispatching::~TAO_EC_RTCORBA_Dispatching () = default;
 
 void
 TAO_EC_RTCORBA_Dispatching::activate ()

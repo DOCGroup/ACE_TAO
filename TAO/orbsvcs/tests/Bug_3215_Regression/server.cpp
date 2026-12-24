@@ -1,9 +1,10 @@
 #include "Hello.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
 #include "tao/IORManipulation/IORManip_Loader.h"
 #include "tao/PortableServer/PortableServer.h"
+#include "tao/Utils/PolicyList_Destroyer.h"
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "ServerORBInitializer2.h"
 #include "ServerRequest_Interceptor2.h"
@@ -11,12 +12,17 @@
 #include "tao/ORBInitializer_Registry.h"
 // Make sure this file is included to avoid permanent forward problems in win32.
 #include "orbsvcs/FaultTolerance/FT_ClientService_Activate.h"
+#include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
-TAO_IOP::TAO_IOR_Manipulation_var iorm = 0;
+struct Server_Options
+{
+  ACE_TString ior_output_file { ACE_TEXT ("test.ior") };
+};
+
+using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
@@ -25,24 +31,22 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("usage: %s -o <iorfile>\n"),
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 CORBA::Object_ptr
-make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version, CORBA::Object_ptr ref )
+make_iogr (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
+           char const *domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version, CORBA::Object_ptr ref)
 {
   FT::TagFTGroupTaggedComponent ft_tag_component;
   // Create the list
@@ -72,14 +76,14 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
 
   // Set the property
-  CORBA::Boolean retval = iorm->set_property (&iogr_prop, new_ref.in ());
+  CORBA::Boolean const has_property = iorm->set_property (&iogr_prop, new_ref.in ());
 
   // Set the primary
   // See we are setting the second ior as the primary
-  if (retval != 0)
-    {
-      retval = iorm->set_primary (&iogr_prop, new_ref.in (), new_ref.in ());
-    }
+  if (has_property)
+  {
+    iorm->set_primary (&iogr_prop, new_ref.in (), new_ref.in ());
+  }
 
   return new_ref._retn ();
 }
@@ -93,6 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer2,
                       -1);  // No exceptions yet!
+      // Keep this non-owning alias for set_server_iogr; the var owns the initializer.
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
 
@@ -109,43 +114,32 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                             1);
         }
 
       PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
-      CORBA::PolicyList policies (2);
-      policies.length (2);
+      PortableServer::POA_var my_poa;
+      {
+        TAO::Utils::PolicyList_Destroyer policies (2);
+        policies.length (2);
 
-      policies[0] =
-        root_poa->create_id_assignment_policy (PortableServer::USER_ID);
+        policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      policies[1] =
-        root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+        policies[1] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
+        my_poa = root_poa->create_POA ("my_poa", poa_manager.in (), policies);
+      }
 
-      PortableServer::POA_var my_poa =
-        root_poa->create_POA ("my_poa",
-                              poa_manager.in (),
-                              policies);
-
-      // Creation of the new POA is over, so destroy the Policy_ptr's.
-      for (CORBA::ULong i = 0; i < policies.length (); ++i)
-        {
-          CORBA::Policy_ptr policy = policies[i];
-          policy->destroy ();
-        }
-
-      if (parse_args (argc, argv) != 0)
+      Server_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in (), Test::Hello::_nil ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in ()), 1);
       // ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var holder (hello_impl);
 
@@ -161,30 +155,33 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (hello.in ());
 
       // Get a ref to the IORManipulation object
-      CORBA::Object_var IORM =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+      CORBA::Object_var iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-      // Narrow
-      iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
+      TAO_IOP::TAO_IOR_Manipulation_var iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
-      CORBA::Object_var iortmp =
-        orb->string_to_object (ior.in ());
+      CORBA::Object_var iortmp = orb->string_to_object (ior.in ());
 
-      CORBA::Object_var iogr = make_iogr ("Domain_1", 1, 1, iortmp.in ());
+      CORBA::Object_var iogr = make_iogr (iorm.in (), "Domain_1", 1, 1, iortmp.in ());
+      CORBA::String_var iorgr_string = orb->object_to_string (iogr.in ());
 
-
-      CORBA::String_var iorgr_string =
-        orb->object_to_string (iogr.in ());
-
-
-      // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        File_Ptr output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
-        ACE_OS::fprintf (output_file.get (), "%s", iorgr_string.in ());
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
+
+        if (ACE_OS::fprintf (output_file.get (), "%s", iorgr_string.in ()) < 0)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot write output file for IOR: %s"),
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
       }
 
       temp_initializer->set_server_iogr (iogr.in ());
@@ -193,7 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) server - event loop finished\n")));
 
       root_poa->destroy (true, true);
 

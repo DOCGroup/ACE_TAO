@@ -17,9 +17,8 @@ TAO_NotifyLog_i::TAO_NotifyLog_i (CORBA::ORB_ptr orb,
 {
   CosNotifyChannelAdmin::ChannelID channel_id;
 
-  CosNotification::QoSProperties initial_qos;
-  CosNotification::AdminProperties initial_admin;
-
+  CosNotification::QoSProperties const initial_qos;
+  CosNotification::AdminProperties const initial_admin;
 
   ACE_ASSERT (!CORBA::is_nil (this->notify_factory_.in ()));
 
@@ -45,8 +44,9 @@ TAO_NotifyLog_i::copy (DsLogAdmin::LogId &id)
   CosNotification::AdminProperties* admin = get_admin ();
 
   DsNotifyLogAdmin::NotifyLog_var log =
-    notifyLogFactory->create (DsLogAdmin::halt, 0, thresholds_, static_cast<CosNotification::QoSProperties const> (*qos),
-                               static_cast<CosNotification::AdminProperties const> (*admin), id);
+    notifyLogFactory->create (
+        DsLogAdmin::halt, 0, thresholds_, static_cast<CosNotification::QoSProperties const &> (*qos),
+        static_cast<CosNotification::AdminProperties const &> (*admin), id);
 
   this->copy_attributes (log.in ());
 
@@ -64,8 +64,9 @@ TAO_NotifyLog_i::copy_with_id (DsLogAdmin::LogId id)
   CosNotification::AdminProperties* admin = get_admin ();
 
   DsNotifyLogAdmin::NotifyLog_var log =
-    notifyLogFactory->create_with_id (id, DsLogAdmin::halt, 0, thresholds_, static_cast<CosNotification::QoSProperties const> (*qos),
-                               static_cast<CosNotification::AdminProperties const> (*admin));
+    notifyLogFactory->create_with_id (
+        id, DsLogAdmin::halt, 0, thresholds_, static_cast<CosNotification::QoSProperties const &> (*qos),
+        static_cast<CosNotification::AdminProperties const &> (*admin));
 
   this->copy_attributes (log.in ());
 

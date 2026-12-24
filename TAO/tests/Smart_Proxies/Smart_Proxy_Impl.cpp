@@ -14,7 +14,7 @@ Smart_Test_Factory::create_proxy (Test_ptr proxy)
    ACE_DEBUG ((LM_DEBUG,
                "create_smart_proxy\n"));
 
-   if (CORBA::is_nil (proxy) == 0)
+   if (!CORBA::is_nil (proxy))
    {
      ACE_NEW_RETURN (proxy, Smart_Test_Proxy (proxy), nullptr);
    }

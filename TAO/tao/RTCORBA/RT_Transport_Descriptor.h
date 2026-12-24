@@ -33,9 +33,12 @@ class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor
   : public TAO_Transport_Descriptor_Interface
 {
 public:
+  TAO_RT_Transport_Descriptor (TAO_RT_Transport_Descriptor const &) = delete;
+  TAO_RT_Transport_Descriptor &operator= (TAO_RT_Transport_Descriptor const &) = delete;
+  TAO_RT_Transport_Descriptor (TAO_RT_Transport_Descriptor &&) = delete;
+  TAO_RT_Transport_Descriptor &operator= (TAO_RT_Transport_Descriptor &&) = delete;
   TAO_RT_Transport_Descriptor () = delete;
-  TAO_RT_Transport_Descriptor (TAO_Endpoint *endpoint,
-                               CORBA::Boolean flag = false);
+  explicit TAO_RT_Transport_Descriptor (TAO_Endpoint *endpoint, CORBA::Boolean flag = false);
   ~TAO_RT_Transport_Descriptor () override;
 
   /// Insert Properties.
@@ -57,11 +60,11 @@ public:
   /// @}
 
 private:
-  /// Stack of properties.
+  /// Manually linked properties; owned here only when delete_properties_ is true.
   TAO_RT_Transport_Descriptor_Property *property_list_ {};
 
-  /// Flag to delete properties.
-  int delete_properties_;
+  /// Indicates whether this descriptor owns the linked properties.
+  bool delete_properties_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

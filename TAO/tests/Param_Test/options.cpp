@@ -17,8 +17,8 @@ Options::Options ()
     test_type_ (Options::NO_TEST),
     invoke_type_ (Options::SII),
     loop_count_ (1),
-    debug_ (0),
-    shutdown_ (0)
+    debug_ (false),
+    shutdown_ (false)
 {
 }
 
@@ -36,7 +36,7 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
       {
       case 'd':  // debug flag
         ++TAO_debug_level;
-        this->debug_ = 1;
+        this->debug_ = true;
         break;
 
       case 'x':
@@ -251,12 +251,23 @@ Options::read_ior (ACE_TCHAR *filename)
                         -1);
     }
   ACE_Read_Buffer ior_buffer (f_handle, true);
-  this->ior_ = ior_buffer.read ();
+  ACE_Read_Buffer_Unique_Ptr const ior (
+    ior_buffer.read (), {ior_buffer.alloc ()});
 
-  if (this->ior_.in () == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to allocate memory to read ior: %p\n"),
-                      -1);
+  if (!ior)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to allocate memory to read ior: %m\n"),
+                        -1);
+    }
+  char * const copy = CORBA::string_dup (ior.get ());
+  if (copy == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to duplicate IOR string: %m\n"),
+                        -1);
+    }
+  this->ior_ = copy;
   return 0;
 }
 

@@ -188,8 +188,10 @@ ACE_Token_Invariant_Manager::get_mutex (ACE_TCHAR const *token_name,
         }
 
       if (mutex_collection_.find (name, inv) == -1)
-        // We did not find one in the collection.
-        return -1;
+        {
+          // We did not find one in the collection.
+          return -1;
+        }
     }
 
   return 0;
@@ -215,8 +217,10 @@ ACE_Token_Invariant_Manager::get_rwlock (ACE_TCHAR const *token_name,
         }
 
       if (rwlock_collection_.find (name, inv) == -1)
-        // We did not find one in the collection.
-        return -1;
+        {
+          // We did not find one in the collection.
+          return -1;
+        }
     }
 
   return 0;
@@ -228,14 +232,14 @@ ACE_Token_Invariant_Manager::~ACE_Token_Invariant_Manager ()
 
   MUTEX_COLLECTION::ITERATOR iterator (mutex_collection_);
 
-  for (MUTEX_COLLECTION::ENTRY *temp = nullptr;
+  for (MUTEX_COLLECTION::ENTRY *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     delete temp->int_id_;
 
   RWLOCK_COLLECTION::ITERATOR iterator2 (rwlock_collection_);
 
-  for (RWLOCK_COLLECTION::ENTRY *temp2 = nullptr;
+  for (RWLOCK_COLLECTION::ENTRY *temp2 {};
        iterator2.next (temp2) != 0;
        iterator2.advance ())
     delete temp2->int_id_;

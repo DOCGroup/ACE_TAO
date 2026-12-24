@@ -10,6 +10,15 @@
 
 namespace ACE_RMCast
 {
+  namespace
+  {
+    void set_buffer_size (ACE_SOCK const &socket, int option)
+    {
+      int bytes = 131070;
+      socket.set_option (SOL_SOCKET, option, std::addressof (bytes), sizeof (bytes));
+    }
+  }
+
   Link::
   ~Link ()
   {
@@ -29,35 +38,14 @@ namespace ACE_RMCast
         stop_ (false)
 
   {
-    ACE_OS::srand (static_cast<unsigned int> (ACE_OS::time (0)));
+    ACE_OS::srand (static_cast<unsigned int> (ACE_OS::time (nullptr)));
 
-
-    rsock_.set_option (IP_MULTICAST_LOOP, 0);
-    // rsock_.set_option (IP_MULTICAST_TTL, 0);
-
-    // Set recv/send buffers.
-    //
-    {
-      int r (131070);
-      int s (sizeof (r));
-
-      static_cast<ACE_SOCK&> (rsock_).set_option (
-        SOL_SOCKET, SO_RCVBUF, std::addressof (r), s);
-
-      static_cast<ACE_SOCK&> (ssock_).set_option (
-        SOL_SOCKET, SO_RCVBUF, std::addressof (r), s);
-
-      rsock_.get_option (SOL_SOCKET, SO_RCVBUF, std::addressof (r), std::addressof (s));
-      //cerr << 5 << "recv buffer size: " << r << endl;
-
-      ssock_.get_option (SOL_SOCKET, SO_RCVBUF, std::addressof (r), std::addressof (s));
-      //cerr << 5 << "send buffer size: " << r << endl;
-    }
+    set_buffer_size (ssock_, SO_SNDBUF);
 
     // Bind address and port.
     //
     if (ACE_OS::connect (ssock_.get_handle (),
-                         reinterpret_cast<sockaddr*> (addr_.get_addr ()),
+                         static_cast<sockaddr*> (addr_.get_addr ()),
                          addr_.get_addr_size ()) == -1)
     {
       ACE_OS::perror ("connect: ");
@@ -74,7 +62,10 @@ namespace ACE_RMCast
   {
     Element::in_start (in);
 
-    rsock_.join (addr_);
+    if (rsock_.join (addr_) == 0)
+      {
+        set_buffer_size (rsock_, SO_RCVBUF);
+      }
 
     // Start receiving thread.
     //
@@ -158,13 +149,13 @@ namespace ACE_RMCast
     if (os.length () > size_t (params_.max_packet_size ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "packet length (%d) exceeds max_poacket_size (%d)\n",
+                  "packet length (%B) exceeds max_poacket_size (%d)\n",
                   os.length (), params_.max_packet_size ()));
 
       for (Message::ProfileIterator i (m->begin ()); !i.done (); i.advance ())
       {
         ACE_ERROR ((LM_ERROR,
-                    "profile id: %d; size: %d\n",
+                    "profile id: %d; size: %B\n",
                     (*i).ext_id_, (*i).int_id_->size ()));
       }
 
@@ -186,7 +177,7 @@ namespace ACE_RMCast
   {
     size_t max_packet_size (params_.max_packet_size ());
 
-    std::unique_ptr<char[]> holder (new char[max_packet_size + ACE_CDR::MAX_ALIGNMENT]);
+    std::unique_ptr<char[]> holder = std::make_unique<char[]> (max_packet_size + ACE_CDR::MAX_ALIGNMENT);
 
     char* data = ACE_ptr_align_binary (holder.get (), ACE_CDR::MAX_ALIGNMENT);
 
@@ -275,14 +266,17 @@ namespace ACE_RMCast
 
       while (true)
       {
-        u16 id, size;
+        u16 id, profile_size;
 
-        if (!((is >> id) && (is >> size))) break;
+        if (!((is >> id) && (is >> profile_size)))
+        {
+          break;
+        }
 
         //cerr << 6 << "reading profile with id " << id << " "
         //     << profile_size << " bytes long" << endl;
 
-        Profile::Header hdr (id, size);
+        Profile::Header hdr (id, profile_size);
 
         if (id == SN::id)
           {
@@ -322,7 +316,7 @@ namespace ACE_RMCast
   ACE_THR_FUNC_RETURN Link::
   recv_thunk (void* obj)
   {
-    reinterpret_cast<Link*> (obj)->recv ();
+    static_cast<Link*> (obj)->recv ();
     return ACE_THR_FUNC_RETURN_NULL;
   }
 

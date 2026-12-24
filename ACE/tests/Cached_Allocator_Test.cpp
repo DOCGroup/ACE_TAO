@@ -5,13 +5,14 @@
  */
 
 #include "test_config.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Malloc_T.h"
 #include "ace/High_Res_Timer.h"
 
 #include "ace/Synch_Traits.h"
 #include "ace/Null_Mutex.h"
+
+#include <cstring>
 
 using DYNAMIC_ALLOCATOR = ACE_Dynamic_Cached_Allocator<ACE_MT_SYNCH::NULL_MUTEX>;
 
@@ -116,18 +117,20 @@ run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Cached_Allocator_Test"));
 
-  size_t chunk_size = 0;
-  size_t n_chunks   = 0;
-  size_t requested_size = 0;
-  size_t depth = 0;
+  size_t chunk_size {};
+  size_t n_chunks   {};
+  size_t requested_size {};
+  size_t depth {};
   char *ptr1 {};
   char *ptr2 {};
   char *ptr3 {};
   char *ptr4 {};
-  ACE_UINT32 loops = 0;
+  ACE_UINT32 loops {};
 
-  const char *str1 = "12345678";
-  const char *str3 = "ABCDEFGH";
+  constexpr char str1[] = "12345678";
+  constexpr char str3[] = "ABCDEFGH";
+
+  static_assert (sizeof str1 == sizeof str3);
 
   if (argc < 2)
     {
@@ -140,7 +143,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   n_chunks = 2;
 
-  for (chunk_size = 1; chunk_size <= 9; ++chunk_size) // 9 is strlen(str1 or str2) + 1
+  for (chunk_size = 1; chunk_size <= sizeof str1; ++chunk_size)
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT (" (%t) Creating allocator: ")

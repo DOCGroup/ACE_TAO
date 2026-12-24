@@ -49,9 +49,11 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Sig_Handler)
 ACE_Sig_Handler::~ACE_Sig_Handler ()
 {
   for (int s = 1; s < ACE_NSIG; ++s)
-    if (ACE_Sig_Handler::signal_handlers_[s])
     {
-      ACE_Sig_Handler::remove_handler_i (s);
+      if (ACE_Sig_Handler::signal_handlers_[s])
+      {
+        ACE_Sig_Handler::remove_handler_i (s);
+      }
     }
 }
 
@@ -70,7 +72,7 @@ ACE_Sig_Handler::sig_pending ()
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
           ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-          ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, 0));
+          ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, 0));
   return ACE_Sig_Handler::sig_pending_ != 0;
 }
 
@@ -82,7 +84,7 @@ ACE_Sig_Handler::sig_pending (int pending)
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
           ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-          ACE_GUARD (ACE_Recursive_Thread_Mutex, m, *lock));
+          ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, m, *lock));
   ACE_Sig_Handler::sig_pending_ = pending;
 }
 
@@ -93,7 +95,7 @@ ACE_Sig_Handler::handler (int signum)
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
 
   if (ACE_Sig_Handler::in_range (signum))
     {
@@ -132,7 +134,7 @@ ACE_Sig_Handler::handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
 
   return ACE_Sig_Handler::handler_i (signum, new_sh);
 }
@@ -192,7 +194,7 @@ ACE_Sig_Handler::register_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   return ACE_Sig_Handler::register_handler_i (signum,
                                               new_sh,
@@ -241,7 +243,7 @@ ACE_Sig_Handler::remove_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
   {
@@ -278,12 +280,14 @@ ACE_Sig_Handler::dispatch (int signum, siginfo_t *siginfo, ucontext_t *ucontext)
       }
 #if defined (ACE_WIN32)
       else
-        // Win32 is weird in the sense that it resets the signal
-        // disposition to SIG_DFL after a signal handler is
-        // dispatched.  Therefore, to workaround this "feature" we
-        // must re-register the <ACE_Event_Handler> with <signum>
-        // explicitly.
-        ACE_Sig_Handler::register_handler_i (signum, eh);
+        {
+          // Win32 is weird in the sense that it resets the signal
+          // disposition to SIG_DFL after a signal handler is
+          // dispatched.  Therefore, to workaround this "feature" we
+          // must re-register the <ACE_Event_Handler> with <signum>
+          // explicitly.
+          ACE_Sig_Handler::register_handler_i (signum, eh);
+        }
 #endif /* ACE_WIN32*/
     }
 }
@@ -361,7 +365,7 @@ ACE_Sig_Handlers::register_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
     {
@@ -384,9 +388,11 @@ ACE_Sig_Handlers::register_handler (int signum,
           // RESTART_MODE can only be changed by 3rd party libraries.
           if (ACE_BIT_DISABLED (sa.flags (), SA_RESTART)
               && ACE_Sig_Handlers::third_party_sig_handler_)
-            // Toggling is disallowed since we might break 3rd party
-            // code.
-            return -1;
+            {
+              // Toggling is disallowed since we might break 3rd party
+              // code.
+              return -1;
+            }
 
           // Note that we've seen a 3rd party handler...
           ACE_Sig_Handlers::third_party_sig_handler_ = true;
@@ -491,7 +497,7 @@ ACE_Sig_Handlers::remove_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
     {
@@ -568,14 +574,16 @@ ACE_Sig_Handlers::dispatch (int signum, siginfo_t *siginfo, ucontext_t *ucontext
 
   ACE_SIG_HANDLERS_ITERATOR handler_iterator (*handler_set);
 
-  for (ACE_Event_Handler **eh = nullptr;
+  for (ACE_Event_Handler **eh {};
        handler_iterator.next (eh) != 0;
        )
-    if ((*eh)->handle_signal (signum, siginfo, ucontext) == -1)
+    {
+      if ((*eh)->handle_signal (signum, siginfo, ucontext) == -1)
       {
         handler_set->remove (*eh);
         delete *eh;
       }
+    }
 }
 
 /// Return the first item in the list of handlers.  Note that this will

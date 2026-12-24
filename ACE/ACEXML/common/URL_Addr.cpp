@@ -1,5 +1,9 @@
 #include "ACEXML/common/URL_Addr.h"
 
+#include <cstring>
+#include <memory>
+#include <new>
+
 #if !defined (__ACEXML_INLINE__)
 #include "ACEXML/common/URL_Addr.inl"
 #endif /* __ACEXML_INLINE__ */
@@ -9,13 +13,13 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
-#include <memory>
 
-ACEXML_URL_Addr::ACEXML_URL_Addr ()
-  : path_name_ (0),
-    addr_string_ (0),
-    addr_string_len_ (0)
+ACEXML_URL_Addr::ACEXML_URL_Addr () = default;
+
+void
+ACEXML_URL_Addr::Free_Deleter::operator() (ACEXML_Char *ptr) const
 {
+  ACE_OS::free (ptr);
 }
 
 int
@@ -46,19 +50,24 @@ ACEXML_URL_Addr::addr_to_string (int ipaddr_format)
   size_t const size = this->calculate_length (ipaddr_format);
   if (size > this->addr_string_len_)
     {
-      ACE_ALLOCATOR_RETURN (this->addr_string_,
-                            static_cast<ACEXML_Char *> (ACE_OS::realloc(this->addr_string_,
-                                                            size)), 0);
+      ACEXML_Char *resized = static_cast<ACEXML_Char *> (ACE_OS::realloc (this->addr_string_.get (), size));
+      if (resized == nullptr)
+        {
+          errno = ENOMEM;
+          return nullptr;
+        }
+      this->addr_string_.release ();
+      this->addr_string_.reset (resized);
       this->addr_string_len_ = size;
     }
-  ACE_OS::sprintf (this->addr_string_,
+  ACE_OS::sprintf (this->addr_string_.get (),
                    ACE_TEXT ("%s:%d/%s"),
                    ACE_TEXT_CHAR_TO_TCHAR (ipaddr_format == 0
                                            ? this->get_host_name ()
                                           : this->get_host_addr ()),
                    this->get_port_number (),
                    this->get_path_name ());
-  return this->addr_string_;
+  return this->addr_string_.get ();
 }
 
 #if defined (ACE_USES_WCHAR)
@@ -98,11 +107,15 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
   size_t host_len = url - s;
   host_len -= http_len;
 
-  ACEXML_Char* host_name = 0;
-  ACE_NEW_RETURN (host_name, ACEXML_Char[host_len + 1], -1);
-  ACE_OS::strncpy (host_name, s + http_len, host_len);
+  std::unique_ptr<ACEXML_Char[]> const host_name {
+    new (std::nothrow) ACEXML_Char[host_len + 1]};
+  if (!host_name)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+  std::memcpy (host_name.get (), s + http_len, host_len * sizeof (*host_name.get ()));
   host_name[host_len] = '\0';
-  std::unique_ptr<ACEXML_Char[]> cleanup_host_name (host_name);
 
   // Get the port number (if any)
   unsigned short port = ACE_DEFAULT_HTTP_PORT;
@@ -116,7 +129,7 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
     }
 
   // Set the addr
-  int const result = this->ACE_INET_Addr::set (port, host_name);
+  int const result = this->ACE_INET_Addr::set (port, host_name.get ());
 
   if (result == -1)
   {
@@ -134,15 +147,18 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
     path_name = url;
   }
 
-  ACE_ALLOCATOR_RETURN (this->path_name_, ACE_OS::strdup (path_name), -1);
+  ACEXML_Char *path_name_copy = ACE_OS::strdup (path_name);
+  if (path_name_copy == nullptr)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+  this->path_name_.reset (path_name_copy);
   return result;
 }
 
 ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_URL_Addr const &addr)
-  : ACE_INET_Addr (),
-    path_name_ (0),
-    addr_string_ (0),
-    addr_string_len_ (0)
+  : ACE_INET_Addr ()
 {
   if (this->set (addr) == -1)
     {
@@ -155,22 +171,40 @@ ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_URL_Addr const &addr)
 int
 ACEXML_URL_Addr::set (ACEXML_URL_Addr const &addr)
 {
-  ACE_OS::free (this->path_name_);
-  ACE_OS::free (this->addr_string_);
+  if (this == std::addressof (addr))
+  {
+    return 0;
+  }
+
+  this->path_name_.reset ();
+  this->addr_string_.reset ();
+  this->addr_string_len_ = 0;
   if (this->ACE_INET_Addr::set (addr) == -1)
     {
       return -1;
     }
   else
     {
-      if (addr.path_name_)
-        ACE_ALLOCATOR_RETURN (this->path_name_,
-                              ACE_OS::strdup (addr.path_name_),
-                              -1);
-      if (addr.addr_string_)
-        ACE_ALLOCATOR_RETURN (this->addr_string_,
-                              ACE_OS::strdup (addr.addr_string_),
-                              -1);
+      if (addr.path_name_ != nullptr)
+        {
+          ACEXML_Char *path_name_copy = ACE_OS::strdup (addr.path_name_.get ());
+          if (path_name_copy == nullptr)
+            {
+              errno = ENOMEM;
+              return -1;
+            }
+          this->path_name_.reset (path_name_copy);
+        }
+      if (addr.addr_string_ != nullptr)
+        {
+          ACEXML_Char *addr_string_copy = ACE_OS::strdup (addr.addr_string_.get ());
+          if (addr_string_copy == nullptr)
+            {
+              errno = ENOMEM;
+              return -1;
+            }
+          this->addr_string_.reset (addr_string_copy);
+        }
       this->addr_string_len_ = addr.addr_string_len_;
       return 0;
     }
@@ -179,16 +213,13 @@ ACEXML_URL_Addr::set (ACEXML_URL_Addr const &addr)
 ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_Char const *host_name,
                             ACEXML_Char const *path_name,
                             unsigned short port)
-  : ACE_INET_Addr (port, host_name),
-    path_name_ (ACE_OS::strdup (path_name)),
-    addr_string_ (0),
-    addr_string_len_ (0)
+  : ACE_INET_Addr (port, host_name)
 {
+  this->path_name_.reset (ACE_OS::strdup (path_name));
 }
 
 ACEXML_URL_Addr::~ACEXML_URL_Addr ()
 {
-  ACE_OS::free (this->path_name_);
-  ACE_OS::free (this->addr_string_);
-  this->path_name_ = 0;
+  this->path_name_.reset ();
+  this->addr_string_.reset ();
 }

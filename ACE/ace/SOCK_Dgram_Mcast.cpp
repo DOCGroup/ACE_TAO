@@ -31,6 +31,8 @@
 
 #include "ace/Log_Category.h"
 
+#include <memory>
+
 // This is a workaround for platforms with non-standard
 // definitions of the ip_mreq structure
 #if ! defined (IMR_MULTIADDR)
@@ -64,7 +66,7 @@ public:
         }
     }
     // op== for ip_mreq structs.
-    static int is_equal (ip_mreq const &m1, ip_mreq const &m2)
+    static bool is_equal (ip_mreq const &m1, ip_mreq const &m2)
       {
         return m1.IMR_MULTIADDR.s_addr == m2.IMR_MULTIADDR.s_addr
           && m1.imr_interface.s_addr == m2.imr_interface.s_addr;
@@ -122,9 +124,11 @@ ACE_SOCK_Dgram_Mcast::dump () const
       ACE_SDM_helpers::addr_to_string (if_addr, iface_string,
                                        sizeof iface_string, 1);
       if (ACE_OS::strcmp (iface_string, ACE_TEXT ("0.0.0.0")) == 0)
-        // Receives on system default iface. (Note that null_iface_opt_
-        // option processing has already occurred.)
-        ACE_OS::strcpy (iface_string, ACE_TEXT ("<default>"));
+        {
+          // Receives on system default iface. (Note that null_iface_opt_
+          // option processing has already occurred.)
+          ACE_OS::strcpy (iface_string, ACE_TEXT ("<default>"));
+        }
 
       // Dump info.
       ACELIB_DEBUG ((LM_DEBUG,
@@ -179,9 +183,9 @@ ACE_SOCK_Dgram_Mcast::open (ACE_INET_Addr const &mcast_addr,
                       mcast_addr.get_type (),
                       0, // always use 0
                       reuse_addr) == -1)
-    {
-      return -1;
-    }
+  {
+    return -1;
+  }
 
   return this->open_i (mcast_addr, net_if, reuse_addr);
 }
@@ -288,7 +292,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       && net_if == nullptr)
     {
       int const family = mcast_addr.get_type ();
-      size_t nr_subscribed = 0;
+      size_t nr_subscribed {};
 
 #if defined (ACE_HAS_GETIFADDRS)
 
@@ -364,7 +368,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       IP_ADAPTER_ADDRESSES tmp_addrs;
       // Initial call to determine actual memory size needed
       DWORD dwRetVal;
-      ULONG bufLen = 0;
+      ULONG bufLen {};
       // Note... GetAdaptersAddresses returns different bufLen values depending
       // on how many multicast joins there are on the system. To avoid this,
       // specify that we don't want to know about multicast addresses. This
@@ -383,18 +387,12 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
       // Get required output buffer and retrieve info for real.
       PIP_ADAPTER_ADDRESSES pAddrs;
-      char *buf;
-      ACE_NEW_RETURN (buf,
-                      char[bufLen],
-                      -1);
-      pAddrs = reinterpret_cast<PIP_ADAPTER_ADDRESSES> (buf);
-      if ((dwRetVal = ::GetAdaptersAddresses (family,
-                                              flags,
-                                              0,
-                                              pAddrs,
-                                              &bufLen)) != NO_ERROR)
+      char *buf_raw {};
+      ACE_NEW_RETURN (buf_raw, char[bufLen], -1);
+      std::unique_ptr<char[]> buf (buf_raw);
+      pAddrs = reinterpret_cast<PIP_ADAPTER_ADDRESSES> (buf.get ());
+      if ((dwRetVal = ::GetAdaptersAddresses (family, flags, 0, pAddrs, &bufLen)) != NO_ERROR)
         {
-          delete[] buf; // clean up
           errno = dwRetVal;
           return -1;
         }
@@ -426,8 +424,6 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
             }
         }
 
-      delete[] buf; // clean up
-
 # else
 
       // Subscribe on all local multicast-capable network interfaces, by
@@ -440,13 +436,11 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
         {
           return -1;
         }
+      std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (if_addrs);
 
       if (if_cnt < 2)
         {
-          if (this->join (mcast_addr,
-                          reuse_addr,
-                          ACE_TEXT ("0.0.0.0")) == 0)
-            ++nr_subscribed;
+          if (this->join (mcast_addr, reuse_addr, ACE_TEXT ("0.0.0.0")) == 0) ++nr_subscribed;
         }
       else
         {
@@ -469,8 +463,6 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
                 ++nr_subscribed;
             }
         }
-
-      delete [] if_addrs;
 
 # endif /* ACE_WIN32 */
 
@@ -572,18 +564,14 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
       // Add this addr/iface info to the list of subscriptions.
       // (Assumes this is unique addr/iface combo - most systems don't allow
       // re-sub to same addr/iface.)
-      ip_mreq  *pmreq = new ip_mreq;
+      std::unique_ptr<ip_mreq> const pmreq = std::make_unique<ip_mreq> ();
       // (should not fail)
-      if (this->make_multicast_ifaddr (pmreq, subscribe_addr, net_if) != -1)
+      if (this->make_multicast_ifaddr (pmreq.get (), subscribe_addr, net_if) != -1)
         {
-          ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,
-                                    this->subscription_list_lock_, -1));
-          this->subscription_list_.insert_tail (pmreq);
+          ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard, this->subscription_list_lock_, -1));
+          this->subscription_list_.insert_tail (pmreq.release ());
           return 0;
         }
-      // this still isn't really right. If ACE_GUARD_RETURN fails, we leak.
-      // Need to add one of Chris' fancy ace auto pointers (bound?).
-      delete pmreq;
     }
 #endif /* ACE_SOCK_DGRAM_MCAST_DUMPABLE */
 
@@ -679,7 +667,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
               return -1;
             }
 
-          int index = 0;
+          int index {};
           while (intf[index].if_index != 0 || intf[index].if_name != nullptr)
             {
               if (this->leave (mcast_addr, ACE_TEXT_CHAR_TO_TCHAR(intf[index].if_name)) == 0)
@@ -697,7 +685,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           IP_ADAPTER_ADDRESSES tmp_addrs;
           // Initial call to determine actual memory size needed
           DWORD dwRetVal;
-          ULONG bufLen = 0;
+      ULONG bufLen {};
           if ((dwRetVal = ::GetAdaptersAddresses (AF_INET6,
                                                   0,
                                                   0,
@@ -707,18 +695,12 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
           // Get required output buffer and retrieve info for real.
           PIP_ADAPTER_ADDRESSES pAddrs;
-          char *buf;
-          ACE_NEW_RETURN (buf,
-                          char[bufLen],
-                          -1);
-          pAddrs = reinterpret_cast<PIP_ADAPTER_ADDRESSES> (buf);
-          if ((dwRetVal = ::GetAdaptersAddresses (AF_INET6,
-                                                  0,
-                                                  0,
-                                                  pAddrs,
-                                                  &bufLen)) != NO_ERROR)
+          char *buf_raw {};
+          ACE_NEW_RETURN (buf_raw, char[bufLen], -1);
+          std::unique_ptr<char[]> buf (buf_raw);
+          pAddrs = reinterpret_cast<PIP_ADAPTER_ADDRESSES> (buf.get ());
+          if ((dwRetVal = ::GetAdaptersAddresses (AF_INET6, 0, 0, pAddrs, &bufLen)) != NO_ERROR)
             {
-              delete[] buf; // clean up
               return -1;
             }
 
@@ -731,8 +713,6 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
               pAddrs = pAddrs->Next;
             }
-
-          delete[] buf; // clean up
 
 # endif /* ACE_WIN32 */
 
@@ -761,6 +741,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
             {
               return -1;
             }
+          std::unique_ptr<ACE_INET_Addr[]> const safe_if_addrs (if_addrs);
 
           size_t nr_unsubscribed {};
 
@@ -792,8 +773,6 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
                 }
             }
 
-          delete [] if_addrs;
-
           if (nr_unsubscribed == 0)
             {
               errno = ENODEV;
@@ -818,6 +797,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
       {
         return -1;
       }
+      std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (if_addrs);
 
       size_t nr_unsubscribed {};
 
@@ -848,8 +828,6 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
               }
             }
         }
-
-      delete [] if_addrs;
 
       if (nr_unsubscribed == 0)
         {
@@ -977,11 +955,10 @@ int
 ACE_SOCK_Dgram_Mcast::clear_subs_list ()
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Mcast::clear_subs_list");
-  int const result = 0;
+  int const result {};
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
-  ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,
-                            this->subscription_list_lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard, this->subscription_list_lock_, -1));
   subscription_list_iter_t iter (this->subscription_list_);
   for (; !iter.done (); /*Hack: Do _not_ ::advance after remove*/)
     {

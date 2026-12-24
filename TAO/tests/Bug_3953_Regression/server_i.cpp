@@ -1,10 +1,6 @@
 #include "server_i.h"
 
-server_i::server_i (int quiet,
-                    CORBA::ORB_ptr orb)
-  : quiet_ (quiet),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    exception_ (false)
+server_i::server_i (bool const quiet, CORBA::ORB_ptr const orb) : quiet_ (quiet), orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

@@ -16,7 +16,7 @@
 class SL_Client : public Single_Lookup
 {
 public:
-  SL_Client (char const *key_name);
+  explicit SL_Client (char const *key_name);
   Protocol_Record *insert (char const *key_name,
                            int max_len = MAXUSERIDNAMELEN) override;
 };

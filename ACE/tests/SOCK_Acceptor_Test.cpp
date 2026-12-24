@@ -14,7 +14,7 @@
 static int
 test_accept (ACE_Addr listen_addr, int v6_only)
 {
-  int status = 0;
+  int status {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) starting listen, ipv6-only %d\n"),
@@ -88,7 +88,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("SOCK_Acceptor_Test"));
 
-  int status = 0;
+  int status {};
 
   if (test_accept (ACE_Addr::sap_any, 1) != 0)
   {

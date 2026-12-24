@@ -1,5 +1,6 @@
 #include "AMH_Servant.h"
 #include "Base_Server.h"
+#include "ace/OS_NS_stdlib.h"
 #include <memory>
 
 void
@@ -10,7 +11,7 @@ usage (char const *message)
   //
   // Mayur: It makes the newline stand out
 
-  static const char * usage =
+  static constexpr char usage[] =
     "invoke as: st_server -o <ior_output_file>\n"
     "-s <sleep_time (in microseconds)>\n";
 

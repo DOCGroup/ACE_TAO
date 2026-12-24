@@ -15,7 +15,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include <memory>
 
 // Test results, 'success' is 0
@@ -31,8 +31,8 @@ static ACE_Manual_Event evt ((unsigned int) 0);
 static long n_workers = 10;
 
 // Number of wakeups.
-static ACE_Atomic_Op<ACE_SYNCH_MUTEX, long>   n_awoken;
-static ACE_Atomic_Op<ACE_SYNCH_MUTEX, long>   n_awoken2;
+static std::atomic<long>   n_awoken;
+static std::atomic<long>   n_awoken2;
 
 // Explain usage and exit.
 static void
@@ -51,15 +51,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'w':
-        n_workers = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        print_usage_and_die ();
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 'w':
+          n_workers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 // Worker tries to acquire the semaphore, hold it for a while, and
@@ -107,9 +109,9 @@ worker (void *)
                       ACE_TEXT (" (%P|%t) awake in time\n")));
 
           if (++n_awoken2 >= (n_workers/2))
-            {
-              evt.reset ();    // reset signal (rest times out)
-            }
+          {
+            evt.reset ();    // reset signal (rest times out)
+          }
         }
 
       // Check to ensure that an "infinite timeout" will work.
@@ -162,7 +164,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   if (ACE_Thread_Manager::instance ()->spawn_n
       (static_cast<size_t> (n_workers),
-       ACE_THR_FUNC (worker),
+       worker,
        nullptr,
        THR_NEW_LWP) == -1)
     {

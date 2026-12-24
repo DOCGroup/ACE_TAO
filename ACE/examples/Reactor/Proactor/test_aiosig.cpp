@@ -113,7 +113,7 @@ query_aio_completions ()
   size_t number_of_compleions = 0;
   for (number_of_compleions = 0;
        number_of_compleions < 2;
-       number_of_compleions ++)
+       ++number_of_compleions)
     {
       // Wait for <milli_seconds> amount of time.
       // @@ Assigning <milli_seconds> to tv_sec.
@@ -201,15 +201,19 @@ query_aio_completions ()
         }
 
       if (number_of_compleions == 0)
-        // Print the buffer.
-        printf ("Number of bytes transferred : %d\n The buffer : %s\n",
-                nbytes,
-                mb1);
+        {
+          // Print the buffer.
+          printf ("Number of bytes transferred : %d\n The buffer : %s\n",
+                  nbytes,
+                  mb1);
+        }
       else
-        // Print the buffer.
-        printf ("Number of bytes transferred : %d\n The buffer : %s\n",
-                nbytes,
-                mb2);
+        {
+          // Print the buffer.
+          printf ("Number of bytes transferred : %d\n The buffer : %s\n",
+                  nbytes,
+                  mb2);
+        }
     }
   return 0;
 }

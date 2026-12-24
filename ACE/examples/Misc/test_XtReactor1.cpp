@@ -19,8 +19,8 @@ public:
   Stdout (Stdout &&) = delete;
   Stdout &operator= (Stdout const &) = delete;
   Stdout &operator= (Stdout &&) = delete;
-  Stdout (ACE_Reactor * r)
-    : reactor_ (r),
+  explicit Stdout (ACE_Reactor &reactor)
+    : reactor_ (reactor),
       msg_ (1000000) // Make a very big message block.
   {
     int const flags = ACE_OS::fcntl (ACE_STDOUT, F_GETFL);
@@ -42,7 +42,7 @@ public:
 
   int handle_output (ACE_HANDLE) override
   {
-    char *s = msg_.rd_ptr ();
+    char const *s = msg_.rd_ptr ();
 
     if (ACE_OS::write (ACE_STDOUT, s, 1) == 1)
       {
@@ -54,8 +54,7 @@ public:
 
     if (msg_.length () == 0)
       {
-        reactor_->remove_handler (this,
-                                  ACE_Event_Handler::WRITE_MASK);
+        this->reactor_.remove_handler (this, ACE_Event_Handler::WRITE_MASK);
         msg_.rd_ptr (msg_.base ());
         msg_.wr_ptr (msg_.base ());
       }
@@ -66,8 +65,7 @@ public:
   {
     if (msg_.length () == 0)
       {
-        reactor_->register_handler (this,
-                                    ACE_Event_Handler::WRITE_MASK);
+        this->reactor_.register_handler (this, ACE_Event_Handler::WRITE_MASK);
       }
 
     if (msg_.wr_ptr () < msg_.end ())
@@ -83,7 +81,7 @@ public:
   }
 
 private:
-  ACE_Reactor *reactor_;
+  ACE_Reactor &reactor_;
   ACE_Message_Block msg_;
 };
 
@@ -94,7 +92,7 @@ public:
   Stdin (Stdin &&) = delete;
   Stdin &operator= (Stdin const &) = delete;
   Stdin &operator= (Stdin &&) = delete;
-  Stdin (Stdout *out)
+  explicit Stdin (Stdout &out)
     : out_ (out) {}
 
   ACE_HANDLE get_handle () const override { return ACE_STDIN; }
@@ -105,7 +103,7 @@ public:
 
     if (ACE_OS::read (ACE_STDIN, &c, 1) == 1)
       {
-        out_->put (c);
+        this->out_.put (c);
       }
 
     return 0;
@@ -120,7 +118,7 @@ public:
   }
 
 private:
-  Stdout *out_;
+  Stdout &out_;
 };
 
 static void
@@ -135,14 +133,14 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
 {
   // The worlds most useless user interface
   Widget const top_level = XtVaAppInitialize (nullptr,
-                                              "buttontest",
-                                              nullptr,
-                                              0,
-                                              &argc,
-                                              argv,
-                                              nullptr,
-                                              static_cast<void *> (nullptr));
-  char change[] = "change"; // XmCreatePushButton() wants a non-const
+                                        "buttontest",
+                                        nullptr,
+                                        0,
+                                        &argc,
+                                        argv,
+                                        nullptr,
+                                        static_cast<void *> (nullptr));
+  char const change[] = "change"; // XmCreatePushButton() wants a non-const
                             // string.
   Widget const button = XmCreatePushButton (top_level, change, nullptr, 0);
   XtManageChild (button);
@@ -156,17 +154,12 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
   ACE_Reactor reactor (std::addressof (xreactor));
 
   // Print a message when data is recv'd on stdin...
-  ACE_Event_Handler *stdin_;
-  ACE_NEW_RETURN (stdin_,
-                  Stdin (new Stdout (&reactor)),
-                  -1);
-  reactor.register_handler (stdin_,
-                            ACE_Event_Handler::READ_MASK);
+  Stdout stdout_handler (reactor);
+  Stdin const stdin_handler (stdout_handler);
+  reactor.register_handler (std::addressof (stdin_handler), ACE_Event_Handler::READ_MASK);
 
   // Print a message every 10 seconds.
-  if (reactor.schedule_timer (stdin_, nullptr,
-                              ACE_Time_Value (10),
-                              ACE_Time_Value (10)) == -1)
+  if (reactor.schedule_timer (std::addressof (stdin_handler), nullptr, ACE_Time_Value (10), ACE_Time_Value (10)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -179,6 +172,10 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
 
   // Demonstrate Reactor/Xt event loop unification.
   XtAppMainLoop (XtWidgetToApplicationContext (top_level));
+
+  reactor.cancel_timer (std::addressof (stdin_handler));
+  reactor.remove_handler (std::addressof (stdin_handler), ACE_Event_Handler::READ_MASK);
+  reactor.remove_handler (std::addressof (stdout_handler), ACE_Event_Handler::WRITE_MASK);
 
   return 0;
 }

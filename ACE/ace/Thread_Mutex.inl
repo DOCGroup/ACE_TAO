@@ -88,7 +88,7 @@ ACE_INLINE int
 ACE_Thread_Mutex::remove ()
 {
 // ACE_TRACE ("ACE_Thread_Mutex::remove");
-  int result = 0;
+  int result {};
   if (!this->removed_)
     {
       this->removed_ = true;

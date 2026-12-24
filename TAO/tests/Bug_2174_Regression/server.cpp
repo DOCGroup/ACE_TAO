@@ -3,11 +3,8 @@
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file {};
-bool remove_object = false;
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file, bool &remove_object)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:r"));
   int c {};
@@ -42,9 +39,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      ACE_TCHAR const *ior_output_file {};
+      bool remove_object {};
+
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file, remove_object) != 0)
       {
         return 1;
       }
@@ -73,20 +73,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       if (remove_object)
-      {
+        {
           PortableServer::ObjectId_var const oid = root_poa->reference_to_id (server.in ());
           root_poa->deactivate_object (oid.in ());
           ACE_DEBUG ((LM_DEBUG, "server (%P) deactivated object immediately\n"));
-      }
-
-
-      // ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
+        }
 
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,

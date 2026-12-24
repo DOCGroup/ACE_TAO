@@ -56,7 +56,7 @@ ACE_OS_Thread_Adapter::invoke ()
   if (cancel_flags != 0)
     {
       // If both flags are set, ignore this.
-      int old = 0;
+      int old {};
       int val = cancel_flags & (THR_CANCEL_ENABLE | THR_CANCEL_DISABLE);
       if (val == THR_CANCEL_ENABLE || val == THR_CANCEL_DISABLE)
       {
@@ -79,11 +79,12 @@ ACE_OS_Thread_Adapter::invoke ()
             ACE_OS_Object_Manager::thread_hook ();
 
           if (hook)
-            // Invoke the start hook to give the user a chance to
-            // perform some initialization processing before the
-            // <func> is invoked.
-            status = hook->start (reinterpret_cast<ACE_THR_FUNC> (func),
-                                  arg);
+            {
+              // Invoke the start hook to give the user a chance to
+              // perform some initialization processing before the
+              // <func> is invoked.
+              status = hook->start (reinterpret_cast<ACE_THR_FUNC> (func), arg);
+            }
           else
             {
               // Call thread entry point.

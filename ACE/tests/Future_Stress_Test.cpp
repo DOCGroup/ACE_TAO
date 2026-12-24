@@ -30,9 +30,9 @@ struct Worker_Config
   ACE_Future<int> result;
 };
 
-ACE_THR_FUNC_RETURN worker (void* args)
+ACE_THR_FUNC_RETURN worker (void *args)
 {
-  Worker_Config* config = static_cast<Worker_Config*>(args);
+  Worker_Config * const config = static_cast<Worker_Config *> (args);
   int const r = config->a + config->b * config->c;
   config->result.set(r);
 
@@ -49,12 +49,12 @@ ACE_THR_FUNC_RETURN runner (void* args)
   ACE_Time_Value* duration = static_cast<ACE_Time_Value*>(args);
   ACE_Countdown_Time timer(duration);
   timer.start();
-  uint64_t runNum = 0;
+  uint64_t runNum {};
   do
   {
     if( ++runNum % 5000 == 0 )
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner iteration %u\n"), runNum));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner iteration %Q\n"), runNum));
     }
     ACE_Future<int> result;
     Worker_Config config;
@@ -123,7 +123,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (valid)
   {
     ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-      ACE_THR_FUNC (runner),
+      runner,
       static_cast<void*>(&duration),
       THR_NEW_LWP | THR_DETACHED);
 

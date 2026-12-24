@@ -56,7 +56,7 @@ ACE_OS::strncasecmp_emulation (char const *s,
 {
   char const *scan1 = s;
   char const *scan2 = t;
-  size_t count = 0;
+  size_t count {};
 
   while (count++ < len
          && *scan1 != 0

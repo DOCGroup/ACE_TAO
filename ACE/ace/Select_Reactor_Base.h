@@ -45,7 +45,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Add useful typedefs to simplify the following code.
-using ACE_FDS_PTMF = void (ACE_Handle_Set::*) (ACE_HANDLE);
+using ACE_FDS_PTMF = int (ACE_Handle_Set::*) (ACE_HANDLE);
 using ACE_EH_PTMF = int (ACE_Event_Handler::*) (ACE_HANDLE);
 
 // Forward declaration.
@@ -457,8 +457,8 @@ private:
 class ACE_Export ACE_Select_Reactor_Impl : public ACE_Reactor_Impl
 {
 public:
-  ACE_Select_Reactor_Impl (const ACE_Select_Reactor_Impl &) = delete;
-  ACE_Select_Reactor_Impl &operator = (const ACE_Select_Reactor_Impl &) = delete;
+  ACE_Select_Reactor_Impl (ACE_Select_Reactor_Impl const &) = delete;
+  ACE_Select_Reactor_Impl &operator= (ACE_Select_Reactor_Impl const &) = delete;
   /// Default size of the Select_Reactor's handle table.
   static constexpr int DEFAULT_SIZE = ACE_DEFAULT_SELECT_REACTOR_SIZE;
 
@@ -495,8 +495,8 @@ protected:
   virtual void renew () = 0;
 
   /// Check to see if the Event_Handler associated with @a handle is
-  /// suspended. Returns 0 if not, 1 if so.
-  virtual int is_suspended_i (ACE_HANDLE handle) = 0;
+  /// suspended.
+  virtual bool is_suspended_i (ACE_HANDLE handle) = 0;
 
   /// When register/unregister occur, then we need to re-eval our
   /// wait/suspend/dispatch set.

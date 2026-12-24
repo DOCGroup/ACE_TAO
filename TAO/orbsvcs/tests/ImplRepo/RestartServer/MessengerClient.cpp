@@ -17,6 +17,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'k':
@@ -47,6 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -84,8 +86,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::String_var message = CORBA::string_dup( "Hello!");
 
-    int try_count = 0;
-    int succeeded = 0;
+    int try_count {};
+    int succeeded {};
     for (; try_count < number_of_tries; ++try_count)
     {
       ACE_DEBUG ((LM_INFO,

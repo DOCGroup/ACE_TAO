@@ -6,8 +6,6 @@ namespace TAO_Notify
 {
 Bit_Vector::Bit_Vector() = default;
 
-Bit_Vector::~Bit_Vector() = default;
-
 bool
 Bit_Vector::is_set(size_t const location) const
 {

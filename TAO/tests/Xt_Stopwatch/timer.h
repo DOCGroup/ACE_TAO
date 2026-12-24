@@ -12,9 +12,7 @@
 class Timer_imp
 {
  public:
-  Timer_imp (XtAppContext &,
-             CORBA::Long,
-             Stopwatch_display *);
+  Timer_imp (XtAppContext, CORBA::Long, Stopwatch_display *);
   virtual ~Timer_imp () = default;
   Timer_imp (Timer_imp const &) = delete;
   Timer_imp &operator= (Timer_imp const &) = delete;
@@ -28,7 +26,7 @@ class Timer_imp
   void stop ();
 
   /// Returns time since timer started
-  CORBA::Float  elapsed_time ();
+  CORBA::Float elapsed_time () const;
 
  private:
   /// Static member function used for TimeOut callback.
@@ -41,7 +39,7 @@ class Timer_imp
   /// Called at each clock tick...
   virtual void report_time (CORBA::Float);
 
-  /// A copy of the stopwatch object
+  /// Borrowed display object. The server keeps it alive until after the timer.
   Stopwatch_display *stopwatch_ {};
 
   /// Current number of ticks

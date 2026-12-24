@@ -6,9 +6,8 @@
 
 #include "ace/SOCK_Dgram.h"
 #include "ace/ACE.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 
+#include <cstring>
 #include <memory>
 
 #if !defined(__ACE_INLINE__)
@@ -17,14 +16,8 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ECG_UDP_Request_Entry::~TAO_ECG_UDP_Request_Entry ()
-{
-  if (this->own_received_fragments_)
-    {
-      this->own_received_fragments_ = 0;
-      delete[] this->received_fragments_;
-    }
-}
+
+TAO_ECG_UDP_Request_Entry::~TAO_ECG_UDP_Request_Entry () = default;
 
 TAO_ECG_UDP_Request_Entry::
 TAO_ECG_UDP_Request_Entry (CORBA::Boolean byte_order,
@@ -40,15 +33,15 @@ TAO_ECG_UDP_Request_Entry (CORBA::Boolean byte_order,
   this->payload_.wr_ptr (request_size_);
 
   this->received_fragments_ = this->default_received_fragments_;
-  this->own_received_fragments_ = 0;
   constexpr int bits_per_ulong = sizeof(CORBA::ULong) * CHAR_BIT;
   this->received_fragments_size_ =
     this->fragment_count_ / bits_per_ulong + 1;
   if (this->received_fragments_size_ > ECG_DEFAULT_FRAGMENT_BUFSIZ)
     {
-      ACE_NEW (this->received_fragments_,
-               CORBA::ULong[this->received_fragments_size_]);
-      this->own_received_fragments_ = 1;
+      CORBA::ULong* received_fragments {};
+      ACE_NEW (received_fragments, CORBA::ULong[this->received_fragments_size_]);
+      this->owned_received_fragments_.reset (received_fragments);
+      this->received_fragments_ = this->owned_received_fragments_.get ();
     }
 
   for (CORBA::ULong i {}; i < this->received_fragments_size_; ++i)
@@ -145,9 +138,9 @@ TAO_ECG_CDR_Message_Receiver::Requests::init (size_t size,
     return -1;
   }
 
-  ACE_NEW_RETURN (this->fragmented_requests_,
-                  TAO_ECG_UDP_Request_Entry* [size],
-                  -1);
+  TAO_ECG_UDP_Request_Entry** fragmented_requests {};
+  ACE_NEW_RETURN (fragmented_requests, TAO_ECG_UDP_Request_Entry* [size], -1);
+  this->fragmented_requests_.reset (fragmented_requests);
 
   this->size_ = size;
   this->id_range_low_ = 0;
@@ -175,9 +168,7 @@ TAO_ECG_CDR_Message_Receiver::Requests::~Requests ()
       }
     }
 
-  delete [] this->fragmented_requests_;
-
-  this->fragmented_requests_ = nullptr;
+  this->fragmented_requests_.reset ();
   this->size_ = 0;
   this->id_range_low_ = 0;
   this->id_range_high_ = 0;
@@ -221,7 +212,7 @@ TAO_ECG_CDR_Message_Receiver::Requests::get_request (CORBA::ULong request_id)
 
   // Return array location for <request_id>.
   int const index = request_id % this->size_;
-  return this->fragmented_requests_ + index;
+  return this->fragmented_requests_.get () + index;
 }
 
 void
@@ -294,7 +285,7 @@ TAO_ECG_CDR_Message_Receiver::handle_input (
                          -1);
     }
 
-  u_int crc = 0;
+  u_int crc {};
 
   if (this->check_crc_)
     {
@@ -338,7 +329,7 @@ TAO_ECG_CDR_Message_Receiver::handle_input (
         }
 
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Message was received from [%s:%s:%d]\n",
+                  "Message was received from [%C:%C:%d]\n",
                   from.get_host_name (),
                   from.get_host_addr (),
                   from.get_port_number()));

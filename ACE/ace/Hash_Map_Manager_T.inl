@@ -8,10 +8,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_H
                                                                                                     ACE_Allocator *table_alloc,
                                                                                                     ACE_Allocator *entry_alloc)
   : table_allocator_ (table_alloc),
-    entry_allocator_ (entry_alloc),
-    table_ (0),
-    total_size_ (0),
-    cur_size_ (0)
+    entry_allocator_ (entry_alloc)
 {
   if (this->open (size, table_alloc, entry_alloc) == -1)
     {
@@ -23,10 +20,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Map_Manager_Ex (ACE_Allocator *table_alloc,
                                                                                                     ACE_Allocator *entry_alloc)
   : table_allocator_ (table_alloc),
-    entry_allocator_ (entry_alloc),
-    table_ (0),
-    total_size_ (0),
-    cur_size_ (0)
+    entry_allocator_ (entry_alloc)
 {
   if (this->open (ACE_DEFAULT_MAP_SIZE, table_alloc, entry_alloc) == -1)
     {
@@ -173,16 +167,7 @@ template <class EXT_ID,
           class COMPARE_KEYS,
           class ACE_LOCK>
 ACE_INLINE int
-ACE_Hash_Map_Manager_Ex<EXT_ID,
-                        INT_ID,
-                        HASH_KEY,
-                        COMPARE_KEYS,
-                        ACE_LOCK>::unbind (
-  typename ACE_Hash_Map_Manager_Ex<EXT_ID,
-                                   INT_ID,
-                                   HASH_KEY,
-                                   COMPARE_KEYS,
-                                   ACE_LOCK>::iterator pos)
+ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::unbind (iterator pos)
 {
   return this->unbind (std::addressof (*pos));
 }
@@ -453,14 +438,10 @@ ACE_Hash_Map_Manager_Ex<EXT_ID,
                         COMPARE_KEYS,
                         ACE_LOCK>::find (
   EXT_ID const &ext_id,
-  typename ACE_Hash_Map_Manager_Ex<EXT_ID,
-                                   INT_ID,
-                                   HASH_KEY,
-                                   COMPARE_KEYS,
-                                   ACE_LOCK>::iterator & pos) const
+  iterator & pos) const
 {
   ENTRY * entry {};
-  size_t index = 0;
+  size_t index {};
 
   ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> *nc_this =
     const_cast <ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> *>
@@ -496,7 +477,7 @@ ACE_Hash_Map_Iterator_Base_Ex<EXT_ID,
                           ACE_LOCK> &mm,
   bool head)
   : map_man_ (std::addressof (mm)),
-    index_ (head ? -1 : (ssize_t) mm.total_size_),
+    index_ (head ? -1 : static_cast<ssize_t> (mm.total_size_)),
     next_ (nullptr)
 {
   if (mm.table_ != nullptr)
@@ -621,7 +602,7 @@ template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class 
 ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Map_Const_Iterator_Base_Ex (ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &mm,
                                                                                                                             bool head)
   : map_man_ (std::addressof (mm)),
-    index_ (head ? -1 : (ssize_t) mm.total_size_),
+    index_ (head ? -1 : static_cast<ssize_t> (mm.total_size_)),
     next_ (nullptr)
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::ACE_Hash_Map_Const_Iterator_Base_Ex");
@@ -638,7 +619,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::next");
 
   if (this->map_man_->table_ != nullptr
-      && this->index_ < (ssize_t) this->map_man_->total_size_
+      && this->index_ < static_cast<ssize_t> (this->map_man_->total_size_)
       && this->index_ >= 0
       && this->next_ != std::addressof (this->map_man_->table_[this->index_]))
     {
@@ -656,8 +637,8 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
 {
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::done");
 
-  return this->map_man_->table_ == 0
-    || this->index_ >= (ssize_t) this->map_man_->total_size_
+  return this->map_man_->table_ == nullptr
+    || this->index_ >= static_cast<ssize_t> (this->map_man_->total_size_)
     || this->index_ < 0;
 }
 

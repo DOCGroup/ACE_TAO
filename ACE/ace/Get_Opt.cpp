@@ -11,6 +11,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_stdlib.h"
+#include <memory>
 
 /*
  * Copyright (c) 1987, 1993, 1994
@@ -99,23 +100,21 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
     argv_ (argv),
     optind (skip),
     opterr (report_errors),
-    optarg (nullptr),
-    optstring_ (nullptr),
-    long_only_ (long_only),
-    has_colon_ (0),
-    last_option_ (nullptr),
-    nextchar_ (nullptr),
-    optopt_ (0),
+    long_only_ (long_only != 0),
     ordering_ (ordering),
     nonopt_start_ (optind),
-    nonopt_end_ (optind),
-    long_option_ (nullptr)
+    nonopt_end_ (optind)
 #endif
 {
   ACE_TRACE ("ACE_Get_Opt::ACE_Get_Opt");
 
-  ACE_NEW (this->optstring_, ACE_TString (optstring));
-  ACE_NEW (this->last_option_, ACE_TString (ACE_TEXT ("")));
+  ACE_TString *optstring_copy {};
+  ACE_NEW (optstring_copy, ACE_TString (optstring));
+  this->optstring_.reset (optstring_copy);
+
+  ACE_TString *last_option {};
+  ACE_NEW (last_option, ACE_TString (ACE_TEXT ("")));
+  this->last_option_.reset (last_option);
 
   // First check to see if POSIXLY_CORRECT was set.
   // Win32 is the only platform capable of wide-char env var.
@@ -148,7 +147,7 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
           this->ordering_ = RETURN_IN_ORDER;
           break;
         case ':':
-          this->has_colon_ = 1;
+          this->has_colon_ = true;
           break;
         default:
           // Quit as soon as we see something else...
@@ -180,8 +179,6 @@ ACE_Get_Opt::~ACE_Get_Opt ()
           option = nullptr;
         }
     }
-  delete this->optstring_;
-  delete this->last_option_;
 }
 
 int
@@ -190,10 +187,12 @@ ACE_Get_Opt::nextchar_i ()
   ACE_TRACE ("ACE_Get_Opt::nextchar_i");
 
   if (this->ordering_ == PERMUTE_ARGS)
-    if (this->permute () == EOF)
-      {
-        return EOF;
-      }
+    {
+      if (this->permute () == EOF)
+        {
+          return EOF;
+        }
+    }
 
   // Update scanning pointer.
   if (this->optind >= this->argc_)
@@ -202,24 +201,27 @@ ACE_Get_Opt::nextchar_i ()
       this->nextchar_ = nullptr;
       return EOF;
     }
-  else if (*(this->nextchar_ = this->argv_[this->optind]) != '-'
-            || this->nextchar_[1] == '\0')
+
+  this->nextchar_ = this->argv_[this->optind];
+  if (*this->nextchar_ != '-' || this->nextchar_[1] == '\0')
     {
       // We didn't get an option.
 
       if (this->ordering_ == REQUIRE_ORDER
           || this->ordering_ == PERMUTE_ARGS)
-        // If we permuted or require the options to be in order, we're done.
-        return EOF;
+        {
+          // If we permuted or require the options to be in order, we're done.
+          return EOF;
+        }
 
       // It must be RETURN_IN_ORDER...
       this->optarg = this->argv_[this->optind++];
       this->nextchar_ = nullptr;
       return 1;
     }
-  else if (this->nextchar_[1] != 0
+  else if (this->nextchar_[1] != '\0'
            && *++this->nextchar_ == '-'
-           && this->nextchar_[1] == 0)
+           && this->nextchar_[1] == '\0')
     {
       // Found "--" so we're done...
       ++this->optind;
@@ -261,7 +263,7 @@ ACE_Get_Opt::long_option_i ()
 
   size_t const size = this->long_opts_.size ();
   u_int option_index {};
-  for (option_index = 0; option_index < size ; option_index++)
+  for (; option_index < size; ++option_index)
     {
       p = this->long_opts_[option_index];
       ACE_ASSERT (p);
@@ -306,8 +308,10 @@ ACE_Get_Opt::long_option_i ()
           // s must point to '=' which means there's an argument (well
           // close enough).
           if (pfound->has_arg_ != NO_ARG)
-            // Good, we want an argument and here it is.
-            this->optarg = ++s;
+            {
+              // Good, we want an argument and here it is.
+              this->optarg = ++s;
+            }
           else
             {
               // Whoops, we've got what looks like an argument, but we
@@ -330,8 +334,10 @@ ACE_Get_Opt::long_option_i ()
           // optional arguments for long options must use the "=" syntax,
           // so we won't get here in that case.
           if (this->optind < this->argc_)
-            // We still have some elements left, so use the next one.
-            this->optarg = this->argv_[this->optind++];
+            {
+              // We still have some elements left, so use the next one.
+              this->optarg = this->argv_[this->optind++];
+            }
           else
             {
               // All out of elements, so we have to punt...
@@ -406,7 +412,7 @@ ACE_Get_Opt::short_option_i ()
     }
   if (opt == 'W' && oli[1] == ';')
     {
-      if (this->nextchar_[0] == 0)
+      if (this->nextchar_[0] == '\0')
         {
           this->nextchar_ = this->argv_[this->optind];
         }
@@ -453,8 +459,10 @@ ACE_Get_Opt::short_option_i ()
               opt = this->has_colon_ ? ':' : '?';
             }
           else
-            // Use the next argv-element as the argument.
-            this->optarg = this->argv_[this->optind++];
+            {
+              // Use the next argv-element as the argument.
+              this->optarg = this->argv_[this->optind++];
+            }
           this->nextchar_ = nullptr;
         }
     }
@@ -521,10 +529,8 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
     {
       // If the short_option already exists, make sure it matches, otherwise
       // add it.
-      ACE_TCHAR *s = nullptr;
-      if ((s = const_cast<ACE_TCHAR*> (
-                 ACE_OS::strchr (this->optstring_->c_str (),
-                                 short_option))) != nullptr)
+      ACE_TCHAR *s = const_cast<ACE_TCHAR*> (ACE_OS::strchr (this->optstring_->c_str (), short_option));
+      if (s != nullptr)
         {
           // Short option exists, so verify the argument options
           if (s[1] == ':')
@@ -577,32 +583,32 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
       else
         {
           // Didn't find short option, so add it...
-          *this->optstring_ += (ACE_TCHAR) short_option;
+          *this->optstring_ += static_cast<ACE_TCHAR> (short_option);
           if (has_arg == ARG_REQUIRED)
             {
               *this->optstring_ += ACE_TEXT (":");
             }
           else if (has_arg == ARG_OPTIONAL)
-            *this->optstring_ += ACE_TEXT ("::");
+            {
+              *this->optstring_ += ACE_TEXT ("::");
+            }
         }
     }
 
-  ACE_Get_Opt_Long_Option *option =
-    new ACE_Get_Opt_Long_Option (name, has_arg, short_option);
-
-  if (!option)
-    return -1;
+  ACE_Get_Opt_Long_Option *new_option {};
+  ACE_NEW_RETURN (new_option, ACE_Get_Opt_Long_Option (name, has_arg, short_option), -1);
+  std::unique_ptr<ACE_Get_Opt_Long_Option> option (new_option);
 
   // Add to array
   size_t const size = this->long_opts_.size ();
   if (this->long_opts_.size (size + 1) != 0
-      || this->long_opts_.set (option, size) != 0)
+      || this->long_opts_.set (option.get (), size) != 0)
     {
-      delete option;
       ACELIB_ERROR_RETURN
         ((LM_ERROR, ACE_TEXT ("Could not add long option to array.\n")),
          -1);
     }
+  option.release ();
   return 0;
 }
 
@@ -654,7 +660,7 @@ ACE_Get_Opt::dump () const
 
   // now loop through the
   size_t const size = this->long_opts_.size ();
-  for (u_int i = 0; i < size ; ++i)
+  for (u_int i {}; i < size ; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")
                   ACE_TEXT ("long_option name_ = %s\n")
@@ -675,7 +681,7 @@ ACE_Get_Opt::permute_args ()
 
   u_long cyclelen, i, j, ncycle, nnonopts, nopts;
   u_long const opt_end = this->optind;
-  int cstart, pos = 0;
+  int cstart {}, pos {};
   ACE_TCHAR *swap {};
 
   nnonopts = this->nonopt_end_ - this->nonopt_start_;

@@ -6,8 +6,9 @@
 #include "ace/String_Base.h"
 #include "ace/OS_NS_string.h"
 #include <algorithm>
-#include <memory>
 #include <cstring>
+#include <limits>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/String_Base.inl"
@@ -23,10 +24,7 @@ ACE_CHAR_T ACE_String_Base<ACE_CHAR_T>::NULL_String_ = 0;
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_Allocator *the_allocator)
   : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ()),
-    len_ (0),
-    buf_len_ (0),
-    rep_ (&ACE_String_Base<ACE_CHAR_T>::NULL_String_),
-    release_ (false)
+    rep_ (&ACE_String_Base<ACE_CHAR_T>::NULL_String_)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::ACE_String_Base");
 }
@@ -37,11 +35,7 @@ template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_CHAR_T const *s,
                                         ACE_Allocator *the_allocator,
                                         bool release)
-  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ()),
-    len_ (0),
-    buf_len_ (0),
-    rep_ (0),
-    release_ (false)
+  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ())
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::ACE_String_Base");
   this->set (s, release);
@@ -50,11 +44,7 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_CHAR_T const *s,
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_CHAR_T c,
                                         ACE_Allocator *the_allocator)
-  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ()),
-    len_ (0),
-    buf_len_ (0),
-    rep_ (0),
-    release_ (false)
+  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ())
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::ACE_String_Base");
 
@@ -66,14 +56,10 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_CHAR_T c,
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (
   ACE_CHAR_T const *s,
-  typename ACE_String_Base<ACE_CHAR_T>::size_type len,
+  size_type len,
   ACE_Allocator *the_allocator,
   bool release)
-  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ()),
-    len_ (0),
-    buf_len_ (0),
-    rep_ (nullptr),
-    release_ (false)
+  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ())
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::ACE_String_Base");
 
@@ -82,11 +68,7 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_String_Base<ACE_CHAR_T> const &s)
-  : allocator_ (s.allocator_ ? s.allocator_ : ACE_Allocator::instance ()),
-    len_ (0),
-    buf_len_ (0),
-    rep_ (nullptr),
-    release_ (false)
+  : allocator_ (s.allocator_ ? s.allocator_ : ACE_Allocator::instance ())
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::ACE_String_Base");
 
@@ -95,14 +77,10 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_String_Base<ACE_CHAR_T> const 
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (
-  typename ACE_String_Base<ACE_CHAR_T>::size_type len,
+  size_type len,
   ACE_CHAR_T c,
   ACE_Allocator *the_allocator)
-  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ()),
-    len_ (0),
-    buf_len_ (0),
-    rep_ (nullptr),
-    release_ (false)
+  : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ())
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::ACE_String_Base");
 
@@ -122,12 +100,22 @@ ACE_String_Base<ACE_CHAR_T>::~ACE_String_Base ()
 
 // this method might benefit from a little restructuring.
 template <class ACE_CHAR_T> void
-ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
-                            typename ACE_String_Base<ACE_CHAR_T>::size_type len,
-                            bool release)
+ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s, size_type len, bool release)
 {
   // Case 1. Going from memory to more memory
-  size_type const new_buf_len = len + 1;
+  size_type new_buf_len {};
+  if (s != nullptr && len != 0 && release)
+    {
+      size_type const max_size = (std::numeric_limits<size_type>::max) ();
+      if (len == max_size
+          || len + 1 > max_size / sizeof (ACE_CHAR_T))
+        {
+          errno = ENOMEM;
+          return;
+        }
+      new_buf_len = len + 1;
+    }
+
   if (s != nullptr && len != 0 && release && this->buf_len_ < new_buf_len)
     {
       ACE_CHAR_T *temp {};
@@ -183,9 +171,7 @@ ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
 
 // Return substring.
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
-ACE_String_Base<ACE_CHAR_T>::substring (
-  typename ACE_String_Base<ACE_CHAR_T>::size_type offset,
-  typename ACE_String_Base<ACE_CHAR_T>::size_type length) const
+ACE_String_Base<ACE_CHAR_T>::substring (size_type offset, size_type length) const
 {
   ACE_String_Base<ACE_CHAR_T> nill;
   size_type count = length;
@@ -216,7 +202,7 @@ ACE_String_Base<ACE_CHAR_T>::substring (
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, typename ACE_String_Base<ACE_CHAR_T>::size_type slen)
+ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, size_type slen)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::append(const ACE_CHAR_T*, size_type)");
   if (slen > 0 && slen != npos)
@@ -235,7 +221,8 @@ ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const * s, typename ACE_String_B
       ACE_CHAR_T *t {};
 
       ACE_ALLOCATOR_RETURN (t,
-        static_cast<ACE_CHAR_T *> (this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))), *this);
+                            static_cast<ACE_CHAR_T *> (
+                              this->allocator_->malloc (new_buf_len * sizeof (ACE_CHAR_T))), *this);
 
       // Copy memory from old string into new string.
       std::memcpy (t, this->rep_, this->len_ * sizeof (ACE_CHAR_T));
@@ -269,8 +256,7 @@ ACE_String_Base<ACE_CHAR_T>::hash () const
 }
 
 template <class ACE_CHAR_T> void
-ACE_String_Base<ACE_CHAR_T>::resize (typename ACE_String_Base<ACE_CHAR_T>::size_type len,
-                               ACE_CHAR_T c)
+ACE_String_Base<ACE_CHAR_T>::resize (size_type len, ACE_CHAR_T c)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::resize");
 
@@ -355,7 +341,7 @@ ACE_String_Base<ACE_CHAR_T>::operator= (ACE_String_Base<ACE_CHAR_T> const &s)
 template <class ACE_CHAR_T> void
 ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s, bool release)
 {
-  size_t length = 0;
+  size_t length {};
   if (s != nullptr)
     {
       length = ACE_OS::strlen (s);
@@ -445,9 +431,7 @@ ACE_String_Base<ACE_CHAR_T>::operator== (ACE_CHAR_T const *s) const
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
-ACE_String_Base<ACE_CHAR_T>::find (
-  ACE_CHAR_T const *s,
-  typename ACE_String_Base<ACE_CHAR_T>::size_type pos) const
+ACE_String_Base<ACE_CHAR_T>::find (ACE_CHAR_T const *s, size_type pos) const
 {
   ACE_CHAR_T *substr = this->rep_ + pos;
   size_t const len = ACE_OS::strlen (s);
@@ -458,14 +442,12 @@ ACE_String_Base<ACE_CHAR_T>::find (
     }
   else
     {
-      return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+      return static_cast<size_type> (pointer - this->rep_);
     }
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
-ACE_String_Base<ACE_CHAR_T>::find (
-  ACE_CHAR_T c,
-  typename ACE_String_Base<ACE_CHAR_T>::size_type pos) const
+ACE_String_Base<ACE_CHAR_T>::find (ACE_CHAR_T c, size_type pos) const
 {
   ACE_CHAR_T *substr = this->rep_ + pos;
   ACE_CHAR_T *pointer = ACE_OS::strnchr (substr, c, this->len_ - pos);
@@ -475,14 +457,12 @@ ACE_String_Base<ACE_CHAR_T>::find (
     }
   else
     {
-      return static_cast<ACE_String_Base<ACE_CHAR_T>::size_type> (pointer - this->rep_);
+      return static_cast<size_type> (pointer - this->rep_);
     }
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
-ACE_String_Base<ACE_CHAR_T>::rfind (
-  ACE_CHAR_T c,
-  typename ACE_String_Base<ACE_CHAR_T>::size_type pos) const
+ACE_String_Base<ACE_CHAR_T>::rfind (ACE_CHAR_T c, size_type pos) const
 {
   if (pos == npos || pos > this->len_)
     {
@@ -492,10 +472,12 @@ ACE_String_Base<ACE_CHAR_T>::rfind (
   // Do not change to prefix operator!  Proper operation of this loop
   // depends on postfix decrement behavior.
   for (size_type i = pos; i-- != 0; )
-    if (this->rep_[i] == c)
-      {
-        return i;
-      }
+    {
+      if (this->rep_[i] == c)
+        {
+          return i;
+        }
+    }
 
   return ACE_String_Base<ACE_CHAR_T>::npos;
 }
@@ -622,7 +604,7 @@ operator+ (ACE_String_Base<ACE_CHAR_T> const &s, ACE_String_Base<ACE_CHAR_T> con
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
 operator+ (ACE_CHAR_T const *s, ACE_String_Base<ACE_CHAR_T> const &t)
 {
-  size_t slen = 0;
+  size_t slen {};
   if (s != nullptr)
     {
       slen = ACE_OS::strlen (s);
@@ -639,7 +621,7 @@ operator+ (ACE_CHAR_T const *s, ACE_String_Base<ACE_CHAR_T> const &t)
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
 operator+ (ACE_String_Base<ACE_CHAR_T> const &s, ACE_CHAR_T const *t)
 {
-  size_t tlen = 0;
+  size_t tlen {};
   if (t != nullptr)
     {
       tlen = ACE_OS::strlen (t);
@@ -677,7 +659,7 @@ template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T> &
 ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_CHAR_T const * s)
 {
-  size_t slen = 0;
+  size_t slen {};
   if (s != nullptr)
     {
       slen = ACE_OS::strlen (s);
@@ -698,7 +680,7 @@ ACE_String_Base<ACE_CHAR_T> &
 ACE_String_Base<ACE_CHAR_T>::operator+= (const ACE_CHAR_T c)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::operator+=(const ACE_CHAR_T)");
-  size_type const slen = 1;
+  constexpr size_type slen = 1;
   // This temp is silly but it quiets an optimizer warning in IBM XL C++ 10.
   ACE_String_Base<ACE_CHAR_T>& r = this->append (&c, slen);
   return r;

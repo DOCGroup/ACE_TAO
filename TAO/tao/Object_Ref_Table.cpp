@@ -19,10 +19,7 @@ TAO_Object_Ref_Table::register_initial_reference (
   CORBA::Object_ptr obj,
   bool rebind)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->lock_,
-                    -1);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, -1);
 
   if (rebind)
     {
@@ -45,10 +42,7 @@ CORBA::Object_ptr
 TAO_Object_Ref_Table::unregister_initial_reference (
   char const *id)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->lock_,
-                    CORBA::Object::_nil());
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, CORBA::Object::_nil());
 
   CORBA::Object_ptr obj = this->find_i (id);
   if (this->unbind_i (id) == -1)
@@ -77,7 +71,7 @@ TAO_Object_Ref_Table::bind_i (char const *id, CORBA::Object_ptr obj)
     {
       errno = EINVAL;
       return -1;
-    };
+    }
 
   Table::value_type const value =
     std::make_pair (CORBA::String_var (id),
@@ -105,10 +99,7 @@ TAO_Object_Ref_Table::bind_i (char const *id, CORBA::Object_ptr obj)
 CORBA::Object_ptr
 TAO_Object_Ref_Table::resolve_initial_reference (char const *id)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->lock_,
-                    CORBA::Object::_nil ());
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, CORBA::Object::_nil ());
 
   return this->find_i (id);  // Returns a duplicate.
 }

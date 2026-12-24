@@ -8,19 +8,13 @@
 
 UDP_PerformanceClient::UDP_PerformanceClient (CORBA::ORB_ptr orb,
                                               UDP_ptr udp,
-                                              UDP_i *udpHandler,
+                                              UDP_i &udpHandler,
                                               ACE_UINT32 burst_messages)
   : orb_ (CORBA::ORB::_duplicate (orb))
   , udp_ (UDP::_duplicate (udp))
   , udpHandler_ (udpHandler)
-  , last_wrong_messages_ (0)
   , burst_messages_ (burst_messages)
 {
-}
-
-UDP_PerformanceClient::~UDP_PerformanceClient ()
-{
-  //no-op
 }
 
 int
@@ -43,7 +37,7 @@ UDP_PerformanceClient::svc ()
       CORBA::String_var corba_client_name =
         CORBA::string_dup (client_name.c_str ());
 
-      UDP_var udpHandler_var = udpHandler_->_this ();
+      UDP_var udpHandler_var = udpHandler_._this ();
 
       udp_->setResponseHandler (udpHandler_var.in ());
 
@@ -76,9 +70,9 @@ UDP_PerformanceClient::svc ()
           ACE_Time_Value const tv1 (1, 0); // 1 s
           ACE_OS::sleep (tv1);
 
-          ACE_UINT32 const current_wrong_messages = udpHandler_->getWrongMessagesCount ();
+          ACE_UINT32 const current_wrong_messages = udpHandler_.getWrongMessagesCount ();
 
-          ACE_UINT32 const current_message_count = udpHandler_->getMessagesCount ();
+          ACE_UINT32 const current_message_count = udpHandler_.getMessagesCount ();
 
           // Reset expected request ID
           udp_->reset (corba_client_name.in ());
@@ -122,23 +116,25 @@ UDP_PerformanceClient::svc ()
             }
 
           {
-            ACE_Time_Value tv;
-            timer.elapsed_time (tv);
+            ACE_Time_Value elapsed_time_value;
+            timer.elapsed_time (elapsed_time_value);
 
-            time_t const elapsed_sec = tv.sec ();
-            suseconds_t const elapsed_usec = tv.usec ();
-            unsigned long const elapsed_msec = tv.msec ();
+            time_t const elapsed_sec = elapsed_time_value.sec ();
+            suseconds_t const elapsed_usec = elapsed_time_value.usec ();
+            unsigned long const elapsed_msec = elapsed_time_value.msec ();
 
-            ACE_UINT32 const calls_per_second = (1000L * burst_messages_) / tv.msec ();
+            ACE_UINT32 const calls_per_second =
+              elapsed_time_value.msec () == 0 ? 0 :
+              (1000L * burst_messages_) / elapsed_time_value.msec ();
 
             ACE_DEBUG ((LM_DEBUG,
-                        "\n  Time needed %: s %d us  (%u ms) for %d messages"
-                        "\n  Performance = %d asynch calls per second\n\n",
+                        "\n  Time needed %: s %d us  (%Lu ms) for %u messages"
+                        "\n  Performance = %u asynch calls per second\n\n",
                         elapsed_sec,
-                        elapsed_usec,
+                        static_cast<int> (elapsed_usec),
                         elapsed_msec,
-                        burst_messages_,
-                        calls_per_second));
+                        static_cast<unsigned int> (burst_messages_),
+                        static_cast<unsigned int> (calls_per_second)));
           }
 
           if (current_wrong_messages == 0)
@@ -148,7 +144,7 @@ UDP_PerformanceClient::svc ()
         }
 
       // shut down remote ORB
-      for (int c = 0; c < 10; ++c)
+      for (int count = 0; count < 10; ++count)
         udp_->shutdown ();
 
       ACE_Time_Value tv (0, 50); // 50ms

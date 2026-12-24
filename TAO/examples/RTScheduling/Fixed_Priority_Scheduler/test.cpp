@@ -69,8 +69,7 @@ DT_Test::check_supported_priorities ()
     }
   else if (thr_sched_policy_ == THR_SCHED_FIFO)
     {
-      // if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_FIFO\n"));
+      ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_FIFO\n"));
 
       sched_policy_ = ACE_SCHED_FIFO;
     }
@@ -99,7 +98,7 @@ DT_Test::check_supported_priorities ()
       else
         {
           ACE_DEBUG ((LM_DEBUG, "max_priority = %d, min_priority = %d\n",
-                         max_priority_, min_priority_));
+                      max_priority_, min_priority_));
         }
     }
 }
@@ -275,7 +274,7 @@ DT_Test::orb ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
+  int status {};
 
   ACE_Service_Config::static_svcs ()->insert (std::addressof (ace_svc_desc_FP_DT_Creator));
 

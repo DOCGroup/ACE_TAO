@@ -1,4 +1,5 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
+#include <cstring>
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
@@ -23,7 +24,6 @@
 
 #include "Socket.h"
 #include <memory>
-#include <cstring>
 
 /*
 #include <iostream>
@@ -86,12 +86,12 @@ namespace ACE_RMCast
         params_ (params),
         cond_ (mutex_)
   {
-    fragment_.reset (new Fragment (params_));
-    reassemble_.reset (new Reassemble (params_));
-    acknowledge_.reset (new Acknowledge (params_));
-    retransmit_.reset (new Retransmit (params_));
-    flow_.reset (new Flow (params_));
-    link_.reset (new Link (a, params_));
+    fragment_ = std::make_unique<Fragment> (params_);
+    reassemble_ = std::make_unique<Reassemble> (params_);
+    acknowledge_ = std::make_unique<Acknowledge> (params_);
+    retransmit_ = std::make_unique<Retransmit> (params_);
+    flow_ = std::make_unique<Flow> (params_);
+    link_ = std::make_unique<Link> (a, params_);
 
     // Start IN stack from top to bottom.
     //
@@ -176,16 +176,18 @@ namespace ACE_RMCast
         {
           if (timeout)
             {
-              if (cond_.wait (std::addressof (abs_time)) != -1)
-                break;
+              if (cond_.wait (std::addressof (abs_time)) == -1)
+                {
+                  return -1; // errno is already set
+                }
             }
           else
             {
-              if (cond_.wait () != -1)
-                break;
+              if (cond_.wait () == -1)
+                {
+                  return -1; // errno is already set
+                }
             }
-
-          return -1; // errno is already set
         }
 
       Message_ptr m;
@@ -247,16 +249,18 @@ namespace ACE_RMCast
         {
           if (timeout)
             {
-              if (cond_.wait (std::addressof (abs_time)) != -1)
-                break;
+              if (cond_.wait (std::addressof (abs_time)) == -1)
+                {
+                  return -1; // errno is already set
+                }
             }
           else
             {
-              if (cond_.wait () != -1)
-                break;
+              if (cond_.wait () == -1)
+                {
+                  return -1; // errno is already set
+                }
             }
-
-          return -1; // errno is already set
         }
 
       // I can't get the head of the queue without actually dequeuing

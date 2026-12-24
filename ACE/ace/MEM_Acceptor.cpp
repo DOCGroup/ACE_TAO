@@ -1,6 +1,6 @@
 #include "ace/MEM_Acceptor.h"
-#include <iterator>
 #include "ace/Lib_Find.h"
+#include <iterator>
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 
@@ -28,8 +28,7 @@ ACE_MEM_Acceptor::dump () const
 // Do nothing routine for constructor.
 
 ACE_MEM_Acceptor::ACE_MEM_Acceptor ()
-  : mmap_prefix_ (nullptr),
-    malloc_options_ (ACE_DEFAULT_BASE_ADDR, 0),
+  : malloc_options_ (ACE_DEFAULT_BASE_ADDR, 0),
     preferred_strategy_ (ACE_MEM_IO::Reactive)
 {
   ACE_TRACE ("ACE_MEM_Acceptor::ACE_MEM_Acceptor");
@@ -38,11 +37,7 @@ ACE_MEM_Acceptor::ACE_MEM_Acceptor ()
 ACE_MEM_Acceptor::~ACE_MEM_Acceptor ()
 {
   ACE_TRACE ("ACE_MEM_Acceptor::~ACE_MEM_Acceptor");
-#if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free(this->mmap_prefix_);
-#else
-  delete[] this->mmap_prefix_;
-#endif /* ACE_HAS_ALLOC_HOOKS */
+  ACE::strdelete (this->mmap_prefix_);
 }
 
 // General purpose routine for performing server ACE_SOCK creation.
@@ -51,11 +46,8 @@ ACE_MEM_Acceptor::ACE_MEM_Acceptor (ACE_MEM_Addr const &remote_sap,
                                     int reuse_addr,
                                     int backlog,
                                     int protocol)
-  : mmap_prefix_ (nullptr),
-    malloc_options_ (ACE_DEFAULT_BASE_ADDR, 0),
-    preferred_strategy_ (ACE_MEM_IO::Reactive)
+  : ACE_MEM_Acceptor ()
 {
-  ACE_TRACE ("ACE_MEM_Acceptor::ACE_MEM_Acceptor");
   if (this->open (remote_sap,
                   reuse_addr,
                   backlog,
@@ -103,7 +95,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
       sockaddr *addr {};
       struct sockaddr_in inet_addr;
       int *len_ptr {};
-      int len = 0;
+      int len {};
 
       if (remote_sap != nullptr)
         {
@@ -113,17 +105,17 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
         }
 
       do
-        // On Win32 the third parameter to <accept> must be a NULL
-        // pointer if to ignore the client's address.
-        new_stream.set_handle (ACE_OS::accept (this->get_handle (),
-                                               addr,
-                                               len_ptr));
+        {
+          // On Win32 the third parameter to <accept> must be a NULL
+          // pointer if to ignore the client's address.
+          new_stream.set_handle (ACE_OS::accept (this->get_handle (), addr, len_ptr));
+        }
       while (new_stream.get_handle () == ACE_INVALID_HANDLE
-             && restart != 0
+             && restart
              && errno == EINTR
              && timeout == nullptr);
 
-      if (remote_sap != nullptr)
+      if (remote_sap != nullptr && new_stream.get_handle () != ACE_INVALID_HANDLE)
         {
           ACE_INET_Addr const temp (&inet_addr, len);
           remote_sap->set_port_number (temp.get_port_number ());
@@ -149,7 +141,15 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 
   if (this->mmap_prefix_ != nullptr)
     {
-      ACE_OS::snprintf (buf, std::size (buf), ACE_TEXT ("%s_%d_"), this->mmap_prefix_, local_addr.get_port_number ());
+      int const result = ACE_OS::snprintf (buf, std::size (buf),
+                                           ACE_TEXT ("%s_%d_"),
+                                           this->mmap_prefix_,
+                                           local_addr.get_port_number ());
+      if (result < 0 || static_cast<size_t> (result) >= std::size (buf))
+        {
+          errno = ENAMETOOLONG;
+          return -1;
+        }
     }
   else
     {
@@ -170,6 +170,14 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
     }
   ACE_TCHAR unique [MAXPATHLEN];
   ACE_OS::unique_name (&new_stream, unique, MAXPATHLEN);
+
+  size_t const current_name_len = ACE_OS::strlen (buf);
+  size_t const unique_len = ACE_OS::strlen (unique);
+  if (unique_len >= std::size (buf) - current_name_len)
+    {
+      errno = ENAMETOOLONG;
+      return -1;
+    }
 
   ACE_OS::strcat (buf, unique);
 
@@ -243,7 +251,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
 }
 
 int
-ACE_MEM_Acceptor::shared_accept_finish (ACE_MEM_Stream new_stream,
+ACE_MEM_Acceptor::shared_accept_finish (ACE_MEM_Stream const &new_stream,
                                         int in_blocking_mode,
                                         bool reset_new_handle) const
 {
@@ -269,8 +277,10 @@ ACE_MEM_Acceptor::shared_accept_finish (ACE_MEM_Stream new_stream,
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   if (reset_new_handle)
-    // Reset the event association inherited by the new handle.
-    ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    {
+      // Reset the event association inherited by the new handle.
+      ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    }
 #else
   ACE_UNUSED_ARG (reset_new_handle);
 #endif /* ACE_WIN32 */

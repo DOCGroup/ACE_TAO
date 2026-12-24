@@ -12,12 +12,11 @@
 #include "TestC.h"
 #include <memory>
 
-ACE_TCHAR const *udp_mcast_address =
-    ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
+static ACE_TCHAR const* udp_mcast_address = ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
 
-bool valuetype = false;
+static bool valuetype {};
 
-int parse_args (int argc, ACE_TCHAR *argv[]);
+static int parse_args (int argc, ACE_TCHAR *argv[]);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -216,7 +215,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // terminate the application in a nice way.
       for (int i {}; i != 100; ++i)
         {
-          CORBA::Boolean const there_is_work = orb->work_pending ();
+          CORBA::Boolean const there_is_work {
+            orb->work_pending ()};
           if (there_is_work)
             {
               // We use a TAO extension. The CORBA mechanism does not
@@ -243,7 +243,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Now let us close the Receiver
       receiver->shutdown ();
 
-      int const r = mcast_eh.shutdown ();
+      int const r {mcast_eh.shutdown ()};
 
       if (r == -1)
         {
@@ -293,12 +293,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+static int parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("vm:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'm':
@@ -319,6 +320,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }

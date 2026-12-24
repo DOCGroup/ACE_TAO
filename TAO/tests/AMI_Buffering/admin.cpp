@@ -1,7 +1,7 @@
 #include "AMI_Buffering_Admin.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 struct Options
 {
@@ -37,7 +37,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb =
@@ -56,32 +55,36 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      AMI_Buffering_Admin *AMI_buffering_admin_impl;
-      ACE_NEW_RETURN (AMI_buffering_admin_impl,
-                      AMI_Buffering_Admin (orb.in ()),
-                      1);
-      PortableServer::ServantBase_var owner_transfer(AMI_buffering_admin_impl);
+      AMI_Buffering_Admin *ami_buffering_admin_impl {};
+      ACE_NEW_RETURN (ami_buffering_admin_impl, AMI_Buffering_Admin (orb.in ()), 1);
+      // The servant var takes ownership of this newly allocated servant.
+      PortableServer::ServantBase_var owner_transfer (ami_buffering_admin_impl);
 
-      PortableServer::ObjectId_var const id = root_poa->activate_object (AMI_buffering_admin_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (ami_buffering_admin_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::AMI_Buffering_Admin_var AMI_buffering_admin =
-        Test::AMI_Buffering_Admin::_narrow (object.in ());
+      Test::AMI_Buffering_Admin_var const ami_buffering_admin = Test::AMI_Buffering_Admin::_narrow (object.in ());
 
-      CORBA::String_var const ior = orb->object_to_string (AMI_buffering_admin.in ());
+      CORBA::String_var const ior = orb->object_to_string (ami_buffering_admin.in ());
 
       // If the ior_output_file exists, output the ior to it
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

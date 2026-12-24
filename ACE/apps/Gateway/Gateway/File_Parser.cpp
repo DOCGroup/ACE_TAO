@@ -13,13 +13,10 @@ using FP_RETURN_TYPE = FPRT::Return_Type;
 
 // File_Parser stuff.
 
-template <class ENTRY>
-File_Parser<ENTRY>::~File_Parser () = default;
-
 template <class ENTRY> int
 File_Parser<ENTRY>::open (ACE_TCHAR const filename[])
 {
-  this->infile_ = ACE_OS::fopen (filename, ACE_TEXT ("r"));
+  this->infile_.reset (ACE_OS::fopen (filename, ACE_TEXT ("r")));
   if (this->infile_ == nullptr)
     {
       return -1;
@@ -33,7 +30,13 @@ File_Parser<ENTRY>::open (ACE_TCHAR const filename[])
 template <class ENTRY> int
 File_Parser<ENTRY>::close ()
 {
-  return ACE_OS::fclose (this->infile_);
+  if (!this->infile_)
+    {
+      return -1;
+    }
+
+  FILE * const file = this->infile_.release ();
+  return ACE_OS::fclose (file);
 }
 
 template <class ENTRY> FP_RETURN_TYPE
@@ -91,7 +94,7 @@ File_Parser<ENTRY>::readword (char buf[])
 
   // Skip over leading delimiters and get word.
 
-  while ((c = ACE_OS::getc (this->infile_)) != EOF && c != '\n')
+  while ((c = ACE_OS::getc (this->infile_.get ())) != EOF && c != '\n')
     if (this->delimiter (c))
       {
         // We've reached the end of a "word".
@@ -101,31 +104,35 @@ File_Parser<ENTRY>::readword (char buf[])
           }
       }
     else
-      buf[wordlength++] = c;
+      {
+        buf[wordlength] = c;
+        ++wordlength;
+      }
 
   buf[wordlength] = '\0';
 
-  if (c == EOF) {
-    // If EOF is just a delimiter, don't return EOF so that the word
-    // gets processed.
-    if (wordlength > 0)
-      {
-        ACE_OS::ungetc (c, this->infile_);
-        return FPRT::RT_SUCCESS;
-      }
-    else
-      // else return EOF so that read loops stop
-      {
-        return FPRT::RT_EOFILE;
-      }
-  }
+  if (c == EOF)
+    {
+      // If EOF is just a delimiter, don't return EOF so that the word
+      // gets processed.
+      if (wordlength > 0)
+        {
+          ACE_OS::ungetc (c, this->infile_.get ());
+          return FPRT::RT_SUCCESS;
+        }
+      else
+        {
+          // else return EOF so that read loops stop
+          return FPRT::RT_EOFILE;
+        }
+    }
   else if (c == '\n')
     {
       // if the EOLINE is just a delimiter, don't return EOLINE
       // so that the word gets processed
       if (wordlength > 0)
         {
-          ACE_OS::ungetc (c, this->infile_);
+          ACE_OS::ungetc (c, this->infile_.get ());
         }
       else
         {
@@ -170,8 +177,9 @@ File_Parser<ENTRY>::skipline ()
 
   int c {};
 
-  while ((c = ACE_OS::getc (this->infile_)) != '\n' && c != EOF)
-    continue;
+  while ((c = ACE_OS::getc (this->infile_.get ())) != '\n' && c != EOF)
+    {
+    }
 
   return c;
 }

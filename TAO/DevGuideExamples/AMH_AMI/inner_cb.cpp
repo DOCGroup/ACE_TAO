@@ -2,7 +2,7 @@
 #include "inner_cb.h"
 #include <iostream>
 #include <memory>
-// Implementation skeleton constructor
+
 Inner_callback_i::Inner_callback_i (PortableServer::POA_ptr p,
                                     AMH_MiddleResponseHandler_ptr rh)
   : poa_ (PortableServer::POA::_duplicate (p)),
@@ -23,7 +23,7 @@ Inner_callback_i::answer (char const *ami_return_val)
   this->response_handler_->get_the_answer (ami_return_val);
 
   std::cout << "inner_callback_i deactivating self" << std::endl;
-  PortableServer::ObjectId_var const oid = this->poa_->servant_to_id(this);
+  PortableServer::ObjectId_var const oid (this->poa_->servant_to_id (this));
   this->poa_->deactivate_object (oid.in ());
 }
 
@@ -54,6 +54,6 @@ Inner_callback_i::answer_excep (Messaging::ExceptionHolder *excep_holder)
     }
 
   std::cout << "inner_callback_i deactivating self" << std::endl;
-  PortableServer::ObjectId_var const oid = this->poa_->servant_to_id(this);
+  PortableServer::ObjectId_var const oid (this->poa_->servant_to_id (this));
   this->poa_->deactivate_object (oid.in ());
 }

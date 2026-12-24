@@ -1,11 +1,8 @@
-#include "middle_i.h"
+#include <cstdio>
 #include <memory>
+#include <string>
 
-ACE_TCHAR const *ior_output_file {};
-
-ACE_TCHAR const *ior_input_file {};
-char input_ior[5000];
-
+#include "middle_i.h"
 
 void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
 {
@@ -16,9 +13,9 @@ void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
   argc -= how_many;
 }
 
-bool parse_args (int &argc, ACE_TCHAR *argv[])
+bool parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file, ACE_TCHAR const *&ior_input_file)
 {
-  int argp = 1;
+  int argp {1};
   while (argp < argc)
     {
       ACE_TCHAR const *arg = argv[argp];
@@ -60,7 +57,30 @@ bool parse_args (int &argc, ACE_TCHAR *argv[])
                   "Middle (%P|%t) missing required -o option\n"));
       return false;
     }
+  if (ior_input_file == nullptr)
+    {
+      ACE_ERROR ((LM_DEBUG,
+                  "Middle (%P|%t) missing required -f option\n"));
+      return false;
+    }
   return true;
+}
+
+bool
+read_ior (ACE_TCHAR const *file_name, std::string &ior)
+{
+  std::unique_ptr<FILE, int (*) (FILE *)> input_file (ACE_OS::fopen (file_name, "r"), ACE_OS::fclose);
+  if (!input_file)
+  {
+    return false;
+  }
+
+  char buffer[512];
+  size_t bytes_read {};
+  while ((bytes_read = std::fread (buffer, 1, sizeof (buffer), input_file.get ())) != 0)
+    ior.append (buffer, bytes_read);
+
+  return std::ferror (input_file.get ()) == 0 && !ior.empty ();
 }
 
 int
@@ -73,7 +93,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (!parse_args (argc, argv))
+      ACE_TCHAR const *ior_output_file {};
+      ACE_TCHAR const *ior_input_file {};
+      if (!parse_args (argc, argv, ior_output_file, ior_input_file))
         {
           return -1;
         }
@@ -88,19 +110,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ///////////////////////////////
       // Prepare to be a CORBA client
-      {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const input_file (
-          ACE_OS::fopen (ior_input_file, "r"), &ACE_OS::fclose);
-        if (!input_file)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open input IOR file: %s", ior_input_file), -1);
-          }
-        ACE_OS::fread (input_ior, 1, sizeof(input_ior), input_file.get ());
-      }
+      std::string input_ior;
+      if (!read_ior (ior_input_file, input_ior))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot read input IOR file: %s", ior_input_file), -1);
+        }
 
       // Convert the IOR to an object reference.
-      CORBA::Object_var object =
-        orb->string_to_object (input_ior);
+      CORBA::Object_var const object = orb->string_to_object (input_ior.c_str ());
 
       // narrow the object reference to a ThreeTier reference
       ThreeTier_var const target = ThreeTier::_narrow (object.in ());
@@ -117,32 +134,29 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //target->tick();
       //target->tock();
 
+      // The POA borrows this stack servant until orb->run() returns.
       Middle_i middle (orb.in (), target.in ());
-      if (middle.parse_args (argc, argv))
-        {
-          /////////////////////////////////
-          // Activate server side mechanism
-          PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (middle));
+      /////////////////////////////////
+      // Activate server side mechanism
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (middle));
 
-          CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const servant_object = root_poa->id_to_reference (id.in ());
 
-          ThreeTier_var const server = ThreeTier::_narrow (object.in ());
+      ThreeTier_var const server = ThreeTier::_narrow (servant_object.in ());
 
-          CORBA::String_var const ior = orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        if (!output_file)
           {
-            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-              ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-            if (!output_file)
-              {
-                ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), -1);
-              }
-            ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), -1);
           }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
-          poa_manager->activate ();
-          orb->run ();
-        }
+      poa_manager->activate ();
+      orb->run ();
     }
   catch (CORBA::UserException const &userex)
     {

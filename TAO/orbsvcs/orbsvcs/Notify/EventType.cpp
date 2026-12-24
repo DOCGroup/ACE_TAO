@@ -1,7 +1,4 @@
 #include "orbsvcs/Notify/EventType.h"
-#include <cstring>
-#include <memory>
-#include <string>
 
 #include "ace/ACE.h"
 #include "orbsvcs/Log_Macros.h"
@@ -12,6 +9,10 @@
 #endif /* __ACE_INLINE__ */
 
 #include "orbsvcs/Notify/Topology_Saver.h"
+
+#include <cstring>
+#include <string>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -29,7 +30,7 @@ TAO_Notify_EventType::init_i (char const *domain_name, char const *type_name)
   this->event_type_.domain_name = domain_name;
   this->event_type_.type_name = type_name;
 
-  if (this->is_special () == 1)
+  if (this->is_special ())
     {
       this->event_type_.domain_name = CORBA::string_dup ("*");
       this->event_type_.type_name = CORBA::string_dup ("%ALL");
@@ -47,6 +48,8 @@ TAO_Notify_EventType::TAO_Notify_EventType (CosNotification::EventType const& ev
 {
   this->init_i (event_type.domain_name.in (), event_type.type_name.in ());
 }
+
+TAO_Notify_EventType::TAO_Notify_EventType (TAO_Notify_EventType const& event_type) = default;
 
 TAO_Notify_EventType::~TAO_Notify_EventType () = default;
 
@@ -106,10 +109,7 @@ TAO_Notify_EventType::is_special () const
 void
 TAO_Notify_EventType::dump () const
 {
-  ORBSVCS_DEBUG ((LM_DEBUG,
-              "(%s,%s)",
-              this->event_type_.domain_name.in (),
-              this->event_type_.type_name.in ()));
+  ORBSVCS_DEBUG ((LM_DEBUG, "(%C,%C)", this->event_type_.domain_name.in (), this->event_type_.type_name.in ()));
 }
 
 /// Initialize from an NVPList, return false on failure

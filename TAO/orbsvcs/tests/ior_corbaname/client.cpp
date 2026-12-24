@@ -19,14 +19,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
-      else
-        {
-          return client.run ();
-        }
+      return client.run ();
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("client");
+      ex._tao_print_exception (ACE_TEXT ("client"));
     }
   return 1;
 }

@@ -12,10 +12,10 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'p':
         options.ior1 = get_opts.opt_arg ();
@@ -40,15 +40,17 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 int
-check_for_nil (CORBA::Object_ptr obj, char const *msg)
+check_for_nil (CORBA::Object_ptr const object, char const *message)
 {
-  if (CORBA::is_nil (obj))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ERROR: Object reference <%C> is nil\n",
-                       msg),
-                      -1);
-  else
-    return 0;
+  if (CORBA::is_nil (object))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ERROR: Object reference <%C> is nil\n",
+                         message),
+                        -1);
+    }
+
+  return 0;
 }
 
 CORBA::Short
@@ -66,8 +68,7 @@ check_policy (Test_ptr server)
   if (priority_model != RTCORBA::SERVER_DECLARED)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "ERROR: priority_model != "
-                         "RTCORBA::SERVER_DECLARED!\n"),
+                         "ERROR: priority_model != RTCORBA::SERVER_DECLARED!\n"),
                         -1);
     }
 
@@ -77,57 +78,41 @@ check_policy (Test_ptr server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
-      // Initialize the ORB, resolve references and parse arguments.
-
-      // ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
-      // Parse arguments.
+      Client_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
-      // Test object 1.
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior1);
-
+      CORBA::Object_var object = orb->string_to_object (options.ior1);
       Test_var const server1 = Test::_narrow (object.in ());
       if (check_for_nil (server1.in (), "server1") == -1)
       {
         return -1;
       }
 
-      // Test object 2.
       object = orb->string_to_object (options.ior2);
-
       Test_var const server2 = Test::_narrow (object.in ());
       if (check_for_nil (server2.in (), "server2") == -1)
       {
         return -1;
       }
 
-      // Check that test objects are configured with SERVER_DECLARED
-      // PriorityModelPolicy, and get their server priorities.
-
-      // Test object 1.
       CORBA::Short const server1_priority = check_policy (server1.in ());
       if (server1_priority == -1)
       {
         return -1;
       }
 
-      // Test object 2.
       CORBA::Short const server2_priority = check_policy (server2.in ());
       if (server2_priority == -1)
       {
         return -1;
       }
 
-      // Testing: make several invocations on test objects.
       for (int i {}; i < 5; ++i)
         {
           server1->test_method (server1_priority);

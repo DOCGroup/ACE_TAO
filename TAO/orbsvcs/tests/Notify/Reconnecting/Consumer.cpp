@@ -1,6 +1,4 @@
 #include "Consumer.h"
-#include <cstdlib>
-#include <cstring>
 #include "tao/debug.h"
 #include "tao/PortableServer/PortableServerC.h"
 #include "tao/TimeBaseC.h"
@@ -8,27 +6,16 @@
 #include "ace/OS_NS_stdio.h"
 #include "tao/AnyTypeCode/Any.h"
 
+#include <cstdlib>
+#include <cstring>
 
 static constexpr char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
 static constexpr char NAMING_SERVICE_NAME[] = "NameService";
 
-static const size_t minus_one = static_cast<size_t>(-1);
+static constexpr size_t minus_one = static_cast<size_t> (-1);
 
 ///////////////////////////
 // StructuredPushConsumer_i
-
-StructuredPushConsumer_i::StructuredPushConsumer_i ()
-  : verbose_ (false)
-  , received_ (0)
-  , expect_ (10)
-  , fail_ (0)
-  , may_discard_ (0)
-  , serial_number_ (0)
-  , exceptions_thrown_ (0)
-  , problem_ (false)
-  , connected_ (false)
-{
-}
 
 size_t
 StructuredPushConsumer_i::received () const
@@ -151,7 +138,7 @@ StructuredPushConsumer_i::push_structured_event (CosNotification::StructuredEven
   }
   if (notification.filterable_data.length () > 0)
   {
-    if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
+    if (std::strcmp (notification.filterable_data[0].name, "serial_number") == 0)
     {
       CORBA::Any const& data = notification.filterable_data[0].value;
 
@@ -177,8 +164,8 @@ StructuredPushConsumer_i::push_structured_event (CosNotification::StructuredEven
         ));
     }
   }
-  else if (0 == std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
-           0 == std::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
+  else if (std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") == 0 &&
+           std::strcmp (notification.header.fixed_header.event_type.domain_name, "") == 0)
   {
     CORBA::Any const* any;
     if (notification.remainder_of_body >>= any)
@@ -225,19 +212,6 @@ StructuredPushConsumer_i::disconnect_structured_push_consumer ()
 
 ///////////////////////////
 // SequencePushConsumer_i
-
-SequencePushConsumer_i::SequencePushConsumer_i ()
-  : verbose_ (false)
-  , received_ (0)
-  , expect_ (10)
-  , fail_ (0)
-  , may_discard_ (0)
-  , serial_number_ (0)
-  , exceptions_thrown_ (0)
-  , problem_ (false)
-  , connected_ (false)
-{
-}
 
 size_t
 SequencePushConsumer_i::received () const
@@ -372,7 +346,7 @@ SequencePushConsumer_i::push_structured_events (CosNotification::EventBatch cons
     CosNotification::StructuredEvent const& notification = notifications[nevent];
     if (notification.filterable_data.length () > 0)
     {
-      if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
+      if (std::strcmp (notification.filterable_data[0].name, "serial_number") == 0)
       {
         CORBA::Any const& data = notification.filterable_data[0].value;
 
@@ -398,8 +372,8 @@ SequencePushConsumer_i::push_structured_events (CosNotification::EventBatch cons
           ));
       }
     }
-    else if (0 == std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
-             0 == std::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
+    else if (std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") == 0 &&
+             std::strcmp (notification.header.fixed_header.event_type.domain_name, "") == 0)
     {
         CORBA::ULong seq {};
       if (notification.remainder_of_body >>= seq)
@@ -434,19 +408,6 @@ SequencePushConsumer_i::disconnect_sequence_push_consumer ()
 
 ///////////////////////////
 // AnyPushConsumer_i
-
-AnyPushConsumer_i::AnyPushConsumer_i ()
-  : verbose_ (false)
-  , received_ (0)
-  , expect_ (10)
-  , fail_ (0)
-  , may_discard_ (0)
-  , serial_number_ (0)
-  , exceptions_thrown_ (0)
-  , problem_ (false)
-  , connected_ (false)
-{
-}
 
 size_t
 AnyPushConsumer_i::received () const
@@ -579,7 +540,7 @@ AnyPushConsumer_i::push (CORBA::Any const& data)
     {
       if (notification->filterable_data.length () > 0)
       {
-        if (0 == std::strcmp (notification->filterable_data[0].name, "serial_number"))
+        if (std::strcmp (notification->filterable_data[0].name, "serial_number") == 0)
         {
           CORBA::Any const& data = notification->filterable_data[0].value;
 
@@ -592,7 +553,8 @@ AnyPushConsumer_i::push (CORBA::Any const& data)
           {
             this->problem_ = true;
             ACE_DEBUG ((LM_ERROR,
-              ACE_TEXT ("(%P|%t) Any Consumer received structured notification with unexpected data type for serial_number in structured event.\n")
+              ACE_TEXT ("(%P|%t) Any Consumer received structured notification with unexpected data type "
+                        "for serial_number in structured event.\n")
               ));
           }
         }
@@ -600,7 +562,8 @@ AnyPushConsumer_i::push (CORBA::Any const& data)
         {
           this->problem_ = true;
           ACE_DEBUG ((LM_ERROR,
-            ACE_TEXT ("(%P|%t) Any Consumer received wrong filterable data name in structured event: %s. Expecting serial_number\n"),
+            ACE_TEXT ("(%P|%t) Any Consumer received wrong filterable data name in structured event: %s. "
+                      "Expecting serial_number\n"),
             static_cast<char const*> (notification->filterable_data[0].name)
             ));
         }
@@ -637,8 +600,6 @@ AnyPushConsumer_i::disconnect_push_consumer ()
 
 ReconnectionCallback_i::ReconnectionCallback_i (Consumer_Main & consumer_main)
   : consumer_main_ (consumer_main)
-  , id_is_valid_ (false)
-  , reconnect_count_ (0)
 {
 }
 
@@ -720,24 +681,7 @@ ReconnectionCallback_i::init (
 // Consumer_Main
 
 Consumer_Main::Consumer_Main ()
-  : verbose_ (false)
-  , mode_ (MODE_ANY)
-  , expect_ (10)
-  , fail_ (0)
-  , use_naming_service_ (true)
-  , serial_number_ (0)
-  , disconnect_on_exit_ (false)
-  , structured_count_(0)
-  , sequence_count_(0)
-  , any_count_(0)
-  , id_file_ ("consumer.ids")
-  , ec_id_ (0)
-  , sa_id_ (0)
-  , structured_proxy_id_ (0)
-  , sequence_proxy_id_ (0)
-  , any_proxy_id_ (0)
-  , reconnection_callback_ (*this)
-  , reconnecting_ (false)
+  : reconnection_callback_ (*this)
 {
 }
 
@@ -995,20 +939,24 @@ Consumer_Main::load_ids()
   {
     int field {};
 
-    char buffer[100] = ""; // because ACE fgets doesn't put a null if the file is empty
+    char buffer[100] {}; // Keep the buffer terminated if the file is empty.
     ACE_OS::fgets (buffer, sizeof(buffer), idf);
     ACE_OS::fclose (idf);
     char * pb = buffer;
-    while (!ok && *pb != 0)
+    while (!ok && *pb != '\0')
     {
-      char * eb = ACE_OS::strchr (pb, ',');
-      char * nb = eb + 1;
+      char * eb = std::strchr (pb, ',');
+      char * nb {};
       if (eb == nullptr)
       {
         eb = pb + std::strlen (pb);
         nb = eb;
       }
-      *eb = 0;
+      else
+        {
+          nb = eb + 1;
+        }
+      *eb = '\0';
       if (pb < eb)
       {
         int const value = std::atoi (pb);
@@ -1212,7 +1160,7 @@ Consumer_Main::init_event_channel ()
     qosprops[i].name = CORBA::string_dup(CosNotification::Timeout);
     qosprops[i++].value <<= (TimeBase::TimeT) 42 * 10000; // 42ms
     qosprops[i].name = CORBA::string_dup(CosNotification::StopTimeSupported);
-    qosprops[i++].value <<= CORBA::Any::from_boolean(1);
+    qosprops[i++].value <<= CORBA::Any::from_boolean (true);
     qosprops[i].name = CORBA::string_dup(CosNotification::MaximumBatchSize);
     qosprops[i++].value <<= (CORBA::Long)2;
     qosprops[i].name = CORBA::string_dup(CosNotification::PacingInterval);
@@ -1228,7 +1176,7 @@ Consumer_Main::init_event_channel ()
     adminprops[i].name = CORBA::string_dup(CosNotification::MaxConsumers);
     adminprops[i++].value <<= (CORBA::Long) 1000;
     adminprops[i].name = CORBA::string_dup(CosNotification::RejectNewEvents);
-    adminprops[i++].value <<= CORBA::Any::from_boolean(1);
+    adminprops[i++].value <<= CORBA::Any::from_boolean (true);
 
     ec_ = this->ecf_->create_channel (
           qosprops,

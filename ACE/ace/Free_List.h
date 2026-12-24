@@ -64,8 +64,8 @@ class ACE_Locked_Free_List : public ACE_Free_List<T>
 public:
   ACE_Locked_Free_List (ACE_Locked_Free_List &&) = delete;
   ACE_Locked_Free_List &operator= (ACE_Locked_Free_List &&) = delete;
-  ACE_Locked_Free_List (const ACE_Locked_Free_List<T, ACE_LOCK> &) = delete;
-  void operator= (const ACE_Locked_Free_List<T, ACE_LOCK> &) = delete;
+  ACE_Locked_Free_List (ACE_Locked_Free_List const &) = delete;
+  ACE_Locked_Free_List &operator= (ACE_Locked_Free_List const &) = delete;
   /**
    * Constructor takes a @a mode (i.e., ACE_FREE_LIST_WITH_POOL or
    * ACE_PURE_FREE_LIST), a count of the number of nodes to
@@ -126,6 +126,12 @@ protected:
 
   /// Synchronization variable for ACE_Timer_Queue.
   ACE_LOCK mutex_;
+
+private:
+#if defined (__GNUC__)
+  __attribute__ ((noinline))
+#endif
+  static void delete_element (T *element);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

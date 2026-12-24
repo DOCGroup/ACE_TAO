@@ -31,8 +31,6 @@ ACE_Tokens::dump () const
 }
 
 ACE_Tokens::ACE_Tokens ()
-  : visited_ (0),
-    reference_count_ (0)
 {
   ACE_TRACE ("ACE_Tokens::ACE_Tokens");
 }
@@ -85,11 +83,8 @@ ACE_TPQ_Entry::dump () const
 ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
                               ACE_TCHAR const *client_id)
   : cond_var_ (lock_),
-    next_ (0),
-    // This const typecast is safe.
-    proxy_ (const_cast<ACE_Token_Proxy *> (new_proxy)),
-    nesting_level_ (0),
-    sleep_hook_ (0)
+    // The proxy is logically mutable while the entry is active.
+    proxy_ (const_cast<ACE_Token_Proxy *> (new_proxy))
 {
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry");
 
@@ -119,10 +114,7 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
 }
 
 ACE_TPQ_Entry::ACE_TPQ_Entry ()
-  : cond_var_ (lock_),
-    proxy_ (0),
-    nesting_level_ (0),
-    sleep_hook_ (0)
+  : cond_var_ (lock_)
 {
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry null const.");
 }
@@ -185,8 +177,13 @@ ACE_TSS_TPQ_Entry::dump () const
 
 ACE_TSS_TPQ_Entry::ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,
                                       ACE_TCHAR const *client_id)
-: proxy_ (proxy),
-  client_id_ (client_id)
+#if defined (ACE_NO_TSS_TOKENS)
+  : ACE_TPQ_ENTRY (proxy, client_id),
+#else
+  :
+#endif /* ACE_NO_TSS_TOKENS */
+    proxy_ (proxy),
+    client_id_ (client_id)
 {
   ACE_TRACE ("ACE_TSS_TPQ_Entry::ACE_TSS_TPQ_Entry");
 }
@@ -207,14 +204,8 @@ ACE_TSS_TPQ_Entry::make_TSS_TYPE () const
 ACE_TSS_TPQ_Entry::operator ACE_TPQ_Entry * ()
 {
 #if !defined (ACE_NO_TSS_TOKENS)
-  return  (ACE_TPQ_Entry *) (*(static_cast<ACE_TSS<ACE_TPQ_Entry> *> (this)));
+  return *static_cast<ACE_TSS<ACE_TPQ_Entry> *> (this);
 #else
-  // Not sure this is the right thing to do, but it seems to work.
-  // The base class ALSO has a proxy_ and client_id_ members (weird?)
-  // which don't get initialised.  The following two lines make this
-  // the same as the subclass, so that the slicing works .
-  ACE_TPQ_ENTRY::proxy (const_cast<ACE_Token_Proxy *> (this->proxy_));
-  ACE_TPQ_ENTRY::client_id (this->client_id_);
   return this;
 #endif /* !ACE_NO_TSS_TOKENS */
 }
@@ -289,9 +280,6 @@ ACE_Token_Proxy_Queue::dump () const
 }
 
 ACE_Token_Proxy_Queue::ACE_Token_Proxy_Queue ()
-  : head_ (0),
-    tail_ (0),
-    size_ (0)
 {
   ACE_TRACE ("ACE_Token_Proxy_Queue::ACE_Token_Proxy_Queue");
 }
@@ -377,24 +365,6 @@ ACE_Token_Proxy_Queue::dequeue ()
                      this->size_));
     }
 }
-
-/*
-int
-ACE_Token_Proxy_Queue::member (const ACE_TCHAR *id)
-{
-  ACE_TRACE ("ACE_Token_Proxy_Queue::member");
-
-  for (ACE_TPQ_Entry *temp = this->head_;
-       temp != 0;
-       temp = temp->next_)
-    if (ACE_OS::strcmp (temp->client_id (), id) == 0)
-      // We found it!
-      return 1;
-
-  // We didn't find it :-(
-  return 0;
-}
-*/
 
 void
 ACE_Token_Proxy_Queue::remove (ACE_TPQ_Entry const *remove_me)
@@ -486,11 +456,11 @@ ACE_Mutex_Token::acquire (ACE_TPQ_Entry *caller,
   ACE_TRACE ("ACE_Mutex_Token::acquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   // Does _anyone_ own the token?
   if (this->owner () == nullptr)
@@ -537,11 +507,11 @@ ACE_Mutex_Token::tryacquire (ACE_TPQ_Entry *caller)
   ACE_TRACE ("ACE_Mutex_Token::tryacquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   // Does _anyone_ own the token?
   if (this->owner () == nullptr)
@@ -571,10 +541,10 @@ ACE_Mutex_Token::renew (ACE_TPQ_Entry *caller,
                         int requeue_position)
 {
   ACE_TRACE ("ACE_Mutex_Token::renew");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Verify that the caller is the owner.
-  if (this->is_owner (caller->client_id ()) == 0)
+  if (!this->is_owner (caller->client_id ()))
     {
       errno = EACCES;
       ACE_RETURN (-1);
@@ -613,7 +583,7 @@ int
 ACE_Mutex_Token::release (ACE_TPQ_Entry *caller)
 {
   ACE_TRACE ("ACE_Mutex_Token::release");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Does anyone own the token?
   if (this->owner () == nullptr)
@@ -680,7 +650,7 @@ ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
   // Step through each waiter looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
   iterator.advance ();
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
@@ -713,14 +683,14 @@ int
 ACE_Mutex_Token::type () const
 {
   ACE_TRACE ("ACE_Mutex_Token::type");
-  return (int) ACE_Tokens::MUTEX;
+  return ACE_Tokens::MUTEX;
 }
 
 int
 ACE_RW_Token::type () const
 {
   ACE_TRACE ("ACE_RW_Token::type");
-  return (int) ACE_Tokens::RWLOCK;
+  return ACE_Tokens::RWLOCK;
 }
 
 void
@@ -741,7 +711,6 @@ ACE_RW_Token::dump () const
 }
 
 ACE_RW_Token::ACE_RW_Token (ACE_TCHAR const *name)
-: num_writers_ (0)
 {
   ACE_TRACE ("ACE_RW_Token::ACE_RW_Token");
 
@@ -763,11 +732,11 @@ ACE_RW_Token::acquire (ACE_TPQ_Entry *caller,
   ACE_TRACE ("ACE_RW_Token::acquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
@@ -852,11 +821,11 @@ ACE_RW_Token::tryacquire (ACE_TPQ_Entry *caller)
   ACE_TRACE ("ACE_RW_Token::tryacquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
@@ -907,10 +876,10 @@ ACE_RW_Token::renew (ACE_TPQ_Entry *caller,
                      int requeue_position)
 {
   ACE_TRACE ("ACE_RW_Token::renew");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Werify that the caller is the owner
-  if (this->is_owner (caller->client_id ()) == 0)
+  if (!this->is_owner (caller->client_id ()))
     {
       errno = EACCES;
       ACE_RETURN (-1);
@@ -956,11 +925,11 @@ int
 ACE_RW_Token::release (ACE_TPQ_Entry *caller)
 {
   ACE_TRACE ("ACE_RW_Token::release");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Check for errors.
   if ((this->owner () == nullptr) ||
-      (this->is_owner (caller->client_id ()) == 0))
+      !this->is_owner (caller->client_id ()))
     {
       errno = EACCES;
       ACE_RETURN (-1);
@@ -998,26 +967,32 @@ ACE_RW_Token::notify_new_owner (ACE_TPQ_Entry *old_owner)
   if (this->owner ()->proxy ()->type () == ACE_RW_Token::READER)
     {
       if (old_owner->proxy ()->type () == ACE_RW_Token::READER)
-        // the owners already know that they're owners
-        return;
+        {
+          // the owners already know that they're owners
+          return;
+        }
 
       // The current owner is a reader and the previous owner was a
       // writer, so notify all waiting readers up to the first writer.
       // call back all reader owners.
       ACE_TPQ_Iterator iterator (waiters_);
-      for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp {};
            iterator.next (temp) != 0;
            iterator.advance ())
         {
           if (temp->proxy ()->type () == WRITER)
-            // We've gone through all the readers.
-            break;
+            {
+              // We've gone through all the readers.
+              break;
+            }
 
           temp->proxy ()->token_acquired (temp);
         }
     }
   else // writer
-    this->owner ()->proxy ()->token_acquired (this->owner ());
+    {
+      this->owner ()->proxy ()->token_acquired (this->owner ());
+    }
 }
 
 int
@@ -1031,7 +1006,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
       return 0;
     }
 
-  int id_is_owner = 0;
+  int id_is_owner {};
 
   // The first waiter is a writer, so there is only one owner.
   if (this->owner ()->proxy ()->type () == WRITER)
@@ -1050,13 +1025,15 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
   else
     {
       ACE_TPQ_Iterator iterator (waiters_);
-      for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp {};
            iterator.next (temp) != 0;
            iterator.advance ())
         {
           if (temp->proxy ()->type () == WRITER)
-            // We've gone through all the readers.
-            break;
+            {
+              // We've gone through all the readers.
+              break;
+            }
 
           stack.push (temp);
 
@@ -1085,7 +1062,7 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
   // Step through each waiter looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
   iterator.advance ();
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
@@ -1117,7 +1094,7 @@ ACE_RW_Token::is_owner (ACE_TCHAR const *id)
   // Readers own us.
   // Step through each owning reader looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
@@ -1145,7 +1122,7 @@ ACE_Token_Proxy::dump () const
                         ACE_TEXT (" type = %d\n")
                         ACE_TEXT (" ignore_deadlock_ = %d\n")
                         ACE_TEXT (" debug_ = %d\n"),
-                        (int) this->type (), ignore_deadlock_, debug_));
+                        this->type (), ignore_deadlock_, debug_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("mutex_, and waiter_\n")));
 
   if (this->token_ != nullptr)
@@ -1203,8 +1180,7 @@ ACE_Token_Proxy::name () const
 #  pragma warning (disable:4355)  /* Use of 'this' in initializer list */
 #endif
 ACE_Token_Proxy::ACE_Token_Proxy ()
-: token_ (0),
-  waiter_ (this, nullptr)
+  : waiter_ (this, nullptr)
 {
   ACE_TRACE ("ACE_Token_Proxy::ACE_Token_Proxy");
 }
@@ -1214,8 +1190,7 @@ ACE_Token_Proxy::ACE_Token_Proxy ()
 // waiter info.  A copied Proxy does *not* inherit client_id.
 
 ACE_Token_Proxy::ACE_Token_Proxy (ACE_Token_Proxy const &)
-  : token_ (0),
-    waiter_ (this, nullptr)
+  : waiter_ (this, nullptr)
 {
   ACE_TRACE ("ACE_Token_Proxy::ACE_Token_Proxy");
 }
@@ -1229,9 +1204,11 @@ ACE_Token_Proxy::~ACE_Token_Proxy ()
   ACE_TRACE ("ACE_Token_Proxy::~ACE_Token_Proxy");
 
   if (token_ != nullptr)
-    // notify token manager that we are done with it so it can
-    // free it if necessary
-    ACE_Token_Manager::instance ()->release_token (token_);
+    {
+      // notify token manager that we are done with it so it can
+      // free it if necessary
+      ACE_Token_Manager::instance ()->release_token (token_);
+    }
 }
 
 int

@@ -38,7 +38,7 @@ public:
   Event_Handler &operator= (Event_Handler const &) = delete;
   Event_Handler &operator= (Event_Handler &&) = delete;
 
-  int handle_signal (int, siginfo_t * = nullptr, ucontext_t * = nullptr)
+  int handle_signal (int, siginfo_t * = nullptr, ucontext_t * = nullptr) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Event_Handler::handle_signal called\n"));

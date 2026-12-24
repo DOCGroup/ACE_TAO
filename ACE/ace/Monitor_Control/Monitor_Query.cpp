@@ -21,10 +21,7 @@ namespace ACE
       ACE_Time_Value const& /* current */,
       void const* monitor_query)
     {
-      Monitor_Query const* const_mq =
-        reinterpret_cast<Monitor_Query const*> (monitor_query);
-
-      Monitor_Query* mq = const_cast<Monitor_Query*> (const_mq);
+      Monitor_Query const* const mq = static_cast<Monitor_Query const*> (monitor_query);
 
       mq->query ();
 
@@ -32,7 +29,6 @@ namespace ACE
     }
 
     Monitor_Query::Monitor_Query (char const* monitor_name)
-      : monitor_ (nullptr)
     {
       ACE_CString const name_str (monitor_name, nullptr, false);
       this->monitor_ = Monitor_Point_Registry::instance ()->get (name_str);
@@ -44,7 +40,7 @@ namespace ACE
     }
 
     void
-    Monitor_Query::query ()
+    Monitor_Query::query () const
     {
       if (this->monitor_ == nullptr)
         {
@@ -52,23 +48,21 @@ namespace ACE
           return;
         }
 
-      Monitor_Base::CONSTRAINTS& list = this->monitor_->constraints ();
+      Monitor_Base::CONSTRAINTS const& list = this->monitor_->constraints ();
 
-      for (Monitor_Base::CONSTRAINT_ITERATOR i (list.begin ());
-           i != list.end ();
-           ++i)
+      for (Monitor_Base::CONSTRAINTS::value_type const &constraint : list)
         {
           Constraint_Interpreter interpreter;
-          interpreter.build_tree (i->second.expr.fast_rep ());
+          interpreter.build_tree (constraint.second.expr.fast_rep ());
 
           Monitor_Control_Types::Data data (this->monitor_->type ());
           this->monitor_->retrieve (data);
           Constraint_Visitor visitor (data);
           bool const satisfied = interpreter.evaluate (visitor);
 
-          if (satisfied && i->second.control_action != nullptr)
+          if (satisfied && constraint.second.control_action != nullptr)
             {
-              i->second.control_action->execute ();
+              constraint.second.control_action->execute ();
             }
         }
     }

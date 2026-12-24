@@ -32,8 +32,8 @@
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_netdb.h"
-#include <memory>
 
+#include <memory>
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
 
@@ -181,7 +181,7 @@ Client::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%t) Client Svc_Handler closed ")
-              ACE_TEXT ("handle <%H> with reactor mask <0x%x>.\n"),
+              ACE_TEXT ("handle <%H> with reactor mask <%Lu>.\n"),
               handle,
               mask));
 
@@ -210,7 +210,7 @@ int
 Server::handle_input (ACE_HANDLE /* handle */)
 {
   char buffer[BUFSIZ+1] = { 0 };    // Insure a trailing nul
-  ssize_t bytes_read = 0;
+  ssize_t bytes_read {};
 
   char * const begin = buffer;
   char * const end   = buffer + BUFSIZ;
@@ -226,7 +226,7 @@ Server::handle_input (ACE_HANDLE /* handle */)
       bytes_read = this->peer ().recv (buf, end - buf);
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("****** bytes_read = %d\n"),
+                  ACE_TEXT ("****** bytes_read = %b\n"),
                   bytes_read));
 
       if (bytes_read == -1)
@@ -281,7 +281,6 @@ Server::handle_timeout (ACE_Time_Value const &,
 //               "SERVER HANDLE = %H\n",
 //               this->get_handle ()));
 
-
   ++this->call_count_;
 
   if (this->call_count_ > 10)
@@ -313,7 +312,7 @@ Server::handle_close (ACE_HANDLE handle,
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("(%t) Server Svc_Handler closing ")
-                  ACE_TEXT ("handle <%H,%H> with reactor mask <0x%x>.\n"),
+                  ACE_TEXT ("handle <%H,%H> with reactor mask <%Lu>.\n"),
                   handle,
                   this->get_handle (),
                   mask));
@@ -473,10 +472,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -509,7 +510,7 @@ server_worker (void *p)
 
   TestAcceptor server;
 
-  int flags = 0;
+  int flags {};
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 
@@ -560,7 +561,7 @@ run_main (int, ACE_TCHAR *[])
 
   TestConnector client;
 
-  int flags = 0;
+  int flags {};
   ACE_SET_BITS (flags, ACE_NONBLOCK);  // Enable non-blocking in the
                                        // Svc_Handlers.
 

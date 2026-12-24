@@ -1,18 +1,12 @@
 #include "server_interceptor.h"
-#include <cstring>
 #include "tao/OctetSeqC.h"
 #include "ace/Log_Msg.h"
 #include "tao/ORB_Constants.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
-const IOP::ServiceId service_id = 0x08154711;
-const char * const request_msg = "TEST 0123456789 TEST";
-PortableInterceptor::SlotId slotId = 0;
-
-Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
-  : myname_ ("Echo_Server_Interceptor")
-{
-}
+constexpr IOP::ServiceId service_id = 0x08154711;
+constexpr char request_msg[] = "TEST 0123456789 TEST";
+PortableInterceptor::SlotId slot_id {};
 
 char *
 Echo_Server_Request_Interceptor::name ()
@@ -47,36 +41,36 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   IOP::ServiceId const id = ::service_id;
   IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
-  ACE_DEBUG ((LM_DEBUG,
-              "  Received service context: %C\n",
-              buf));
-
-  if (ACE_OS::strcmp (buf, request_msg) != 0)
-  {
-    ACE_ERROR ((LM_ERROR,
-                "ERROR: Echo_Server_Request_Interceptor::receive_request_service_contexts: "
-                "Expected request service context to be: %C\n",
-                request_msg));
-  }
+  if (sc->context_data.length () != sizeof (request_msg)
+      || std::memcmp (sc->context_data.get_buffer (), request_msg, sizeof (request_msg)) != 0)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "ERROR: Echo_Server_Request_Interceptor::receive_request_service_contexts: "
+                  "Expected request service context to be: %C\n",
+                  request_msg));
+    }
   else
-  {
-    // put the context into s slot
-    CORBA::Any data;
-    data <<= buf;
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "  Received service context: %C\n",
+                  request_msg));
+      // Put the request context into the slot for the servant to inspect.
+      CORBA::Any data;
+      data <<= request_msg;
 
-    try
-    {
-        ri->set_slot (slotId, data);
-        ACE_DEBUG ((LM_DEBUG, "receive_request_service_contexts filled Slot %d\n",(int)slotId));
-    }
-    catch (const CORBA::Exception& ex)
-    {
-        ex._tao_print_exception (
-          "Exception thrown in receive_request_service_contexts()\n");
-        throw CORBA::INTERNAL ();
-    }
+      try
+        {
+          ri->set_slot (slot_id, data);
+          ACE_DEBUG ((LM_DEBUG,
+                      "receive_request_service_contexts filled Slot %d\n",
+                      static_cast<int> (slot_id)));
+        }
+      catch (CORBA::Exception const &ex)
+        {
+          ex._tao_print_exception (
+            "Exception thrown in receive_request_service_contexts()\n");
+          throw CORBA::INTERNAL ();
+        }
     }
 }
 

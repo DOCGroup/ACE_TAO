@@ -9,7 +9,7 @@
  */
 
 #include "test_config.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 
@@ -17,7 +17,7 @@
 
 const int MAX_GROUP_THREADS = ACE_MAX_THREADS * 2;
 
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> run_count (0);
+static std::atomic<int> run_count (0);
 
 class Waiter_Task : public ACE_Task_Base
 {
@@ -74,7 +74,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have failed to add new thread.")));
   }
   // force addition of new thread
-  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, 1) != 0)
+  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, true) != 0)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
@@ -86,7 +86,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
   }
   // we should now have 3 threads in group 'group_id'
-  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, &thread_list[0], MAX_GROUP_THREADS) != 3)
+  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, thread_list, MAX_GROUP_THREADS) != 3)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Should have found 3 threads in group %d."), group_id));
@@ -113,7 +113,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have failed to add new thread.")));
   }
   // force addition of new thread
-  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, 1) != 0)
+  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, true) != 0)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
@@ -125,7 +125,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
   }
   // we should now have 4 threads in group 'group_id'
-  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, &thread_list[0], MAX_GROUP_THREADS) != 4)
+  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, thread_list, MAX_GROUP_THREADS) != 4)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Should have found 4 threads in group %d."), group_id));
@@ -142,7 +142,7 @@ run_main (int, ACE_TCHAR *[])
   waiter_task.grp_id (group_id);
 
   // we should still have 4 threads in group with new 'group_id'
-  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, &thread_list[0], MAX_GROUP_THREADS) != 4)
+  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, thread_list, MAX_GROUP_THREADS) != 4)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Should have found 4 threads in group %d."), group_id));
@@ -170,7 +170,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have failed to add new thread.")));
   }
   // force addition of new thread
-  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, 1) != 0)
+  if (waiter_task.activate (THR_NEW_LWP | THR_DETACHED, 1, true) != 0)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
@@ -182,7 +182,7 @@ run_main (int, ACE_TCHAR *[])
                 ACE_TEXT ("ACE_Task_Base::activate should have succeeded to force addition of new thread.")));
   }
   // we should now have 5 threads in group 'group_id'
-  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, &thread_list[0], MAX_GROUP_THREADS) != 5)
+  if (waiter_task.thr_mgr ()->thread_grp_list (group_id, thread_list, MAX_GROUP_THREADS) != 5)
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("Should have found 5 threads in group %d."), group_id));

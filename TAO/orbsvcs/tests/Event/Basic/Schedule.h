@@ -14,6 +14,8 @@
 
 #include "orbsvcs/RtecSchedulerS.h"
 
+#include <memory>
+
 /**
  * @class EC_Schedule
  *
@@ -34,18 +36,20 @@
 class EC_Schedule : public EC_Driver
 {
 public:
-  EC_Schedule ();
+  EC_Schedule () = default;
   EC_Schedule (EC_Schedule const &) = delete;
   EC_Schedule &operator= (EC_Schedule const &) = delete;
   EC_Schedule (EC_Schedule &&) = delete;
   EC_Schedule &operator= (EC_Schedule &&) = delete;
 
-  // = The EC_Driver methods
+  /// @name EC_Driver command-line operations
+  /// @{
   /// add some command line args to change the scheduling service to
   /// use.
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;
   void print_args () const override;
   void print_usage () override;
+  /// @}
 
   /// Set the scheduling service attribute
   void initialize_ec_impl () override;
@@ -70,7 +74,7 @@ public:
 
 private:
   /// The scheduler implementation
-  POA_RtecScheduler::Scheduler *scheduler_impl_;
+  std::unique_ptr<POA_RtecScheduler::Scheduler> scheduler_impl_;
 
   /// The scheduler object reference
   RtecScheduler::Scheduler_var scheduler_;

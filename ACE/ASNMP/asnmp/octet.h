@@ -27,6 +27,7 @@
 =====================================================================*/
 
 #include "asnmp/smival.h"
+#include <memory>
 
 /**
  * @class OctetStr
@@ -40,21 +41,22 @@ public:
   /// construct octet from byte buffer, assume c style string if size == -1
   OctetStr (char const *string = "", long size = -1);
 
-  /// constructor using another octet object
   OctetStr (OctetStr const &octet);
+  OctetStr (OctetStr &&octet) noexcept;
   ~OctetStr ();
 
   /// syntax type
   SmiUINT32 get_syntax() override;
 
   /// set octet from byte buffer, assume c style string if size == -1
-  void set_data( SmiBYTE const* string, long int size = -1);
+  void set_data (SmiBYTE const *string, long size = -1);
 
   /// assignment to a string operator overloaded
   OctetStr &operator= (char const *string);
 
   /// assignment to another oid object overloaded
   OctetStr &operator= (OctetStr const &octet);
+  OctetStr &operator= (OctetStr &&octet) noexcept;
 
   /// equivlence operator overloaded
   friend ASNMP_Export bool operator== (OctetStr const &lhs, OctetStr const &rhs);
@@ -95,8 +97,8 @@ public:
   /// append operator, appends a string
   OctetStr &operator+= (char const *a);
 
-  /// appends an int
-  OctetStr& operator+=( const char c);
+  /// Append a single byte.
+  OctetStr &operator+= (char c);
 
   /// append one octetStr to another
   OctetStr &operator+= (OctetStr const &octetstr);
@@ -110,7 +112,7 @@ public:
    * returns -1, <
    * returns 1 , >
    */
-  int left_comparison( const long n, OctetStr const &o) const;
+  int left_comparison (long n, OctetStr const &o) const;
 
   /// return the len of the oid
   size_t length () const;
@@ -134,9 +136,12 @@ public:
   SnmpSyntax &operator= (SnmpSyntax &val) override;
 
 protected:
-  //----[ instance variables ]
-  char *output_buffer;     // formatted Octet value
-  int validity {};                // validity boolean
+  /// The SmiVALUE C structure owns the octet array through its raw pointer.
+  std::unique_ptr<char[]> output_buffer {};
+  int validity {};
+
+private:
+  OctetStr &append (void const *bytes, size_t count);
 };
 
 #endif // OCTET_CLS_

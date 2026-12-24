@@ -33,8 +33,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   if (this->open (cre_s, con_s, rec_s) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>\n")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, "
+                               "ATTRIBUTES, MUTEX>\n")));
     }
 }
 
@@ -53,7 +54,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
  bool reuse_addr,
  int flags,
  int perms,
- ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+ ACE_Hash_Map_Entry<
+   ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+   std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   ACE_UNUSED_ARG (remote_addr);
@@ -66,8 +69,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   found = 0;
 
   // Get the recycling act for the svc_handler
-  CONNECTION_CACHE_ENTRY *possible_entry =
-    (CONNECTION_CACHE_ENTRY *) sh->recycling_act ();
+  CONNECTION_CACHE_ENTRY * const possible_entry =
+    static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> (sh->recycling_act ()));
 
   // Check to see if the hint svc_handler has been closed down
   if (possible_entry->ext_id_.recycle_state () == ACE_RECYCLABLE_CLOSED)
@@ -107,7 +110,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       //
 
       // Indicates successful find.
-      int find_result = 0;
+      int find_result {};
 
       int result = this->caching_strategy ().notify_find (find_result,
                                                           possible_entry->int_id_.second);
@@ -147,7 +150,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
  bool reuse_addr,
  int flags,
  int perms,
- ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+ ACE_Hash_Map_Entry<
+   ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+   std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   REFCOUNTED_HASH_RECYCLABLE_ADDRESS search_addr (remote_addr);
@@ -161,44 +166,44 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       sh = entry->int_id_.first;
 
       // Is the connection clean?
-    int const state_result =
-      ACE::handle_ready (sh->peer ().get_handle (),
-                         &ACE_Time_Value::zero,
-                         true, // read ready
-                         false, // write ready
-                         true);// exception ready
+      int const state_result =
+        ACE::handle_ready (sh->peer ().get_handle (),
+                           &ACE_Time_Value::zero,
+                           true, // read ready
+                           false, // write ready
+                           true);// exception ready
 
-    if (state_result == 1)
-    {
-      if (sh->close () == -1)
+      if (state_result == 1)
         {
-          return -1;
+          if (sh->close () == -1)
+            {
+              return -1;
+            }
+
+          sh = nullptr;
+
+          // Cycle it once again..
         }
-
-      sh = nullptr;
-
-      // Cycle it once again..
-    }
-    else if ((state_result == -1) && (errno == ETIME))
-    {
-      // Found!!!
-      // Set the flag
-      found = 1;
+      else if ((state_result == -1) && (errno == ETIME))
+        {
+          // Found!!!
+          // Set the flag
+          found = 1;
 
           // Tell the <svc_handler> that it should prepare itself for
           // being recycled.
-      if (this->prepare_for_recycling (sh) == -1)
+          if (this->prepare_for_recycling (sh) == -1)
+            {
+              return -1;
+            }
+
+          return 0;
+        }
+      else
         {
           return -1;
         }
-
-      return 0;
     }
-    else
-    {
-      return -1;
-    }
-  }
 
   // Not found...
 
@@ -392,7 +397,7 @@ template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cache_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
+  CONNECTION_CACHE_ENTRY * const entry = static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as not being <in_use>.
   // Therefore recyclable is IDLE.
@@ -406,7 +411,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
                                                          ACE_Recyclable_State new_state)
 {
   // The wonders and perils of ACT
-  CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
+  CONNECTION_CACHE_ENTRY * const entry = static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as not being <in_use>.
   // Therefore recyclable is IDLE.
@@ -419,10 +424,8 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class 
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::recycle_state_i (void const *recycling_act) const
 {
   // The wonders and perils of ACT
-  CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
+  CONNECTION_CACHE_ENTRY const * const entry = static_cast<CONNECTION_CACHE_ENTRY const *> (recycling_act);
 
-  // Mark the <svc_handler> in the cache as not being <in_use>.
-  // Therefore recyclable is IDLE.
   return entry->ext_id_.recycle_state ();
 }
 
@@ -430,7 +433,7 @@ template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::purge_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
+  CONNECTION_CACHE_ENTRY * const entry = static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> (recycling_act));
 
   return this->connection_cache_.unbind (entry);
 }
@@ -439,7 +442,7 @@ template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::mark_as_closed_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
+  CONNECTION_CACHE_ENTRY * const entry = static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as CLOSED.
   entry->ext_id_.recycle_state (ACE_RECYCLABLE_CLOSED);
@@ -459,7 +462,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
     }
 
   // The wonders and perils of ACT
-  CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *) recycling_act;
+  CONNECTION_CACHE_ENTRY * const entry = static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Decrement the refcount on the <svc_handler>.
   int refcount = entry->ext_id_.decrement ();
@@ -491,7 +494,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::find (ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR> &search_addr,
-                                              ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry)
+                                              ACE_Hash_Map_Entry<
+                                                ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+                                                std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry)
 {
   using CONNECTION_CACHE_BUCKET_ITERATOR =
     ACE_Hash_Map_Bucket_Iterator<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
@@ -532,7 +537,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       //
 
       // Indicates successful find.
-      int find_result = 0;
+      int find_result {};
 
       int result = this->caching_strategy ().notify_find (find_result,
                                                           entry->int_id_.second);
@@ -552,7 +557,7 @@ template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cleanup ()
 {
   // Excluded other threads from changing the cache while we cleanup
-  ACE_GUARD (MUTEX, ace_mon, *this->lock_);
+  ACE_GUARD_CONST (MUTEX, ace_mon, *this->lock_);
 
   // Close down all cached service handlers.
   typename CONNECTION_CACHE::ITERATOR iter = this->connection_cache_.begin ();
@@ -561,8 +566,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       if ((*iter).second () != nullptr)
         {
           // save entry for future use
-          CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *)
-            (*iter).second ()->recycling_act ();
+          CONNECTION_CACHE_ENTRY * const entry =
+            static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> ((*iter).second ()->recycling_act ()));
 
           // close handler
           (*iter).second ()->recycler (nullptr, nullptr);
@@ -690,8 +695,10 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
 
       // Check limit again.
       if (this->connection_cache_.current_size () >= this->max_size_)
-        // still too much!
-        return -1;
+        {
+          // still too much!
+          return -1;
+        }
 
       // OK, we have room now...
     }

@@ -3,11 +3,10 @@
 */
 
 #include "ace/Event_Handler.h"
-#include <cstring>
 #include "ace/Reactor.h"
 #include "ace/Service_Object.h"
 #include "ace/Thread_Manager.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
@@ -22,7 +21,7 @@
 
 class Quit_Handler : public ACE_Event_Handler {
 public:
-  Quit_Handler (ACE_Reactor *r) : ACE_Event_Handler (r) {}
+  explicit Quit_Handler (ACE_Reactor *r) : ACE_Event_Handler (r) {}
 
   int handle_exception (ACE_HANDLE) override {
     reactor ()->end_reactor_event_loop ();

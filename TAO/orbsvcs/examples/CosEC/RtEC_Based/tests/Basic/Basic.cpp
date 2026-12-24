@@ -16,26 +16,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::UserException const &ue)
     {
-      ue._tao_print_exception ("CosEC_Basic user exception: ");
+      ue._tao_print_exception (ACE_TEXT ("CosEC_Basic user exception: "));
       return 1;
     }
   catch (CORBA::SystemException const &se)
     {
-      se._tao_print_exception ("CosEC_Basic system exception: ");
+      se._tao_print_exception (ACE_TEXT ("CosEC_Basic system exception: "));
       return 1;
     }
 
   return 0;
-}
-
-Basic::Basic ()
-{
-  // No-Op.
-}
-
-Basic::~Basic ()
-{
-  // No-Op.
 }
 
 void
@@ -56,13 +46,12 @@ Basic::init_ORB (int argc, ACE_TCHAR *argv[])
   if (CORBA::is_nil (poa_object.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  " (%P|%t) Unable to initialize the POA.\n"));
+                  ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")));
     }
 
-  root_poa_ =
-    PortableServer::POA::_narrow (poa_object.in ());
+  this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -104,8 +93,7 @@ Basic::run ()
   CORBA::Any any {};
   any <<= static_cast<CORBA::Long> (50);
 
-  this->consumer_.open (this->cos_ec_.in (),
-                        this->orb_.in ());
+  this->consumer_.open (this->cos_ec_.in ());
 
   this->consumer_.connect ();
 

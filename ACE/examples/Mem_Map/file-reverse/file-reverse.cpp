@@ -10,26 +10,32 @@ static void
 putline (char const *s)
 {
   while (putchar (*s++) != '\n')
-    continue;
+    {
+    }
 }
 
 static void
-print_array_in_reverse (char *array,
-                        int size)
+print_array_in_reverse (char *array, int const size)
 {
   if (size <= 0)
   {
     return;
   }
 
-  size--;
+  int const last_index = size - 1;
 
-  if (array[size] == '\0')
-    array[size] = '\n';
+  if (array[last_index] == '\0')
+  {
+    array[last_index] = '\n';
+  }
 
-  while (--size >= 0)
-    if (array[size] == '\n')
-      putline (array + size + 1);
+  for (int index = last_index - 1; index >= 0; --index)
+  {
+    if (array[index] == '\n')
+    {
+      putline (array + index + 1);
+    }
+  }
 
   putline (array);
 }

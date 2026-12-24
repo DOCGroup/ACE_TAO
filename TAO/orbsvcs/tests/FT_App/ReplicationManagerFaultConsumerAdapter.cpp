@@ -29,7 +29,7 @@ size_t ReplicationManagerFaultConsumerAdapter::notifications () const
 
 int ReplicationManagerFaultConsumerAdapter::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  int optionError = 0;
+  int optionError {};
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:r:d:n:"));
   int c;
   while ((c = get_opts ()) != -1)
@@ -68,14 +68,14 @@ int ReplicationManagerFaultConsumerAdapter::parse_args (int argc, ACE_TCHAR * ar
 
   if(! optionError)
   {
-    if (0 == this->replica_iors_.size())
+    if (this->replica_iors_.empty ())
     {
       ACE_ERROR ((LM_ERROR,
         "-r option is required.\n"
         ));
       optionError = -1;
     }
-    if (0 == this->detector_ior_)
+    if (this->detector_ior_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-d option is required.\n"
@@ -110,7 +110,7 @@ int ReplicationManagerFaultConsumerAdapter::init (
     ACE_TEXT ("Entered ReplicationManagerFaultConsumerAdapter::init.\n")
   ));
 
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   //////////////////////////////////////////
@@ -229,8 +229,8 @@ int ReplicationManagerFaultConsumerAdapter::init (
     // create a fault detector for each replica
     size_t const replicaCount = this->replica_iors_.size();
     ACE_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("Number of replicas being monitored: (%u)\n"),
-      static_cast<unsigned int> (replicaCount)
+      ACE_TEXT ("Number of replicas being monitored: (%B)\n"),
+      replicaCount
     ));
     for (size_t nRep = 0; result == 0 && nRep < replicaCount; ++nRep)
     {
@@ -263,7 +263,7 @@ int ReplicationManagerFaultConsumerAdapter::init (
         value <<= replica.in ();
         encoder.add(::FT::FT_MONITORABLE, value);
 
-        FT::FTDomainId domain_id = 0;
+        FT::FTDomainId domain_id {};
         value <<= domain_id;
         encoder.add(::FT::FT_DOMAIN_ID, value);
 
@@ -344,7 +344,7 @@ int ReplicationManagerFaultConsumerAdapter::fini ()
 int ReplicationManagerFaultConsumerAdapter::idle(int & result)
 {
   ACE_UNUSED_ARG(result);
-  int quit = 0;
+  int quit {};
 
   if (this->replicas_.size() == this->p_fault_consumer_->notifications())
   {

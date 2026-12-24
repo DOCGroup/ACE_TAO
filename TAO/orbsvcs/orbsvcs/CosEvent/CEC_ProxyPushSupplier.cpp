@@ -33,13 +33,8 @@ using TAO_CEC_Unlock = ACE_Reverse_Lock<ACE_Lock>;
 TAO_CEC_ProxyPushSupplier::
 TAO_CEC_ProxyPushSupplier (TAO_CEC_EventChannel* ec, ACE_Time_Value const &timeout)
   : event_channel_ (ec),
-    timeout_ (timeout),
-    refcount_ (1)
+    timeout_ (timeout)
 {
-#if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-  typed_event_channel_ = nullptr;
-#endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
   this->lock_ =
     this->event_channel_->create_supplier_lock ();
 
@@ -54,11 +49,8 @@ TAO_CEC_ProxyPushSupplier::
 TAO_CEC_ProxyPushSupplier (TAO_CEC_TypedEventChannel* ec,
                            ACE_Time_Value const &timeout)
   : timeout_ (timeout),
-    typed_event_channel_ (ec),
-    refcount_ (1)
+    typed_event_channel_ (ec)
 {
-  event_channel_ = 0;
-
   this->lock_ = this->typed_event_channel_->create_supplier_lock ();
 
   this->default_POA_ = this->typed_event_channel_->typed_supplier_poa ();
@@ -359,7 +351,7 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
 
           if (this->is_connected_i ())
             {
-              if (this->typed_event_channel_->consumer_reconnect () == 0)
+              if (!this->typed_event_channel_->consumer_reconnect ())
               {
                 throw CosEventChannelAdmin::AlreadyConnected ();
               }
@@ -411,7 +403,7 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
 
     if (this->is_connected_i ())
       {
-        if (this->event_channel_->consumer_reconnect () == 0)
+        if (!this->event_channel_->consumer_reconnect ())
         {
           throw CosEventChannelAdmin::AlreadyConnected ();
         }
@@ -605,9 +597,9 @@ TAO_CEC_ProxyPushSupplier::push_to_consumer (CORBA::Any const &event)
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      {
-        return; // ACE_THROW (CosEventComm::Disconnected ());????
-      }
+    {
+      return; // ACE_THROW (CosEventComm::Disconnected ());????
+    }
 
     consumer =
       CosEventComm::PushConsumer::_duplicate (this->consumer_.in ());
@@ -643,9 +635,9 @@ TAO_CEC_ProxyPushSupplier::reactive_push_to_consumer (CORBA::Any const &event)
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
     if (!this->is_connected_i ())
-      {
-        return; // TAO_THROW (CosEventComm::Disconnected ());????
-      }
+    {
+      return; // TAO_THROW (CosEventComm::Disconnected ());????
+    }
 
     consumer =
       CosEventComm::PushConsumer::_duplicate (this->consumer_.in ());
@@ -702,9 +694,9 @@ TAO_CEC_ProxyPushSupplier::invoke_to_consumer (TAO_CEC_TypedEvent const &typed_e
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      {
-        return; // ACE_THROW (CosEventComm::Disconnected ());????
-      }
+    {
+      return; // ACE_THROW (CosEventComm::Disconnected ());????
+    }
 
     typed_consumer_obj =
       CORBA::Object::_duplicate (this->typed_consumer_obj_.in ());

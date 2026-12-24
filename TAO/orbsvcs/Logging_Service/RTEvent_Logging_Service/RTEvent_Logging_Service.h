@@ -14,14 +14,17 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Log/RTEventLogFactory_i.h"
 
-/// Implements the Telecom Log Service using the real-time Event Service.
+#include <optional>
+#include <string>
+
+/// Implements the Telecom Log Service.
 class RTEvent_Logging_Service
   : public ACE_Task_Base
 {
 
 public:
-  RTEvent_Logging_Service ();
-  ~RTEvent_Logging_Service () override;
+  RTEvent_Logging_Service () = default;
+  ~RTEvent_Logging_Service () override = default;
   RTEvent_Logging_Service (RTEvent_Logging_Service const &) = delete;
   RTEvent_Logging_Service (RTEvent_Logging_Service &&) = delete;
   RTEvent_Logging_Service &operator= (RTEvent_Logging_Service const &) = delete;
@@ -51,33 +54,36 @@ protected:
   int svc () override;
 
 private:
-  // = Data members
-  TAO_RTEventLogFactory_i * rtevent_log_factory_;
-  // The RTEvent Log Factory.
+  /// @name Data members
+  /// @{
+  /// The ORB used by this service.
+  CORBA::ORB_var orb_ {};
 
-  CORBA::ORB_var orb_;
-  // The ORB that we use.
+  /// The root POA.
+  PortableServer::POA_var poa_ {};
 
-  PortableServer::POA_var poa_;
-  // Reference to the root poa.
+  /// Keeps the factory servant alive while it is active in the POA.
+  PortableServer::ServantBase_var rtevent_log_factory_owner_ {};
 
-  CosNaming::NamingContext_var naming_;
-  // A naming context.
+  /// A naming context.
+  CosNaming::NamingContext_var naming_ {};
 
-  ACE_CString service_name_;
-  // The name we use to bind with the NameService
+  /// The name used to bind with the NameService.
+  std::string service_name_ {"RTEventLogFactory"};
 
-  ACE_TCHAR const * ior_file_name_;
-  // The name of the file were we output the factory IOR.
+  /// The name of the file used to output the factory IOR.
+  std::optional<std::basic_string<ACE_TCHAR>> ior_file_name_ {};
 
-  ACE_TCHAR const * pid_file_name_;
-  // The name of a file where the process stores its pid
+  /// The name of the file where the process stores its PID.
+  std::optional<std::basic_string<ACE_TCHAR>> pid_file_name_ {};
 
-  bool bind_to_naming_service_;
-  // If true, bind to naming service
+  /// Whether to bind to the naming service.
+  bool bind_to_naming_service_ {true};
 
-  int nthreads_;
-  // Number of worker threads.
+  /// Number of worker threads.
+  int nthreads_ {};
+
+  /// @}
 };
 
 #endif /* RTEVENT_LOGGING_SERVICE_H */

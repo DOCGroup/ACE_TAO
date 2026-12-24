@@ -11,10 +11,10 @@ ACE_TCHAR const *server_ior = ACE_TEXT("file://server.ior");
 ACE_TCHAR const *admin_ior = ACE_TEXT("file://admin.ior");
 int iterations = 20;
 
-int run_message_count_test = 0;
-int run_timeout_test = 0;
-int run_timeout_reactive_test = 0;
-int run_buffer_size_test = 0;
+bool run_message_count_test = false;
+bool run_timeout_test = false;
+bool run_timeout_reactive_test = false;
+bool run_buffer_size_test = false;
 
 constexpr int PAYLOAD_LENGTH = 1024;
 constexpr int BUFFERED_MESSAGES_COUNT = 10;
@@ -56,19 +56,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'c':
-        run_message_count_test = 1;
+        run_message_count_test = true;
         break;
 
       case 't':
-        run_timeout_test = 1;
+        run_timeout_test = true;
         break;
 
       case 'b':
-        run_buffer_size_test = 1;
+        run_buffer_size_test = true;
         break;
 
       case 'r':
-        run_timeout_reactive_test = 1;
+        run_timeout_reactive_test = true;
         break;
 
       case '?':
@@ -110,7 +110,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int test_failed = 0;
+  int test_failed {};
   try
     {
       CORBA::ORB_var orb =
@@ -275,7 +275,7 @@ void
 sync_server (Test::Oneway_Buffering_ptr flusher)
 {
   // Get back in sync with the server...
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -332,7 +332,7 @@ request_count (
   CORBA::ULong const expected_request_count = static_cast<CORBA::ULong> (0))
 {
   CORBA::ULong count;
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -366,7 +366,7 @@ receive_data (
   Test::Oneway_Buffering_ptr const oneway_buffering,
   Test::Payload const &payload)
 {
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -398,7 +398,7 @@ bytes_received_count (
   CORBA::ULong const expected_bytes_received_count = static_cast<CORBA::ULong> (0))
 {
   CORBA::ULong count;
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -434,21 +434,21 @@ run_liveness_test (CORBA::ORB_ptr orb,
                    Test::Oneway_Buffering_Admin_ptr oneway_buffering_admin)
 {
   ACE_DEBUG ((LM_DEBUG, ".... checking for liveness\n"));
-  int test_failed = 0;
+  int test_failed {};
 
   sync_server (flusher);
 
   CORBA::ULong send_count =
     request_count (oneway_buffering_admin);
 
-  int const liveness_test_iterations = static_cast<int> (send_count);
+  const int liveness_test_iterations = static_cast<int> (send_count);
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  int depth = 0;
+  int depth {};
   for (int i = 0; i != liveness_test_iterations; ++i)
     {
       receive_data (oneway_buffering, payload);
@@ -513,7 +513,7 @@ run_message_count (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong send_count = 0;
+  CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (flusher.in ());
@@ -578,7 +578,7 @@ run_message_count (CORBA::ORB_ptr orb,
         }
     }
 
-  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -614,7 +614,7 @@ run_timeout (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong send_count = 0;
+  CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (flusher.in ());
@@ -649,7 +649,7 @@ run_timeout (CORBA::ORB_ptr orb,
                   ACE_ERROR ((LM_ERROR,
                               "ERROR: Iteration %d flush before "
                               "timeout expired. "
-                              "Elapsed = %d, Timeout = %d msecs\n",
+                              "Elapsed = %Lu, Timeout = %u msecs\n",
                               i,
                               elapsed.msec (), TIMEOUT_MILLISECONDS));
                 }
@@ -663,7 +663,7 @@ run_timeout (CORBA::ORB_ptr orb,
               ACE_ERROR ((LM_ERROR,
                           "ERROR: Iteration %d no flush past "
                           "timeout threshold. "
-                          "Elapsed = %d, Timeout = %d msecs\n",
+                          "Elapsed = %Lu, Timeout = %u msecs\n",
                           i,
                           elapsed.msec (), TIMEOUT_MILLISECONDS));
               break;
@@ -671,7 +671,7 @@ run_timeout (CORBA::ORB_ptr orb,
         }
     }
 
-  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -707,7 +707,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong send_count = 0;
+  CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (flusher.in ());
@@ -750,7 +750,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                   ACE_DEBUG ((LM_DEBUG,
                               "DEBUG: Iteration %d flush before "
                               "timeout expired. "
-                              "Elapsed = %d, Timeout = %d msecs\n",
+                              "Elapsed = %Lu, Timeout = %u msecs\n",
                               i,
                               elapsed.msec (), TIMEOUT_MILLISECONDS));
                 }
@@ -764,7 +764,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
               ACE_DEBUG ((LM_DEBUG,
                           "DEBUG: Iteration %d no flush past "
                           "timeout threshold. "
-                          "Elapsed = %d, Timeout = %d msecs\n",
+                          "Elapsed = %Lu, Timeout = %u msecs\n",
                           i,
                           elapsed.msec (), TIMEOUT_MILLISECONDS));
               break;
@@ -772,7 +772,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
         }
     }
 
-  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -808,7 +808,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong bytes_sent = 0;
+  CORBA::ULong bytes_sent {};
   CORBA::ULong const
     expected_size= static_cast<CORBA::ULong>(GIOP_OVERHEAD * BUFFER_SIZE);
 
@@ -872,7 +872,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
         }
     }
 
-  int const liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {

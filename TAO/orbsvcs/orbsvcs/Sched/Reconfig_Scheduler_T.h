@@ -68,9 +68,9 @@ public:
   /// caller or called handle.
   using DEPENDENCY_SET_MAP_ITERATOR = typename DEPENDENCY_SET_MAP::ITERATOR;
 
-  TAO_Reconfig_Scheduler (int enforce_schedule_stability = 0,
-                          CORBA::Double const & critical_utilization_threshold = 1.0,
-                          CORBA::Double const & noncritical_utilization_threshold = 1.1);
+  explicit TAO_Reconfig_Scheduler (bool enforce_schedule_stability = false,
+                                   CORBA::Double const & critical_utilization_threshold = 1.0,
+                                   CORBA::Double const & noncritical_utilization_threshold = 1.1);
 
   /// Constructor. Initialize the scheduler from POD_Config_Info, POD_RT_Info,
   /// and POD_Dependency arrays, plus schedule stability flags.
@@ -81,7 +81,7 @@ public:
                           int dependency_count,
                           ACE_Scheduler_Factory::POD_Dependency_Info dependency_info[],
                           u_long stability_flags,
-                          int enforce_schedule_stability = 0,
+                          bool enforce_schedule_stability = false,
                           CORBA::Double const & critical_utilization_threshold = 1.0,
                           CORBA::Double const & noncritical_utilization_threshold = 1.1);
 
@@ -513,11 +513,10 @@ protected:
   RtecScheduler::handle_t next_handle_;
 
   /**
-   * Array of pointers to scheduling entries.  This
-   * array is maintained by the methods that create
-   * scheduling entries, and sorted in topological
-   * order and then priority order at various points
-   * during schedule computation.
+   * Manually owned array of borrowed pointers to scheduling entries.
+   * The backing array is released by the scheduler destructor; each
+   * entry is owned through its RT_Info and released by close(). The
+   * array is sorted during schedule computation.
    */
   TAO_Reconfig_Scheduler_Entry ** entry_ptr_array_ {};
 
@@ -525,11 +524,9 @@ protected:
   long entry_ptr_array_size_;
 
   /**
-   * Array of pointers to scheduling entries.  This
-   * array is maintained by the methods that create
-   * scheduling entries, and sorted in topological
-   * order and then priority order at various points
-   * during schedule computation.
+   * Manually owned array of borrowed pointers to RT_Info tuples.
+   * The backing array is released by the scheduler destructor; each
+   * tuple is owned by the original tuple set of its scheduling entry.
    */
   TAO_RT_Info_Tuple ** tuple_ptr_array_ {};
 
@@ -549,7 +546,7 @@ protected:
    * matters, it will simply return a default value if nothing
    * has been generated.
    */
-  int enforce_schedule_stability_;
+  bool enforce_schedule_stability_;
 
   /// The number of dependencies in the dependency lists of all RT_Infos.
   /// This is used when traversing the dependency graph.

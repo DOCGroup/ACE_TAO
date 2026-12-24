@@ -23,11 +23,11 @@
 #include "ace/Method_Request.h"
 #include "ace/Activation_Queue.h"
 #include <memory>
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #if defined (ACE_HAS_THREADS)
 
-using ATOMIC_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
+using ATOMIC_INT = std::atomic<int>;
 
 // A counter for the tasks..
 static ATOMIC_INT task_count (0);
@@ -327,8 +327,10 @@ ACE_Future<ACE_TCHAR const *>
 Prime_Scheduler::name ()
 {
   if (this->scheduler_)
-    // Delegate to the Prime_Scheduler.
-    return this->scheduler_->name ();
+    {
+      // Delegate to the Prime_Scheduler.
+      return this->scheduler_->name ();
+    }
   else
     {
       ACE_Future<ACE_TCHAR const *> new_future;
@@ -477,10 +479,10 @@ run_main (int, ACE_TCHAR *[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) task_count %d future_count %d ")
                   ACE_TEXT ("capsule_count %d method_request_count %d\n"),
-                  task_count.value (),
-                  future_count.value (),
-                  capsule_count.value (),
-                  method_request_count.value ()));
+                  task_count.load (),
+                  future_count.load (),
+                  capsule_count.load (),
+                  method_request_count.load ()));
     }
 
   // Close things down.
@@ -494,10 +496,10 @@ run_main (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) task_count %d future_count %d ")
               ACE_TEXT ("capsule_count %d method_request_count %d\n"),
-              task_count.value (),
-              future_count.value (),
-              capsule_count.value (),
-              method_request_count.value ()));
+              task_count.load (),
+              future_count.load (),
+              capsule_count.load (),
+              method_request_count.load ()));
   {
     // Check if set then get works, older versions of <ACE_Future>
     // will lock forever (or until the timer expires), will use a
@@ -508,7 +510,7 @@ run_main (int, ACE_TCHAR *[])
 
     // Note you need to use absolute time, not relative time.
     ACE_Time_Value timeout (ACE_OS::gettimeofday () + ACE_Time_Value (10));
-    int value = 0;
+    int value {};
 
     if (f1.get (value, std::addressof (timeout)) == 0
         && value == 100)
@@ -547,7 +549,7 @@ run_main (int, ACE_TCHAR *[])
 
     // The stuff below might crash the process if the <operator=>
     // implementation was bad.
-    int value = 0;
+    int value {};
 
     ACE_Time_Value timeout (ACE_OS::gettimeofday () + ACE_Time_Value (10));
 

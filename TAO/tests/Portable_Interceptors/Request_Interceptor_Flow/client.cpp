@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 
 #include "testC.h"
 #include "Client_ORBInitializer.h"
@@ -7,7 +8,7 @@
 
 struct Options
 {
-  ACE_TCHAR const *ior {};
+  ACE_TString ior {};
 };
 
 int
@@ -15,6 +16,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   if (argc != 3)
     {
+      // foo -k IOR
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Wrong number of arguments.\n"),
                         -1);
@@ -27,8 +29,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     switch (c)
       {
       case 'k':
-        if (options.ior == 0)
+        if (options.ior.is_empty ())
+        {
           options.ior = get_opts.opt_arg ();
+        }
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -46,9 +50,9 @@ client_test (Test_ptr server)
 {
   // Currently, there are only four scenarios for the client side
   // tests.
-  const Test::TestScenario MAX_CLIENT_SCENARIO = 4;
+  Test::TestScenario constexpr MAX_CLIENT_SCENARIO { 4 };
 
-  for (Test::TestScenario i = 1; i <= MAX_CLIENT_SCENARIO; ++i)
+  for (Test::TestScenario i { 1 }; i <= MAX_CLIENT_SCENARIO; ++i)
     {
       ACE_DEBUG ((LM_INFO,
                   "\nCLIENT SCENARIO %d\n"
@@ -98,9 +102,9 @@ server_test (Test_ptr server)
 {
   // Currently, there are only four scenarios for the server side
   // tests.
-  const Test::TestScenario MAX_SERVER_SCENARIO = 4;
+  Test::TestScenario constexpr MAX_SERVER_SCENARIO { 4 };
 
-  for (Test::TestScenario i = 1; i <= MAX_SERVER_SCENARIO; ++i)
+  for (Test::TestScenario i { 1 }; i <= MAX_SERVER_SCENARIO; ++i)
     {
       ACE_DEBUG ((LM_INFO,
                   "\nSERVER SCENARIO %d\n"
@@ -149,12 +153,12 @@ server_test (Test_ptr server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
-      PortableInterceptor::ORBInitializer_ptr temp_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
+      // The ORB initializer var assumes ownership of the ACE_NEW allocation.
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
                       -1);  // No exceptions yet!
@@ -169,15 +173,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Test_var const server = Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
 

@@ -11,6 +11,8 @@
 #include "orbsvcs/FtRtEvent/EventChannel/FTEC_Become_Primary_Listener.h"
 #include "TP_Task.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace POA_RtecScheduler
 {
@@ -37,12 +39,11 @@ private:
                       FtRtecEventChannelAdmin::EventChannel_ptr ec);
   void become_primary () override;
 
-  int global_scheduler_;
-  // Should we use a global scheduler or a local one?
-  POA_RtecScheduler::Scheduler *sched_impl_;
-  // The Scheduler implementation.
-  TAO_FTEC_Event_Channel::MEMBERSHIP membership_;
-  int num_threads_;
+  /// Should we use a global scheduler or a local one?
+  bool global_scheduler_ {};
+  std::unique_ptr<POA_RtecScheduler::Scheduler> sched_impl_ {};
+  TAO_FTEC_Event_Channel::MEMBERSHIP membership_ { TAO_FTEC_Event_Channel::UNSPECIFIED };
+  int num_threads_ { 1 };
   CORBA::ORB_var orb_ {};
   TP_Task task_;
 };

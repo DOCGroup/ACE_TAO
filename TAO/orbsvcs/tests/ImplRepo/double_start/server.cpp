@@ -1,6 +1,7 @@
 // server.cpp
 // This version uses the Implementation Repository.
 
+#include <string>
 #include "Test_i.h"
 
 #include "tao/IORTable/IORTable.h"
@@ -16,8 +17,7 @@ namespace
 {
   ACE_CString toStr(int n)
   {
-    char buf[20];
-    return ACE_OS::itoa(n, buf, 10);
+    return ACE_CString (std::to_string (n).c_str ());
   }
 }
 
@@ -48,13 +48,13 @@ createPOA(PortableServer::POA_ptr root_poa, char const *poa_name)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int ec = 0;
+  int ec {};
   try {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
-    int max_run = 0;
-    int server_num = 0;
-    int init_delay_secs = 0;
+    int max_run {};
+    int server_num {};
+    int init_delay_secs {};
     ACE_TCHAR const *ior_file_name = ACE_TEXT ("");
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("d:m:n:o:?"));
     int c;

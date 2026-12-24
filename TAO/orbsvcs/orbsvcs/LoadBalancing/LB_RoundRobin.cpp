@@ -1,10 +1,11 @@
 #include "orbsvcs/LoadBalancing/LB_RoundRobin.h"
-#include <cstring>
 
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -135,9 +136,9 @@ TAO_LB_RoundRobin::next_member (
       }
 
       if (len <= i)
-        {
-          i = 0;  // Reset, i.e. wrap around
-        }
+      {
+        i = 0;  // Reset, i.e. wrap around
+      }
 
       // No need to release the lock since the LoadManager is
       // collocated.

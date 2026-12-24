@@ -6,18 +6,17 @@
 #include "tao/IORTable/IORTable.h"
 #include "tao/PortableServer/Root_POA.h"
 
-#include "ace/streams.h"
-#include "ace/ARGV.h"
+#include "ace/Log_Msg.h"
+#include <atomic>
 
 using namespace CORBA;
 using namespace PortableServer;
 
-class test_i : public virtual POA_test {
-  int n_;
+class test_i : public virtual POA_test
+{
+  std::atomic<CORBA::Long> n_ {CORBA::Long {}};
 public:
-  test_i () : n_(0)
-  {
-  }
+  test_i () = default;
   ~test_i () override = default;
   test_i (test_i const &) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -25,12 +24,14 @@ public:
   test_i &operator= (test_i &&) = delete;
   CORBA::Long get () override
   {
-    ACE_DEBUG((LM_DEBUG, "dynserver: get() %d\n", ++n_));
-    return n_;
+    CORBA::Long const result = ++n_;
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("test_server: get() %d\n"), result));
+    return result;
   }
 };
 
-POA_ptr createPersistPOA(char const* name, POA_ptr root_poa, POAManager_ptr poaman) {
+POA_ptr create_persistent_poa (char const *name, POA_ptr root_poa, POAManager_ptr poaman)
+{
   CORBA::PolicyList policies (2);
   policies.length (2);
   policies[0] = root_poa->create_id_assignment_policy (USER_ID);
@@ -53,19 +54,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     IORTable::Table_var ior_table = IORTable::Table::_narrow (obj.in ());
     ACE_ASSERT (!is_nil (ior_table.in ()));
 
-    ACE_DEBUG((LM_DEBUG, "test_server: creating poas. (Registers with ImR)\n"));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("test_server: creating poas. (Registers with ImR)\n")));
 
-    POA_var poa1 = createPersistPOA("TestObject1", root_poa.in(), poaman.in());
-    POA_var poa2 = createPersistPOA("TestObject2", root_poa.in(), poaman.in());
+    POA_var poa1 = create_persistent_poa ("TestObject1", root_poa.in (), poaman.in ());
+    POA_var poa2 = create_persistent_poa ("TestObject2", root_poa.in (), poaman.in ());
 
-    ACE_DEBUG((LM_DEBUG, "test_server: activating objects.\n"));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("test_server: activating objects.\n")));
 
-    test_i svt1, svt2;
+    test_i *svt1 = new test_i;
+    ServantBase_var scoped_svt1 (svt1);
+    test_i *svt2 = new test_i;
+    ServantBase_var scoped_svt2 (svt2);
 
     ObjectId_var id = string_to_ObjectId ("myobject");
 
-    poa1->activate_object_with_id(id.in(), &svt1);
-    poa2->activate_object_with_id(id.in(), &svt2);
+    poa1->activate_object_with_id (id.in (), svt1);
+    poa2->activate_object_with_id (id.in (), svt2);
 
     TAO_Root_POA *tmp_poa = dynamic_cast<TAO_Root_POA *> (poa1.in ());
     obj = tmp_poa->id_to_reference_i (id.in (), false);
@@ -79,16 +83,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     poaman->activate ();
 
-    ACE_DEBUG((LM_DEBUG, "test_server: Running...\n"));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("test_server: Running...\n")));
 
     orb->run ();
 
-    ACE_DEBUG((LM_DEBUG, "test_server: Shutting down...\n"));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("test_server: Shutting down...\n")));
 
-    root_poa->destroy(1, 1);
+    root_poa->destroy (true, true);
     orb->destroy ();
   } catch (CORBA::Exception const &e) {
     e._tao_print_exception ("TestServer::init()");
+    return 1;
   }
   return 0;
 }

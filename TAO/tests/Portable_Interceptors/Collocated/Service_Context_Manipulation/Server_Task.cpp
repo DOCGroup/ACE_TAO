@@ -1,10 +1,10 @@
 #include "Server_Task.h"
-#include <memory>
 #include "test_i.h"
+#include <memory>
 #include "ace/OS_NS_time.h"
 #include "ace/Manual_Event.h"
 
-Server_Task::Server_Task (const ACE_TCHAR *output,
+Server_Task::Server_Task (ACE_TString const &output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
@@ -37,6 +37,7 @@ Server_Task::svc ()
 
      Visual_i *vi {};
      ACE_NEW_RETURN (vi, Visual_i (sorb_.in ()), 1);
+     // The servant var assumes ownership of the ACE_NEW allocation.
      PortableServer::ServantBase_var const server_impl = vi;
 
      PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl.in ());
@@ -48,15 +49,18 @@ Server_Task::svc ()
      CORBA::String_var const ior = sorb_->object_to_string (server.in ());
 
      // If the ior_output_file exists, output the ior to it
-     if (output_ != 0)
+     if (!this->output_.is_empty ())
        {
-         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-           ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);
+         std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+           ACE_OS::fopen (this->output_.c_str (), ACE_TEXT ("w")),
+           ACE_OS::fclose);
          if (!output_file)
-           ACE_ERROR_RETURN ((LM_ERROR,
-                              "Cannot open output file for writing IOR: %s",
-                              output_),
-                              1);
+           {
+             ACE_ERROR_RETURN ((LM_ERROR,
+                                ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                this->output_.c_str ()),
+                               1);
+           }
          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
        }
 
@@ -65,7 +69,8 @@ Server_Task::svc ()
 
      sorb_->run ();
 
-     struct timespec ts = {0,250000000}; // quarter second
+     struct timespec ts {};
+     ts.tv_nsec = 250000000; // quarter second
      ACE_OS::nanosleep (&ts);
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server task - event loop finished\n"));
 

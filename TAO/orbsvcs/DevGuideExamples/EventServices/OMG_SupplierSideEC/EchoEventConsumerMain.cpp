@@ -7,9 +7,9 @@
 #include "orbsvcs/CosEventChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"
 
+#include <iostream>
 #include "ace/OS_NS_unistd.h"
 
-#include <iostream>
 constexpr int EVENT_LIMIT = 10;
 
 int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
@@ -25,15 +25,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     obj = CORBA::Object::_nil ();
 
-    while (CORBA::is_nil(obj.in())) {
-      try {
-        // Find the EchoEventChannel.
-        obj = root_context->resolve_str ("CosEventService");
-      } catch (CosNaming::NamingContext::NotFound const&) {
-        // Sleep for a second and try again
-        ACE_OS::sleep (1);
+    while (CORBA::is_nil (obj.in ()))
+      {
+        try
+          {
+            // Find the EchoEventChannel.
+            obj = root_context->resolve_str ("CosEventService");
+          }
+        catch (CosNaming::NamingContext::NotFound const &)
+          {
+            ACE_OS::sleep (1);
+          }
       }
-    }
 
     // Downcast the object reference to an EventChannel reference.
     CosEventChannelAdmin::EventChannel_var const echoEC = CosEventChannelAdmin::EventChannel::_narrow (obj.in ());

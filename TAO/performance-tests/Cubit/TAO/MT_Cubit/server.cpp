@@ -28,8 +28,6 @@
 # include "quantify.h"
 #endif /* ACE_HAS_QUANTIFY */
 
-Server::Server () = default;
-
 int
 Server::init (int argc, ACE_TCHAR **argv)
 {
@@ -140,9 +138,10 @@ Server::write_iors ()
 
   FILE *ior_f {};
 
-  if (GLOBALS::instance ()->ior_file != 0)
-    ior_f = ACE_OS::fopen (GLOBALS::instance ()->ior_file,
-                           "w");
+  if (GLOBALS::instance ()->ior_file)
+    {
+      ior_f = ACE_OS::fopen (GLOBALS::instance ()->ior_file.get (), "w");
+    }
 
   for (j = 0;
        j < GLOBALS::instance ()->num_of_objs;
@@ -317,11 +316,13 @@ Server::activate_low_servants ()
                //Just so when we distribute the priorities among the
                //threads, we make sure we don't go overboard.
               && this->num_priorities_ * this->grain_ > this->num_low_priority_ - (i - 1))
-            // Get the next higher priority.
-            this->low_priority_ = ACE_Sched_Params::next_priority
-              (ACE_SCHED_FIFO,
-               this->low_priority_,
-               ACE_SCOPE_THREAD);
+            {
+              // Get the next higher priority.
+              this->low_priority_ = ACE_Sched_Params::next_priority
+                (ACE_SCHED_FIFO,
+                 this->low_priority_,
+                 ACE_SCOPE_THREAD);
+            }
         }
     } /* end of for() */
 
@@ -393,7 +394,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   // run the server.
   result = server.run ();
   ACE_DEBUG ((LM_DEBUG,
-              "%s:%d\n", __FILE__, __LINE__));
+              "%C:%d\n", __FILE__, __LINE__));
   if (result != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

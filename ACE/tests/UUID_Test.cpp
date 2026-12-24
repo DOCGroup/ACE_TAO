@@ -17,7 +17,16 @@ public:
 int
 Tester::test ()
 {
-  int const retval = 0;
+  int const retval {};
+
+  ACE_Utils::UUID_Node const original_node {};
+  for (size_t i {}; i < ACE_Utils::UUID_Node::NODE_ID_SIZE; ++i)
+    {
+      ACE_Utils::UUID_Node node (original_node);
+      ACE_TEST_ASSERT (node == original_node);
+      node.node_ID ()[i] = 1;
+      ACE_TEST_ASSERT (node != original_node);
+    }
 
   // Generate UUID
   std::unique_ptr <ACE_Utils::UUID> uuid (ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID ());
@@ -118,6 +127,12 @@ Tester::test ()
               ACE_TEXT ("UUID with Thread and Process ID\n %C\n"),
               uuid_with_tp_id->to_string ()->c_str ()));
 
+  // The binary UUID can match even when the cached extended strings differ.
+  ACE_Utils::UUID assigned_extended (*uuid_with_tp_id);
+  *assigned_extended.pid () = "different-process";
+  ACE_TEST_ASSERT (*assigned_extended.to_string () != *uuid_with_tp_id->to_string ());
+  assigned_extended = *uuid_with_tp_id;
+  ACE_TEST_ASSERT (*assigned_extended.to_string () == *uuid_with_tp_id->to_string ());
   if (new_uuid == *uuid_with_tp_id)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -126,6 +141,15 @@ Tester::test ()
     }
 
 #ifndef ACE_LACKS_SSCANF
+  ACE_Utils::UUID reparsed (*uuid_with_tp_id);
+  ACE_TEST_ASSERT (*reparsed.to_string () == *uuid_with_tp_id->to_string ());
+  reparsed.from_string (uuid_str);
+  ACE_TEST_ASSERT (reparsed == new_uuid && *reparsed.to_string () == uuid_str);
+  ACE_TEST_ASSERT (reparsed.thr_id ()->length () == 0 && reparsed.pid ()->length () == 0);
+
+  reparsed.from_string (ACE_CString ("00000000-0000-0000-8000-000000000001"));
+  ACE_TEST_ASSERT (reparsed == new_uuid && *reparsed.to_string () == uuid_str);
+
   // Construct UUID from string
   ACE_Utils::UUID const new_uuid_with_tp_id (uuid_with_tp_id->to_string ()->c_str ());
   ACE_DEBUG ((LM_DEBUG,

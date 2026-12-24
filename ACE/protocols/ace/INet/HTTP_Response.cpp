@@ -43,7 +43,7 @@ namespace ACE
         this->get_values (COOKIE, cookies);
       }
 
-    void Response::write(ostream& str) const
+    void Response::write(std::ostream& str) const
       {
         str << this->get_version ().c_str () << " "
             << static_cast<int>(this->status_.get_status ()) << " "
@@ -52,7 +52,7 @@ namespace ACE
         str << "\r\n";
       }
 
-    bool Response::read(istream& str)
+    bool Response::read(std::istream& str)
       {
         ACE_CString version;
         ACE_CString status;
@@ -72,9 +72,9 @@ namespace ACE
         // get version
         ch = this->read_ws_field (str, version, MAX_VERSION_LENGTH);
         if (ch == eof_  || !ACE_OS::ace_isspace (ch))
-          {
-            return false; // invalid HTTP version string
-          }
+        {
+          return false; // invalid HTTP version string
+        }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {
@@ -83,9 +83,9 @@ namespace ACE
         // get status
         ch = this->read_ws_field (str, status, MAX_STATUS_LENGTH);
         if (ch == eof_ || !ACE_OS::ace_isspace (ch))
-          {
-            return false; // invalid HTTP status code
-          }
+        {
+          return false; // invalid HTTP status code
+        }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {

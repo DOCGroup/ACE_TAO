@@ -7,6 +7,7 @@
 #define GATEWAY_H
 
 #include "orbsvcs/RtecEventCommS.h"
+#include "ace/SString.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -31,6 +32,9 @@ public:
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
+
+  ACE_TString supplier_event_channel_name_;
+  ACE_TString consumer_event_channel_name_;
 };
 
 #endif /* GATEWAY_H */

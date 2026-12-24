@@ -1,11 +1,7 @@
 #include "ConsumerAdmin_i.h"
 #include <memory>
 
-TAO_CosEC_ConsumerAdmin_i::TAO_CosEC_ConsumerAdmin_i ()
-  : qos_ (),
-    rtec_consumeradmin_ (RtecEventChannelAdmin::ConsumerAdmin::_nil ())
-{
-}
+TAO_CosEC_ConsumerAdmin_i::TAO_CosEC_ConsumerAdmin_i () = default;
 
 int
 TAO_CosEC_ConsumerAdmin_i::init (RtecEventChannelAdmin::ConsumerQOS const &consumerqos,

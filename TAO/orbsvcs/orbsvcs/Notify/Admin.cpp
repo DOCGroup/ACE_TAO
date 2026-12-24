@@ -1,6 +1,4 @@
 #include "orbsvcs/Notify/Admin.h"
-#include <cstdlib>
-#include <cstring>
 #include "orbsvcs/Notify/Validate_Worker_T.h"
 
 #if ! defined (__ACE_INLINE__)
@@ -14,6 +12,8 @@
 #include "orbsvcs/Notify/EventChannel.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
 #include "orbsvcs/Notify/Save_Persist_Worker_T.h"
+#include <cstring>
+#include <cstdlib>
 #include "orbsvcs/Notify/Reconnect_Worker_T.h"
 #include "orbsvcs/Notify/Consumer_Map.h"
 #include "orbsvcs/Notify/Supplier_Map.h"
@@ -31,14 +31,11 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Admin::TAO_Notify_Admin ()
-  : ec_ (0)
-  , filter_operator_ (CosNotifyChannelAdmin::OR_OP)
-  , is_default_ (false)
 {
   // Initialize all Admin objects to initially be subscribed for all
   // events.  This is a reasonable default and is required to allow
   // Cos Event consumers/suppliers to send/receive events,
-  this->subscribed_types_.insert (TAO_Notify_EventType::special ());
+  this->subscribed_types_.add (TAO_Notify_EventType::special ());
 }
 
 TAO_Notify_Admin::~TAO_Notify_Admin () = default;
@@ -53,8 +50,7 @@ TAO_Notify_Admin::init (TAO_Notify::Topology_Parent* parent)
 
   filter_admin_.event_channel (this->ec_.get ());
 
-  // this-> on the following line confuses VC6
-  initialize (parent);
+  this->initialize (parent);
 
   TAO_Notify_Proxy_Container* proxy_container {};
   ACE_NEW_THROW_EX (proxy_container,
@@ -195,7 +191,7 @@ TAO_Notify_Admin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notif
         }
       // since we initialized our subscribed types to everything
       // in the constructor. we have to clear it out first.
-      this->subscribed_types_.reset();
+      this->subscribed_types_.clear ();
       result = std::addressof (this->subscribed_types_);
     }
   else if (type == "filter_admin")

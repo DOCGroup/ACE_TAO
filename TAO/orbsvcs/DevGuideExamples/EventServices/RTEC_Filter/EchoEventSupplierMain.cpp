@@ -59,22 +59,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Publish the events the supplier provides.
     ACE_SupplierQOS_Factory qos;
-    RtecEventComm::EventSourceID supplier_id = MY_SOURCE_ID_START;
-    for (; supplier_id <= MY_SOURCE_ID_END; ++supplier_id) {
-      RtecEventComm::EventType event_type = MY_EVENT_START;
-      for (; event_type <= MY_EVENT_END; ++event_type)
+    for (RtecEventComm::EventSourceID supplier_id = MY_SOURCE_ID_START;
+         supplier_id <= MY_SOURCE_ID_END;
+         ++supplier_id)
       {
-        qos.insert (supplier_id, event_type,
-                    0,         // handle to the rt_info structure
-                    1);        // number of calls
+        for (RtecEventComm::EventType event_type = MY_EVENT_START;
+             event_type <= MY_EVENT_END;
+             ++event_type)
+          {
+            qos.insert (supplier_id, event_type,
+                        0,         // handle to the rt_info structure
+                        1);        // number of calls
+          }
       }
-    }
 
     // Connect as a supplier of the published events.
     consumer->connect_push_supplier (supplier.in (), qos.get_SupplierQOS ());
 
     // Create an event (just a string in this case).
-    CORBA::String_var const eventData = CORBA::string_dup("Hello, world.");
+    CORBA::String_var const event_data = CORBA::string_dup ("Hello, world.");
 
     // Create an event set for one event
     RtecEventComm::EventSet event (1);
@@ -85,32 +88,31 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     event[0].header.type = MY_EVENT_START;
 
     // Initialize data fields in event.
-    event[0].data.any_value <<= eventData;
+    event[0].data.any_value <<= event_data;
 
     std::cout << "Supplier starting sending events.\n";
-    while (true) {
-      event[0].header.type++;
-      if (event[0].header.type > MY_EVENT_END) {
-        event[0].header.type = MY_EVENT_START;
+    while (true)
+      {
+        ++event[0].header.type;
+        if (event[0].header.type > MY_EVENT_END)
+          {
+            event[0].header.type = MY_EVENT_START;
+          }
+        ++event[0].header.source;
+        if (event[0].header.source > MY_SOURCE_ID_END)
+          {
+            event[0].header.source = MY_SOURCE_ID_START;
+          }
+        consumer->push (event);
+
+        ACE_Time_Value tv (0, EVENT_DELAY_MS * 1000);
+        orb->run (tv);
       }
-      event[0].header.source++;
-      if (event[0].header.source > MY_SOURCE_ID_END) {
-        event[0].header.source = MY_SOURCE_ID_START;
-      }
-      consumer->push (event);
-
-      ACE_Time_Value tv (0, EVENT_DELAY_MS * 1000);
-      orb->run (tv);
-    }
-
-    orb->destroy();
-
-    return 0;
   }
   catch (CORBA::Exception const &exc)
-  {
-    std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
-  }
+    {
+      std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
+    }
 
   return 1;
 }

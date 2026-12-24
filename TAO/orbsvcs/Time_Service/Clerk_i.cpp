@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "Clerk_i.h"
 #include "tao/debug.h"
 #include "ace/Read_Buffer.h"
@@ -8,12 +7,11 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
-#include "ace/OS_NS_fcntl.h"
 #include "ace/os_include/os_netdb.h"
 
-Clerk_i::Clerk_i () = default;
-
-Clerk_i::~Clerk_i () = default;
+#include <cstring>
+#include <memory>
+#include <string>
 
 // Reads the Time Service Server iors from a file instead of using a
 // naming service.
@@ -21,29 +19,33 @@ int
 Clerk_i::read_ior (ACE_TCHAR const * filename)
 {
   // Open the file for reading.
-  ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_file (ACE_OS::fopen (filename, ACE_TEXT ("r")), ACE_OS::fclose);
 
-  if (f_handle == ACE_INVALID_HANDLE)
+  if (!ior_file)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("[CLIENT] Process/Thread Id : (%P/%t) Unable to open %s for writing: %p\n"),
-                       filename),
+                       ACE_TEXT("[CLIENT] Process/Thread Id : (%P/%t) Unable to open %s for reading: %p\n"),
+                       filename, ACE_TEXT ("fopen")),
                       -1);
-  else
-    this->ior_file_provided_ = true;
+  }
+  this->ior_file_provided_ = true;
 
-  ACE_Read_Buffer ior_buffer (f_handle);
+  ACE_Read_Buffer ior_buffer (ior_file.get ());
 
-  char * data = ior_buffer.read (EOF,'\n','\n');
-  if (data == nullptr)
+  ACE_Read_Buffer_Unique_Ptr data (
+    ior_buffer.read (EOF, '\n', '\n'), {ior_buffer.alloc ()});
+  if (!data)
+  {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("[CLIENT] Process/Thread Id : (%P/%t) Unable to read ior: %p\n")),
+                       ACE_TEXT("[CLIENT] Process/Thread Id : (%P/%t) Unable to read ior: %m\n")),
                       -1);
+  }
 
   int result {};
 
   try
     {
-      for (char * str = ACE_OS::strtok (data, "\n");
+      for (char * str = ACE_OS::strtok (data.get (), "\n");
            str != nullptr;
            str = ACE_OS::strtok (nullptr, "\n"))
         {
@@ -62,19 +64,15 @@ Clerk_i::read_ior (ACE_TCHAR const * filename)
               break;
             }
 
-          CosTime::TimeService_ptr server =
-            CosTime::TimeService::_narrow (objref.in ());
+          CosTime::TimeService_var const server = CosTime::TimeService::_narrow (objref.in ());
 
-          this->insert_server (server);
+          this->insert_server (server.in ());
         }
     }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT("Exception"));
     }
-
-  ACE_OS::close (f_handle);
-  ior_buffer.alloc ()->free (data);
 
   return result;
 }
@@ -88,9 +86,8 @@ Clerk_i::parse_args (int argc,
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dt:u:f:o:"));
 
   int c {};
-  int result {};
-
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'd':  // debug flag.
@@ -108,28 +105,28 @@ Clerk_i::parse_args (int argc,
         break;
 
       case 'f':  // read the server IORs from a file.
-        result = this->read_ior (get_opts.opt_arg ());
-
-        if (result < 0)
         {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT("[CLERK] Process/Thread Id : (%P/%t) Unable to read ior from %s : %p\n"),
-                             get_opts.opt_arg ()),
-                            -1);
+          int const result = this->read_ior (get_opts.opt_arg ());
+          if (result < 0)
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT("[CLERK] Process/Thread Id : (%P/%t) Unable to read ior from %s : %p\n"),
+                               get_opts.opt_arg (), ACE_TEXT ("read")),
+                              -1);
+          }
         }
         break;
 
-     case 'o':  // output the Clerk IOR to a file.
-       this->ior_output_file_ =
-         ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT("w"));
+      case 'o':  // output the Clerk IOR to a file.
+        this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT ("w")));
 
-       if (this->ior_output_file_ == nullptr)
-       {
-         ORBSVCS_ERROR_RETURN ((LM_ERROR,
+        if (!this->ior_output_file_)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t)Unable to open %s for writing: %\n"),
                             get_opts.opt_arg ()), -1);
-       }
-       break;
+        }
+        break;
 
       case '?':  // display help for use of the server.
         ACE_FALLTHROUGH;
@@ -146,6 +143,7 @@ Clerk_i::parse_args (int argc,
                            argv[0]),
                           1);
       }
+  }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -159,10 +157,6 @@ Clerk_i::get_first_IOR ()
 {
   try
     {
-      char host_name[MAXHOSTNAMELEN];
-
-      ACE_OS::hostname (host_name,
-                        MAXHOSTNAMELEN);
       CosNaming::BindingList_var bindings_list {};
       CosNaming::BindingIterator_var iter {};
 
@@ -234,8 +228,7 @@ Clerk_i::get_first_IOR ()
 // the naming context.
 
 int
-Clerk_i::next_n_IORs (CosNaming::BindingIterator_var iter,
-                      CosNaming::NamingContext_var server_context)
+Clerk_i::next_n_IORs (CosNaming::BindingIterator_var const &iter, CosNaming::NamingContext_var const &server_context)
 {
   try
     {
@@ -255,10 +248,9 @@ Clerk_i::next_n_IORs (CosNaming::BindingIterator_var iter,
 
               CORBA::Object_var const temp_object = server_context->resolve (server_name);
 
-              CosTime::TimeService_ptr server =
-                CosTime::TimeService::_narrow (temp_object.in ());
+              CosTime::TimeService_var const server = CosTime::TimeService::_narrow (temp_object.in ());
 
-              this->insert_server (server);
+              this->insert_server (server.in ());
             }
         }
     }
@@ -290,15 +282,16 @@ Clerk_i::create_clerk ()
     {
       // Create a new clerk object. Pass it the timer value, the set
       // of server IORs and the no. of servers.
-      ACE_NEW_RETURN (this->time_service_clerk_impl_,
+      TAO_Time_Service_Clerk *clerk_impl {};
+      ACE_NEW_RETURN (clerk_impl,
                       TAO_Time_Service_Clerk (this->timer_value_,
                                               this->timer_value_usecs_,
                                               this->server_),
-                      0);
+                      -1);
+      PortableServer::ServantBase_var const clerk_impl_owner (clerk_impl);
 
       // Generate IOR of the Clerk and register with POA.
-      this->time_service_clerk_ =
-        this->time_service_clerk_impl_->_this ();
+      this->time_service_clerk_ = clerk_impl->_this ();
 
       // Convert the clerk reference to a string.
       CORBA::String_var const objref_clerk = this->orb_->object_to_string (this->time_service_clerk_.in ());
@@ -311,14 +304,11 @@ Clerk_i::create_clerk ()
       // Print the Time Service clerk IOR to a file.
       if (this->ior_output_file_)
         {
-          ACE_OS::fprintf (this->ior_output_file_,
+          ACE_OS::fprintf (this->ior_output_file_.get (),
                            "%s",
                            objref_clerk.in ());
-          ACE_OS::fclose (this->ior_output_file_);
+          this->ior_output_file_.reset ();
         }
-
-      // Register the clerk implementation with the Interface
-      // Repository.  init_IR();
     }
   catch (CORBA::Exception const &ex)
     {
@@ -345,8 +335,7 @@ Clerk_i::register_clerk ()
 
       try
         {
-          CosNaming::NamingContext_var clerk_context =
-            this->naming_client_->bind_new_context (clerk_context_name);
+          this->naming_client_->bind_new_context (clerk_context_name);
         }
       catch (CosNaming::NamingContext::AlreadyBound const &)
         {
@@ -354,20 +343,18 @@ Clerk_i::register_clerk ()
         }
 
       char host_name[MAXHOSTNAMELEN] {};
-      char clerk_mc_name[MAXHOSTNAMELEN];
       ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
 
       CosNaming::Name clerk_name;
       clerk_name.length (2);
 
-      ACE_OS::strcpy (clerk_mc_name, "Clerk:");
-      ACE_OS::strcat (clerk_mc_name, host_name);
+      std::string clerk_mc_name {"Clerk:"};
+      clerk_mc_name += host_name;
 
       clerk_name[0].id = CORBA::string_dup ("ClerkContext");
-      clerk_name[1].id = CORBA::string_dup (clerk_mc_name);
+      clerk_name[1].id = CORBA::string_dup (clerk_mc_name.c_str ());
 
-      this->naming_client_->rebind (clerk_name,
-                                     this->time_service_clerk_.in ());
+      this->naming_client_->rebind (clerk_name, this->time_service_clerk_.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -390,17 +377,14 @@ Clerk_i::init (int argc,
       ACE_Argv_Type_Converter command (argc, argv);
 
       // Set the size of the Server IOR Array.
-      this->server_.max_size (10);
-      this->server_.size (0);
+      this->server_.reserve (Clerk_i::DEFAULT_SERVER_COUNT);
 
       // Call the init of <TAO_ORB_Manager> to initialize the ORB and
       // create a child POA under the root POA.
       this->orb_manager_.init (command.get_argc(),
                                command.get_TCHAR_argv());
 
-      if (this->orb_manager_.init_child_poa (command.get_argc(),
-                                             command.get_TCHAR_argv(),
-                                             "child_poa") == -1)
+      if (this->orb_manager_.init_child_poa (command.get_argc(), command.get_TCHAR_argv(), "child_poa") == -1)
       {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("%p\n"),
@@ -470,13 +454,11 @@ Clerk_i::run ()
   try
     {
       // Run the main event loop for the ORB.
-      int const r = this->orb_manager_.run ();
+      int const result = this->orb_manager_.run ();
 
-      if (r == -1)
+      if (result == -1)
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Clerk_i::run")),
-                          -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Clerk_i::run")), -1);
       }
     }
   catch (CORBA::Exception const &ex)
@@ -492,13 +474,5 @@ void
 Clerk_i::insert_server (CosTime::TimeService_ptr server)
 {
   // We duplicate the capacity of the Array.
-  size_t s = this->server_.size ();
-
-  if (this->server_.max_size () == s)
-    this->server_.max_size (2 * s);
-
-  this->server_[s] =
-    CosTime::TimeService::_duplicate (server);
-
-  this->server_.size (s + 1);
+  this->server_.push_back (CosTime::TimeService::_duplicate (server));
 }

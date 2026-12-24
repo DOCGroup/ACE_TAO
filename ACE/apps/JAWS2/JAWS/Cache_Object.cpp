@@ -9,7 +9,7 @@ JAWS_Cache_Object::JAWS_Cache_Object (void const *data, size_t size)
     data_ (data),
     size_ (size)
 {
-  this->first_access_ = ACE_OS::time ((time_t *)0);
+  this->first_access_ = ACE_OS::time (nullptr);
   this->new_last_access_ = this->last_access_ = this->first_access_;
 }
 
@@ -52,7 +52,7 @@ JAWS_Cache_Object::count () const
 int
 JAWS_Cache_Object::acquire ()
 {
-  this->new_last_access_ = ACE_OS::time ((time_t *)0);
+  this->new_last_access_ = ACE_OS::time (nullptr);
   return this->acquire_i ();
 }
 

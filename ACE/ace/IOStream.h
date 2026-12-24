@@ -54,7 +54,8 @@ public:
     return static_cast<ACE_Quoted_String &> (ACE_IOStream_String::operator= (c));
   }
   inline bool operator < (ACE_Quoted_String const &s) const {
-    return *(ACE_IOStream_String *) this < (ACE_IOStream_String) s;
+    return static_cast<ACE_IOStream_String const &> (*this)
+      < static_cast<ACE_IOStream_String const &> (s);
   }
 #    if defined (ACE_WIN32) && defined (_MSC_VER)
   inline int length () { return this->GetLength (); }
@@ -289,11 +290,11 @@ protected:
     {
       return cur_mode_ == get_mode_ ? eback_saved_
         : cur_mode_ == put_mode_ ? pbase_saved_
-        : 0;
+        : nullptr;
     }
   char *ebuf () const
     {
-      return cur_mode_ == 0 ? 0 : base () + streambuf_size_;
+      return cur_mode_ == 0 ? nullptr : base () + streambuf_size_;
     }
 
   int blen () const

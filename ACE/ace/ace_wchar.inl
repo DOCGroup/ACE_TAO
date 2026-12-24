@@ -69,7 +69,7 @@ ACE_Wide_To_Ascii::convert (const wchar_t *wstr)
   if ((hr==size_t(-1))||(lensi==ACE_MAX_ICONV_BUFFER))
     {
       char *str=new char[len];
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           wchar_t *t = const_cast <wchar_t *> (wstr);
           str[i] = static_cast<char> (*(t + i));
@@ -80,7 +80,7 @@ ACE_Wide_To_Ascii::convert (const wchar_t *wstr)
   char *str = new char[ACE_MAX_ICONV_BUFFER-lensi];
   ::memcpy(str, buf, ACE_MAX_ICONV_BUFFER-lensi);
 # else /* ACE_HAS_ICONV */
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       wchar_t *t = const_cast <wchar_t *> (wstr);
       str[i] = static_cast<char> (*(t + i));
@@ -147,9 +147,8 @@ ACE_Ascii_To_Wide::convert (char const *str)
   size_t hr=iconv(ACE_Ascii_To_Wide_iconv_env, &stri, &lensi, (char**)&wstri, &lenwi);
   if((hr==size_t(-1))||(lenwi==ACE_MAX_ICONV_BUFFER)){
   wchar_t *wstr=new wchar_t[len*sizeof(wchar_t)];
-  for (size_t i = 0; i < len; ++i){
-    char *t = const_cast<char *> (str);
-    wstr[i] = static_cast<wchar_t> (*((unsigned char*)t + i));
+  for (size_t i {}; i < len; ++i){
+    wstr[i] = static_cast<wchar_t> (static_cast<unsigned char> (str[i]));
   }
 
   return wstr;
@@ -157,10 +156,9 @@ ACE_Ascii_To_Wide::convert (char const *str)
   wchar_t *wstr=new wchar_t[(ACE_MAX_ICONV_BUFFER-lenwi)/sizeof(wchar_t)];
   ::memcpy(wstr,buf,ACE_MAX_ICONV_BUFFER-lenwi);
 # else /* ACE_HAS_ICONV */
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
-      char *t = const_cast<char *> (str);
-      wstr[i] = static_cast<wchar_t> (*((unsigned char*)(t + i)));
+      wstr[i] = static_cast<wchar_t> (static_cast<unsigned char> (str[i]));
     }
 # endif /* ACE_WIN32 */
   return wstr;

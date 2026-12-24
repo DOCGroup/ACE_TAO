@@ -1,7 +1,6 @@
 // ConsumerMain.cpp
 // Main program for a TypedPushConsumer of Messenger objects.
 #include "Messenger_i.h"
-#include <memory>
 #include "Consumer_i.h"
 
 #include "orbsvcs/CosTypedEventCommC.h"
@@ -10,6 +9,7 @@
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/OS_NS_stdio.h"
 #include <iostream>
+#include <memory>
 
 constexpr int EVENTS_TILL_SHUTDOWN = 10;
 
@@ -71,15 +71,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "Ready to receive events..." << std::endl;
 
     CORBA::String_var const str = orb->object_to_string (consumer.in ());
-    char const * ior_file_name = "Consumer.ior";
-    {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-        ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR(ior_file_name), ACE_TEXT("w")), &ACE_OS::fclose);
-      if (!output_file) {
+    constexpr char ior_file_name[] = "Consumer.ior";
+    std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+      ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (ior_file_name), ACE_TEXT ("w")), ACE_OS::fclose);
+    if (!output_file)
+      {
         ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_file_name), 1);
       }
-      ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-    }
+    ACE_OS::fprintf (output_file.get (), "%s", str.in ());
 
     // Enter the ORB event loop.
     orb->run ();

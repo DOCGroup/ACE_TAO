@@ -22,6 +22,7 @@
 #include "tao/AnyTypeCode/TypeCode_Struct_Field.h"
 #include "tao/AnyTypeCode/TypeCode_Value_Field.h"
 
+#include <vector>
 #include "tao/CDR.h"
 
 #include "ace/Array_Base.h"
@@ -43,16 +44,12 @@ namespace TAO
 
     struct TC_Info
     {
-      TC_Info () : id (0), type () {}
-
       /// Repository ID.
       char const * id {};
 
       /// TypeCode
       CORBA::TypeCode_ptr type {};
     };
-
-    using TC_Info_List = ACE_Array_Base<TC_Info>;
   }
 }
 
@@ -69,10 +66,10 @@ namespace
         return false;
       }
 
-    TAO::TypeCodeFactory::TC_Info & info = infos[old_size];
-
     try
       {
+        TAO::TypeCodeFactory::TC_Info & info = infos[old_size];
+
         // Append the new TC to the list.
         info.id = tc->id (); // Should never throw, but just incase!
         info.type = tc;
@@ -96,9 +93,9 @@ namespace
 
     if (!(cdr.skip_ulong () // Skip encapsulation length.
           && cdr >> TAO_InputCDR::to_boolean (byte_order)))
-      {
-        return false;
-      }
+    {
+      return false;
+    }
 
     cdr.reset_byte_order (byte_order);
 
@@ -110,7 +107,7 @@ namespace
     TAO_InputCDR &cdr_;
     CORBA::Boolean byte_order_;
   public:
-    TAO_InputCDRByteOrderGuard (TAO_InputCDR & cdr):
+    explicit TAO_InputCDRByteOrderGuard (TAO_InputCDR & cdr):
       cdr_ (cdr),
       byte_order_ (cdr.byte_order ()) {}
     ~TAO_InputCDRByteOrderGuard ()
@@ -129,9 +126,7 @@ namespace
   // copying semantics.
   using union_elem_type = ACE::Value_Ptr<TAO::TypeCode::Case<CORBA::String_var,
                                                               CORBA::TypeCode_var>>;
-  using union_case_array_type = ACE_Array_Base<union_elem_type>;
-
-  // ------------------------------------------------------------
+  using union_case_array_type = std::vector<union_elem_type>;
 
   /// Demarshal a TypeCode.
   bool tc_demarshal (
@@ -167,14 +162,16 @@ namespace
             // list and then compare the others.
             size_t const old_size = tcs.size ();
             if (tcs.size (old_size + 1) == -1)  // Incremental growth -- *sigh*
-              return false;
+              {
+                return false;
+              }
 
             TAO::TypeCodeFactory::TC_Info & new_info = tcs[old_size];
             new_info.type = info.type;
           }
       }
 
-    return (tcs.size () > 0);
+    return !tcs.empty ();
   }
 
   // For TC_Info_List whose elements are duplicated prior to addition,
@@ -405,7 +402,9 @@ TAO::TypeCodeFactory::tc_objref_factory (CORBA::TCKind kind,
                       tc_constant_id) == 0)
     {
       if (!cdr.skip_string ())  // No need to demarshal the name.
-        return false;
+        {
+          return false;
+        }
 
       CORBA::TypeCode_ptr tc_constant = CORBA::TypeCode::_nil ();
       switch (kind)
@@ -478,8 +477,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
     return false;
   }
 
-  using member_array_type = ACE_Array_Base<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                                        CORBA::TypeCode_var>>;
+  using member_array_type = std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
   member_array_type fields (nfields);
 
@@ -529,7 +527,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
 
       for (size_t i {}; i < len; ++i)
         {
-          TAO::TypeCodeFactory::TC_Info & info = recursive_tc[i];
+        TAO::TypeCodeFactory::TC_Info const & info = recursive_tc[i];
 
           TAO::TypeCode::Indirected_Type * const rtc =
             dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
@@ -590,7 +588,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
   if (!(cdr >> TAO_InputCDR::to_string (id.out (), 0)
         && cdr >> TAO_InputCDR::to_string (name.out (), 0)
         && cdr >> discriminant_type.out ())) // No need to use tc_demarshal()
-    return false;
+    {
+      return false;
+    }
 
   CORBA::TCKind const discriminant_kind =
     discriminant_type->kind ();
@@ -626,7 +626,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
       elem_type & member = cases[i];
 
       TAO::TypeCode::Case<CORBA::String_var, CORBA::TypeCode_var> *
-        the_case = nullptr;
+        the_case {};
 
       // Ugly.  *sigh*
       switch (discriminant_kind)
@@ -900,7 +900,7 @@ TAO::TypeCodeFactory::tc_enum_factory (CORBA::TCKind /* kind */,
     return false;
   }
 
-  ACE_Array_Base<CORBA::String_var> enumerators (nenumerators);
+  std::vector<CORBA::String_var> enumerators (nenumerators);
 
   for (CORBA::ULong i {}; i < nenumerators; ++i)
     {
@@ -911,9 +911,7 @@ TAO::TypeCodeFactory::tc_enum_factory (CORBA::TCKind /* kind */,
     }
 
   using typecode_type = TAO::TypeCode::Enum<
-    CORBA::String_var,
-    ACE_Array_Base<CORBA::String_var>,
-    TAO::True_RefCount_Policy>;
+    CORBA::String_var, std::vector<CORBA::String_var>, TAO::True_RefCount_Policy>;
 
   ACE_NEW_RETURN (tc,
                   typecode_type (id.in (),
@@ -1192,8 +1190,7 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
     return false;
   }
 
-  using member_array_type = ACE_Array_Base<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                                       CORBA::TypeCode_var>>;
+  using member_array_type = std::vector<TAO::TypeCode::Value_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
   member_array_type fields (nfields);
 
@@ -1586,7 +1583,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
       return false;
     }
 
-  if (indirect_infos.size () == 0)
+  if (indirect_infos.empty ())
     {
       cleanup_tc_info_list(direct_infos);
       return true;
@@ -1603,14 +1600,10 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
       case CORBA::tk_struct:
         {
           // Set remaining parameters.
-          using member_array_type = ACE_Array_Base<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                                                CORBA::TypeCode_var>>;
+          using member_array_type = std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
           using typecode_type = TAO::TypeCode::Struct<
-            CORBA::String_var,
-            CORBA::TypeCode_var,
-            member_array_type,
-            TAO::True_RefCount_Policy>;
+            CORBA::String_var, CORBA::TypeCode_var, member_array_type, TAO::True_RefCount_Policy>;
 
           typecode_type * const tc_struct = dynamic_cast<typecode_type *>(tc_direct);
           for (size_t j {}; j < len; ++j)
@@ -1660,8 +1653,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
       case CORBA::tk_event:
         {
           // Set remaining parameters.
-          using member_array_type = ACE_Array_Base<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                                               CORBA::TypeCode_var>>;
+          using member_array_type = std::vector<TAO::TypeCode::Value_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
           using typecode_type = TAO::TypeCode::Value<CORBA::String_var,
                                                       CORBA::TypeCode_var,

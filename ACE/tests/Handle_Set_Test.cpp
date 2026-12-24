@@ -1,4 +1,3 @@
-
 //=============================================================================
 /**
  *  @file Handle_Set_Test.cpp
@@ -12,7 +11,6 @@
 //=============================================================================
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Handle_Set.h"
@@ -22,6 +20,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <utility>
+#include <iterator>
 
 static ACE_HANDLE
 make_handle (int value)
@@ -472,9 +471,9 @@ test_duplicates (size_t count)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing %B duplicates\n"), count));
 
-  size_t duplicates = 0;
-  size_t sets = 0;
-  size_t clears = 0;
+  size_t duplicates {};
+  size_t sets {};
+  size_t clears {};
 
   ACE_Handle_Set handle_set;
 
@@ -571,7 +570,7 @@ test_boundaries ()
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
     }
 
-  int count = 0;
+  int count {};
 
   for (ACE_Handle_Set_Iterator i2 (handle_set);
        (handle = i2 ()) != ACE_INVALID_HANDLE;
@@ -601,7 +600,7 @@ test_performance (size_t max_handles,
     }
 
   ACE_Profile_Timer timer;
-  size_t count = 0;
+  size_t count {};
 
   timer.start ();
 

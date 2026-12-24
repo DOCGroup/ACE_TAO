@@ -5,12 +5,13 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
+  int thread_count {1};
   bool shutdown {};
   bool expected_object_not_exist {};
 };
-int nthreads = 1;
-static const ACE_TCHAR corbaloc_prefix[] = ACE_TEXT("corbaloc:");
+
+constexpr ACE_TCHAR corbaloc_prefix[] = ACE_TEXT ("corbaloc:");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
@@ -31,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
           break;
 
         case 'e':
-          options.expected_object_not_exist = ACE_OS::atoi (get_opts.opt_arg ());
+          options.expected_object_not_exist = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
           break;
 
         case '?':
@@ -46,9 +47,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         }
     }
 
-  if (ACE_OS::strncmp (options.ior,
-                        corbaloc_prefix,
-                        ACE_OS::strlen (corbaloc_prefix)) != 0)
+  if (ACE_OS::strncmp (options.ior.c_str (), corbaloc_prefix, ACE_OS::strlen (corbaloc_prefix)) != 0)
   {
     return 1;
   }
@@ -67,26 +66,28 @@ public:
   Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
   /// The actual implementation of the test
-  virtual void run_test ();
+  void run_test ();
 
   int svc () override;
 
   /// Caught OBJECT_NOT_EXIST exception ?
   bool got_object_not_exist () const;
+  bool finished () const;
 
 private:
   CORBA::ORB_var orb_ {};
-  /// Whether OBJECT_NOT_EXIST was caught.
-  std::atomic<bool> got_object_not_exist_ {};
-  Client_Options const options_;
+  // The ORB reference
+  std::atomic_bool got_object_not_exist_ {};
+  std::atomic_bool finished_ {};
+  ACE_TString ior_ {};
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
@@ -97,23 +98,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Worker worker (orb.in (), options);
 
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
-                           nthreads) != 0)
+                           options.thread_count) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      int const timeout = 30;
+      int const timeout {30};
       int now {};
-      while (now < timeout && worker.got_object_not_exist () != options.expected_object_not_exist)
-      {
-        now += 5;
-        ACE_Time_Value tv (5, 0);
-        orb->run (tv);
-      }
+      while (now < timeout && !worker.finished ())
+        {
+          now += 5;
+          ACE_Time_Value tv (5, 0);
+          orb->run (tv);
+        }
 
       if (options.shutdown)
         {
-          CORBA::Object_var const object = orb->string_to_object (options.ior);
+          CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
           Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -130,10 +131,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t)client: test failed.\n"), 1);
       }
-      else
-      {
-        ACE_DEBUG ((LM_DEBUG, "(%P|%t)client: test passed.\n"));
-      }
+
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t)client: test passed.\n"));
     }
   catch (CORBA::Exception const &ex)
     {
@@ -146,7 +145,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 Worker::Worker (CORBA::ORB_ptr orb, Client_Options const &options)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    ior_ (options.ior)
 {
 }
 
@@ -165,27 +164,28 @@ Worker::svc ()
     {
     }
 
+  this->finished_.store (true);
   return 0;
 }
 
 void
 Worker::run_test ()
 {
-  CORBA::Object_var const object = this->orb_->string_to_object (this->options_.ior);
+  CORBA::Object_var const object = this->orb_->string_to_object (this->ior_.c_str ());
 
   Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Object reference <%s> is nil.\n",
-                  this->options_.ior));
+                  ACE_TEXT ("Object reference <%s> is nil.\n"),
+                  this->ior_.c_str ()));
       return;
     }
 
   CORBA::Boolean const r = server->test_is_a ("IDL:Foo:1.0");
 
-  if (r != 0)
+  if (r)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) unexpected result = %d\n",
@@ -197,4 +197,10 @@ bool
 Worker::got_object_not_exist () const
 {
   return this->got_object_not_exist_.load ();
+}
+
+bool
+Worker::finished () const
+{
+  return this->finished_.load ();
 }

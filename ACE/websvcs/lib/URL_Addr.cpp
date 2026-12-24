@@ -1,5 +1,4 @@
 #include "URL_Addr.h"
-#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "URL_Addr.inl"
@@ -10,63 +9,89 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdio.h"
 
-static ACE_TCHAR http[] = ACE_TEXT ("http:");
-static size_t http_size = std::size (http) - 1;
-static ACE_TCHAR ftp[] = ACE_TEXT ("ftp:");
-static size_t ftp_size = std::size (ftp) - 1;
-static ACE_TCHAR mailto[] = ACE_TEXT ("mailto:");
-static size_t mailto_size = std::size (mailto) - 1;
+#include <memory>
+#include <utility>
+#include <iterator>
 
-static ACE_TCHAR file[] = ACE_TEXT ("file:");
-static size_t file_size = std::size (file) - 1;
-static ACE_TCHAR afs[] = ACE_TEXT ("afs:");
-static size_t afs_size = std::size (afs) - 1;
-static ACE_TCHAR news[] = ACE_TEXT ("news:");
-static size_t news_size = std::size (news) - 1;
-static ACE_TCHAR nntp[] = ACE_TEXT ("nntp:");
-static size_t nntp_size = std::size (nntp) - 1;
-static ACE_TCHAR cid[] = ACE_TEXT ("cid:");
-static size_t cid_size = std::size (cid) - 1;
-static ACE_TCHAR mid[] = ACE_TEXT ("mid:");
-static size_t mid_size = std::size (mid) - 1;
-static ACE_TCHAR wais[] = ACE_TEXT ("wais:");
-static size_t wais_size = std::size (wais) - 1;
-static ACE_TCHAR prospero[] = ACE_TEXT ("prospero:");
-static size_t prospero_size = std::size (prospero) - 1;
-static ACE_TCHAR telnet[] = ACE_TEXT ("telnet:");
-static size_t telnet_size = std::size (telnet) - 1;
-static ACE_TCHAR rlogin[] = ACE_TEXT ("rlogin:");
-static size_t rlogin_size = std::size (rlogin) - 1;
-static ACE_TCHAR tn3270[] = ACE_TEXT ("tn3270:");
-static size_t tn3270_size = std::size (tn3270) - 1;
-static ACE_TCHAR gopher[] = ACE_TEXT ("gopher:");
-static size_t gopher_size = std::size (gopher) - 1;
+constexpr ACE_TCHAR http[] = ACE_TEXT ("http:");
+constexpr size_t http_size = std::size (http) - 1;
+constexpr ACE_TCHAR ftp[] = ACE_TEXT ("ftp:");
+constexpr size_t ftp_size = std::size (ftp) - 1;
+constexpr ACE_TCHAR mailto[] = ACE_TEXT ("mailto:");
+constexpr size_t mailto_size = std::size (mailto) - 1;
 
-ACE_URL_Addr::ACE_URL_Addr ()
-  : url_ (0)
+constexpr ACE_TCHAR file[] = ACE_TEXT ("file:");
+constexpr size_t file_size = std::size (file) - 1;
+constexpr ACE_TCHAR afs[] = ACE_TEXT ("afs:");
+constexpr size_t afs_size = std::size (afs) - 1;
+constexpr ACE_TCHAR news[] = ACE_TEXT ("news:");
+constexpr size_t news_size = std::size (news) - 1;
+constexpr ACE_TCHAR nntp[] = ACE_TEXT ("nntp:");
+constexpr size_t nntp_size = std::size (nntp) - 1;
+constexpr ACE_TCHAR cid[] = ACE_TEXT ("cid:");
+constexpr size_t cid_size = std::size (cid) - 1;
+constexpr ACE_TCHAR mid[] = ACE_TEXT ("mid:");
+constexpr size_t mid_size = std::size (mid) - 1;
+constexpr ACE_TCHAR wais[] = ACE_TEXT ("wais:");
+constexpr size_t wais_size = std::size (wais) - 1;
+constexpr ACE_TCHAR prospero[] = ACE_TEXT ("prospero:");
+constexpr size_t prospero_size = std::size (prospero) - 1;
+constexpr ACE_TCHAR telnet[] = ACE_TEXT ("telnet:");
+constexpr size_t telnet_size = std::size (telnet) - 1;
+constexpr ACE_TCHAR rlogin[] = ACE_TEXT ("rlogin:");
+constexpr size_t rlogin_size = std::size (rlogin) - 1;
+constexpr ACE_TCHAR tn3270[] = ACE_TEXT ("tn3270:");
+constexpr size_t tn3270_size = std::size (tn3270) - 1;
+constexpr ACE_TCHAR gopher[] = ACE_TEXT ("gopher:");
+constexpr size_t gopher_size = std::size (gopher) - 1;
+
+ACE_URL_Addr::ACE_URL_Addr () = default;
+
+void
+ACE_URL_Addr::URL_Deleter::operator () (ACE_TCHAR *url) const
 {
+  ACE_OS::free (url);
 }
 
-ACE_URL_Addr::~ACE_URL_Addr ()
+template <typename String_Owner>
+static bool
+duplicate_url_string (String_Owner &destination, const ACE_TCHAR *source)
 {
-  ACE_OS::free (this->url_);
-  this->url_ = 0;
+  ACE_TCHAR * const copy = ACE_OS::strdup (source);
+  if (copy == nullptr)
+    {
+      errno = ENOMEM;
+      return false;
+    }
+
+  destination.reset (copy);
+  return true;
 }
+
+ACE_URL_Addr::~ACE_URL_Addr () = default;
 
 int
 ACE_URL_Addr::set (const ACE_URL_Addr& address)
 {
-  return this->ACE_URL_Addr::string_to_addr (address.url_);
+  return this->ACE_URL_Addr::string_to_addr (address.url_.get ());
 }
 
 int
 ACE_URL_Addr::string_to_addr (const ACE_TCHAR *address)
 {
-  if (this->url_ != 0)
-    ACE_OS::free (this->url_);
-  if (address == 0)
-    return -1;
-  ACE_ALLOCATOR_RETURN (this->url_, ACE_OS::strdup (address), -1);
+  if (address == nullptr)
+    {
+      this->url_.reset ();
+      return -1;
+    }
+
+  URL_String url (ACE_OS::strdup (address));
+  if (url == nullptr)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+  this->url_ = std::move (url);
   return 0;
 }
 
@@ -75,11 +100,12 @@ ACE_URL_Addr::addr_to_string (ACE_TCHAR *s,
                               size_t size,
                               int) const
 {
-  if (size < ACE_OS::strlen (this->url_))
+  ACE_TCHAR const *url = this->url_.get ();
+  if (url == nullptr || s == nullptr || size <= ACE_OS::strlen (url))
   {
     return -1;
   }
-  ACE_OS::strcpy (s, this->url_);
+  ACE_OS::strcpy (s, url);
   return 0;
 }
 
@@ -93,30 +119,35 @@ ACE_URL_Addr::accept (ACE_URL_Addr_Visitor* visitor)
 ACE_URL_Addr*
 ACE_URL_Addr::create_address (const ACE_TCHAR *url)
 {
-  ACE_URL_Addr* addr = 0;
+  if (url == nullptr)
+  {
+    return nullptr;
+  }
+
+  ACE_URL_Addr *raw_addr {};
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)
     {
-      ACE_NEW_RETURN (addr, ACE_HTTP_Addr (), 0);
+      ACE_NEW_RETURN (raw_addr, ACE_HTTP_Addr (), nullptr);
     }
   else if (ACE_OS::strncasecmp (ftp, url, ftp_size) == 0)
     {
-      ACE_NEW_RETURN (addr, ACE_FTP_Addr (), 0);
+      ACE_NEW_RETURN (raw_addr, ACE_FTP_Addr (), nullptr);
     }
   else if (ACE_OS::strncasecmp (mailto, url, mailto_size) == 0)
     {
-      ACE_NEW_RETURN (addr, ACE_Mailto_Addr (), 0);
+      ACE_NEW_RETURN (raw_addr, ACE_Mailto_Addr (), nullptr);
     }
   else
   {
-    ACE_NEW_RETURN (addr, ACE_URL_Addr (), 0);
+    ACE_NEW_RETURN (raw_addr, ACE_URL_Addr (), nullptr);
   }
 
+  std::unique_ptr<ACE_URL_Addr> addr (raw_addr);
   if (addr->string_to_addr (url) != 0)
-    {
-      delete addr;
-      addr = 0;
-    }
-  return addr;
+  {
+    return nullptr;
+  }
+  return addr.release ();
 }
 
 bool
@@ -242,13 +273,7 @@ ACE_HTTP_Addr::ACE_HTTP_Addr (const ACE_HTTP_Addr &addr)
   this->set (addr);
 }
 
-ACE_HTTP_Addr::~ACE_HTTP_Addr ()
-{
-  this->clear ();
-  this->hostname_ = 0;
-  this->path_ = 0;
-  this->query_ = 0;
-}
+ACE_HTTP_Addr::~ACE_HTTP_Addr () = default;
 
 int
 ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
@@ -261,51 +286,91 @@ ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
     return -1;
   }
 
-  this->clear ();
-  ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (host_name), -1);
-  this->port_number_ = port;
-  ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (path), -1);
-  if (query != nullptr)
-    ACE_ALLOCATOR_RETURN (this->query_, ACE_OS::strdup (query), -1);
-  else
-    this->query_ = 0;
-
-  size_t size = this->url_size (1);
-
-  ACE_TCHAR *buffer;
-  ACE_ALLOCATOR_RETURN (buffer,
-                        reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
-                        -1);
-  if (this->addr_to_string (buffer, size, 1) == -1)
+  URL_String hostname;
+  URL_String path_copy;
+  URL_String query_copy;
+  if (!duplicate_url_string (hostname, host_name)
+      || !duplicate_url_string (path_copy, path))
   {
     return -1;
   }
-  this->set_url (buffer);
+  if (query != nullptr)
+    {
+      if (!duplicate_url_string (query_copy, query))
+      {
+        return -1;
+      }
+    }
+
+  this->hostname_ = std::move (hostname);
+  this->path_ = std::move (path_copy);
+  this->query_ = std::move (query_copy);
+  this->port_number_ = port;
+
+  size_t const size = this->url_size (1);
+
+  ACE_TCHAR *raw_buffer {};
+  ACE_ALLOCATOR_RETURN (raw_buffer, reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)), -1);
+  URL_String buffer (raw_buffer);
+  if (this->addr_to_string (buffer.get (), size, 1) == -1)
+  {
+    return -1;
+  }
+  this->set_url (buffer.release ());
   return 0;
 }
 
 int
 ACE_HTTP_Addr::set (const ACE_HTTP_Addr &addr)
 {
+  if (this == std::addressof (addr))
+  {
+    return 0;
+  }
+
   if (this->ACE_URL_Addr::set (addr) != 0)
   {
     return -1;
   }
-  this->clear ();
   if (addr.hostname_ != nullptr)
-    ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (addr.hostname_), -1);
+    {
+      if (!duplicate_url_string (this->hostname_, addr.hostname_.get ()))
+      {
+        return -1;
+      }
+    }
   else
-    ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (ACE_TEXT ("")), -1);
+    {
+      if (!duplicate_url_string (this->hostname_, ACE_TEXT ("")))
+      {
+        return -1;
+      }
+    }
   if (addr.path_ != nullptr)
-    ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (addr.path_), -1);
+    {
+      if (!duplicate_url_string (this->path_, addr.path_.get ()))
+      {
+        return -1;
+      }
+    }
   else
-    ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (ACE_TEXT ("")), -1);
+    {
+      if (!duplicate_url_string (this->path_, ACE_TEXT ("")))
+      {
+        return -1;
+      }
+    }
   this->port_number_ = addr.port_number_;
   if (addr.query_ != nullptr)
-    ACE_ALLOCATOR_RETURN (this->query_, ACE_OS::strdup (addr.query_), -1);
+    {
+      if (!duplicate_url_string (this->query_, addr.query_.get ()))
+      {
+        return -1;
+      }
+    }
   else
   {
-    this->query_ = 0;
+    this->query_.reset ();
   }
   return 0;
 }
@@ -313,12 +378,9 @@ ACE_HTTP_Addr::set (const ACE_HTTP_Addr &addr)
 void
 ACE_HTTP_Addr::clear ()
 {
-  if (this->hostname_ != 0)
-    ACE_OS::free (this->hostname_);
-  if (this->path_ != 0)
-    ACE_OS::free (this->path_);
-  if (this->query_ != 0)
-    ACE_OS::free (this->query_);
+  this->hostname_.reset ();
+  this->path_.reset ();
+  this->query_.reset ();
 }
 
 size_t
@@ -331,9 +393,8 @@ ACE_HTTP_Addr::url_size (int flags) const
     + sizeof (ACE_TEXT ("/:?")); // separators
 
   size_t chars =
-    + (this->path_?ACE_OS::strlen (this->path_):0)
-    + (this->query_?ACE_OS::strlen (this->query_):0);
-
+    + (this->path_?ACE_OS::strlen (this->path_.get ()):0)
+    + (this->query_?ACE_OS::strlen (this->query_.get ()):0);
 
   if (flags == 0)
     {
@@ -341,7 +402,7 @@ ACE_HTTP_Addr::url_size (int flags) const
     }
   else
     {
-      chars += ACE_OS::strlen (this->hostname_);
+      chars += ACE_OS::strlen (this->hostname_.get ());
     }
 
   if (this->port_number_ != ACE_DEFAULT_HTTP_PORT)
@@ -416,32 +477,33 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
   else
     {
       const ACE_TCHAR *path = this->get_path ();
-      ACE_TCHAR *buf;
-      size_t const n = ACE_OS::strlen (url) + ACE_OS::strlen (path) + 2;
-      ACE_NEW_RETURN (buf,
-                      ACE_TCHAR [n],
-                      nullptr);
+      ACE_TCHAR *raw_buffer {};
+      const size_t n = ACE_OS::strlen (url)
+        + ACE_OS::strlen (path)
+        + 2;
+      ACE_NEW_RETURN (raw_buffer, ACE_TCHAR [n], nullptr);
+      std::unique_ptr<ACE_TCHAR[]> const buffer (raw_buffer);
 
       // We copy the contens of <path> into <buf>; but simplifying the
       // path, to avoid infinite loop like:
       // "foo/../foo/../foo/../foo/../foo/index.html"
       //
-      ACE_TCHAR *target = buf;
+      ACE_TCHAR *target = buffer.get ();
 
       // Copy the path
-      path_copy (buf, buf + n, target, path);
+      path_copy (buffer.get (), buffer.get () + n, target, path);
 
       if (url[0] == '#')
         {
           // Remove any # from the path
           ACE_TCHAR *p = target;
 
-          while (p != buf && *(--p) != '#')
+          while (p != buffer.get () && *(--p) != '#')
             {
               // No action.
             }
 
-          if (p != buf)
+          if (p != buffer.get ())
           {
             target = p;
           }
@@ -449,7 +511,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
       else
         {
           // Go back to the last / to remove the basename.
-          while (target != buf && *(--target) != '/')
+          while (target != buffer.get () && *(--target) != '/')
             {
               // No action.
             }
@@ -461,7 +523,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
               if (url[1] == '.')
                 {
                   // A ../ go back
-                  while (target != buf && *(--target) != '/')
+                  while (target != buffer.get () && *(--target) != '/')
                     {
                       // No action.
                     }
@@ -478,15 +540,14 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
           *target = '/'; ++target;
         }
       // Copy the url
-      path_copy (buf, buf + n, target, url);
+      path_copy (buffer.get (), buffer.get () + n, target, url);
       // null terminate.
       *target = 0;
       ACE_NEW_RETURN (addr, ACE_HTTP_Addr (this->get_hostname (),
-                                           buf,
+                                           buffer.get (),
                                            nullptr,
                                            this->get_port_number ()),
                       nullptr);
-      delete[] buf;
     }
 
   return addr;
@@ -506,9 +567,6 @@ ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
   }
 
   this->clear ();
-  this->hostname_ = 0;
-  this->path_ = 0;
-  this->query_ = 0;
 
   // Save the original URL....
   if (this->ACE_URL_Addr::string_to_addr (address) != 0)
@@ -521,9 +579,12 @@ ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
   string += 2; // == strlen ("//");
 
   // Make a copy of the string to manipulate it.
-  ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (string), -1);
+  if (!duplicate_url_string (this->hostname_, string))
+  {
+    return -1;
+  }
 
-  ACE_TCHAR *path_start = ACE_OS::strchr (this->hostname_, '/');
+  ACE_TCHAR *path_start = ACE_OS::strchr (this->hostname_.get (), '/');
   if (path_start != nullptr)
     {
       // terminate the host:port substring
@@ -534,16 +595,20 @@ ACE_HTTP_Addr::string_to_addr (const ACE_TCHAR *address)
         {
           query_start[0] = '\0';
           ++query_start;
-          ACE_ALLOCATOR_RETURN (this->query_,
-                                ACE_OS::strdup (query_start),
-                                -1);
+          if (!duplicate_url_string (this->query_, query_start))
+          {
+            return -1;
+          }
         }
-      ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (path_start), -1);
+      if (!duplicate_url_string (this->path_, path_start))
+      {
+        return -1;
+      }
     }
 
   // By now t is null terminated at the start of the path, find the
   // port (if present).
-  ACE_TCHAR *port_start = ACE_OS::strchr(this->hostname_, ':');
+  ACE_TCHAR *port_start = ACE_OS::strchr (this->hostname_.get (), ':');
   this->port_number_ = ACE_DEFAULT_HTTP_PORT;
   if (port_start != nullptr)
     {
@@ -580,7 +645,7 @@ ACE_HTTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     }
   else
     {
-     n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->hostname_);
+     n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->hostname_.get ());
     }
 
   if (this->port_number_ != ACE_DEFAULT_HTTP_PORT)
@@ -589,15 +654,11 @@ ACE_HTTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     }
   if (this->path_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT ("/%") ACE_TEXT_PRIs,
-                            this->path_);
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("/%") ACE_TEXT_PRIs, this->path_.get ());
     }
   if (this->query_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT ("?%") ACE_TEXT_PRIs,
-                            this->query_);
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("?%") ACE_TEXT_PRIs, this->query_.get ());
     }
   return 0;
 }
@@ -638,10 +699,7 @@ ACE_FTP_Addr::ACE_FTP_Addr (const ACE_FTP_Addr& addr)
   this->set (addr);
 }
 
-ACE_FTP_Addr::~ACE_FTP_Addr ()
-{
-  this->clear ();
-}
+ACE_FTP_Addr::~ACE_FTP_Addr () = default;
 
 int
 ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
@@ -653,53 +711,87 @@ ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
   {
     return -1;
   }
-  this->clear ();
-  ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (host_name), -1);
-  ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (path), -1);
-  if (user != nullptr)
-    ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (user), -1);
-  else
-    this->user_ = 0;
-  if (this->password_ != 0)
-    ACE_ALLOCATOR_RETURN (this->password_, ACE_OS::strdup (password), -1);
-  else
-    this->password_ = 0;
 
-  size_t const size = this->url_size (1);
-
-  ACE_TCHAR *buffer;
-  ACE_ALLOCATOR_RETURN (buffer,
-                        reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
-                        -1);
-  if (this->addr_to_string (buffer, size, 1) == -1)
+  URL_String hostname;
+  URL_String path_copy;
+  URL_String user_copy;
+  URL_String password_copy;
+  if (!duplicate_url_string (hostname, host_name)
+      || !duplicate_url_string (path_copy, path))
   {
     return -1;
   }
-  this->set_url (buffer);
+  if (user != nullptr)
+    {
+      if (!duplicate_url_string (user_copy, user))
+      {
+        return -1;
+      }
+    }
+  if (password != nullptr)
+    {
+      if (!duplicate_url_string (password_copy, password))
+      {
+        return -1;
+      }
+    }
+
+  this->hostname_ = std::move (hostname);
+  this->path_ = std::move (path_copy);
+  this->user_ = std::move (user_copy);
+  this->password_ = std::move (password_copy);
+
+  size_t const size = this->url_size (1);
+
+  ACE_TCHAR *raw_buffer {};
+  ACE_ALLOCATOR_RETURN (raw_buffer, reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)), -1);
+  URL_String buffer (raw_buffer);
+  if (this->addr_to_string (buffer.get (), size, 1) == -1)
+  {
+    return -1;
+  }
+  this->set_url (buffer.release ());
   return 0;
 }
 
 int
 ACE_FTP_Addr::set (const ACE_FTP_Addr& addr)
 {
+  if (this == std::addressof (addr))
+  {
+    return 0;
+  }
+
   if (this->ACE_URL_Addr::set (addr) != 0)
   {
     return -1;
   }
-  this->clear ();
-  ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (addr.hostname_), -1);
-  ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (addr.path_), -1);
+  if (!duplicate_url_string (this->hostname_, addr.hostname_.get ())
+      || !duplicate_url_string (this->path_, addr.path_.get ()))
+  {
+    return -1;
+  }
   if (addr.user_ != nullptr)
-    ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (addr.user_), -1);
+    {
+      if (!duplicate_url_string (this->user_, addr.user_.get ()))
+      {
+        return -1;
+      }
+    }
   else
   {
-    this->user_ = 0;
+    this->user_.reset ();
   }
   if (addr.password_ != nullptr)
-    ACE_ALLOCATOR_RETURN (this->password_, ACE_OS::strdup (addr.password_), -1);
+    {
+      if (!duplicate_url_string (this->password_, addr.password_.get ()))
+      {
+        return -1;
+      }
+    }
   else
   {
-    this->password_ = 0;
+    this->password_.reset ();
   }
   return 0;
 }
@@ -707,14 +799,10 @@ ACE_FTP_Addr::set (const ACE_FTP_Addr& addr)
 void
 ACE_FTP_Addr::clear ()
 {
-  if (this->hostname_ != 0)
-    ACE_OS::free (this->hostname_);
-  if (this->path_ != nullptr)
-    ACE_OS::free (this->path_);
-  if (this->user_ != 0)
-    ACE_OS::free (this->user_);
-  if (this->password_ != 0)
-    ACE_OS::free (this->password_);
+  this->hostname_.reset ();
+  this->path_.reset ();
+  this->user_.reset ();
+  this->password_.reset ();
 }
 
 size_t
@@ -727,9 +815,9 @@ ACE_FTP_Addr::url_size (int flags) const
     + sizeof (ACE_TEXT ("@:/")); // separators
 
   size_t chars =
-    + (this->user_?ACE_OS::strlen (this->path_):0)
-    + (this->password_?ACE_OS::strlen (this->password_):0)
-    + (this->path_?ACE_OS::strlen (this->path_):0);
+    + (this->user_?ACE_OS::strlen (this->user_.get ()):0)
+    + (this->password_?ACE_OS::strlen (this->password_.get ()):0)
+    + (this->path_?ACE_OS::strlen (this->path_.get ()):0);
 
   if (flags == 0)
     {
@@ -737,7 +825,7 @@ ACE_FTP_Addr::url_size (int flags) const
     }
   else
     {
-      chars += ACE_OS::strlen (this->hostname_);
+      chars += ACE_OS::strlen (this->hostname_.get ());
     }
 
   size += chars * sizeof(ACE_TCHAR);
@@ -745,9 +833,7 @@ ACE_FTP_Addr::url_size (int flags) const
 }
 
 int
-ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
-                              size_t size,
-                              int flags) const
+ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer, size_t size, int flags) const
 {
   if (size < this->url_size (flags))
   {
@@ -759,13 +845,11 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
 
   if (this->user_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->user_);
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->user_.get ());
     }
   if (this->password_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT (":%") ACE_TEXT_PRIs,
-                            this->password_);
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT (":%") ACE_TEXT_PRIs, this->password_.get ());
     }
 
   if (this->user_ != nullptr)
@@ -780,13 +864,11 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     }
   else
     {
-      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->hostname_);
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("%") ACE_TEXT_PRIs, this->hostname_.get ());
     }
   if (this->path_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT ("/%") ACE_TEXT_PRIs,
-                            this->path_);
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("/%") ACE_TEXT_PRIs, this->path_.get ());
     }
   return 0;
 }
@@ -804,53 +886,60 @@ ACE_FTP_Addr::string_to_addr (const ACE_TCHAR *address)
   }
 
   this->clear ();
-  this->hostname_ = 0;
-  this->user_ = 0;
-  this->password_ = 0;
-  this->path_ = 0;
-
   // Save the original URL....
-  this->ACE_URL_Addr::string_to_addr (address);
+  if (this->ACE_URL_Addr::string_to_addr (address) != 0)
+  {
+    return -1;
+  }
 
   const ACE_TCHAR *string = address;
   string += ftp_size;
   string += 2; // == strlen ("//");
 
   // Make a copy of the string to manipulate it.
-  ACE_TCHAR *t;
-  ACE_ALLOCATOR_RETURN (t, ACE_OS::strdup (string), -1);
+  URL_String t (ACE_OS::strdup (string));
+  if (t == nullptr)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
 
-  ACE_TCHAR *path_start = ACE_OS::strchr (t, '/');
+  ACE_TCHAR *path_start = ACE_OS::strchr (t.get (), '/');
   if (path_start != nullptr)
     {
       // terminate the host:port substring
       path_start[0] = '\0';
       ++path_start;
-      ACE_ALLOCATOR_RETURN (this->path_, ACE_OS::strdup (path_start), -1);
+      if (!duplicate_url_string (this->path_, path_start))
+      {
+        return -1;
+      }
     }
 
-  ACE_TCHAR *host_start = ACE_OS::strchr (t, '@');
+  ACE_TCHAR *host_start = ACE_OS::strchr (t.get (), '@');
   if (host_start != nullptr)
     {
       host_start[0] = '\0';
       ++host_start;
-      ACE_ALLOCATOR_RETURN (this->hostname_,
-                            ACE_OS::strdup (host_start),
-                            -1);
-      ACE_TCHAR *pass_start = ACE_OS::strchr (t, ':');
+      if (!duplicate_url_string (this->hostname_, host_start))
+      {
+        return -1;
+      }
+      ACE_TCHAR *pass_start = ACE_OS::strchr (t.get (), ':');
       if (pass_start != nullptr)
         {
           pass_start[0] = '\0';
           ++pass_start;
-          ACE_ALLOCATOR_RETURN (this->password_,
-                                ACE_OS::strdup (pass_start),
-                                -1);
+          if (!duplicate_url_string (this->password_, pass_start))
+          {
+            return -1;
+          }
         }
-      this->user_ = t;
+      this->user_ = std::move (t);
     }
   else
     {
-      this->hostname_ = t;
+      this->hostname_ = std::move (t);
     }
 
   return 0;
@@ -888,10 +977,7 @@ ACE_Mailto_Addr::ACE_Mailto_Addr (const ACE_Mailto_Addr &addr)
   this->set (addr);
 }
 
-ACE_Mailto_Addr::~ACE_Mailto_Addr ()
-{
-  this->clear ();
-}
+ACE_Mailto_Addr::~ACE_Mailto_Addr () = default;
 
 int
 ACE_Mailto_Addr::set (const ACE_TCHAR *user,
@@ -902,41 +988,65 @@ ACE_Mailto_Addr::set (const ACE_TCHAR *user,
   {
     return -1;
   }
-  this->clear ();
-  ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (user), -1);
-  ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (hostname), -1);
-  if (headers != nullptr)
-    ACE_ALLOCATOR_RETURN (this->headers_, ACE_OS::strdup (headers), -1);
-  else
-    this->headers_ = 0;
-  size_t const size = this->url_size (1);
-  ACE_TCHAR *buffer;
-  ACE_ALLOCATOR_RETURN (buffer,
-                        reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
-                        -1);
-  if (this->addr_to_string (buffer, size, 1) == -1)
+
+  URL_String user_copy;
+  URL_String hostname_copy;
+  URL_String headers_copy;
+  if (!duplicate_url_string (user_copy, user)
+      || !duplicate_url_string (hostname_copy, hostname))
   {
     return -1;
   }
-  this->set_url (buffer);
+  if (headers != nullptr)
+    {
+      if (!duplicate_url_string (headers_copy, headers))
+      {
+        return -1;
+      }
+    }
+
+  this->user_ = std::move (user_copy);
+  this->hostname_ = std::move (hostname_copy);
+  this->headers_ = std::move (headers_copy);
+  size_t const size = this->url_size (1);
+  ACE_TCHAR *raw_buffer {};
+  ACE_ALLOCATOR_RETURN (raw_buffer, reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)), -1);
+  URL_String buffer (raw_buffer);
+  if (this->addr_to_string (buffer.get (), size, 1) == -1)
+  {
+    return -1;
+  }
+  this->set_url (buffer.release ());
   return 0;
 }
 
 int
 ACE_Mailto_Addr::set (const ACE_Mailto_Addr &addr)
 {
+  if (this == std::addressof (addr))
+  {
+    return 0;
+  }
+
   if (this->ACE_URL_Addr::set (addr) != 0)
   {
     return -1;
   }
-  this->clear ();
-  ACE_ALLOCATOR_RETURN (this->user_, ACE_OS::strdup (addr.user_), -1);
-  ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (addr.hostname_), -1);
+  if (!duplicate_url_string (this->user_, addr.user_.get ())
+      || !duplicate_url_string (this->hostname_, addr.hostname_.get ()))
+  {
+    return -1;
+  }
   if (addr.headers_ != nullptr)
-    ACE_ALLOCATOR_RETURN (this->headers_, ACE_OS::strdup (addr.headers_), -1);
+    {
+      if (!duplicate_url_string (this->headers_, addr.headers_.get ()))
+      {
+        return -1;
+      }
+    }
   else
   {
-    this->headers_ = 0;
+    this->headers_.reset ();
   }
   return 0;
 }
@@ -944,12 +1054,9 @@ ACE_Mailto_Addr::set (const ACE_Mailto_Addr &addr)
 void
 ACE_Mailto_Addr::clear ()
 {
-  if (this->user_ != 0)
-    ACE_OS::free (this->user_);
-  if (this->hostname_ != 0)
-    ACE_OS::free (this->hostname_);
-  if (this->headers_ != nullptr)
-    ACE_OS::free (this->headers_);
+  this->user_.reset ();
+  this->hostname_.reset ();
+  this->headers_.reset ();
 }
 
 size_t
@@ -961,9 +1068,9 @@ ACE_Mailto_Addr::url_size (int) const
     + sizeof (ACE_TEXT ("@?")); // separators
 
   size_t const chars =
-    + (this->user_?ACE_OS::strlen (this->user_):0)
-    + (this->hostname_?ACE_OS::strlen (this->hostname_):0)
-    + (this->headers_?ACE_OS::strlen (this->headers_):0);
+    + (this->user_?ACE_OS::strlen (this->user_.get ()):0)
+    + (this->hostname_?ACE_OS::strlen (this->hostname_.get ()):0)
+    + (this->headers_?ACE_OS::strlen (this->headers_.get ()):0);
   size += chars * sizeof (ACE_TCHAR);
 
   return size;
@@ -985,12 +1092,10 @@ ACE_Mailto_Addr::addr_to_string (ACE_TCHAR *buffer,
 
   size_t n = ACE_OS::sprintf (buffer,
                               ACE_TEXT ("mailto:%") ACE_TEXT_PRIs
-                              ACE_TEXT ("@%") ACE_TEXT_PRIs,
-                              this->user_, this->hostname_);
-  if (this->headers_ != 0)
+                              ACE_TEXT ("@%") ACE_TEXT_PRIs, this->user_.get (), this->hostname_.get ());
+  if (this->headers_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("?%") ACE_TEXT_PRIs,
-                            this->headers_);
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("?%") ACE_TEXT_PRIs, this->headers_.get ());
     }
 
   return 0;
@@ -999,16 +1104,17 @@ ACE_Mailto_Addr::addr_to_string (ACE_TCHAR *buffer,
 int
 ACE_Mailto_Addr::string_to_addr (const ACE_TCHAR *address)
 {
+  if (address == nullptr)
+  {
+    return -1;
+  }
+
   if (ACE_OS::strncasecmp (mailto, address, mailto_size) != 0)
   {
     return -1;
   }
 
   this->clear ();
-  this->user_ = 0;
-  this->hostname_ = 0;
-  this->headers_ = 0;
-
   // Save the original URL....
   if (this->ACE_URL_Addr::string_to_addr (address) != 0)
   {
@@ -1019,10 +1125,14 @@ ACE_Mailto_Addr::string_to_addr (const ACE_TCHAR *address)
   string += mailto_size;
 
   // Make a copy of the string to manipulate it.
-  ACE_TCHAR *t;
-  ACE_ALLOCATOR_RETURN (t, ACE_OS::strdup (string), -1);
+  URL_String t (ACE_OS::strdup (string));
+  if (t == nullptr)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
 
-  ACE_TCHAR *host_start = ACE_OS::strchr (t, '@');
+  ACE_TCHAR *host_start = ACE_OS::strchr (t.get (), '@');
   if (host_start != nullptr)
     {
       // terminate the host:port substring
@@ -1033,18 +1143,21 @@ ACE_Mailto_Addr::string_to_addr (const ACE_TCHAR *address)
         {
           headers_start[0] = '\0';
           ++headers_start;
-          ACE_ALLOCATOR_RETURN (this->headers_,
-                                ACE_OS::strdup (headers_start),
-                                -1);
+          if (!duplicate_url_string (this->headers_, headers_start))
+          {
+            return -1;
+          }
         }
-      ACE_ALLOCATOR_RETURN (this->hostname_, ACE_OS::strdup (host_start), -1);
+      if (!duplicate_url_string (this->hostname_, host_start))
+      {
+        return -1;
+      }
     }
   else
-    {
-      ACE_OS::free (t);
-      return -1;
-    }
-  this->user_ = t;
+  {
+    return -1;
+  }
+  this->user_ = std::move (t);
 
   return 0;
 }

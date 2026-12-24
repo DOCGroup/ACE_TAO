@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include "ace/Reactor.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
@@ -37,13 +38,17 @@ Handle_R_Dgram::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::sprintf (buf, ACE_TEXT ("%d/"), sa.get_port_number ());
   ACE_OS::strcat (buf, ACE_TEXT ("udp # tests remote dgram\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
   return ACE_OS::strlen (buf);
 }
@@ -55,14 +60,16 @@ Handle_R_Dgram::init (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("p:"), 0);
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
-      {
-      case 'p':
-        sidg.set (ACE_OS::atoi (get_opt.opt_arg ()));
-        break;
-      default:
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 'p':
+          sidg.set (ACE_OS::atoi (get_opt.opt_arg ()));
+          break;
+        default:
+          break;
+        }
+    }
 
   if (this->open (sidg) == -1)
     {
@@ -110,7 +117,7 @@ Handle_R_Dgram::handle_input (ACE_HANDLE)
   ACE_OS::puts ("----------------------------------------");
   ACE_OS::write (ACE_STDOUT, buf, n);
 
-  if (buf[n - 1] != '\n')
+  if (n > 0 && buf[n - 1] != '\n')
     {
       putchar ('\n');
     }

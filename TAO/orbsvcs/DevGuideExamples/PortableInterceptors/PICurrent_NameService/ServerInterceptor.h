@@ -31,8 +31,8 @@ class ServerInterceptor : public PortableInterceptor::ServerRequestInterceptor
 
   void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
- private:
-  char const * myname_;
+private:
+  char const * const myname_;
 };
 
 #endif

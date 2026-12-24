@@ -10,7 +10,7 @@
 #include "test_config.h"
 #include "ace/Task.h"
 #include "ace/Reactor.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Recursive_Thread_Mutex.h"
 #include <memory>
 
@@ -57,7 +57,7 @@ private:
 // Static data member initialization.
 int Test_Task::task_count_ = 0;
 
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> done_count = MAX_TASKS * 2;
+static std::atomic<int> done_count {MAX_TASKS * 2};
 static ACE_Recursive_Thread_Mutex recursive_lock;
 
 Test_Task::Test_Task ()
@@ -65,7 +65,7 @@ Test_Task::Test_Task ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon, recursive_lock);
 
-  Test_Task::task_count_++;
+  ++Test_Task::task_count_;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) TT+ Test_Task::task_count_ = %d\n"),
@@ -95,7 +95,7 @@ Test_Task::close (u_long)
 {
   ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon, recursive_lock, -1);
 
-  Test_Task::task_count_--;
+  --Test_Task::task_count_;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) close Test_Task::task_count_ = %d\n"),
@@ -157,9 +157,9 @@ Test_Task::handle_input (ACE_HANDLE)
     {
       --done_count;
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) handle_input, handled_ = %d, done_count = %d\n"),
+                  ACE_TEXT ("(%t) handle_input, handled_ = %B, done_count = %d\n"),
                   this->handled_,
-                  done_count.value ()));
+                  done_count.load ()));
     }
 
   ACE_OS::thr_yield ();
@@ -169,7 +169,7 @@ Test_Task::handle_input (ACE_HANDLE)
 static ACE_THR_FUNC_RETURN
 worker (void *args)
 {
-  ACE_Reactor *reactor = reinterpret_cast<ACE_Reactor *> (args);
+  ACE_Reactor *reactor = static_cast<ACE_Reactor *> (args);
 
   // Make this thread the owner of the Reactor's event loop.
   reactor->owner (ACE_Thread::self ());
@@ -178,7 +178,8 @@ worker (void *args)
   ACE_Time_Value timeout (4);
 
   for (;;)
-    switch (reactor->handle_events (timeout))
+    {
+      switch (reactor->handle_events (timeout))
       {
       case -1:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -190,6 +191,7 @@ worker (void *args)
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Reactor shutdown\n")));
         return ACE_THR_FUNC_RETURN_NULL;
       }
+    }
 
   ACE_NOTREACHED (return ACE_THR_FUNC_RETURN_NULL);
 }
@@ -223,7 +225,7 @@ run_main (int, ACE_TCHAR *[])
   // Spawn two threads each running a different reactor.
 
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (worker),
+      (worker,
        ACE_Reactor::instance (),
        THR_BOUND | THR_DETACHED) == -1)
     {
@@ -234,7 +236,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   else if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (worker), (void *) std::addressof (reactor),
+      (worker, std::addressof (reactor),
        THR_BOUND | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

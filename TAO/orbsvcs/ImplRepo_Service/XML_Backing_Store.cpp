@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <memory>
 #include "XML_Backing_Store.h"
 #include "Server_Info.h"
 #include "Activator_Info.h"
@@ -12,6 +11,8 @@
 #include "ACEXML/parser/parser/Parser.h"
 #include "ACEXML/common/FileCharStream.h"
 #include "ACEXML/common/XML_Util.h"
+#include <cstdio>
+#include <memory>
 
 XML_Backing_Store::XML_Backing_Store(const Options& opts,
                                      CORBA::ORB_ptr orb,
@@ -51,36 +52,37 @@ XML_Backing_Store::persistent_update(const Activator_Info_Ptr& , bool )
 int
 XML_Backing_Store::persist ()
 {
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (this->filename_.c_str (), "w"), &ACE_OS::fclose);
-    if (!output_file)
-      {
-        ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %C\n"), this->filename_.c_str()));
-        return -1;
-      }
-    ACE_OS::fprintf (output_file.get (),"<?xml version=\"1.0\"?>\n");
-    ACE_OS::fprintf (output_file.get (),"<%s>\n", Locator_XMLHandler::ROOT_TAG);
+  std::unique_ptr<FILE, int (*) (FILE *)> fp (ACE_OS::fopen (this->filename_.c_str (), "w"), ACE_OS::fclose);
+  if (fp == nullptr)
+    {
+      ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %s\n"),
+        this->filename_.c_str()));
+      return -1;
+    }
+  ACE_OS::fprintf (fp.get (), "<?xml version=\"1.0\"?>\n");
+  ACE_OS::fprintf (fp.get (), "<%s>\n", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ROOT_TAG));
 
-    // Save servers
-    Locator_Repository::SIMap::ENTRY* sientry {};
-    Locator_Repository::SIMap::ITERATOR siit (this->servers ());
-    for (; siit.next (sientry); siit.advance() )
-      {
-        persist(output_file.get (), *sientry->int_id_, "\t");
-      }
+  for (SIMap::ENTRY const &entry : this->servers ())
+    {
+      persist (fp.get (), *entry.int_id_, "\t");
+    }
 
-    // Save Activators
-    Locator_Repository::AIMap::ENTRY* aientry {};
-    Locator_Repository::AIMap::ITERATOR aiit (this->activators ());
-    for (; aiit.next (aientry); aiit.advance ())
-      {
-        ACE_CString aname = aientry->ext_id_;
-        persist(output_file.get (), *aientry->int_id_, "\t");
-      }
+  for (AIMap::ENTRY const &entry : this->activators ())
+    {
+      persist (fp.get (), *entry.int_id_, "\t");
+    }
 
-    ACE_OS::fprintf (output_file.get (),"</%s>\n", Locator_XMLHandler::ROOT_TAG);
-  }
+  ACE_OS::fprintf (fp.get (), "</%s>\n", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ROOT_TAG));
+
+  int const write_error = std::ferror (fp.get ());
+  int const close_error = ACE_OS::fclose (fp.release ());
+  if (write_error != 0 || close_error != 0)
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Couldn't write to file %s\n"),
+                             this->filename_.c_str ()),
+                            -1);
+    }
 
   return 0;
 }
@@ -90,6 +92,15 @@ namespace {
   {
     return ACE_TEXT_ALWAYS_CHAR (ACEXML_escape_string (
       ACE_TEXT_CHAR_TO_TCHAR (str.c_str ())).c_str ());
+  }
+
+  void write_extra_attributes (FILE *fp, XML_Backing_Store::NameValues const &attributes)
+  {
+    for (XML_Backing_Store::NameValue const &attribute : attributes)
+      {
+        ACE_CString const value = ACEXML_escape_cstring (attribute.second);
+        ACE_OS::fprintf (fp, " %s=\"%s\"", attribute.first.c_str (), value.c_str ());
+      }
   }
 }
 
@@ -106,36 +117,31 @@ XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_p
     }
 
   ACE_CString activator = ACEXML_escape_cstring (info.activator);
-  ACE_CString cmdline = ACEXML_escape_cstring (info.cmdline);
+  ACE_CString command_line = ACEXML_escape_cstring (info.cmdline);
   ACE_CString wdir = ACEXML_escape_cstring (info.dir);
   ACE_CString partial_ior = ACEXML_escape_cstring (info.partial_ior);
   ACE_CString const ior = ACEXML_escape_cstring (info.ior);
   ACE_CString amodestr =
     ImR_Utils::activationModeToString (info.activation_mode_);
 
-  ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
-    Locator_XMLHandler::SERVER_INFO_TAG);
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::SERVER_TAG, server_id.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::POANAME_TAG, pname.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::ACTNAME_TAG, activator.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::CMDLINE_TAG, cmdline.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::DIR_TAG, wdir.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::MODE_TAG, amodestr.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%d\"", Locator_XMLHandler::LIMIT_TAG, info.start_limit_);
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::PARTIOR_TAG, partial_ior.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%s\"", Locator_XMLHandler::IOR_TAG, ior.c_str ());
-  ACE_OS::fprintf (fp, " %s=\"%d\"", Locator_XMLHandler::STARTED_TAG, !CORBA::is_nil(info.server.in()));
-  ACE_OS::fprintf (fp, " %s=\"%d\"", Locator_XMLHandler::JACORB_TAG, info.is_jacorb);
-  ACE_OS::fprintf (fp, " %s=\"%d\"", Locator_XMLHandler::PID_TAG, info.pid);
-  ACE_OS::fprintf (fp, " %s= \"%s\"", Locator_XMLHandler::KEYNAME_TAG, keyname.c_str ());
-  ACE_OS::fprintf (fp, " %s= \"%s\"", Locator_XMLHandler::ALTKEY_TAG, altkey.c_str ());
+  ACE_OS::fprintf (fp,"%s<%s", tag_prepend, ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::SERVER_INFO_TAG));
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::SERVER_TAG), server_id.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::POANAME_TAG), pname.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ACTNAME_TAG), activator.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::CMDLINE_TAG), command_line.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::DIR_TAG), wdir.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::MODE_TAG), amodestr.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%d\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::LIMIT_TAG), info.start_limit_);
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::PARTIOR_TAG), partial_ior.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::IOR_TAG), ior.c_str ());
+  ACE_OS::fprintf (fp, " %s=\"%d\"",
+                   ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::STARTED_TAG), !CORBA::is_nil(info.server.in()));
+  ACE_OS::fprintf (fp, " %s=\"%d\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::JACORB_TAG), info.is_jacorb);
+  ACE_OS::fprintf (fp, " %s=\"%d\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::PID_TAG), info.pid);
+  ACE_OS::fprintf (fp, " %s= \"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::KEYNAME_TAG), keyname.c_str ());
+  ACE_OS::fprintf (fp, " %s= \"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ALTKEY_TAG), altkey.c_str ());
 
-  NameValues::const_iterator name_value;
-  for (name_value = name_values.begin(); name_value != name_values.end(); ++name_value)
-    {
-      ACE_OS::fprintf (fp," %s=\"%s\"",
-                       name_value->first.c_str(), name_value->second.c_str());
-    }
+  write_extra_attributes (fp, name_values);
 
   CORBA::ULong elen = info.env_vars.length ();
   CORBA::ULong plen = info.peers.length ();
@@ -146,8 +152,9 @@ XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_p
       for (CORBA::ULong i {}; i < elen; ++i)
         {
           ACE_OS::fprintf (fp,"%s\t<%s", tag_prepend,
-            Locator_XMLHandler::ENVIRONMENT_TAG);
-          ACE_OS::fprintf (fp," name=\"%s\"", info.env_vars[i].name.in ());
+            ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ENVIRONMENT_TAG));
+          ACE_CString const name = ACEXML_escape_cstring (info.env_vars[i].name.in ());
+          ACE_OS::fprintf (fp, " name=\"%s\"", name.c_str ());
           ACE_CString val = ACEXML_escape_cstring(info.env_vars[i].value.in());
           ACE_OS::fprintf (fp," value=\"%s\"", val.c_str());
           ACE_OS::fprintf (fp,"/>\n");
@@ -155,13 +162,13 @@ XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_p
       for (CORBA::ULong i {}; i < plen; ++i)
         {
           ACE_OS::fprintf (fp,"%s\t<%s", tag_prepend,
-            Locator_XMLHandler::PEER_TAG);
+            ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::PEER_TAG));
           ACE_CString name = ACEXML_escape_cstring(info.peers[i].in());
           ACE_OS::fprintf (fp," name=\"%s\"", name.c_str());
           ACE_OS::fprintf (fp,"/>\n");
         }
 
-      ACE_OS::fprintf (fp,"%s</%s>\n", tag_prepend, Locator_XMLHandler::SERVER_INFO_TAG);
+      ACE_OS::fprintf (fp,"%s</%s>\n", tag_prepend, ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::SERVER_INFO_TAG));
     }
   else
     {
@@ -175,18 +182,14 @@ XML_Backing_Store::persist (FILE* fp,
                             char const *tag_prepend,
                             const NameValues& name_values)
 {
-  ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
-    Locator_XMLHandler::ACTIVATOR_INFO_TAG);
-  ACE_OS::fprintf( fp," name=\"%s\"", info.name.c_str ());
+  ACE_OS::fprintf (fp,"%s<%s", tag_prepend, ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ACTIVATOR_INFO_TAG));
+  ACE_CString const name = ACEXML_escape_cstring (info.name);
+  ACE_OS::fprintf (fp, " name=\"%s\"", name.c_str ());
   ACE_OS::fprintf (fp," token=\"%d\"", info.token);
-  ACE_OS::fprintf (fp," ior=\"%s\"", info.ior.c_str ());
+  ACE_CString const ior = ACEXML_escape_cstring (info.ior);
+  ACE_OS::fprintf (fp, " ior=\"%s\"", ior.c_str ());
 
-  NameValues::const_iterator name_value;
-  for (name_value = name_values.begin(); name_value != name_values.end(); ++name_value)
-    {
-      ACE_OS::fprintf (fp," %s=\"%s\"",
-                       name_value->first.c_str(), name_value->second.c_str());
-    }
+  write_extra_attributes (fp, name_values);
 
   ACE_OS::fprintf (fp,"/>\n");
 }
@@ -214,19 +217,14 @@ XML_Backing_Store::load_file (ACE_TString const& filename,
                               unsigned int debug,
                               FILE* open_file)
 {
-  // xml input source will take ownership
-  ACEXML_FileCharStream* fstm;
-  ACE_NEW_RETURN (fstm,
-                  ACEXML_FileCharStream,
-                  -1);
+  ACEXML_FileCharStream* fstm_raw {};
+  ACE_NEW_RETURN (fstm_raw, ACEXML_FileCharStream, -1);
+  std::unique_ptr<ACEXML_FileCharStream> fstm (fstm_raw);
 
-  int err;
   // use the open_file stream if it is provided
-  if (open_file != 0)
-    err = fstm->use_stream(open_file,
-                           filename.c_str());
-  else
-    err = fstm->open (filename.c_str());
+  int const err = open_file != nullptr
+    ? fstm->use_stream (open_file, filename.c_str ())
+    : fstm->open (filename.c_str ());
 
   if (debug > 9)
     {
@@ -237,14 +235,12 @@ XML_Backing_Store::load_file (ACE_TString const& filename,
 
   if (err != 0)
     {
-      delete fstm;
       return err;
     }
 
   ACEXML_Parser parser;
 
-  // InputSource takes ownership
-  ACEXML_InputSource input (fstm);
+  ACEXML_InputSource input (fstm.release ());
 
   parser.setContentHandler (&xml_handler);
   parser.setDTDHandler (&xml_handler);

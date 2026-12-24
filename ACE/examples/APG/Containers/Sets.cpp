@@ -2,6 +2,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Containers.h"
 #include "DataElement.h"
+#include <memory>
 
 class SetExample
 {
@@ -21,11 +22,13 @@ int SetExample::run ()
 {
   ACE_TRACE ("SetExample::run");
 
-  ACE_ASSERT (!this->runBoundedSet ());
+  int const bounded_set_result = this->runBoundedSet ();
+  ACE_TEST_ASSERT (bounded_set_result == 0);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n# of live objects %d\n"),
               DataElement::numOfActiveObjects ()));
 
-  ACE_ASSERT (!this->runUnboundedSet ());
+  int const unbounded_set_result = this->runUnboundedSet ();
+  ACE_TEST_ASSERT (unbounded_set_result == 0);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n# of live objects %d\n"),
               DataElement::numOfActiveObjects ()));
 
@@ -91,6 +94,7 @@ int SetExample::runUnboundedSet ()
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);
+      // The ACE set stores raw pointers; this example owns each element.
       uset.insert (elem);
     }
   DataElement deBegin (0), deEnd (99);
@@ -102,11 +106,10 @@ int SetExample::runUnboundedSet ()
   // Iterate and destroy the elements in the set.
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Deleting the elements\n")));
   ACE_Unbounded_Set_Iterator<DataElement*> iter (uset);
-  for (iter = uset.begin (); iter != uset.end (); iter++)
+  for (; iter != uset.end (); ++iter)
     {
-      DataElement* elem = (*iter);
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), elem->getData ()));
-      delete elem;
+      std::unique_ptr<DataElement> element_owner {*iter};
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), element_owner->getData ()));
     }
 
   return 0;

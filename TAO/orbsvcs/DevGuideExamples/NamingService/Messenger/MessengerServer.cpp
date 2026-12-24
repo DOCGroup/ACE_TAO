@@ -15,8 +15,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate POA Manager
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
-    mgr->activate();
+    PortableServer::POAManager_var const manager = poa->the_POAManager ();
+    manager->activate ();
 
     // Find the Naming Service
     CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
@@ -31,12 +31,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNaming::Name name;
     name.length (1);
     name[0].id = CORBA::string_dup ("example");
-    try {
-      CORBA::Object_var dummy = root->resolve( name );
-    }
-    catch(CosNaming::NamingContext::NotFound const&) {
-      CosNaming::NamingContext_var dummy = root->bind_new_context( name );
-    }
+    try
+      {
+        CORBA::Object_var const existing_context = root->resolve (name);
+      }
+    catch (CosNaming::NamingContext::NotFound const &)
+      {
+        CosNaming::NamingContext_var const new_context = root->bind_new_context (name);
+      }
 
     // Bind the Messenger object
     name.length (2);
@@ -54,10 +56,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run ();
     orb->destroy ();
   }
-  catch(const CORBA::Exception& ex) {
-    std::cerr << "Caught a CORBA exception: " << ex << std::endl;
-    return 1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Caught a CORBA exception: " << ex << std::endl;
+      return 1;
+    }
 
   return 0;
 }

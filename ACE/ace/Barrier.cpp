@@ -62,8 +62,7 @@ ACE_Barrier::dump () const
 ACE_Barrier::ACE_Barrier (unsigned int count,
                           ACE_TCHAR const *name,
                           void *arg)
-  : lock_ (name, (ACE_mutexattr_t *) arg),
-    current_generation_ (0),
+  : lock_ (name, static_cast<ACE_mutexattr_t *> (arg)),
     count_ (count),
     sub_barrier_1_ (count, lock_, name, arg),
     sub_barrier_2_ (count, lock_, name, arg)
@@ -77,7 +76,7 @@ int
 ACE_Barrier::wait ()
 {
   ACE_TRACE ("ACE_Barrier::wait");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
   ACE_Sub_Barrier *sbp = this->sub_barrier_[this->current_generation_];
 
@@ -88,7 +87,7 @@ ACE_Barrier::wait ()
       return -1;
     }
 
-  int retval = 0;
+  int retval {};
 
   if (sbp->running_threads_ == 1)
     {
@@ -127,7 +126,7 @@ int
 ACE_Barrier::shutdown ()
 {
   ACE_TRACE ("ACE_Barrier::shutdown");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
   ACE_Sub_Barrier *sbp = this->sub_barrier_[this->current_generation_];
 

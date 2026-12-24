@@ -21,7 +21,7 @@ static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
   intptr_t const iterations = reinterpret_cast<intptr_t> (arg);
-  for (intptr_t i = 0; i < iterations; ++i)
+  for (intptr_t i {}; i < iterations; ++i)
     {
       if ((i % 1000) == 0)
         {
@@ -63,9 +63,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager *thr_mgr = ACE_Thread_Manager::instance ();
 
   int const grp_id = thr_mgr->spawn_n (n_threads,
-                                       worker,
-                                       reinterpret_cast<void *> (n_iterations),
-                                       THR_NEW_LWP | THR_DETACHED);
+                                 worker,
+                                 reinterpret_cast<void *> (n_iterations),
+                                 THR_NEW_LWP | THR_DETACHED);
 
   // Wait for 1 second and then suspend every thread in the group.
   ACE_OS::sleep (1);

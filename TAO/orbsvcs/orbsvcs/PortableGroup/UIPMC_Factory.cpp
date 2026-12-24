@@ -8,21 +8,19 @@
 #include "ace/UUID.h"
 #include "ace/Arg_Shifter.h"
 
+#include <string>
+
 static constexpr char the_prefix[] = "uipmc";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIPMC_Protocol_Factory::TAO_UIPMC_Protocol_Factory ()
-  :  TAO_Protocol_Factory (IOP::TAG_UIPMC),
-     // major_ (TAO_DEF_GIOP_MAJOR),
-     // minor_ (TAO_DEF_GIOP_MINOR),
-     listen_on_all_ (false),
-     listener_interfaces_ ()
+  : TAO_Protocol_Factory (IOP::TAG_UIPMC)
 {
 }
 
 int
-TAO_UIPMC_Protocol_Factory::match_prefix (const ACE_CString &prefix)
+TAO_UIPMC_Protocol_Factory::match_prefix (std::string const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix) == 0);
@@ -60,23 +58,29 @@ TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *current_arg = nullptr;
-
       // This option lets you override the default
-      if (0 != (current_arg = arg_shifter.get_the_parameter
-                (ACE_TEXT("-ORBListenOnAll"))))
+      ACE_TCHAR const *current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBListenOnAll"));
+      if (current_arg != nullptr)
         {
-          this->listen_on_all_ = !!ACE_OS::atoi (current_arg);
+          this->listen_on_all_ = ACE_OS::atoi (current_arg) != 0;
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter
-                (ACE_TEXT("-ORBListenerInterfaces"))) ||
-               0 != (current_arg = arg_shifter.get_the_parameter
-                (ACE_TEXT("-ORBListenerInterface"))) ||
-               0 != (current_arg = arg_shifter.get_the_parameter
-                (ACE_TEXT("-ORBListenInterfaces"))) ||
-               0 != (current_arg = arg_shifter.get_the_parameter
-                (ACE_TEXT("-ORBListenInterface"))) )
+
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBListenerInterfaces"));
+      if (current_arg == nullptr)
+        {
+          current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBListenerInterface"));
+        }
+      if (current_arg == nullptr)
+        {
+          current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBListenInterfaces"));
+        }
+      if (current_arg == nullptr)
+        {
+          current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBListenInterface"));
+        }
+      if (current_arg != nullptr)
         {
           if (0 == ACE_OS::strcasecmp (current_arg, ACE_TEXT ("CopyPreferredInterfaces")) ||
               0 == ACE_OS::strcasecmp (current_arg, ACE_TEXT ("CopyPreferredInterface")))
@@ -91,8 +95,8 @@ TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
             }
           else
             {
-              const char *const always_char = ACE_TEXT_ALWAYS_CHAR (current_arg);
-              if (TAO_ORB_Parameters::check_preferred_interfaces_string (always_char))
+              std::string const always_char (ACE_TEXT_ALWAYS_CHAR (current_arg));
+              if (TAO_ORB_Parameters::check_preferred_interfaces_string (always_char.c_str ()))
                 {
                   // Append any valid string to those already specified
                   // (by other -ORBListenerInterfaces options that have been
@@ -101,14 +105,14 @@ TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
                   {
                     this->listener_interfaces_+= ',';
                   }
-                  this->listener_interfaces_+= always_char;
+                  this->listener_interfaces_+= always_char.c_str ();
                 }
               else
                 {
                   ORBSVCS_DEBUG ((LM_DEBUG,
-                                  ACE_TEXT ("TAO_UIPMC_Protocol_Factory::init - ")
-                                  ACE_TEXT ("ignoring invalid -ORBListenerInterfaces %C\n"),
-                                  always_char));
+                                ACE_TEXT ("TAO_UIPMC_Protocol_Factory::init - ")
+                                ACE_TEXT ("ignoring invalid -ORBListenerInterfaces %C\n"),
+                                always_char.c_str ()));
                 }
             }
 

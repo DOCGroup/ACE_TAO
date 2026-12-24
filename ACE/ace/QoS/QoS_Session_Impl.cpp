@@ -5,6 +5,9 @@
 #include "QoS_Session_Impl.h"
 #include "ace/Log_Category.h"
 
+#include <cerrno>
+#include <new>
+
 #if !defined (__ACE_INLINE__)
 #include "QoS_Session_Impl.inl"
 #endif /* __ACE_INLINE__ */
@@ -20,7 +23,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-int ACE_RAPI_Session::rsvp_error = 0;
+int ACE_RAPI_Session::rsvp_error {};
 
 // Call back function used by RAPI to report RSVP events. This
 // function translates the RAPI QoS parameters into the more generic
@@ -43,15 +46,16 @@ rsvp_callback (rapi_sid_t /* sid */,
 {
   if (args == nullptr)
     {
-      ACELIB_DEBUG ((LM_DEBUG,
-                  "Argument in the call back function is null\n\n"));
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            "Argument in the call back function is null\n"),
+                           -1);
     }
 
   ACE_QoS_Session *qos_session = static_cast<ACE_QoS_Session *> (args);
 
   qos_flowspecx_t *csxp {};
 
-  if (!flow_spec_list)
+  if (flow_spec_list == nullptr)
     {
       ACELIB_DEBUG ((LM_DEBUG,
                   "(%N|%l) Null flow_spec_list\n"));
@@ -60,12 +64,6 @@ rsvp_callback (rapi_sid_t /* sid */,
     {
       // Extended Legacy format.
       csxp = &flow_spec_list->specbody_qosx;
-      if(!csxp)
-        {
-          ACELIB_ERROR_RETURN ((LM_ERROR,
-                            "(%N|%l) Null csxp\n"),
-                            -1);
-        }
     }
 
   ACE_QoS ace_qos = qos_session->qos ();
@@ -83,9 +81,12 @@ rsvp_callback (rapi_sid_t /* sid */,
 
         if (flow_spec_no != 0)
           {
-            ACE_NEW_RETURN (receiving_fs,
-                            ACE_Flow_Spec,
-                            -1);
+            if (csxp == nullptr)
+              {
+                ACELIB_ERROR_RETURN ((LM_ERROR,
+                                      "(%N|%l) Missing flow specification\n"),
+                                     -1);
+              }
 
             ACE_NEW_RETURN (receiving_fs,
                             ACE_Flow_Spec ((u_long)csxp->xspec_r,
@@ -136,6 +137,13 @@ rsvp_callback (rapi_sid_t /* sid */,
 
         if (flow_spec_no != 0)
           {
+            if (csxp == nullptr)
+              {
+                ACELIB_ERROR_RETURN ((LM_ERROR,
+                                      "(%N|%l) Missing flow specification\n"),
+                                     -1);
+              }
+
             ACE_NEW_RETURN (sending_flow,
                             ACE_Flow_Spec,
                             -1);
@@ -184,7 +192,7 @@ rsvp_callback (rapi_sid_t /* sid */,
                     "Code=%d  Val=%d  Node= %s\n",
                     errcode,
                     errvalue,
-                    ACE_OS::inet_ntoa((reinterpret_cast<sockaddr_in *> (errnode))->sin_addr)));
+                    ACE_OS::inet_ntoa (reinterpret_cast<sockaddr_in *> (errnode)->sin_addr)));
         qos_session->rsvp_event_type (ACE_QoS_Session::RSVP_PATH_ERROR);
       }
       break;
@@ -196,7 +204,7 @@ rsvp_callback (rapi_sid_t /* sid */,
                     "Code=%d  Val=%d  Node= %s\n",
                     errcode,
                     errvalue,
-                    ACE_OS::inet_ntoa((reinterpret_cast<sockaddr_in *> (errnode))->sin_addr)));
+                    ACE_OS::inet_ntoa (reinterpret_cast<sockaddr_in *> (errnode)->sin_addr)));
         qos_session->rsvp_event_type (ACE_QoS_Session::RSVP_RESV_ERROR);
       }
       break;
@@ -226,14 +234,17 @@ ACE_RAPI_Session::ACE_RAPI_Session ()
 {
   ACE_TRACE ("ACE_RAPI_Session::ACE_RAPI_Session");
   //this->source_port (DEFAULT_SOURCE_SENDER_PORT);
-  ACE_NEW (this->src_addr_,
-           ACE_INET_Addr ("0"));
+  this->src_addr_.reset (new (std::nothrow) ACE_INET_Addr ("0"));
+  if (this->src_addr_ == nullptr)
+    {
+      errno = ENOMEM;
+      return;
+    }
 }
 
 /// Open a RAPI QoS session [dest IP, dest port, Protocol ID].
 int
-ACE_RAPI_Session::open (ACE_INET_Addr dest_addr,
-                        ACE_Protocol_ID protocol_id)
+ACE_RAPI_Session::open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id)
 {
   char buf [BUFSIZ];
   dest_addr.addr_to_string (buf,
@@ -249,15 +260,18 @@ ACE_RAPI_Session::open (ACE_INET_Addr dest_addr,
   // the callback function. The callback function uses this argument to
   // update the QoS of this session based on the RSVP event it receives.
 
-  if ((this->session_id_ = rapi_session((struct sockaddr *) dest_addr.get_addr (),
-                                        protocol_id,
-                                        0,
-                                        rsvp_callback,
-                                        this,
-                                        &rsvp_error)) == NULL_SID)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       "rapi_session () call fails. Error\n"),
-                      -1);
+  this->session_id_ = rapi_session (static_cast<sockaddr *> (dest_addr.get_addr ()),
+                                    protocol_id,
+                                    0,
+                                    rsvp_callback,
+                                    this,
+                                    &rsvp_error);
+  if (this->session_id_ == NULL_SID)
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                            "rapi_session () call fails. Error\n"),
+                           -1);
+    }
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,
@@ -293,7 +307,7 @@ ACE_RAPI_Session::close ()
 
 /// Returns the most recent QoS event.
 ACE_QoS_Session::RSVP_Event_Type
-ACE_RAPI_Session::rsvp_event_type ()
+ACE_RAPI_Session::rsvp_event_type () const
 {
   return this->rsvp_event_type_;
 }
@@ -465,8 +479,8 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
                        0) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             "(%N|%l)rapi_reserve () error:\n\tRESV Generation can't be started\n"),
-                            -1);
+                                "(%N|%l)rapi_reserve () error:\n\tRESV Generation can't be started\n"),
+                               -1);
         }
       else
         {
@@ -538,8 +552,8 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
                    flow_spec) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "rapi_reserve () error:\n\tRESV Generation can't be started\n"),
-                        -1);
+                            "rapi_reserve () error:\n\tRESV Generation can't be started\n"),
+                           -1);
     }
   else
     {
@@ -648,7 +662,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // This is a GQoS session ID generator.
-int ACE_GQoS_Session::GQoS_session_id = 0;
+int ACE_GQoS_Session::GQoS_session_id {};
 
 ACE_GQoS_Session::ACE_GQoS_Session ()
 {
@@ -657,8 +671,7 @@ ACE_GQoS_Session::ACE_GQoS_Session ()
 
 /// Open a GQoS session [dest IP, dest port, Protocol ID].
 int
-ACE_GQoS_Session::open (ACE_INET_Addr dest_addr,
-                        ACE_Protocol_ID protocol_id)
+ACE_GQoS_Session::open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id)
 {
   this->dest_addr_ = dest_addr;
   this->protocol_id_ = protocol_id;
@@ -727,7 +740,7 @@ ACE_GQoS_Session::update_qos ()
 
 /// Returns the most recent QoS event.
 ACE_QoS_Session::RSVP_Event_Type
-ACE_GQoS_Session::rsvp_event_type ()
+ACE_GQoS_Session::rsvp_event_type () const
 {
   return this->rsvp_event_type_;
 }

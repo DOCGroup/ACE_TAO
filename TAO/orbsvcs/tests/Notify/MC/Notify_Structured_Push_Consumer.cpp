@@ -4,18 +4,17 @@
 #include "orbsvcs/Notify/Notify_Extensions.h"
 #include "common.h"
 
+#include <cstdio>
+
 // Subroutine Section
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-                                            char const* name,
-                                            unsigned int expected,
-                                            Notify_Test_Client& client)
- : name_ (name),
-   expected_ (expected),
-   count_ (0),
-   delay_count_ (0),
-   delay_period_ (5),
-   client_ (client)
+  char const* name,
+  unsigned int expected,
+  Notify_Test_Client& client)
+  : name_ (name),
+    expected_ (expected),
+    client_ (client)
 {
   this->client_.consumer_start (this);
 }
@@ -33,14 +32,16 @@ Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_
 #ifdef TEST_QOS_MAX_EVENTS_PER_CONSUMER
   CosNotification::QoSProperties properties (8);
   properties.length (2);
-  CORBA::ULong idx = 0;
+  CORBA::ULong idx {};
   properties[idx].name = CORBA::string_dup (CosNotification::DiscardPolicy);
   properties[idx].value <<= this->CosNotification::FifoOrder;
-  idx += 1;
+  ++idx;
   properties[idx].name = CORBA::string_dup (CosNotification::MaxEventsPerConsumer);
   properties[idx].value <<= 500;
-  idx += 1;
-  ACE_OS::printf("Setting %d::%d QoS properties in Admin.\n", (int)idx, (int)properties.length());
+  ++idx;
+  std::printf ("Setting %u::%u QoS properties in Admin.\n",
+               static_cast<unsigned int> (idx),
+               static_cast<unsigned int> (properties.length ()));
   consumer_admin->set_qos (properties);
 #endif // TEST_QOS_MAX_EVENTS_PER_CONSUMER
 
@@ -78,7 +79,7 @@ void
 Notify_Structured_Push_Consumer::push_structured_event (CosNotification::StructuredEvent const &)
 {
   ACE_DEBUG ((LM_DEBUG, "-"));
-  static ACE_Time_Value const sl (0, 2000);
+  static ACE_Time_Value const sleep_time (0, 2000);
 
   ++this->count_;
 
@@ -95,9 +96,9 @@ Notify_Structured_Push_Consumer::push_structured_event (CosNotification::Structu
     }
 
   if (this->count_ >= this->expected_)
-  {
-    ACE_DEBUG ((LM_DEBUG, "\nConsumer received %u events.\n", count_));
-    this->client_.consumer_done (this);
-  }
-  ACE_OS::sleep (sl);
+    {
+      ACE_DEBUG ((LM_DEBUG, "\nConsumer received %u events.\n", count_));
+      this->client_.consumer_done (this);
+    }
+  ACE_OS::sleep (sleep_time);
 }

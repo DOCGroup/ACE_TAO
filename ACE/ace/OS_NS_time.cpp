@@ -167,9 +167,7 @@ ACE_OS::localtime_r (const time_t *t, struct tm *res)
 #elif defined (ACE_LACKS_LOCALTIME_R)
   ACE_OS_GUARD
 
-  ACE_UNUSED_ARG (res);
-  struct tm * res_ptr {};
-  ACE_OSCALL (::localtime (t), struct tm *, res_ptr);
+  struct tm const *const res_ptr = ::localtime (t);
   if (res_ptr == nullptr)
     {
       return nullptr;
@@ -199,12 +197,14 @@ ACE_OS::mktime (struct tm *t)
 char *
 ACE_OS::strptime_emulation (char const *buf, char const *format, struct tm *tm)
 {
-  int bi = 0;
-  int fi = 0;
+  int bi {};
+  int fi {};
   bool percent = false;
 
-  if (!buf || !format)
-    return 0;
+  if (buf == nullptr || format == nullptr)
+    {
+      return nullptr;
+    }
 
   while (format[fi] != '\0')
     {

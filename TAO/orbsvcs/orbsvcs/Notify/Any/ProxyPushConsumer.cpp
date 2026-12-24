@@ -6,11 +6,11 @@
 #include "orbsvcs/Notify/Any/AnyEvent.h"
 #include "orbsvcs/Notify/Any/PushSupplier.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_ProxyPushConsumer::TAO_Notify_ProxyPushConsumer () = default;
-
-TAO_Notify_ProxyPushConsumer::~TAO_Notify_ProxyPushConsumer () = default;
 
 void
 TAO_Notify_ProxyPushConsumer::release ()
@@ -35,7 +35,7 @@ TAO_Notify_ProxyPushConsumer::push (CORBA::Any const &any)
     throw CORBA::IMP_LIMIT ();
   }
 
-  if (this->is_connected () == 0)
+  if (!this->is_connected ())
     {
       throw CosEventComm::Disconnected ();
     }
@@ -53,9 +53,10 @@ TAO_Notify_ProxyPushConsumer::connect_any_push_supplier (CosEventComm::PushSuppl
                     TAO_Notify_PushSupplier (this),
                     CORBA::NO_MEMORY ());
 
-  supplier->init (push_supplier);
+  std::unique_ptr<TAO_Notify_PushSupplier> supplier_guard (supplier);
+  supplier_guard->init (push_supplier);
 
-  this->connect (supplier);
+  this->connect (supplier_guard.release ());
   this->self_change ();
 }
 

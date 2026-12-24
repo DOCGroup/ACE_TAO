@@ -11,18 +11,6 @@
 #include "ace/Log_Msg.h"
 
 template <class T>
-Test_Wrapper<T>::Test_Wrapper (T* t)
-  : test_object_ (t)
-{
-}
-
-template <class T>
-Test_Wrapper<T>::~Test_Wrapper ()
-{
-  delete this->test_object_;
-}
-
-template <class T>
 int
 Test_Wrapper<T>::run_test ()
 {

@@ -14,6 +14,7 @@
 
 #include "ACEXML/common/Attributes_Def_Builder.h"
 #include "ace/Hash_Map_Manager.h"
+#include "ace/Null_Mutex.h"
 #include "ace/Unbounded_Queue.h"
 
 using ACEXML_STRING_QUEUE = ACE_Unbounded_Queue<ACEXML_String>;
@@ -28,7 +29,7 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Attribute_Builder
   : public ACEXML_Attribute_Def_Builder
 {
 public:
-  ACEXML_Debug_Attribute_Builder ();
+  ACEXML_Debug_Attribute_Builder () = default;
 
   ACEXML_Debug_Attribute_Builder (ACEXML_Debug_Attribute_Builder const &rhs);
   ~ACEXML_Debug_Attribute_Builder () override;
@@ -42,17 +43,17 @@ public:
   /**
    * Set the attribute type.
    */
-  int setAttType (const ATT_TYPE type) override;
+  int setAttType (ATT_TYPE type) override;
 
   /**
    * Insert an element for NOTATION or ENUMERATION type attribute.
    */
-  int insertList (ACEXML_Char const *Name) override;
+  int insertList (ACEXML_Char const *name) override;
 
   /**
    * Set default attribute declaration.
    */
-  int setDefault (const DEFAULT_DECL def, ACEXML_Char const *value) override;
+  int setDefault (DEFAULT_DECL decl, ACEXML_Char const *value) override;
 
   /**
    * Check validity of the current attribute definition being built.
@@ -70,10 +71,10 @@ private:
   ACEXML_String name_;
 
   /// Type of attribute.
-  ATT_TYPE type_;
+  ATT_TYPE type_ {ERROR_TYPE};
 
   /// Default value type.
-  DEFAULT_DECL default_decl_;
+  DEFAULT_DECL default_decl_ {INVALID};
 
   /// Default attribute value.
   ACEXML_String default_value_;
@@ -111,7 +112,7 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Attributes_Builder
   : public ACEXML_Attributes_Def_Builder
 {
 public:
-  ACEXML_Debug_Attributes_Builder ();
+  ACEXML_Debug_Attributes_Builder () = default;
   ~ACEXML_Debug_Attributes_Builder () override;
   ACEXML_Debug_Attributes_Builder (ACEXML_Debug_Attributes_Builder const &) = delete;
   ACEXML_Debug_Attributes_Builder (ACEXML_Debug_Attributes_Builder &&) = delete;
@@ -123,10 +124,7 @@ public:
    *
    * @retval 0 if valid, -1 otherwise.
    */
-  virtual int setElement (ACEXML_Char const *namespaceURI,
-                          ACEXML_Char const *localName,
-                          ACEXML_Char const *qName ACEXML_ENV_ARG_DECL)
-    ;
+  int setElement (ACEXML_Char const *namespaceURI, ACEXML_Char const *localName, ACEXML_Char const *qName) override;
 
   /**
    * Acquire an Attribute_Builder.
@@ -136,8 +134,7 @@ public:
   /**
    * Add a definition for one attribute.
    */
-  virtual int insertAttribute (ACEXML_Attribute_Def_Builder *def ACEXML_ENV_ARG_DECL);
-
+  int insertAttribute (ACEXML_Attribute_Def_Builder *def) override;
 
   /**
    * Dump the content of the attribute definition.

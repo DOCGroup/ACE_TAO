@@ -28,8 +28,6 @@ protected:
 /// Base class for timing tests.
 class ACE_Svc_Export Benchmark_Performance : public Benchmark_Performance_Test_Base
 {
-  // = TITLE
-  //   Base class for all the timing tests.
 public:
   /// @name Hooks inherited from ACE_Service_Object
   /// @{
@@ -48,7 +46,6 @@ public:
 protected:
   /// Tracks whether the test has finished.
   static sig_atomic_t done_;
-  // Keeps track if we are finished or not.
 };
 #endif /* ACE_HAS_THREADS */
 #endif /* ACE_BENCHMARK_PERFORMANCE_H */

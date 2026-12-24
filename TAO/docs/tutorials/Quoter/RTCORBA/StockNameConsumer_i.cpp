@@ -9,17 +9,13 @@ Stock_StockNameConsumer_i::Stock_StockNameConsumer_i (Stock_StockBroker_i &conte
 {
 }
 
-// Implementation skeleton destructor
-Stock_StockNameConsumer_i::~Stock_StockNameConsumer_i () = default;
-
 void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockname)
 {
   for (CORBA::ULong i = 0;
        i < the_stockname->names ().length ();
        ++i)
     {
-      if (ACE_OS::strcmp (this->stock_name_.in (),
-                          the_stockname->names ()[i]) == 0)
+      if (this->stock_name_ == the_stockname->names ()[i].in ())
         {
           // Get the quoter for the connection from the <context_>.
           ACE_DEBUG ((LM_DEBUG,
@@ -56,13 +52,13 @@ void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockna
 ::Stock::Cookie *
 Stock_StockNameConsumer_i::cookie_ ()
 {
-  return this->cookie__.in ();
+  return this->cookie_value_.in ();
 }
 
 void
 Stock_StockNameConsumer_i::cookie_ (::Stock::Cookie *cookie)
 {
-  this->cookie__ = cookie;
+  this->cookie_value_ = cookie;
   cookie->_add_ref ();
 }
 

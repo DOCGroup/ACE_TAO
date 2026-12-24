@@ -49,7 +49,7 @@ TAO::Any_Basic_Impl_T<T>::extract (CORBA::Any const & any,
     {
       CORBA::TypeCode_ptr any_tc = any._tao_get_typecode ();
       CORBA::Boolean const _tao_equiv = any_tc->equivalent (tc);
-      if (_tao_equiv == false)
+      if (!_tao_equiv)
         {
           return false;
         }
@@ -130,7 +130,7 @@ TAO::Any_Basic_Impl_T<T>::create_empty (CORBA::TypeCode_ptr tc)
   TAO::Any_Basic_Impl_T<T> * retval {};
   ACE_NEW_RETURN (retval,
                   TAO::Any_Basic_Impl_T<T> (tc,
-                                            static_cast<T> (0)),
+                                            T{}),
                   nullptr);
   return retval;
 }

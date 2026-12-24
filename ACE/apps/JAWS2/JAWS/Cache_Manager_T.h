@@ -23,7 +23,7 @@ public:
   using Cache_Hash = JAWS_Cache_Hash<KEY, HASH_FUNC, EQ_FUNC>;
   using Cache_Heap = JAWS_Cache_List<KEY, FACTORY, HASH_FUNC, EQ_FUNC>;
 
-  JAWS_Cache_Manager (ACE_Allocator *alloc = nullptr,
+  explicit JAWS_Cache_Manager (ACE_Allocator *alloc = nullptr,
                      JAWS_Cache_Object_Factory *cof = nullptr,
 
                      size_t hashsize = 8192,   // number of hash buckets
@@ -42,9 +42,8 @@ public:
                                                // priority item is allowed to
                                                // remain in the cache
 
-                     int counted = 0           // flag for whether to use
-                                               // counts
-                     );
+                     // flag for whether to use counts
+                     int counted = 0);
 
   int open (ACE_Allocator *alloc = nullptr,
             JAWS_Cache_Object_Factory *cof = nullptr,
@@ -65,9 +64,8 @@ public:
                                       // priority item is allowed to
                                       // remain in the cache
 
-            int counted = 0           // flag for whether to use
-                                      // counts
-            );
+            // flag for whether to use counts
+            int counted = 0);
 
   ~JAWS_Cache_Manager ();
 

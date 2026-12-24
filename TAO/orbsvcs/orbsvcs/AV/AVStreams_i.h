@@ -15,7 +15,6 @@
 #include "orbsvcs/AVStreamsS.h"
 #include "orbsvcs/Property/CosPropertyService_i.h"
 #include "orbsvcs/CosNamingC.h"
-#include "orbsvcs/AV/AV_Core.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
 #include "orbsvcs/Null_MediaCtrlS.h"
 #include "orbsvcs/AV/FlowSpec_Entry.h"
@@ -31,6 +30,8 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/Svc_Handler.h"
 #include "ace/SOCK_Acceptor.h"
+
+#include <memory>
 
 #define FLOWSPEC_MAX 5
 // for the Hash_Map helper classes.
@@ -156,9 +157,9 @@ class TAO_AV_Export MMDevice_Map_Hash_Key
 public:
   MMDevice_Map_Hash_Key ();
 
-  MMDevice_Map_Hash_Key (AVStreams::MMDevice_ptr mmdevice);
+  explicit MMDevice_Map_Hash_Key (AVStreams::MMDevice_ptr mmdevice);
+  MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const &);
 
-  MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const&);
   ~MMDevice_Map_Hash_Key ();
 
   /// operator== needed by  ACE_Hash_Map_Manager.
@@ -171,7 +172,7 @@ public:
   /// hash function for this mmdevice.
   u_long hash () const;
 
-  static const int hash_maximum_;
+  static constexpr int hash_maximum_ = 10000;
 protected:
   AVStreams::MMDevice_ptr mmdevice_;
 };
@@ -264,7 +265,7 @@ protected:
 
   MMDevice_Map mmdevice_a_map_;
   MMDevice_Map mmdevice_b_map_;
-  TAO_MCastConfigIf *mcastconfigif_;
+  std::unique_ptr<TAO_MCastConfigIf> mcastconfigif_;
   AVStreams::MCastConfigIf_var mcastconfigif_ptr_;
   AVStreams::StreamCtrl_var streamctrl_;
   CORBA::ULong source_id_;
@@ -335,8 +336,7 @@ public:
   TAO_AV_QoS &operator= (TAO_AV_QoS const &) = delete;
   TAO_AV_QoS &operator= (TAO_AV_QoS &&) = delete;
 
-  /// constructor taking a stream qos parameter.
-  TAO_AV_QoS (AVStreams::streamQoS &stream_qos);
+  explicit TAO_AV_QoS (AVStreams::streamQoS &stream_qos);
 
   /// sets the maps with the QoS parameter.
   int set (AVStreams::streamQoS &stream_qos);
@@ -426,13 +426,13 @@ public:
   TAO_AV_QoS &qos ();
 
   void protocol_object_set ();
-  int is_protocol_object_set ();
+  bool is_protocol_object_set () const;
 
 protected:
   TAO_AV_QoS qos_;
   Flow_Handler_Map flow_handler_map_;
   Flow_Handler_Map control_flow_handler_map_;
-  int protocol_object_set_;
+  bool protocol_object_set_ {};
 };
 
 // Forward declarations.
@@ -698,7 +698,7 @@ class TAO_AV_Export TAO_MMDevice
 {
 public:
   enum MMDevice_Type {MMDEVICE_A = 0,MMDEVICE_B = 1};
-  TAO_MMDevice (TAO_AV_Endpoint_Strategy *endpoint_strategy_);
+  explicit TAO_MMDevice (TAO_AV_Endpoint_Strategy *endpoint_strategy_);
   TAO_MMDevice (TAO_MMDevice const &) = delete;
   TAO_MMDevice (TAO_MMDevice &&) = delete;
   TAO_MMDevice &operator= (TAO_MMDevice const &) = delete;
@@ -781,7 +781,7 @@ protected:
   /// sequence of supported flow names.
   AVStreams::flowSpec flows_;
 
-  TAO_StreamCtrl *stream_ctrl_;
+  std::unique_ptr<TAO_StreamCtrl> stream_ctrl_;
 };
 
 class TAO_FlowConsumer;
@@ -850,9 +850,9 @@ public:
   void set_protocol (char const *protocol);
 protected:
   using FlowProducer_Set = ACE_Unbounded_Set<AVStreams::FlowProducer_ptr>;
-  using FlowProducer_SetItor = ACE_Unbounded_Set_Iterator<AVStreams::FlowProducer_ptr>;
+  using FlowProducer_SetItor = FlowProducer_Set::iterator;
   using FlowConsumer_Set = ACE_Unbounded_Set<AVStreams::FlowConsumer_ptr>;
-  using FlowConsumer_SetItor = ACE_Unbounded_Set_Iterator<AVStreams::FlowConsumer_ptr>;
+  using FlowConsumer_SetItor = FlowConsumer_Set::iterator;
 
   /// The multicast address returned by the producer.
   FlowProducer_Set flow_producer_set_;
@@ -862,8 +862,8 @@ protected:
   CORBA::String_var producer_address_;
 
   /// IP Multicasting is used.
-  int ip_multicast_;
-  TAO_MCastConfigIf *mcastconfigif_i_;
+  bool ip_multicast_ {};
+  std::unique_ptr<TAO_MCastConfigIf> mcastconfigif_i_;
   AVStreams::MCastConfigIf_var mcastconfigif_;
   u_short mcast_port_;
   ACE_CString mcast_addr_;
@@ -1006,7 +1006,7 @@ protected:
   AVStreams::MCastConfigIf_var mcast_peer_;
 
   /// Lock.
-  CORBA::Boolean lock_;
+  bool lock_ {};
 
   CORBA::String_var format_;
   CORBA::String_var flowname_;

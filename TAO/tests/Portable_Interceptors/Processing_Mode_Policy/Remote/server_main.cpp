@@ -9,25 +9,22 @@
 
 struct Options
 {
-  ACE_TCHAR const *output {ACE_TEXT ("test.ior")};
+  ACE_TString output { ACE_TEXT ("test.ior") };
+  ACE_TString proc_mode { ACE_TEXT ("LOCAL_AND_REMOTE") };
 };
-
-ACE_TString proc_mode_str;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:"));
-  int c;
-
-  proc_mode_str.set (ACE_TEXT ("LOCAL_AND_REMOTE"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     {
       switch (c)
         {
       case 'p':
-        proc_mode_str.set (get_opts.opt_arg ());
+        options.proc_mode = get_opts.opt_arg ();
         break;
       case 'o':
         options.output = get_opts.opt_arg ();
@@ -43,25 +40,22 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
-  if (parse_args (argc,
-                  argv, options) == -1)
+  Options options;
+  if (parse_args (argc, argv, options) != 0)
   {
     return -1;
   }
 
   try
     {
-      PortableInterceptor::ORBInitializer_ptr temp_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       // Set up our default expectations.
-      CORBA::ULong expected_interceptor_check = 12;
+      CORBA::ULong expected_interceptor_check (12);
 
-      PortableInterceptor::ProcessingMode proc_mode =
-                                   PortableInterceptor::LOCAL_AND_REMOTE;
+      PortableInterceptor::ProcessingMode proc_mode (PortableInterceptor::LOCAL_AND_REMOTE);
 
-      if (proc_mode_str == ACE_TEXT ("LOCAL_ONLY"))
+      if (options.proc_mode == ACE_TEXT ("LOCAL_ONLY"))
         {
           proc_mode = PortableInterceptor::LOCAL_ONLY;
           ACE_DEBUG ((LM_DEBUG,
@@ -73,7 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // server interceptor.
           expected_interceptor_check = 0;
         }
-      else if (proc_mode_str == ACE_TEXT ("REMOTE_ONLY"))
+      else if (options.proc_mode == ACE_TEXT ("REMOTE_ONLY"))
         {
           proc_mode = PortableInterceptor::REMOTE_ONLY;
           ACE_DEBUG ((LM_DEBUG,
@@ -95,10 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Manual_Event me;
-      Server_Task server_task (options.output,
-                               orb.in (),
-                               me,
-                               ACE_Thread_Manager::instance ());
+      Server_Task server_task (options.output.c_str (), orb.in (), me, ACE_Thread_Manager::instance ());
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,
@@ -109,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
 
-      CORBA::ULong const number_called = Echo_Server_Request_Interceptor::server_interceptor_check_;
+      CORBA::ULong const number_called (Echo_Server_Request_Interceptor::server_interceptor_check_);
 
       if (number_called != expected_interceptor_check)
         {

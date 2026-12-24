@@ -11,20 +11,10 @@
 
 #include "ace/Reactor.h"
 #include "asnmp/transaction.h"
-#include "ace/OS_NS_string.h"
-
-// pre: pdu, target report  valid() == 1
-// post: pdu sent out over the wire
-inline void reset_receive_buffer(iovec& io)
-{
-  io.iov_base = 0;
-  io.iov_len = 0;
-}
+#include <cstring>
 
 transaction::transaction (Pdu const &pdu, UdpTarget const &target,
-                         ACE_SOCK_Dgram& io):
-                         result_(0),
-                         wp_(pdu,target), params_(target), session_(io)
+                          ACE_SOCK_Dgram &io) : wp_ (pdu, target), params_ (target), session_ (io)
 {
   // last step, convert address (get ride of this once we have merged address
   UdpAddress udp;
@@ -32,21 +22,17 @@ transaction::transaction (Pdu const &pdu, UdpTarget const &target,
   // via string conversion "dotted-quad:port"
   ACE_INET_Addr const tmp (udp);
   addr_ = tmp;
-  reset_receive_buffer(receive_iovec_);
 }
 
 transaction::~transaction ()
 {
   ACE_Reactor::instance ()->remove_handler (this, READ_MASK | DONT_CALL);
   ACE_Reactor::instance ()->cancel_timer (this);
-
-  delete [] (char *) receive_iovec_.iov_base;
 }
 
 /// Run the blocking request, wait, retry, and timeout state machine.
 int transaction::run ()
 {
-  int rc, done = 0;
   int retry_counter {};
   ACE_Time_Value to (params_.get_timeout (), 0); // seconds
   ACE_Reactor * const reactor = ACE_Reactor::instance ();
@@ -60,37 +46,39 @@ int transaction::run ()
 
   // register a time handler and a socket with this
 
-  while (!done) {
-    if ((rc = this->send()) < 0)      // send pkt to agent
-        return rc;
-    else {
+  for (;;)
+    {
+      int const send_result = this->send ();
+      if (send_result < 0) // send pkt to agent
+        {
+          return send_result;
+        }
       if (retry_counter++ > params_.get_retry ())
       {
         return SNMP_CLASS_TIMEOUT;
       }
-    }
 
-    // 2. wait for events (timeout, returned msg)
-    if (( rc = reactor->handle_events (to)) == 1) // one handler registered
-      return 0;
-    else {
-      if (rc == 0) {
-         to.set (params_.get_timeout (), 0);
-      }
+      // 2. wait for events (timeout, returned msg)
+      int const rc = reactor->handle_events (to);
+      if (rc == 1) // one handler registered
+        {
+          return 0;
+        }
+      if (rc == 0)
+        {
+          to.set (params_.get_timeout (), 0);
+        }
       else
       {
         return SNMP_CLASS_INTERNAL_ERROR;
       }
     }
-   }
-  return SNMP_CLASS_INTERNAL_ERROR;
 }
 
 /// Start an asynchronous request and arrange for its result callback.
 int transaction::run (transaction_result *r)
 {
     result_ = r;
-    int rc;
 
     // 1. register io port for read access
     ACE_Reactor * const reactor = ACE_Reactor::instance ();
@@ -110,28 +98,35 @@ int transaction::run (transaction_result *r)
       return SNMP_CLASS_INTERNAL_ERROR;
     }
 
-    if ((rc = this->send()) < 0)      // send pkt to agent
+    int const rc = this->send ();
+    if (rc < 0) // send pkt to agent
+      {
         return rc;
+      }
     return 0;
 }
 
 /// Process a response received from an SNMPv1 agent.
 int transaction::handle_input (ACE_HANDLE)
 {
-  // OS allocates iovec_.iov_base ptr and len
-  delete [] static_cast<char *> (receive_iovec_.iov_base);
-  reset_receive_buffer(receive_iovec_);
+  receive_buffer_.reset ();
+  receive_iovec_ = {};
   int const rc = session_.recv (&receive_iovec_, receive_addr_, 0);
+  receive_buffer_.reset (static_cast<char *> (receive_iovec_.iov_base));
   if (rc == -1)
     {
-      delete [] (char*) receive_iovec_.iov_base;
-      reset_receive_buffer(receive_iovec_);
-      if (result_)
-        result_->result(this, SNMP_CLASS_RESOURCE_UNAVAIL);
+      receive_buffer_.reset ();
+      receive_iovec_ = {};
+      if (this->result_ != nullptr)
+      {
+        this->result_->result (this, SNMP_CLASS_RESOURCE_UNAVAIL);
+      }
       return SNMP_CLASS_RESOURCE_UNAVAIL;
     }
-  if (result_)
-    result_->result(this, rc);
+  if (this->result_ != nullptr)
+  {
+    this->result_->result (this, rc);
+  }
 
   return 0;
 }
@@ -176,17 +171,20 @@ int transaction::result (Pdu &pdu, char *comm_str, ACE_INET_Addr *from)
 
  // return comm str and from address of incoming pdu if requested
  int const rc = tmp.get_pdu(pdu, ver);
- if (comm_str)
-   ACE_OS::strcpy(comm_str, reinterpret_cast<char const *> (tmp.get_community ()));
- if (from)
-  *from = receive_addr_;
+ if (comm_str != nullptr)
+ {
+   std::strcpy (comm_str, reinterpret_cast<char const *> (tmp.get_community ()));
+ }
+ if (from != nullptr)
+ {
+   *from = receive_addr_;
+ }
  return rc;
 }
 
 transaction::transaction (ACE_SOCK_Dgram &io)
-: result_(0), session_(io)
+  : session_(io)
 {
-  reset_receive_buffer(receive_iovec_);
 }
 
 int transaction::send ()

@@ -40,7 +40,7 @@ namespace ACE
 #endif
     {
     public:
-      Num_Threads_Monitor (char const* name);
+      explicit Num_Threads_Monitor (char const* name);
 
       /// Implementation of the pure virtual method.
       void update () override;
@@ -51,14 +51,6 @@ namespace ACE
     private:
       /// Overridden reset, calls platform-specific reset.
       void clear_i () override;
-
-    private:
-      static const char* default_name_;
-
-#if defined (ACE_LINUX)
-      char buf_[1024];
-      unsigned long nthreads_;
-#endif
     };
   }
 }

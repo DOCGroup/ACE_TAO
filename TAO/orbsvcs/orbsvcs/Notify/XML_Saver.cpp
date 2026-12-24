@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/XML_Saver.h"
 
 #include "ACEXML/common/XML_Util.h"
@@ -8,6 +7,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
+#include <cstdio>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
@@ -15,10 +16,7 @@ namespace TAO_Notify
   extern char const TOPOLOGY_ID_NAME[];
 
   XML_Saver::XML_Saver(bool timestamp)
-    : output_ (nullptr)
-    , close_out_ (false)
-    , backup_count_ (1)
-    , timestamp_ (timestamp)
+    : timestamp_ (timestamp)
   {
   }
 
@@ -175,7 +173,9 @@ namespace TAO_Notify
     {
       ACE_TString valuetmp (ACE_TEXT_CHAR_TO_TCHAR (attrs[idx].value.c_str()));
       ACEXML_escape_string(valuetmp, tmp);
-      ACE_OS::fprintf (out, "%s%s%s%s%s"," ", attrs[idx].name.c_str (), "=\"", ACE_TEXT_ALWAYS_CHAR (tmp.c_str()), "\"");
+      ACE_OS::fprintf (out, "%s%s%s%s%s"," ",
+           attrs[idx].name.c_str (),
+           "=\"", ACE_TEXT_ALWAYS_CHAR (tmp.c_str()), "\"");
     }
     ACE_OS::fprintf (out, ">\n");
     this->indent_ += "  ";
@@ -191,7 +191,8 @@ namespace TAO_Notify
     {
       this->indent_ = this->indent_.substr(2);
     }
-    ACE_OS::fprintf (out, "%s%s%s%s", indent_.c_str(), "</", type.c_str(), ">\n");
+    ACE_OS::fprintf (out, "%s%s%s%s", indent_.c_str(), "</",
+                     type.c_str(), ">\n");
   }
 } /* namespace TAO_Notify */
 

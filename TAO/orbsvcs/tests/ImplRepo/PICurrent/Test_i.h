@@ -13,7 +13,7 @@ class Terminator;
 class  Test_i : public virtual POA_Messenger
 {
 public:
-  Test_i (Terminator &terminator);
+  explicit Test_i (Terminator &terminator);
   ~Test_i () override;
 
   CORBA::Boolean send_message (char const *user_name, char const *subject, char *& message) override;

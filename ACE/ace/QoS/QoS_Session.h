@@ -10,6 +10,7 @@
 #include "ACE_QoS_Export.h"
 #include "ace/INET_Addr.h"
 #include "ace/OS_QoS.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -54,13 +55,15 @@ public:
     ACE_QOS_BOTH
   };
 
-
-  /// to shutup g++.
   virtual ~ACE_QoS_Session () = default;
 
+  ACE_QoS_Session () = default;
+  ACE_QoS_Session (ACE_QoS_Session const &) = delete;
+  ACE_QoS_Session &operator= (ACE_QoS_Session const &) = delete;
+  ACE_QoS_Session (ACE_QoS_Session &&) = delete;
+  ACE_QoS_Session &operator= (ACE_QoS_Session &&) = delete;
   /// Open a QoS session [dest IP, dest port, Protocol ID].
-  virtual int open (ACE_INET_Addr dest_addr,
-                    ACE_Protocol_ID protocol_id) = 0;
+  virtual int open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id) = 0;
 
   /// Close the QoS Session.
   virtual int close () = 0;
@@ -95,13 +98,13 @@ public:
 
   /// Get/Set methods for the flags_.
   virtual ACE_End_Point_Type flags () const = 0;
-  virtual void flags (const ACE_End_Point_Type flags) = 0;
+  virtual void flags (ACE_End_Point_Type flags) = 0;
 
   /// Get the session id.
   virtual int session_id () const = 0;
 
   /// Set the session id.
-  virtual void session_id (const int session_id) = 0;
+  virtual void session_id (int session_id) = 0;
 
   /// Get the file descriptor on which RSVP events will occur.
   virtual ACE_HANDLE rsvp_events_handle () = 0;
@@ -110,7 +113,7 @@ public:
   virtual void rsvp_event_type (RSVP_Event_Type event_type) = 0;
 
   /// Get the last QoS event.
-  virtual RSVP_Event_Type rsvp_event_type () = 0;
+  virtual RSVP_Event_Type rsvp_event_type () const = 0;
 
   /// Get the destination address for this session.
   virtual ACE_INET_Addr dest_addr () const = 0;
@@ -122,21 +125,20 @@ public:
   virtual u_short source_port () const = 0;
 
   /// Set the source port for this session.
-  virtual void source_port (const u_short &source_port) = 0;
+  virtual void source_port (u_short source_port) = 0;
 
-  //Set the source host
+  /// Returns the borrowed source address, or nullptr if none is set.
   virtual ACE_INET_Addr *source_addr () const = 0;
 
-  /// Set the source port for this session.
+  /// Takes ownership of source_addr.
   virtual void source_addr (ACE_INET_Addr *source_addr) = 0;
-
 
   /**
    * Returns the version of the underlying RSVP implementation. Is
    * meaningful only when the underlying implementation has
    * versioning.
    */
-  virtual int version () = 0;
+  virtual int version () const = 0;
 
 protected:
   /// Source port if this is a Sender session. Used for rapi_sender ().
@@ -148,8 +150,8 @@ protected:
   /// Destination address for this session.
   ACE_INET_Addr dest_addr_ {};
 
-  /// Source address for this session.
-  ACE_INET_Addr* src_addr_;
+  /// Owned source address for this session.
+  std::unique_ptr<ACE_INET_Addr> src_addr_;
 
   /// Is this a TCP or a UDP session.
   ACE_Protocol_ID protocol_id_ {};
@@ -158,10 +160,10 @@ protected:
   ACE_QoS qos_ {};
 
   /// Specifies if this is a sending/receiving/both session.
-  ACE_End_Point_Type flags_;
+  ACE_End_Point_Type flags_ {ACE_QOS_SENDER};
 
-  RSVP_Event_Type rsvp_event_type_;
-  //Has the last rsvp event that occurred
+  /// The last QoS event that occurred.
+  RSVP_Event_Type rsvp_event_type_ {RSVP_PATH_EVENT};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

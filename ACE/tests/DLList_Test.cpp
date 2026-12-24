@@ -32,15 +32,15 @@ static void
 run_iterate (STRLIST &list)
 {
   ACE_STRING *entry;
-  size_t i = 0;
+  size_t i {};
 
   for (STRLIST_ITERATOR iter (list);
        (entry = iter.next ()) != nullptr;
-       iter.advance (), i++)
+       iter.advance (), ++i)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("iterating (%d): [%s]\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("iterating (%B): [%s]\n"),
                   i,
-                  (ACE_TCHAR *) *entry));
+                  *entry));
     }
 }
 
@@ -48,15 +48,15 @@ static void
 run_reverse_iterate (STRLIST &list)
 {
   ACE_STRING *entry;
-  size_t i = 0;
+  size_t i {};
 
   for (STRLIST_REVERSE_ITERATOR iter (list);
        iter.next (entry) != 0;
-       iter.advance (), i++)
+       iter.advance (), ++i)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("iterating (%d): [%s]\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("iterating (%B): [%s]\n"),
                   i,
-                  (ACE_TCHAR *) *entry));
+                  *entry));
     }
 }
 

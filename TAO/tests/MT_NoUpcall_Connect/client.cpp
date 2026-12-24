@@ -1,22 +1,20 @@
 #include "SharedIntfC.h"
 #include "SharedIntfS.h"
 
-#include "ace/SString.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
-#include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_time.h"
+#include <string>
 
 Test_Idl::SharedIntf_var intf;
 
-ACE_Time_Value upcall_start (0,0);
-ACE_Time_Value upcall_end (0,0);
-ACE_Time_Value ping_start (0,0);
-ACE_Time_Value ping_end (0,0);
+ACE_Time_Value upcall_end {};
+ACE_Time_Value ping_end {};
 
 class SharedIntfCB : public POA_Test_Idl::AMI_SharedIntfHandler
 {
 public:
+  SharedIntfCB () = default;
+
   void ping () override
   {
     ACE_DEBUG ((LM_DEBUG, "ping returned\n"));
@@ -47,8 +45,12 @@ public:
     ACE_DEBUG ((LM_DEBUG, "exception caught on upcall req\n"));
     upcall_end = upcall_end.now ();
   }
-};
 
+  SharedIntfCB (SharedIntfCB const&) = delete;
+  SharedIntfCB (SharedIntfCB&&) = delete;
+  SharedIntfCB& operator= (SharedIntfCB const&) = delete;
+  SharedIntfCB& operator= (SharedIntfCB&&) = delete;
+};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -111,11 +113,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     ACE_DEBUG ((LM_INFO, "(%P|%t) invoking async upcall.\n"));
 
-    upcall_start = upcall_start.now ();
     intf->sendc_do_upcall (cb.in());
     ACE_DEBUG ((LM_INFO, "(%P|%t) invoking ping\n"));
 
-    ping_start = ping_start.now ();
     intf->ping ();
     ACE_DEBUG ((LM_INFO, "(%P|%t) sync ping returned\n"));
     ping_end = ping_end.now ();

@@ -1,6 +1,6 @@
 #include "MyInterfaceImpl.h"
 
-char const *
+char const * const
 MyInterfaceImpl::my_string = "a string";
 
 MyInterfaceImpl::MyInterfaceImpl (CORBA::ORB_ptr orb)

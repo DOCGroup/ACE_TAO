@@ -1,8 +1,8 @@
-#include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Event_Utilities.h"
 #include "PushSupplier.h"
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
+#include "ace/OS_NS_sys_time.h"
 #include "tao/MProfile.h"
 #include "tao/Stub.h"
 #include "orbsvcs/FtRtEvent/Utils/resolve_init.h"
@@ -12,7 +12,8 @@ int
 PushSupplier_impl::ReactorTask::svc ()
 {
   ACE_DEBUG ((LM_DEBUG, "Reactor Thread started\n"));
-  ACE_Reactor reactor (new ACE_Select_Reactor) ;
+  ACE_Select_Reactor implementation;
+  ACE_Reactor reactor (std::addressof (implementation));
   reactor_ = std::addressof (reactor);
 
   extern ACE_Time_Value timer_interval;
@@ -27,9 +28,14 @@ PushSupplier_impl::ReactorTask::svc ()
   return 0;
 }
 
+PushSupplier_impl::ReactorTask::ReactorTask (ACE_Event_Handler *handler)
+  : handler_ (handler)
+{
+}
 
 PushSupplier_impl::PushSupplier_impl (CORBA::ORB_ptr orb)
-: orb_(orb), seq_no_(0), reactor_task_(this)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    reactor_task_ (this)
 {
 }
 
@@ -41,31 +47,28 @@ PushSupplier_impl::~PushSupplier_impl ()
 int PushSupplier_impl::init (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
   ACE_DEBUG ((LM_DEBUG, "for_suppliers\n"));
-  RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
-    channel->for_suppliers();
+  RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin = channel->for_suppliers ();
 
   ACE_DEBUG ((LM_DEBUG, "obtain_push_consumer\n"));
   consumer_ = supplier_admin->obtain_push_consumer ();
 
   ACE_DEBUG ((LM_DEBUG, "got push_consumer with %d profiles\n",
-                        consumer_->_stubobj ()->base_profiles ().profile_count ()));
+              consumer_->_stubobj ()->base_profiles ().profile_count ()));
 
-    RtecEventChannelAdmin::SupplierQOS qos;
-    qos.publications.length (1);
-    RtecEventComm::EventHeader& h0 =
-        qos.publications[0].event.header;
-    h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
-    h0.source = 1;                      // first free event source
+  RtecEventChannelAdmin::SupplierQOS qos;
+  qos.publications.length (1);
+  RtecEventComm::EventHeader &h0 = qos.publications[0].event.header;
+  h0.type = ACE_ES_EVENT_UNDEFINED; // First free event type.
+  h0.source = 1; // First free event source.
 
   RtecEventComm::PushSupplier_var const supplier = _this ();
 
-    ACE_DEBUG ((LM_DEBUG, "connect_push_supplier\n"));
+  ACE_DEBUG ((LM_DEBUG, "connect_push_supplier\n"));
   consumer_->connect_push_supplier (supplier.in (), qos);
   ACE_DEBUG ((LM_DEBUG, "push_consumer connected\n"));
 
-
-  if (!reactor_task_.thr_count() &&
-    reactor_task_.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+  if (reactor_task_.thr_count () == 0
+      && reactor_task_.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot activate reactor thread\n"), -1);
   }
@@ -105,8 +108,8 @@ int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time, void 
       ++seq_no_;
     }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception ("A CORBA Exception occurred.");
-  }
+    {
+      ex._tao_print_exception (ACE_TEXT ("A CORBA Exception occurred."));
+    }
   return 0;
 }

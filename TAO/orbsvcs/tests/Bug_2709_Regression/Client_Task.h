@@ -25,7 +25,7 @@ private:
 
   TAO_IOP::TAO_IOR_Manipulation_var iorm_;
 
-  ACE_TString const & collocated_ior_file_;
+  ACE_TString const collocated_ior_file_;
 
-  ACE_TString const & server_ior_file_;
+  ACE_TString const server_ior_file_;
 };

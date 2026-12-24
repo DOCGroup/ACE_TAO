@@ -6,58 +6,60 @@
 #include "ace/Manual_Event.h"
 #include "tao/Policy_Manager.h"
 
-#define CLIENT_SLEEP_TIME       1000     /* in microseconds */
-#define CLIENT_THREAD_NUMBER    32
-#define HELLO_CALL_NUMBER       100
+constexpr int client_sleep_time = 1000;
+constexpr int client_thread_number = 32;
+constexpr int hello_call_number = 100;
 
-const ACE_TCHAR *uipmc_url = 0;
-const ACE_TCHAR *client_uipmc_url = 0;
+struct Client_Options
+{
+  ACE_TString uipmc_url;
+  ACE_TString client_uipmc_url;
+};
 
 void
-test_sleep (int microsec)
+test_sleep (int const microsec)
 {
-  ACE_Time_Value tv (microsec / 1000000, microsec % 1000000);
+  ACE_Time_Value const tv (microsec / 1000000, microsec % 1000000);
 
   ACE_OS::sleep (tv);
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("u:c:"));
-  const unsigned char full_success = 0x03;
-  unsigned char success = 0;
+  bool has_uipmc_url {};
+  bool has_client_uipmc_url {};
 
-  do
+  int c {};
+  while ((c = get_opts ()) != -1)
     {
-      int c = get_opts ();
-      if (success == full_success && c == -1)
-        break;
-
-      if (c == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " -u <url>"
-                           " -c <client_url>"
-                           "\n",
-                           argv [0]),
-                           -1);
-
       switch (c)
         {
         case 'u':
-          uipmc_url = get_opts.opt_arg ();
-          success |= 0x01;
+          options.uipmc_url = get_opts.opt_arg ();
+          has_uipmc_url = true;
           break;
         case 'c':
-          client_uipmc_url = get_opts.opt_arg ();
-          success |= 0x02;
+          options.client_uipmc_url = get_opts.opt_arg ();
+          has_client_uipmc_url = true;
           break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage:  %s -u <url> -c <client_url>\n"),
+                             argv [0]),
+                            -1);
         }
     }
-  while (true);
 
-  // Indicates successful parsing of the command line
+  if (!has_uipmc_url || !has_client_uipmc_url)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("usage:  %s -u <url> -c <client_url>\n"),
+                         argv [0]),
+                        -1);
+    }
+
   return 0;
 }
 
@@ -93,7 +95,7 @@ public:
   }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
   ACE_Manual_Event &me_;
 };
 
@@ -101,7 +103,7 @@ class ClientThread
   : public ACE_Task_Base
 {
 public:
-  ClientThread (Test::Hello_ptr hello, MessageLog *log, int calls)
+  ClientThread (Test::Hello_ptr hello, MessageLog &log, int calls)
     : hello_ (Test::Hello::_duplicate (hello))
     , logger_ (log)
     , call_count_ (calls)
@@ -132,9 +134,9 @@ public:
 
             this->hello_->say_hello (c);
 
-            this->logger_->register_message_send (c);
+            this->logger_.register_message_send (c);
 
-            test_sleep (CLIENT_SLEEP_TIME);
+            test_sleep (client_sleep_time);
           }
       }
     catch (CORBA::Exception const &ex)
@@ -148,16 +150,16 @@ public:
 
 private:
   ACE_Mutex mutex_;
-  Test::Hello_var hello_;
-  MessageLog *logger_;
-  int call_count_;
+  Test::Hello_var const hello_;
+  MessageLog &logger_;
+  int const call_count_;
   int count_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  MessageLog logger (HELLO_CALL_NUMBER);
+  MessageLog logger (hello_call_number);
 
   try
     {
@@ -171,41 +173,36 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil RootPOA\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil RootPOA\n")),
                              1);
         }
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello_Impl *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello_Impl (orb.in (), &logger),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello_Impl (orb.in (), logger), 1);
       // The ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
-      if (parse_args (argc, argv) != 0)
+      Client_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 2;
       }
 
       // create UIPMC reference
-      CORBA::String_var multicast_url =
-        CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(uipmc_url));
-      CORBA::Object_var const miop_ref = orb->string_to_object (multicast_url.in ());
+      CORBA::Object_var const miop_ref = orb->string_to_object (options.uipmc_url.c_str ());
 
       // create UIPMC reference for client access
-      CORBA::String_var client_multicast_url =
-        CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(client_uipmc_url));
-      CORBA::Object_var const client_miop_ref = orb->string_to_object (client_multicast_url.in ());
+      CORBA::Object_var const client_miop_ref = orb->string_to_object (options.client_uipmc_url.c_str ());
 
       // create ids
       PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (miop_ref.in ());
+      // This association lets the client-side group reference dispatch to this ORB.
       PortableServer::ObjectId_var const client_id = root_poa->create_id_for_reference (client_miop_ref.in ());
 
       // activate Hello Object
-      root_poa->activate_object_with_id (id.in (),
-                                         hello_impl);
+      root_poa->activate_object_with_id (id.in (), hello_impl);
 
       // create Hello reference
       Test::Hello_var const hello = Test::Hello::_unchecked_narrow (client_miop_ref.in ());
@@ -215,12 +212,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         ACE_Manual_Event me;
         ORBThread orb_thr (orb.in (), me, ACE_Thread_Manager::instance ());
-        orb_thr.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1);
+        orb_thr.activate (THR_NEW_LWP | THR_JOINABLE, 1, true);
         me.wait ();
 
-        // start clients
-        ClientThread cln_thr (hello.in (), &logger, HELLO_CALL_NUMBER);
-        cln_thr.activate (THR_NEW_LWP | THR_JOINABLE, CLIENT_THREAD_NUMBER);
+        ClientThread cln_thr (hello.in (), logger, hello_call_number);
+        cln_thr.activate (THR_NEW_LWP | THR_JOINABLE, client_thread_number);
         cln_thr.wait ();
 
         // shutdown the server, after 10 invocations of shutdown() we can be
@@ -232,10 +228,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb_thr.wait ();
       }
 
-      if (logger.report_statistics () == HELLO_CALL_NUMBER)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "\n (%P|%t) No single call got through to the server\n"),
-                           3);
+      if (logger.report_statistics () == hello_call_number)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("\n (%P|%t) No single call got through to the server\n")),
+                            3);
+        }
 
       root_poa->destroy (true, true);
 
@@ -248,6 +246,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "\n (%P|%t) uipmc_test is successful..\n"));
+              ACE_TEXT ("\n (%P|%t) uipmc_test is successful..\n")));
   return 0;
 }

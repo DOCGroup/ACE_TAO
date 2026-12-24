@@ -4,29 +4,31 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+#include <string>
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'k':
+          ior = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage:  %s "
+                                       "-k <ior>"
+                                       "\n"),
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -36,11 +38,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
-      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object {orb->resolve_initial_references ("RootPOA")};
 
-      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa {PortableServer::POA::_narrow (poa_object.in ())};
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -49,12 +52,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager {root_poa->the_POAManager ()};
 
       // Make all oneways "reliable."
       {
-        CORBA::Object_var const manager_object = orb->resolve_initial_references("ORBPolicyManager");
-        CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow(manager_object.in());
+        CORBA::Object_var const manager_object {orb->resolve_initial_references ("ORBPolicyManager")};
+        CORBA::PolicyManager_var const policy_manager {
+          CORBA::PolicyManager::_narrow (manager_object.in ())};
 
         if (CORBA::is_nil (policy_manager.in ()))
           {
@@ -76,20 +80,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         policies[0]->destroy ();
       }
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp {
+        orb->string_to_object (ior.c_str ())};
 
-      Test::Service_var const service = Test::Service::_narrow(tmp.in ());
+      Test::Service_var const service {Test::Service::_narrow (tmp.in ())};
 
       if (CORBA::is_nil (service.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil service reference <%s>\n",
-                             ior),
+                             ACE_TEXT ("Nil service reference <%s>\n"),
+                             ior.c_str ()),
                             1);
         }
 
@@ -100,11 +105,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The servant var adopts this allocation and keeps it alive through POA activation.
       PortableServer::ServantBase_var owner_transfer (callback_impl);
 
-      PortableServer::ObjectId_var const id = root_poa->activate_object (callback_impl);
+      PortableServer::ObjectId_var const id {root_poa->activate_object (callback_impl)};
 
-      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object {root_poa->id_to_reference (id.in ())};
 
-      Test::Callback_var const callback = Test::Callback::_narrow (object.in ());
+      Test::Callback_var const callback {Test::Callback::_narrow (object.in ())};
 
       poa_manager->activate ();
 

@@ -44,7 +44,7 @@ public:
    */
   Stock_StockNameConsumer_i (Stock_StockBroker_i &context,
                              char const *stock_name);
-  ~Stock_StockNameConsumer_i () override;
+  ~Stock_StockNameConsumer_i () override = default;
   Stock_StockNameConsumer_i (Stock_StockNameConsumer_i const &) = delete;
   Stock_StockNameConsumer_i (Stock_StockNameConsumer_i &&) = delete;
   Stock_StockNameConsumer_i &operator= (Stock_StockNameConsumer_i const &) = delete;
@@ -76,9 +76,9 @@ private:
   Stock_StockBroker_i &context_;
 
   /// Name of the stock to listen to.
-  CORBA::String_var stock_name_;
+  std::string stock_name_;
 
-  Stock::Cookie_var cookie__;
+  Stock::Cookie_var cookie_value_;
 };
 
 #endif /*  STOCKNAMECONSUMER_I_H_ */

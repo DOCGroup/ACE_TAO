@@ -52,7 +52,11 @@ private:
   Receiver_var receiver_var_ {};
 
 public:    // User declarations
-  __fastcall TChatClientWindow (TComponent* Owner);
+  TChatClientWindow (TChatClientWindow const&) = delete;
+  TChatClientWindow (TChatClientWindow&&) = delete;
+  TChatClientWindow& operator= (TChatClientWindow const&) = delete;
+  TChatClientWindow& operator= (TChatClientWindow&&) = delete;
+  explicit __fastcall TChatClientWindow (TComponent *Owner);
 
 protected: // Message handlers
   void __fastcall WMMessageReceived (TMessage& Message);

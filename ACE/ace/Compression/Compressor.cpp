@@ -1,4 +1,5 @@
 #include "Compressor.h"
+#include "ace/Guard_T.h"
 
 #if !defined (__ACE_INLINE__)
 #include "Compressor.inl"
@@ -7,10 +8,8 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Compressor::ACE_Compressor (ACE_CompressorId compressor_id, ACE_UINT32 compression_level)
-    : compressor_id_        (compressor_id)
-    , compression_level_    (compression_level)
-    , compressed_bytes_     (0)
-    , uncompressed_bytes_   (0)
+  : compressor_id_ (compressor_id),
+    compression_level_ (compression_level)
 {}
 
 ACE_UINT64
@@ -30,9 +29,9 @@ ACE_Compressor::uncompressed_bytes () const
 void
 ACE_Compressor::reset_stats ()
 {
-    ACE_GUARD (ACE_SYNCH_MUTEX, ace_mon, this->mutex_);
-    this->compressed_bytes_   = 0;
-    this->uncompressed_bytes_ = 0;
+  ACE_GUARD (ACE_SYNCH_MUTEX, ace_mon, this->mutex_);
+  this->compressed_bytes_ = {};
+  this->uncompressed_bytes_ = {};
 }
 
 void

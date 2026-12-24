@@ -3,12 +3,6 @@
 #include <iostream>
 #include "Messenger_i.h"
 
-// Implementation skeleton constructor
-Messenger_i::Messenger_i () = default;
-
-// Implementation skeleton destructor
-Messenger_i::~Messenger_i () = default;
-
 void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
 {
   try

@@ -40,7 +40,7 @@ int
 ACE_FILE::close ()
 {
   ACE_TRACE ("ACE_FILE::close");
-  int result = 0;
+  int result {};
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {

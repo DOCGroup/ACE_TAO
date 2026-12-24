@@ -1,5 +1,4 @@
 #include "ace/DLL_Manager.h"
-#include <iterator>
 
 #include "ace/Log_Category.h"
 #include "ace/ACE.h"
@@ -13,15 +12,14 @@
 #include "ace/OS_NS_dlfcn.h"
 #include "ace/OS_NS_string.h"
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 sig_atomic_t ACE_DLL_Handle::open_called_ = 0;
 
 ACE_DLL_Handle::ACE_DLL_Handle ()
-  : refcount_ (0),
-    dll_name_ (nullptr),
-    handle_ (ACE_SHLIB_INVALID_HANDLE)
+  : handle_ (ACE_SHLIB_INVALID_HANDLE)
 {
   ACE_TRACE ("ACE_DLL_Handle::ACE_DLL_Handle");
 }
@@ -53,7 +51,7 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
                       ERROR_STACK *errors)
 {
   ACE_TRACE ("ACE_DLL_Handle::open");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
 
   if (this->dll_name_)
     {
@@ -156,10 +154,10 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) DLL_Handle::open - <%s> (%d), refcount=%d\n"),
-                  this->dll_name_,
-                  this->handle_,
-                  this->refcount_));
+                     ACE_TEXT ("ACE (%P|%t) DLL_Handle::open - <%s> (%@), refcount=%d\n"),
+                     this->dll_name_,
+                     reinterpret_cast<void *> (this->handle_),
+                     this->refcount_));
     }
   return 0;
 }
@@ -169,14 +167,14 @@ ACE_DLL_Handle::close (int unload)
 {
   ACE_TRACE ("ACE_DLL_Handle::close");
 
-  int retval = 0;
+  int retval {};
   ACE_SHLIB_HANDLE h = ACE_SHLIB_INVALID_HANDLE;
 
   // Only hold the lock until it comes time to dlclose() the DLL. Closing
   // the DLL can cause further shutdowns as DLLs and their dependents are
   // unloaded.
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
 
     // Since we don't actually unload the dll as soon as the refcount
     // reaches zero, we need to make sure we don't decrement it below
@@ -193,11 +191,11 @@ ACE_DLL_Handle::close (int unload)
     if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) DLL_Handle::close - ")
-                    ACE_TEXT ("<%s> (handle=%d, refcount=%d)\n"),
-                    this->dll_name_,
-                    this->handle_,
-                    this->refcount_));
+                       ACE_TEXT ("ACE (%P|%t) DLL_Handle::close - ")
+                       ACE_TEXT ("<%s> (handle=%@, refcount=%d)\n"),
+                       this->dll_name_,
+                       reinterpret_cast<void *> (this->handle_),
+                       this->refcount_));
       }
 
     if (this->refcount_ == 0 &&
@@ -207,10 +205,10 @@ ACE_DLL_Handle::close (int unload)
         if (ACE::debug ())
           {
             ACELIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("ACE (%P|%t) DLL_Handle::close: ")
-                        ACE_TEXT ("Unloading <%s> (handle=%d)\n"),
-                        this->dll_name_,
-                        this->handle_));
+                           ACE_TEXT ("ACE (%P|%t) DLL_Handle::close: ")
+                           ACE_TEXT ("Unloading <%s> (handle=%@)\n"),
+                           this->dll_name_,
+                           reinterpret_cast<void *> (this->handle_)));
           }
 
         // First remove any associated Framework Components.
@@ -259,7 +257,7 @@ void *
 ACE_DLL_Handle::symbol (ACE_TCHAR const *sym_name, bool ignore_errors, ACE_TString &error)
 {
   ACE_TRACE ("ACE_DLL_Handle::symbol");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
 
   std::unique_ptr <ACE_TCHAR[]> const auto_name (ACE::ldname (sym_name));
   // handle_ can be invalid especially when ACE_DLL_Handle resigned ownership
@@ -296,7 +294,7 @@ ACE_SHLIB_HANDLE
 ACE_DLL_Handle::get_handle (bool become_owner)
 {
   ACE_TRACE ("ACE_DLL_Handle::get_handle");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
 
   if (this->refcount_ == 0 && become_owner)
     {
@@ -370,7 +368,8 @@ ACE_DLL_Handle::get_dll_names (ACE_TCHAR const *dll_name,
 
   // 2. Locate the file suffix, if there is one. Move the '.' and the
   // suffix to base_suffix.
-  if ((pos = base_file.rfind (ACE_TEXT ('.'))) != ACE_TString::npos)
+  pos = base_file.rfind (ACE_TEXT ('.'));
+  if (pos != ACE_TString::npos)
     {
       base_suffix = base_file.substr (pos);
       base_file = base_file.substr (0, pos);
@@ -402,7 +401,7 @@ ACE_DLL_Handle::get_dll_names (ACE_TCHAR const *dll_name,
   ACE_TString const suffix (ACE_DLL_SUFFIX);
   ACE_TString const prefix (ACE_DLL_PREFIX);
 
-  for (size_t i = 0; i < 5 && try_names.size () < try_names.max_size (); ++i)
+  for (size_t i {}; i < 5 && try_names.size () < try_names.max_size (); ++i)
     {
       ACE_TString try_this;
       size_t const j = try_names.size ();
@@ -483,8 +482,7 @@ ACE_DLL_Handle::open_i (ACE_TCHAR const *dll_name, int open_mode, ERROR_STACK* e
 }
 
 // Pointer to the Singleton instance.
-ACE_DLL_Manager *ACE_DLL_Manager::instance_ = nullptr;
-
+ACE_DLL_Manager *ACE_DLL_Manager::instance_ {};
 
 ACE_DLL_Manager *
 ACE_DLL_Manager::instance (int size)
@@ -494,7 +492,7 @@ ACE_DLL_Manager::instance (int size)
   if (ACE_DLL_Manager::instance_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                                 *ACE_Static_Object_Lock::instance (), nullptr));
       if (ACE_DLL_Manager::instance_ == nullptr)
         {
@@ -512,7 +510,7 @@ ACE_DLL_Manager::close_singleton ()
 {
   ACE_TRACE ("ACE_DLL_Manager::close_singleton");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                      *ACE_Static_Object_Lock::instance ()));
 
   delete ACE_DLL_Manager::instance_;
@@ -520,10 +518,7 @@ ACE_DLL_Manager::close_singleton ()
 }
 
 ACE_DLL_Manager::ACE_DLL_Manager (int size)
-  : handle_vector_ (nullptr),
-    current_size_ (0),
-    total_size_ (0),
-    unload_policy_ (ACE_DLL_UNLOAD_POLICY_PER_DLL)
+  : unload_policy_ (ACE_DLL_UNLOAD_POLICY_PER_DLL)
 {
   ACE_TRACE ("ACE_DLL_Manager::ACE_DLL_Manager");
 
@@ -557,20 +552,20 @@ ACE_DLL_Manager::open_dll (ACE_TCHAR const *dll_name,
 {
   ACE_TRACE ("ACE_DLL_Manager::open_dll");
 
-  ACE_DLL_Handle *temp_handle = nullptr;
+  std::unique_ptr<ACE_DLL_Handle> temp_handle;
   ACE_DLL_Handle *dll_handle {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
     dll_handle = this->find_dll (dll_name);
     if (!dll_handle)
       {
         if (this->current_size_ < this->total_size_)
           {
-            ACE_NEW_RETURN (temp_handle,
-                            ACE_DLL_Handle,
-                            nullptr);
+            ACE_DLL_Handle *new_handle {};
+            ACE_NEW_RETURN (new_handle, ACE_DLL_Handle, nullptr);
 
-            dll_handle = temp_handle;
+            temp_handle.reset (new_handle);
+            dll_handle = temp_handle.get ();
           }
       }
   }
@@ -588,17 +583,17 @@ ACE_DLL_Manager::open_dll (ACE_TCHAR const *dll_name,
                              dll_name));
             }
 
-          delete temp_handle;
           return nullptr;
         }
 
       // Add the handle to the vector only if the dll is successfully
       // opened.
-      if (temp_handle != nullptr)
+      if (temp_handle)
         {
-          ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+          ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
           this->handle_vector_[this->current_size_] = dll_handle;
           ++this->current_size_;
+          temp_handle.release ();
         }
     }
 
@@ -612,7 +607,7 @@ ACE_DLL_Manager::close_dll (ACE_TCHAR const *dll_name)
   ACE_DLL_Handle *handle {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
     handle = this->find_dll (dll_name);
   }
 
@@ -635,7 +630,7 @@ void
 ACE_DLL_Manager::unload_policy (u_long unload_policy)
 {
   ACE_TRACE ("ACE_DLL_Manager::unload_policy");
-  ACE_MT (ACE_GUARD (ACE_Thread_Mutex, ace_mon, this->lock_));
+  ACE_MT (ACE_GUARD_CONST (ACE_Thread_Mutex, ace_mon, this->lock_));
 
   u_long const old_policy = this->unload_policy_;
   this->unload_policy_ = unload_policy;
@@ -644,19 +639,21 @@ ACE_DLL_Manager::unload_policy (u_long unload_policy)
   // call close(1) on all the ACE_DLL_Handle objects with refcount == 0
   // which will force those that are still loaded to be unloaded.
   if (this->handle_vector_)
-    if (( ACE_BIT_ENABLED (old_policy, ACE_DLL_UNLOAD_POLICY_LAZY) &&
+    {
+      if (( ACE_BIT_ENABLED (old_policy, ACE_DLL_UNLOAD_POLICY_LAZY) &&
           ACE_BIT_DISABLED (this->unload_policy_, ACE_DLL_UNLOAD_POLICY_LAZY) ) ||
         ( ACE_BIT_DISABLED (this->unload_policy_, ACE_DLL_UNLOAD_POLICY_LAZY) &&
           ACE_BIT_ENABLED (old_policy, ACE_DLL_UNLOAD_POLICY_PER_DLL) &&
           ACE_BIT_DISABLED (this->unload_policy_, ACE_DLL_UNLOAD_POLICY_PER_DLL) ))
-      {
-        for (int i = this->current_size_ - 1; i >= 0; --i)
           {
-            if (this->handle_vector_[i] &&
-                this->handle_vector_[i]->refcount () == 0)
-              {
-                this->handle_vector_[i]->close (1);
-              }
+          for (int i = this->current_size_ - 1; i >= 0; --i)
+            {
+              if (this->handle_vector_[i] &&
+                  this->handle_vector_[i]->refcount () == 0)
+                {
+                  this->handle_vector_[i]->close (true);
+                }
+            }
           }
     }
 }
@@ -688,7 +685,7 @@ ACE_DLL_Manager::close ()
 {
   ACE_TRACE ("ACE_DLL_Manager::close");
 
-  int const force_close = 1;
+  constexpr int force_close = 1;
 
   if (this->handle_vector_ != nullptr)
     {
@@ -722,11 +719,13 @@ ACE_DLL_Manager::find_dll (ACE_TCHAR const *dll_name) const
 {
   ACE_TRACE ("ACE_DLL_Manager::find_dll");
 
-  for (int i = 0; i < this->current_size_; ++i)
-    if (this->handle_vector_[i] &&
-        ACE_OS::strcmp (this->handle_vector_[i]->dll_name (), dll_name) == 0)
+  for (int i {}; i < this->current_size_; ++i)
       {
-        return this->handle_vector_[i];
+        if (this->handle_vector_[i] &&
+            ACE_OS::strcmp (this->handle_vector_[i]->dll_name (), dll_name) == 0)
+          {
+            return this->handle_vector_[i];
+          }
       }
 
   return nullptr;

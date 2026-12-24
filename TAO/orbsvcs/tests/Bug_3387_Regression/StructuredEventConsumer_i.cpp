@@ -5,7 +5,7 @@
 int consumerStop();
 
 StructuredEventConsumer_i::StructuredEventConsumer_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)), count_ (0)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -35,8 +35,8 @@ StructuredEventConsumer_i::disconnect_structured_push_consumer ()
   CORBA::Object_var const obj = orb_->resolve_initial_references ("POACurrent");
   PortableServer::Current_var const current = PortableServer::Current::_narrow (obj.in ());
   PortableServer::POA_var const poa = current->get_POA ();
-  PortableServer::ObjectId_var objectId = current->get_object_id ();
-  poa->deactivate_object (objectId.in ());
+  PortableServer::ObjectId_var const object_id = current->get_object_id ();
+  poa->deactivate_object (object_id.in ());
 }
 
 void
@@ -47,7 +47,7 @@ StructuredEventConsumer_i::offer_change (
 }
 
 int
-StructuredEventConsumer_i::nummsgs ()
+StructuredEventConsumer_i::nummsgs () const
 {
   return count_;
 }

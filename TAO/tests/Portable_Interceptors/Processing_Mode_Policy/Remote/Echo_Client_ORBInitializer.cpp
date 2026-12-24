@@ -2,7 +2,6 @@
 #include "client_interceptor.h"
 #include "tao/PI/ORBInitInfo.h"
 #include "tao/ORB_Core.h"
-#include "ace/OS_NS_string.h"
 
 Echo_Client_ORBInitializer::Echo_Client_ORBInitializer (
     PortableInterceptor::ProcessingMode proc_mode)
@@ -37,15 +36,14 @@ Echo_Client_ORBInitializer::post_init (
       throw CORBA::INTERNAL ();
     }
 
-  PortableInterceptor::ClientRequestInterceptor_ptr interceptor =
-    PortableInterceptor::ClientRequestInterceptor::_nil ();
+  PortableInterceptor::ClientRequestInterceptor_ptr interceptor {};
 
   // Install the Echo client request interceptor
   ACE_NEW_THROW_EX (interceptor,
                     Echo_Client_Request_Interceptor,
                     CORBA::NO_MEMORY ());
 
-  PortableInterceptor::ClientRequestInterceptor_var
+  PortableInterceptor::ClientRequestInterceptor_var const
     client_interceptor = interceptor;
 
   CORBA::Any client_proc_mode_as_any {};

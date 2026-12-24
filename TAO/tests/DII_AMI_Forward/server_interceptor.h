@@ -18,23 +18,19 @@
 class ForwardTest_Request_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor
 {
-  // = Server-side echo interceptor.  For checking interceptor visually only.
 public:
   ForwardTest_Request_Interceptor ();
-  // cotr.
-
-  ForwardTest_Request_Interceptor (CORBA::Object_ptr forward_location);
-  ~ForwardTest_Request_Interceptor () override = default;
   ForwardTest_Request_Interceptor (ForwardTest_Request_Interceptor const &) = delete;
   ForwardTest_Request_Interceptor (ForwardTest_Request_Interceptor &&) = delete;
   ForwardTest_Request_Interceptor &operator= (ForwardTest_Request_Interceptor const &) = delete;
   ForwardTest_Request_Interceptor &operator= (ForwardTest_Request_Interceptor &&) = delete;
-  // dotr.
+  explicit ForwardTest_Request_Interceptor (CORBA::Object_ptr forward_location);
+  ~ForwardTest_Request_Interceptor () override = default;
 
   void forward_reference (CORBA::Object_ptr forward_location);
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 
@@ -50,7 +46,7 @@ public:
 
   bool forward_location_done () const;
 private:
-  char const *myname_;
+  char const * const myname_;
   CORBA::Object_var forward_location_;
   bool forward_location_done_ {};
 };

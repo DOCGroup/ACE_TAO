@@ -16,6 +16,7 @@
 #define FAULT_DETECTOR_I_H_
 #include /**/ <ace/pre.h>
 #include <ace/ACE.h>
+#include <atomic>
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -78,9 +79,9 @@ namespace TAO
 
     /**
      * Start the thread associated with this fault detector.
-     * @param threadManager to track this thread.
+     * @param thread_manager to track this thread.
      */
-    void start(ACE_Thread_Manager & threadManager);
+    int start (ACE_Thread_Manager & thread_manager);
 
     /**
      * Request that this detector shut itself down.
@@ -114,17 +115,21 @@ namespace TAO
      */
     static ACE_THR_FUNC_RETURN thr_func (void * arg);
 
-    ///////////////
-    // Static data
   private:
+    /// @name Disabled operations
+    /// @{
+    /// @}
+
+    /// @name Static data
+    /// @{
     /**
      * Time between polls for all fault detectors in this process.
      */
     static ACE_Time_Value sleep_time_;
+    /// @}
 
-    ///////////////
-    // Data members
-  private:
+    /// @name Data members
+    /// @{
     /**
      * The factory that "owns" us."
      */
@@ -163,7 +168,8 @@ namespace TAO
     /**
      * An atomic flag.  If true, this fault detector should leave.
      */
-    int quit_requested_;
+    std::atomic<bool> quit_requested_ {};
+    /// @}
   };
 }   // namespace TAO
 

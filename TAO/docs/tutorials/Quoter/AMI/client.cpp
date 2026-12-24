@@ -37,7 +37,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     // Create and activate the handler...
     int response_count {};
-    Single_Query_Stock_Handler_i handler_i (&response_count);
+    Single_Query_Stock_Handler_i handler_i (response_count);
     Quoter::AMI_Single_Query_StockHandler_var handler =
       handler_i._this ();
 
@@ -53,19 +53,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         if (CORBA::is_nil (stock.in ())) {
           cerr << "Cannot get single query interface for <"
                << argv[i] << ">" << endl;
+          continue;
         }
 
         stock->sendc_get_price_and_names (handler.in ());
         ++request_count;
       }
-      catch (Quoter::Invalid_Stock_Symbol &) {
+      catch (Quoter::Invalid_Stock_Symbol const &) {
         cerr << "Invalid stock symbol <"
              << argv[i] << ">" << endl;
       }
     }
 
-    while (response_count < request_count
-           && orb->work_pending ()) {
+    while (response_count < request_count) {
       orb->perform_work ();
     }
 

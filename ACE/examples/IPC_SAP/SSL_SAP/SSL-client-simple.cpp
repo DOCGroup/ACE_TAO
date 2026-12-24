@@ -4,8 +4,6 @@
 // is useful as a baseline to compare against ORB-level performance
 // for the same types of data.
 
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
@@ -14,10 +12,13 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/Null_Mutex.h"
 #include "ace/Truncate.h"
+#include "ace/OS_NS_string.h"
 
 #include "ace/SSL/SSL_SOCK_Connector.h"
 
 #include "SSL-client-simple.h"
+#include <cstring>
+#include <iterator>
 
 Options::Options ()
   : host_ (ACE_DEFAULT_SERVER_HOST),
@@ -61,9 +62,7 @@ Options::init ()
 
   std::memcpy (this->message_buf_, &length, sizeof length);
 
-  ACE_OS::memset ((void *) (this->message_buf_ + sizeof (ACE_UINT32)),
-                  'a',
-                  this->message_len_ - sizeof (ACE_UINT32));
+  std::memset (this->message_buf_ + sizeof (ACE_UINT32), 'a', this->message_len_ - sizeof (ACE_UINT32));
 
   return 0;
 }
@@ -106,8 +105,9 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("2h:i:m:p:q:sT:"), 1);
 
   for (int c; (c = getopt ()) != -1; )
-  //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
+    {
+      //FUZZ: enable check_for_lack_ACE_OS
+      switch (c)
       {
       case '2': // Disable the oneway client.
         this->oneway_ = 0;
@@ -125,9 +125,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         this->port_ = ACE_OS::atoi (getopt.opt_arg ());
         break;
       case 'q':
-        ACE_OS::strncpy (this->quit_string_,
-                         ACE_TEXT_ALWAYS_CHAR (getopt.opt_arg ()),
-                         QUIT_STRING_SIZE);
+        ACE_OS::strsncpy (this->quit_string_, ACE_TEXT_ALWAYS_CHAR (getopt.opt_arg ()), std::size (this->quit_string_));
         break;
       case 's':
         this->io_source_ = ACE_STDIN;
@@ -143,6 +141,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("[-s] [-T <sleep_time>]\n")),
                           -1);
       }
+    }
 
   return this->init ();
 }
@@ -237,19 +236,19 @@ Options::oneway_client_test ()
        (r_bytes = this->read (request, len, iteration)) > 0;
        // Transmit at the proper rate.
        ACE_OS::sleep (this->sleep_time ()))
-    if (ACE_OS::memcmp (request,
-                        this->quit_string (),
-                        std::strlen (this->quit_string ())) == 0)
-      {
-        break;
-      }
-    else if (cli_stream.send_n (request, r_bytes) == -1)
+    {
+      if (std::memcmp (request, this->quit_string (), std::strlen (this->quit_string ())) == 0)
+        {
+          break;
+        }
+      else if (cli_stream.send_n (request, r_bytes) == -1)
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n"),
                     ACE_TEXT ("send_n")));
         break;
       }
+    }
 
   // Close the connection.
   cli_stream.close ();
@@ -291,12 +290,11 @@ Options::twoway_client_test ()
        (r_bytes = this->read (request, len, iteration)) > 0;
        // Transmit at the proper rate.
        ACE_OS::sleep (this->sleep_time ()))
-    if (ACE_OS::memcmp (request,
-                        this->quit_string (),
-                        std::strlen (this->quit_string ())) == 0)
-      {
-        break;
-      }
+    {
+      if (std::memcmp (request, this->quit_string (), std::strlen (this->quit_string ())) == 0)
+        {
+          break;
+        }
 
     // Transmit <request> to the server.
       else
@@ -325,7 +323,8 @@ Options::twoway_client_test ()
           }
 
         timer.stop_incr ();
-      }
+        }
+    }
 
   ACE_Time_Value tv;
 
@@ -334,7 +333,7 @@ Options::twoway_client_test ()
   double const messages_per_sec = iteration * double (ACE_ONE_SECOND_IN_USECS) / real_time;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) messages = %d\n(%t) usec-per-message = %f\n(%t) messages-per-second = %0.00f\n"),
+              ACE_TEXT ("(%t) messages = %B\n(%t) usec-per-message = %f\n(%t) messages-per-second = %0.00f\n"),
               iteration,
               real_time / double (iteration),
               messages_per_sec < 0 ? 0 : messages_per_sec));

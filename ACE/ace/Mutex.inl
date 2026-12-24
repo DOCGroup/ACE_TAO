@@ -204,7 +204,7 @@ ACE_INLINE int
 ACE_Mutex::remove ()
 {
 // ACE_TRACE ("ACE_Mutex::remove");
-  int result = 0;
+  int result {};
 #ifdef ACE_MUTEX_USE_PROCESS_LOCK
   // In the case of a interprocess mutex, the owner is the first
   // process that created the shared memory object. In this case, the
@@ -214,7 +214,7 @@ ACE_Mutex::remove ()
   // shm_open needs to be deleted as well.
   if (this->process_lock_)
     {
-      if (this->removed_ == false)
+      if (!this->removed_)
         {
           this->removed_ = true;
           // Only destroy the lock if we're the ones who initialized
@@ -247,7 +247,7 @@ ACE_Mutex::remove ()
     }
 #endif /* ACE_MUTEX_USE_PROCESS_LOCK */
 
-  if (this->removed_ == false)
+  if (!this->removed_)
     {
       this->removed_ = true;
       result = ACE_OS::mutex_destroy (&this->lock_);

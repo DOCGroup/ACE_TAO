@@ -68,9 +68,9 @@ void
 TAO_PG_PropertyManager::remove_default_properties (PortableGroup::Properties const & props)
 {
   if (props.length () == 0)
-    {
-      return;  // @@ Throw CORBA::BAD_PARAM instead?
-    }
+  {
+    return;  // @@ Throw CORBA::BAD_PARAM instead?
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->lock_);
 
@@ -88,9 +88,9 @@ TAO_PG_PropertyManager::set_type_properties (
   CORBA::ULong num_overrides = overrides.length ();
 
   if (num_overrides == 0)
-    {
-      return;  // Throw CORBA::BAD_PARAM exception instead?
-    }
+  {
+    return;  // Throw CORBA::BAD_PARAM exception instead?
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->lock_);
 
@@ -157,9 +157,9 @@ TAO_PG_PropertyManager::remove_type_properties (
     PortableGroup::Properties const & props)
 {
   if (props.length () == 0)
-    {
-      return;  // @@ Throw CORBA::BAD_PARAM instead?
-    }
+  {
+    return;  // @@ Throw CORBA::BAD_PARAM instead?
+  }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->lock_);
 
@@ -288,9 +288,9 @@ TAO_PG_PropertyManager::remove_properties (
 {
   CORBA::ULong const num_removed = to_be_removed.length ();
   if (num_removed == 0)
-    {
-      return;  // @@ Throw CORBA::BAD_PARAM instead?
-    }
+  {
+    return;  // @@ Throw CORBA::BAD_PARAM instead?
+  }
 
   CORBA::ULong const old_length = properties.length ();
 

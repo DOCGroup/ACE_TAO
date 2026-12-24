@@ -5,7 +5,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-static int test_try_lock_flag =
+static bool test_try_lock_flag =
 #if defined (ACE_HAS_MUTEX_TIMEOUTS) && !defined (ACE_HAS_WTHREADS)
 true;
 #else
@@ -22,13 +22,13 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("t"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 't':
-        test_try_lock_flag = 0;
+        test_try_lock_flag = false;
         break;
 
       case '?':
@@ -45,7 +45,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 static int
-check_for_nil (CORBA::Object_ptr obj, char const *msg)
+check_for_nil (CORBA::Object_ptr const obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
     {
@@ -106,7 +106,7 @@ test_named_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
       larry_mutex1 = rt_orb->create_named_mutex ("larry",
                                                  created_flag);
 
-      if (created_flag != 1)
+      if (!created_flag)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "ERROR: Expected named mutex larry to be created, but it wasn't\n"),
                           -1);
@@ -114,7 +114,7 @@ test_named_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
       moe_mutex1 = rt_orb->create_named_mutex ("moe",
                                                created_flag);
 
-      if (created_flag != 1)
+      if (!created_flag)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "ERROR: Expected named mutex moe to be created, but it wasn't\n"),
                           -1);
@@ -129,14 +129,13 @@ test_named_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
         larry_mutex2 = rt_orb->create_named_mutex ("larry",
                                                    created_flag);
 
-        if (created_flag != 0)
+        if (created_flag)
           ACE_ERROR_RETURN ((LM_ERROR,
                              "ERROR: Expected named mutex to already be created, but it wasn't\n"),
                             -1);
 
         // test the pointers...
-        if (reinterpret_cast<void *> (larry_mutex1.in ())
-            != reinterpret_cast<void *> (larry_mutex2.in ()))
+        if (larry_mutex1.in () != larry_mutex2.in ())
           ACE_ERROR_RETURN ((LM_ERROR,
                              "ERROR: Should have gotten the same mutex, but didn't\n"),
                             -1);
@@ -152,8 +151,7 @@ test_named_mutex_simple (RTCORBA::RTORB_ptr rt_orb)
         larry_mutex3 = rt_orb->open_named_mutex ("larry");
 
         // test the pointers...
-        if (reinterpret_cast<void *> (larry_mutex1.in ())
-            != reinterpret_cast<void *> (larry_mutex3.in ()))
+        if (larry_mutex1.in () != larry_mutex3.in ())
           ACE_ERROR_RETURN ((LM_ERROR,
                              "ERROR: Should have gotten the same mutex, but didn't\n"),
                             -1);
@@ -215,11 +213,12 @@ test_named_mutex_exception (RTCORBA::RTORB_ptr rt_orb)
 #endif /* TAO_HAS_NAMED_RT_MUTEXES == 1 */
 
 #if defined (ACE_HAS_THREADS)
-const size_t MAX_ITERATIONS=10;
-const size_t MAX_THREADS=4;
+constexpr size_t MAX_ITERATIONS {10};
+constexpr size_t MAX_THREADS {4};
 
 struct Mutex_Test_Data
 {
+  // These pointers are borrowed for the duration of the joined test threads.
   RTCORBA::Mutex_ptr mutex {};
   int *shared_var {};
   int *error_flag {};
@@ -228,24 +227,24 @@ struct Mutex_Test_Data
 static void *
 mutex_test_thread (void *args)
 {
-  Mutex_Test_Data * const data = reinterpret_cast<Mutex_Test_Data *> (args);
+  Mutex_Test_Data * const data = static_cast<Mutex_Test_Data *> (args);
 
   RTCORBA::Mutex_ptr const mutex = data->mutex;
-  int *shared_var = data->shared_var;
+  int * const shared_var = data->shared_var;
 
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (nullptr)));
 
   try
     {
-      for (size_t i {}; i < MAX_ITERATIONS / 2; i++)
+      for (size_t i {}; i < MAX_ITERATIONS / 2; ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = trying to lock on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = trying to lock on iteration %B\n"),
                       i));
           mutex->lock ();
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = locked on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = locked on iteration %B\n"),
                       i));
 
           // Check if the shared var is a value it shouldn't be when
@@ -277,7 +276,7 @@ mutex_test_thread (void *args)
           mutex->unlock ();
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = unlocked on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = unlocked on iteration %B\n"),
                       i));
         }
     }
@@ -300,19 +299,18 @@ test_mutex_threads (RTCORBA::RTORB_ptr rt_orb)
 
   Mutex_Test_Data test_data {};
 
-  const u_int n_threads = MAX_THREADS;
   int shared_var {};
   int error_flag {};
 
   try
     {
-      RTCORBA::Mutex_ptr mutex = rt_orb->create_mutex ();
+      RTCORBA::Mutex_var const mutex = rt_orb->create_mutex ();
 
-      test_data.mutex = mutex;
+      test_data.mutex = mutex.in ();
       test_data.shared_var = &shared_var;
       test_data.error_flag = &error_flag;
 
-      if (ACE_Thread_Manager::instance ()->spawn_n (n_threads,
+      if (ACE_Thread_Manager::instance ()->spawn_n (MAX_THREADS,
                                                     ACE_THR_FUNC (mutex_test_thread),
                                                     (void *) &test_data,
                                                     THR_NEW_LWP | THR_DETACHED) == -1)
@@ -322,8 +320,6 @@ test_mutex_threads (RTCORBA::RTORB_ptr rt_orb)
 
       // Wait for the threads to exit.
       ACE_Thread_Manager::instance ()->wait ();
-
-      CORBA::release (mutex);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -339,7 +335,7 @@ static void *
 mutex_test_try_lock_thread (void *args)
 {
   // test out try_lock() failure cases
-  Mutex_Test_Data * const data = reinterpret_cast<Mutex_Test_Data *> (args);
+  Mutex_Test_Data * const data = static_cast<Mutex_Test_Data *> (args);
 
   RTCORBA::Mutex_ptr const mutex = data->mutex;
   CORBA::Boolean result {};
@@ -380,9 +376,9 @@ mutex_test_try_lock_thread (void *args)
           ACE_Time_Value measured {};
           timer.elapsed_time (measured);
           ACE_DEBUG ((LM_DEBUG,
-                      "try_lock returned after %u secs, %u usecs\n",
+                      "try_lock returned after %: secs, %q usecs\n",
                       measured.sec (),
-                      measured.usec()));
+                      static_cast<ACE_INT64> (measured.usec ())));
 
           if ((measured.sec() == 4 && measured.usec() >= 500000)
               || (measured.sec() == 5 && measured.usec() <= 500000))
@@ -416,7 +412,7 @@ test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
 
   try
     {
-      RTCORBA::Mutex_ptr mutex = rt_orb->create_mutex ();
+      RTCORBA::Mutex_var const mutex = rt_orb->create_mutex ();
 
       // Test out try_lock and keep the lock so that the spawned task
       // can test out try_lock failure cases
@@ -428,7 +424,7 @@ test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
                             -1);
         }
 
-      test_data.mutex = mutex;
+      test_data.mutex = mutex.in ();
       test_data.shared_var = &shared_var;
       test_data.error_flag = &error_flag;
 
@@ -445,8 +441,6 @@ test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
       ACE_Thread_Manager::instance ()->wait ();
 
       mutex->unlock ();
-
-      CORBA::release (mutex);
     }
   catch (CORBA::Exception const &ex)
     {

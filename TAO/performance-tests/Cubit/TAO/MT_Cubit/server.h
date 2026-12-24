@@ -53,7 +53,7 @@ extern "C" STATUS vmeDevCreate (char *);
 class Server
 {
 public:
-  Server ();
+  Server () = default;
   Server (Server const &) = delete;
   Server (Server &&) = delete;
   Server &operator= (Server const &) = delete;

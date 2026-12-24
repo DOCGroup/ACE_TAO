@@ -38,6 +38,8 @@
 
 #include /**/ "ace/config-all.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -181,7 +183,7 @@ private:
   ACE_TCHAR client_id_[ACE_MAXCLIENTIDLEN] {};
 
   /// Sleep hook.
-  void (*sleep_hook_)(void *);
+  void (*sleep_hook_)(void *) {};
 };
 
 // b..
@@ -201,8 +203,8 @@ using ACE_TPQ_ENTRY = ACE_TSS<ACE_TPQ_Entry>;
 class ACE_Export ACE_TSS_TPQ_Entry : public ACE_TPQ_ENTRY
 {
 public:
-  ACE_TSS_TPQ_Entry (const ACE_TSS_TPQ_Entry &) = delete;
-  void operator= (const ACE_TSS_TPQ_Entry &) = delete;
+  ACE_TSS_TPQ_Entry (ACE_TSS_TPQ_Entry const &) = delete;
+  ACE_TSS_TPQ_Entry &operator= (ACE_TSS_TPQ_Entry const &) = delete;
   /// These are passed to the constructor of ACE_TPQ_Entry in
   /// make_TSS_TYPE
   ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,
@@ -212,7 +214,11 @@ public:
   ACE_TSS_TPQ_Entry &operator= (ACE_TSS_TPQ_Entry &&) = delete;
 
   /// Allows us to pass args to the construction of the TSS object.
+#if defined (ACE_NO_TSS_TOKENS)
+  ACE_TPQ_Entry *make_TSS_TYPE () const;
+#else
   ACE_TPQ_Entry *make_TSS_TYPE () const override;
+#endif /* ACE_NO_TSS_TOKENS */
 
   /// Operator overloading and inheritance don't mix.
   operator ACE_TPQ_Entry *();
@@ -223,7 +229,11 @@ public:
 #if defined (ACE_NO_TSS_TOKENS)
   ACE_TPQ_Entry *operator-> ()
     {
-      return (ACE_TPQ_Entry *) this;
+      return this;
+    }
+  ACE_TPQ_Entry const *operator-> () const
+    {
+      return this;
     }
 #endif /* ACE_NO_TSS_TOKENS */
 

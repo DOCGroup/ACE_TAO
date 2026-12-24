@@ -4,10 +4,9 @@
 struct Client_Options
 {
   int iterations {5};
-  int shutdown_server {};
+  bool shutdown_server {};
   ACE_TCHAR const *ior {};
 };
-
 
 static int
 parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
@@ -27,7 +26,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
         break;
 
       case 'x':
-        options.shutdown_server = 1;
+        options.shutdown_server = true;
         break;
 
       case '?':
@@ -42,7 +41,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                           -1);
       }
 
-  if (options.ior == 0)
+  if (options.ior == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Error: No IOR specified\n"),
@@ -55,12 +54,12 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       int const result = parse_args (argc, argv, options);
       if (result != 0)
       {
@@ -81,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i {}; i < options.iterations; i++)
+      for (int i {}; i < options.iterations; ++i)
         {
           test->method ();
         }

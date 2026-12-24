@@ -85,7 +85,7 @@ NS_group_svc::set_name_context( CosNaming::NamingContextExt_ptr nc)
 }
 
 bool
-NS_group_svc::group_exist ( ACE_TCHAR const* group_name )
+NS_group_svc::group_exist (ACE_TCHAR const *group_name) const
 {
   if (group_name == nullptr )
     {
@@ -374,7 +374,7 @@ NS_group_svc::group_unbind (ACE_TCHAR const *path)
  * Displays all object groups that currently exist in the naming service.
  */
 int
-NS_group_svc::group_list ()
+NS_group_svc::group_list () const
 {
   // KCS: The group list is independent of locations. I created a new operation in the
   // naming manager IDL to support requesting the group list - which is a list of names
@@ -396,8 +396,9 @@ NS_group_svc::group_list ()
 }
 
 int
-NS_group_svc::display_load_policy_group(FT_Naming::LoadBalancingStrategyValue strategy,
-                                        ACE_TCHAR const *display_label)
+NS_group_svc::display_load_policy_group (
+  FT_Naming::LoadBalancingStrategyValue strategy,
+  ACE_TCHAR const *display_label) const
 {
   if( display_label == nullptr )
     {

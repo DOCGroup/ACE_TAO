@@ -30,7 +30,7 @@ ACE_Based_Pointer_Basic<CONCRETE>::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntarget_ = %d\n"), this->target_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("base_offset_ = %d\n"), this->base_offset_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("computed pointer = %x\n"), ACE_Based_Pointer_Basic::based (this)));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("computed pointer = %@\n"), ACE_Based_Pointer_Basic::based (this)));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -51,8 +51,6 @@ ACE_Based_Pointer<CONCRETE>::ACE_Based_Pointer (void const *base_addr, int)
 
 template <class CONCRETE>
 ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic ()
-  : target_ (0),
-    base_offset_ (0)
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic");
   void *base_addr {};
@@ -67,8 +65,6 @@ ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic ()
 
 template <class CONCRETE>
 ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic (void const *base_addr, int)
-  : target_ (0),
-    base_offset_ (0)
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic");
   this->base_offset_ = reinterpret_cast<char const *> (this) - static_cast<char const *> (base_addr);
@@ -76,14 +72,14 @@ ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic (void const *base_add
 
 template <class CONCRETE>
 ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic (CONCRETE *rhs)
-  : target_ (0),
-    base_offset_ (0)
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic");
 
   if (rhs == nullptr)
-    // Store a value of <target_> that indicate "NULL" pointer.
-    this->target_ = -1;
+    {
+      // Store a value of <target_> that indicate "NULL" pointer.
+      this->target_ = -1;
+    }
   else
     {
       void *base_addr {};
@@ -95,7 +91,7 @@ ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic (CONCRETE *rhs)
       ACE_BASED_POINTER_REPOSITORY::instance ()->find (this,
                                                        base_addr);
       this->base_offset_ = static_cast<char *> (static_cast<void *> (this)) - static_cast<char *> (base_addr);
-      this->target_ = (static_cast<char *> (static_cast<void *> (rhs)) - static_cast<char *> (base_addr));
+      this->target_ = static_cast<char *> (static_cast<void *> (rhs)) - static_cast<char *> (base_addr);
     }
 }
 

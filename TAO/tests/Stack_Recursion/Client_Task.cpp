@@ -20,7 +20,7 @@ Client_Task::svc ()
     {
       this->validate_connections ();
 
-      for (int i = 0; i != this->event_count_; ++i)
+      for (int i {}; i != this->event_count_; ++i)
         {
 #if 0
           if (i%100 == 0)
@@ -43,7 +43,7 @@ Client_Task::svc ()
 void
 Client_Task::validate_connections ()
 {
-  for (int i = 0 ; i != 100; ++i)
+  for (int i {} ; i != 100; ++i)
     {
       try
         {

@@ -52,11 +52,11 @@ ACE_ICMP_Socket::recv (void * buf,
 
   int addr_len = addr.get_size ();
   ssize_t const status = ACE_OS::recvfrom (this->get_handle (),
-                                           static_cast<char *> (buf),
-                                           n,
-                                           flags,
-                                           static_cast<sockaddr *> (addr.get_addr ()),
-                                           &addr_len);
+                                     static_cast<char *> (buf),
+                                     n,
+                                     flags,
+                                     static_cast<sockaddr *> (addr.get_addr ()),
+                                     &addr_len);
   addr.set_size (addr_len);
 
   return status;
@@ -164,7 +164,7 @@ ACE_ICMP_Socket::calculate_checksum (unsigned short * paddress,
 
   if (nleft == 1)
     {
-      *((unsigned char *) &answer) = *((unsigned char *) w);
+      *reinterpret_cast<unsigned char *> (&answer) = *reinterpret_cast<unsigned char const *> (w);
       sum += answer;
     }
 

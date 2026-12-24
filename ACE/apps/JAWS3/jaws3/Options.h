@@ -6,6 +6,7 @@
 
 #include "jaws3/Export.h"
 #include "jaws3/Config_File.h"
+#include <memory>
 
 #define JAWS_DEFAULT_MIN_THYBRID_THREADS "1"
 #define JAWS_DEFAULT_MAX_THYBRID_THREADS "-1"
@@ -32,7 +33,7 @@ public:
   }
 
 private:
-  JAWS_Config_File *cf_;
+  std::unique_ptr<JAWS_Config_File> cf_;
 };
 
 #endif /* JAWS_OPTIONS_H */

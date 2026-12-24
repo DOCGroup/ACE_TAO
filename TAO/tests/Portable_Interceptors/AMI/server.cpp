@@ -1,13 +1,14 @@
 #include "Echo.h"
-#include <memory>
 #include "Server_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 struct Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_file { ACE_TEXT ("test.ior") };
 };
 
 int
@@ -17,7 +18,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
+    {
+      switch (c)
       {
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -32,6 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
                            argv [0]),
                           -1);
       }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -39,14 +42,16 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
+      Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
-        PortableInterceptor::ORBInitializer_var initializer (
-            new Server_ORBInitializer);
-        PortableInterceptor::register_orb_initializer (initializer.in ());
+        return 1;
       }
+
+      PortableInterceptor::ORBInitializer_var initializer (new Server_ORBInitializer);
+      PortableInterceptor::register_orb_initializer (initializer.in ());
 
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
@@ -66,15 +71,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv, options) != 0)
-        {
-          return 1;
-        }
-
-      Echo *echo_impl;
-      ACE_NEW_RETURN (echo_impl,
-                      Echo (orb.in ()),
-                      1);
+      // Keep the pointer for activate_object while transferring ownership to the var.
+      Echo *const echo_impl = new Echo (orb.in ());
       PortableServer::ServantBase_var owner_transfer (echo_impl);
 
       PortableServer::ObjectId_var id =
@@ -90,10 +88,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s",
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

@@ -1,6 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Sched_Params.h"
-#include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_main.h"
 
@@ -30,11 +29,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-      char const *name = "ScheduleService";
-      if (command_line.get_argc() > 1)
-        {
-          name = command_line.get_ASCII_argv()[1];
-        }
+      char const * const name = command_line.get_argc () > 1
+        ? command_line.get_ASCII_argv ()[1]
+        : "ScheduleService";
       ACE_Scheduler_Factory::use_config (naming_context.in (), name);
 
       RtecScheduler::RT_Info_Set_var infos {};
@@ -58,6 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Dump_Schedule");
+      return 1;
     }
 
   return 0;

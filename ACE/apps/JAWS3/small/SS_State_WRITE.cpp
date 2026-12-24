@@ -1,9 +1,9 @@
 #include "ace/FILE_Connector.h"
 #include "ace/FILE_Addr.h"
 #include "ace/FILE_IO.h"
-#include <memory>
 
-#include "jaws3/IO.h"
+#include "jaws3/Jaws_IO.h"
+#include <memory>
 
 #include "SS_State_WRITE.h"
 #include "SS_State_ERROR.h"
@@ -36,14 +36,11 @@ TeraSS_State_WRITE::service (JAWS_Event_Completer *ec, void *data)
 }
 
 JAWS_Protocol_State *
-TeraSS_State_WRITE::transition ( JAWS_Event_Result const &result
-                               , void *data
-                               , void *act
-                               )
+TeraSS_State_WRITE::transition (JAWS_Event_Result const &result, void *, void *act)
 {
   // Clean up FILE.
 
-  (static_cast<ACE_FILE_IO *> (act))->close ();
+  static_cast<ACE_FILE_IO *> (act)->close ();
 
   // In the WRITE state, move to DONE state if success, ERROR if error.
 

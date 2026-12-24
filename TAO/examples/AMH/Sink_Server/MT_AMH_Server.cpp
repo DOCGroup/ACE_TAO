@@ -3,6 +3,7 @@
 
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdlib.h"
 
 MT_AMH_Server::MT_AMH_Server (int &argc, ACE_TCHAR **argv)
   : Base_Server (argc, argv)
@@ -12,7 +13,7 @@ MT_AMH_Server::MT_AMH_Server (int &argc, ACE_TCHAR **argv)
 void
 MT_AMH_Server::usage (char const *message)
 {
-  static const char * usage =
+  static constexpr char usage[] =
     "invoke as: mt_server -o <ior_output_file>\n"
     " -n <num_threads>\n"
     "-s <sleep_time (in microseconds)>\n";

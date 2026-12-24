@@ -9,15 +9,16 @@
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
 struct Options
 {
-  ACE_TCHAR const *ior_output_file {};
-  ACE_TCHAR const *input_ior {};
-  CORBA::ULong max_count {20};
+  ACE_TString ior_output_file;
+  ACE_TString input_ior;
   A::RunMode mode {A::RM_SLAVE};
+  CORBA::ULong max_count {20};
 };
 
 int
@@ -37,8 +38,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         break;
       case 'm':
         options.mode = A::RM_MASTER;
-        if (options.ior_output_file == 0)
-          options.ior_output_file = ACE_TEXT ("master.ior");
         break;
       case 'c':
         options.max_count = ACE_OS::atoi (get_opts.opt_arg ());
@@ -57,11 +56,17 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         break;
       }
 
-  if (options.ior_output_file == 0)
-    options.ior_output_file = ACE_TEXT ("slave.ior");
+  if (options.ior_output_file.empty ())
+    {
+      options.ior_output_file = options.mode == A::RM_MASTER
+        ? ACE_TEXT ("master.ior") : ACE_TEXT ("slave.ior");
+    }
 
-  if (options.input_ior == 0)
-    options.input_ior = (options.mode == A::RM_SLAVE ? ACE_TEXT ("file://master.ior") : ACE_TEXT ("file://slave.ior"));
+  if (options.input_ior.empty ())
+    {
+      options.input_ior = options.mode == A::RM_SLAVE
+        ? ACE_TEXT ("file://master.ior") : ACE_TEXT ("file://slave.ior");
+    }
 
   // Indicates successful parsing of the command line
   return 0;
@@ -70,9 +75,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
+      Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
@@ -94,65 +99,63 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // create, activate and initialize AMI reply handler
-      Test_Reply_i test_i_rh_srv(orb.in (),
-                                 options.max_count,
-                                 options.mode);
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (test_i_rh_srv));
+      Test_Reply_i test_i_rh_srv (orb.in (), options.max_count, options.mode);
+      PortableServer::ObjectId_var const handler_id = root_poa->activate_object (std::addressof (test_i_rh_srv));
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const handler_object = root_poa->id_to_reference (handler_id.in ());
 
-      A::AMI_TestHandler_var const rh = A::AMI_TestHandler::_narrow (object.in ());
+      A::AMI_TestHandler_var const rh = A::AMI_TestHandler::_narrow (handler_object.in ());
 
       test_i_rh_srv.test_handler ().set_reply_handler (rh.in ());
 
       // create and activate test servant
       Test_i test_i_srv (orb.in (), rh.in (), options.mode);
 
-      id = root_poa->activate_object (std::addressof (test_i_srv));
+      PortableServer::ObjectId_var const test_id = root_poa->activate_object (std::addressof (test_i_srv));
 
-      object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const test_object = root_poa->id_to_reference (test_id.in ());
 
-      A::Test_var const test_var = A::Test::_narrow (object.in ());
+      A::Test_var const test_var = A::Test::_narrow (test_object.in ());
 
       CORBA::String_var const ior = orb->object_to_string (test_var.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Servant activated\n"));
 
-      // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
-        {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
-          if (!output_file)
+      // Write the IOR to the configured output file.
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+          ACE_OS::fclose);
+        if (!output_file)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               options.ior_output_file),
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file.c_str ()),
                               1);
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-        }
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
 
       A::Test_var opponent;
-      do {
-        if (options.mode == A::RM_SLAVE)
+      do
         {
-          ACE_OS::sleep (ACE_Time_Value (0, 100));
-        }
+          if (options.mode == A::RM_SLAVE)
+          {
+            ACE_OS::sleep (ACE_Time_Value (0, 100));
+          }
 
-        // get object reference for opponent
-        object = orb->string_to_object (options.input_ior);
-        opponent = A::Test::_narrow (object.in ());
-      } while (options.mode == A::RM_SLAVE && CORBA::is_nil (opponent.in ()));
+          // Get object reference for opponent.
+          CORBA::Object_var const object = orb->string_to_object (options.input_ior.c_str ());
+          opponent = A::Test::_narrow (object.in ());
+        }
+      while (options.mode == A::RM_SLAVE && CORBA::is_nil (opponent.in ()));
 
       if (CORBA::is_nil (opponent.in ()))
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot resolve opponent IOR: %s",
-                           options.input_ior),
-                           1);
-      }
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot resolve opponent IOR: %s"), options.input_ior.c_str ()), 1);
+        }
 
       // register opponent
       test_i_srv.set_opponent (opponent.in ());

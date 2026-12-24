@@ -9,7 +9,6 @@
  */
 
 #include "ace/Signal.h"
-#include <cstring>
 
 #include "ace/Service_Config.h"
 #include "ace/Proactor.h"
@@ -23,12 +22,14 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/Message_Block.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_ctype.h"
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
 #include "ace/Task.h"
 
+#include <cstring>
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms
@@ -218,7 +219,8 @@ Receiver::Receiver ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, mutex_);
   ++sessions_;
-  ACE_DEBUG ((LM_DEBUG, "Receiver Ctor sessions_=%d\n", sessions_));
+  ACE_DEBUG ((LM_DEBUG, "Receiver Ctor sessions_=%Ld\n",
+              sessions_));
 }
 
 Receiver::~Receiver ()
@@ -226,7 +228,7 @@ Receiver::~Receiver ()
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, mutex_);
   --sessions_;
   ACE_OS::closesocket (this->handle_);
-  ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor sessions_=%d\n", sessions_));
+  ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor sessions_=%Ld\n", sessions_));
 }
 
 //  return true if we alive, false  we commited suicide
@@ -334,12 +336,12 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     {
       ACE_DEBUG ((LM_DEBUG, "handle_read_stream called\n"));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_read", result.bytes_to_read ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered", result.bytes_transferred ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long) result.completion_key ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "message_block", result.message_block ().rd_ptr ()));
@@ -383,12 +385,12 @@ Receiver::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
       ACE_DEBUG ((LM_DEBUG, "handle_write_stream called\n"));
 
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_write", result.bytes_to_write ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered", result.bytes_transferred ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long) result.completion_key ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
     }
@@ -531,11 +533,13 @@ int Sender::open (ACE_TCHAR const *host, u_short port)
     }
 
   if (duplex != 0)
-    // Start an asynchronous read file
-    if (this->initiate_read_stream () == -1)
-      {
-        return -1;
-      }
+    {
+      // Start an asynchronous read file
+      if (this->initiate_read_stream () == -1)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -602,12 +606,12 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
       result.message_block ().rd_ptr (result.message_block ().rd_ptr () - result.bytes_transferred ());
 
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_write", result.bytes_to_write ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered", result.bytes_transferred ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long) result.completion_key ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "message_block", result.message_block ().rd_ptr ()));
@@ -644,12 +648,12 @@ Sender::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
       result.message_block ().rd_ptr ()[result.bytes_transferred ()] = '\0';
 
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_read", result.bytes_to_read ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered", result.bytes_transferred ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (u_long) result.completion_key ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "message_block", result.message_block ().rd_ptr ()));
@@ -704,7 +708,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != EOF)
-    switch (c)
+    {
+      switch (c)
       {
       case 'd': // duplex
         duplex = ACE_OS::atoi (get_opt.opt_arg ());
@@ -733,6 +738,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           {
             break;
           }
+        [[fallthrough]];
       case 'u':
       default:
         ACE_ERROR ((LM_ERROR, "%p.",
@@ -753,6 +759,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
         return -1;
       }
+    }
 
   return 0;
 }
@@ -786,7 +793,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   int rc = -1;
   int i;
-  char c;
 
   if (host == 0) // Acceptor
     {
@@ -804,14 +810,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       for (i = 0; i < senders; ++i)
-        if (send_list[i]->open (host, port) == 0)
         {
-          ++rc;
+          if (send_list[i]->open (host, port) == 0)
+          {
+            ++rc;
+          }
         }
     }
 
   if (rc > 0)
     {
+      char c;
       cout << "Press any key to stop=>" << flush;
       cin.clear ();
       cin >> c;

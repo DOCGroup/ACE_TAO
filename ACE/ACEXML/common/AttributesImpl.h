@@ -15,6 +15,7 @@
 
 #include "ACEXML/common/Attributes.h"
 #include "ace/Containers_T.h"
+#include <memory>
 
 #if !defined ACEXML_AttributesImpl_Default_Size
 #define ACEXML_AttributesImpl_Default_Size 20
@@ -34,8 +35,9 @@ class ACEXML_Export ACEXML_Attribute
 public:
   friend class ACEXML_AttributesImpl;
 
-  ACEXML_Attribute ();
+  ACEXML_Attribute () = default;
   ACEXML_Attribute (ACEXML_Attribute const &attr);
+  ACEXML_Attribute (ACEXML_Attribute &&) = default;
 
   /// Initialize all attribute fields.
   ACEXML_Attribute (ACEXML_Char const *uri,
@@ -43,7 +45,7 @@ public:
                     ACEXML_Char const *qName,
                     ACEXML_Char const *type,
                     ACEXML_Char const *value);
-  ~ACEXML_Attribute ();
+  ~ACEXML_Attribute () = default;
 
   /// Set all members.
   void setAttribute (ACEXML_Char const *uri,
@@ -83,18 +85,21 @@ public:
   void value (ACEXML_Char const *value);
 
   ACEXML_Attribute &operator= (ACEXML_Attribute const &rhs);
+  ACEXML_Attribute &operator= (ACEXML_Attribute &&) = default;
 
   /// Comparison operator.
   bool operator!= (ACEXML_Attribute const&rhs) const;
 
 private:
-  /// Namespace URI of an attribute
-  ACEXML_Char *uri_;
+  static bool equal_field (ACEXML_Char const *lhs, ACEXML_Char const *rhs);
 
-  ACEXML_Char *localName_;
-  ACEXML_Char *qName_;
-  ACEXML_Char *type_;
-  ACEXML_Char *value_;
+  /// Namespace URI of an attribute
+  std::unique_ptr<ACEXML_Char[]> uri_ {};
+
+  std::unique_ptr<ACEXML_Char[]> localName_ {};
+  std::unique_ptr<ACEXML_Char[]> qName_ {};
+  std::unique_ptr<ACEXML_Char[]> type_ {};
+  std::unique_ptr<ACEXML_Char[]> value_ {};
 };
 
 /**
@@ -133,7 +138,7 @@ public:
   /**
    * Initialize an AttributesImpl that holds @a size attributes.
    */
-  ACEXML_AttributesImpl (int size = ACEXML_AttributesImpl_Default_Size);
+  explicit ACEXML_AttributesImpl (int size = ACEXML_AttributesImpl_Default_Size);
   ACEXML_AttributesImpl (ACEXML_AttributesImpl const &attrs);
   ~ACEXML_AttributesImpl () override;
 
@@ -281,6 +286,10 @@ public:
   virtual int setValue (size_t index,
                         ACEXML_Char const *value);
 private:
+  // Return attrs_.size () when the name is absent.
+  size_t find_index (ACEXML_Char const *qName) const;
+  size_t find_index (ACEXML_Char const *uri, ACEXML_Char const *localPart) const;
+
   /// Container for all attributes.
   ACEXML_Attribute_Array attrs_;
 };

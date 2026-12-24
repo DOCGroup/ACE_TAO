@@ -8,7 +8,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
                 long msec_sleep)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     poa_ (PortableServer::POA::_duplicate (poa)),
-    nap_time_ ()
+    nap_time_ {}
 {
   this->nap_time_.msec (msec_sleep);
 }

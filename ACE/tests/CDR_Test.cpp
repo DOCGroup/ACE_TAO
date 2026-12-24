@@ -5,7 +5,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include <memory>
 #include "ace/CDR_Stream.h"
@@ -13,9 +12,9 @@
 #include "ace/SString.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_wchar.h"
 
+#include <cstring>
 
 static int n = 4096;
 static int nloops = 100;
@@ -384,6 +383,7 @@ short_stream ()
   }
 
   for (i = 0 ; i < 3; ++i)
+  {
     if (s_array1[i] != s_array[i])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -391,8 +391,10 @@ short_stream ()
                          ACE_TEXT ("short array transfer error")),
                         1);
     }
+  }
 
   for (i = 0 ; i < 3; ++i)
+  {
     if (l_array1[i] != l_array[i])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -400,8 +402,10 @@ short_stream ()
                          ACE_TEXT ("long array transfer error")),
                         1);
     }
+  }
 
   for (i = 0 ; i < 3; ++i)
+  {
     if (!ACE::is_equal (f_array1[i], f_array[i]))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -409,8 +413,10 @@ short_stream ()
                          ACE_TEXT ("float array transfer error")),
                         1);
     }
+  }
 
   for (i = 0 ; i < 3; ++i)
+  {
     if (!ACE::is_equal (d_array1[i], d_array[i]))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -418,6 +424,7 @@ short_stream ()
                          ACE_TEXT ("double array transfer error")),
                         1);
     }
+  }
 
   return 0;
 }

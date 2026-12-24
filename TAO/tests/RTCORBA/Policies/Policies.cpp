@@ -74,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       {
-        RTCORBA::ProtocolList empty_protocols;
+        RTCORBA::ProtocolList const empty_protocols;
 
         RTCORBA::ServerProtocolPolicy_var const policy1 =
           rtorb->create_server_protocol_policy (empty_protocols);
@@ -89,16 +89,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         RTCORBA::ServerProtocolPolicy_var const policy2 =
           RTCORBA::ServerProtocolPolicy::_narrow (policy.in ());
 
-        RTCORBA::ProtocolList_var protocols1 =
-          policy1->protocols ();
-        RTCORBA::ProtocolList_var protocols2 =
-          policy2->protocols ();
+        RTCORBA::ProtocolList_var const protocols1 = policy1->protocols ();
+        RTCORBA::ProtocolList_var const protocols2 = policy2->protocols ();
 
         ACE_ASSERT (protocols1->length () == protocols2->length ());
       }
 
       {
-        RTCORBA::ProtocolList empty_protocols;
+        RTCORBA::ProtocolList const empty_protocols;
 
         RTCORBA::ClientProtocolPolicy_var const policy1 =
           rtorb->create_client_protocol_policy (empty_protocols);
@@ -134,7 +132,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       {
-        RTCORBA::PriorityBands empty_priority_bands;
+        RTCORBA::PriorityBands const empty_priority_bands;
 
         RTCORBA::PriorityBandedConnectionPolicy_var const policy1 =
           rtorb->create_priority_banded_connection_policy (empty_priority_bands);

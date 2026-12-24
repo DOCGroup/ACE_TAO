@@ -12,7 +12,6 @@
 
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/PortableServer/ServantLocatorC.h"
-#include "tao/ORB.h"
 
 /**
  * @class Servant_Locator
@@ -23,7 +22,7 @@
 class Servant_Locator : public PortableServer::ServantLocator
 {
 public:
-  Servant_Locator (CORBA::ORB_ptr orb_ptr);
+  Servant_Locator () = default;
   ~Servant_Locator () override = default;
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
@@ -46,11 +45,9 @@ public:
                    PortableServer::Servant the_servant) override;
 
   /// To be removed..
-  void set (CORBA::Object_var obj);
+  void set (CORBA::Object_ptr obj);
 
  private:
-  CORBA::ORB_var orb_var_;
-
   /// To be removed
   CORBA::Object_var objref_;
 };

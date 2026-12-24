@@ -8,8 +8,8 @@ class  Test_Simple_Test_i
   : public virtual POA_Test::Simple_Test
 {
 public:
-  Test_Simple_Test_i ();
-  ~Test_Simple_Test_i () override;
+  Test_Simple_Test_i () = default;
+  ~Test_Simple_Test_i () override = default;
   Test_Simple_Test_i (Test_Simple_Test_i const &) = delete;
   Test_Simple_Test_i (Test_Simple_Test_i &&) = delete;
   Test_Simple_Test_i &operator= (Test_Simple_Test_i const &) = delete;
@@ -30,7 +30,8 @@ public:
   Hello &operator= (Hello const &) = delete;
   Hello &operator= (Hello &&) = delete;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void test_basic_arg (
       ::CORBA::Long basic,
       ::CORBA::Long_out x) override;
@@ -72,22 +73,22 @@ public:
 
   char *get_string () override;
 
-  virtual
   char * test_unbounded_string (char const *s1, char *&s2, CORBA::String_out s3);
 
   void shutdown () override;
+  /// @}
 
   CORBA::ULong error_count () const;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 
   ACE_thread_t thr_id_;
+  bool const debug_;
 
   CORBA::ULong error_count_ {};
-  bool const debug_;
 };
 
 #include /**/ "ace/post.h"

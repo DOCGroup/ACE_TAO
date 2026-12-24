@@ -19,17 +19,16 @@ public:
   using Cache_Manager = JAWS_Cache_Manager<EXT_ID, FACT, H_FN, E_FN>;
   using Cache_List_Item = JAWS_Cache_List_Item<EXT_ID, FACT, H_FN, E_FN>;
 
-  JAWS_Cache_List (ACE_Allocator *alloc = nullptr, size_t maxsize = 8192);
-  // maxsize is the total number of objects the in memory cache is
-  // willing to manage
+  /// Construct a list that manages at most maxsize objects.
+  explicit JAWS_Cache_List (ACE_Allocator *alloc = nullptr, size_t maxsize = 8192);
   ~JAWS_Cache_List ();
   JAWS_Cache_List (JAWS_Cache_List const &) = delete;
   JAWS_Cache_List (JAWS_Cache_List &&) = delete;
   JAWS_Cache_List &operator= (JAWS_Cache_List const &) = delete;
   JAWS_Cache_List &operator= (JAWS_Cache_List &&) = delete;
 
-  int is_empty () const;
-  int is_full () const;
+  bool is_empty () const;
+  bool is_full () const;
 
   size_t size () const;
   size_t maxsize () const;
@@ -80,7 +79,7 @@ public:
   using Cache_List = JAWS_Cache_List<EXT_ID, FACT, H_FN, E_FN>;
 
   JAWS_Cache_List_Item (EXT_ID const &ext_id, JAWS_Cache_Object *const &int_id);
-  unsigned int priority ();
+  unsigned int priority () const;
 
 private:
   EXT_ID ext_id_;

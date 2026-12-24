@@ -57,7 +57,7 @@ twoway_server (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d\n",
+              "(%P|%t) client %C connected from %d\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number ()));
 
@@ -178,7 +178,7 @@ oneway_server (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d\n",
+              "(%P|%t) client %C connected from %d\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number ()));
 
@@ -275,8 +275,8 @@ oneway_server (void *arg)
   double const messages_per_sec = double (message_count) / et.real_time;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\t\tmessages = %d\n")
-              ACE_TEXT ("\t\ttotal bytes = %d\n")
+              ACE_TEXT ("\t\tmessages = %B\n")
+              ACE_TEXT ("\t\ttotal bytes = %B\n")
               ACE_TEXT ("\t\tmbits/sec = %f\n")
               ACE_TEXT ("\t\tusec-per-message = %f\n")
               ACE_TEXT ("\t\tmessages-per-second = %0.00f\n"),
@@ -333,12 +333,18 @@ run_event_loop (u_short port)
               twoway_server_addr.get_port_number (),
               oneway_server_addr.get_port_number ()));
 
+  ACE_HANDLE const twoway_handle = twoway_acceptor.get_handle ();
+  ACE_HANDLE const oneway_handle = oneway_acceptor.get_handle ();
+
   // Keep these objects out here to prevent excessive constructor
   // calls within the loop.
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (twoway_acceptor.get_handle ());
-  handle_set.set_bit (oneway_acceptor.get_handle ());
+  if (handle_set.set_bit_checked (twoway_handle) == -1
+      || handle_set.set_bit_checked (oneway_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
+    }
 
   ACE_SSL_SOCK_Stream * new_stream {};
 
@@ -348,7 +354,8 @@ run_event_loop (u_short port)
       ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handle_set;
 
-      int const result = ACE_OS::select (temp.select_width (), temp, nullptr, nullptr, timeout);
+      int const select_width = handle_set.select_width ();
+      int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -376,7 +383,7 @@ run_event_loop (u_short port)
           // methods/operators.  However, the user must ensure that
           // the copy or assignment is atomic.
 
-          if (temp.is_set (twoway_acceptor.get_handle ()))
+          if (temp.is_set_checked (twoway_handle) == 1)
             {
               ACE_NEW_RETURN (new_stream,
                               ACE_SSL_SOCK_Stream,
@@ -402,7 +409,7 @@ run_event_loop (u_short port)
               run_server (twoway_server,
                           new_stream);
             }
-          if (temp.is_set (oneway_acceptor.get_handle ()))
+          if (temp.is_set_checked (oneway_handle) == 1)
             {
               ACE_NEW_RETURN (new_stream,
                               ACE_SSL_SOCK_Stream,

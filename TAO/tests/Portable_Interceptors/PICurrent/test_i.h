@@ -53,7 +53,7 @@ private:
   PortableInterceptor::Current_var current_;
 
   /// SlotId in the PICurrent object assigned to this test.
-  PortableInterceptor::SlotId slot_id_;
+  PortableInterceptor::SlotId const slot_id_;
 
   /// Pseudo-reference to the ORB.
   CORBA::ORB_var orb_;

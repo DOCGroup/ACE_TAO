@@ -1,6 +1,3 @@
-
-#include "ace/Task.h"
-#include "ace/Auto_Event.h"
 #include "tao/ORB.h"
 #include "tao/Object.h"
 #include "tao/SystemException.h"
@@ -8,7 +5,6 @@
 bool
 test_string_to_object (CORBA::ORB_ptr orb, char const *ior, CORBA::ULong minor)
 {
-  bool succeed = false;
   try
     {
       // Get the object reference with the IOR
@@ -18,22 +14,18 @@ test_string_to_object (CORBA::ORB_ptr orb, char const *ior, CORBA::ULong minor)
     {
       if ((ex.minor () & 0xFFFU) == minor)
         {
-          succeed = true;
+          return true;
         }
     }
   catch (CORBA::Exception const &)
     {
     }
 
-  if (!succeed)
-  {
-    ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, test_string_to_object for <%C> didn't result in minor code %d\n",
-                ior,
-                minor));
-  }
-
-  return succeed;
+  ACE_ERROR ((LM_ERROR,
+              "(%t) ERROR, test_string_to_object for <%C> didn't result in minor code %u\n",
+              ior,
+              minor));
+  return false;
 }
 
 int

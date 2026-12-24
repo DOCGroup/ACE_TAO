@@ -5,31 +5,22 @@
  */
 
 #include "test_dynstruct.h"
-#include <cstring>
 #include "da_testsC.h"
 #include "data.h"
 #include "tao/DynamicAny/DynamicAny.h"
 #include "analyzer.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 Test_DynStruct::Test_DynStruct (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
-    test_name_ (CORBA::string_dup ("test_dynstruct")),
-    error_count_ (0),
     debug_ (debug)
 {
-}
-
-Test_DynStruct::~Test_DynStruct ()
-{
-  CORBA::string_free (this->test_name_);
-  this->test_name_ = 0;
 }
 
 char const*
 Test_DynStruct::test_name () const
 {
-  return this->test_name_;
+  return "test_dynstruct";
 }
 
 int
@@ -114,7 +105,7 @@ Test_DynStruct::run_test ()
 
       if (good)
         {
-          for (CORBA::ULong i = 0; i < data.m_shortseq1.length (); ++i)
+          for (CORBA::ULong i {}; i < data.m_shortseq1.length (); ++i)
             {
               if (data.m_shortseq2[i] != data.m_shortseq1[i])
                 {

@@ -1,5 +1,4 @@
 #include "tao/AnyTypeCode/TypeCode.h"
-#include <cstring>
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 
@@ -13,9 +12,9 @@
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_string.h"
 
-TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+#include <cstring>
 
-TAO_DynAny_i::~TAO_DynAny_i () = default;
+TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_DynAny_i::TAO_DynAny_i (CORBA::Boolean allow_truncation)
   : TAO_DynCommon (allow_truncation)
@@ -151,8 +150,7 @@ TAO_DynAny_i::set_to_default_value (CORBA::TypeCode_ptr tc)
       break;
     case CORBA::tk_wstring:
       {
-        CORBA::WChar wstr[1];
-        wstr[0] = 0;
+        CORBA::WChar wstr[1] {};
         this->any_ <<= wstr;
         break;
       }
@@ -378,9 +376,11 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
     case CORBA::tk_any:
       {
         CORBA::Any const* rhs_v {};
-        rhs_n->any_ >>= rhs_v;
         CORBA::Any const* lhs_v {};
-        this->any_ >>= lhs_v;
+        if (!(rhs_n->any_ >>= rhs_v) || !(this->any_ >>= lhs_v))
+          {
+            return false;
+          }
 
         DynamicAny::DynAny_var const rhs_dyn =
           TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
@@ -409,7 +409,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
         CORBA::TypeCode_ptr lhs_v;
         this->any_ >>= lhs_v;
         // See CORBA 2.4.2 - must use equal() here.
-        return lhs_v->equal (lhs_v);
+        return lhs_v->equal (rhs_v);
       }
     case CORBA::tk_objref:
       {
@@ -417,7 +417,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
         rhs_n->any_ >>= CORBA::Any::to_object (rhs_v);
         CORBA::Object_ptr lhs_v;
         this->any_ >>= CORBA::Any::to_object (lhs_v);
-        return lhs_v->_is_equivalent (lhs_v);
+        return lhs_v->_is_equivalent (rhs_v);
       }
     case CORBA::tk_string:
       {
@@ -427,7 +427,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
         CORBA::ULong const bound =
           unaliased_tc->length ();
 
-        char const* rhs_v, *lhs_v;
+        char const* rhs_v {}, *lhs_v {};
         CORBA::Boolean rstatus, lstatus;
 
         if (bound == 0)
@@ -435,7 +435,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             rstatus = rhs_n->any_ >>= rhs_v;
             lstatus = this->any_ >>= lhs_v;
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
                 return false;
               }
@@ -445,7 +445,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             rstatus = rhs_n->any_ >>= CORBA::Any::to_string (rhs_v, bound);
             lstatus = this->any_ >>= CORBA::Any::to_string (lhs_v, bound);
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
                 return false;
               }
@@ -460,7 +460,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
 
         CORBA::ULong const bound = unaliased_tc->length ();
 
-        CORBA::WChar const* rhs_v, *lhs_v;
+        CORBA::WChar const* rhs_v {}, *lhs_v {};
         CORBA::Boolean rstatus, lstatus;
 
         if (bound == 0)
@@ -468,7 +468,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             rstatus = rhs_n->any_ >>= rhs_v;
             lstatus = this->any_ >>= lhs_v;
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
                 return false;
               }
@@ -480,7 +480,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             lstatus = this->any_ >>= CORBA::Any::to_wstring (lhs_v,
                                                              bound);
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
                 return false;
               }
@@ -514,7 +514,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                       return false;
                     }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -535,7 +535,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -556,7 +556,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -577,7 +577,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -598,7 +598,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -619,7 +619,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -640,7 +640,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -661,7 +661,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -682,7 +682,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -703,7 +703,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -724,7 +724,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -745,7 +745,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -766,7 +766,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                         return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 

@@ -9,7 +9,7 @@
 
 #include "orbsvcs/Trader/Interpreter_Utils.h"
 #include "orbsvcs/Trader/trading_serv_export.h"
-#include "ace/Containers.h"
+#include <deque>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -214,8 +214,8 @@ private:
 class TAO_Trading_Serv_Export TAO_Constraint_Evaluator : public TAO_Constraint_Visitor
 {
 public:
-  TAO_Constraint_Evaluator (const TAO_Constraint_Evaluator&) = delete;
-  TAO_Constraint_Evaluator& operator= (const TAO_Constraint_Evaluator&) = delete;
+  TAO_Constraint_Evaluator (TAO_Constraint_Evaluator const&) = delete;
+  TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator const&) = delete;
   TAO_Constraint_Evaluator (TAO_Constraint_Evaluator&&) = delete;
   TAO_Constraint_Evaluator& operator= (TAO_Constraint_Evaluator&&) = delete;
   TAO_Constraint_Evaluator ();
@@ -299,14 +299,15 @@ public:
   int visit_property (TAO_Property_Constraint* literal) override;
 
 private:
-  class TAO_Trading_Serv_Export Operand_Queue :
-    public ACE_Unbounded_Queue <TAO_Literal_Constraint>
-  // = TITLE
-  // A queue adapter with methods to setting and getting operands
-  // from the expression evaluation results.
+  /// A queue adapter for setting and getting expression operands.
+  class TAO_Trading_Serv_Export Operand_Queue
   {
   public:
     Operand_Queue ();
+
+    bool empty () const;
+    void clear ();
+    void push_front (TAO_Literal_Constraint const & operand);
 
     /// In a binary operation, obtain the left operand.
     TAO_Literal_Constraint& get_left_operand ();
@@ -319,6 +320,9 @@ private:
 
     /// Remove an operand from the queue.
     void dequeue_operand ();
+
+  private:
+    std::deque<TAO_Literal_Constraint> operands_;
   };
 
   /// Method for performing a arithmetic or comparison operation.
@@ -331,6 +335,7 @@ private:
   /// simple type as @c sequence_type. Return true in this eventuality.
   CORBA::Boolean sequence_does_contain (CORBA::Any* sequence,
                                         TAO_Literal_Constraint& element);
+  CORBA::Boolean sequence_does_contain (CORBA::Any const* sequence, TAO_Literal_Constraint& element);
 
 protected:
   /// The map of property names to their values for a property.

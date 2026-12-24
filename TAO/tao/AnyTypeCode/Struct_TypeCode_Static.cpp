@@ -14,6 +14,8 @@
 #include "ace/Truncate.h"
 #include <cstring>
 
+#include <vector>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool
@@ -53,18 +55,9 @@ TAO::TypeCode::Struct<char const *,
     return false;
   }
 
-  Struct_Field<char const *, CORBA::TypeCode_ptr const *> const * const begin =
-    &this->fields_[0];
-  Struct_Field<char const *, CORBA::TypeCode_ptr const *> const * const end =
-    begin + this->nfields_;
-
-  for (Struct_Field<char const *, CORBA::TypeCode_ptr const *> const * i =
-         begin;
-       i != end;
-       ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
-      Struct_Field<char const *, CORBA::TypeCode_ptr const *> const & field =
-        *i;
+      Struct_Field<char const *, CORBA::TypeCode_ptr const *> const & field = this->fields_[i];
 
       if (!(enc << TAO_OutputCDR::from_string (
                        Traits<char const *>::get_string (field.name), 0))
@@ -196,9 +189,7 @@ TAO::TypeCode::Struct<char const *,
                                                   CORBA::TypeCode_ptr const *> const *,
                       TAO::Null_RefCount_Policy>::get_compact_typecode_i () const
 {
-  ACE_Array_Base<Struct_Field<CORBA::String_var,
-                              CORBA::TypeCode_var> >
-    tc_fields (this->nfields_);
+  std::vector<Struct_Field<CORBA::String_var, CORBA::TypeCode_var>> tc_fields (this->nfields_);
 
   if (this->nfields_ > 0)
     {

@@ -1,17 +1,15 @@
 #include "Hello.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Thread_Manager.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
-
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -39,9 +37,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      // This path points to either the default literal or an argv entry.
+      ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
@@ -77,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policies[i]->destroy ();
         }
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
@@ -86,23 +85,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in ()),
                       1);
+      // The ServantBase_var takes ownership of the allocated servant.
       PortableServer::ServantBase_var owner (hello_impl);
 
       PortableServer::ObjectId_var const id = child_poa->activate_object (hello_impl);
 
-      obj = child_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = child_poa->id_to_reference (id.in ());
 
-      Test::Hello_var const hello = Test::Hello::_narrow (obj.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
-      // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        // Output the IOR to the <ior_output_file>.
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

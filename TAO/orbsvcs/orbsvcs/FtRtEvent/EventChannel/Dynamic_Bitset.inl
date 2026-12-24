@@ -4,22 +4,20 @@
  */
 
 #include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-Dynamic_Bitset::~Dynamic_Bitset()
-{
-  delete[] buffer_;
-}
+Dynamic_Bitset::~Dynamic_Bitset() = default;
 
 ACE_INLINE
 Dynamic_Bitset::Dynamic_Bitset(Dynamic_Bitset const& other)
   : buffer_size_(other.buffer_size_)
   , bit_size_(other.bit_size_)
-  , buffer_(new block[other.buffer_size_])
+  , buffer_ (std::make_unique<block[]> (other.buffer_size_))
 {
-  std::memcpy(buffer_, other.buffer_, buffer_size_*BYTES_PER_BLOCK);
+  std::memcpy (buffer_.get (), other.buffer_.get (), buffer_size_ * BYTES_PER_BLOCK);
 }
 
 ACE_INLINE
@@ -27,7 +25,7 @@ Dynamic_Bitset operator & (Dynamic_Bitset const& lhs, Dynamic_Bitset const& rhs)
 {
   Dynamic_Bitset tmp(lhs);
   tmp &= rhs;
-  return tmp;
+  return static_cast<Dynamic_Bitset const&> (tmp);
 }
 
 ACE_INLINE

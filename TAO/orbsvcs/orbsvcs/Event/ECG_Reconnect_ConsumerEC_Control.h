@@ -37,7 +37,7 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Reconnect_ConsumerEC_Control_Adapter
   : public ACE_Event_Handler
 {
 public:
-  TAO_ECG_Reconnect_ConsumerEC_Control_Adapter (TAO_ECG_Reconnect_ConsumerEC_Control *adaptee);
+  explicit TAO_ECG_Reconnect_ConsumerEC_Control_Adapter (TAO_ECG_Reconnect_ConsumerEC_Control *adaptee);
 
   // Documented in ACE_Event_Handler.
   int handle_timeout (ACE_Time_Value const &tv,
@@ -71,15 +71,15 @@ public:
                                         ACE_Time_Value const &timeout,
                                         TAO_EC_Gateway_IIOP* gateway,
                                         CORBA::ORB_ptr orb);
-  virtual ~TAO_ECG_Reconnect_ConsumerEC_Control () override;
+  ~TAO_ECG_Reconnect_ConsumerEC_Control () override = default;
 
   /// Receive the timeout from the adapter
   void handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
-  // = Documented in TAO_EC_ConsumerControl
-  virtual int activate () override;
-  virtual int shutdown () override;
-  virtual void event_channel_not_exist (TAO_EC_Gateway_IIOP *gateway) override;
+  /// Documented in TAO_EC_ConsumerControl
+  int activate () override;
+  int shutdown () override;
+  void event_channel_not_exist (TAO_EC_Gateway_IIOP *gateway) override;
   void system_exception (TAO_EC_Gateway_IIOP *gateway,
                          CORBA::SystemException &) override;
 
@@ -120,7 +120,7 @@ private:
   ACE_Reactor *reactor_;
 
   /// Do we have a connection to the consumer ec
-  int is_consumer_ec_connected_;
+  bool is_consumer_ec_connected_ {true};
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   /// The timer id

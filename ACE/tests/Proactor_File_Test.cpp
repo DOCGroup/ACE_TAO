@@ -96,7 +96,7 @@ FileIOHandler::~FileIOHandler ()
 /// Establishes a connection and primes the read process.
 int FileIOHandler::Connect()
 {
-  int result = 0;
+  int result {};
 
   // create an empty temporary file for the test
   if(connector_.connect(peer_,
@@ -201,14 +201,16 @@ FileIOHandler::handle_read_file(ACE_Asynch_Read_File::Result const &result)
   else
   {
     // We have a message block with some read data in it. Send it onward
-    ACE_DEBUG((LM_INFO, ACE_TEXT("FileIOHandler received %d bytes of data at offset %d\n"),
-                        result.bytes_transferred (), result.offset ()));
+    ACE_DEBUG ((LM_INFO,
+                ACE_TEXT ("FileIOHandler received %B bytes of data at offset %Lu\n"),
+                result.bytes_transferred (), result.offset ()));
 
     // TODO: Process this data in some meaningful way
     if (result.offset () != (unsigned long)*reinterpret_cast<unsigned char*> (mb.rd_ptr ()))
     {
-      ACE_DEBUG((LM_ERROR, ACE_TEXT("FileIOHandler received incorrect data: got [%u] expected [%u]\n"),
-                           *reinterpret_cast<unsigned char *> (mb.rd_ptr ()), result.offset ()));
+      ACE_DEBUG ((LM_ERROR,
+                  ACE_TEXT ("FileIOHandler received incorrect data: got [%d] expected [%Lu]\n"),
+                  *reinterpret_cast<unsigned char *> (mb.rd_ptr ()), result.offset ()));
     }
 
     // Release the message block when we're done with it
@@ -298,8 +300,8 @@ FileIOHandler::handle_time_out(ACE_Time_Value const & /*tv*/, void const * /*act
     if (this->writer_.write(*new_mb, new_mb->length(),
                             this->block_count_ * FILE_FRAME_SIZE) == 0)
     {
-      ACE_DEBUG((LM_INFO, ACE_TEXT("Successfully queued write of %d bytes\n"), new_mb->length ())); // success
-      this->block_count_ ++; // next block
+      ACE_DEBUG((LM_INFO, ACE_TEXT("Successfully queued write of %B bytes\n"), new_mb->length ())); // success
+      ++this->block_count_; // next block
     }
     else
     {
@@ -313,7 +315,7 @@ run_main(int /*argc*/, ACE_TCHAR * /*argv*/[])
 {
   ACE_START_TEST (ACE_TEXT ("Proactor_File_Test"));
 
-  int rc = 0;
+  int rc {};
   FileIOHandler fileIOHandler;
 
   // Initialize the serial port handler
@@ -328,9 +330,7 @@ run_main(int /*argc*/, ACE_TCHAR * /*argv*/[])
     // start the repeating timer for data transmission
 
     ACE_Time_Value const repeatTime(0, 50000); // 0.05 second time interval
-    ACE_Proactor::instance()->schedule_repeating_timer(fileIOHandler,
-                                                       (void *) (100),
-                                                       repeatTime);
+    ACE_Proactor::instance()->schedule_repeating_timer(fileIOHandler, nullptr, repeatTime);
 
     // Run the Proactor
     ACE_Proactor::instance()->proactor_run_event_loop();

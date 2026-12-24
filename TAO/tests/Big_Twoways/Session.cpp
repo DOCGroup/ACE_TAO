@@ -7,11 +7,9 @@ Session::Session (Test::Session_Control_ptr control,
                   CORBA::ULong message_count,
                   CORBA::ULong peer_count)
   : control_ (Test::Session_Control::_duplicate (control))
-  , running_ (0)
   , payload_size_ (payload_size)
   , thread_count_ (thread_count)
   , message_count_ (message_count)
-  , active_thread_count_ (0)
   , expected_messages_ (thread_count * message_count * (peer_count - 1))
   , task_ (this)
   , barrier_ (thread_count + 1)
@@ -48,7 +46,7 @@ Session::svc ()
                           i));
             }
 #endif /* 0 */
-          for (CORBA::ULong j = 0; j != session_count; ++j)
+          for (CORBA::ULong j {}; j != session_count; ++j)
             {
               Test::Payload_var received =
                 this->other_sessions_[j]->echo_payload (payload);
@@ -69,7 +67,7 @@ Session::svc ()
     {
       ACE_ERROR ((LM_ERROR,
                           "(%P|%t) ERROR: Session::svc, "
-                          "send %d messages out of %d\n",
+                          "send %u messages out of %u\n",
                           i, message_count_));
       ex._tao_print_exception ("Session::svc - ");
       return -1;
@@ -95,7 +93,7 @@ Session::start (Test::Session_List const &other_sessions)
 
     this->other_sessions_ = other_sessions;
 
-    for (CORBA::ULong i = 0; i != this->thread_count_; ++i)
+    for (CORBA::ULong i {}; i != this->thread_count_; ++i)
       {
         // Increase the reference count because the new thread will have
         // access to this object....
@@ -110,7 +108,7 @@ Session::start (Test::Session_List const &other_sessions)
               }
             else
               {
-                this->running_ = 1;
+                this->running_ = true;
                 ++this->active_thread_count_;
               }
           }
@@ -130,7 +128,7 @@ Session::start (Test::Session_List const &other_sessions)
 
   this->barrier_.wait ();
 
-  if (this->running_ != 0)
+  if (this->running_)
   {
     return;
   }
@@ -147,7 +145,7 @@ Session::echo_payload (Test::Payload const &the_payload)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: (%P|%t) Session::echo_payload, "
-                  "unexpected payload size (%d != %d)\n",
+                  "unexpected payload size (%u != %u)\n",
                   the_payload.length (), this->payload_size_));
     }
 
@@ -158,7 +156,7 @@ Session::echo_payload (Test::Payload const &the_payload)
                       retval._retn ());
     --this->expected_messages_;
 
-    int verbose {};
+    bool verbose {};
 #if 0
     verbose = this->expected_messages_ % 500 == 0;
     if (this->expected_messages_ < 500)
@@ -168,7 +166,7 @@ Session::echo_payload (Test::Payload const &the_payload)
 #endif /* 0 */
     if (this->expected_messages_ < 5)
     {
-      verbose = 1;
+      verbose = true;
     }
 
     if (verbose)
@@ -198,15 +196,17 @@ Session::destroy ()
   poa->deactivate_object (oid.in ());
 }
 
-int
+bool
 Session::more_work () const
 {
   if (this->expected_messages_ > 0
       || this->active_thread_count_ > 0
-      || this->running_ == 0)
-    return 1;
+      || !this->running_)
+  {
+    return true;
+  }
 
-  return 0;
+  return false;
 }
 
 void
@@ -214,7 +214,7 @@ Session::validate_connections ()
 {
   CORBA::ULong const session_count =
     this->other_sessions_.length ();
-  for (CORBA::ULong j = 0; j != session_count; ++j)
+  for (CORBA::ULong j {}; j != session_count; ++j)
     {
       try
         {

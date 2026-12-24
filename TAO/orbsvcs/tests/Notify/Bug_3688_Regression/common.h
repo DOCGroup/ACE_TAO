@@ -3,9 +3,8 @@
 #include <iostream>
 inline constexpr char ior[] = "file://ecf.ior";
 
-CosNotifyChannelAdmin::EventChannel_var
+static CosNotifyChannelAdmin::EventChannel_var
 get_event_channel (CORBA::ORB_ptr orb)
-
 {
   CosNotifyChannelAdmin::EventChannel_var ec;
   CosNotifyChannelAdmin::ChannelID id {};
@@ -30,51 +29,46 @@ get_event_channel (CORBA::ORB_ptr orb)
       ACE_OS::exit (1);
     }
 
-  //Get the first ec
-  CosNotifyChannelAdmin::ChannelIDSeq_var channelIdSeq;
+  CosNotifyChannelAdmin::ChannelIDSeq_var channel_ids;
   try
-  {
-    channelIdSeq = factory->get_all_channels();
-  }
-  catch (const CORBA::SystemException& se )
-  {
-    std::cerr << "System exception occurred during get_all_channels: "
-      << se << std::endl;
-    throw;
-  }
-
-  if( channelIdSeq->length() == 0 )
-  {
-    try
     {
-      ec = factory->create_channel (init_qos, init_admin, id);
+      channel_ids = factory->get_all_channels ();
     }
-    catch (const CORBA::SystemException& se )
+  catch (CORBA::SystemException const& ex)
     {
-      std::cerr << "System exception occurred during find_channel: "
-        << se << std::endl;
-      throw;
-    }
-  }
-  else {
-    try
-    {
-      ec = factory->get_event_channel(channelIdSeq.in()[0]);
-    }
-    catch (CosNotifyChannelAdmin::ChannelNotFound& )
-    {
-      std::cerr << "ChannelNotFound: "
-        << channelIdSeq.in()[0] << std::endl;
+      std::cerr << "System exception occurred during get_all_channels: " << ex << std::endl;
       throw;
     }
 
-    catch (const CORBA::SystemException& se )
+  if (channel_ids->length () == 0)
     {
-      std::cerr << "System exception occurred during get_event_channel: "
-        << se << std::endl;
-      throw;
+      try
+        {
+          ec = factory->create_channel (init_qos, init_admin, id);
+        }
+      catch (CORBA::SystemException const& ex)
+        {
+          std::cerr << "System exception occurred during find_channel: " << ex << std::endl;
+          throw;
+        }
     }
-  }
+  else
+    {
+      try
+        {
+          ec = factory->get_event_channel (channel_ids.in ()[0]);
+        }
+      catch (CosNotifyChannelAdmin::ChannelNotFound const&)
+        {
+          std::cerr << "ChannelNotFound: " << channel_ids.in ()[0] << std::endl;
+          throw;
+        }
+      catch (CORBA::SystemException const& ex)
+        {
+          std::cerr << "System exception occurred during get_event_channel: " << ex << std::endl;
+          throw;
+        }
+    }
 
   return ec._retn();
 }

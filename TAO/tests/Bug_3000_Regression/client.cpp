@@ -2,19 +2,17 @@
 
 #include "tao/Messaging/Messaging.h"
 #include "tao/AnyTypeCode/Any.h"
+#include "tao/Utils/PolicyList_Destroyer.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
-bool shutdown_server = false;
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior, bool &shutdown_server)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:s"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -39,6 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -69,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
         CORBA::Any policy_value;
         policy_value <<= Messaging::SYNC_WITH_SERVER;
-        CORBA::PolicyList policies (1);
+        TAO::Utils::PolicyList_Destroyer policies (1);
         policies.length (1);
         policies[0] =
           orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
@@ -77,11 +76,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         policy_manager->set_policy_overrides (policies,
                                               CORBA::ADD_OVERRIDE);
-
-        policies[0]->destroy ();
       }
 
-      if (parse_args (argc, argv) != 0)
+      bool shutdown_server {};
+      if (parse_args (argc, argv, ior, shutdown_server) != 0)
       {
         return 1;
       }
@@ -98,6 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
+      // ServantBase_var owns this servant; the raw pointer is borrowed for the callback check.
       Callback *callback_impl {};
       ACE_NEW_RETURN (callback_impl,
                       Callback (),

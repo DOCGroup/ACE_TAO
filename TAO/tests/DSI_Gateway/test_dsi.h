@@ -29,7 +29,8 @@ public:
   DSI_Simple_Server &operator= (DSI_Simple_Server const &) = delete;
   DSI_Simple_Server &operator= (DSI_Simple_Server &&) = delete;
 
-  // = The DynamicImplementation methods.
+  /// @name DynamicImplementation methods
+  /// @{
   void invoke (CORBA::ServerRequest_ptr request) override;
 
   CORBA::RepositoryId _primary_interface (
@@ -37,16 +38,17 @@ public:
       PortableServer::POA_ptr poa) override;
 
   PortableServer::POA_ptr _default_POA () override;
+  /// @}
 
 private:
   /// The ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 
   /// Target object, forward requests to it...
-  CORBA::Object_var target_;
+  CORBA::Object_var const target_;
 
   /// The POA
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var const poa_;
 };
 
 #if defined(__ACE_INLINE__)

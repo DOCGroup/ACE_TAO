@@ -17,9 +17,8 @@ class Protocol_Record
 {
 public:
   Protocol_Record ();
-  Protocol_Record (int use_dummy);
-  Protocol_Record (char const *key_name1,
-                   Protocol_Record *next = nullptr);
+  explicit Protocol_Record (int use_dummy);
+  explicit Protocol_Record (char const *key_name1, Protocol_Record *next = nullptr);
   ~Protocol_Record ();
   Protocol_Record (Protocol_Record const &) = delete;
   Protocol_Record (Protocol_Record &&) = delete;
@@ -38,7 +37,7 @@ public:
   char const *key_name2_ {};
   Drwho_Node *drwho_list_ {};
   Protocol_Record *next_ {};
-  int is_active_;
+  bool is_active_ {};
 };
 
 #endif /* _PROTOCOL_RECORD_H */

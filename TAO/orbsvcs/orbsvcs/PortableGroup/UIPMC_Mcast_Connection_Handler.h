@@ -43,11 +43,11 @@ class TAO_PortableGroup_Export TAO_UIPMC_Mcast_Connection_Handler :
   public TAO_Connection_Handler
 {
 public:
-  TAO_UIPMC_Mcast_Connection_Handler (ACE_Thread_Manager* t = nullptr);
+  explicit TAO_UIPMC_Mcast_Connection_Handler (ACE_Thread_Manager *t = nullptr);
 
   /// Constructor. arg parameter is used by the Acceptor to pass the
   /// protocol configuration properties for this connection.
-  TAO_UIPMC_Mcast_Connection_Handler (TAO_ORB_Core *orb_core);
+  explicit TAO_UIPMC_Mcast_Connection_Handler (TAO_ORB_Core *orb_core);
 
   ~TAO_UIPMC_Mcast_Connection_Handler () override;
 
@@ -77,7 +77,8 @@ public:
   /// Add ourselves to Cache.
   int add_transport_to_cache ();
 
-  // UIPMC Additions - Begin
+  /// @name UIPMC additions
+  /// @{
   ACE_INET_Addr const &addr () const;
 
   void addr (ACE_INET_Addr const &addr);
@@ -93,6 +94,12 @@ public:
   /// (Same as -ORBPreferredInterfaces but for listeners)
   void listener_interfaces (char const *);
 
+  /// @}
+
+  TAO_UIPMC_Mcast_Connection_Handler (TAO_UIPMC_Mcast_Connection_Handler const &) = delete;
+  TAO_UIPMC_Mcast_Connection_Handler (TAO_UIPMC_Mcast_Connection_Handler &&) = delete;
+  TAO_UIPMC_Mcast_Connection_Handler & operator= (TAO_UIPMC_Mcast_Connection_Handler const &) = delete;
+  TAO_UIPMC_Mcast_Connection_Handler & operator= (TAO_UIPMC_Mcast_Connection_Handler &&) = delete;
 protected:
   /// This is always the remote address.
   ACE_INET_Addr addr_;

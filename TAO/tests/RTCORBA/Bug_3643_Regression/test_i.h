@@ -30,10 +30,10 @@ public:
 
 private:
   /// ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 
   /// Our POA.
-  PortableServer::POA_var poa_;
+  PortableServer::POA_var const poa_;
 
   /// Time spent in executing the upcall.
   ACE_Time_Value nap_time_;

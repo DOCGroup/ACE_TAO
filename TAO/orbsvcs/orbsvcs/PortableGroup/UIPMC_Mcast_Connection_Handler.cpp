@@ -18,17 +18,16 @@
 #include "tao/IIOP_Endpoint.h" // TAO_IIOP_Endpoint::find_preferred_interfaces ()
 
 #include "ace/Vector_T.h"
-#include <memory>
+#include "ace/Basic_Types.h"
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIPMC_Mcast_Connection_Handler::TAO_UIPMC_Mcast_Connection_Handler (
   ACE_Thread_Manager *t)
   : TAO_UIPMC_MCAST_SVC_HANDLER (t, nullptr, nullptr),
-    TAO_Connection_Handler (nullptr),
-    listen_on_all_ (false),
-    listener_interfaces_ ()
+    TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to
   // make the compiler happy: the default implementation of the
@@ -45,9 +44,7 @@ TAO_UIPMC_Mcast_Connection_Handler::TAO_UIPMC_Mcast_Connection_Handler (
 TAO_UIPMC_Mcast_Connection_Handler::TAO_UIPMC_Mcast_Connection_Handler (
   TAO_ORB_Core *orb_core)
   : TAO_UIPMC_MCAST_SVC_HANDLER (orb_core->thr_mgr (), nullptr, nullptr),
-    TAO_Connection_Handler (orb_core),
-    listen_on_all_ (false),
-    listener_interfaces_ ()
+    TAO_Connection_Handler (orb_core)
 {
   TAO_UIPMC_Mcast_Transport *specific_transport {};
   ACE_NEW (specific_transport,
@@ -111,12 +108,12 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
 
   // Check if we are supposed to be listening on specified interface(s)
   size_t preferred_size {};
-  if (this->listener_interfaces_[0])
+  if (this->listener_interfaces_.length () != 0)
     {
       // Since we have been told to match some targetNetwork=localNetwork listener interface
       // strings, attempt to match the actual targetHost and our actual network interface cards
       // to see how many joins we need to attempt.
-      ACE_Vector<ACE_CString> preferred;
+      std::vector<ACE_CString> preferred;
       TAO_IIOP_Endpoint::find_preferred_interfaces (
         target_multicast_group,
         this->listener_interfaces_,
@@ -128,7 +125,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
       // complete in the loop below for a successful outcome. If we have NO valid preferred
       // listener interfaces, then we are concidered successful HERE so as to allow the
       // default join to be attempted later.
-      bool success= !preferred_size;
+      bool success = preferred_size == 0;
 #endif // TAO_ALLOW_UNICAST_MIOP
       for (size_t i = 0u; i < preferred_size; ++i)
         if (0 == this->peer ().join (
@@ -142,30 +139,30 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
             if (TAO_debug_level > 5)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG,
-                                ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
-                                ACE_TEXT("listening for multicast %C:%u on %C\n"),
-                                target_multicast_group,
-                                this->local_addr_.get_port_number (),
-                                preferred[i].c_str ()
+                              ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
+                              ACE_TEXT("listening for multicast %C:%u on %C\n"),
+                              target_multicast_group,
+                              this->local_addr_.get_port_number (),
+                              preferred[i].c_str ()
                             ));
               }
           }
         else if (TAO_debug_level)
           {
             ORBSVCS_DEBUG ((LM_ERROR,
-                            ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
-                            ACE_TEXT("failed to join multicast %C:%u on %C (Errno: '%m')\n"),
-                            target_multicast_group,
-                            this->local_addr_.get_port_number (),
-                            preferred[i].c_str ()
+                          ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
+                          ACE_TEXT("failed to join multicast %C:%u on %C (Errno: '%m')\n"),
+                          target_multicast_group,
+                          this->local_addr_.get_port_number (),
+                          preferred[i].c_str ()
                         ));
           }
 
 #ifndef TAO_ALLOW_UNICAST_MIOP
       if (!success)
-        {
-          return -1; // No joins worked, we are not listening.
-        }
+      {
+        return -1; // No joins worked, we are not listening.
+      }
 #endif // TAO_ALLOW_UNICAST_MIOP
     }
 
@@ -183,11 +180,11 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
           if (TAO_debug_level > 5)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                              ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
-                              ACE_TEXT("listening for multicast %C:%u on %C\n"),
-                              target_multicast_group,
-                              this->local_addr_.get_port_number (),
-                              ((this->listen_on_all_) ? "All" : "Default")
+                            ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
+                            ACE_TEXT("listening for multicast %C:%u on %C\n"),
+                            target_multicast_group,
+                            this->local_addr_.get_port_number (),
+                            ((this->listen_on_all_) ? "All" : "Default")
                           ));
             }
         }
@@ -196,11 +193,11 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
           if (TAO_debug_level)
             {
               ORBSVCS_DEBUG ((LM_ERROR,
-                              ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
-                              ACE_TEXT("failed to join multicast %C:%u on %C (Errno: '%m')\n"),
-                              target_multicast_group,
-                              this->local_addr_.get_port_number (),
-                              ((this->listen_on_all_) ? "All" : "Default")
+                            ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler::open, ")
+                            ACE_TEXT("failed to join multicast %C:%u on %C (Errno: '%m')\n"),
+                            target_multicast_group,
+                            this->local_addr_.get_port_number (),
+                            ((this->listen_on_all_) ? "All" : "Default")
                           ));
             }
 

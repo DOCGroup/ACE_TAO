@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/MCast.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "tao/debug.h"
@@ -14,21 +13,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 //TAO_AV_UDP_MCast_Flow_Handler
 
 TAO_AV_UDP_MCast_Flow_Handler::TAO_AV_UDP_MCast_Flow_Handler ()
-  : peer_addr_ (nullptr)
-  , dgram_mcast_ (nullptr)
 {
-  ACE_NEW (transport_,
-           TAO_AV_UDP_MCast_Transport (this));
-  ACE_NEW (dgram_mcast_,
-           ACE_SOCK_Dgram_Mcast);
+  this->transport_ = std::make_unique<TAO_AV_UDP_MCast_Transport> (this);
+  this->dgram_mcast_ = std::make_unique<ACE_SOCK_Dgram_Mcast> ();
 }
 
-TAO_AV_UDP_MCast_Flow_Handler::~TAO_AV_UDP_MCast_Flow_Handler ()
-{
-  delete this->transport_;
-  delete this->dgram_mcast_;
-}
-
+TAO_AV_UDP_MCast_Flow_Handler::~TAO_AV_UDP_MCast_Flow_Handler () = default;
 
 int
 TAO_AV_UDP_MCast_Flow_Handler::handle_input (ACE_HANDLE /*fd*/)
@@ -103,9 +93,9 @@ TAO_AV_UDP_MCast_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value 
   // friends.
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;

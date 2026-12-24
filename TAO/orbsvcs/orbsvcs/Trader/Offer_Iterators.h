@@ -10,6 +10,8 @@
 
 #include "orbsvcs/Trader/Trader_Utils.h"
 
+#include <deque>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -32,7 +34,7 @@ public:
   TAO_Offer_Iterator& operator= (TAO_Offer_Iterator const&) = delete;
   TAO_Offer_Iterator (TAO_Offer_Iterator&&) = delete;
   TAO_Offer_Iterator& operator= (TAO_Offer_Iterator&&) = delete;
-  TAO_Offer_Iterator (TAO_Property_Filter const& property_filter);
+  explicit TAO_Offer_Iterator (TAO_Property_Filter const& property_filter);
   ~TAO_Offer_Iterator () override = default;
 
   /**
@@ -49,15 +51,13 @@ public:
   virtual void add_offer (CosTrading::OfferId offer_id,
                           CosTrading::Offer const* offer) = 0;
 
-  CORBA::ULong max_left () override = 0;
+  /// The max_left operation returns the number of service offers
+  /// remaining in the iterator. The exception UnknownMaxLeft is raised
+  /// if the iterator cannot determine the remaining number of service
+  /// offers (e.g., if the iterator determines its set of service
+  /// offers through lazy evaluation).
 
-  // BEGIN SPEC
-  // The max_left operation returns the number of service offers
-  // remaining in the iterator. The exception UnknownMaxLeft is raised
-  // if the iterator cannot determine the remaining number of service
-  // offers (e.g., if the iterator determines its set of service
-  // offers through lazy evaluation).
-  // END SPEC
+  CORBA::ULong max_left () override = 0;
 
   /**
    * BEGIN SPEC
@@ -96,7 +96,7 @@ public:
   TAO_Query_Only_Offer_Iterator& operator= (TAO_Query_Only_Offer_Iterator const&) = delete;
   TAO_Query_Only_Offer_Iterator (TAO_Query_Only_Offer_Iterator&&) = delete;
   TAO_Query_Only_Offer_Iterator& operator= (TAO_Query_Only_Offer_Iterator&&) = delete;
-  TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter);
+  explicit TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter);
   ~TAO_Query_Only_Offer_Iterator () override = default;
 
   /// Deposit at most n offers into the return sequence and return true,
@@ -114,7 +114,7 @@ public:
 private:
   /// Structure that stores pointers to offers
   /// to iterate over.
-  ACE_Unbounded_Queue <CosTrading::Offer *> offers_;
+  std::deque<CosTrading::Offer const *> offers_;
 };
 
 /**
@@ -151,7 +151,7 @@ public:
   void add_offer_iterator (CosTrading::OfferIterator_ptr offer_iter);
 
 private:
-  using Offer_Iters = ACE_Unbounded_Queue<CosTrading::OfferIterator*>;
+  using Offer_Iters = std::deque<CosTrading::OfferIterator*>;
 
   /// The iterator collection.
   Offer_Iters iters_;
@@ -171,9 +171,8 @@ class TAO_Offer_Id_Iterator :
   TAO_Offer_Id_Iterator& operator= (TAO_Offer_Id_Iterator const&) = delete;
   TAO_Offer_Id_Iterator (TAO_Offer_Id_Iterator&&) = delete;
   TAO_Offer_Id_Iterator& operator= (TAO_Offer_Id_Iterator&&) = delete;
-  /// No op constructor
   TAO_Offer_Id_Iterator () = default;
-  ~TAO_Offer_Id_Iterator () override;
+  ~TAO_Offer_Id_Iterator () override = default;
 
   /**
    * The max_left operation returns the number of offer identifiers

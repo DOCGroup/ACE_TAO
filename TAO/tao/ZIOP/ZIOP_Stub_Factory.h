@@ -48,9 +48,7 @@ public:
   ~TAO_ZIOP_Stub_Factory () override;
 
   /// Creates a Stub Object.
-  TAO_Stub *create_stub (const char *repository_id,
-                         const TAO_MProfile &profiles,
-                         TAO_ORB_Core *orb_core) override;
+  TAO_Stub *create_stub (char const *repository_id, TAO_MProfile const &profiles, TAO_ORB_Core *orb_core) override;
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_ZIOP, TAO_ZIOP_Stub_Factory)

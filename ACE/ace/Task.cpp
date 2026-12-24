@@ -5,22 +5,13 @@
 #include "ace/Task.inl"
 #endif /* __ACE_INLINE__ */
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Task_Base::ACE_Task_Base (ACE_Thread_Manager *thr_man)
-  : thr_count_ (0),
-    thr_mgr_ (thr_man),
-    flags_ (0),
-    grp_id_ (-1)
-#if !defined (ACE_THREAD_T_IS_A_STRUCT)
-    ,last_thread_id_ (0)
-#endif /* !ACE_THREAD_T_IS_A_STRUCT */
+  : thr_mgr_ (thr_man)
 {
-#if defined (ACE_THREAD_T_IS_A_STRUCT)
-   ACE_OS::memset( &this->last_thread_id_, '\0', sizeof( this->last_thread_id_ ));
-#endif /* ACE_THREAD_T_IS_A_STRUCT */
 }
 
 ACE_Task_Base::~ACE_Task_Base () = default;
@@ -143,12 +134,16 @@ ACE_Task_Base::activate (long flags,
     {
       if ((this->thr_count_ > 0 || grp_id == -1) &&
             this->grp_id_ != -1)
-        // If we're joining an existing group of threads then make
-        // sure to (re)use its group id.
-        grp_id = this->grp_id_;
+        {
+          // If we're joining an existing group of threads then make
+          // sure to (re)use its group id.
+          grp_id = this->grp_id_;
+        }
       else if (grp_id != -1)
-        // make sure to reset the cached grp_id
-        this->grp_id_ = -1;
+        {
+          // make sure to reset the cached grp_id
+          this->grp_id_ = -1;
+        }
       this->thr_count_ += n_threads;
     }
 
@@ -156,42 +151,48 @@ ACE_Task_Base::activate (long flags,
   // active object and the caller didn't supply us with a
   // Thread_Manager.
   if (this->thr_mgr_ == nullptr)
+    {
 # if defined (ACE_THREAD_MANAGER_LACKS_STATICS)
       this->thr_mgr_ = ACE_THREAD_MANAGER_SINGLETON::instance ();
 # else /* ! ACE_THREAD_MANAGER_LACKS_STATICS */
       this->thr_mgr_ = ACE_Thread_Manager::instance ();
 # endif /* ACE_THREAD_MANAGER_LACKS_STATICS */
+    }
 
   int grp_spawned = -1;
   if (thread_ids == nullptr)
-    // Thread Ids were not specified
-    grp_spawned =
-      this->thr_mgr_->spawn_n (n_threads,
-                               &ACE_Task_Base::svc_run,
-                               this,
-                               flags,
-                               priority,
-                               grp_id,
-                               task,
-                               thread_handles,
-                               stack,
-                               stack_size,
-                               thr_name);
+    {
+      // Thread Ids were not specified
+      grp_spawned =
+        this->thr_mgr_->spawn_n (n_threads,
+                                 &ACE_Task_Base::svc_run,
+                                 this,
+                                 flags,
+                                 priority,
+                                 grp_id,
+                                 task,
+                                 thread_handles,
+                                 stack,
+                                 stack_size,
+                                 thr_name);
+    }
   else
-    // thread names were specified
-    grp_spawned =
-      this->thr_mgr_->spawn_n (thread_ids,
-                               n_threads,
-                               &ACE_Task_Base::svc_run,
-                               this,
-                               flags,
-                               priority,
-                               grp_id,
-                               stack,
-                               stack_size,
-                               thread_handles,
-                               task,
-                               thr_name);
+    {
+      // thread names were specified
+      grp_spawned =
+        this->thr_mgr_->spawn_n (thread_ids,
+                                 n_threads,
+                                 &ACE_Task_Base::svc_run,
+                                 this,
+                                 flags,
+                                 priority,
+                                 grp_id,
+                                 stack,
+                                 stack_size,
+                                 thread_handles,
+                                 task,
+                                 thr_name);
+    }
   if (grp_spawned == -1)
     {
       // If spawn_n fails, restore original thread count.
@@ -205,7 +206,7 @@ ACE_Task_Base::activate (long flags,
   }
 
 #if defined (ACE_THREAD_T_IS_A_STRUCT)
-  ACE_OS::memcpy( &this->last_thread_id_, '\0', sizeof(this->last_thread_id_));
+  std::memset (&this->last_thread_id_, 0, sizeof (this->last_thread_id_));
 #else
   this->last_thread_id_ = 0;    // Reset to prevent inadvertant match on ID
 #endif /* ACE_THREAD_T_IS_A_STRUCT */

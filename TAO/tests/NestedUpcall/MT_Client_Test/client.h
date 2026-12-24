@@ -18,6 +18,9 @@
 #include "tao/ORB.h"
 #include "MT_Client_TestC.h"
 
+#include <string>
+#include <vector>
+
 /**
  * @class MT_Client
  *
@@ -29,8 +32,8 @@
 class MT_Client
 {
 public:
-  MT_Client ();
-  ~MT_Client ();
+  MT_Client () = default;
+  ~MT_Client () = default;
   MT_Client (MT_Client const &) = delete;
   MT_Client (MT_Client &&) = delete;
   MT_Client &operator= (MT_Client const &) = delete;
@@ -46,7 +49,7 @@ public:
 
 private:
   /// reading the IOR of object A in
-  int read_ior (ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// Parses the arguments passed on the command line.
   int parse_args ();
@@ -55,13 +58,10 @@ private:
   int argc_ {};
 
   /// arguments from command line.
-  ACE_TCHAR **argv_;
+  std::vector<ACE_TCHAR *> argv_;
 
   /// Key of the object
-  char *object_key_;
-
-  /// Flag to tell server to shutdown.
-  int shutdown_;
+  std::string object_key_;
 
   /// Remember our orb.
   CORBA::ORB_var orb_var_;
@@ -73,7 +73,7 @@ private:
   int client_number_ {};
 
   /// number of loops
-  unsigned long iterations_;
+  unsigned long iterations_ {1};
 };
 
 /**

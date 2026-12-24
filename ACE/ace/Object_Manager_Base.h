@@ -92,7 +92,7 @@ protected:
   bool shutting_down_i ();
 
   /// State of the Object_Manager;
-  Object_Manager_State object_manager_state_;
+  Object_Manager_State object_manager_state_ {OBJ_MAN_UNINITIALIZED};
 
   /**
    * Flag indicating whether the ACE_Object_Manager was dynamically

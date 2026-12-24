@@ -34,7 +34,7 @@ namespace FTRTEC
 
   int Replication_Service::init (int argc, ACE_TCHAR* argv[])
   {
-    static int initialized {};
+    static bool initialized {};
 
     // Only allow initialization once.
     if (initialized)
@@ -42,7 +42,7 @@ namespace FTRTEC
       return 0;
     }
 
-    initialized = 1;
+    initialized = true;
     bool ami {};
 
     // Parse any service configurator parameters.
@@ -116,7 +116,8 @@ namespace FTRTEC
     replication_strategy->check_validity();
   }
 
-  void Replication_Service::replicate_request(FtRtecEventChannelAdmin::Operation const& update,
+  void Replication_Service::replicate_request(
+    FtRtecEventChannelAdmin::Operation const& update,
     RollbackOperation rollback)
   {
     TAO_OutputCDR cdr;
@@ -135,7 +136,7 @@ namespace FTRTEC
 
     // Now copy over each byte.
     char* base = mb.data_block ()->base ();
-    for(CORBA::ULong i {}; i < length; i++)
+    for(CORBA::ULong i {}; i < length; ++i)
       {
         state[i] = base[i];
       }

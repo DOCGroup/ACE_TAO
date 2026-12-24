@@ -14,7 +14,6 @@ TAO_EC_Sched_Filter::
                          RtecScheduler::Info_Type_t info_type)
 
   :  rt_info_ (rt_info),
-     rt_info_computed_ (0),
      name_ (name),
      scheduler_ (RtecScheduler::Scheduler::_duplicate (scheduler)),
      body_ (body),
@@ -22,13 +21,10 @@ TAO_EC_Sched_Filter::
      parent_info_ (parent_info),
      info_type_ (info_type)
 {
-  this->adopt_child (this->body_);
+  this->adopt_child (this->body_.get ());
 }
 
-TAO_EC_Sched_Filter::~TAO_EC_Sched_Filter ()
-{
-  delete this->body_;
-}
+TAO_EC_Sched_Filter::~TAO_EC_Sched_Filter () = default;
 
 TAO_EC_Filter::ChildrenIterator
 TAO_EC_Sched_Filter::begin () const
@@ -146,7 +142,7 @@ TAO_EC_Sched_Filter::add_dependencies (RtecEventComm::EventHeader const &header,
 
       RtecScheduler::RT_Info_var info =
         this->scheduler_->get (qos_info.rt_info);
-      ORBSVCS_DEBUG ((LM_DEBUG, "[%s] ----> [%s]\n",
+      ORBSVCS_DEBUG ((LM_DEBUG, "[%C] ----> [%C]\n",
                   this->name_.c_str (),
                   info->entry_point.in ()));
     }
@@ -203,7 +199,7 @@ TAO_EC_Sched_Filter::init_rt_info ()
 
       RtecScheduler::RT_Info_var info =
         this->scheduler_->get (child.rt_info);
-      ORBSVCS_DEBUG ((LM_DEBUG, "[%s] ----> [%s]\n",
+      ORBSVCS_DEBUG ((LM_DEBUG, "[%C] ----> [%C]\n",
                   info->entry_point.in (),
                   this->name_.c_str ()));
     }
@@ -219,7 +215,7 @@ TAO_EC_Sched_Filter::init_rt_info ()
 
       RtecScheduler::RT_Info_var info =
         this->scheduler_->get (this->body_info_);
-      ORBSVCS_DEBUG ((LM_DEBUG, "[%s] ----> [%s]\n",
+      ORBSVCS_DEBUG ((LM_DEBUG, "[%C] ----> [%C]\n",
                   info->entry_point.in (),
                   this->name_.c_str ()));
     }
@@ -233,12 +229,12 @@ TAO_EC_Sched_Filter::init_rt_info ()
 
   RtecScheduler::RT_Info_var info =
     this->scheduler_->get (this->parent_info_);
-  ORBSVCS_DEBUG ((LM_DEBUG, "[%s] ----> [%s]\n",
+  ORBSVCS_DEBUG ((LM_DEBUG, "[%C] ----> [%C]\n",
               this->name_.c_str (),
               info->entry_point.in ()));
 #endif /* 0 */
 
-  this->rt_info_computed_ = 1;
+  this->rt_info_computed_ = true;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

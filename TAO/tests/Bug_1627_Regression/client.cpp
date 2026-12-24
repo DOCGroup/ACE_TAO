@@ -1,8 +1,6 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
-
-ACE_TCHAR const *ior = ACE_TEXT("corbaloc:iiop:localhost:12345/Name\\2dwith\\2dhyphens");
-int shutdown_server = 0;
+  ACE_TCHAR const *ior = ACE_TEXT("corbaloc:iiop:localhost:12345/Name\\2dwith\\2dhyphens");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -15,9 +13,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'k':
         ior = get_opts.opt_arg ();
-        break;
-      case 's':
-        shutdown_server = 1;
         break;
       case '?':
       default:
@@ -35,7 +30,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -57,15 +51,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
       server->test_method ();
-      result = 0;
-
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &)
     {
-      result = 1;
+      return 1;
     }
 
-  return result;
+  return 0;
 }

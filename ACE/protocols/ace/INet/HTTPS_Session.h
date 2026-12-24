@@ -13,6 +13,7 @@
 #include "ace/INet/StreamHandler.h"
 #include "ace/INet/SSLSock_IOStream.h"
 #include "ace/INet/HTTPS_Context.h"
+#include <memory>
 
 // we need OpenSSL > v0.9.8e to get support for SSL_set_SSL_CTX
 #define OPENSSL_VERSION_098E 0x0090805fL
@@ -77,8 +78,9 @@ namespace ACE
 
               /// The session holds an ACE event-handler reference to this connection.
               connection_type* connection_ {};
-              sock_stream_type* sock_stream_;
+              std::unique_ptr<sock_stream_type> sock_stream_ {};
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
+              /// Borrowed; the caller retains ownership of the SSL context.
               Context* context_;
 #endif
           };

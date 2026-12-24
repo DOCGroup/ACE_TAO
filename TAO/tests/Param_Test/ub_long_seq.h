@@ -16,8 +16,7 @@ class Test_Long_Sequence
 public:
   Test_Long_Sequence ();
 
-  /// dtor
-  ~Test_Long_Sequence ();
+  ~Test_Long_Sequence () = default;
 
   /// run the SII test
   int run_sii_test (Param_Test_ptr objref);
@@ -45,7 +44,7 @@ public:
 
 private:
   /// operation name
-  char *opname_;
+  char const *opname_;
 
   /// in parameter
   CORBA::LongSeq_var in_;

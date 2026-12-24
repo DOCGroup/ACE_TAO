@@ -1,17 +1,15 @@
 #include "interceptors.h"
-#include <cstring>
 #include "tao/PI/ClientRequestInfoC.h"
 #include "tao/PI_Server/ServerRequestInfoC.h"
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "tao/AnyTypeCode/DynamicC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
 
-const char *request_msg = "The Echo_Request_Interceptor request message";
-const char *reply_msg = "The Echo_Request_Interceptor reply message";
-CORBA::ULong Echo_Client_Request_Interceptor::client_interceptor_check_ = 0;
-CORBA::ULong Echo_Server_Request_Interceptor::server_interceptor_check_ = 0;
+#include <cstring>
+
+CORBA::ULong Echo_Client_Request_Interceptor::client_interceptor_check_ {};
+CORBA::ULong Echo_Server_Request_Interceptor::server_interceptor_check_ {};
 
 Echo_Client_Request_Interceptor::Echo_Client_Request_Interceptor ()
   : myname_ ("Echo_Client_Interceptor")
@@ -111,7 +109,7 @@ Echo_Client_Request_Interceptor::receive_reply (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
     }
@@ -120,7 +118,7 @@ Echo_Client_Request_Interceptor::receive_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param1, param2, result;
+      CORBA::Long param1 {}, param2 {}, result {};
       CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
@@ -246,7 +244,7 @@ Echo_Server_Request_Interceptor::send_reply (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
       ACE_DEBUG ((LM_DEBUG,
@@ -259,7 +257,7 @@ Echo_Server_Request_Interceptor::send_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      CORBA::Long param1, param2, result = 0;
+      CORBA::Long param1 {}, param2 {}, result {};
       CORBA::ULong i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i++].argument >>= param1;
@@ -299,11 +297,11 @@ Echo_Server_Request_Interceptor::send_exception (
 
   CORBA::TypeCode_var const type = any->type ();
 
-  const char *exception_id = type->id ();
+  CORBA::String_var const exception_id = type->id ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Exception ID = %C\n",
-              exception_id));
+              exception_id.in ()));
 }
 
 void

@@ -23,20 +23,17 @@ public:
   void schedule_timer ( long *timer_id
                       , ACE_Time_Value const &delta
                       , JAWS_Event_Completer *completer
-                      , void *act = nullptr
-                      );
+                      , void *act = nullptr) override;
 
   void schedule_absolute_timer ( long *timer_id
                                , ACE_Time_Value const &tv
                                , JAWS_Event_Completer *completer
-                               , void *act = nullptr
-                               );
+                               , void *act = nullptr) override;
 
   void schedule_interval_timer ( long *timer_id
                                , ACE_Time_Value const &interval
                                , JAWS_Event_Completer *completer
-                               , void *act = nullptr
-                               );
+                               , void *act = nullptr) override;
 
   /// Cancelling the timer causes handle_close to be called, but not
   /// handle_timeout on the ACE_Event_Handler used as the timer helper.

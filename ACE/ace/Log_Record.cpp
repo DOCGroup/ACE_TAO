@@ -1,5 +1,4 @@
 #include "ace/Log_Record.h"
-#include <iterator>
 
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"
@@ -18,7 +17,9 @@
 #endif /* ! ACE_LACKS_IOSTREAM_TOTALLY */
 
 #include "ace/OS_Memory.h"
+#include "ace/Malloc_Base.h"
 #include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -86,7 +87,7 @@ ACE_Log_Record::priority () const
   // Get the priority of the <Log_Record> <type_>.  This is computed
   // as the base 2 logarithm of <type_> (which must be a power of 2,
   // as defined by the enums in <ACE_Log_Priority>).
-  return ACE::log2 ((u_long) this->type_);
+  return ACE::log2 (this->type_);
 }
 
 void
@@ -96,7 +97,7 @@ ACE_Log_Record::priority (u_long p)
 
   // Set the priority of the <Log_Record> <type_> (which must be a
   // power of 2, as defined by the enums in <ACE_Log_Priority>).
-  this->type_ = (ACE_UINT32) p;
+  this->type_ = static_cast<ACE_UINT32> (p);
 }
 
 void
@@ -106,15 +107,13 @@ ACE_Log_Record::dump () const
   // ACE_TRACE ("ACE_Log_Record::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("length_ = %d\n"), this->length_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("length_ = %u\n"), this->length_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntype_ = %u\n"), this->type_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntime_stamp_ = (%:, %d)\n"),
-              this->secs_, this->usecs_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntime_stamp_ = (%:, %u)\n"), this->secs_, this->usecs_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\npid_ = %u\n"), this->pid_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_ (0x%@) = %s\n"),
-              this->msg_data_, this->msg_data_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_size_ = %B\n"),
-              this->msg_data_size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_ (%@) = %s\n"),
+                static_cast<void *> (this->msg_data_), this->msg_data_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_size_ = %B\n"), this->msg_data_size_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -144,14 +143,9 @@ ACE_Log_Record::msg_data (ACE_TCHAR const *data)
 ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
                                 time_t ts_sec,
                                 long p)
-  : length_ (0),
-    type_ (ACE_UINT32 (lp)),
+  : type_ (static_cast<ACE_UINT32> (lp)),
     secs_ (ts_sec),
-    usecs_ (0),
-    pid_ (ACE_UINT32 (p)),
-    msg_data_ (nullptr),
-    msg_data_size_ (0),
-    category_(nullptr)
+    pid_ (static_cast<ACE_UINT32> (p))
 {
   // ACE_TRACE ("ACE_Log_Record::ACE_Log_Record");
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -169,14 +163,10 @@ ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
 ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
                                 ACE_Time_Value const &ts,
                                 long p)
-  : length_ (0),
-    type_ (ACE_UINT32 (lp)),
+  : type_ (static_cast<ACE_UINT32> (lp)),
     secs_ (ts.sec ()),
-    usecs_ ((ACE_UINT32) ts.usec ()),
-    pid_ (ACE_UINT32 (p)),
-    msg_data_ (nullptr),
-    msg_data_size_ (0),
-    category_(nullptr)
+    usecs_ (static_cast<ACE_UINT32> (ts.usec ())),
+    pid_ (static_cast<ACE_UINT32> (p))
 {
   // ACE_TRACE ("ACE_Log_Record::ACE_Log_Record");
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -205,14 +195,6 @@ ACE_Log_Record::round_up ()
 }
 
 ACE_Log_Record::ACE_Log_Record ()
-  : length_ (0),
-    type_ (0),
-    secs_ (0),
-    usecs_ (0),
-    pid_ (0),
-    msg_data_ (nullptr),
-    msg_data_size_ (0),
-    category_(nullptr)
 {
   // ACE_TRACE ("ACE_Log_Record::ACE_Log_Record");
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -282,7 +264,7 @@ ACE_Log_Record::format_msg (ACE_TCHAR const host_name[],
     }
   else
   {
-    ACE_OS::strcpy (verbose_msg, this->msg_data_);
+    ACE_OS::strsncpy (verbose_msg, this->msg_data_, verbose_msg_size);
   }
   return 0;
 }
@@ -310,19 +292,16 @@ ACE_Log_Record::print (ACE_TCHAR const host_name[],
 #else
       ACE_NEW_RETURN (verbose_msg, ACE_TCHAR[MAXVERBOSELOGMSGLEN], -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+      std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> const safe_verbose_msg (verbose_msg);
 
-      int result = this->format_msg (host_name, verbose_flag, verbose_msg,
-                                     MAXVERBOSELOGMSGLEN);
+      int result = this->format_msg (host_name, verbose_flag, safe_verbose_msg.get (), MAXVERBOSELOGMSGLEN);
 
       if (result == 0)
         {
           if (fp != nullptr)
             {
-              int const verbose_msg_len =
-                static_cast<int> (ACE_OS::strlen (verbose_msg));
-              int const fwrite_result = ACE_OS::fprintf (fp,
-                                                         ACE_TEXT ("%") ACE_TEXT_PRIs,
-                                                         verbose_msg);
+              int const verbose_msg_len = static_cast<int> (ACE_OS::strlen (safe_verbose_msg.get ()));
+              int const fwrite_result = ACE_OS::fprintf (fp, ACE_TEXT ("%") ACE_TEXT_PRIs, safe_verbose_msg.get ());
               // We should have written everything
               if (fwrite_result != verbose_msg_len)
                 {
@@ -334,12 +313,6 @@ ACE_Log_Record::print (ACE_TCHAR const host_name[],
                 }
             }
         }
-
-#if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free(verbose_msg);
-#else
-      delete [] verbose_msg;
-#endif /* ACE_HAS_ALLOC_HOOKS */
 
       return result;
     }
@@ -390,7 +363,7 @@ operator>> (ACE_InputCDR &cdr,
 #else
     ACE_NEW_RETURN (log_msg, ACE_TCHAR[buffer_len + 1], -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-    std::unique_ptr<ACE_TCHAR[]> log_msg_p (log_msg);
+    std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> const log_msg_p (log_msg);
     log_record.type (type);
     log_record.pid (pid);
     log_record.time_stamp (ACE_Time_Value (ACE_Utils::truncate_cast<time_t> (sec),
@@ -420,18 +393,16 @@ ACE_Log_Record::print (ACE_TCHAR const host_name[],
     {
       ACE_TCHAR* verbose_msg {};
       ACE_NEW_RETURN (verbose_msg, ACE_TCHAR[MAXVERBOSELOGMSGLEN], -1);
+      std::unique_ptr<ACE_TCHAR[]> const safe_verbose_msg (verbose_msg);
 
-      int const result = this->format_msg (host_name, verbose_flag, verbose_msg,
-                                           MAXVERBOSELOGMSGLEN);
+      int const result = this->format_msg (host_name, verbose_flag, safe_verbose_msg.get (), MAXVERBOSELOGMSGLEN);
 
       if (result == 0)
         {
           // Since ostream expects only chars, we cannot pass wchar_t's
-          s << ACE_TEXT_ALWAYS_CHAR (verbose_msg);
+          s << ACE_TEXT_ALWAYS_CHAR (safe_verbose_msg.get ());
           s.flush ();
         }
-
-      delete [] verbose_msg;
 
       return result;
     }

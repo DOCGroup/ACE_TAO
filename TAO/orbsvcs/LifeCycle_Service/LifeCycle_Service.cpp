@@ -10,21 +10,15 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_main.h"
 
-Life_Cycle_Service_Server::Life_Cycle_Service_Server ()
-  : life_Cycle_Service_i_ptr_ (nullptr),
-    debug_level_ (1)
-{
-}
-
 Life_Cycle_Service_Server::~Life_Cycle_Service_Server ()
 {
   try
     {
       // Unbind the Factory Finder.
-      CosNaming::Name generic_Factory_Name (2);
-      generic_Factory_Name.length (2);
-      generic_Factory_Name[0].id = CORBA::string_dup ("LifeCycle_Service");
-      this->namingContext_var_->unbind (generic_Factory_Name);
+      CosNaming::Name generic_factory_name (2);
+      generic_factory_name.length (2);
+      generic_factory_name[0].id = CORBA::string_dup ("LifeCycle_Service");
+      this->namingContext_var_->unbind (generic_factory_name);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -60,16 +54,14 @@ Life_Cycle_Service_Server::init (int argc,
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "%p\n", "activate_poa_manager"), -1);
   }
 
-
   this->parse_args (command.get_argc (), command.get_TCHAR_argv ());
 
-  ACE_NEW_RETURN (this->life_Cycle_Service_i_ptr_,
-                  Life_Cycle_Service_i (this->debug_level_),
-                  -1);
+  Life_Cycle_Service_i *servant {};
+  ACE_NEW_RETURN (servant, Life_Cycle_Service_i (this->debug_level_), -1);
+  PortableServer::ServantBase_var servant_owner (servant);
 
   // Activate the object.
-  CORBA::String_var str  =
-    this->orb_manager_.activate (this->life_Cycle_Service_i_ptr_);
+  CORBA::String_var str  = this->orb_manager_.activate (servant);
 
   if (this->debug_level_ >= 2)
   {
@@ -86,20 +78,18 @@ Life_Cycle_Service_Server::init (int argc,
         }
 
       // Get the Naming Service object reference.
-      CORBA::Object_var namingObj_var =
-        orb_manager_.orb()->resolve_initial_references ("NameService");
+      CORBA::Object_var naming_obj_var = this->orb_manager_.orb ()->resolve_initial_references ("NameService");
 
-      if (CORBA::is_nil (namingObj_var.in ()))
+      if (CORBA::is_nil (naming_obj_var.in ()))
         {
           ORBSVCS_ERROR ((LM_ERROR,
                      " LifeCycle_Service: Unable get the Naming Service.\n"));
         }
 
       // Narrow the object reference to a Naming Context.
-      namingContext_var_ = CosNaming::NamingContext::_narrow (namingObj_var.in ());
+      this->namingContext_var_ = CosNaming::NamingContext::_narrow (naming_obj_var.in ());
 
-
-      if (CORBA::is_nil (namingContext_var_.in ()))
+      if (CORBA::is_nil (this->namingContext_var_.in ()))
         {
           ORBSVCS_ERROR ((LM_ERROR,
                      "LifeCycle_Service: Unable get the Naming Service.\n"));
@@ -111,14 +101,13 @@ Life_Cycle_Service_Server::init (int argc,
                       ACE_TEXT("LifeCycle_Service: Have a proper reference to the Naming Service.\n")));
         }
 
-      CosNaming::Name life_Cycle_Service_Name (1);
-      life_Cycle_Service_Name.length (1);
-      life_Cycle_Service_Name[0].id = CORBA::string_dup ("Life_Cycle_Service");
+      CosNaming::Name life_cycle_service_name (1);
+      life_cycle_service_name.length (1);
+      life_cycle_service_name[0].id = CORBA::string_dup ("Life_Cycle_Service");
 
-      CORBA::Object_ptr tmp = this->life_Cycle_Service_i_ptr_->_this();
+      CORBA::Object_var const tmp = servant->_this ();
 
-      namingContext_var_->bind (life_Cycle_Service_Name,
-                                tmp);
+      this->namingContext_var_->bind (life_cycle_service_name, tmp.in ());
 
       if (this->debug_level_ >= 2)
         {
@@ -144,7 +133,7 @@ Life_Cycle_Service_Server::run ()
                   ACE_TEXT("\nLifeCycle Service: Life_Cycle_Service_Server is running\n")));
     }
 
-  orb_manager_.orb()->run ();
+  this->orb_manager_.orb ()->run ();
 
   return 0;
 }
@@ -158,27 +147,29 @@ Life_Cycle_Service_Server::parse_args (int argc,
   int exit_code {};
 
   while ((opt = get_opt ()) != EOF)
-    switch (opt)
-      {
-      case 'd':  // debug flag.
-        this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        exit_code = 1;
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "%s: unknown arg, -%c\n",
-                    argv[0], char(opt)));
-        ACE_FALLTHROUGH;
-      case '?':
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("usage:  %s")
-                    ACE_TEXT(" [-d] <debug level> - Set the debug level\n")
-                    ACE_TEXT(" [-?]               - Prints this message\n")
-                    ACE_TEXT("\n"),
-                    argv[0]));
-        ACE_OS::exit (exit_code);
-        break;
-      }
+    {
+      switch (opt)
+        {
+        case 'd':  // debug flag.
+          this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          exit_code = 1;
+          ORBSVCS_ERROR ((LM_ERROR,
+                      "%s: unknown arg, -%c\n",
+                      argv[0], char(opt)));
+          ACE_FALLTHROUGH;
+        case '?':
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT("usage:  %s")
+                      ACE_TEXT(" [-d] <debug level> - Set the debug level\n")
+                      ACE_TEXT(" [-?]               - Prints this message\n")
+                      ACE_TEXT("\n"),
+                      argv[0]));
+          ACE_OS::exit (exit_code);
+          break;
+        }
+    }
   return 0;
 }
 

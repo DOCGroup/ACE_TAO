@@ -29,7 +29,6 @@ public:
 
   /// Return the parsed request line.
   Parse_HTTP_Request const *request_line () const;
-  // Returns the parsed request line.
 
   /// Return the parsed URL.
   HTTP_Parse_URL *url ();

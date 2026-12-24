@@ -1,32 +1,35 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "test_i.h"
+#include "ace/SString.h"
+#include <memory>
 
 struct Options
 {
-  ACE_TCHAR const *ior_file {};
+  ACE_TString ior_file {ACE_TEXT ("")};
 };
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:c:n:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        options.ior_file = get_opts.opt_arg ();
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage:  %s "
-                           "-o <IOR> ",
-                           argv[0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_file = get_opts.opt_arg ();
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Usage:  %s "
+                             "-o <IOR>\n",
+                             argv[0]),
+                            -1);
+        }
+    }
 
   return 0;
 }
@@ -34,7 +37,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb =
@@ -53,6 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
+      Options options;
       if (::parse_args (argc, argv, options) != 0)
       {
         return -1;
@@ -60,6 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test_i *test_impl {};
       ACE_NEW_RETURN (test_impl, test_i (1, orb.in ()), 1);
+      // The servant var takes ownership; this pointer remains typed for POA activation.
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
@@ -71,10 +75,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (test.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s> for writing " "IOR: %s", ior.in ()), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file <%s> for writing IOR: %C",
+                               options.ior_file.c_str (),
+                               ior.in ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

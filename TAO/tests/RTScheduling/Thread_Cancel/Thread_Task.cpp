@@ -1,10 +1,10 @@
 #include "Thread_Task.h"
-#include "ace/Atomic_Op.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+#include <atomic>
 #include <cstring>
 
-ACE_Atomic_Op<TAO_SYNCH_MUTEX, long> guid_index;
+std::atomic<long> guid_index {0};
 
 RTScheduling::Current::IdType*
 Thread_Task::guids ()
@@ -29,6 +29,7 @@ Thread_Task::activate_task (CORBA::ORB_ptr orb)
     }
 
   long flags = THR_NEW_LWP | THR_JOINABLE;
+  active_thread_count_ = 4;
   if (this->ACE_Task <ACE_SYNCH>::activate (flags,
                                             4) == -1)
     {
@@ -39,8 +40,6 @@ Thread_Task::activate_task (CORBA::ORB_ptr orb)
                             -1);
         }
     }
-  active_thread_count_ = 4;
-
   return 0;
 }
 
@@ -82,10 +81,10 @@ Thread_Task::svc ()
         RTScheduling::Current::NameList_var name_list = this->current_->current_scheduling_segment_names ();
 
         ACE_DEBUG ((LM_DEBUG,
-                    "Scheduling Segments for DT %d :\n",
+                    "Scheduling Segments for DT %B :\n",
                     count));
 
-        for (unsigned int i = 0; i < name_list->length ();++i)
+        for (CORBA::ULong i {}; i < name_list->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "Scheduling Segment Name - %C\n",

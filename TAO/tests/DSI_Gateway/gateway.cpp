@@ -1,15 +1,19 @@
 #include "test_dsi.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include "ace/SString.h"
 #include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int niterations = 5;
-int do_shutdown {};
-const ACE_TCHAR *ior_output_file = ACE_TEXT("gateway.ior");
+struct Gateway_Options
+{
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior_output_file {ACE_TEXT ("gateway.ior")};
+  int iterations {5};
+  bool do_shutdown {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Gateway_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:i:o:"));
   int c {};
@@ -18,41 +22,36 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'x':
-        do_shutdown = 1;
+        options.do_shutdown = true;
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'o':
-              ior_output_file = get_opts.opt_arg ();
-              break;
+        options.ior_output_file = get_opts.opt_arg ();
+        break;
 
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-x "
-                           "-k <ior> "
-                           "-i <niterations> "
-                                             "-o <iorfile> "
-                           "\n",
+                           ACE_TEXT ("usage: %s -x -k <ior> -i <niterations> -o <iorfile>\n"),
                            argv[0]),
                           -1);
       }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Gateway_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -72,12 +71,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       DSI_Simple_Server server_impl (orb.in (),
                                      object.in (),
@@ -90,22 +89,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
-              {
-                std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-                  ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-
-                if (!output_file)
-            {
-                    ACE_ERROR_RETURN ((LM_ERROR,
-                                       "Cannot open output file for writing IOR: %s",
-                                       ior_output_file),
-                                      1);
-            }
-
-                ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-              }
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file <%s> for writing IOR\n"),
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       orb->run ();
 

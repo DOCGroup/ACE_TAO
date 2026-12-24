@@ -1,7 +1,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-TAO::CSD::TP_Servant_State*
+TAO::CSD::TP_Servant_State::HandleType
 TAO::CSD::TP_Servant_State_Map::find(PortableServer::Servant servant)
 {
   void * const key = servant;
@@ -13,7 +13,7 @@ TAO::CSD::TP_Servant_State_Map::find(PortableServer::Servant servant)
       throw PortableServer::POA::ServantNotActive ();
     }
 
-  return value._retn();
+  return value;
 }
 
 ACE_INLINE
@@ -22,7 +22,7 @@ TAO::CSD::TP_Servant_State_Map::insert(PortableServer::Servant servant)
 {
   void * const key = servant;
 
-  TP_Servant_State::HandleType value = new TP_Servant_State ();
+  TP_Servant_State::HandleType value {new TP_Servant_State ()};
 
   int const result = this->map_.bind(key, value);
 

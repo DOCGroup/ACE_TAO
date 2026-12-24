@@ -1,7 +1,4 @@
 #include "ace/OS_NS_netdb.h"
-#include <iterator>
-#include <cstring>
-#include <memory>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_netdb.inl"
@@ -33,6 +30,9 @@
 #endif
 
 #include <algorithm>
+#include <cstring>
+#include <memory>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -60,7 +60,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
     result = Netbios (&ncb);
 
-    for(int i = 0; i < lenum.length; ++i)
+    for(int i {}; i < lenum.length; ++i)
       {
         std::memset (&ncb, 0, sizeof(ncb));
         ncb.ncb_command  = NCBRESET;
@@ -137,7 +137,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
   }
 
 # ifdef ACE_LACKS_IOCTL
-  int info = 0;
+  int info {};
   if (ACE_OS::posix_devctl (handle, SIOCGIFHWADDR, &ifr, sizeof ifr, &info) < 0)
 # else
   if (ACE_OS::ioctl (handle/*s*/, SIOCGIFHWADDR, &ifr) < 0)
@@ -170,7 +170,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
     }
 
   ifc.ifc_len = sizeof(ifr_buf);
-  ifc.ifc_req = &ifr_buf[0];
+  ifc.ifc_req = ifr_buf;
 
   if (ACE_OS::ioctl (handle, SIOCGIFCONF, &ifc) < 0)
     {
@@ -182,9 +182,9 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
   // find first eligible device
   struct ifreq* ifr {};
-  for (int i=0; i< numif ;++i)
+  for (int i {}; i< numif ;++i)
     {
-      ifr = &ifr_buf[i];
+      ifr = ifr_buf + i;
 
       // get device flags
       if (ACE_OS::ioctl (handle, SIOCGIFFLAGS, ifr) < 0)
@@ -347,7 +347,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
 {
   hostent entry;
   ACE_HOSTENT_DATA buffer;
-  int herr = 0;
+  int herr {};
   const hostent *host = ACE_OS::gethostbyname_r (name, &entry, buffer, &herr);
 
   if (host == nullptr)
@@ -362,7 +362,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
         case NO_RECOVERY:
           return EAI_FAIL;
         case ENOTSUP:
-          if (ACE_OS::inet_aton (name, reinterpret_cast<in_addr *> (&buffer[0])) != 0)
+          if (ACE_OS::inet_aton (name, reinterpret_cast<in_addr *> (buffer)) != 0)
             {
               host = &entry;
               entry.h_length = sizeof (in_addr);
@@ -378,7 +378,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
         }
     }
 
-  size_t n = 0;
+  size_t n {};
   for (char **addr = host->h_addr_list; *addr; ++addr, ++n) /*empty*/;
 
 # ifdef ACE_HAS_ALLOC_HOOKS
@@ -402,14 +402,15 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
       return EAI_MEMORY;
     }
 
-  for (size_t i = 0; i < n; ++i)
+  for (size_t i {}; i < n; ++i)
     {
       (*result)[i].ai_family = AF_INET;
       (*result)[i].ai_addrlen = sizeof (sockaddr_in);
       (*result)[i].ai_addr = reinterpret_cast<sockaddr *> (addr_storage) + i;
       (*result)[i].ai_addr->sa_family = AF_INET;
-      std::memcpy (std::addressof (addr_storage[i].sin_addr), host->h_addr_list[i],
-                  (std::min) (size_t (host->h_length), sizeof (in_addr)));
+      std::memcpy (std::addressof (addr_storage[i].sin_addr),
+                   host->h_addr_list[i],
+                   (std::min) (size_t (host->h_length), sizeof (in_addr)));
       if (i < n - 1)
         {
           (*result)[i].ai_next = (*result) + i + 1;
@@ -443,7 +444,9 @@ ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
       return EAI_FAMILY; // IPv6 support requries actual OS-provided getnameinfo
     }
 
-  void const *addr = &(reinterpret_cast<sockaddr_in const *> (saddr))->sin_addr;
+  sockaddr_in const *const sin
+    = reinterpret_cast<sockaddr_in const *> (saddr);
+  void const *addr = &sin->sin_addr;
   int h_error;
   hostent hentry;
   ACE_HOSTENT_DATA buf;

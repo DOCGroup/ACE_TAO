@@ -2,14 +2,18 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include "ace/SString.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int nthreads = 5;
-int niterations = 5;
-bool server_shutdown {};
+struct Client_Options
+{
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
+  int nthreads {5};
+  int niterations {5};
+  bool server_shutdown {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:n:i:x"));
   int c {};
@@ -18,29 +22,24 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 'n':
-        nthreads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.nthreads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.niterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'x':
-        server_shutdown = true;
+        options.server_shutdown = true;
         break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "-n <nthreads> "
-                           "-i <niterations> "
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior> -n <nthreads> -i <niterations> -x\n"),
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -56,17 +55,17 @@ public:
 
   /// Entry point for the client thread.
   int svc () override;
-  // The thread entry point.
 
 private:
-  void validate_connection ();
-  // Validate the connection
+  /// Verifies that the client connection is usable.
+  void validate_connection () const;
 
 private:
-  Simple_Server_var server_;
+  /// Server used by this client.
+  Simple_Server_var const server_;
 
   /// Number of requests made by this client thread.
-  int niterations_;
+  int const niterations_;
 };
 
 int
@@ -74,37 +73,38 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
-      Client client (server.in (), niterations);
+      Client client (server.in (), options.niterations);
       if (client.activate (THR_NEW_LWP | THR_JOINABLE,
-                           nthreads) != 0)
+                           options.nthreads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate client threads\n"),
+                           ACE_TEXT ("Cannot activate client threads\n")),
                           1);
 
       client.thr_mgr ()->wait ();
 
       ACE_DEBUG ((LM_DEBUG, "threads finished\n"));
 
-      if (server_shutdown)
+      if (options.server_shutdown)
         {
           server->shutdown ();
         }
@@ -128,7 +128,7 @@ Client::Client (Simple_Server_ptr server,
 }
 
 void
-Client::validate_connection ()
+Client::validate_connection () const
 {
   // Ping the object 100 times, ignoring all exceptions.
   // It would be better to use validate_connection() but the test must

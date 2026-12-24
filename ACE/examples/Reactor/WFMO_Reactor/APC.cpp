@@ -19,9 +19,15 @@
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr);
+  Event_Handler () = default;
+  Event_Handler (Event_Handler const &) = delete;
+  Event_Handler (Event_Handler &&) = delete;
+  Event_Handler &operator= (Event_Handler const &) = delete;
+  Event_Handler &operator= (Event_Handler &&) = delete;
 
-  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr);
+  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
+
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
 
   ACE_Auto_Event handle_;
   int iterations_ {};
@@ -38,7 +44,7 @@ apc_callback (DWORD)
   global_event_handler->handle_.signal ();
 }
 
-void
+static void
 queue_apc ()
 {
   DWORD result = ::QueueUserAPC (reinterpret_cast<PAPCFUNC> (&apc_callback),

@@ -34,8 +34,8 @@ class ACE_Event_T : public ACE_Event_Base
 {
 public:
   ACE_Event_T (ACE_Event_T const &) = delete;
-  ACE_Event_T (ACE_Event_T &&) = delete;
   ACE_Event_T &operator= (ACE_Event_T const &) = delete;
+  ACE_Event_T (ACE_Event_T &&) = delete;
   ACE_Event_T &operator= (ACE_Event_T &&) = delete;
   /// Constructor that creates event.
   ACE_Event_T (int manual_reset = 0,
@@ -43,7 +43,8 @@ public:
                int type = USYNC_THREAD,
                ACE_TCHAR const *name = nullptr,
                void *arg = nullptr,
-               LPSECURITY_ATTRIBUTES sa = 0);
+               LPSECURITY_ATTRIBUTES sa = {});
+
   /// Implicitly destroy the event variable.
   ~ACE_Event_T () override = default;
 

@@ -1,22 +1,21 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
+#include "tao/Valuetype/ValueFactory.h"
 
-enum test_select
+enum class Test_Selection
 {
-  TEST_STATE,
-  TEST_OPERATION,
-  TEST_EXCEPTION,
-  TEST_ALL
+  State,
+  Operation,
+  Exception,
+  All
 };
 
 struct Options
 {
   ACE_TCHAR const *ior_input_file {ACE_TEXT ("file://test.ior")};
-  int debug {};
-  test_select which_test {TEST_ALL};
+  bool debug {};
+  Test_Selection which_test {Test_Selection::All};
 };
-
-
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
@@ -28,20 +27,20 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     switch (c)
       {
       case 'k':
-              options.ior_input_file = get_opts.optarg;
-              break;
+        options.ior_input_file = get_opts.optarg;
+        break;
       case 'd':
-              options.debug = 1;
-              break;
+        options.debug = true;
+        break;
       case 's':
-              options.which_test = TEST_STATE;
-              break;
+        options.which_test = Test_Selection::State;
+        break;
       case 'o':
-              options.which_test = TEST_OPERATION;
-              break;
+        options.which_test = Test_Selection::Operation;
+        break;
       case 'e':
-              options.which_test = TEST_EXCEPTION;
-              break;
+        options.which_test = Test_Selection::Exception;
+        break;
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -56,58 +55,57 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 }
 
 void
-dump_node (BaseNode* bn, int indent, Options const &options)
+dump_node (BaseNode * const bn, int const indent, Options const &options)
 {
   if (bn == nullptr)
     {
       return;
     }
 
-  StringNode* sn = StringNode::_downcast (bn);
+  StringNode const * const sn = StringNode::_downcast (bn);
 
   if (options.debug)
     {
       // This is ugly I know
-      int i = indent;
-      for (; i != 0; --i) ACE_DEBUG ((LM_DEBUG, "  "));
+      for (int i {indent}; i != 0; --i)
+        {
+          ACE_DEBUG ((LM_DEBUG, "  "));
+        }
 
       if (sn != nullptr)
         {
-          ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %C\n",
+          ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %C\n",
                      bn,
                      sn->name ()));
         }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%x <BaseNode>\n",
+                      "%@ <BaseNode>\n",
                       bn));
         }
     }
 
-  dump_node (bn->left (),
-             indent + 1, options);
-  dump_node (bn->right (),
-             indent + 1, options);
+  dump_node (bn->left (), indent + 1, options);
+  dump_node (bn->right (), indent + 1, options);
 }
 
 void
-dump_tree (TreeController *tc, Options const &options)
+dump_tree (TreeController * const tc, Options const &options)
 {
   if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) start tree dump <%x>\n",
+                  "(%P|%t) start tree dump <%@>\n",
                   tc));
     }
 
-  dump_node (tc->root (),
-             1, options);
+  dump_node (tc->root (), 1, options);
 
   if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) end tree dump <%x>\n",
+                  "(%P|%t) end tree dump <%@>\n",
                   tc));
     }
 }
@@ -183,13 +181,13 @@ test_exception (base_ptr abs, Options const &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   CORBA::String_var retval;
 
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
         {
           return 1;
@@ -215,37 +213,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       base_var package = base::_nil ();
 
-      if (options.which_test == TEST_STATE || options.which_test == TEST_ALL)
+      if (options.which_test == Test_Selection::State ||
+          options.which_test == Test_Selection::All)
         {
           // Create and register factory for BaseNode.
-          BaseNode_init *bn_factory = 0;
-          ACE_NEW_RETURN (bn_factory,
-                          BaseNode_init,
-                          1);
+          CORBA::ValueFactory_var bn_factory;
+          ACE_NEW_RETURN (bn_factory.inout (), BaseNode_init, 1);
 
-          orb->register_value_factory (bn_factory->tao_repository_id (),
-                                       bn_factory);
-          bn_factory->_remove_ref (); // release ownership
+          orb->register_value_factory (BaseNode::_tao_obv_static_repository_id (), bn_factory.in ());
 
           // Create and register factory for TreeController.
-          TreeController_init *tc_factory = 0;
-          ACE_NEW_RETURN (tc_factory,
-                          TreeController_init,
-                          1);
+          CORBA::ValueFactory_var tc_factory;
+          ACE_NEW_RETURN (tc_factory.inout (), TreeController_init, 1);
 
-          orb->register_value_factory (tc_factory->tao_repository_id (),
-                                       tc_factory);
-          tc_factory->_remove_ref (); // release ownership
+          orb->register_value_factory (TreeController::_tao_obv_static_repository_id (), tc_factory.in ());
 
           // Create and register factory for StringNode.
-          StringNode_init *sn_factory = 0;
-          ACE_NEW_RETURN (sn_factory,
-                          StringNode_init,
-                          1);
+          CORBA::ValueFactory_var sn_factory;
+          ACE_NEW_RETURN (sn_factory.inout (), StringNode_init, 1);
 
-          orb->register_value_factory (sn_factory->tao_repository_id (),
-                                       sn_factory);
-          sn_factory->_remove_ref (); // release ownership
+          orb->register_value_factory (StringNode::_tao_obv_static_repository_id (), sn_factory.in ());
 
           objref->pass_state (package.out ());
 
@@ -259,7 +246,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           test_state (package.in (), options);
         }
 
-      if (options.which_test != TEST_STATE)
+      if (options.which_test != Test_Selection::State)
         {
           objref->pass_ops (package.out ());
 
@@ -271,17 +258,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      if (options.which_test == TEST_OPERATION || options.which_test == TEST_ALL)
+      if (options.which_test == Test_Selection::Operation ||
+          options.which_test == Test_Selection::All)
         {
           test_operation (package.in (), options);
         }
 
-      if (options.which_test == TEST_EXCEPTION || options.which_test == TEST_ALL)
+      if (options.which_test == Test_Selection::Exception ||
+          options.which_test == Test_Selection::All)
         {
           test_exception (package.in (), options);
         }
 
-      if (options.which_test == TEST_ALL)
+      if (options.which_test == Test_Selection::All)
         {
           objref->pass_nil (package.out ());
 

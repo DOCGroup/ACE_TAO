@@ -17,7 +17,7 @@ Foo_ClientEngine::execute (unsigned num_loops)
 {
   // Make sure the connection is established before making
   // remote invocations.
-  if (AppHelper::validate_connection(this->obj_.in()) == false)
+  if (!AppHelper::validate_connection (this->obj_.in ()))
     {
       ACE_ERROR ((LM_ERROR,
                  "(%P|%t)Foo_ClientEngine::execute - "
@@ -36,7 +36,7 @@ Foo_ClientEngine::execute (unsigned num_loops)
       this->obj_->op2 (i);
 
       CORBA::Long const value = this->obj_->op3 (i);
-      success = (value != i) ? false : success;
+      success = value == i && success;
 
       for (CORBA::Long j = 1; j <= 5; ++j)
         {
@@ -55,7 +55,7 @@ Foo_ClientEngine::execute (unsigned num_loops)
         caught_exception = true;
       }
 
-      success = (!caught_exception) ? false : success;
+      success = caught_exception && success;
     }
 
   this->obj_->done ();

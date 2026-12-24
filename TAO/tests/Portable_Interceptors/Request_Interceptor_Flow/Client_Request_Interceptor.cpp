@@ -1,10 +1,9 @@
 #include "Client_Request_Interceptor.h"
-#include <cstring>
 #include "testC.h"
 
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 Client_Request_Interceptor::Client_Request_Interceptor (char const *name)
   : Request_Interceptor (name)
@@ -15,13 +14,12 @@ void
 Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::Boolean client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.send_request",
@@ -33,9 +31,8 @@ Client_Request_Interceptor::send_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      Test::TestScenario scenario;
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      Test::TestScenario scenario {};
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           switch (scenario)
@@ -73,13 +70,12 @@ void
 Client_Request_Interceptor::send_poll (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::Boolean client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.send_poll\n",
@@ -92,13 +88,12 @@ void
 Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::Boolean client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
@@ -112,9 +107,8 @@ Client_Request_Interceptor::receive_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      Test::TestScenario scenario;
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      Test::TestScenario scenario {};
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           switch (scenario)
@@ -150,19 +144,16 @@ void
 Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::Boolean client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.receive_exception",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.receive_exception", this->name_.in ()));
 
   if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
@@ -170,14 +161,13 @@ Client_Request_Interceptor::receive_exception (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      Test::TestScenario scenario;
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      Test::TestScenario scenario {};
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           CORBA::Any_var exception;
           CORBA::TypeCode_var tc;
-          const char * id = 0;
+          CORBA::String_var id;
 
           switch (scenario)
             {
@@ -188,7 +178,7 @@ Client_Request_Interceptor::receive_exception (
 
               id = tc->id ();
 
-              if (std::strcmp (id, "IDL:Test/X:1.0") == 0)
+              if (std::strcmp (id.in (), "IDL:Test/X:1.0") == 0)
                 {
                   // We can only throw a CORBA::SystemException or a
                   // PortableInteceptor::ForwardRequest exception due
@@ -230,13 +220,12 @@ void
 Client_Request_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::Boolean client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
-    {
-      return;  // Don't continue if the server side is being tested.
-    }
+  {
+    return;  // Don't continue if the server side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
@@ -251,5 +240,5 @@ Client_Request_Interceptor::client_side_test (
 {
   CORBA::String_var op = info->operation ();
 
-  return std::strcmp (op.in (), "client_test") == 0 ? 1 : 0;
+  return std::strcmp (op.in (), "client_test") == 0;
 }

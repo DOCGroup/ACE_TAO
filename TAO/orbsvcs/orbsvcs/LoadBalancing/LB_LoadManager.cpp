@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include <memory>
 #include "orbsvcs/LoadBalancing/LB_LoadManager.h"
 #include "orbsvcs/LoadBalancing/LB_MemberLocator.h"
 #include "orbsvcs/LoadBalancing/LB_LoadAlert_Handler.h"
@@ -23,7 +21,9 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
+#include <cstdio>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -53,7 +53,6 @@ TAO_LB_LoadManager::TAO_LB_LoadManager (int ping_timeout,
     built_in_balancing_strategy_name_ (1),
     custom_balancing_strategy_name_ (1),
     validate_condition_ (validate_lock_),
-    shutdown_ (false),
     ping_timeout_ (ping_timeout * 10000),
     ping_interval_ (ping_interval)
 {
@@ -184,8 +183,10 @@ TAO_LB_LoadManager::enable_alert (PortableGroup::Location const & the_location)
       // @note This could be problematic if the LoadAlert object is
       //       registered with more than LoadManager.
 
-      if (info.alerted == 1)
+      if (info.alerted)
+      {
         return;  // No need to set the alert status.  It has already
+      }
                  // been set.
 
       // Duplicate before releasing the LoadAlertMap lock to prevent a
@@ -197,8 +198,8 @@ TAO_LB_LoadManager::enable_alert (PortableGroup::Location const & the_location)
 
       // The alert condition will be enabled.
       // @@ What happens if the below call fails?  This variable
-      //    should be reset to zero!
-      info.alerted = 1;
+      //    should be reset to false!
+      info.alerted = true;
 
       {
         // Release the lock prior to making the below remote
@@ -239,8 +240,10 @@ TAO_LB_LoadManager::disable_alert (PortableGroup::Location const & the_location)
 
       // @note This could be problematic if the LoadAlert object is
       //       registered with more than LoadManager.
-      if (info.alerted == 0)
+      if (!info.alerted)
+      {
         return;  // No need to set the alert status.  It has already
+      }
                  // been set.
 
       // Duplicate before releasing the LoadAlertMap lock to prevent a
@@ -252,8 +255,8 @@ TAO_LB_LoadManager::disable_alert (PortableGroup::Location const & the_location)
 
       // The alert condition will be disabled.
       // @@ What happens if the below call fails?  This variable
-      //    should be reset to one!
-      info.alerted = 0;
+      //    should be reset to true!
+      info.alerted = false;
 
       {
         // Release the lock prior to making the below remote
@@ -650,58 +653,6 @@ TAO_LB_LoadManager::create_object (
   return obj;
 }
 
-#if 0
-void
-TAO_LB_LoadManager::process_criteria (
-  const PortableGroup::Criteria & the_criteria)
-{
-  // List of invalid criteria.  If this list has a length greater than
-  // zero, then the PortableGroup::InvalidCriteria exception will
-  // be thrown.
-  PortableGroup::Criteria invalid_criteria;
-
-  int found_factory = 0; // If factory was found in the_criteria, then
-                         // set to 1.
-
-  // Parse the criteria.
-  CORBA::ULong criteria_count = the_criteria.length ();
-  for (CORBA::ULong i = 0; i < criteria_size; ++i)
-    {
-      CORBA::UShort initial_number_replicas = 0;
-      PortableGroup::FactoryInfos factory_infos;
-
-      // Obtain the InitialNumberMembers from the_criteria.
-      if (this->get_initial_number_replicas (type_id,
-                                             the_criteria[i],
-                                             initial_number_replicas) != 0)
-        {
-          CORBA::ULong len = invalid_criteria.length ();
-          invalid_criteria.length (len + 1);
-          invalid_criteria[len] = the_criteria[i];
-        }
-
-      // Obtain the FactoryInfos from the_criteria.  This method also
-      // ensures that GenericFactories at different locations are used.
-      else if (this->get_factory_infos (type_id,
-                                        the_criteria[i],
-                                        factory_infos) == 0)
-        found_factory = 1;
-
-      // Unknown property
-      else
-        throw PortableGroup::InvalidProperty (
-          the_criteria[i].nam,
-          the_criteria[i].val);
-    }
-
-  if (invalid_criteria.length () != 0)
-    throw PortableGroup::InvalidCriteria (invalid_criteria);
-
-  if (found_factory == 0)
-    throw PortableGroup::NoFactory ();
-}
-#endif  /* 0 */
-
 void
 TAO_LB_LoadManager::delete_object (
     PortableGroup::GenericFactory::FactoryCreationId const &
@@ -867,7 +818,7 @@ TAO_LB_LoadManager::initialize (ACE_Reactor * reactor,
 
       // Overwrite the last 8 characters in the POA name with the
       // hexadecimal representation of the time in milliseconds.
-      ACE_OS::sprintf (astr, "%x", time);
+      std::sprintf (astr, "%x", time);
 
       this->poa_ = root_poa->create_POA (poa_name,
                                          poa_manager.in (),

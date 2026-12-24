@@ -44,21 +44,14 @@
 #include "asnmp/octet.h"               // octet class
 #include "asnmp/address.h"             // address class def
 #include "asnmp/integer.h"             // integer class
+#include <memory>
 
-
-//------------[ VB Class Def ]-------------------------------------
-// The Vb class is the encapsulation of the SNMP variable binding.
-// Variable binding lists in SNMP++ are represented as arrays of
-// Vb objects. Vb objects are passed to and from SNMP objects to
-// provide getting or setting MIB values.
-// The vb class keeps its own memory for objects and does not
-// utilize pointers to external data structures.
-//
 /**
  * @class Vb
  *
  * @brief Implement the concrete Variable Bindings aka Varbind
- * composite type. Varbinds hold 1 Oid and 1 Value (Any SMI value)
+ * composite type. Varbinds hold 1 Oid and 1 Value (Any SMI value).
+ * Each Vb owns its OID and value storage.
  */
 class ASNMP_Export Vb
 {
@@ -66,14 +59,13 @@ public:
   /// makes an vb, unitialized (does not make object valid)
   Vb();
 
-  /// constructor to initialize the oid
   /// makes a vb with oid portion initialized (does not make object valid)
-  Vb( Oid const &oid);
+  explicit Vb (Oid const &oid);
 
-  /// constructor to initialize the oid
   /// makes a vb with oid portion and value portion initialized, (valid)
-  Vb( Oid const& vb, SnmpSyntax const &val, const SmiUINT32=SNMP_CLASS_SUCCESS);
+  Vb (Oid const &vb, SnmpSyntax const &val, SmiUINT32 status = SNMP_CLASS_SUCCESS);
   Vb (Vb const &vb);
+  Vb (Vb &&) = default;
 
   /**
    * destructor
@@ -87,6 +79,7 @@ public:
 
   /// assignment to another Vb object overloaded
   Vb &operator= (Vb const &vb);
+  Vb &operator= (Vb &&) = default;
 
   /// equivlence operator overloaded
   friend ASNMP_Export bool operator== (Vb const &lhs, Vb const &rhs);
@@ -175,7 +168,7 @@ public:
   SmiUINT32 get_syntax ();
 
   /// set the exception status
-  friend ASNMP_Export void set_exception_status( Vb *vb, const SmiUINT32 status);
+  friend ASNMP_Export void set_exception_status (Vb *vb, SmiUINT32 status);
 
   /// return fomatted version of this object
   char const *to_string ();
@@ -188,16 +181,16 @@ public:
 
 protected:
   /// display vb as  [ oid / value ]
-  char *output_;
+  std::unique_ptr<char[]> output_ {};
 
   /// a vb is made up of a oid
   Oid iv_vb_oid_;
 
   /// and a value...
-  SnmpSyntax *iv_vb_value_;
+  std::unique_ptr<SnmpSyntax> iv_vb_value_ {};
 
   /// are there any vb exceptions??
-  SmiUINT32 exception_status_;
+  SmiUINT32 exception_status_ {SNMP_CLASS_SUCCESS};
 
   void free_vb();
 };

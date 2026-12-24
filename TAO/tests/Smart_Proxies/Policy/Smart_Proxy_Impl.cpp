@@ -1,6 +1,6 @@
 #include "Smart_Proxy_Impl.h"
 
-Smart_Test_Factory::Smart_Test_Factory (int one_shot_factory)
+Smart_Test_Factory::Smart_Test_Factory (bool one_shot_factory)
   : TAO_Test_Default_Proxy_Factory (one_shot_factory)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -13,10 +13,10 @@ Smart_Test_Factory::create_proxy (Test_ptr proxy)
   ACE_DEBUG ((LM_DEBUG,
               "create_smart_proxy\n"));
 
-   if (CORBA::is_nil (proxy))
-   {
-       ACE_NEW_RETURN (proxy, Smart_Test_Proxy (proxy), nullptr);
-   }
+  if (!CORBA::is_nil (proxy))
+  {
+    ACE_NEW_RETURN (proxy, Smart_Test_Proxy (proxy), nullptr);
+  }
 
   return proxy;
 }
@@ -32,10 +32,9 @@ Smart_Test_Proxy::method (CORBA::Short boo)
   ACE_DEBUG ((LM_DEBUG,
               "Yahoo, I am smart\n"));
 
-  CORBA::Short retval = 0;
   try
     {
-      retval = TAO_Test_Smart_Proxy_Base::method (boo);
+      return TAO_Test_Smart_Proxy_Base::method (boo);
     }
   catch (Test::Oops const &reason)
     {
@@ -43,5 +42,5 @@ Smart_Test_Proxy::method (CORBA::Short boo)
       return -1;
     }
 
-  return retval;
+  return -1;
 }

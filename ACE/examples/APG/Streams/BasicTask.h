@@ -10,8 +10,7 @@ class BasicTask : public ACE_Task<ACE_MT_SYNCH>
 public:
   using inherited = ACE_Task<ACE_MT_SYNCH>;
 
-  BasicTask () : inherited()
-  { }
+  BasicTask () = default;
 
   int open (void * = nullptr) override
   {
@@ -99,7 +98,7 @@ public:
   // Listing 103 code/ch18
   int close (u_long flags) override
   {
-    int rval = 0;
+    int rval {};
 
     if (flags == 1)
       {

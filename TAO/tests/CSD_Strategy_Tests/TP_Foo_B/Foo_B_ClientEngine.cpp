@@ -1,5 +1,5 @@
-#include "Foo_B_ClientEngine.h"
 #include <cstring>
+#include "Foo_B_ClientEngine.h"
 #include "Callback_i.h"
 #include "Foo_B_Statistics.h"
 #include "TestAppExceptionC.h"
@@ -22,7 +22,7 @@ Foo_B_ClientEngine::execute()
 {
   // Make sure the connection is established before making
   // remote invocations.
-  if (AppHelper::validate_connection (this->obj_.in ()) == false)
+  if (!AppHelper::validate_connection (this->obj_.in ()))
     {
       ACE_ERROR((LM_ERROR, "(%P|%t)Foo_A_ClientEngine::execute  " \
                           "client %d connect failed.\n", this->client_id_));
@@ -85,7 +85,7 @@ Foo_B_ClientEngine::execute()
   ACE_OS::sprintf (buffer, "%d %s %d:%d:%d", this->client_id_, ONEWAY_ARG_TEST_STR,
     t.hour, t.minute, t.second);
 
-  if (ACE_OS::strncmp (message.in (), buffer, ACE_OS::strlen (buffer)) != 0)
+  if (std::strcmp (message.in (), buffer) != 0)
     {
       check_validity = false;
     }
@@ -102,7 +102,7 @@ Foo_B_ClientEngine::execute()
 
   Fixed_Array fixed_array;
 
-  for (CORBA::ULong m = 0 ; m < 20; m ++)
+  for (CORBA::ULong m {} ; m < 20; ++m)
   {
      fixed_array[m] = this->client_id_ + m;
   }
@@ -111,7 +111,7 @@ Foo_B_ClientEngine::execute()
 
   Var_Array var_array;
 
-  for (CORBA::ULong k = 0; k < 3; ++k)
+  for (CORBA::ULong k {}; k < 3; ++k)
     {
       ACE_OS::sprintf (buffer, "%d %s %d",
                        this->client_id_, ONEWAY_ARG_TEST_STR, k);
@@ -122,20 +122,18 @@ Foo_B_ClientEngine::execute()
 
   Bounded_Var_Size_var bd_var_size_string = new Bounded_Var_Size();
 
-  bd_var_size_string->replace (std::strlen (test_str) + 1,
-                               test_str);
+  CORBA::ULong const test_str_length = static_cast<CORBA::ULong> (std::strlen (test_str) + 1);
+  bd_var_size_string->length (test_str_length);
+  std::memcpy (bd_var_size_string->get_buffer (), test_str, test_str_length);
   this->obj_->test_bounded_var_size_arg (bd_var_size_string.in ());
 
   Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
-  ub_var_size_string->replace (ub_var_size_string->maximum (),
-                               std::strlen (test_str) + 1,
-                               test_str);
+  ub_var_size_string->replace (test_str_length, test_str_length, test_str);
   this->obj_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
   this->obj_->test_fixed_size_arg (t);
 
-  this->obj_->test_special_basic_arg (this->client_id_ % 2,
-                                      this->client_id_);
+  this->obj_->test_special_basic_arg (this->client_id_ % 2 != 0, this->client_id_);
 
   this->obj_->test_objref_arg (this->callback_.in ());
 

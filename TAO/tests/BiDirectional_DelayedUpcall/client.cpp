@@ -9,10 +9,6 @@ struct Options
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
 };
 
-void do_nothing ()
-{
-}
-
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
@@ -42,7 +38,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -83,7 +78,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {
@@ -92,6 +87,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -127,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Call the client that will make remote calls to us again, but
       // not directly, but delayed for a second or so.
-      CORBA::Long const r = server->test_method (1);
+      CORBA::Long const r = server->test_method (true);
 
       if (r != 0)
         {

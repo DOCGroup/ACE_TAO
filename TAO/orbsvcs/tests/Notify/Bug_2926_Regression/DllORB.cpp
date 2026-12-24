@@ -4,25 +4,16 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_unistd.h"
 #include "tao/TAO_Singleton_Manager.h"
+#include <memory>
 
+DllORB::DllORB () = default;
 
-DllORB::DllORB ()
- : failPrePostInit_ (3),
-   mp_barrier_ (0),
-   mv_orb_ (),
-   mv_rootPOA_ ()
-{
-}
-
-DllORB::~DllORB ()
-{
-  delete mp_barrier_;
-}
+DllORB::~DllORB () = default;
 
 int
 DllORB::init (int argc, ACE_TCHAR *argv[])
 {
-  int threadCnt = 1;
+  int threadCnt { 1 };
 
   try
     {
@@ -58,7 +49,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
           // (dangling) references to instances of objects created by this
           // module and destroyed by this object when it is dynamically
           // unloaded.
-          int register_with_object_manager {};
+          constexpr int register_with_object_manager {};
           TAO_Singleton_Manager * p_tsm = TAO_Singleton_Manager::instance ();
           int result = p_tsm->init (register_with_object_manager);
 
@@ -126,7 +117,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
     return -1;
   }
 
-  mp_barrier_ = new ACE_Thread_Barrier (threadCnt + 1);
+  mp_barrier_ = std::make_unique<ACE_Thread_Barrier> (threadCnt + 1);
 
   this->activate (THR_NEW_LWP|THR_JOINABLE|THR_INHERIT_SCHED, threadCnt);
   mp_barrier_->wait ();
@@ -161,8 +152,7 @@ DllORB::fini ()
   // wait for our threads to finish
   this->wait ();
 
-  delete mp_barrier_;
-  mp_barrier_ = 0;
+  mp_barrier_.reset ();
 
   try
     {

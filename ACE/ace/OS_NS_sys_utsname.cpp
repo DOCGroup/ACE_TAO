@@ -1,9 +1,8 @@
 #include "ace/OS_NS_sys_utsname.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_errno.h"
+#include <cstring>
 
 #if defined (ACE_VXWORKS) && defined (ACE_LACKS_UNAME) && !defined (__RTP__)
 // for sysBspRev(), sysModel()
@@ -105,7 +104,9 @@ ACE_OS::uname (ACE_utsname *name)
               std::strcpy (subtype, "Pentium Pro");
             }
           else if (sinfo.wProcessorLevel == 7)  // I'm guessing here
-            ACE_OS::strcpy (subtype, "Pentium II");
+            {
+              std::strcpy (subtype, "Pentium II");
+            }
           else
             {
               ACE_OS::snprintf (subtype, bufsize, "%d", sinfo.wProcessorLevel);

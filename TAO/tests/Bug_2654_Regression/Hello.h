@@ -3,6 +3,7 @@
 #include /**/ "ace/pre.h"
 
 #include "HelloS.h"
+#include <atomic>
 
 /// Implement the Test::Hello interface
 class Hello
@@ -26,9 +27,9 @@ public:
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
   Test::CallBack_var callback_;
-  int count_;
+  std::atomic<int> count_ {};
 };
 
 #include /**/ "ace/post.h"

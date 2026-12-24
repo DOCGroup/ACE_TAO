@@ -17,6 +17,8 @@
 #include /**/ "tao/TAO_Export.h"
 #include "tao/Basic_Types.h"
 #include "tao/orbconf.h"
+#include <memory>
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -173,7 +175,7 @@ protected:
 protected:
   /// Stores the policy list for the profile of this MProfile.
   friend class TAO_Profile;
-  CORBA::PolicyList *policy_list_;
+  std::unique_ptr<CORBA::PolicyList> policy_list_;
 
   CORBA::Boolean is_policy_list_initialized_ {};
 
@@ -181,11 +183,8 @@ protected:
   /// is created.
   TAO_SYNCH_RECURSIVE_MUTEX mutex_;
 
-protected:
-  /// Return the complete list of profiles, this object retains
-  /// ownership!
-  TAO_Profile **pfiles () const;
-
+  /// Return the complete list of profiles retained by this object.
+  TAO_Profile *const *pfiles () const;
 
 private:
   /// Helper method to implement the destructor
@@ -209,14 +208,11 @@ private:
    */
   TAO_MProfile  *forward_from_ {};
 
-  /// Actual list of profiles.
-  TAO_Profile **pfiles_;
+  /// Profiles whose reference counts are held by this MProfile.
+  std::vector<TAO_Profile *> pfiles_;
 
-  /// Points to the next profile to be used.  0 ... size_
-  TAO_PHandle current_;
-
-  /// Max size of array
-  TAO_PHandle size_;
+  /// Points to the next profile to be used.  0 ... pfiles_.size ()
+  TAO_PHandle current_ {};
 
   /// One past the last valid entry. May be less than @c size_.
   TAO_PHandle last_ {};

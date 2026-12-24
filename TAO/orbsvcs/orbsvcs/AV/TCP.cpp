@@ -1,5 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include "orbsvcs/AV/TCP.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 
@@ -51,9 +51,9 @@ TAO_AV_TCP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
   // friends.
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;
@@ -627,19 +627,15 @@ TAO_AV_TCP_Acceptor::close ()
 TAO_AV_TCP_Flow_Handler::TAO_AV_TCP_Flow_Handler (TAO_AV_Callback * /*callback*/)
   //  :TAO_AV_Flow_Handler (callback)
 {
-  ACE_NEW (this->transport_,
-           TAO_AV_TCP_Transport (this));
+  this->transport_ = std::make_unique<TAO_AV_TCP_Transport> (this);
 }
 
-TAO_AV_TCP_Flow_Handler::~TAO_AV_TCP_Flow_Handler ()
-{
-  delete this->transport_;
-}
+TAO_AV_TCP_Flow_Handler::~TAO_AV_TCP_Flow_Handler () = default;
 
 TAO_AV_Transport *
 TAO_AV_TCP_Flow_Handler::transport ()
 {
-  return this->transport_;
+  return this->transport_.get ();
 }
 
 int
@@ -662,9 +658,9 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
   if (this->peer ().get_option (SOL_SOCKET, /*IPPROTO_TCP,*/
                                 SO_RCVBUF,
                                 (void *) &buf_size, &s) == -1)
-    {
-      buf_size = BUFSIZ;
-    }
+  {
+    buf_size = BUFSIZ;
+  }
 
     ((TAO_AV_TCP_Object*)(this->protocol_object_))->frame_.size (buf_size);
 
@@ -679,15 +675,16 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
 
   ACE_TCHAR server[MAXHOSTNAMELEN + 16] {};
 
-  (void) addr.addr_to_string (server, sizeof (server));
+  (void) addr.addr_to_string (server, std::size (server));
 
   if (TAO_debug_level > 0)
+  {
     if (TAO_debug_level > 0)
       {
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                  "(%P|%t) connection to server <%s> on %H\n",
-                  server, this->peer ().get_handle ()));
+        ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) connection to server <%s> on %H\n",
+                        server, this->peer ().get_handle ()));
       }
+  }
 
   this->peer ().enable (ACE_NONBLOCK);
   // Register the handler with the reactor.

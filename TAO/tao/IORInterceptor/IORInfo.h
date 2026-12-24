@@ -44,7 +44,7 @@ public:
   TAO_IORInfo &operator= (TAO_IORInfo const &) = delete;
   TAO_IORInfo (TAO_IORInfo &&) = delete;
   TAO_IORInfo &operator= (TAO_IORInfo &&) = delete;
-  TAO_IORInfo (TAO_Root_POA *poa);
+  explicit TAO_IORInfo (TAO_Root_POA *poa);
 
   /**
    * @name PortableInterceptor::IORInfo Methods
@@ -104,10 +104,10 @@ protected:
    * this IORInfo object is no longer valid.  Throw an exception in
    * that case.
    */
-  void check_validity ();
+  void check_validity () const;
 
 private:
-  /// Pointer to POA
+  /// Non-owning POA pointer; invalidated when the interceptor callbacks end.
   TAO_Root_POA * poa_ {};
 
   /// True if the IORInterceptor::components_established()
@@ -118,7 +118,7 @@ private:
    * called after the IORInterceptor::establish_components()
    * interception point has been called.
    */
-  CORBA::Boolean components_established_ {};
+  bool components_established_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

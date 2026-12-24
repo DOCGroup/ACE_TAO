@@ -76,9 +76,8 @@ test_recursion_depth (int nesting_level,
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) = acquired, nesting = %d, thread id = %u\n"),
-                  rm->get_nesting_level (),
-                  rm->get_thread_id ()));
+                  ACE_TEXT ("(%P|%t) = acquired, nesting = %d\n"),
+                  rm->get_nesting_level ()));
 #endif /* !ACE_HAS_WTHREADS */
 
       test_recursion_depth (nesting_level + 1,
@@ -97,9 +96,8 @@ test_recursion_depth (int nesting_level,
       ACE_TEST_ASSERT (result == 0);
 #if !defined (ACE_HAS_WTHREADS)
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) = released, nesting = %d, thread id = %u\n"),
-                  rm->get_nesting_level (),
-                  rm->get_thread_id ()));
+                  ACE_TEXT ("(%P|%t) = released, nesting = %d\n"),
+                  rm->get_nesting_level ()));
 
       if (nesting_level_supported
           && nesting_level != 0
@@ -129,14 +127,14 @@ test_timed_wait (int nesting_level,
 
       for (size_t i = 0; i < ACE_MAX_ITERATIONS / 2; ++i)
         {
-          int result = 0;
+          int result {};
 
           // First attempt to acquire the mutex with a timeout to verify
           // that mutex timeouts are working.
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) = trying timed acquire on ")
-                      ACE_TEXT ("iteration %d\n"),
+                      ACE_TEXT ("iteration %B\n"),
                       i));
 
           ACE_Time_Value delta (1, 0);  // One second timeout
@@ -184,12 +182,12 @@ test_timed_wait (int nesting_level,
           // Now try the standard mutex.
 
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = trying to acquire on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = trying to acquire on iteration %B\n"),
                       i));
           result = rm->acquire ();
           ACE_TEST_ASSERT (result == 0);
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = acquired on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = acquired on iteration %B\n"),
                       i));
 
           // Sleep for a random amount of time between 0 and 2 seconds.
@@ -200,7 +198,7 @@ test_timed_wait (int nesting_level,
           result = rm->release ();
           ACE_TEST_ASSERT (result == 0);
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) = released on iteration %d\n"),
+                      ACE_TEXT ("(%P|%t) = released on iteration %B\n"),
                       i));
 
           // FUZZ: disable check_for_ACE_Guard
@@ -321,8 +319,7 @@ test_timed_wait (int nesting_level,
 static ACE_THR_FUNC_RETURN
 recursion_worker (void *arg)
 {
-  ACE_TEST_MUTEX *rm =
-    reinterpret_cast<ACE_TEST_MUTEX *> (arg);
+  ACE_TEST_MUTEX *rm = static_cast<ACE_TEST_MUTEX *> (arg);
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P|%t) Starting test of recursion depth\n")));
   test_recursion_depth (0, rm);
@@ -333,8 +330,7 @@ recursion_worker (void *arg)
 static ACE_THR_FUNC_RETURN
 timed_worker (void *arg)
 {
-  ACE_TEST_MUTEX *rm =
-    reinterpret_cast<ACE_TEST_MUTEX *> (arg);
+  ACE_TEST_MUTEX *rm = static_cast<ACE_TEST_MUTEX *> (arg);
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P|%t) Starting test of timed wait\n")));
   test_timed_wait (0, rm);
@@ -364,14 +360,10 @@ run_main (int argc, ACE_TCHAR *argv[])
     (rm.get_nesting_level () != -1 || errno != ENOTSUP);
 #endif  /* !ACE_HAS_WTHREADS */
 
-  ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-                                            ACE_THR_FUNC (recursion_worker),
-                                            &rm);
+  ACE_Thread_Manager::instance ()->spawn_n (n_threads, recursion_worker, &rm);
   ACE_Thread_Manager::instance ()->wait ();
 
-  ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-                                            ACE_THR_FUNC (timed_worker),
-                                            &rm);
+  ACE_Thread_Manager::instance ()->spawn_n (n_threads, timed_worker, &rm);
   ACE_Thread_Manager::instance ()->wait ();
 #else
   ACE_UNUSED_ARG (argc);

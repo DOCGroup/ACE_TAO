@@ -1,4 +1,5 @@
 #include "Offer_Importer.h"
+#include <cstdlib>
 #include <cstring>
 
 TAO_Offer_Importer::TAO_Offer_Importer (CosTrading::Lookup_ptr lookup_if,
@@ -66,12 +67,13 @@ TAO_Offer_Importer::perform_directed_queries ()
         {
           CORBA::ULong i {};
           CORBA::ULong const length = link_name_seq2->length ();
-          for (i = 0; i < length; i++)
+          while (i < length)
             {
               if (std::strcmp (link_name_seq2[i], "Bootstrap") != 0)
               {
                 break;
               }
+              ++i;
             }
 
           if (i < length)
@@ -122,7 +124,7 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
       CosTrading::PropertyNameSeq prop_name_seq (4, 4, props, false);
       desired_props.prop_names (prop_name_seq);
 
-      for (int i = 0; i < TT_Info::NUM_QUERIES; ++i)
+      for (int i {}; i < TT_Info::NUM_QUERIES; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "\n"));
           ACE_DEBUG ((LM_DEBUG, "*** Performing query for %C.\n", TT_Info::QUERIES[i][0]));
@@ -134,7 +136,7 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
 
           // Test with different how_many amount, both should work.
           // Initially try to get this amount in the sequence.
-          CORBA::ULong how_many = 8;
+          CORBA::ULong how_many {8};
           if (i&0x0001)
           {
             how_many=0; // 0: Don't retrieve in offers but all in iterator.
@@ -153,7 +155,7 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
           CORBA::ULong const seqlen = (offer_seq.ptr () == nullptr ? 0 : offer_seq->length ());
           CORBA::ULong const itrlen = (CORBA::is_nil (offer_iterator.in ()) ? 0 : offer_iterator->max_left ());
           CORBA::ULong const total = seqlen + itrlen;
-          CORBA::ULong const expected = ACE_OS::atoi (TT_Info::QUERIES[i][3]);
+          CORBA::ULong const expected = std::atoi (TT_Info::QUERIES[i][3]);
 
           if (total != expected)
           {
@@ -190,11 +192,11 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
                 ACE_DEBUG ((LM_DEBUG, "*** Limits Applied:\n\n"));
               }
 
-              for (int length = limits_applied->length (), j = 0; j < length; ++j)
+              for (int length = limits_applied->length (), j {}; j < length; ++j)
                 {
                   char const *policy_name = (*limits_applied.ptr ())[j];
                   ACE_DEBUG ((LM_DEBUG, "%C\n",
-                              static_cast<const char*> (policy_name)));
+                              policy_name));
                 }
             }
         }
@@ -215,7 +217,7 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
       ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
       ACE_DEBUG ((LM_DEBUG, "Offers in the sequence:\n"));
       ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
-      for (CORBA::ULong i = 0; i < offer_seq.length (); ++i)
+              for (CORBA::ULong i {}; i < offer_seq.length (); ++i)
         {
           // Call back to the exported object.
           // FIXME: shouldn't this be done in a separate 'verify_results' method?
@@ -241,10 +243,10 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
               // recommended? (see p.879 Advanced CORBA programming book)
               // Howmany to process is a choice between next_n call 'dispatch
               // costs' and 'larges results marshalling bandwidth costs'.
-              CORBA::ULong const how_many = 100;
+              CORBA::ULong const how_many {100};
               any_left = offer_iterator->next_n (how_many, offers.out ());
 
-              for (CORBA::ULong i = 0; i < offers->length (); ++i)
+              for (CORBA::ULong i {}; i < offers->length (); ++i)
                 {
                   // Call back to the exported object.
                   // FIXME: shouldn't this be done in a separate 'verify_results' method?

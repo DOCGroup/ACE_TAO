@@ -77,10 +77,9 @@ namespace ACE
             ACE::IOS::CString_OStream sos;
             ACE::IOS::CString_IStream sis (uri);
 
-            int ch;
-
             // parse authority part (if any)
-            if ((ch = this->parse_authority (sis)) == '/' ||
+            int ch = this->parse_authority (sis);
+            if (ch == '/' ||
                 !this->has_authority ())      // relative paths allowed if no authority
               {
                 // parse path part
@@ -147,8 +146,9 @@ namespace ACE
         ClientRequestHandler* rh = this->create_default_request_handler ();
         if (rh)
           {
-            rh->handle_open_request (*this);
-            return URLStream (rh);
+            URLStream stream (rh);
+            stream.request_handler_->handle_open_request (*this);
+            return stream;
           }
         else
         {
@@ -234,7 +234,7 @@ namespace ACE
           };
       }
 
-    URL_Base::TURLFactoryMap* URL_Base::factories_ = 0;
+    URL_Base::TURLFactoryMap* URL_Base::factories_ {};
 
     URL_Base::Factory::Factory () = default;
 
@@ -310,7 +310,7 @@ namespace ACE
 
         if (ch == ':')
           {
-            u_short port = 0;
+            u_short port {};
             is >> port; // should stop at '/' or '?' or '#' or eof
             ch = is.get ();
             if (ch == '/' || ch == '?' || ch == '#' || ch == eof)
@@ -430,7 +430,7 @@ namespace ACE
         authenticator_ptr auth;
         if (URL_INetAuthBase::authenticators_.unbind (auth_id, auth) == 0)
           {
-            auth.release ();
+            return auth.release ();
           }
         return nullptr;
       }

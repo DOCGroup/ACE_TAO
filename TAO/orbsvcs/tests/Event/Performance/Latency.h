@@ -25,18 +25,24 @@ public:
   EC_Latency_Consumer (ACE_Sample_History *history,
                        TAO_SYNCH_MUTEX *mutex,
                        int message_count);
+  EC_Latency_Consumer (EC_Latency_Consumer const &) = delete;
+  EC_Latency_Consumer (EC_Latency_Consumer&&) = delete;
+  EC_Latency_Consumer& operator= (EC_Latency_Consumer const &) = delete;
+  EC_Latency_Consumer& operator= (EC_Latency_Consumer&&) = delete;
 
   /// Return 1 when all the messages have been received
-  int done ();
+  int done () const;
 
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
 
 private:
   /// Roundtrip delays are recorded here
+  /// Non-owning; the history outlives this servant.
   ACE_Sample_History *history_;
 
   /// Use this mutex to synchronize access to history_
+  /// Non-owning; the mutex outlives this servant.
   TAO_SYNCH_MUTEX *mutex_;
 
   /// Number of messages yet to be received
@@ -67,7 +73,7 @@ public:
   Task& operator= (Task&&) = delete;
 
   /// Return 1 when all the messages have been sent
-  int done ();
+  int done () const;
 
   /// Run the experiment
   int svc () override;
@@ -80,7 +86,7 @@ private:
   int remaining_messages_ {};
 
   /// Synchronize access to remaining_messages_
-  TAO_SYNCH_MUTEX mutex_;
+  mutable TAO_SYNCH_MUTEX mutex_;
 };
 
 #endif /* EC_LATENCY_H */

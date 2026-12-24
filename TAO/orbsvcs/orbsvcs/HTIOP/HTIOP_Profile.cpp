@@ -1,8 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstdlib>
-#include <cstring>
-#include <memory>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 #include "orbsvcs/HTIOP/htiop_endpointsC.h"
 
@@ -14,11 +10,13 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+
 static constexpr char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-char const TAO::HTIOP::Profile::object_key_delimiter_ = '/';
 
 char
 TAO::HTIOP::Profile::object_key_delimiter () const
@@ -151,7 +149,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
 
       CORBA::String_var tmp = CORBA::string_alloc (length_port);
 
-      ACE_OS::strncpy (tmp.inout (), cp_pos + 1, length_port);
+      std::memcpy (tmp.inout (), cp_pos + 1, length_port);
       tmp[length_port] = '\0';
 
       this->endpoint_.port_ = static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
@@ -166,7 +164,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
 
   // Skip the trailing '/'
-  ACE_OS::strncpy (tmp.inout (), ior, length_host);
+  std::memcpy (tmp.inout (), ior, length_host);
   tmp[length_host] = '\0';
 
   this->endpoint_.host_ = tmp._retn ();

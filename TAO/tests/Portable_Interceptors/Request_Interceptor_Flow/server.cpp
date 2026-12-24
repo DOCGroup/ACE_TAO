@@ -3,11 +3,12 @@
 #include "Server_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
 #include <memory>
 
 struct Options
 {
-  ACE_TCHAR const *ior_file {};
+  ACE_TString ior_file {};
 };
 
 int
@@ -15,6 +16,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   if (argc != 3)
     {
+      // foo -o IOR
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Wrong number of arguments.\n"),
                         -1);
@@ -45,10 +47,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
       Server_ORBInitializer *temp_initializer {};
+      // The ORB initializer var assumes ownership of the ACE_NEW allocation.
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No exceptions yet!
@@ -94,15 +97,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Write IOR to a file.
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file <%s> for writing "
-                             "IOR: %C",
-                             options.ior_file,
-                             ior.in ()),
-                            1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file <%s> for writing IOR: %C"),
+                               options.ior_file.c_str (),
+                               ior.in ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

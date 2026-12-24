@@ -29,7 +29,7 @@ Consumer_Router::open (void *)
       // Make this an active object to handle the error cases in a
       // separate thread.  This is mostly just for illustration, i.e.,
       // it's probably overkill to use a thread for this!
-      return this->activate (Options::instance ()->t_flags ());
+      return this->activate (Options::instance ().t_flags ());
     }
   else // if (this->is_reader ())
 
@@ -47,8 +47,10 @@ Consumer_Router::close (u_long)
               this->is_reader () ? ACE_TEXT ("reader") : ACE_TEXT ("writer")));
 
   if (this->is_writer ())
-    // Inform the thread to shut down.
-    this->msg_queue ()->deactivate ();
+    {
+      // Inform the thread to shut down.
+      this->msg_queue ()->deactivate ();
+    }
 
   // Both writer and reader call <release>, so the context knows when
   // to clean itself up.
@@ -157,13 +159,17 @@ Consumer_Router::info (ACE_TCHAR **strp, size_t length) const
                    ACE_TEXT ("tcp"),
                    ACE_TEXT ("# consumer router"),
                    this->is_reader () ? ACE_TEXT ("reader") : ACE_TEXT ("writer"));
-  if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (module_name);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, module_name, length);
+      ACE_OS::strsncpy (*strp, module_name, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));

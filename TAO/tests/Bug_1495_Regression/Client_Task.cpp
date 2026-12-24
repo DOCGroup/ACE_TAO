@@ -26,7 +26,7 @@ Client_Task::svc ()
     {
       // The test was designed so that we have to wait here.
       ACE_stat st {};
-      int timeout = 10;
+      int timeout {10};
       while (--timeout)
         {
           if (ACE_OS::stat (this->input_, &st) == 0 &&
@@ -54,7 +54,7 @@ Client_Task::svc ()
         }
 
       // Try multiple calls to see if we keep being forwarded
-      for (int i = 0; i < 5; ++i)
+      for (int i {}; i < 5; ++i)
         {
           using Bug1495_Regression::ThreadId;
 
@@ -65,7 +65,7 @@ Client_Task::svc ()
 
           ACE_DEBUG ((LM_INFO,
                       ACE_TEXT ("Remote thread ID was ")
-                      ACE_INT64_FORMAT_SPECIFIER
+                      ACE_TEXT ("%q")
                       ACE_TEXT ("\n"),
                       remote_thread_id));
 
@@ -77,9 +77,9 @@ Client_Task::svc ()
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("ERROR:  Failed Bug_1495_Regression test. ")
                           ACE_TEXT ("Expected thread id was ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (", received ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (".\n"),
                           mythread_id,
                           remote_thread_id));
@@ -89,9 +89,9 @@ Client_Task::svc ()
               ACE_DEBUG ((LM_INFO,
                           ACE_TEXT ("Passed Bug_1495_Regression test.\n")
                           ACE_TEXT ("Local thread id was ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (", received ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (".\n"),
                           mythread_id,
                           remote_thread_id));

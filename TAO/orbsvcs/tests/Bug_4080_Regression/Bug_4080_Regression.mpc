@@ -1,6 +1,4 @@
-//
-
-project(*IDL): taoidldefaults {
+project (*IDL): taoidldefaults {
   IDL_Files {
     test.idl
   }
@@ -17,8 +15,6 @@ project (*Server): taoserver, portablegroup {
     testS.cpp
     server.cpp
   }
-  IDL_Files {
-  }
 }
 
 project (*Client): taoclient, portablegroup {
@@ -28,7 +24,5 @@ project (*Client): taoclient, portablegroup {
   Source_Files {
     testC.cpp
     client.cpp
-  }
-  IDL_Files {
   }
 }

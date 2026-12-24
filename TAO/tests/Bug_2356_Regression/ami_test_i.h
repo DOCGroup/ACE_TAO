@@ -32,7 +32,7 @@ public:
   /// @}
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #endif /* TAO_AMI_TEST_I_H */

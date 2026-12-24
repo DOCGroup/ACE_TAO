@@ -18,8 +18,7 @@
 
 #include "tao/RTCORBA/Thread_Pool.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,7 +29,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
   TAO_ServerRequest &req,
   TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State &pre_invoke_state)
 {
-  TAO_Service_Context &request_service_context = req.request_service_context ();
+  TAO_Service_Context const &request_service_context = req.request_service_context ();
   TAO_Service_Context &reply_service_context = req.reply_service_context ();
 
   TAO_Thread_Pool * const thread_pool = static_cast <TAO_Thread_Pool *> (poa.thread_pool ());
@@ -132,19 +131,16 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
           target_priority = servant_priority;
         }
 
-      char thread_pool_id[BUFSIZ];
+      std::string thread_pool_id {};
       if (TAO_debug_level > 0)
         {
           if (thread_pool == nullptr)
             {
-              ACE_OS::strcpy (thread_pool_id,
-                              "default thread pool");
+              thread_pool_id = "default thread pool";
             }
           else
             {
-              ACE_OS::sprintf (thread_pool_id,
-                               "thread pool %d",
-                               thread_pool->id ());
+              thread_pool_id = "thread pool " + std::to_string (thread_pool->id ());
             }
         }
 
@@ -170,7 +166,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                           ACE_TEXT ("original thread CORBA/native priority %d/%d ")
                           ACE_TEXT ("not changed\n"),
                           priority_model,
-                          thread_pool_id,
+                          thread_pool_id.c_str (),
                           pre_invoke_state.original_CORBA_priority_,
                           pre_invoke_state.original_native_priority_));
 
@@ -183,7 +179,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                           ACE_TEXT ("original thread CORBA/native priority ")
                           ACE_TEXT ("not changed\n"),
                           priority_model,
-                          thread_pool_id));
+                          thread_pool_id.c_str ());
 
     #endif /* ACE_HAS_THREADS */
             }
@@ -223,7 +219,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                               ACE_TEXT ("(%P|%t): original thread CORBA/native priority %d/%d ")
                               ACE_TEXT ("temporarily changed to CORBA/native priority %d/%d\n"),
                               priority_model,
-                              thread_pool_id,
+                              thread_pool_id.c_str (),
                               pre_invoke_state.original_CORBA_priority_,
                               pre_invoke_state.original_native_priority_,
                               target_priority,
@@ -240,7 +236,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                               ACE_TEXT ("(%P|%t): original thread CORBA/native priority %d/%d ")
                               ACE_TEXT ("is the same as the target priority\n"),
                               priority_model,
-                              thread_pool_id,
+                              thread_pool_id.c_str (),
                               pre_invoke_state.original_CORBA_priority_,
                               pre_invoke_state.original_native_priority_));
                 }

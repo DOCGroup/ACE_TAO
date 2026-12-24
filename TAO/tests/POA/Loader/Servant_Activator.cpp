@@ -8,7 +8,6 @@
  */
 
 #include "Servant_Activator.h"
-#include "ace/OS_NS_string.h"
 
 // Initialization.The dllname is used by the Loactor to load it into
 // memory. The factory function is the point of entry into the dll and
@@ -81,7 +80,7 @@ ServantActivator::etherealize (PortableServer::ObjectId const &oid,
   // garbage_collection_function.  Etheralization happens on
   // POA::destroy() and/or Object::deactivate().
 
-  if (remaining_activations == 0)
+  if (!remaining_activations)
     {
       (*servant_garbage_collector_) (oid,
                                      poa,

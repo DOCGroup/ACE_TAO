@@ -12,16 +12,18 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Service_Repository)
 
 /// Process-wide Service Repository.
-ACE_Service_Repository *ACE_Service_Repository::svc_rep_ = nullptr;
+ACE_Service_Repository *ACE_Service_Repository::svc_rep_ {};
 
 /// Controls whether the Service_Repository is deleted when we shut
 /// down (we can only delete it safely if we created it)!
-bool ACE_Service_Repository::delete_svc_rep_ = false;
+bool ACE_Service_Repository::delete_svc_rep_ {};
 
 void
 ACE_Service_Repository::dump () const
@@ -39,8 +41,8 @@ ACE_Service_Repository::instance (size_t size)
   if (ACE_Service_Repository::svc_rep_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Static_Object_Lock::instance (), nullptr));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                      *ACE_Static_Object_Lock::instance (), nullptr));
       if (ACE_Service_Repository::svc_rep_ == nullptr)
         {
           if (ACE_Object_Manager::starting_up () || !ACE_Object_Manager::shutting_down ())
@@ -60,8 +62,7 @@ ACE_Service_Repository *
 ACE_Service_Repository::instance (ACE_Service_Repository *s)
 {
   ACE_TRACE ("ACE_Service_Repository::instance");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Static_Object_Lock::instance (), nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance (), nullptr));
 
   ACE_Service_Repository * const t = ACE_Service_Repository::svc_rep_;
   // We can't safely delete it since we don't know who created it!
@@ -76,8 +77,7 @@ ACE_Service_Repository::close_singleton ()
 {
   ACE_TRACE ("ACE_Service_Repository::close_singleton");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Static_Object_Lock::instance ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance ()));
 
   if (ACE_Service_Repository::delete_svc_rep_)
     {
@@ -112,7 +112,7 @@ int
 ACE_Service_Repository::fini ()
 {
   ACE_TRACE ("ACE_Service_Repository::fini");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
   int retval {};
   // Do not be tempted to use the prefix decrement operator.  Use
@@ -129,9 +129,9 @@ ACE_Service_Repository::fini ()
       if (s == nullptr)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d] -> 0\n"),
-                      this,
-                      i));
+                         ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%B] -> 0\n"),
+                         this,
+                         i));
         }
     }
   }
@@ -152,7 +152,7 @@ ACE_Service_Repository::fini ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d], ")
+                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%B], ")
                     ACE_TEXT ("name=%s, type=%@, object=%@, active=%d\n"),
                     this,
                     i,
@@ -183,7 +183,7 @@ ACE_Service_Repository::fini ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%d], ")
+                    ACE_TEXT ("ACE (%P|%t) SR::fini, repo=%@ [%B], ")
                     ACE_TEXT ("name=%s, type=%@, object=%@, active=%d\n"),
                     this,
                     i,
@@ -205,15 +205,14 @@ int
 ACE_Service_Repository::close ()
 {
   ACE_TRACE ("ACE_Service_Repository::close");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
 #ifndef ACE_NLOGGING
   if(ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@, size=%d\n"),
-                  this,
-                  this->service_array_.size()));
+                     ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@, size=%B\n"),
+                     this, this->service_array_.size()));
     }
 #endif
 
@@ -230,18 +229,18 @@ ACE_Service_Repository::close ()
           if (s == nullptr)
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d] -> 0\n"),
-                          this,
-                          i));
+                             ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%B] -> 0\n"),
+                             this,
+                             i));
             }
           else
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%d], name=%s, object=%@\n"),
-                          this,
-                          i,
-                          s->name (),
-                          s));
+                             ACE_TEXT ("ACE (%P|%t) SR::close - repo=%@ [%B], name=%s, object=%@\n"),
+                             this,
+                             i,
+                             s->name (),
+                             s));
             }
         }
 #endif
@@ -273,7 +272,7 @@ ACE_Service_Repository::~ACE_Service_Repository ()
 /// ignore suspended services a -2 is returned. Must be called with locks
 /// held.
 int
-ACE_Service_Repository::find_i (ACE_TCHAR const name[],
+ACE_Service_Repository::find_i (ACE_TCHAR const service_name[],
                                 size_t &slot,
                                 ACE_Service_Type const **srp,
                                 bool ignore_suspended) const
@@ -284,7 +283,7 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
   for (iter = this->service_array_.begin(); iter != this->service_array_.end(); ++iter)
     {
       if ((*iter).second != nullptr // skip any empty slots
-          && ACE_OS::strcmp (name, (*iter).second->name ()) == 0)
+          && ACE_OS::strcmp (service_name, (*iter).second->name ()) == 0)
       {
         break;
       }
@@ -308,7 +307,7 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
         }
 
       if (ignore_suspended
-          && (*iter).second->active () == 0)
+          && !(*iter).second->active ())
       {
         return -2;
       }
@@ -328,13 +327,14 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 int
 ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adll)
 {
-  ACE_SHLIB_HANDLE const new_handle = adll.get_handle (0);
+  ACE_SHLIB_HANDLE const new_handle = adll.get_handle (false);
 
   for (size_t i = begin; i < end; ++i)
     {
       ACE_Service_Type * const type = const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
-      ACE_SHLIB_HANDLE const old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE : type->dll ().get_handle (0);
+      ACE_SHLIB_HANDLE const old_handle = (type == nullptr) ? ACE_SHLIB_INVALID_HANDLE
+                          : type->dll ().get_handle (false);
 
 #ifndef ACE_NLOGGING
       if (ACE::debug ())
@@ -342,21 +342,21 @@ ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adl
           if (type == nullptr)
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                          ACE_TEXT (": skipping empty slot\n"),
-                          this,
-                          i));
+                             ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%B]")
+                             ACE_TEXT (": skipping empty slot\n"),
+                             this,
+                             i));
             }
           else
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                          ACE_TEXT (": trying name=%s, handle: %d -> %d\n"),
-                          this,
-                          i,
-                          type->name (),
-                          old_handle,
-                          new_handle));
+                             ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%B]")
+                             ACE_TEXT (": trying name=%s, handle: %@ -> %@\n"),
+                             this,
+                             i,
+                             type->name (),
+                             reinterpret_cast<void *> (old_handle),
+                             reinterpret_cast<void *> (new_handle)));
             }
         }
 #endif
@@ -369,13 +369,13 @@ ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adl
           if (ACE::debug ())
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%d]")
-                          ACE_TEXT (": relocating name=%s, handle: %d -> %d\n"),
-                          this,
-                          i,
-                          type->name (),
-                          old_handle,
-                          new_handle));
+                             ACE_TEXT ("ACE (%P|%t) SR::relocate_i - repo=%@ [%B]")
+                             ACE_TEXT (": relocating name=%s, handle: %@ -> %@\n"),
+                             this,
+                             i,
+                             type->name (),
+                             reinterpret_cast<void *> (old_handle),
+                             reinterpret_cast<void *> (new_handle)));
             }
 #endif
           type->dll (adll); // ups the refcount on adll
@@ -391,7 +391,7 @@ ACE_Service_Repository::find (ACE_TCHAR const name[],
                               bool ignore_suspended) const
 {
   ACE_TRACE ("ACE_Service_Repository::find");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
   size_t ignore_location {};
   return this->find_i (name, ignore_location, srp, ignore_suspended);
 }
@@ -408,13 +408,13 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
   size_t i {};
   int return_value = -1;
   ACE_Service_Type const *s {};
+  std::unique_ptr<ACE_Service_Type const> replaced_service {};
 
   // Establish scope for locking while manipulating the service
   // storage
   {
     // @TODO: Do we need a recursive mutex here?
-    ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX,
-                      ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
     return_value = find_i (sr->name (), i, &s, false);
 
@@ -422,6 +422,7 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
     if (s != nullptr)
       {
         this->service_array_[i] = sr;
+        replaced_service.reset (s);
       }
     else
       {
@@ -444,21 +445,20 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) SR::insert - repo=%@ [%d],")
-                  ACE_TEXT (" name=%s (%C) (type=%@, object=%@, active=%d)\n"),
-                  this,
-                  i,
-                  sr->name(),
-                  (return_value == 0 ? ((s==nullptr) ? "new" : "replacing") : "failed"),
-                  sr->type (),
-                  (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
-                  sr->active ()));
+                     ACE_TEXT ("ACE (%P|%t) SR::insert - repo=%@ [%B],")
+                     ACE_TEXT (" name=%s (%C) (type=%@, object=%@, active=%d)\n"),
+                     this,
+                     i,
+                     sr->name(),
+                     (return_value == 0 ? ((s==nullptr) ? "new" : "replacing") : "failed"),
+                     sr->type (), (sr->type () != nullptr) ? sr->type ()->object () : nullptr,
+                     sr->active ()));
     }
 #endif
 
   // If necessary, delete outside the lock. (s may be nullptr, but
   // that's okay, too)
-  delete s;
+  replaced_service.reset ();
 
   if (return_value == -1)
     {
@@ -474,7 +474,7 @@ ACE_Service_Repository::resume (ACE_TCHAR const name[],
                                 ACE_Service_Type const **srp)
 {
   ACE_TRACE ("ACE_Service_Repository::resume");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
   size_t i {};
   if (-1 == this->find_i (name, i, srp, false))
@@ -492,7 +492,7 @@ ACE_Service_Repository::suspend (ACE_TCHAR const name[],
                                  ACE_Service_Type const **srp)
 {
   ACE_TRACE ("ACE_Service_Repository::suspend");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
   size_t i {};
   if (-1 == this->find_i (name, i, srp, false))
     {
@@ -510,21 +510,22 @@ int
 ACE_Service_Repository::remove (ACE_TCHAR const name[], ACE_Service_Type **ps)
 {
   ACE_TRACE ("ACE_Service_Repository::remove");
-  ACE_Service_Type *s = nullptr;
+  ACE_Service_Type *removed_service {};
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
     // Not found!?
-    if (this->remove_i (name, &s) == -1)
+    if (this->remove_i (name, &removed_service) == -1)
       {
         return -1;
       }
   }
 
+  std::unique_ptr<ACE_Service_Type> removed_service_owner (removed_service);
   if (ps != nullptr)
-    *ps = s;
-  else
-    delete s;
+    {
+      *ps = removed_service_owner.release ();
+    }
   return 0;
 }
 
@@ -562,14 +563,15 @@ ACE_Service_Repository::remove_i (ACE_TCHAR const name[], ACE_Service_Type **ps)
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
-    ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("ACE (%P|%t) SR::remove_i - repo=%@ [%d],")
-                ACE_TEXT (" name=%s (removed) (type=%@, active=%d)\n"),
-                this,
-                i,
-                name,
-                *ps,
-                (*ps)->active ()));
+    {
+      ACELIB_DEBUG ((LM_DEBUG,
+                     ACE_TEXT ("ACE (%P|%t) SR::remove_i - repo=%@ [%B],")
+                     ACE_TEXT (" name=%s (removed) (type=%@, active=%d)\n"),
+                     this,
+                     i,
+                     name,
+                     *ps, (*ps)->active ()));
+    }
 #endif
 
   this->service_array_[i] = nullptr; // simply leave a gap
@@ -593,7 +595,6 @@ ACE_Service_Repository_Iterator::dump () const
 ACE_Service_Repository_Iterator::ACE_Service_Repository_Iterator
   (ACE_Service_Repository &sr, bool ignored_suspended)
   : svc_rep_ (sr),
-    next_ (0),
     ignore_suspended_ (ignored_suspended)
 {
   while (!(done() || valid()))
@@ -632,7 +633,11 @@ ACE_Service_Repository_Iterator::advance ()
       return 0;
     }
 
-  do this->next_++; while (!(done () || valid ()));
+  do
+    {
+      ++this->next_;
+    }
+  while (!(done () || valid ()));
 
   return !done();
 }

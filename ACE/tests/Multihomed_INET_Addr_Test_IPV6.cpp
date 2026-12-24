@@ -9,11 +9,11 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Multihomed_INET_Addr.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include <cstring>
 
 int run_main (int argc, ACE_TCHAR *argv[])
 {
@@ -22,7 +22,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_START_TEST (ACE_TEXT ("Multihomed_INET_Addr_Test_IPV6"));
 
-  int status = 0;     // Innocent until proven guilty
+  int status {};      // Innocent until proven guilty
 
 #if defined (ACE_HAS_IPV6)
   // loop variables
@@ -85,7 +85,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%s failed get_host_addr() check\n")
-                    ACE_TEXT ("%s != %s\n"),
+                    ACE_TEXT ("%C != %s\n"),
                     primary_ipv6,
                     addr.get_host_addr (),
                     primary_ipv6));
@@ -152,7 +152,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
     } else {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Failed get_num_secondary_addresses check\n")
-                  ACE_TEXT ("%d != %d\n"),
+                  ACE_TEXT ("%B != %B\n"),
                   returned_num_secondaries,
                   i));
       status = 1;

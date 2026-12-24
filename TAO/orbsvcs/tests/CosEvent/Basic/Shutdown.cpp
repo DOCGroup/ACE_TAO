@@ -3,8 +3,11 @@
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
 #include "orbsvcs/CosEvent/CEC_Default_Factory.h"
 
-static void run_test (PortableServer::POA_ptr poa,
-                      int with_callbacks);
+#include <array>
+#include <cstdio>
+
+static void run_test (PortableServer::POA_ptr poa, bool with_callbacks);
+static void deactivate_servant (PortableServer::Servant servant);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -37,7 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void
+static void
 deactivate_servant (PortableServer::Servant servant)
 {
   PortableServer::POA_var const poa = servant->_default_POA ();
@@ -46,11 +49,9 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 static void
-run_test (PortableServer::POA_ptr poa,
-          int with_callbacks)
+run_test (PortableServer::POA_ptr poa, bool with_callbacks)
 {
-  TAO_CEC_EventChannel_Attributes attributes (poa,
-                                              poa);
+  TAO_CEC_EventChannel_Attributes attributes (poa, poa);
   attributes.disconnect_callbacks = with_callbacks;
 
   TAO_CEC_EventChannel ec_impl (attributes);
@@ -64,62 +65,60 @@ run_test (PortableServer::POA_ptr poa,
   // Obtain the supplier admin..
   CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->for_suppliers ();
 
-  CEC_Counting_Consumer **consumer = 0;
-  CEC_Counting_Supplier **supplier = 0;
-
   constexpr int n {200};
-  ACE_NEW (consumer, CEC_Counting_Consumer*[n]);
-  ACE_NEW (supplier, CEC_Counting_Supplier*[n]);
+  // Servants are manually owned until they are deactivated from the POA.
+  std::array<CEC_Counting_Consumer *, n> consumers {};
+  std::array<CEC_Counting_Supplier *, n> suppliers {};
 
-  int i {};
-  for (i = 0; i != n; ++i)
+  for (int i {}; i != n; ++i)
     {
-      char consumer_name[64];
-      ACE_OS::sprintf (consumer_name, "Consumer/%4.4d", i);
-      ACE_NEW (consumer[i],
-               CEC_Counting_Consumer (consumer_name));
+      std::array<char, 64> consumer_name {};
+      std::snprintf (consumer_name.data (), consumer_name.size (), "Consumer/%4.4d", i);
+      ACE_NEW (consumers[i], CEC_Counting_Consumer (consumer_name.data ()));
 
-      ACE_NEW (supplier[i], CEC_Counting_Supplier ());
+      ACE_NEW (suppliers[i], CEC_Counting_Supplier ());
     }
 
-  for (i = 0; i != n; ++i)
+  for (int i {}; i != n; ++i)
     {
-      consumer[i]->connect (consumer_admin.in ());
+      consumers[i]->connect (consumer_admin.in ());
 
-      supplier[i]->connect (supplier_admin.in ());
+      suppliers[i]->connect (supplier_admin.in ());
     }
 
   // Destroy the event channel, *before* disconnecting the
   // clients.
   event_channel->destroy ();
 
-  for (i = 0; i != n; ++i)
+  for (int i {}; i != n; ++i)
     {
-      if (consumer[i]->disconnect_count != 1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "ERRROR unexpected "
-                    "disconnect count (%d) in Consumer/%04.4d\n",
-                    consumer[i]->disconnect_count,
-                    i));
+      if (consumers[i]->disconnect_count != 1)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "ERRROR unexpected "
+                      "disconnect count (%u) in Consumer/%04.4d\n",
+                      consumers[i]->disconnect_count,
+                      i));
+        }
 
-      if (supplier[i]->disconnect_count != 1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "ERRROR unexpected "
-                    "disconnect count (%d) in Supplier/%04.4d\n",
-                    supplier[i]->disconnect_count,
-                    i));
+      if (suppliers[i]->disconnect_count != 1)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "ERRROR unexpected "
+                      "disconnect count (%u) in Supplier/%04.4d\n",
+                      suppliers[i]->disconnect_count,
+                      i));
+        }
     }
 
-  for (i = 0; i != n; ++i)
+  for (int i {}; i != n; ++i)
     {
-      deactivate_servant (supplier[i]);
-      delete supplier[i];
+      deactivate_servant (suppliers[i]);
+      delete suppliers[i];
 
-      deactivate_servant (consumer[i]);
-      delete consumer[i];
+      deactivate_servant (consumers[i]);
+      delete consumers[i];
     }
-  delete[] supplier;
-  delete[] consumer;
 
   deactivate_servant (&ec_impl);
 }

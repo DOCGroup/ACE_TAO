@@ -7,21 +7,21 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace FTRT {
-  constexpr unsigned int FT_TRANSACTION_DEPTH = 30;
-  constexpr unsigned int FT_FORWARD = 32;
+  constexpr IOP::ServiceId FT_TRANSACTION_DEPTH {30};
+  constexpr IOP::ServiceId FT_FORWARD {32};
+  constexpr char INTERCEPTOR_NAME[] = "FTRT_ClientORB_Interceptor";
 }
 
 FTRT_ClientORB_Interceptor::
 FTRT_ClientORB_Interceptor (CORBA::Long transaction_depth)
-  : myname_ ("FTRT_ClientORB_Interceptor")
-  , transaction_depth_(transaction_depth)
+  : transaction_depth_ (transaction_depth)
 {
 }
 
 char *
 FTRT_ClientORB_Interceptor::name ()
 {
-  return CORBA::string_dup (this->myname_);
+  return CORBA::string_dup (FTRT::INTERCEPTOR_NAME);
 }
 
 void
@@ -46,17 +46,17 @@ FTRT_ClientORB_Interceptor::send_request (
       IOP::ServiceContext sc;
       TAO_OutputCDR cdr;
 
-    if ((cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)) ==0)
-    {
-      return;
-    }
+      if (!(cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)))
+      {
+        return;
+      }
 
-    // Add Transaction Depth Context
-    if ((cdr << transaction_depth_) == 0)
-    {
-      return;
-    }
-    sc.context_id = FTRT::FT_TRANSACTION_DEPTH;
+      // Add Transaction Depth Context
+      if (!(cdr << transaction_depth_))
+      {
+        return;
+      }
+      sc.context_id = FTRT::FT_TRANSACTION_DEPTH;
 
       ACE_Message_Block mb;
       ACE_CDR::consolidate (&mb, cdr.begin ());
@@ -69,15 +69,15 @@ FTRT_ClientORB_Interceptor::send_request (
       sc.context_data.length (length);
 
       // Now copy over each byte.
-    char * const base = mb.data_block ()->base ();
-    for(CORBA::ULong i {}; i < length; i++)
-      {
-        sc.context_data[i] = base[i];
-      }
+      char * const base = mb.data_block ()->base ();
+      for (CORBA::ULong i {}; i < length; ++i)
+        {
+          sc.context_data[i] = base[i];
+        }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-    ri->add_request_service_context (sc, 0);
-  }
+      ri->add_request_service_context (sc, false);
+    }
   catch (CORBA::Exception const &)
     {
       // Not much can be done anyway. Just keep quiet
@@ -90,21 +90,18 @@ FTRT_ClientORB_Interceptor::receive_reply (
 {
   ACE_TRACE ("FTRT_ClientORB_Interceptor::receive_reply");
   IOP::ServiceContext_var service_context;
-  try{
-    service_context =
-      ri->get_reply_service_context(FTRT::FT_FORWARD);
-  }
-  catch (CORBA::Exception const&){
-    return;
-  }
+  try
+    {
+      service_context = ri->get_reply_service_context (FTRT::FT_FORWARD);
+    }
+  catch (CORBA::Exception const &)
+    {
+      return;
+    }
 
+  char const * const buf = reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
-  const char * buf =
-    reinterpret_cast<const char *> (service_context->context_data.get_buffer ());
-
-  TAO_InputCDR cdr (buf,
-    service_context->context_data.length ());
-
+  TAO_InputCDR cdr (buf, service_context->context_data.length ());
 
   CORBA::Object_var obj;
 

@@ -39,20 +39,15 @@ public:
   /**
    * Construct an XML filter with the specified parent.
    */
-  ACEXML_XMLFilterImpl (ACEXML_XMLReader *parent);
-  /**
-   * Destructor.
-   */
+  explicit ACEXML_XMLFilterImpl (ACEXML_XMLReader *parent);
   ~ACEXML_XMLFilterImpl () override;
   ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl const &) = delete;
   ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl &&) = delete;
   ACEXML_XMLFilterImpl &operator= (ACEXML_XMLFilterImpl const &) = delete;
   ACEXML_XMLFilterImpl &operator= (ACEXML_XMLFilterImpl &&) = delete;
 
-  /*
-   * Look up the value of a feature.
-   */
-  int getFeature (const ACEXML_Char *name) override;
+  /// Look up the value of a feature.
+  int getFeature (ACEXML_Char const *name) override;
 
   /// Look up the value of a property.
   void * getProperty (ACEXML_Char const *name) override;
@@ -63,10 +58,8 @@ public:
   /// Parse an XML document from a system identifier (URI).
   void parse (ACEXML_Char const *systemId) override;
 
-  /*
-   * Set the state of a feature.
-   */
-  void setFeature (const ACEXML_Char *name, int boolean_value) override;
+  /// Set the state of a feature.
+  void setFeature (ACEXML_Char const *name, int boolean_value) override;
 
   /// Set the value of a property.
   void setProperty (ACEXML_Char const *name, void *value) override;
@@ -101,12 +94,8 @@ public:
   /// Set the error event handler.
   void setErrorHandler (ACEXML_ErrorHandler *handler) override;
 
-  /*
-   * Receive notification of character data.
-   */
-  void characters (const ACEXML_Char *ch,
-                   size_t start,
-                   size_t length) override;
+  /// Receive notification of character data.
+  void characters (ACEXML_Char const *ch, size_t start, size_t length) override;
 
   /// Receive notification of the end of a document.
   void endDocument () override;
@@ -116,10 +105,8 @@ public:
                    ACEXML_Char const *localName,
                    ACEXML_Char const *qName) override;
 
-  /*
-   * End the scope of a prefix-URI mapping.
-   */
-  void endPrefixMapping (const ACEXML_Char *prefix) override;
+  /// End the scope of a prefix-URI mapping.
+  void endPrefixMapping (ACEXML_Char const *prefix) override;
 
   /// Receive notification of ignorable whitespace in element content.
   void ignorableWhitespace (ACEXML_Char const *ch,
@@ -145,16 +132,11 @@ public:
                      ACEXML_Char const *qName,
                      ACEXML_Attributes *atts) override;
 
-  /*
-   * Begin the scope of a prefix-URI Namespace mapping.
-   */
-  void startPrefixMapping (const ACEXML_Char *prefix,
-                           const ACEXML_Char *uri) override;
+  /// Begin the scope of a prefix-URI Namespace mapping.
+  void startPrefixMapping (ACEXML_Char const *prefix, ACEXML_Char const *uri) override;
 
   /// Receive notification of a notation declaration event.
-  void notationDecl (ACEXML_Char const *name,
-                     ACEXML_Char const *publicId,
-                     ACEXML_Char const *systemId) override;
+  void notationDecl (ACEXML_Char const *name, ACEXML_Char const *publicId, ACEXML_Char const *systemId) override;
 
   /// Receive notification of an unparsed entity declaration event.
   void unparsedEntityDecl (ACEXML_Char const *name,
@@ -178,12 +160,11 @@ public:
 protected:
   /// Configure the parent reader to send events through this filter.
   int setupParser ();
-  // Set up the event handlers of parent parser to this.
-  // Returns -1 if no valid parent is set.
 
 private:
+  /// Non-owning pointer to the parent reader.
   ACEXML_XMLReader *parent_ {};
-  // ACEXML_Locator *locator_;
+  /// Non-owning event handlers installed on the parent reader.
   ACEXML_EntityResolver *entityResolver_ {};
   ACEXML_DTDHandler *dtdHandler_ {};
   ACEXML_ContentHandler *contentHandler_ {};

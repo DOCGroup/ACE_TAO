@@ -21,19 +21,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     // Resolve the Messenger object
-    CosNaming::Name name;
-    name.length( 2 );
-    name[0].id = CORBA::string_dup( "example" );
-    name[1].id = CORBA::string_dup( "Messenger" );
-    CORBA::Object_var obj = CORBA::Object::_nil();
-    while (CORBA::is_nil(obj.in())) {
-      try {
-        obj = root->resolve_str ("example/Messenger");
-      } catch (CosNaming::NamingContext::NotFound const&) {
-        // Sleep for a second and try again
-        ACE_OS::sleep (1);
+    CORBA::Object_var obj {};
+    while (CORBA::is_nil (obj.in ()))
+      {
+        try
+          {
+            obj = root->resolve_str ("example/Messenger");
+          }
+        catch (CosNaming::NamingContext::NotFound const &)
+          {
+            ACE_OS::sleep (1);
+          }
       }
-    }
 
     // Narrow the Messenger object reference
     Messenger_var const messenger = Messenger::_narrow (obj.in ());
@@ -52,10 +51,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->destroy ();
   }
-  catch(const CORBA::Exception& ex) {
-    std::cerr << "Caught a CORBA exception: " << ex << std::endl;
-    return 1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Caught a CORBA exception: " << ex << std::endl;
+      return 1;
+    }
 
   return 0;
 }

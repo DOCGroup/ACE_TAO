@@ -22,10 +22,9 @@
 =====================================================================*/
 
 #include "asnmp/integer.h"        // header file for gauge class
+#include <cstdio>
 #include <memory>
-#include "ace/OS_NS_stdio.h"
 
-// constructor with value
 SnmpUInt32::SnmpUInt32 (unsigned long const i)
 {
   smival.value.uNumber = i;
@@ -41,9 +40,6 @@ SnmpUInt32::SnmpUInt32 (SnmpUInt32 const &c)
   valid_flag = true;
 }
 
-// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-SnmpUInt32::~SnmpUInt32() = default;
-
 // syntax type
 SmiUINT32 SnmpUInt32::get_syntax()
 {
@@ -57,7 +53,7 @@ int SnmpUInt32::valid() const
 }
 
 // overloaded assignment
-SnmpUInt32& SnmpUInt32::operator=( const unsigned long int i)
+SnmpUInt32 &SnmpUInt32::operator= (unsigned long const i)
 {
   smival.value.uNumber = i;
   valid_flag = true;
@@ -72,7 +68,7 @@ SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;
   if (in_val.valid())
   {
     switch (in_val.get_syntax())
@@ -99,7 +95,7 @@ SnmpUInt32 &SnmpUInt32::operator= (SnmpUInt32 const &uli)
 }
 
 // otherwise, behave like an unsigned long int
-SnmpUInt32::operator unsigned long()
+SnmpUInt32::operator unsigned long() const
 {
   return smival.value.uNumber;
 }
@@ -107,13 +103,13 @@ SnmpUInt32::operator unsigned long()
 // create a new instance of this Value
 SnmpSyntax* SnmpUInt32::clone() const
 {
-  return (SnmpSyntax *) new SnmpUInt32(*this);
+  return new SnmpUInt32 (*this);
 }
 
 // ASCII format return
 char const *SnmpUInt32::to_string ()
 {
-  ACE_OS::sprintf(output_buffer, "%d", (int) (this->smival.value.uNumber));
+  std::snprintf (output_buffer, sizeof output_buffer, "%lu", smival.value.uNumber);
   return output_buffer;
 }
 
@@ -126,7 +122,6 @@ SnmpInt32::SnmpInt32 (long const i)
   valid_flag = true;
 }
 
-// constructor with value
 SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   : SnmpSyntax (c)
 {
@@ -134,8 +129,6 @@ SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   smival.syntax = sNMP_SYNTAX_INT32;
   valid_flag = true;
 }
-
-SnmpInt32::~SnmpInt32() = default;
 
 // syntax type
 SmiUINT32 SnmpInt32::get_syntax()
@@ -173,7 +166,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;
   if (in_val.valid())
   {
     switch (in_val.get_syntax())
@@ -193,7 +186,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
 }
 
 // otherwise, behave like a long int
-SnmpInt32::operator long()
+SnmpInt32::operator long() const
 {
   return smival.value.sNumber;
 }
@@ -201,13 +194,13 @@ SnmpInt32::operator long()
 // clone - create a new instance of this Value
 SnmpSyntax* SnmpInt32::clone() const
 {
-  return ( SnmpSyntax *) new SnmpInt32(*this);
+  return new SnmpInt32 (*this);
 }
 
 // ASCII format return
 
 char const *SnmpInt32::to_string ()
 {
-  ACE_OS::sprintf(output_buffer, "%d", (int) (long) this->smival.value.sNumber);
+  std::snprintf (output_buffer, sizeof output_buffer, "%ld", smival.value.sNumber);
   return output_buffer;
 }

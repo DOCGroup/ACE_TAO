@@ -1,23 +1,15 @@
 #include "RedGreen_Test.h"
 #include "ace/Arg_Shifter.h"
-#include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "tao/debug.h"
 
-#define NOTIFY_FACTORY_NAME "NotifyEventChannelFactory"
-#define NAMING_SERVICE_NAME "NameService"
-
-#define DOMAIN_GREEN "DOMAIN_GREEN"
-#define DOMAIN_RED "DOMAIN_RED"
-
-#define TYPE_GREEN "TYPE_GREEN"
-#define TYPE_RED "TYPE_RED"
-
-ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> g_result_count = 0;
-ACE_hrtime_t g_throughput_start_;
-
-static bool consumer_is_done = false;
+constexpr char NOTIFY_FACTORY_NAME[] = "NotifyEventChannelFactory";
+constexpr char NAMING_SERVICE_NAME[] = "NameService";
+constexpr char DOMAIN_GREEN[] = "DOMAIN_GREEN";
+constexpr char DOMAIN_RED[] = "DOMAIN_RED";
+constexpr char TYPE_GREEN[] = "TYPE_GREEN";
+constexpr char TYPE_RED[] = "TYPE_RED";
 
 int
 RedGreen_Test::parse_args (int argc,
@@ -25,16 +17,15 @@ RedGreen_Test::parse_args (int argc,
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    const ACE_TCHAR *current_arg = 0;
-
-    while (arg_shifter.is_anything_left ())
+  while (arg_shifter.is_anything_left ())
     {
-      if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-burst_size"))))
+      ACE_TCHAR const *current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-burst_size"));
+      if (current_arg != nullptr)
         {
           this->burst_size_ = ACE_OS::atoi (current_arg);
           ACE_DEBUG ((LM_DEBUG,
                       "Burst size = %d\n",
-                      burst_size_));
+                      this->burst_size_));
           // The number of events to send/receive.
           arg_shifter.consume_arg ();
         }
@@ -43,7 +34,6 @@ RedGreen_Test::parse_args (int argc,
           ACE_DEBUG ((LM_DEBUG,
                      "usage: %s "
                      "-burst_size [count]\n",
-                     argv[0],
                      argv[0]));
 
           arg_shifter.consume_arg ();
@@ -57,14 +47,6 @@ RedGreen_Test::parse_args (int argc,
     }
 
   return 0;
-}
-
-RedGreen_Test::RedGreen_Test ()
-  : burst_size_ (10),
-    nthreads_ (2)
-{
-  // No-Op.
-  ifgop_ = CosNotifyChannelAdmin::OR_OP;
 }
 
 void
@@ -120,20 +102,21 @@ RedGreen_Test::run ()
     {
       this->send_events ();
 
-    while (! consumer_is_done)
-    {
-      ACE_Time_Value tv (0, 10 * 1000);
-      this->orb_->run (tv);
-    }
+      while (!this->consumer_is_done_.load (std::memory_order_relaxed))
+        {
+          ACE_Time_Value tv (0, 10 * 1000);
+          this->orb_->run (tv);
+        }
 
-    this->destroy_ec ();
-    this->orb_->shutdown (false);
-  }
-  catch (const CORBA::Exception& ex)
-  {
-    ex._tao_print_exception ("Supplier:");
-    throw;
-  }
+      this->dump_results ();
+      this->destroy_ec ();
+      this->orb_->shutdown (false);
+    }
+  catch (CORBA::Exception const& ex)
+    {
+      ex._tao_print_exception ("Supplier:");
+      throw;
+    }
 
   worker_.thr_mgr ()->wait ();
 }
@@ -141,8 +124,7 @@ RedGreen_Test::run ()
 void
 RedGreen_Test::done ()
 {
-  dump_results ();
-  worker_.done ();
+  this->consumer_is_done_.store (true, std::memory_order_relaxed);
 }
 
 void
@@ -150,27 +132,24 @@ RedGreen_Test::init_ORB (int argc, ACE_TCHAR *argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_ptr poa_object  =
-    this->orb_->resolve_initial_references("RootPOA");
+  CORBA::Object_var poa_object = this->orb_->resolve_initial_references("RootPOA");
 
-  if (CORBA::is_nil (poa_object))
+  if (CORBA::is_nil (poa_object.in ()))
     {
       ACE_ERROR ((LM_ERROR,
                   " (%P|%t) Unable to initialize the POA.\n"));
       return;
     }
-  this->root_poa_ =
-    PortableServer::POA::_narrow (poa_object);
+  this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var poa_manager =
-    root_poa_->the_POAManager ();
+  PortableServer::POAManager_var poa_manager = root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
-  worker_.orb (this->orb_.in ());
+  this->worker_.orb (this->orb_.in ());
 
-  if (worker_.activate (THR_NEW_LWP | THR_JOINABLE,
-                        this->nthreads_) != 0)
+  if (this->worker_.activate (THR_NEW_LWP | THR_JOINABLE,
+                        2) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   "Cannot activate client threads\n"));
@@ -212,9 +191,9 @@ RedGreen_Test::create_EC ()
 {
   CosNotifyChannelAdmin::ChannelID id {};
 
-  this->ec_ = notify_factory_->create_channel (this->initial_qos_,
-                                               this->initial_admin_,
-                                               id);
+  this->ec_ = this->notify_factory_->create_channel (this->initial_qos_,
+                                                     this->initial_admin_,
+                                                     id);
 
   ACE_ASSERT (!CORBA::is_nil (ec_.in ()));
 }
@@ -224,9 +203,9 @@ RedGreen_Test::create_supplieradmin ()
 {
   CosNotifyChannelAdmin::AdminID adminid {};
 
-  supplier_admin_ =
-    ec_->new_for_suppliers (this->ifgop_,
-                            adminid);
+  this->supplier_admin_ =
+    this->ec_->new_for_suppliers (this->ifgop_,
+                                  adminid);
 
   ACE_ASSERT (!CORBA::is_nil (supplier_admin_.in ()));
 }
@@ -236,9 +215,9 @@ RedGreen_Test::create_consumeradmin ()
 {
   CosNotifyChannelAdmin::AdminID adminid {};
 
-  consumer_admin_ =
-    ec_->new_for_consumers (this->ifgop_,
-                            adminid);
+  this->consumer_admin_ =
+    this->ec_->new_for_consumers (this->ifgop_,
+                                  adminid);
 
   ACE_ASSERT (!CORBA::is_nil (consumer_admin_.in ()));
 }
@@ -247,11 +226,10 @@ void
 RedGreen_Test::create_consumers ()
 {
   ACE_NEW (this->normal_consumer_,
-           RedGreen_Test_StructuredPushConsumer (this));
+           RedGreen_Test_StructuredPushConsumer (*this));
   this->normal_consumer_->connect (this->consumer_admin_.in ());
 
-  ACE_NEW (this->slow_consumer_,
-           SlowConsumer (this));
+  ACE_NEW (this->slow_consumer_, SlowConsumer (*this));
   this->slow_consumer_->connect (this->consumer_admin_.in ());
 }
 
@@ -259,7 +237,7 @@ void
 RedGreen_Test::create_suppliers ()
 {
   ACE_NEW (this->supplier_,
-           RedGreen_Test_StructuredPushSupplier ());
+           RedGreen_Test_StructuredPushSupplier (*this));
   this->supplier_->connect (this->supplier_admin_.in ());
 }
 
@@ -270,8 +248,7 @@ RedGreen_Test::send_events ()
   //event_type : "DOMAIN_GREEN", "DOMAIN_GREEN".
   CosNotification::EventTypeSeq added_1 (1);
   added_1.length (1);
-  CosNotification::EventTypeSeq removed_1 (0);
-  removed_1.length (0);
+  CosNotification::EventTypeSeq removed_1 {};
 
   added_1[0].domain_name = CORBA::string_dup (DOMAIN_GREEN);
   added_1[0].type_name = CORBA::string_dup (TYPE_GREEN);
@@ -281,8 +258,7 @@ RedGreen_Test::send_events ()
   // Setup the Consumer 2 to receive event_type : "DOMAIN_RED", "TYPE_RED"
   CosNotification::EventTypeSeq added_2 (1);
   added_2.length (1);
-  CosNotification::EventTypeSeq removed_2 (0);
-  removed_2.length (0);
+  CosNotification::EventTypeSeq removed_2 {};
 
   added_2[0].domain_name = CORBA::string_dup (DOMAIN_RED);
   added_2[0].type_name = CORBA::string_dup (TYPE_RED);
@@ -313,7 +289,7 @@ RedGreen_Test::send_events ()
   red_event.filterable_data.length (0);
   red_event.remainder_of_body <<= static_cast<CORBA::Long> (10);
 
-  g_throughput_start_ = ACE_OS::gethrtime ();
+  this->throughput_start_.store (ACE_OS::gethrtime (), std::memory_order_relaxed);
 
   // let supplier 1 send all these events
   for (int i {}; i < this->burst_size_; ++i)
@@ -334,25 +310,20 @@ RedGreen_Test::dump_results ()
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("Normal Consumer [%02d]"),
                    1);
-  normal_consumer_->dump_stats (buf,
-                                gsf);
-  normal_consumer_->accumulate_into (throughput);
+  this->normal_consumer_->dump_stats (buf,
+                                      gsf);
+  this->normal_consumer_->accumulate_into (throughput);
 
-  ACE_OS::sprintf (buf,
-                   ACE_TEXT ("Slow Consumer [%02d]"),
-                   2);
-  slow_consumer_->dump_stats (buf,
-                              gsf);
-  slow_consumer_->accumulate_into (throughput);
+  ACE_OS::sprintf (buf, ACE_TEXT ("Slow Consumer [%02d]"), 2);
+  this->slow_consumer_->dump_stats (buf, gsf);
+  this->slow_consumer_->accumulate_into (throughput);
 
   ACE_DEBUG ((LM_DEBUG,
               "\n"));
 
   ACE_Throughput_Stats suppliers;
 
-  ACE_OS::sprintf (buf,
-                   ACE_TEXT ("Supplier [%02d]"),
-                   1);
+  ACE_OS::sprintf (buf, ACE_TEXT ("Supplier [%02d]"), 1);
 
   this->supplier_->dump_stats (buf, gsf);
   this->supplier_->accumulate_into (suppliers);
@@ -365,16 +336,9 @@ RedGreen_Test::dump_results ()
 }
 
 RedGreen_Test_StructuredPushConsumer::RedGreen_Test_StructuredPushConsumer (
-    RedGreen_Test* RedGreen_Test
+    RedGreen_Test& test_client
   )
-  : RedGreen_Test_ (RedGreen_Test),
-    push_count_ (0)
-{
-}
-
-RedGreen_Test_StructuredPushConsumer::~RedGreen_Test_StructuredPushConsumer (
-    void
-  )
+  : test_client_ (test_client)
 {
 }
 
@@ -462,15 +426,13 @@ RedGreen_Test_StructuredPushConsumer::push_structured_event (CosNotification::St
 
   // Grab timestamp again.
   ACE_hrtime_t const now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = this->test_client_.throughput_start_.load (std::memory_order_relaxed);
 
   // Record statistics.
-  this->throughput_.sample (now - g_throughput_start_,
-                            now - latency_base);
-
-
-  if (++g_result_count == 2*RedGreen_Test_->burst_size_)
+  this->throughput_.sample (now - test_start, now - latency_base);
+  if (test_client_.result_count_.fetch_add (1, std::memory_order_relaxed) + 1 == 2 * test_client_.burst_size_)
     {
-      RedGreen_Test_->done ();
+      test_client_.done ();
     }
 }
 
@@ -486,8 +448,8 @@ RedGreen_Test_StructuredPushConsumer::get_proxy_supplier ()
   return this->proxy_supplier_.in ();
 }
 
-SlowConsumer::SlowConsumer (RedGreen_Test* RedGreen_Test)
-  : RedGreen_Test_StructuredPushConsumer (RedGreen_Test)
+SlowConsumer::SlowConsumer (RedGreen_Test& test_client)
+  : RedGreen_Test_StructuredPushConsumer (test_client)
 {
 }
 
@@ -500,7 +462,10 @@ SlowConsumer::push_structured_event (CosNotification::StructuredEvent const& not
   RedGreen_Test_StructuredPushConsumer::push_structured_event (notification);
 }
 
-RedGreen_Test_StructuredPushSupplier::RedGreen_Test_StructuredPushSupplier ()
+RedGreen_Test_StructuredPushSupplier::RedGreen_Test_StructuredPushSupplier (
+    RedGreen_Test& test_client
+  )
+  : test_client_ (test_client)
 {
 }
 
@@ -552,7 +517,7 @@ RedGreen_Test_StructuredPushSupplier::disconnect ()
 void
 RedGreen_Test_StructuredPushSupplier::subscription_change (
     CosNotification::EventTypeSeq const& /*added*/,
-    CosNotification::EventTypeSeq const &) /*removed */
+    CosNotification::EventTypeSeq const& /*removed*/)
 {
   //No-Op.
 }
@@ -575,8 +540,9 @@ RedGreen_Test_StructuredPushSupplier::send_event (
   proxy_consumer_->push_structured_event (event);
 
   ACE_hrtime_t const end = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = this->test_client_.throughput_start_.load (std::memory_order_relaxed);
 
-  this->throughput_.sample (end - g_throughput_start_,
+  this->throughput_.sample (end - test_start,
                             end - start);
 }
 
@@ -586,16 +552,11 @@ RedGreen_Test_StructuredPushSupplier::disconnect_structured_push_supplier ()
   // No-Op.
 }
 
+
 void
 Worker::orb (CORBA::ORB_ptr orb)
 {
-  orb_ = CORBA::ORB::_duplicate (orb);
-}
-
-void
-Worker::done ()
-{
-  consumer_is_done = true;
+  this->orb_ = CORBA::ORB::_duplicate (orb);
 }
 
 int

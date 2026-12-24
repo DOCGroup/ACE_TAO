@@ -16,6 +16,7 @@
 #include "ace/streams.h"
 
 #include "ace/FILE_Connector.h"
+#include <climits>
 #include <memory>
 #include "ace/Log_Msg_Callback.h"
 #include "ace/Log_Record.h"
@@ -48,7 +49,7 @@ class Logger : public ACE_Log_Msg_Callback
 public:
   /// Constructor sets whether we're testing "recursive" callback
   /// logging!
-  Logger (bool be_recursive = true);
+  explicit Logger (bool be_recursive = true);
 
   /// Logging callback
   void log (ACE_Log_Record &log_record) override;
@@ -93,6 +94,7 @@ Logger::log (ACE_Log_Record &log_record)
                       log_record.msg_data ()));
         }
       else
+        {
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
         ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
                          "Recursive Logger callback = %s\n",
@@ -103,14 +105,15 @@ Logger::log (ACE_Log_Record &log_record)
           << log_record.msg_data ()
           << endl;
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
+        }
     }
   else
     {
       ACE_TCHAR verbose_msg[ACE_Log_Record::MAXVERBOSELOGMSGLEN];
       int const result = log_record.format_msg (ACE_LOG_MSG->local_host (),
-                                                ACE_LOG_MSG->flags (),
-                                                verbose_msg,
-                                                ACE_Log_Record::MAXVERBOSELOGMSGLEN);
+                                          ACE_LOG_MSG->flags (),
+                                          verbose_msg,
+                                          ACE_Log_Record::MAXVERBOSELOGMSGLEN);
       if (result == 0)
         {
           if (use_log_msg)
@@ -120,6 +123,7 @@ Logger::log (ACE_Log_Record &log_record)
                           verbose_msg));
             }
           else
+            {
 #ifdef ACE_LACKS_IOSTREAM_TOTALLY
             ACE_OS::fprintf (ace_file_stream::instance ()->output_file (),
                              "Recursive Logger callback = %s\n",
@@ -130,6 +134,7 @@ Logger::log (ACE_Log_Record &log_record)
               << log_record.msg_data ()
               << endl;
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
+            }
         }
     }
 
@@ -248,7 +253,7 @@ test_log_msg_features (ACE_TCHAR const *program)
   // Try a log operation that would overflow the logging buffer if not
   // properly guarded.
   ACE_TCHAR big[ACE_Log_Record::MAXLOGMSGLEN + 1];
-  size_t i = 0;
+  size_t i {};
   static ACE_TCHAR const alphabet[] = ACE_TEXT ("abcdefghijklmnopqrstuvwxyz");
   size_t const j = ACE_OS::strlen (alphabet);
   while (i < ACE_Log_Record::MAXLOGMSGLEN)
@@ -392,7 +397,7 @@ public:
 static int
 test_acelib_category()
 {
-  int failed = 0;
+  int failed {};
 
   Log_Count  counter;
 
@@ -552,9 +557,9 @@ test_ostream ()
   if (size != info.size_)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Read %d bytes, rather than expected %d bytes\n"),
+                         ACE_TEXT ("Read %b bytes, rather than expected %q bytes\n"),
                          size,
-                         info.size_),
+                         static_cast<ACE_INT64> (info.size_)),
                         -1);
     }
   // Make sure to NUL-terminate this turkey!
@@ -594,7 +599,7 @@ test_ostream ()
 class Log_Spec_Verify : public ACE_Log_Msg_Callback
 {
 public:
-  Log_Spec_Verify (bool be_recursive = true) : fail_ (0), tests_ (0), recursive_ (be_recursive) {};
+  explicit Log_Spec_Verify (bool be_recursive = true) : fail_ (0), tests_ (0), recursive_ (be_recursive) {};
 
   void expected_handles (ACE_TCHAR const *handle,
                          ACE_TCHAR const *invalid_handle)
@@ -644,6 +649,7 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
     {
       ACE_TCHAR const *b = log_record.msg_data ();
       ACE_TCHAR const *expect {};
+      ACE_TCHAR integer_expected[64];
 
       ++this->tests_;
 
@@ -668,7 +674,7 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
           // Check if we have a string, exact length could vary
           if (b != log_record.msg_data () && ACE_OS::strlen (b) < 15)
             {
-              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: Test %s failed; expected %d\n"),
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ERROR: Test %s failed; expected %B\n"),
                           log_record.msg_data (), ACE_OS::strlen (b)));
               ++this->fail_;
             }
@@ -713,6 +719,24 @@ Log_Spec_Verify::log (ACE_Log_Record &log_record)
           expect = this->expected_invalid_handle_;
           b += 3;
         }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l9:"), 3) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, 64, ACE_TEXT ("%ld"), LONG_MAX);
+          expect = integer_expected;
+          b += 3;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l10:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, 64, ACE_TEXT ("%lu"), ULONG_MAX);
+          expect = integer_expected;
+          b += 4;
+        }
+      else if (ACE_OS::strncmp (b, ACE_TEXT ("l11:"), 4) == 0)
+        {
+          ACE_OS::snprintf (integer_expected, 64, ACE_TEXT ("%ld"), LONG_MIN);
+          expect = integer_expected;
+          b += 4;
+        }
       else
         {
           ACE_ERROR ((LM_ERROR,
@@ -749,9 +773,9 @@ Log_Spec_Verify::result ()
                   this->fail_));
     }
 
-  if (this->tests_ != 21)
+  if (this->tests_ != 24)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected number of tests run is %d, not 21!\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected number of tests run is %d, not 24!\n"),
                   this->tests_));
       ++this->fail_;
     }
@@ -852,6 +876,9 @@ test_format_specs ()
   verifier.expected_handles (expected_handle, expected_invalid_handle);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l7:%H"), handle));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l8:%H"), ACE_INVALID_HANDLE));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l9:%Ld"), LONG_MAX));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l10:%Lu"), ULONG_MAX));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("l11:%Ld"), LONG_MIN));
 
   ACE_LOG_MSG->msg_ostream (ace_file_stream::instance ()->output_file ());
   ACE_LOG_MSG->msg_callback (nullptr);
@@ -868,7 +895,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Log_Msg_Test"));
 
-  int status = 0;
+  int status {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("**** running ostream test\n")));

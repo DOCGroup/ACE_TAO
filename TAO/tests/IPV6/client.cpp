@@ -4,10 +4,9 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
   bool expect_error {};
 };
-
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
@@ -42,7 +41,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -52,16 +51,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Test::Hello_var const hello = Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
-                             options.ior),
+                             ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -78,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       if (options.expect_error)
         {
-          ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - expected exception occurred!\n%s\n",
+          ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - expected exception occurred!\n%C\n",
                       ex._info().c_str()));
 
           return 0;

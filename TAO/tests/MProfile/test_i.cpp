@@ -1,13 +1,7 @@
 #include "test_i.h"
 
 Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)),
-    val_ (1)
-{
-}
-
-Simple_Server_i::Simple_Server_i ()
-  : orb_ (0)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

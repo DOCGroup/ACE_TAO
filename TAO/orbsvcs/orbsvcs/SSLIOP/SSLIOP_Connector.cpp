@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Connector.h"
 #include "orbsvcs/SSLIOP/SSLIOP_OwnCredentials.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Profile.h"
@@ -17,6 +16,7 @@
 #include "tao/Transport_Connector.h"
 #include "tao/Blocked_Connect_Strategy.h"
 #include "tao/Wait_Strategy.h"
+#include <cstring>
 #include "tao/Profile_Transport_Resolver.h"
 #include <memory>
 #include "ace/os_include/os_netdb.h"
@@ -28,6 +28,8 @@ TAO::SSLIOP::Connector::Connector (::Security::QOP qop, bool check_host)
     qop_ (qop),
     check_host_ (check_host),
     connect_strategy_ (),
+    creation_strategy_ {},
+    concurrency_strategy_ {},
     base_connector_ (nullptr)
 {
 }
@@ -39,9 +41,9 @@ TAO::SSLIOP::Connector::open (TAO_ORB_Core *orb_core)
   // handle non-blocking connections with protocols that have more
   // than one handshake, such as SSL, force blocking connections for
   // SSLIOP.  This deficiency will be addressed soon.
-  ACE_NEW_RETURN (this->active_connect_strategy_,
-                  TAO_Blocked_Connect_Strategy (orb_core),
-                  -1);
+  TAO_Connect_Strategy *connect_strategy {};
+  ACE_NEW_RETURN (connect_strategy, TAO_Blocked_Connect_Strategy (orb_core), -1);
+  this->active_connect_strategy_.reset (connect_strategy);
 
   if (this->TAO::IIOP_SSL_Connector::open (orb_core) == -1)
   {
@@ -56,6 +58,7 @@ TAO::SSLIOP::Connector::open (TAO_ORB_Core *orb_core)
                       (orb_core->thr_mgr (),
                        orb_core),
                   -1);
+  this->creation_strategy_.reset (connect_creation_strategy);
 
   // Our activation strategy
   CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
@@ -63,13 +66,14 @@ TAO::SSLIOP::Connector::open (TAO_ORB_Core *orb_core)
   ACE_NEW_RETURN (concurrency_strategy,
                   CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
   ACE_Reactor *r = this->orb_core ()->reactor ();
 
   return this->base_connector_.open (r,
-                                     connect_creation_strategy,
+                                     this->creation_strategy_.get (),
                                      std::addressof (this->connect_strategy_),
-                                     concurrency_strategy);
+                                     this->concurrency_strategy_.get ());
 }
 
 int
@@ -77,9 +81,10 @@ TAO::SSLIOP::Connector::close ()
 {
   (void) this->TAO::IIOP_SSL_Connector::close ();
 
-  delete this->base_connector_.creation_strategy ();
-  delete this->base_connector_.concurrency_strategy ();
-  return this->base_connector_.close ();
+  int const result = this->base_connector_.close ();
+  this->creation_strategy_.reset ();
+  this->concurrency_strategy_.reset ();
+  return result;
 }
 
 TAO_Transport *
@@ -125,7 +130,7 @@ TAO::SSLIOP::Connector::connect (TAO::Profile_Transport_Resolver *resolver,
   // if no establishment of trust policy was set.  Specifically, if
   // the "trust" pointer below is zero, then the SSLIOP pluggable
   // protocol default value will be used.
-  ::Security::EstablishTrust trust = { 0 , 0 };
+  ::Security::EstablishTrust trust = { false, false };
   if (!CORBA::is_nil (trust_policy.in ()))
     {
       trust = trust_policy->trust ();
@@ -288,7 +293,7 @@ TAO::SSLIOP::Connector::corbaloc_scan (char const *endpoint, size_t &len)
        {
             ORBSVCS_DEBUG ((LM_DEBUG,
                         ACE_TEXT("(%P|%t) SSLIOP_Connector::corbaloc_scan warning: ")
-                        ACE_TEXT("supplied string contains no comma or slash: %s\n"),
+                        ACE_TEXT("supplied string contains no comma or slash: %C\n"),
                         endpoint));
        }
        len = std::strlen (endpoint);
@@ -322,9 +327,9 @@ TAO::SSLIOP::Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
-    {
-      return -1;  // Failure
-    }
+  {
+    return -1;  // Failure
+  }
 
   char const *protocol[] = { "ssliop", "sslioploc" };
 
@@ -744,10 +749,10 @@ TAO::SSLIOP::Connector::ssliop_connect (
           if (TAO_debug_level > 2)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO (%P|%t) - SSLIOP_Connector::ssliop_connect, "
-                          "new SSL connection to port %d on transport[%H]\n",
-                          remote_address.get_port_number (),
-                          svc_handler->peer ().get_handle ()));
+                        "TAO (%P|%t) - SSLIOP_Connector::ssliop_connect, "
+                        "new SSL connection to port %d on handle %H\n",
+                        remote_address.get_port_number (),
+                        svc_handler->peer ().get_handle ()));
             }
 
           // Add the handler to Cache
@@ -894,8 +899,10 @@ TAO::SSLIOP::Connector::cancel_svc_handler (
     dynamic_cast<TAO::SSLIOP::Connection_Handler*> (svc_handler);
 
   if (handler)
-    // Cancel from the connector
-    return this->base_connector_.cancel (handler);
+    {
+      // Cancel from the connector
+      return this->base_connector_.cancel (handler);
+    }
 
   return -1;
 }

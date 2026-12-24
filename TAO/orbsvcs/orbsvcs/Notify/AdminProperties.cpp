@@ -12,9 +12,10 @@ TAO_Notify_AdminProperties::TAO_Notify_AdminProperties ()
   : max_global_queue_length_ (CosNotification::MaxQueueLength, 0)
   , max_consumers_ (CosNotification::MaxConsumers, 0)
   , max_suppliers_ (CosNotification::MaxSuppliers, 0)
-  , reject_new_events_ (CosNotification::RejectNewEvents, 0)
-  , global_queue_length_ (0)
+  , reject_new_events_ (CosNotification::RejectNewEvents, false)
   , global_queue_not_full_ (global_queue_lock_)
+  , consumers_ (0)
+  , suppliers_ (0)
 {
 }
 
@@ -80,11 +81,10 @@ TAO_Notify_AdminProperties::queue_full ()
     {
       return false;
     }
-  else
-    if (this->global_queue_length_ >= this->max_global_queue_length ().value ())
-      {
-        return true;
-      }
+  else if (this->global_queue_length_ >= this->max_global_queue_length ().value ())
+    {
+      return true;
+    }
 
   return false;
 }

@@ -7,20 +7,15 @@
 #include "Server_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 Server_i::Server_i ()
-  : ior_file_name_ (ACE_TEXT ("chat.ior"))
 {
   Broadcaster_i *tmp {};
   ACE_NEW_THROW_EX (tmp,
                     Broadcaster_i (),
                     CORBA::NO_MEMORY ());
   this->broadcaster_i_ = tmp;
-}
-
-Server_i::~Server_i ()
-{
-  // NO Op.
 }
 
 int
@@ -99,15 +94,12 @@ Server_i::run ()
 int
 Server_i::write_IOR (char const *ior)
 {
-  FILE* ior_output_file_ =
-    ACE_OS::fopen (this->ior_file_name_, "w");
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_output_file_ {
+    ACE_OS::fopen (this->ior_file_name_, "w"), ACE_OS::fclose};
 
-  if (ior_output_file_)
+  if (ior_output_file_ != nullptr)
     {
-      ACE_OS::fprintf (ior_output_file_,
-                       ACE_TEXT ("%s"),
-                       ior);
-      ACE_OS::fclose (ior_output_file_);
+      ACE_OS::fprintf (ior_output_file_.get (), ACE_TEXT ("%s"), ior);
     }
 
   return 0;

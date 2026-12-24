@@ -1,10 +1,11 @@
 #include "Test_i.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Task.h"
+#include <memory>
+#include <string>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+static std::basic_string<ACE_TCHAR> ior_output_file = ACE_TEXT ("test.ior");
 
 class MT_Task : public ACE_Task_Base
 {
@@ -27,20 +28,20 @@ public:
   int svc () override;
 
 private:
-  PortableServer::POA_var p_;
-  PortableServer::Servant one_;
-  PortableServer::Servant two_;
-  PortableServer::Servant three_;
+  PortableServer::POA_var const p_;
+  // The POA retains ownership of these servants while the worker uses them.
+  PortableServer::Servant const one_;
+  PortableServer::Servant const two_;
+  PortableServer::Servant const three_;
 };
 
 int
 MT_Task::svc ()
 {
+  constexpr CORBA::Long iterations = 2000;
   try
     {
-      for (CORBA::Long i {};
-           i != 2000;
-           ++i)
+      for (CORBA::Long i {}; i < iterations; ++i)
         {
           CORBA::Object_var const one_ref = this->p_->servant_to_reference (this->one_);
 
@@ -110,25 +111,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       One_Impl *one_impl {};
-      ACE_NEW_RETURN (one_impl,
-                      One_Impl (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (one_impl, One_Impl (), 1);
       Two_Impl *two_impl {};
-      ACE_NEW_RETURN (two_impl,
-                      Two_Impl (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (two_impl, Two_Impl (), 1);
 
       Three_Impl *three_impl {};
-      ACE_NEW_RETURN (three_impl,
-                      Three_Impl (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (three_impl, Three_Impl (), 1);
 
       // ServantBase_var takes each allocated servant pointer and balances its reference count.
       PortableServer::ServantBase_var owner_transfer1 (one_impl);
       PortableServer::ServantBase_var owner_transfer2 (two_impl);
       PortableServer::ServantBase_var owner_transfer3 (three_impl);
 
-      CORBA::PolicyList policies;  // Empty policy list.
+      CORBA::PolicyList const policies;  // Empty policy list.
 
       PortableServer::POA_var const first_poa = root_poa->create_POA ("first POA", poa_manager.in (), policies);
 
@@ -140,10 +135,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file.c_str ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", "started");
       }
 

@@ -143,7 +143,7 @@ ACE_Name_Proxy::recv_reply (ACE_Name_Request &reply)
   // Read the first 4 bytes to get the length of the message This
   // implementation assumes that the first 4 bytes are the length of
   // the message.
-  ssize_t n = this->peer_.recv ((void *) &reply, sizeof (ACE_UINT32));
+  ssize_t n = this->peer_.recv (&reply, sizeof (ACE_UINT32));
   if (n != sizeof (ACE_UINT32))
     {
       // Not the correct number of bytes. Sort out just what kind of fail,
@@ -156,7 +156,7 @@ ACE_Name_Proxy::recv_reply (ACE_Name_Request &reply)
       else if (n != 0)
         {
           ACELIB_ERROR ((LM_ERROR,
-                         ACE_TEXT ("%p got %d bytes, expected %d bytes\n"),
+                         ACE_TEXT ("%p got %b bytes, expected %B bytes\n"),
                          ACE_TEXT ("recv failed"),
                          n,
                          sizeof (ACE_UINT32)));
@@ -171,14 +171,13 @@ ACE_Name_Proxy::recv_reply (ACE_Name_Request &reply)
 
   // Receive the rest of the request message.
   // @@ beware of blocking read!!!.
-  n = this->peer_.recv ((void *) ((reinterpret_cast<char *> (&reply)) + sizeof (ACE_UINT32)),
-                        length - sizeof (ACE_UINT32));
+  n = this->peer_.recv (reinterpret_cast<char *> (&reply) + sizeof (ACE_UINT32), length - sizeof (ACE_UINT32));
 
   // Subtract off the size of the part we skipped over...
   if (n != ssize_t (length - sizeof (ACE_UINT32)))
     {
       ACELIB_ERROR ((LM_ERROR,
-                     ACE_TEXT ("%p expected %d, got %d\n"),
+                     ACE_TEXT ("%p expected %b, got %b\n"),
                      ACE_TEXT ("invalid length"),
                      length,
                      n));

@@ -70,7 +70,7 @@ class Locator_Export LiveListener
  public:
   /// Construct a new listener. The server name supplied is used to
   /// look up a listener entry in the LiveCheck map.
-  LiveListener (char const *server);
+  explicit LiveListener (char const *server);
 
   virtual ~LiveListener ();
 
@@ -153,7 +153,7 @@ class Locator_Export LiveEntry
   PortableServer::ServantBase_var callback_;
   int pid_;
 
-  static const int reping_msec_ [];
+  static constexpr int reping_msec_[] = {10, 100, 500, 1000, 1000, 2000, 2000, 5000, 5000};
   static int reping_limit_;
 };
 

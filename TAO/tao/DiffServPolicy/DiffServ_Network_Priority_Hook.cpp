@@ -16,13 +16,13 @@ void
 TAO_DiffServ_Network_Priority_Hook::update_network_priority (
   TAO_Root_POA &poa, TAO_POA_Policy_Set &policy_set)
 {
-  for (CORBA::ULong i {}; i < policy_set.num_policies (); i++)
+  for (CORBA::ULong i {}; i < policy_set.num_policies (); ++i)
     {
       CORBA::Policy_var const policy = policy_set.get_policy_by_index (i);
 
       if (policy->policy_type () == TAO::NETWORK_PRIORITY_TYPE)
         {
-          ::TAO::NetworkPriorityPolicy_var npp =
+          ::TAO::NetworkPriorityPolicy_var const npp =
             ::TAO::NetworkPriorityPolicy::_narrow (policy.in ());
 
           if (!CORBA::is_nil (npp.in ()))
@@ -54,6 +54,7 @@ TAO_DiffServ_Network_Priority_Hook::set_dscp_codepoint (
   TAO_Service_Context &request_service_context =
     req.request_service_context ();
 
+  // The ORB core owns the protocol hooks; this pointer is only borrowed here.
   TAO_Network_Priority_Protocols_Hooks * const nph = poa.orb_core ().get_network_priority_protocols_hooks ();
 
   TAO::Portable_Server::Cached_Policies::NetworkPriorityModel const npm =

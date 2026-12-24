@@ -5,8 +5,9 @@
 #include "ace/Reactor.h"
 #include "ace/OS_NS_signal.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int serverthreads = 4;
+#include <string>
+std::basic_string<ACE_TCHAR> ior = ACE_TEXT ("file://test.ior");
+int serverthreads {4};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[]);
@@ -14,7 +15,7 @@ parse_args (int argc, ACE_TCHAR *argv[]);
 class Client_Timer : public ACE_Event_Handler
 {
 public:
-  Client_Timer (ACE_Reactor * reactor)
+  explicit Client_Timer (ACE_Reactor *reactor)
     : ACE_Event_Handler (reactor)
   {
     this->reference_counting_policy ().value (
@@ -70,6 +71,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var impl;
       {
         Echo *tmp {};
+        // ServantBase_var assumes ownership of the servant reference.
         // ACE_NEW_RETURN is the worst possible way to handle
         // exceptions (think: what if the constructor allocates memory
         // and fails?), but I'm not in the mood to fight for a more
@@ -86,7 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Test::Echo_var const echo = Test::Echo::_narrow (object_act.in ());
 
-      CORBA::Object_var const tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
       Test::Echo_Caller_var const server = Test::Echo_Caller::_narrow (tmp.in ());
 
@@ -94,7 +96,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Echo_Caller reference <%s>\n",
-                             ior),
+                             ior.c_str ()),
                             1);
         }
 

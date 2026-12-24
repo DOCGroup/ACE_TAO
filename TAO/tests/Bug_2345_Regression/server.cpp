@@ -6,15 +6,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Put orb outside try scope since there will be an
   // exception and it will not be possible to call
   // orb->destroy() at the end, hence memory leak.
-  CORBA::ORB_var orb = CORBA::ORB::_nil();
+  CORBA::ORB_var orb {};
 
   try
-  {
-    // Initialize the ORB.
-    //
-    orb = CORBA::ORB_init (argc, argv);
-    CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow(poa_obj.in ());
+    {
+      // Initialize the ORB.
+      //
+      orb = CORBA::ORB_init (argc, argv);
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       // Create a PERSISTENT POA
       //
@@ -29,11 +29,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // this will cause an access violation if no IMR server is found.
       // The access violation WILL NOT HAPPEN if a POAManager is created and
       // given as a parameter to create_POA (instead of a nil POAManager)
-    PortableServer::POA_var const persistent_poa =
-      root_poa->create_POA ("myPoa", PortableServer::POAManager::_nil (), policies);
-
-    return 0;
-  }
+      PortableServer::POA_var const persistent_poa =
+        root_poa->create_POA ("myPoa", PortableServer::POAManager::_nil (), policies);
+    }
   catch (CORBA::Exception const &)
     {
       // ... normally print an error here

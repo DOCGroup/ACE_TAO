@@ -8,7 +8,7 @@
 #include "ace/Guard_T.h"
 #include "ace/Recursive_Thread_Mutex.h"
 #include "ace/Log_Category.h"  // for ACE_ASSERT
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -20,7 +20,7 @@ ACE_Allocator::instance ()
   if (ACE_Allocator::allocator_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                                 *ACE_Static_Object_Lock::instance (), nullptr));
 
       if (ACE_Allocator::allocator_ == nullptr)
@@ -63,7 +63,7 @@ ACE_Allocator *
 ACE_Allocator::instance (ACE_Allocator *r)
 {
   ACE_TRACE ("ACE_Allocator::instance");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                             *ACE_Static_Object_Lock::instance (), nullptr));
   ACE_Allocator *t = ACE_Allocator::allocator_;
 
@@ -107,7 +107,7 @@ ACE_New_Allocator::calloc (size_t nbytes,
 
   ACE_NEW_RETURN (ptr, char[nbytes], nullptr);
 
-  ACE_OS::memset (ptr, initial_value, nbytes);
+  std::memset (ptr, initial_value, nbytes);
   return ptr;
 }
 
@@ -231,7 +231,7 @@ ACE_Static_Allocator_Base::calloc (size_t nbytes,
 {
   void *ptr = this->malloc (nbytes);
 
-  ACE_OS::memset (ptr, initial_value, nbytes);
+  std::memset (ptr, initial_value, nbytes);
   return ptr;
 }
 
@@ -331,8 +331,8 @@ ACE_Static_Allocator_Base::dump () const
   ACE_TRACE ("ACE_Static_Allocator_Base::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\noffset_ = %d"), this->offset_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nsize_ = %d\n"), this->size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\noffset_ = %B"), this->offset_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nsize_ = %B\n"), this->size_));
   ACELIB_HEX_DUMP ((LM_DEBUG, this->buffer_, this->size_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 

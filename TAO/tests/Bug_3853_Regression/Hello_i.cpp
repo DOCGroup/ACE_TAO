@@ -1,7 +1,7 @@
 #include "Hello_i.h"
 #include "ace/OS_NS_unistd.h"
 
-Demo_HelloWorld_i::Demo_HelloWorld_i (CORBA::ORB_ptr orb)
+Demo_HelloWorld_i::Demo_HelloWorld_i (CORBA::ORB_ptr const orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }

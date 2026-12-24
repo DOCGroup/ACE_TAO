@@ -1,6 +1,7 @@
 // server.cpp
 // This version uses the Implementation Repository.
 
+#include <string>
 #include "Test_i.h"
 #include "Terminator.h"
 
@@ -16,8 +17,7 @@ namespace
 {
   ACE_CString toStr(int n)
   {
-    char buf[20];
-    return ACE_OS::itoa(n, buf, 10);
+    return ACE_CString (std::to_string (n).c_str ());
   }
 }
 
@@ -63,8 +63,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
 
-    int server_num = 0;
-    int start_delay = 0;
+    int server_num {};
+    int start_delay {};
 
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("d:n:?"));
     int c;
@@ -151,15 +151,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     test_ior = orb->object_to_string (tva.in());
     base += "_a";
-    ACE_DEBUG ((LM_DEBUG, "%s:\n%s\n", base.c_str(), test_ior.in()));
+    ACE_DEBUG ((LM_DEBUG, "%C:\n%C\n", base.c_str(), test_ior.in()));
     table->bind (base.c_str (), test_ior.in ());
     base[base.length()-1] = 'b';
     test_ior = orb->object_to_string (tvb.in());
-    ACE_DEBUG ((LM_DEBUG, "%s:\n%s\n", base.c_str(), test_ior.in()));
+    ACE_DEBUG ((LM_DEBUG, "%C:\n%C\n", base.c_str(), test_ior.in()));
     table->bind (base.c_str (), test_ior.in ());
 
     ACE_DEBUG ((LM_DEBUG,
-      "Started Server %s \n",
+      "Started Server %C \n",
       base.c_str()));
 
     {

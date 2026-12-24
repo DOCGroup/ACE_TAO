@@ -1,7 +1,7 @@
 #include "Supports_Test_impl.h"
-#include <memory>
 #include "tao/Strategies/advanced_resource.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 struct Server_Options
 {
@@ -36,11 +36,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
+      Server_Options options;
       if (parse_args (argc, argv, options) != 0)
         {
           return 1;
@@ -56,8 +56,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
 
       PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
-
-      /* Create, register factories */
 
       Supports_Test::Node_init *node_factory {};
 
@@ -83,8 +81,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       vt_graph_factory->_remove_ref ();
 
-      /* create and activate test servant */
-
       test_impl *a_test_impl {};
 
       ACE_NEW_RETURN (a_test_impl, test_impl (orb.in ()), 1);
@@ -101,8 +97,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior = orb->object_to_string (a_test.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(options.ior_output_file), "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR (options.ior_output_file), "w"),
+          ACE_OS::fclose);
 
         if (!output_file)
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);

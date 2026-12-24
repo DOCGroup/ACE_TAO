@@ -1,7 +1,7 @@
 #include "test_i.h"
 #include "tao/PI/PI.h"
 
-extern PortableInterceptor::SlotId slotId;
+extern PortableInterceptor::SlotId slot_id;
 
 Visual_i::Visual_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -25,9 +25,9 @@ Visual_i::normal (CORBA::Long arg)
 
   CORBA::Any_var retrieved_any {};
   try
-  {
-      retrieved_any = pi_current->get_slot(slotId);
-  }
+    {
+      retrieved_any = pi_current->get_slot (slot_id);
+    }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (

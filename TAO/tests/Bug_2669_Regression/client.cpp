@@ -1,9 +1,7 @@
-
-#include "ace/Get_Opt.h"
 #include <cstring>
 #include <memory>
-#include "ace/Task.h"
-#include "ace/OS_NS_string.h"
+#include "ace/Get_Opt.h"
+#include "ace/Log_Msg.h"
 
 #include "ChildS.h"
 

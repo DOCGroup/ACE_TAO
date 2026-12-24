@@ -7,7 +7,6 @@
 #include <cstdio>
 #include <string.h>
 #include <stdlib.h>
-#include <string.h>
 
 // This is a non-ACE driver program which loads an ACE-based DLL.  The
 // usual ACE-related defines will not apply and we must use
@@ -145,7 +144,7 @@ int main (int, char *[])
   std::printf ("main - calling loadDll\n");
 
 #  if defined (CAN_USE_THREADS)
-  int result = 0;
+  int result {};
   pthread_t tid1;
   result = pthread_create(&tid1, nullptr, &loadDll, nullptr);
   if (result != 0)

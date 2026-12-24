@@ -324,7 +324,7 @@ int DgramHandler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask close_mask)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unknown handle %H DgramHandler::handle_close "
-                            "with mask %x. My handle is %H\n"),
+                            "with mask %Lu. My handle is %H\n"),
                   handle,
                   close_mask,
                   peer_.get_handle ()));
@@ -503,24 +503,26 @@ int TCPConnectionHandler::sendBuffers ()
   int result = 0;
 
   if (buffers_)
-    if (0 < (result = peer_.send_n (buffers_))) // remove sent blocks
-      {
-        totalSent_ += result;
-        while (buffers_ &&
-               static_cast<size_t> (result) >= buffers_->length ())
-          {
-            ACE_Message_Block *buffer = buffers_;
-            result -= buffers_->length ();
-            buffers_= buffers_->cont ();
-            buffer->cont (nullptr);
-            buffer->release ();
-          }
+    {
+      result = peer_.send_n (buffers_);
+      if (0 < result) // remove sent blocks
+        {
+          totalSent_ += result;
+          while (buffers_ && static_cast<size_t> (result) >= buffers_->length ())
+            {
+              ACE_Message_Block *buffer = buffers_;
+              result -= buffers_->length ();
+              buffers_= buffers_->cont ();
+              buffer->cont (nullptr);
+              buffer->release ();
+            }
 
-        if (buffers_) // some buffers were not sent, truncate data
-          {
-            buffers_->rd_ptr (result);
-          }
-      }
+          if (buffers_) // some buffers were not sent, truncate data
+            {
+              buffers_->rd_ptr (result);
+            }
+        }
+    }
 
   return result;
 }
@@ -531,7 +533,7 @@ int TCPConnectionHandler::handle_close (ACE_HANDLE handle,ACE_Reactor_Mask close
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unknown handle %H TCPConnectionHandler::handle_close "
-                            "with mask %x. My handle is %H\n"),
+                            "with mask %Lu. My handle is %H\n"),
                   handle,
                   close_mask,
                   peer_.get_handle ()));
@@ -693,14 +695,16 @@ int HandlersRegister::registerTCPHandlers ()
                                            TCPClients_[ i ],
                                            addr,
                                            ACE_Synch_Options::asynch))
-        if (errno != EWOULDBLOCK )
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT (" (%P) %p (%d)\n"),
-                               ACE_TEXT ("Cannot connect connector"),
-                               i),
-                              -1);
-          }
+        {
+          if (errno != EWOULDBLOCK )
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT (" (%P) %p (%d)\n"),
+                                 ACE_TEXT ("Cannot connect connector"),
+                                 i),
+                                -1);
+            }
+        }
     }
 
   return 0;

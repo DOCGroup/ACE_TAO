@@ -6,20 +6,20 @@
 #include "JAWS/Data_Block.h"
 #include "JAWS/Waiter.h"
 #include "JAWS/Reaper.h"
-
+#include <memory>
+#include <vector>
 
 JAWS_Concurrency_Base::JAWS_Concurrency_Base ()
   : ACE_Task<ACE_SYNCH> (new ACE_Thread_Manager),
     mb_acquired_ (0),
     mb_ (nullptr),
-    reaper_ (new JAWS_Reaper (this))
+    reaper_ (std::make_unique<JAWS_Reaper> (this))
 {
 }
 
 JAWS_Concurrency_Base::~JAWS_Concurrency_Base ()
 {
   delete this->thr_mgr_;
-  delete this->reaper_;
 }
 
 ACE_Message_Block *
@@ -87,16 +87,11 @@ JAWS_Concurrency_Base::svc_loop (JAWS_Data_Block *db)
 
   // Thread specific message block and data block
   ACE_DEBUG ((LM_DEBUG, "(%t) Creating DataBlock\n"));
-  JAWS_Data_Block *ts_db = new JAWS_Data_Block (*db);
-  if (ts_db == 0)
-    {
-      ACE_ERROR ((LM_ERROR, "%p\n", "JAWS_Concurrency_Base::svc_hook"));
-      return -1;
-    }
+  std::unique_ptr<JAWS_Data_Block> ts_db = std::make_unique<JAWS_Data_Block> (*db);
 
   for (;;)
     {
-      if (this->svc_hook (ts_db) != 0)
+      if (this->svc_hook (ts_db.get ()) != 0)
       {
         break;
       }
@@ -109,8 +104,6 @@ JAWS_Concurrency_Base::svc_loop (JAWS_Data_Block *db)
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) Deleting DataBlock\n"));
-  delete ts_db; // ts_db->release ();
-
   return 0;
 }
 
@@ -119,7 +112,7 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
 {
   JAWS_TRACE ("JAWS_Concurrency_Base::svc_hook");
 
-  int result = 0;
+  int result {};
 
   JAWS_IO_Handler *handler {};      // Keeps the state of the task
   JAWS_Pipeline_Handler *task {};   // The task itself
@@ -145,9 +138,12 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
           {
             handler->done ();
           }
-          handler = 0;
-          JAWS_IO_Handler **ioh = waiter->find_by_index (waiter_index);
-          *ioh = 0;
+          handler = nullptr;
+          JAWS_IO_Handler ** const ioh = waiter->find_by_index (waiter_index);
+          if (ioh != nullptr)
+            {
+              *ioh = nullptr;
+            }
           break;
         }
 
@@ -196,8 +192,11 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
           handler = nullptr;
           if (result == -2)
             {
-              JAWS_IO_Handler **ioh = waiter->find_by_index (waiter_index);
-              *ioh = 0;
+              JAWS_IO_Handler ** const ioh = waiter->find_by_index (waiter_index);
+              if (ioh != nullptr)
+                {
+                  *ioh = nullptr;
+                }
               result = 0;
             }
           break;
@@ -254,7 +253,7 @@ JAWS_Thread_Pool_Task::make (long flags, int nthreads, int maxthreads)
   this->nthreads_ = nthreads;
   this->maxthreads_ = maxthreads;
 
-  ACE_thread_t *thr_names = new ACE_thread_t[nthreads];
+  std::vector<ACE_thread_t> thr_names (nthreads);
 
   if (this->activate (flags | THR_SUSPENDED,
                       nthreads,
@@ -265,19 +264,19 @@ JAWS_Thread_Pool_Task::make (long flags, int nthreads, int maxthreads)
                       nullptr,    // thread handles
                       nullptr,    // stack
                       nullptr,    // stack size
-                      thr_names) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Thread_Pool_Task::activate"),
-                      -1);
+                      thr_names.data ()) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "JAWS_Thread_Pool_Task::activate"),
+                        -1);
+    }
 
-  for (int i = 0; i < nthreads; ++i)
+  for (int i {}; i < nthreads; ++i)
     {
       JAWS_Thread_ID const thr_id(thr_names[i]);
       JAWS_IO_Handler *dummy {};
 
       JAWS_Waiter_Singleton::instance ()->insert (thr_id, dummy);
     }
-
-  delete[] thr_names;
 
   this->thr_mgr_->resume_all ();
 

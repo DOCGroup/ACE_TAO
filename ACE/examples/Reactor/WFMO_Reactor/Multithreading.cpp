@@ -50,27 +50,29 @@ parse_args (int argc, ACE_TCHAR **argv)
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 't':
-        concurrent_threads = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'e':
-        iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'h':
-        number_of_handles = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'i':
-        interval = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 's':
-        number_of_handles_to_signal = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        print_usage_and_die ();
-        break;
-      }
+    {
+      switch (c)
+        {
+        case 't':
+          concurrent_threads = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'e':
+          iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'h':
+          number_of_handles = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'i':
+          interval = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 's':
+          number_of_handles_to_signal = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 class Task_Handler : public ACE_Task<ACE_NULL_SYNCH>
@@ -104,7 +106,7 @@ public:
   int signal (size_t index);
 
 private:
-  ACE_Auto_Event *events_;
+  std::unique_ptr<ACE_Auto_Event[]> events_;
 };
 
 // All threads do reactor->handle_events ()
@@ -120,16 +122,19 @@ Task_Handler::svc ()
 Task_Handler::Task_Handler (size_t number_of_handles,
                             size_t concurrent_threads)
 {
-  ACE_NEW (this->events_, ACE_Auto_Event [number_of_handles]);
+  ACE_Auto_Event *raw_events {};
+  ACE_NEW (raw_events, ACE_Auto_Event[number_of_handles]);
+  this->events_.reset (raw_events);
 
   for (size_t i = 0; i < number_of_handles; ++i)
-    if (ACE_Reactor::instance ()->register_handler (this,
-                                                    this->events_[i].handle ()) == -1)
       {
-        ACE_ERROR ((LM_ERROR,
-                    "%p\t cannot register handle %H with Reactor\n",
-                    "Task_Handler::Task_Handler",
-                    this->events_[i].handle ()));
+        if (ACE_Reactor::instance ()->register_handler (this, this->events_[i].handle ()) == -1)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "%p\t cannot register handle %H with Reactor\n",
+                        "Task_Handler::Task_Handler",
+                        this->events_[i].handle ()));
+          }
       }
 
   // Make us an active object.
@@ -144,7 +149,6 @@ Task_Handler::Task_Handler (size_t number_of_handles,
 Task_Handler::~Task_Handler ()
 {
   this->reactor (nullptr);
-  delete [] this->events_;
 }
 
 int
@@ -188,7 +192,7 @@ int
 Task_Handler::handle_timeout (ACE_Time_Value const &,
                               void const *arg)
 {
-  ACE_DEBUG ((LM_DEBUG, "(%t) handle_timeout() called: iteration value = %d\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) handle_timeout() called: iteration value = %B\n",
               size_t (arg)));
   return 0;
 }
@@ -226,7 +230,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
                                                     ACE_Time_Value::zero) == -1)
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "schedule_timer"), -1);
 
-      for (int i = 0; i < number_of_handles_to_signal; i++)
+      for (int signal_index = 0; signal_index < number_of_handles_to_signal; ++signal_index)
         // Randomly select a handle to signal.
         task.signal (ACE_OS::rand() % number_of_handles);
     }

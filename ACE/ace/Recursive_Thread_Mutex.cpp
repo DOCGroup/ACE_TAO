@@ -22,7 +22,6 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Recursive_Thread_Mutex)
 
 ACE_Recursive_Thread_Mutex::ACE_Recursive_Thread_Mutex (ACE_TCHAR const *name,
                                                         ACE_mutexattr_t *arg)
-  : removed_ (false)
 {
   // ACE_TRACE ("ACE_Recursive_Thread_Mutex::ACE_Recursive_Thread_Mutex");
   if (ACE_OS::recursive_mutex_init (&this->lock_,
@@ -45,7 +44,7 @@ int
 ACE_Recursive_Thread_Mutex::remove ()
 {
 // ACE_TRACE ("ACE_Recursive_Thread_Mutex::remove");
-  int result = 0;
+  int result {};
   if (!this->removed_)
     {
       this->removed_ = true;
@@ -95,7 +94,7 @@ ACE_Recursive_Thread_Mutex::get_nesting_level ()
   ACE_NOTSUP_RETURN (-1);
 # endif /* ACE_WIN32 */
 #else
-  int nesting_level = 0;
+  int nesting_level {};
   ACE_OS::mutex_lock (&this->lock_.nesting_mutex_);
   nesting_level = this->lock_.nesting_level_;
   ACE_OS::mutex_unlock (&this->lock_.nesting_mutex_);

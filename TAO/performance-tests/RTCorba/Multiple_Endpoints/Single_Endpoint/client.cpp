@@ -31,7 +31,6 @@ public:
   /// Outputs the accumulated statistics.
   void dump_stats (const ACE_TCHAR* msg, ACE_High_Res_Timer::global_scale_factor_type gsf);
 
-  // = The ACE_Task_Base methods....
   int svc () override;
 
 private:
@@ -186,7 +185,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          &before_connection,
                          &after_connection);
 
-          CORBA::Short native_priority = 0;
+          CORBA::Short native_priority {};
           pm->to_native (priorities[i], native_priority);
 
           if (client[i].activate (flags,
@@ -227,6 +226,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
+
 void
 Client::set (Test_ptr server,
              int niterations,
@@ -259,7 +259,7 @@ Client::svc ()
               priorities[this->id_],
               native_priority));
 
-  int i = 0;
+  int i {};
 
   try
     {

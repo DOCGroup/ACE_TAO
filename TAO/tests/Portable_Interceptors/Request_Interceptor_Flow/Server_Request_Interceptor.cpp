@@ -1,13 +1,11 @@
 #include "Server_Request_Interceptor.h"
-#include <cstring>
 #include "testC.h"
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "tao/AnyTypeCode/TypeCode.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 Server_Request_Interceptor::Server_Request_Interceptor (char const *name)
-  : Request_Interceptor (name),
-    scenario_ (0)
+  : Request_Interceptor (name)
 {
 }
 
@@ -15,13 +13,12 @@ void
 Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.receive_request_service_contexts",
@@ -59,13 +56,12 @@ void
 Server_Request_Interceptor::receive_request (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ACE_DEBUG ((LM_INFO,
               "%C.receive_request\n",
@@ -76,13 +72,12 @@ void
 Server_Request_Interceptor::send_reply (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
@@ -96,9 +91,8 @@ Server_Request_Interceptor::send_reply (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      Test::TestScenario scenario;
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      Test::TestScenario scenario {};
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           switch (scenario)
@@ -134,19 +128,16 @@ void
 Server_Request_Interceptor::send_exception (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.send_exception",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.send_exception", this->name_.in ()));
 
   if (std::strcmp ("SERVER B", this->name_.in ()) == 0)
     {
@@ -154,14 +145,13 @@ Server_Request_Interceptor::send_exception (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      Test::TestScenario scenario;
-      CORBA::ULong const i {};  // index -- explicitly used to avoid
-                           // overloaded operator ambiguity.
+      Test::TestScenario scenario {};
+      CORBA::ULong const i {};  // Index avoids overloaded operator ambiguity.
       if (paramlist[i].argument >>= scenario)
         {
           CORBA::Any_var exception;
           CORBA::TypeCode_var tc;
-          const char *id = 0;
+          CORBA::String_var id;
 
           switch (scenario)
             {
@@ -172,7 +162,7 @@ Server_Request_Interceptor::send_exception (
 
               id = tc->id ();
 
-              if (std::strcmp (id, "IDL:Test/X:1.0") == 0)
+              if (std::strcmp (id.in (), "IDL:Test/X:1.0") == 0)
                 {
                   // We can only throw a CORBA::SystemException or a
                   // PortableInteceptor::ForwardRequest exception due
@@ -214,19 +204,16 @@ void
 Server_Request_Interceptor::send_other (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
-    {
-      return;  // Don't continue if the client side is being tested.
-    }
+  {
+    return;  // Don't continue if the client side is being tested.
+  }
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.send_other",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.send_other", this->name_.in ()));
 }
 
 CORBA::Boolean
@@ -235,5 +222,5 @@ Server_Request_Interceptor::server_side_test (
 {
   CORBA::String_var op = info->operation ();
 
-  return std::strcmp (op.in (), "server_test") == 0 ? 1 : 0;
+  return std::strcmp (op.in (), "server_test") == 0;
 }

@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Acceptor.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Profile.h"
 
@@ -15,6 +14,7 @@
 #endif /* __ACE_INLINE__ */
 
 #include <algorithm>
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -90,10 +90,6 @@ TAO::SSLIOP::Acceptor::~Acceptor ()
   // Make sure we are closed before we start destroying the
   // strategies.
   this->close ();
-
-  delete this->creation_strategy_;
-  delete this->concurrency_strategy_;
-  delete this->accept_strategy_;
 }
 
 int
@@ -348,7 +344,7 @@ TAO::SSLIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_SSLIOP_Endpoint const *endp =
@@ -357,7 +353,7 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return 0;
+    return false;
   }
 
   TAO_IIOP_Endpoint const *iiop = endp->iiop_endpoint ();
@@ -367,11 +363,11 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       if (iiop->port () == this->addrs_[i].get_port_number ()
           && std::strcmp (iiop->host (), this->hosts_[i]) == 0)
       {
-        return 1;
+        return true;
       }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -484,19 +480,17 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
 {
   this->orb_core_ = orb_core;
 
-  ACE_NEW_RETURN (this->creation_strategy_,
-                  CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  CREATION_STRATEGY *creation_strategy {};
+  ACE_NEW_RETURN (creation_strategy, CREATION_STRATEGY (this->orb_core_), -1);
+  this->creation_strategy_.reset (creation_strategy);
 
-  ACE_NEW_RETURN (this->concurrency_strategy_,
-                  CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  CONCURRENCY_STRATEGY *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy, CONCURRENCY_STRATEGY (this->orb_core_), -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
-  ACE_NEW_RETURN (this->accept_strategy_,
-                  ACCEPT_STRATEGY (this->orb_core_,
-                                   this->timeout_,
-                                   this->check_host_),
-                  -1);
+  ACCEPT_STRATEGY *accept_strategy {};
+  ACE_NEW_RETURN (accept_strategy, ACCEPT_STRATEGY (this->orb_core_, this->timeout_, this->check_host_), -1);
+  this->accept_strategy_.reset (accept_strategy);
 
   u_short requested_port = addr.get_port_number ();
   if (requested_port == 0)
@@ -504,9 +498,9 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
       // don't care, i.e., let the OS choose an ephemeral port
       if (this->ssl_acceptor_.open (addr,
                                     reactor,
-                                    this->creation_strategy_,
-                                    this->accept_strategy_,
-                                    this->concurrency_strategy_,
+                                    this->creation_strategy_.get (),
+                                    this->accept_strategy_.get (),
+                                    this->concurrency_strategy_.get (),
                                     0, 0, 0, 1,
                                     this->reuse_addr_) == -1)
         {
@@ -524,7 +518,7 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
     {
       ACE_INET_Addr a(addr);
 
-      int found_a_port {};
+      bool found_a_port {};
       ACE_UINT32 const last_port = (std::min) (requested_port + this->port_span_ - 1, ACE_MAX_DEFAULT_PORT);
 
       for (ACE_UINT32 p = requested_port; p <= last_port; ++p)
@@ -540,13 +534,13 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
           a.set_port_number ((u_short)p);
           if (this->ssl_acceptor_.open (a,
                                         reactor,
-                                        this->creation_strategy_,
-                                        this->accept_strategy_,
-                                        this->concurrency_strategy_,
+                                        this->creation_strategy_.get (),
+                                        this->accept_strategy_.get (),
+                                        this->concurrency_strategy_.get (),
                                         0, 0, 0, 1,
                                         this->reuse_addr_) != -1)
             {
-              found_a_port = 1;
+              found_a_port = true;
               break;
             }
         }

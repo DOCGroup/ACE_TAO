@@ -10,7 +10,7 @@ EventNode::EventNode (CORBA::ORB_ptr orb, ACE_thread_t thrid)
 {
 }
 
-void EventNode::registerHello (::Test::Hello_ptr h)
+void EventNode::registerHello (::Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) EventNode: registerHello will call get_string...\n"));
@@ -44,7 +44,7 @@ void EventNode::registerHello (::Test::Hello_ptr h)
         }
     }
 
-  CORBA::String_var const str = h->get_string(ACE_thread_t_to_integer< ::Test::ThreadId> (ACE_Thread::self ()));
+  CORBA::String_var const str = hello->get_string (ACE_thread_t_to_integer<::Test::ThreadId> (ACE_Thread::self ()));
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) - EventNode: string returned <%C>\n",
               str.in ()));

@@ -1,16 +1,56 @@
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/RTCORBA.h"
+#include "tao/RTCORBA/Multi_Priority_Mapping.h"
 #include "tao/RTCORBA/Priority_Mapping_Manager.h"
-#include "ace/Get_Opt.h"
+#include "ace/Sched_Params.h"
+
+static bool
+test_non_contiguous_priority_mapping ()
+{
+  int const policy = ACE_SCHED_FIFO;
+  int const base_native_priority = ACE_Sched_Params::priority_max (policy);
+  int const base_corba_priority = 100;
+  TAO_Multi_Priority_Mapping mapping (base_native_priority, base_corba_priority, 1, false, policy);
+
+  int expected_native_priority = base_native_priority;
+  for (int distance {1}; distance <= 3; ++distance)
+    {
+      expected_native_priority =
+        ACE_Sched_Params::previous_priority (policy,
+                                             expected_native_priority,
+                                             ACE_SCOPE_THREAD);
+      RTCORBA::NativePriority native_priority {-1};
+      RTCORBA::Priority mapped_corba_priority {-1};
+      RTCORBA::Priority const expected_corba_priority = base_corba_priority - distance;
+
+      if (!mapping.to_native (expected_corba_priority, native_priority) ||
+          native_priority != expected_native_priority ||
+          !mapping.to_CORBA (native_priority, mapped_corba_priority) ||
+          mapped_corba_priority != expected_corba_priority)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "ERROR: Non-contiguous mapping failed at distance %d\n",
+                      distance));
+          return false;
+        }
+    }
+
+  return true;
+}
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result {};
 
+  if (!test_non_contiguous_priority_mapping ())
+    {
+      result = -1;
+    }
+
   ACE_DEBUG ((LM_DEBUG, "Testing : "));
 
-  for (int arg_i = 0; arg_i < argc; ++arg_i)
+  for (int arg_i {}; arg_i < argc; ++arg_i)
     {
       ACE_DEBUG ((LM_DEBUG, "%s ", argv[arg_i]));
     }
@@ -36,10 +76,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Testing part #1\n\n"));
 
       // Check for this priority mapping that we are kosher
-      RTCORBA::Priority i = RTCORBA::minPriority;
+      RTCORBA::Priority i {RTCORBA::minPriority};
       do
         {
-          CORBA::Short native1 = -1, corba1 = -1, native2 = -1, corba2 = -1;
+          CORBA::Short native1 {-1};
+          CORBA::Short corba1 {-1};
+          CORBA::Short native2 {-1};
+          CORBA::Short corba2 {-1};
 
           if (pm->to_native (i, native1))
             {
@@ -57,13 +100,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               else if (! (corba2 == corba1 && native1 == native2))
                 {
                   // titsup
-                  ACE_DEBUG ((LM_DEBUG, "ERROR - Not idem-thingy. Mapping went: CORBA %d -> Native %d -> CORBA %d -> Native %d - CORBA %d\n",
-                                                    i,
-                                                    native1,
-                                                    corba1,
-                                                    native2,
-                                                    corba2
-                                                    ));
+                  ACE_DEBUG ((LM_DEBUG,
+                              "ERROR - Not idem-thingy. Mapping went: CORBA %d -> Native %d -> CORBA %d -> "
+                              "Native %d -> CORBA %d\n",
+                              i,
+                              native1,
+                              corba1,
+                              native2,
+                              corba2));
                   result = -1;
                 }
               }
@@ -94,7 +138,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       catch (...)
         {
-          ACE_DEBUG ((LM_DEBUG, "ERROR: Wildly unexpected exception type accessing thread CORBA priority when it hadn't been set\n", i));
+          ACE_DEBUG ((LM_DEBUG,
+                      "ERROR: Wildly unexpected exception type accessing thread CORBA priority "
+                      "when it hadn't been set\n"));
           result = -1;
         }
 

@@ -1,21 +1,25 @@
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "testC.h"
 #include "Client_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
 struct Options
 {
-  ACE_TCHAR const *primary_ior {};
-  ACE_TCHAR const *forward_ior {};
+  ACE_TString primary_ior {};
+  ACE_TString forward_ior {};
 };
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   if (argc != 5)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Wrong number of arguments.\n"),
-                      -1);
+    {
+      // foo -p IOR_1 -s IOR_2
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Wrong number of arguments.\n")),
+                        -1);
+    }
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:s:"));
   int c {};
@@ -31,8 +35,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage:  %s "
-                           "-p IOR_1 -s IOR_2\n",
+                           ACE_TEXT ("Usage: %s -p IOR_1 -s IOR_2\n"),
                            argv[0]),
                           -1);
       }
@@ -43,14 +46,12 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
-  int status = 0;
+  Options options;
 
   try
     {
 #if TAO_HAS_INTERCEPTORS == 1
-      PortableInterceptor::ORBInitializer_ptr temp_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
@@ -67,29 +68,29 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (options.primary_ior);
+      CORBA::Object_var const object = orb->string_to_object (options.primary_ior.c_str ());
 
       RedirectionTest::test_var const server = RedirectionTest::test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.primary_ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.primary_ior.c_str ()),
                             1);
         }
 
       CORBA::Short number {};
-      for (int i = 1; i <= 4; ++i)
+      for (int i { 1 }; i <= 4; ++i)
         {
           ACE_DEBUG ((LM_INFO,
-                      "CLIENT: Issuing request %d.\n",
+                      ACE_TEXT ("CLIENT: Issuing request %d.\n"),
                       i));
 
           number = server->number ();
 
           ACE_DEBUG ((LM_INFO,
-                      "CLIENT: Request %d handled by object %d.\n",
+                      ACE_TEXT ("CLIENT: Request %d handled by object %d.\n"),
                       i,
                       number));
         }
@@ -104,9 +105,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  if (status != -1)
-    ACE_DEBUG ((LM_INFO,
-                "PortableInterceptor::Redirection test passed.\n"));
+  ACE_DEBUG ((LM_INFO,
+              ACE_TEXT ("PortableInterceptor::Redirection test passed.\n")));
 
-  return status;
+  return 0;
 }

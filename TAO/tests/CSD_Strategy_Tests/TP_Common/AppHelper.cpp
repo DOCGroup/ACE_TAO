@@ -63,7 +63,7 @@ AppHelper::activate_servant(PortableServer::POA_ptr poa,
 bool
 AppHelper::validate_connection (CORBA::Object_ptr obj)
 {
-  for (CORBA::ULong j = 0; j != 100; ++j)
+  for (CORBA::ULong j {}; j != 100; ++j)
     {
       try
         {

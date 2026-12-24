@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Security/SL2_SecurityManager.h"
 
 #include "tao/ORB_Constants.h"
@@ -10,12 +8,13 @@
 #include "tao/PortableServer/Object_Adapter.h"
 #include "tao/PortableServer/Creation_Time.h"
 
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::Security::SecurityManager::SecurityManager (/* unknown */)
+TAO::Security::SecurityManager::SecurityManager ()
   : principal_authenticator_ (SecurityLevel2::PrincipalAuthenticator::_nil ())
 {
-  // this needs to change to access decision
   SecurityLevel2::AccessDecision_ptr ad {};
   ACE_NEW_THROW_EX (ad,
                     TAO::Security::AccessDecision,
@@ -27,9 +26,6 @@ TAO::Security::SecurityManager::SecurityManager (/* unknown */)
 
   this->access_decision_ = ad;
 }
-
-TAO::Security::SecurityManager::~SecurityManager ()
-= default;
 
 Security::MechandOptionsList*
 TAO::Security::SecurityManager::supported_mechanisms ()
@@ -102,10 +98,10 @@ TAO::Security::AccessDecision::ReferenceKeyType::operator==
   if (olen == other.oid_->length() &&
       alen == other.adapter_id_->length())
     {
-      return (ACE_OS::memcmp (this->oid_->get_buffer(),
-                              other.oid_->get_buffer(),olen) == 0 &&
-              ACE_OS::memcmp (this->adapter_id_->get_buffer(),
-                              other.adapter_id_->get_buffer(),alen) == 0 &&
+      return ((olen == 0 || std::memcmp (this->oid_->get_buffer (),
+                                         other.oid_->get_buffer (), olen) == 0) &&
+              (alen == 0 || std::memcmp (this->adapter_id_->get_buffer (),
+                                         other.adapter_id_->get_buffer (), alen) == 0) &&
               std::strcmp (this->orbid_.in(), other.orbid_.in()) == 0);
     }
   return false;
@@ -121,11 +117,6 @@ TAO::Security::AccessDecision::ReferenceKeyType::operator char const * () const
 {
   return "<hardcoded refkey>";
 }
-
-TAO::Security::AccessDecision::AccessDecision () = default;
-
-TAO::Security::AccessDecision::~AccessDecision ()
-= default;
 
 TAO::Security::AccessDecision::OBJECT_KEY
 TAO::Security::AccessDecision::map_key_from_objref (CORBA::Object_ptr /*obj */)

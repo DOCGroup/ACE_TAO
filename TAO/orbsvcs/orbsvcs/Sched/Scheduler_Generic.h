@@ -24,24 +24,22 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export Scheduler_Generic : public ACE_Scheduler
 {
 public:
-  Scheduler_Generic (const Scheduler_Generic &) = delete;
+  Scheduler_Generic (Scheduler_Generic const &) = delete;
   Scheduler_Generic (Scheduler_Generic &&) = delete;
   Scheduler_Generic &operator= (Scheduler_Generic const &) = delete;
   Scheduler_Generic &operator= (Scheduler_Generic &&) = delete;
   Scheduler_Generic ();
-  ~Scheduler_Generic () override;
+  ~Scheduler_Generic () override = default;
 
-  // = Initialize the scheduler.
-  void init (const int minimum_priority,
-             const int maximum_priority,
+  /// Initialize the scheduler.
+  void init (int minimum_priority,
+             int maximum_priority,
              char const *runtime_filename = nullptr,
              char const *rt_info_filename = nullptr,
              char const *timeline_filename = nullptr) override;
 
   /// Registers a task.
-  status_t register_task (RT_Info *[],
-                          const u_int number_of_modes,
-                          handle_t &handle) override;
+  status_t register_task (RT_Info *[], u_int number_of_modes, handle_t &handle) override;
 
   /// Obtains an RT_Info based on its "handle".
   status_t lookup_rt_info (handle_t handle,
@@ -62,11 +60,11 @@ public:
    * as the relative ordering (due to dependencies) within the priority.
    * Returns 0 on success, or 1 if an invalid mode or handle are supplied.
    */
-  int priority (const handle_t handle,
+  int priority (handle_t handle,
                 OS_Thread_Priority &priority,
                 Sub_Priority &subpriority,
                 Preemption_Priority &preemption_prio,
-                const mode_t = CURRENT_MODE) const override;
+                mode_t = CURRENT_MODE) const override;
 
 private:
   /// The number of task handles dispensed so far.

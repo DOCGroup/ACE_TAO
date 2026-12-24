@@ -11,27 +11,14 @@ test_i::test_i (CORBA::ORB_ptr orb,
   : orb_ (CORBA::ORB::_duplicate (orb)),
     poa_ (PortableServer::POA::_duplicate (poa)),
     low_priority_ (low_priority),
-    high_priority_ (high_priority),
-    rt_current_ (),
-    work_iterations_in_one_sec_ (0),
-    prime_number_ (9619),
-    current_iteration_ (0),
-    total_iterations_ (0)
+    high_priority_ (high_priority)
 {
-  try
-    {
-      CORBA::Object_var const object = this->orb_->resolve_initial_references ("RTCurrent");
+  CORBA::Object_var const object = this->orb_->resolve_initial_references ("RTCurrent");
 
   this->rt_current_ =
     RTCORBA::Current::_narrow (object.in ());
 
-      this->work_iterations_in_one_sec_ =
-        this->estimate_iterations ();
-    }
-  catch (const CORBA::Exception&)
-    {
-      throw;
-    }
+  this->work_iterations_in_one_sec_ = this->estimate_iterations ();
 }
 
 void
@@ -45,7 +32,7 @@ test_i::method (CORBA::ULong work, char const *iteration)
 
   RTCORBA::Priority const current_priority = this->rt_current_->the_priority ();
 
-  char const *priority_string = 0;
+  char const *priority_string {"unknown"};
   if (current_priority == this->low_priority_)
     {
       priority_string = "low";

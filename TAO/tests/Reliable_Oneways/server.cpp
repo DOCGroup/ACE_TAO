@@ -1,21 +1,22 @@
 #include "Oneway_Receiver.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
+#include <string>
 
 struct Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("test.ior")};
 };
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -36,12 +37,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
-
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -59,29 +58,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      Oneway_Receiver *oneway_receiver_impl = 0;
-      ACE_NEW_RETURN (oneway_receiver_impl,
-                      Oneway_Receiver (orb.in ()),
-                      1);
-      PortableServer::ServantBase_var const owner_transfer(oneway_receiver_impl);
-
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (oneway_receiver_impl);
-
+      Oneway_Receiver *new_receiver {};
+      ACE_NEW_RETURN (new_receiver, Oneway_Receiver (orb.in ()), 1);
+      std::unique_ptr<Oneway_Receiver> servant (new_receiver);
+      Oneway_Receiver *const receiver_impl = servant.get ();
+      PortableServer::ServantBase_var const owner_transfer (servant.release ());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (receiver_impl);
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
+      Test::Oneway_Receiver_var const oneway_receiver = Test::Oneway_Receiver::_narrow (object.in ());
+      CORBA::String_var const ior = orb->object_to_string (oneway_receiver.in ());
 
-      Test::Oneway_Receiver_var oneway_receiver =
-        Test::Oneway_Receiver::_narrow (object.in ());
-
-      CORBA::String_var ior =
-        orb->object_to_string (oneway_receiver.in ());
-
-      // If the ior_output_file exists, output the ior to it
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s",
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

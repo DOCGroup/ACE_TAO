@@ -1,7 +1,8 @@
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_Memory.h"
 #include <memory>
+
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -755,7 +756,7 @@ ACE_InputCDR::read_boolean (ACE_CDR::Boolean& x)
   ACE_CDR::Octet tmp {};
   if (this->read_octet (tmp))
     {
-      x = tmp ? true : false;
+      x = tmp != 0;
       // At the moment we have received something else than 0 or 1 we see this
       // as failure as the CORBA spec requires this to be 0 or 1, another value
       // is very likely incorrect or corrupt data
@@ -839,7 +840,7 @@ ACE_INLINE ACE_CDR::Boolean
 ACE_InputCDR::read_fixed (ACE_CDR::Fixed &x)
 {
   ACE_CDR::Octet a[16];
-  for (int i = 0; i < 16; ++i)
+  for (int i {}; i < 16; ++i)
     {
       if (!this->read_1 (a + i))
         {
@@ -1208,7 +1209,7 @@ ACE_InputCDR::skip_longdouble ()
 ACE_INLINE ACE_CDR::Boolean
 ACE_InputCDR::skip_fixed ()
 {
-  for (int i = 0; i < 16; ++i)
+  for (int i {}; i < 16; ++i)
     {
       ACE_CDR::Octet x;
       if (!this->read_1 (&x))
@@ -1460,7 +1461,7 @@ operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_octet x)
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_string x)
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (x.val_ != nullptr)
     {
@@ -1474,7 +1475,7 @@ operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_string x)
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_wstring x)
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (x.val_ != nullptr)
     {

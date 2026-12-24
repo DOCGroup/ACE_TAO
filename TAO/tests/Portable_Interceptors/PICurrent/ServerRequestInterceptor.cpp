@@ -1,8 +1,7 @@
 #include "ServerRequestInterceptor.h"
-#include <cstring>
 #include "tao/CORBA_String.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ServerRequestInterceptor::ServerRequestInterceptor (
   PortableInterceptor::SlotId id,
@@ -30,15 +29,15 @@ ServerRequestInterceptor::receive_request_service_contexts (
   CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
-    {
-      return; // Don't mess with PICurrent if not invoking test method.
-    }
+  {
+    return; // Don't mess with PICurrent if not invoking test method.
+  }
 
   try
     {
       // Insert data into the RSC (request scope current).
 
-      CORBA::Long const number = 62;
+      CORBA::Long const number (62);
 
       CORBA::Any data {};
       data <<= number;
@@ -69,7 +68,7 @@ ServerRequestInterceptor::receive_request (
   try
     {
       CORBA::Any new_data {};
-      CORBA::Long const number = 19;
+      CORBA::Long const number (19);
       new_data <<= number;
 
       // Set a value in RSC, this should not effect TSC anymore
@@ -114,9 +113,9 @@ ServerRequestInterceptor::send_reply (
   CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
-    {
-      return; // Don't mess with PICurrent if not invoking test method.
-    }
+  {
+    return; // Don't mess with PICurrent if not invoking test method.
+  }
 
   try
     {
@@ -152,7 +151,7 @@ ServerRequestInterceptor::send_reply (
       // particular, modifying the TSC at this point should not cause
       // the RSC to be modified.
       CORBA::Any new_data {};
-      CORBA::Long const number = 19;
+      CORBA::Long const number (19);
 
       new_data <<= number;
 

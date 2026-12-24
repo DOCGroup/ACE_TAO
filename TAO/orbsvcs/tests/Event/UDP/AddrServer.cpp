@@ -4,8 +4,8 @@
 #include <memory>
 
 AddrServer::AddrServer (ACE_INET_Addr const &addr)
+  : addr_ (addr)
 {
-  this->addr_ = addr;
 }
 
 void
@@ -28,9 +28,8 @@ AddrServer::get_address (RtecEventComm::EventHeader const &, RtecUDPAdmin::UDP_A
   if (this->addr_.get_type () == PF_INET6)
     {
       RtecUDPAdmin::UDP_Addr_v6 v6;
-      sockaddr_in6 *in6 =
-        reinterpret_cast<sockaddr_in6 *>(this->addr_.get_addr());
-      std::memcpy (v6.ipaddr,std::addressof (in6->sin6_addr),16);
+      sockaddr_in6 const *in6 = reinterpret_cast<sockaddr_in6 *>(this->addr_.get_addr());
+      std::memcpy (v6.ipaddr, std::addressof (in6->sin6_addr), sizeof (v6.ipaddr));
       v6.port = this->addr_.get_port_number ();
       addr.v6_addr (v6);
       return;

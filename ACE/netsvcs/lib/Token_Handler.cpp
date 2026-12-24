@@ -108,7 +108,7 @@ ACE_Token_Handler::send_reply (ACE_UINT32 err)
   if (n != (ssize_t) len)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p, expected len = %d, actual len = %d\n"),
+                         ACE_TEXT ("%p, expected len = %B, actual len = %b\n"),
                          ACE_TEXT ("send failed"), len, n), -1);
     }
   else
@@ -132,8 +132,10 @@ ACE_Token_Handler::acquire (ACE_Token_Proxy *proxy)
   if (proxy->acquire (0, 0, ACE_Synch_Options::asynch) == -1)
     {
       if (errno != EWOULDBLOCK)
-        // bad bad bad
-        return this->send_reply (errno);
+        {
+          // bad bad bad
+          return this->send_reply (errno);
+        }
 
       // acquire would block
       if (request_options_[ACE_Synch_Options::USE_TIMEOUT] == 1)
@@ -200,8 +202,10 @@ ACE_Token_Handler::release (ACE_Token_Proxy *proxy)
 #endif /* 0 */
 
   if (proxy->release (ACE_Synch_Options::asynch) == -1)
-    // oops, it failed
-    return this->send_reply (ACE_LOG_MSG->errnum ());
+    {
+      // oops, it failed
+      return this->send_reply (ACE_LOG_MSG->errnum ());
+    }
 
   // success
   if (this->timeout_id_ != 0)
@@ -231,8 +235,10 @@ ACE_Token_Handler::renew (ACE_Token_Proxy *proxy)
     {
       int result = ACE_LOG_MSG->errnum ();
       if (result != EWOULDBLOCK)
-        // bad bad bad
-        return this->send_reply (result);
+        {
+          // bad bad bad
+          return this->send_reply (result);
+        }
 
       // acquire would block
       if (request_options_[ACE_Synch_Options::USE_TIMEOUT] == 1)
@@ -435,7 +441,7 @@ ACE_Token_Handler::recv_request ()
     case -1:
       ACE_FALLTHROUGH;
     default:
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p got %d bytes, expected %d bytes\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p got %b bytes, expected %B bytes\n"),
                   ACE_TEXT ("recv failed"), n, sizeof (ACE_UINT32)));
       ACE_FALLTHROUGH;
     case 0:
@@ -451,20 +457,20 @@ ACE_Token_Handler::recv_request ()
         // Do a sanity check on the length of the message.
         if (length > (ssize_t) sizeof this->token_request_)
           {
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("length %d too long\n"), length));
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("length %b too long\n"), length));
             return this->abandon (1);
           }
 
         // Receive the rest of the request message.
         // @@ beware of blocking read!!!.
-        n = this->peer ().recv ((void *) ((reinterpret_cast<char *> (std::addressof (this->token_request_)))
-                                          + sizeof (ACE_UINT32)),
+        n = this->peer ().recv (reinterpret_cast<char *> (std::addressof (this->token_request_))
+                                + sizeof (ACE_UINT32),
                                 length - sizeof (ACE_UINT32));
 
         // Subtract off the size of the part we skipped over...
         if (n != (length - (ssize_t) sizeof (ACE_UINT32)))
           {
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p expected %d, got %d\n"),
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p expected %b, got %b\n"),
                         ACE_TEXT ("invalid length"), length, n));
             return this->abandon (1);
           }

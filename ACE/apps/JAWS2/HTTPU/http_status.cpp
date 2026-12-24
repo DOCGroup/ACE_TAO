@@ -73,8 +73,7 @@ HTTP_SCode::dump ()
 
 HTTP_SCode::HTTP_SCode ()
 {
-  int i;
-  for (i = 0; i < SC_TABLE_SIZE; i++)
+  for (int i = 0; i < SC_TABLE_SIZE; ++i)
     {
       if (this->table_[i] == nullptr)
       {

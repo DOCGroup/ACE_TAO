@@ -43,7 +43,7 @@ TAO_LF_CH_Event::state_changed_i (LFS_STATE new_state)
               id = ch->transport ()->id ();
             }
 
-          TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - TAO_LF_CH_Event[%d]::"
+          TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - TAO_LF_CH_Event[%B]::"
                       "state_changed_i, state %C->%C\n",
                       id,
                       TAO_LF_Event::state_name(prev_state_),
@@ -51,7 +51,7 @@ TAO_LF_CH_Event::state_changed_i (LFS_STATE new_state)
         }
     }
 
-  ACE_MT (ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->followers_.mutex ()));
+  ACE_MT (ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->followers_.mutex ()));
 
   HASH_MAP::iterator const end_it = this->followers_.end ();
   for (HASH_MAP::iterator it = this->followers_.begin (); it != end_it ; ++it)
@@ -143,7 +143,7 @@ TAO_LF_CH_Event::set_state (LFS_STATE new_state)
             {
               id = ch->transport ()->id ();
             }
-          TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - TAO_LF_CH_Event[%d]::set_state, "
+          TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - TAO_LF_CH_Event[%B]::set_state, "
                       "state_ is LFS_TIMEOUT\n", id));
         }
     }

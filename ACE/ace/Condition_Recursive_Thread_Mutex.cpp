@@ -44,7 +44,8 @@ ACE_Condition<ACE_Recursive_Thread_Mutex>::ACE_Condition (ACE_Recursive_Thread_M
   if (ACE_OS::cond_init (std::addressof (this->cond_)) != 0)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Condition<ACE_Recursive_Thread_Mutex>::ACE_Condition<ACE_Recursive_Thread_Mutex>")));
+                     ACE_TEXT ("ACE_Condition<ACE_Recursive_Thread_Mutex>::"
+                               "ACE_Condition<ACE_Recursive_Thread_Mutex>")));
     }
 }
 
@@ -56,7 +57,8 @@ ACE_Condition<ACE_Recursive_Thread_Mutex>::ACE_Condition (ACE_Recursive_Thread_M
                          const_cast<ACE_condattr_t &> (attributes.attributes ())) != 0)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Condition<ACE_Recursive_Thread_Mutex>::ACE_Condition<ACE_Recursive_Thread_Mutex>")));
+                     ACE_TEXT ("ACE_Condition<ACE_Recursive_Thread_Mutex>::"
+                               "ACE_Condition<ACE_Recursive_Thread_Mutex>")));
     }
 }
 

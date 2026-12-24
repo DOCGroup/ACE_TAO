@@ -8,6 +8,8 @@
 #include "ace/Containers.h"
 #include "ace/streams.h"
 
+#include <string>
+
 class PeerObject;
 class HostProcess;
 class Invocation;
@@ -25,7 +27,7 @@ class Endpoint
 public:
   Endpoint ();
   Endpoint (const Endpoint &other);
-  Endpoint (const char *addr, EndpointRole role = ER_UNKNOWN);
+  explicit Endpoint (const char *addr, EndpointRole role = ER_UNKNOWN);
   void assign (const char *addr, EndpointRole role = ER_UNKNOWN);
   Endpoint & operator = (const Endpoint &other);
   bool operator == (const Endpoint &other) const;
@@ -61,7 +63,7 @@ using TransportList = ACE_DLList<Transport>;
 class PeerProcess
 {
 public:
-  static char *nextIdent(bool is_server);
+  static std::string nextIdent (bool is_server);
   PeerProcess (size_t offset, const ACE_CString &time, bool is_server);
 
   virtual ~PeerProcess ();
@@ -98,7 +100,7 @@ public:
   virtual void dump_invocation_detail (ostream &strm);
 
 private:
-  char *ident_;
+  std::string ident_;
   char *origin_;
   HostProcess *owner_;
   HostProcess *remote_;

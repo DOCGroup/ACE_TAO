@@ -44,7 +44,6 @@ public:
   ACE_Argv_Type_Converter (ACE_Argv_Type_Converter &&) = delete;
   ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter const &) = delete;
   ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter &&) = delete;
-
   /// Returns the pointer of converted command line.
   ACE_TCHAR** get_TCHAR_argv ();
 
@@ -72,15 +71,14 @@ private:
   void cleanup ();
 #endif  // ACE_USES_WCHAR
 
-private:
   /// Original number of input parameter, same as 'argc'.
   int &saved_argc_;
 
-  /// Data member pointer that contains converted argv in ACE_ANTI_TCHAR.
+  /// Borrows the original char argv or owns its converted copy, depending on original_type_.
   char** char_argv_ {};
 
 #if defined (ACE_USES_WCHAR)
-  /// Data member pointer that contains converted argv in ACE_TCHAR.
+  /// Borrows the original wide argv or owns its converted copy, depending on original_type_.
   wchar_t** wchar_argv_ {};
 
   /// argc value before any argv has been passed.

@@ -11,7 +11,6 @@
  */
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/Lib_Find.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_wait.h"
@@ -25,6 +24,7 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/OS_NS_sys_sendfile.h"
 #include <memory>
+#include <iterator>
 
 // Change to non-zero if test fails
 static int Test_Result = 0;
@@ -50,8 +50,7 @@ client (void *arg)
                    std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("connection failed")));
+                  ACE_TEXT ("(%P|%t) connect failed: %m\n")));
       Test_Result = 1;
       return ACE_THR_FUNC_RETURN_NULL;
     }
@@ -68,9 +67,9 @@ client (void *arg)
 
   u_char buffer[255];
   size_t i;
-  ssize_t byte_count = 0;
-  ssize_t len = 0;
-  off_t offset = 0;
+  ssize_t byte_count {};
+  ssize_t len {};
+  off_t offset {};
 
   // The server will verify that this data pattern gets there intact.
 
@@ -88,7 +87,7 @@ client (void *arg)
       || (in_fd = ACE_OS::open (test_file, O_CREAT | O_RDWR | O_TRUNC,
                                 ACE_DEFAULT_FILE_PERMS)) == ACE_INVALID_HANDLE)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) open %p\n"), test_file));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) open %s: %p\n"), test_file, ACE_TEXT ("open")));
       Test_Result = 1;
       goto cleanup;
     }
@@ -99,7 +98,7 @@ client (void *arg)
 
   if (byte_count != static_cast<ssize_t> (sizeof (buffer)))
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) write %p\n"), test_file));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) write %s: %p\n"), test_file, ACE_TEXT ("write")));
       Test_Result = 1;
     }
 
@@ -111,8 +110,7 @@ client (void *arg)
   if (len == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("Test 1, sendfile failed")));
+                  ACE_TEXT ("(%P|%t) Test 1, sendfile failed: %m\n")));
       Test_Result = 1;
       goto cleanup;
     }
@@ -147,13 +145,15 @@ client (void *arg)
     }
 
   for (i = 0; i < static_cast<size_t>(len); ++i)
-    if (buffer2[i] != buffer[i])
+    {
+      if (buffer2[i] != buffer[i])
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) Test 2, rcvd byte %B is %d, not %d\n"),
                     i, buffer2[i], buffer[i]));
         Test_Result = 1;
       }
+    }
 
 cleanup:
   cli_stream.close ();
@@ -180,8 +180,7 @@ server (void *arg)
                              std::addressof (timeout)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("accept")));
+                    ACE_TEXT ("(%P|%t) accept: %m\n")));
       Test_Result = 1;
       return ACE_THR_FUNC_RETURN_NULL;
     }
@@ -207,8 +206,7 @@ server (void *arg)
   if (len == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("Test 1, recv failed")));
+                  ACE_TEXT ("(%P|%t) Test 1, recv failed: %m\n")));
       Test_Result = 1;
     }
 
@@ -220,15 +218,17 @@ server (void *arg)
     }
 
   for (i = 0; i < static_cast<int>(len); ++i)
-    if (buffer[i] != i)
+    {
+      if (buffer[i] != i)
       {
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
+                    ACE_TEXT ("(%P|%t) Test 1, rcvd byte %B is %d, not %B\n"),
                     i,
                     buffer[i],
                     i));
         Test_Result = 1;
       }
+    }
 
   //*******************   TEST 2   ******************************
   //
@@ -272,8 +272,7 @@ spawn ()
       || peer_acceptor.get_local_addr (server_addr) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("open")));
+                  ACE_TEXT ("(%P|%t) open: %m\n")));
     }
   else
     {
@@ -286,9 +285,7 @@ spawn ()
         {
         case -1:
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) %p\n"),
-                      ACE_TEXT ("fork failed"),
-                      1));
+                      ACE_TEXT ("(%P|%t) fork failed: %m\n")));
           ACE_OS::abort ();
         case 0:
           client (std::addressof (server_addr));
@@ -300,22 +297,20 @@ spawn ()
         }
 #elif defined (ACE_HAS_THREADS)
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
+          (server,
            reinterpret_cast<void *> (&peer_acceptor),
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
-                    ACE_TEXT ("thread create failed"),
-                    1));
+                    ACE_TEXT ("server thread create failed")));
 
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
+          (client,
            reinterpret_cast<void *> (&server_addr),
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
-                    ACE_TEXT ("thread create failed"),
-                    1));
+                    ACE_TEXT ("client thread create failed")));
 
       // Wait for the threads to exit.
       ACE_Thread_Manager::instance ()->wait ();

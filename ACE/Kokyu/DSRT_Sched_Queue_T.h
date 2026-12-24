@@ -31,6 +31,8 @@ namespace Kokyu
    * the earlier insertion takes precedence. A hash map associates each
    * GUID with its tree node for lookup and removal.
    *
+   * The tree uses a null mutex. Callers must serialize current_size()
+   * and most_eligible() with modifications to the queue.
    */
   template <class DSRT_Scheduler_Traits,
             class More_Eligible_Comparator,
@@ -43,6 +45,11 @@ namespace Kokyu
     using DSRT_QoSDescriptor_t = typename DSRT_Scheduler_Traits::QoSDescriptor_t;
 
   public:
+    Sched_Ready_Queue () = default;
+    Sched_Ready_Queue (Sched_Ready_Queue const &) = delete;
+    Sched_Ready_Queue (Sched_Ready_Queue &&) = delete;
+    Sched_Ready_Queue &operator= (Sched_Ready_Queue const &) = delete;
+    Sched_Ready_Queue &operator= (Sched_Ready_Queue &&) = delete;
     /**
      * Given a guid, find an item in the priority queue.
      *

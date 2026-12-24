@@ -598,7 +598,7 @@ be_visitor_amh_pre_proc::create_exception_holder (be_interface *node)
 
   idl_global->valuefactory_seen_ = true;
 
-  long const inherit_count = 0;
+  long const inherit_count {};
   AST_Type_List const p_intf;
 
   FE_Utils::Scoped_Name_Owner excep_holder_name (

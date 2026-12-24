@@ -27,7 +27,7 @@ run_main (int, ACE_TCHAR *[])
 
   // As usual, the exit status from the test is 0 on success, 1 on
   // failure
-  int status = 0;
+  int status {};
 
   // Create a simple list ...
   using collection = std::set<int, std::greater<int>>;
@@ -41,8 +41,7 @@ run_main (int, ACE_TCHAR *[])
   c.insert(1);
 
   // ... inserting twice returns a pair ...
-  std::pair<collection::iterator,bool> r =
-    c.insert(collection::value_type(5));
+  std::pair<collection::iterator,bool> const r = c.insert(collection::value_type(5));
 
   // ... the iterator points to the element ...
   if (*r.first != 5)
@@ -52,7 +51,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   // ... and the booleans says that it is already in the set ...
-  if (r.second == true)
+  if (r.second)
     {
       status = 1;
       ACE_ERROR ((LM_ERROR, ACE_TEXT("Expected duplicate insert to fail")));
@@ -66,12 +65,10 @@ run_main (int, ACE_TCHAR *[])
     }
 
   // ... add all the numbers to validate that they are there ...
-  int sum = 0;
-  for(collection::iterator i = c.begin(), end = c.end();
-      i != end;
-      ++i)
+  int sum {};
+  for (int value : c)
     {
-      sum += *i;
+      sum += value;
     }
 
   // ... remember Euler ...

@@ -186,7 +186,7 @@ ACE_Name_Handler::send_reply (ACE_INT32 status,
   if (n != len)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n, expected len = %d, actual len = %d"),
+                         ACE_TEXT ("%p\n, expected len = %d, actual len = %b"),
                          ACE_TEXT ("send failed"),
                          len,
                          n),
@@ -291,7 +291,7 @@ ACE_Name_Handler::recv_request ()
       ACE_FALLTHROUGH;
     default:
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p got %d bytes, expected %d bytes\n"),
+                  ACE_TEXT ("%p got %b bytes, expected %B bytes\n"),
                   ACE_TEXT ("recv failed"),
                   n,
                   sizeof (ACE_UINT32)));
@@ -310,21 +310,21 @@ ACE_Name_Handler::recv_request ()
         if (length > (ssize_t) sizeof this->name_request_)
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("length %d too long\n"),
+                        ACE_TEXT ("length %b too long\n"),
                         length));
             return this->abandon ();
           }
 
         // Receive the rest of the request message.
         // @@ beware of blocking read!!!.
-        n = this->peer ().recv ((void *) ((reinterpret_cast<char *> (std::addressof (this->name_request_)))
-                                        + sizeof (ACE_UINT32)),
+        n = this->peer ().recv (reinterpret_cast<char *> (std::addressof (this->name_request_))
+                                + sizeof (ACE_UINT32),
                                 length - sizeof (ACE_UINT32));
 
         // Subtract off the size of the part we skipped over...
         if (n != (length - (ssize_t) sizeof (ACE_UINT32)))
           {
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p expected %d, got %d\n"),
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p expected %b, got %b\n"),
                        ACE_TEXT ("invalid length"), length, n));
             return this->abandon ();
           }

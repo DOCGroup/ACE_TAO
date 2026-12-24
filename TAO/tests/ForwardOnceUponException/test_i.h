@@ -37,7 +37,6 @@ private:
   /// The ORB
   CORBA::ORB_var orb_ {};
   int ncalls_ {};
-
   int const raise_exception_ {};
 };
 

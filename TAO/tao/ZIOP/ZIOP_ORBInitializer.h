@@ -60,6 +60,7 @@ private:
   /// Register policy factories.
   void register_policy_factories (PortableInterceptor::ORBInitInfo_ptr info);
 
+  /// Borrowed from the loader that registered this ORB initializer.
   TAO_ZIOP_Loader *loader_;
 };
 

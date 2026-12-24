@@ -7,14 +7,19 @@
 #include "testS.h"
 #include "ace/Get_Opt.h"
 #include <memory>
-#include "ace/OS_NS_string.h"
+
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {};
+};
 
 // The servant
 
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
+  explicit Test_i (CORBA::ORB_ptr orb);
+
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
@@ -54,32 +59,29 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-struct Options
-{
-  ACE_TCHAR const *ior_output_file {};
-};
-
-int
-parse_args (int argc, ACE_TCHAR *argv[], Options &options)
+static int
+parse_args (Options &options, int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        options.ior_output_file = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <iorfile>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -87,12 +89,12 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
+      Options options;
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv, options) != 0)
+      if (parse_args (options, argc, argv) != 0)
       {
         return 1;
       }
@@ -121,16 +123,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (Test_object.in ());
 
       // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
+      if (options.ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
 
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               options.ior_output_file),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+            }
 
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }

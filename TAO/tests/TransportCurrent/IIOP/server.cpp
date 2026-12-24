@@ -1,5 +1,4 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "ace/Task.h"
 
@@ -9,11 +8,13 @@
 #include "Server_Request_Interceptor.h"
 #include "Server_ORBInitializer.h"
 
+#include <memory>
+
 struct Server_Options
 {
   ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
   int nthreads {1};
-  int use_collocated_call {1};
+  bool use_collocated_calls {true};
 };
 
 int
@@ -26,7 +27,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
     switch (c)
       {
       case 'c':
-        options.use_collocated_call = ACE_OS::atoi (get_opts.opt_arg ());
+        options.use_collocated_calls = ACE_OS::atoi (get_opts.opt_arg ()) != 0;
         break;
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -56,7 +57,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr);
+  explicit Worker (CORBA::ORB_ptr);
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -98,7 +99,6 @@ server_main (int argc,
 {
 #if TAO_HAS_TRANSPORT_CURRENT == 1
 
-  Server_Options options {};
   try
     {
       PortableInterceptor::ORBInitializer_ptr temp_initializer {};
@@ -133,14 +133,13 @@ server_main (int argc,
 
       poa_manager->activate ();
 
+      Server_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
-      Current_Test_Impl server_impl (orb.in (),
-                                     root_poa.in (),
-                                     options.use_collocated_call);
+      Current_Test_Impl server_impl (orb.in (), root_poa.in (), options.use_collocated_calls);
 
       obj = server_impl._this ();
 
@@ -159,17 +158,19 @@ server_main (int argc,
         orb->object_to_string (server.in ());
 
       // If the ior_output_file exists, output the IOR to it.
-      if (options.ior_output_file != 0)
+      if (options.ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Server (%P|%t) Cannot write file %s "
-                               "IOR: %C - %m",
-                               options.ior_output_file,
-                               ior.in ()),
-                              -1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Server (%P|%t) Cannot write file %s "
+                                 "IOR: %C - %m",
+                                 options.ior_output_file,
+                                 ior.in ()),
+                                -1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 

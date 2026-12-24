@@ -42,7 +42,7 @@ namespace TAO
     {
     public:
       /// The object key delimiter that HTIOP uses or expects.
-      static char const object_key_delimiter_;
+      static constexpr char object_key_delimiter_ = '/';
       char object_key_delimiter () const override;
 
       /// Return the char string prefix.
@@ -66,7 +66,8 @@ namespace TAO
                TAO_ORB_Core *orb_core);
 
       /// Profile constructor, default.
-      Profile (TAO_ORB_Core *orb_core);
+      explicit Profile (TAO_ORB_Core *orb_core);
+
       /// Destructor is to be called only through @c _decr_refcnt().
       ~Profile () override;
       Profile (Profile const&) = delete;

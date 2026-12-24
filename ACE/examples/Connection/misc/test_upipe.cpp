@@ -3,8 +3,10 @@
 // how the ACE_Connector and ACE_Acceptor patterns work when used with
 // ACE_UPIPEs.
 
-#include "ace/Acceptor.h"
+#include <chrono>
 #include <memory>
+#include <thread>
+#include "ace/Acceptor.h"
 #include "ace/UPIPE_Acceptor.h"
 #include "ace/UPIPE_Connector.h"
 #include "ace/Connector.h"
@@ -48,14 +50,15 @@ public:
         }
 
       // Give server a chance to register the STREAM pipe.
-      ACE_OS::sleep (ACE_Time_Value (4));
+      std::this_thread::sleep_for (std::chrono::seconds (4));
       return 0;
     }
 
 private:
+  /// Refers to the reactor owned by main.
   ACE_Reactor *reactor_;
-  // Our instance of the reactor.
 
+  /// Refers to the thread manager owned by main.
   ACE_Thread_Manager *thr_mgr_;
 
   ACE_Thread_Strategy<Server_Service> thr_strategy_;
@@ -64,11 +67,8 @@ private:
 /// Connects a Client_Service with a Server.
 class Client : public ACE_Connector <Client_Service, ACE_UPIPE_CONNECTOR>
 {
-  // = TITLE
-  //     Defines the interface for a factory that connects
-  //     a Client_Service with a Server.
 public:
-  Client (ACE_Thread_Manager *thr_mgr)
+  explicit Client (ACE_Thread_Manager *thr_mgr)
     : thr_mgr_ (thr_mgr)
     {
       ACE_TRACE ("Client::Client");
@@ -86,6 +86,7 @@ public:
 
     ACE_UPIPE_Addr remote_addr (r_addr);
 
+    // ACE_Connector owns the handler and may destroy it through close() on failure.
     Client_Service *cs {};
 
     ACE_NEW_RETURN (cs, Client_Service (this->thr_mgr_), -1);
@@ -94,13 +95,14 @@ public:
   }
 
 private:
+  /// Refers to the thread manager owned by main.
   ACE_Thread_Manager *thr_mgr_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Service_Config svc_conf;
+  ACE_Service_Config const svc_conf;
   ACE_Thread_Manager thr_mgr;
 
   Client peer_connector (&thr_mgr);
@@ -126,7 +128,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
-                     "your platform does not support threads\n"),
+                     ACE_TEXT ("your platform does not support threads\n")),
                     1);
 }
 #endif /* ACE_HAS_THREADS */

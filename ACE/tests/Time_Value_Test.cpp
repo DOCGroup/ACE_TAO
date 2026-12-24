@@ -14,7 +14,8 @@
 #include "ace/ACE.h"
 #include "ace/Time_Value.h"
 #include "ace/Date_Time.h"
-#include "ace/Numeric_Limits.h"
+#include <cmath>
+#include <limits>
 #include <sstream>
 #include <type_traits>
 
@@ -34,13 +35,15 @@ int timeval_test_func (ACE_Time_Value const *timeout)
   if (timeval_test.tv_sec != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("timeval.tv_sec should be zero not %d\n"), timeval_test.tv_sec));
+                  ACE_TEXT ("timeval.tv_sec should be zero not %:\n"),
+                  timeval_test.tv_sec));
       ++ret;
     }
   if (timeval_test.tv_usec != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("timeval.tv_usec should be zero not %d\n"), timeval_test.tv_usec));
+                  ACE_TEXT ("timeval.tv_usec should be zero not %q\n"),
+                  static_cast<ACE_INT64> (timeval_test.tv_usec)));
       ++ret;
     }
 
@@ -59,24 +62,30 @@ int test_year_month (ACE_Time_Value const &time, long year, long month)
   if (dt.year () != year)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("time year should be %d not %d\n"), year, dt.year ()));
+                  ACE_TEXT ("time year should be %Ld not %Ld\n"),
+                  year,
+                  dt.year ()));
       ++ret;
     }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("time year is correct, it is %d\n"), dt.year ()));
+                  ACE_TEXT ("time year is correct, it is %Ld\n"),
+                  dt.year ()));
     }
   if (dt.month () != month)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("time month should be %d not %d\n"), month, dt.month ()));
+                  ACE_TEXT ("time month should be %Ld not %Ld\n"),
+                  month,
+                  dt.month ()));
       ++ret;
     }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("time month is correct, it is %d\n"), dt.month ()));
+                  ACE_TEXT ("time month is correct, it is %Ld\n"),
+                  dt.month ()));
     }
 
   return ret;
@@ -141,6 +150,15 @@ run_main (int, ACE_TCHAR *[])
   tv1 *= -2.0;
   ACE_TEST_ASSERT (tv1 == tv2);
 
+  for (suseconds_t const sign : {-1, 1})
+    {
+      tv1.set (0, sign);
+      tv1 *= 0.5;
+      ACE_TEST_ASSERT (tv1 == ACE_Time_Value (0, sign));
+      tv1 *= 0.25;
+      ACE_TEST_ASSERT (tv1 == ACE_Time_Value::zero);
+    }
+
   // test usec shift
   tv1.set (1, 999999);
   tv2.set (19, 999990);
@@ -150,6 +168,20 @@ run_main (int, ACE_TCHAR *[])
   tv2.set (static_cast<time_t> (-19), -999990);
   tv1 *= -10.0;
   ACE_TEST_ASSERT (tv1 == tv2);
+
+  tv1.set ((std::numeric_limits<time_t>::max) (), 1);
+  tv2 = tv1;
+  tv1 *= 1.0;
+  ACE_TEST_ASSERT (tv1 == tv2);
+
+  // The first value above the time_t range is an exact power of two.
+  double const past_max = std::ldexp (1.0, std::numeric_limits<time_t>::digits);
+  tv1.set (1, 0);
+  tv1 *= past_max;
+  ACE_TEST_ASSERT (tv1 == ACE_Time_Value::max_time);
+  tv1.set (0, 500000);
+  tv1 *= 2.0 * past_max;
+  ACE_TEST_ASSERT (tv1 == ACE_Time_Value::max_time);
 
   // Test correct msec() convert; also checks for compile error reported in
   // Bugzilla 3336.
@@ -199,10 +231,10 @@ run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (d3 + d1 == ACE_Time_Value::zero);
   ACE_TEST_ASSERT (d2 + d4 == ACE_Time_Value::zero);
   ACE_TEST_ASSERT (d4 + d2 == ACE_Time_Value::zero);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d1 = d3);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d3 = d1);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d2 = d4);
-  ACE_TEST_ASSERT (ACE_Time_Value::zero - d4 = d2);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d1 == d3);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d3 == d1);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d2 == d4);
+  ACE_TEST_ASSERT (ACE_Time_Value::zero - d4 == d2);
 
   ACE_Time_Value d5;
   d5.set(DBL_MAX);
@@ -210,24 +242,25 @@ run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (ACE_Time_Value::max_time.sec () != 0);
   ACE_TEST_ASSERT (ACE_Time_Value::max_time.usec () != -1);
 
-  // Test performance of normalize()
-  ACE_Time_Value v1(ACE_Numeric_Limits<time_t>::max(),
-                    ACE_Numeric_Limits<suseconds_t>::max());
-  ACE_Time_Value v2(ACE_Numeric_Limits<time_t>::min(),
-                   ACE_Numeric_Limits<suseconds_t>::min());
-  ACE_Time_Value v3(ACE_Numeric_Limits<time_t>::max(),
-                    ACE_Numeric_Limits<suseconds_t>::min());
-  ACE_Time_Value v4(ACE_Numeric_Limits<time_t>::min(),
-                    ACE_Numeric_Limits<suseconds_t>::max());
+  constexpr suseconds_t min_usec = (std::numeric_limits<suseconds_t>::min) ();
+  if constexpr (std::is_signed_v<time_t> &&
+                std::numeric_limits<time_t>::digits >= std::numeric_limits<suseconds_t>::digits)
+    {
+      ACE_Time_Value const normalized (0, min_usec);
+      ACE_TEST_ASSERT (normalized.sec () == static_cast<time_t> (min_usec / ACE_ONE_SECOND_IN_USECS));
+      ACE_TEST_ASSERT (normalized.usec () == min_usec % ACE_ONE_SECOND_IN_USECS);
+    }
 
-  v1.set(ACE_Numeric_Limits<time_t>::max(),
-         ACE_Numeric_Limits<suseconds_t>::max());
-  v2.set(ACE_Numeric_Limits<time_t>::min(),
-         ACE_Numeric_Limits<suseconds_t>::min());
-  v3.set(ACE_Numeric_Limits<time_t>::max(),
-         ACE_Numeric_Limits<suseconds_t>::min());
-  v4.set(ACE_Numeric_Limits<time_t>::min(),
-         ACE_Numeric_Limits<suseconds_t>::max());
+  // Test performance of normalize()
+  ACE_Time_Value v1((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::max) ());
+  ACE_Time_Value v2((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::min) ());
+  ACE_Time_Value v3((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::min) ());
+  ACE_Time_Value v4((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::max) ());
+
+  v1.set((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::max) ());
+  v2.set((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::min) ());
+  v3.set((std::numeric_limits<time_t>::max) (), (std::numeric_limits<suseconds_t>::min) ());
+  v4.set((std::numeric_limits<time_t>::min) (), (std::numeric_limits<suseconds_t>::max) ());
 
   v1.set(DBL_MAX);
 
@@ -238,15 +271,15 @@ run_main (int, ACE_TCHAR *[])
   if (msec_test3.sec () != 42)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("set_msec test failed: %d secs should be 42\n"),
+                  ACE_TEXT ("set_msec test failed: %: secs should be 42\n"),
                   msec_test3.sec ()));
       ++ret;
     }
   if (msec_test3.usec () != 555000)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("set_msec test failed: %d usecs should be 555000\n"),
-                  msec_test3.usec ()));
+                  ACE_TEXT ("set_msec test failed: %q usecs should be 555000\n"),
+                  static_cast<ACE_INT64> (msec_test3.usec ())));
       ++ret;
     }
 
@@ -271,7 +304,7 @@ run_main (int, ACE_TCHAR *[])
 
   if (sizeof(time_t) < 8)
     {
-      if (std::is_signed<time_t>::value)
+      if (std::is_signed_v<time_t>)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("time_t is 32bit signed, this platform will have problems after 2038\n")));

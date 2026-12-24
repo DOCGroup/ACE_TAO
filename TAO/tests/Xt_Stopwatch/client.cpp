@@ -15,8 +15,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Control control (toplevel);
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Client client (orb.in ());
 
@@ -60,17 +59,15 @@ Client::parse_args (int argc,
       case '?':
       default:
         ACE_ERROR ((LM_ERROR,
-                    "usage:  %s "
-                    "-k <ior> "
-                    "\n",
+                    ACE_TEXT ("usage:  %s "
+                              "-k <ior> "
+                              "\n"),
                     argv [0]));
       }
 
-  CORBA::Object_var object =
-    this->orb_->string_to_object (ior);
+  CORBA::Object_var const object = this->orb_->string_to_object (ior);
 
-  this->server_ =
-    Stopwatch::_narrow (object.in ());
+  this->server_ = Stopwatch::_narrow (object.in ());
 
   if (CORBA::is_nil (this->server_.in ()))
     {
@@ -80,7 +77,7 @@ Client::parse_args (int argc,
 }
 
 void
-Client::add_callback (Control &ctrl)
+Client::add_callback (Control const &ctrl)
 {
   XtPointer const client_data = static_cast<XtPointer> (this);
 
@@ -91,10 +88,7 @@ Client::add_callback (Control &ctrl)
                  &Client::start_callback,
                  client_data);
 
-  XtAddCallback (ctrl.stopwidget (),
-                 XmNactivateCallback,
-                 &Client::stop_callback,
-                 client_data);
+  XtAddCallback (ctrl.stopwidget (), XmNactivateCallback, &Client::stop_callback, client_data);
 }
 
 void

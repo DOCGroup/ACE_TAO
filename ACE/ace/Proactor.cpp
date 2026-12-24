@@ -33,7 +33,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Process-wide ACE_Proactor.
-ACE_Proactor *ACE_Proactor::proactor_ = nullptr;
+ACE_Proactor *ACE_Proactor::proactor_ {};
 
 /// Controls whether the Proactor is deleted when we shut down (we can
 /// only delete it safely if we created it!)
@@ -82,13 +82,12 @@ protected:
   ACE_Proactor &proactor_;
 
   /// Flag used to indicate when we are shutting down.
-  int shutting_down_;
+  bool shutting_down_ {false};
 };
 
 ACE_Proactor_Timer_Handler::ACE_Proactor_Timer_Handler (ACE_Proactor &proactor)
   : ACE_Task <ACE_NULL_SYNCH> (&proactor.thr_mgr_),
-    proactor_ (proactor),
-    shutting_down_ (0)
+    proactor_ (proactor)
 {
 }
 
@@ -101,7 +100,7 @@ int
 ACE_Proactor_Timer_Handler::destroy ()
 {
   // Mark for closing down.
-  this->shutting_down_ = 1;
+  this->shutting_down_ = true;
 
   // Signal timer event.
   this->timer_event_.signal ();
@@ -120,17 +119,15 @@ ACE_Proactor_Timer_Handler::signal ()
 int
 ACE_Proactor_Timer_Handler::svc ()
 {
-  ACE_Time_Value absolute_time;
-  ACE_Time_Value relative_time;
-  int result = 0;
+  int result {};
 
-  while (this->shutting_down_ == 0)
+  while (!this->shutting_down_)
     {
       // Check whether the timer queue has any items in it.
-      if (this->proactor_.timer_queue ()->is_empty () == 0)
+      if (!this->proactor_.timer_queue ()->is_empty ())
         {
           // Get the earliest absolute time.
-          absolute_time = this->proactor_.timer_queue ()->earliest_time ();
+          ACE_Time_Value const absolute_time = this->proactor_.timer_queue ()->earliest_time ();
 
           // Get current time from timer queue since we don't know
           // which <gettimeofday> was used.
@@ -138,6 +135,7 @@ ACE_Proactor_Timer_Handler::svc ()
 
           // Compare absolute time with curent time received from the
           // timer queue.
+          ACE_Time_Value relative_time;
           if (absolute_time > cur_time)
             {
               relative_time = absolute_time - cur_time;
@@ -151,8 +149,10 @@ ACE_Proactor_Timer_Handler::svc ()
           result = this->timer_event_.wait (&relative_time, 0);
         }
       else
-        // The timer queue has no entries, so wait indefinitely.
-        result = this->timer_event_.wait ();
+        {
+          // The timer queue has no entries, so wait indefinitely.
+          result = this->timer_event_.wait ();
+        }
 
       // Check for timer expiries.
       if (result == -1)
@@ -309,13 +309,7 @@ ACE_Proactor_Handle_Timeout_Upcall::proactor (ACE_Proactor &proactor)
 ACE_Proactor::ACE_Proactor (ACE_Proactor_Impl *implementation,
                             bool delete_implementation,
                             ACE_Proactor_Timer_Queue *tq)
-  : implementation_ (nullptr),
-    delete_implementation_ (delete_implementation),
-    timer_handler_ (nullptr),
-    timer_queue_ (nullptr),
-    delete_timer_queue_ (0),
-    end_event_loop_ (0),
-    event_loop_thread_count_ (0)
+  : delete_implementation_ (delete_implementation)
 {
   this->implementation (implementation);
 
@@ -455,7 +449,7 @@ int
 ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
 {
   ACE_TRACE ("ACE_Proactor::proactor_run_event_loop");
-  int result = 0;
+  int result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
@@ -468,7 +462,7 @@ ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
     }
 
     // First time you are in. Increment the thread count.
-    this->event_loop_thread_count_ ++;
+    ++this->event_loop_thread_count_;
   }
 
   // Run the event loop.
@@ -502,7 +496,7 @@ ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
 
     // Decrement the thread count.
-    this->event_loop_thread_count_ --;
+    --this->event_loop_thread_count_;
 
     if (this->event_loop_thread_count_ > 0
        && this->end_event_loop_ != 0)
@@ -521,7 +515,7 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
                                        PROACTOR_EVENT_HOOK eh)
 {
   ACE_TRACE ("ACE_Proactor::proactor_run_event_loop");
-  int result = 0;
+  int result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
@@ -535,7 +529,7 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
     }
 
     // First time you are in. Increment the thread count.
-    this->event_loop_thread_count_ ++;
+    ++this->event_loop_thread_count_;
   }
 
   // Run the event loop.
@@ -568,7 +562,7 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
 
     // Decrement the thread count.
-    this->event_loop_thread_count_ --;
+    --this->event_loop_thread_count_;
 
     if (this->event_loop_thread_count_ > 0
        && this->end_event_loop_ != 0)
@@ -597,7 +591,7 @@ ACE_Proactor::proactor_end_event_loop ()
 {
   ACE_TRACE ("ACE_Proactor::proactor_end_event_loop");
 
-  int how_many = 0;
+  int how_many {};
 
   {
     // Obtain the lock, set the end flag and post the wakeup
@@ -709,7 +703,7 @@ ACE_Proactor::schedule_timer (ACE_Handler &handler,
 {
   // absolute time.
   ACE_Time_Value const absolute_time = this->timer_queue_->gettimeofday () + time;
-  long const result = this->timer_queue_->schedule (&handler, act, absolute_time, interval);
+  const long result = this->timer_queue_->schedule (&handler, act, absolute_time, interval);
   if (result != -1)
     {
       // Signal the timer thread to make sure that new events are

@@ -18,7 +18,7 @@ int
 TAO_LF_Strategy_Complete::set_event_loop_thread (ACE_Time_Value *tv,
                                                  TAO_Leader_Follower &lf)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, lf.lock (), -1);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, lf.lock (), -1);
 
   return lf.set_event_loop_thread (tv);
 }
@@ -27,7 +27,7 @@ void
 TAO_LF_Strategy_Complete::reset_event_loop_thread (int call_reset,
                                                    TAO_Leader_Follower &lf)
 {
-  ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, lf.lock ());
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, lf.lock ());
 
   if (call_reset)
     {

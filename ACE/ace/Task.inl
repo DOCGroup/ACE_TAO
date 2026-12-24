@@ -14,7 +14,7 @@ ACE_INLINE void
 ACE_Task_Base::grp_id (int identifier)
 {
   ACE_TRACE ("ACE_Task_Base::grp_id");
-  ACE_MT (ACE_GUARD (ACE_Thread_Mutex, ace_mon, this->lock_));
+  ACE_MT (ACE_GUARD_CONST (ACE_Thread_Mutex, ace_mon, this->lock_));
 
   // Cache the group id in the task and then set it in the
   // Thread_Manager, if there is one.
@@ -39,14 +39,14 @@ ACE_Task_Base::thr_mgr (ACE_Thread_Manager *thr_mgr)
   this->thr_mgr_ = thr_mgr;
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 ACE_Task_Base::is_reader () const
 {
   ACE_TRACE ("ACE_Task_Base::is_reader");
   return (ACE_BIT_ENABLED (this->flags_, ACE_Task_Flags::ACE_READER));
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 ACE_Task_Base::is_writer () const
 {
   ACE_TRACE ("ACE_Task_Base::is_writer");
@@ -58,7 +58,7 @@ ACE_INLINE size_t
 ACE_Task_Base::thr_count () const
 {
   ACE_TRACE ("ACE_Task_Base::thr_count");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
 
   return this->thr_count_;
 }

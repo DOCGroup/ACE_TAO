@@ -10,18 +10,12 @@
 //               Test_Long_Sequence
 
 Test_Long_Sequence::Test_Long_Sequence ()
-  : opname_ (CORBA::string_dup ("test_long_sequence")),
+  : opname_ ("test_long_sequence"),
     in_ (new CORBA::LongSeq),
     inout_ (new CORBA::LongSeq),
     out_ (new CORBA::LongSeq),
     ret_ (new CORBA::LongSeq)
 {
-}
-
-Test_Long_Sequence::~Test_Long_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -43,17 +37,17 @@ Test_Long_Sequence::dii_req_invoke (CORBA::Request *req)
 
   CORBA::LongSeq const *tmp {};
   req->return_value () >>= tmp;
-  this->ret_ = CORBA::LongSeq (*tmp);
+  this->ret_ = new CORBA::LongSeq (*tmp);
 
   CORBA::NamedValue_ptr o2 =
     req->arguments ()->item (1);
   *o2->value () >>= tmp;
-  this->inout_ = CORBA::LongSeq (*tmp);
+  this->inout_ = new CORBA::LongSeq (*tmp);
 
   CORBA::NamedValue_ptr o3 =
     req->arguments ()->item (2);
   *o3->value () >>= tmp;
-  this->out_ = CORBA::LongSeq (*tmp);
+  this->out_ = new CORBA::LongSeq (*tmp);
 }
 
 int
@@ -68,7 +62,7 @@ Test_Long_Sequence::init_parameters (Param_Test_ptr)
   this->in_->length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_->length (); ++i)
     {
       this->in_[i] = i;
       this->inout_[i] = i+1;
@@ -115,7 +109,7 @@ Test_Long_Sequence::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
+      for (CORBA::ULong i {}; i < this->in_->length () && flag; ++i)
         {
           if (this->in_[i] != this->inout_[i] ||
               this->in_[i] != this->out_[i] ||

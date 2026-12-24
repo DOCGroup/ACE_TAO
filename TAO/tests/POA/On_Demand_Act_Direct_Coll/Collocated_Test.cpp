@@ -10,11 +10,11 @@ struct Options
   ACE_TCHAR const *output {ACE_TEXT("test.ior")};
   ACE_TCHAR const *input {ACE_TEXT("file://test.ior")};
   CORBA::Boolean exception_occurred {};
-  ACE_CString server_orb {};
-  ACE_CString client_orb {};
+  ACE_CString server_orb;
+  ACE_CString client_orb;
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:td:"));
@@ -49,9 +49,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
-  if (parse_args (argc,
-                  argv, options) == -1)
+  Options options;
+  if (parse_args (argc, argv, options) == -1)
   {
     return -1;
   }

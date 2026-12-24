@@ -40,7 +40,7 @@ public:
   void shutdown () override;
 
   /// Set the ORB pointer.
-  void orb (CORBA::ORB_ptr o);
+  void orb (CORBA::ORB_ptr const o);
 
 private:
   /// ORB pointer.

@@ -24,6 +24,7 @@
 #include "Logging_Acceptor.h"
 #include "CLD_export.h"
 #include <memory>
+#include <array>
 
 #if !defined (FLUSH_TIMEOUT)
 #define FLUSH_TIMEOUT 120 /* 120 seconds == 2 minutes. */
@@ -55,7 +56,7 @@ protected:
 
   //FUZZ: disable check_for_lack_ACE_OS
   // Send the buffered log records using a gather-write operation.
-  virtual int send (ACE_Message_Block *chunk[], size_t &count);
+  virtual int send (std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk, size_t &count);
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Entry point into forwarder thread of control.
@@ -119,20 +120,16 @@ protected:
 
 int CLD_Handler::handle_input (ACE_HANDLE handle)
 {
-  ACE_Message_Block *mblk = nullptr;
+  ACE_Message_Block_Unique_Ptr mblk;
   Logging_Handler logging_handler (handle);
 
   if (logging_handler.recv_log_record (mblk) != -1)
     {
-      if (msg_queue_.enqueue_tail (mblk->cont ()) != -1)
+      ACE_Message_Block * const payload = mblk->cont ();
+      if (msg_queue_.enqueue_tail (payload) != -1)
         {
           mblk->cont (nullptr);
-          mblk->release ();
           return 0; // Success return.
-        }
-      else
-        {
-          mblk->release ();
         }
     }
 
@@ -159,7 +156,7 @@ ACE_THR_FUNC_RETURN CLD_Handler::run_svc (void *arg) {
 }
 
 ACE_THR_FUNC_RETURN CLD_Handler::forward () {
-  ACE_Message_Block *chunk[ACE_IOV_MAX];
+  std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> chunk {};
   size_t message_index = 0;
   ACE_Time_Value time_of_last_send (ACE_OS::gettimeofday ());
   ACE_Time_Value timeout;
@@ -183,10 +180,13 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
           continue;
         }
     } else {
+      ACE_Message_Block_Unique_Ptr mblk_owner {mblk};
       if (mblk->size () == 0
           && mblk->msg_type () == ACE_Message_Block::MB_STOP)
-        { mblk->release (); break; }
-      chunk[message_index] = mblk;
+      {
+        break;
+      }
+      chunk[message_index].reset (mblk_owner.release ());
       ++message_index;
     }
     if (message_index >= ACE_IOV_MAX ||
@@ -210,27 +210,30 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-
-int CLD_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
+int CLD_Handler::send (
+  std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk,
+  size_t &count) {
   iovec iov[ACE_IOV_MAX];
-  size_t iov_size;
+  size_t iov_size = 0;
   int result = 0;
 
-  for (iov_size = 0; iov_size < count; ++iov_size) {
+  for (; iov_size < count; ++iov_size) {
     iov[iov_size].iov_base = chunk[iov_size]->rd_ptr ();
-    iov[iov_size].iov_len =
-      ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
+    iov[iov_size].iov_len = ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
   }
   while (peer ().sendv_n (iov, ACE_Utils::truncate_cast<int> (iov_size)) == -1)
+  {
     if (connector_->reconnect () == -1) {
       result = -1;
       break;
     }
-
-  while (iov_size > 0) {
-    chunk[--iov_size]->release (); chunk[iov_size] = 0;
   }
-  count = iov_size;
+
+  for (size_t i = 0; i < count; ++i)
+  {
+    chunk[i].reset ();
+  }
+  count = 0;
   return result;
 }
 
@@ -239,7 +242,12 @@ int CLD_Handler::close () {
   ACE_NEW_RETURN
     (shutdown_message,
      ACE_Message_Block (0, ACE_Message_Block::MB_STOP), -1);
-  msg_queue_.enqueue_tail (shutdown_message);
+  ACE_Message_Block_Unique_Ptr shutdown_owner {shutdown_message};
+  if (msg_queue_.enqueue_tail (shutdown_message) == -1)
+  {
+    return -1;
+  }
+  shutdown_owner.release ();
   return thr_mgr_.wait ();
 }
 
@@ -294,10 +302,18 @@ int CLD_Connector::connect
     {
       return -1;
     }
-  else if (handler->open (this) == -1)
-  { handler->handle_close (); return -1; }
+
+  // The handler's worker thread can call reconnect() as soon as open()
+  // starts it, so publish the connection state before starting that thread.
   handler_ = handler;
   remote_addr_ = remote_addr;
+  if (handler->open (this) == -1)
+    {
+      handler_ = nullptr;
+      handler->handle_close ();
+      return -1;
+    }
+
   return 0;
 }
 
@@ -331,7 +347,7 @@ int CLD_Connector::reconnect () {
 
 class Client_Logging_Daemon : public ACE_Service_Object {
 public:
-  ~Client_Logging_Daemon () override = default;    // Turn off g++ warnings.
+  ~Client_Logging_Daemon () override = default;
 
   // Service Configurator hook methods.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -369,6 +385,7 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
                        ACE_Get_Opt::ARG_REQUIRED);
 
   for (int c; (c = get_opt ()) != -1;)
+  {
     switch (c) {
     case 'p': // Client logging daemon acceptor port number.
       cld_port = static_cast<u_short> (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -381,6 +398,7 @@ int Client_Logging_Daemon::init (int argc, ACE_TCHAR *argv[]) {
         (sld_host, get_opt.opt_arg (), MAXHOSTNAMELEN);
       break;
     }
+  }
 
   ACE_INET_Addr cld_addr (cld_port);
   ACE_INET_Addr sld_addr (sld_port, sld_host);

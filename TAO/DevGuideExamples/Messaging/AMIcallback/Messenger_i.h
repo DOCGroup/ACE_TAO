@@ -17,9 +17,8 @@
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
-  Messenger_i (unsigned int seconds_to_wait = 0,
-               CORBA::Boolean throw_exception = false);
-  ~Messenger_i () override;
+  explicit Messenger_i (unsigned int seconds_to_wait = 0, CORBA::Boolean throw_exception = false);
+  ~Messenger_i () override = default;
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;
   Messenger_i &operator= (Messenger_i const &) = delete;

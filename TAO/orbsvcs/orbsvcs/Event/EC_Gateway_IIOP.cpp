@@ -14,16 +14,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_Gateway_IIOP::TAO_EC_Gateway_IIOP ()
   :  busy_count_ (0),
-     update_posted_ (0),
-     cleanup_posted_ (0),
-     supplier_ec_suspended_ (0),
      supplier_info_ (0),
      consumer_info_ (0),
      consumer_ (this),
      consumer_is_active_ (false),
      supplier_ (this),
      supplier_is_active_ (false),
-     ec_control_ (nullptr),
      factory_ (nullptr),
      use_ttl_ (1),
      use_consumer_proxy_map_ (1)
@@ -49,11 +45,7 @@ TAO_EC_Gateway_IIOP::TAO_EC_Gateway_IIOP ()
     }
 }
 
-TAO_EC_Gateway_IIOP::~TAO_EC_Gateway_IIOP ()
-{
-   delete ec_control_;
-   ec_control_ = nullptr;
-}
+TAO_EC_Gateway_IIOP::~TAO_EC_Gateway_IIOP () = default;
 
 int
 TAO_EC_Gateway_IIOP::init (RtecEventChannelAdmin::EventChannel_ptr supplier_ec,
@@ -77,7 +69,7 @@ TAO_EC_Gateway_IIOP::init_i (RtecEventChannelAdmin::EventChannel_ptr supplier_ec
 
       if (ec_control_ == nullptr)
         {
-          ec_control_ = factory_->create_consumerec_control(this);
+          this->ec_control_.reset (this->factory_->create_consumerec_control (this));
           ec_control_->activate();
         }
 
@@ -108,7 +100,7 @@ TAO_EC_Gateway_IIOP::cleanup_consumer_proxies ()
   // In case we are still pushing, don't cleanup the proxies
   if (this->busy_count_ != 0)
     {
-      this->cleanup_posted_ = 1;
+      this->cleanup_posted_ = true;
       return;
     }
 
@@ -180,7 +172,7 @@ TAO_EC_Gateway_IIOP::reconnect_consumer_ec()
 
   if (this->busy_count_ != 0)
     {
-      this->update_posted_ = 1;
+      this->update_posted_ = true;
       return;
     }
 
@@ -201,7 +193,7 @@ TAO_EC_Gateway_IIOP::update_consumer (RtecEventChannelAdmin::ConsumerQOS const &
 
   if (this->busy_count_ != 0)
     {
-      this->update_posted_ = 1;
+      this->update_posted_ = true;
       return;
     }
 
@@ -504,7 +496,7 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
 
       if (this->use_ttl_ == 1)
       {
-        out[0].header.ttl--;
+        --out[0].header.ttl;
       }
 
       // ORBSVCS_DEBUG ((LM_DEBUG, "ECG: event sent to proxy\n"));
@@ -516,15 +508,15 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
 
     --this->busy_count_;
 
-    if (this->busy_count_ == 0 && this->cleanup_posted_ != 0)
+    if (this->busy_count_ == 0 && this->cleanup_posted_)
       {
-        this->cleanup_posted_ = 0;
+        this->cleanup_posted_ = false;
         this->cleanup_consumer_proxies_i ();
       }
 
-    if (this->busy_count_ == 0 && this->update_posted_ != 0)
+    if (this->busy_count_ == 0 && this->update_posted_)
       {
-        this->update_posted_ = 0;
+        this->update_posted_ = false;
         this->update_consumer_i (this->c_qos_);
       }
   }
@@ -639,7 +631,7 @@ TAO_EC_Gateway_IIOP::consumer_ec_non_existent (
         CORBA::INTERNAL ());
 
     disconnected = false;
-    if (this->is_consumer_ec_connected_i () == 0)
+    if (!this->is_consumer_ec_connected_i ())
       {
         disconnected = true;
         return false;
@@ -658,22 +650,22 @@ TAO_EC_Gateway_IIOP::consumer_ec_non_existent (
 void
 TAO_EC_Gateway_IIOP::suspend_supplier_ec ()
 {
-  if (!CORBA::is_nil (this->supplier_proxy_.in ()) && supplier_ec_suspended_ == 0)
+  if (!CORBA::is_nil (this->supplier_proxy_.in ()) && !this->supplier_ec_suspended_)
     {
       this->supplier_proxy_->suspend_connection ();
 
-      supplier_ec_suspended_ = 1;
+      this->supplier_ec_suspended_ = true;
     }
 }
 
 void
 TAO_EC_Gateway_IIOP::resume_supplier_ec ()
 {
-  if (!CORBA::is_nil (this->supplier_proxy_.in ()) && supplier_ec_suspended_ == 1)
+  if (!CORBA::is_nil (this->supplier_proxy_.in ()) && this->supplier_ec_suspended_)
     {
       this->supplier_proxy_->resume_connection ();
 
-      supplier_ec_suspended_ = 0;
+      this->supplier_ec_suspended_ = false;
     }
 }
 

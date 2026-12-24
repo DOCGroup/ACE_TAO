@@ -12,7 +12,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/Thread.h"
 #include "ace/Thread_Manager.h"
 #include "ace/SPIPE_Addr.h"
@@ -20,6 +19,7 @@
 #include "ace/SPIPE_Acceptor.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 #if defined (ACE_HAS_STREAM_PIPES) || defined (ACE_HAS_WIN32_NAMED_PIPES)
 # define TEST_HAS_STREAM_PIPES
@@ -46,7 +46,7 @@ client (void *)
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n%a"), rendezvous, 1));
     }
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     if (cli_stream.send (c, 1) == -1)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send")));
@@ -82,7 +82,7 @@ client (void *)
     }
 
   // Write out the alphabet one byte at a time
-  for (char const *d = ACE_ALPHABET; *d != '\0'; d++)
+  for (char const *d = ACE_ALPHABET; *d != '\0'; ++d)
     if (cli_stream.send (d, 1) == -1)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send")));
@@ -211,13 +211,13 @@ run_main (int, ACE_TCHAR *[])
       server (nullptr);
     }
 #elif defined (ACE_HAS_THREADS)
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (client),
-                                              (void *) 0,
+  if (ACE_Thread_Manager::instance ()->spawn (client,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n%a"), ACE_TEXT ("thread create failed")));
 
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (server),
-                                              (void *) 0,
+  if (ACE_Thread_Manager::instance ()->spawn (server,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n%a"), ACE_TEXT ("thread create failed")));
 

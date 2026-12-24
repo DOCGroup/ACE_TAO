@@ -22,6 +22,9 @@
 #include "ace/Basic_Types.h"
 #include "ace/Global_Macros.h"
 
+#include <array>
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -60,6 +63,19 @@ public:
    */
   static ACE_Byte *decode (ACE_Byte const *input, size_t *output_len);
 
+  /// Release a buffer returned by encode() or decode().
+  static void free (ACE_Byte *buffer);
+
+  struct Deleter
+  {
+    void operator() (ACE_Byte *buffer) const
+    {
+      ACE_Base64::free (buffer);
+    }
+  };
+
+  using Buffer = std::unique_ptr<ACE_Byte[], Deleter>;
+
   /**
    * Return the length of the encoded input data
    *
@@ -76,19 +92,12 @@ protected:
   ACE_Base64 () = default;
 
 private:
-  /// Initialize the tables for encoding/decoding.
-  static void init ();
-
-private:
   /// Alphabet used for decoding i.e decoder_[alphabet_[i = 0..63]] = i
-  static ACE_Byte decoder_[];
+  static std::array<ACE_Byte, 256> const decoder_;
 
   /// Alphabet used to check valid range of encoded input i.e
   /// member_[alphabet_[0..63]] = 1
-  static ACE_Byte member_[];
-
-  /// Boolean to denote whether initialization is complete
-  static bool init_;
+  static std::array<ACE_Byte, 256> const member_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

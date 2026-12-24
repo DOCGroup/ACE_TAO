@@ -8,13 +8,13 @@
 #include "orbsvcs/Event/EC_Event_Channel_Base.h"
 #include "ace/OS_NS_stdio.h"
 
+#include <cstdio>
+
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/Event/EC_Sched_Filter_Builder.inl"
 #endif /* __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_EC_Sched_Filter_Builder::~TAO_EC_Sched_Filter_Builder () = default;
 
 TAO_EC_Filter*
 TAO_EC_Sched_Filter_Builder::build (
@@ -57,7 +57,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
       RtecScheduler::handle_t rt_info =
         scheduler->create (name.c_str ());
 
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
       CORBA::ULong const n = this->count_children (qos, pos);
 
       TAO_EC_Filter** children {};
@@ -96,7 +96,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
       RtecScheduler::handle_t rt_info =
         scheduler->create (name.c_str ());
 
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
       CORBA::ULong const n = this->count_children (qos, pos);
 
       TAO_EC_Filter** children {};
@@ -134,8 +134,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
       // @@ We need a unique name for each timeout, assigned by the
       //    application?
       char buf[64];
-      ACE_OS::sprintf (buf, "TIMEOUT:%u",
-                       static_cast<u_int> ((e.header.creation_time / 10000)));
+      std::sprintf (buf, "TIMEOUT:%u", static_cast<u_int> ((e.header.creation_time / 10000)));
       ACE_CString name = buf;
 
       TAO_EC_QOS_Info qos_info;
@@ -209,7 +208,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
 
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
       CORBA::ULong const n = this->count_children (qos, pos);
 
       for (CORBA::ULong i {}; i != n; ++i)
@@ -235,7 +234,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
 
   else if (e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
     {
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
       CORBA::ULong const n = this->count_children (qos, pos);
 
       for (CORBA::ULong i {}; i != n; ++i)
@@ -267,8 +266,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
       ++pos;
 
       char buf[64];
-      ACE_OS::sprintf (buf, "TIMEOUT:%u",
-                       static_cast<u_int> ((e.header.creation_time / 10000)));
+      std::sprintf (buf, "TIMEOUT:%u", static_cast<u_int> ((e.header.creation_time / 10000)));
       name = buf;
 
       return;

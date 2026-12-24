@@ -4,7 +4,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *test_ior {ACE_TEXT ("corbaloc:iiop:localhost:15989/SIMPLE_TEST_KEY")};
+  ACE_TString test_ior {ACE_TEXT ("corbaloc:iiop:localhost:15989/SIMPLE_TEST_KEY")};
 };
 
 int
@@ -36,9 +36,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "MY_TEST_ORB");
 
       if (parse_args (argc, argv, options) != 0)
@@ -52,12 +52,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "OK, now try to resolve a remote "
                       "IORTable::Locator entry...\n"));
 
-          CORBA::Object_var clientObj = orb->string_to_object (options.test_ior);
+          CORBA::Object_var const client_object = orb->string_to_object (options.test_ior.c_str ());
 
-          simple::SimpleTest_T_var simpleTestClient =
-            simple::SimpleTest_T::_narrow (clientObj.in ());
+          simple::SimpleTest_T_var const simple_test_client = simple::SimpleTest_T::_narrow (client_object.in ());
 
-          if (CORBA::is_nil (simpleTestClient.in ()))
+          if (CORBA::is_nil (simple_test_client.in ()))
             {
               ACE_ERROR ((LM_ERROR,
                           "Simpe client is nil!\n"));
@@ -67,15 +66,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG,
                       "We narrowed the object, now let's invoke it!\n"));
 
-          simpleTestClient->shutdown ();
+          simple_test_client->shutdown ();
         }
-      catch(CORBA::OBJ_ADAPTER const &objAdapter)
+      catch (CORBA::OBJ_ADAPTER const &obj_adapter)
         {
-          objAdapter._tao_print_exception ("CAUGHT OBJ_ADAPTER!!!");
+          obj_adapter._tao_print_exception ("CAUGHT OBJ_ADAPTER!!!");
         }
-      catch(CORBA::OBJECT_NOT_EXIST const &objNE)
+      catch (CORBA::OBJECT_NOT_EXIST const &obj_not_exist)
         {
-          objNE._tao_print_exception ("CAUGHT OBJECT NOT EXIST!!!");
+          obj_not_exist._tao_print_exception ("CAUGHT OBJECT NOT EXIST!!!");
         }
 
       ACE_DEBUG ((LM_DEBUG,

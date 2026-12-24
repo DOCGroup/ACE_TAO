@@ -5,11 +5,11 @@
  */
 
 #include "ace/Get_Opt.h"
-#include <cstring>
 #include "ace/SString.h"
 #include "testS.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/PortableServer/PortableServer.h"
+#include <cstring>
 #include <memory>
 
 class test_i :
@@ -106,21 +106,16 @@ test_i::create_POA ()
       policies[i]->destroy ();
     }
 
-  test_i *servant =
-    new test_i (this->orb_.in (),
-                this->child_poa_.in ());
-
-  PortableServer::ServantBase_var safe_servant (servant);
+  PortableServer::ServantBase_var safe_servant (new test_i (this->orb_.in (), this->child_poa_.in ()));
 
   if (this->oid_.ptr () == nullptr)
     {
-      this->oid_ =
-        this->child_poa_->activate_object (servant);
+      this->oid_ = this->child_poa_->activate_object (safe_servant.in ());
     }
   else
     {
       this->child_poa_->activate_object_with_id (this->oid_.in (),
-                                                 servant);
+                                                 safe_servant.in ());
     }
 
   CORBA::Object_var const object = this->child_poa_->id_to_reference (this->oid_.in ());
@@ -136,10 +131,8 @@ test_i::destroy_POA ()
   this->child_poa_->destroy (true, false);
 }
 
-const ACE_TCHAR *ior_file = ACE_TEXT ("ior");
-
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, ACE_TCHAR const *&ior_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
   int c {};
@@ -165,25 +158,25 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_ior_to_file (char const *ior)
+write_ior_to_file (ACE_TCHAR const *ior_file, char const *ior)
 {
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (ior_file, "w"), ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
+                         ior_file),
+                        -1);
+    }
 
-    if (!output_file)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n", ior_file), -1);
-      }
-
-    u_int result = 0;
-
-    result = ACE_OS::fprintf (output_file.get (),
-                              "%s",
-                              ior);
-    if (result != std::strlen (ior))
-      ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", ior, ior_file), -1);
-  }
+  int const result = ACE_OS::fprintf (output_file.get (), "%s", ior);
+  if (result < 0 || static_cast<size_t> (result) != std::strlen (ior))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_OS::fprintf failed while writing %C to %s\n",
+                         ior,
+                         ior_file),
+                        -1);
+    }
 
   return 0;
 }
@@ -195,7 +188,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int const result = parse_args (argc, argv);
+      ACE_TCHAR const *ior_file = ACE_TEXT ("ior");
+      int const result = parse_args (argc, argv, ior_file);
       if (result != 0)
       {
         return result;
@@ -218,7 +212,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (test.in ());
 
-      int const write_result = write_ior_to_file (ior.in ());
+      int const write_result = write_ior_to_file (ior_file, ior.in ());
       if (write_result != 0)
       {
         return write_result;

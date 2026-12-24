@@ -227,7 +227,7 @@ template <class KEY, class FACTORY, class HASH_FUNC, class EQ_FUNC> int
 JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
 ::PUT_i (KEY const &key, void const *data, size_t size, JAWS_Cache_Object *&obj)
 {
-  int result = 0;
+  int result {};
 
   if (data == 0)
     {
@@ -352,7 +352,7 @@ template <class KEY, class FACTORY, class HASH_FUNC, class EQ_FUNC> int
 JAWS_Cache_Manager<KEY,FACTORY,HASH_FUNC,EQ_FUNC>
 ::DROP_i (JAWS_Cache_Object *&obj)
 {
-  int result = 0;
+  int result {};
 
   if (obj->count () == 0)
     {

@@ -21,8 +21,10 @@ TAO_Notify_FilterAdmin::match (TAO_Notify_Event const* event)
     {
       ret_val = event->do_match (entry->int_id_.in ());
 
-      if (ret_val == 1)
-        return 1;
+      if (ret_val)
+        {
+          return true;
+        }
     }
 
   return false;

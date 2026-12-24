@@ -10,14 +10,8 @@
 #include <memory>
 #include "tao/Codeset/Codeset.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
-int niterations = 5;
-int shutdown_flag = 1;
-int debug = 0;
-int result = 0;
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior, bool &debug)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:"));
   int c {};
@@ -26,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = 1;
+        debug = true;
         break;
       case 'k':
         ior = get_opts.opt_arg ();
@@ -55,9 +49,14 @@ public:
   Handler (Handler &&) = delete;
   Handler &operator= (Handler &&) = delete;
 
+  int result () const
+  {
+    return this->result_;
+  }
+
   void foo () override
     {
-    };
+    }
 
   void foo_excep (::Messaging::ExceptionHolder * excep_holder) override
     {
@@ -87,9 +86,9 @@ public:
           if (ACE_OS::strcmp (wstring, ex.whatDidTheRightThing.in ()) != 0)
             {
               ex._tao_print_exception ("ERROR");
-                 ACE_ERROR ((LM_ERROR,
-                           "... caught the exception but got wrong wstring -> ERROR\n"));
-              result = 1;
+              ACE_ERROR ((LM_ERROR,
+                          "... caught the exception but got wrong wstring -> ERROR\n"));
+              this->result_ = 1;
             }
         }
       catch (CORBA::Exception const &ex)
@@ -97,14 +96,18 @@ public:
           ex._tao_print_exception ("ERROR");
           ACE_ERROR ((LM_ERROR,
                       "... caught the wrong exception -> ERROR\n"));
-          result = 1;
+          this->result_ = 1;
         }
     }
+
+private:
+  int result_ {};
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -118,7 +121,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager_var->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      bool debug {};
+      if (parse_args (argc, argv, ior, debug) != 0)
       {
         return 1;
       }
@@ -159,15 +163,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ami_test_var->foo (1);
 
-      if (shutdown_flag)
-        {
-          ami_test_var->shutdown ();
-        }
+      ami_test_var->shutdown ();
 
       poa_var->destroy (true,  // ethernalize objects
                         false); // wait for completion
 
       orb->destroy ();
+      return handler.result ();
     }
   catch (CORBA::Exception const &ex)
     {
@@ -175,5 +177,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  return result;
+  return 0;
 }

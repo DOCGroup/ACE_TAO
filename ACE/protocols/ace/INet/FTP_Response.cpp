@@ -25,11 +25,11 @@ namespace ACE
 
     Response::~Response() = default;
 
-    void Response::write(ostream& str) const
+    void Response::write(std::ostream& str) const
       {
-        ACE_Array<ACE_CString>::size_type n = 0;
+        ACE_Array<ACE_CString>::size_type n {};
         str << this->status_;
-        if (this->response_.size () > 0)
+        if (!this->response_.empty ())
           {
             n = this->response_.size () - 1;
             str << (n > 0 ? '-' : ' ') << this->response_[0].c_str ();
@@ -48,7 +48,7 @@ namespace ACE
           }
       }
 
-    bool Response::read(istream& str)
+    bool Response::read(std::istream& str)
       {
         int ch;
         str >> this->status_;
@@ -82,7 +82,7 @@ namespace ACE
           {
             while (ch != eof_)
               {
-                int nxt_stat = 0;
+                int nxt_stat {};
 
                 n = this->response_.size ();
                 this->response_.size (n+1);

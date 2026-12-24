@@ -8,7 +8,7 @@
 
 #define JAWS_DEFAULT_ALLOCATOR_CHUNKS 10
 #define JAWS_CACHED_ALLOCATOR(T) \
-        JAWS_Cached_Allocator< T, ACE_SYNCH_NULL_MUTEX >
+        JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX>
 
 /// Caches dynamically allocated objects of fixed size in a pool of
 /// @c n_chunks chunks, each sized for @c T.
@@ -16,7 +16,7 @@ template <class T, class ACE_LOCK>
 class JAWS_Cached_Allocator : public ACE_New_Allocator
 {
 public:
-  JAWS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
+  explicit JAWS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
   ~JAWS_Cached_Allocator () override;
   JAWS_Cached_Allocator (JAWS_Cached_Allocator const &) = delete;
   JAWS_Cached_Allocator (JAWS_Cached_Allocator &&) = delete;
@@ -28,7 +28,6 @@ public:
 
   /// Returns a chunk of memory to the free store.
   void free (void *) override;
-  // return a chunk of memory back to free store.
 
 protected:
   char * get_next_pool (char *pool);
@@ -56,8 +55,8 @@ template <class T>
 class JAWS_TSS_Cached_Allocator : public ACE_New_Allocator
 {
 public:
-  JAWS_TSS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
-  ~JAWS_TSS_Cached_Allocator () override;
+  explicit JAWS_TSS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
+  ~JAWS_TSS_Cached_Allocator () override = default;
   JAWS_TSS_Cached_Allocator (JAWS_TSS_Cached_Allocator const &) = delete;
   JAWS_TSS_Cached_Allocator (JAWS_TSS_Cached_Allocator &&) = delete;
   JAWS_TSS_Cached_Allocator &operator= (JAWS_TSS_Cached_Allocator const &) = delete;
@@ -68,7 +67,6 @@ public:
 
   /// Returns a chunk of memory to the free store.
   void free (void *) override;
-  // return a chunk of memory back to free store.
 
 protected:
   JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> * ts_allocator ();

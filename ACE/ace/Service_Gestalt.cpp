@@ -73,7 +73,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
   // Lookup without ignoring suspended services. Making sure
   // not to ignore any inactive services, since those may be forward
   // declarations
-  size_t slot = 0;
+  size_t slot {};
   int const ret = this->repo_.find_i (this->name_, slot, &tmp, false);
 
   // We inserted it (as inactive), so we expect to find it, right?
@@ -96,8 +96,8 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%d], ")
-                    ACE_TEXT ("name=%s - updating dependents [%d - %d)\n"),
+                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%B], ")
+                    ACE_TEXT ("name=%s - updating dependents [%d - %B)\n"),
                     &this->repo_,
                     slot,
                     this->name_,
@@ -114,7 +114,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
       if (ACE::debug ())
       {
         ACELIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%d], ")
+                    ACE_TEXT ("ACE (%P|%t) STDG::<dtor>, repo=%@ [%B], ")
                     ACE_TEXT ("name=%s - loaded (type=%@, impl=%@, object=%@, active=%d)\n"),
                     &this->repo_,
                     slot,
@@ -130,8 +130,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
 
 ACE_Service_Gestalt::Processed_Static_Svc::
 Processed_Static_Svc (ACE_Static_Svc_Descriptor const *assd)
-  :name_(nullptr),
-   assd_(assd)
+  : assd_ (assd)
 {
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_NORETURN (name_, static_cast<ACE_TCHAR*>(ACE_Allocator::instance()->malloc (sizeof(ACE_TCHAR) * (ACE_OS::strlen(assd->name_)+1))));
@@ -157,8 +156,9 @@ ACE_Service_Gestalt::intrusive_add_ref (ACE_Service_Gestalt* g)
 {
   if (g != nullptr)
     {
-      ++g->refcnt_;
-      ACE_ASSERT (g->refcnt_ > 0);
+      long const refcnt = g->refcnt_.fetch_add (1) + 1;
+      ACE_ASSERT (refcnt > 0);
+      ACE_UNUSED_ARG (refcnt);
     }
 }
 
@@ -167,7 +167,7 @@ ACE_Service_Gestalt::intrusive_remove_ref (ACE_Service_Gestalt* g)
 {
   if (g != nullptr)
     {
-      long const tmp = --g->refcnt_;
+      long const tmp = g->refcnt_.fetch_sub (1) - 1;
       if (tmp <= 0)
         {
           delete g;
@@ -225,15 +225,8 @@ ACE_Service_Gestalt::ACE_Service_Gestalt (size_t size,
                                           bool no_static_svcs)
   : svc_repo_is_owned_ (svc_repo_is_owned)
   , svc_repo_size_ (size)
-  , is_opened_ (0)
   , logger_key_ (ACE_DEFAULT_LOGGER_KEY)
   , no_static_svcs_ (no_static_svcs)
-  , svc_queue_ (nullptr)
-  , svc_conf_file_queue_ (nullptr)
-  , repo_ (nullptr)
-  , static_svcs_ (nullptr)
-  , processed_static_svcs_ (nullptr)
-  , refcnt_ (0)
 {
   (void)this->init_i ();
 
@@ -298,7 +291,7 @@ ACE_Service_Gestalt::load_static_svcs ()
     {
       ACE_Static_Svc_Descriptor *ssd = *ssdp;
 
-      if (this->process_directive (*ssd, 1) == -1)
+      if (this->process_directive (*ssd, true) == -1)
         {
           return -1;
         }
@@ -462,14 +455,14 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
 #endif
 
   ACE_Service_Type const *srp {};
-  for (int i = 0; this->find (svc_name, &srp) == -1 && i < 2; ++i)
+  for (int i {}; this->find (svc_name, &srp) == -1 && i < 2; ++i)
     //  if (this->repo_->find (svc_name, &srp) == -1)
     {
       ACE_Static_Svc_Descriptor const *assd =
         ACE_Service_Config::global()->find_processed_static_svc(svc_name);
       if (assd != nullptr)
         {
-          this->process_directive_i(*assd, 0);
+          this->process_directive_i (*assd, false);
         }
       else
         {
@@ -582,7 +575,7 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
   // any static initializers
   std::unique_ptr<ACE_Service_Type> tmp (stf->make_service_type (this));
 
-  if (tmp.get () != nullptr &&
+  if (tmp &&
       this->initialize_i (tmp.get (), parameters) == 0)
     {
       // All good. Tthe ACE_Service_Type instance is now owned by the
@@ -758,7 +751,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
 
   if (!force_replace)
     {
-      if (this->repo_->find (ssd.name_, nullptr, 0) >= 0)
+      if (this->repo_->find (ssd.name_, nullptr, false) >= 0)
         {
           // The service is already there, just return
           return 0;
@@ -785,7 +778,7 @@ ACE_Service_Gestalt::process_directive_i (ACE_Static_Svc_Descriptor const &ssd,
   // constructor in ACE_Service_Type. Note that, in cases where we are
   // called from a static initializer which is part of a DLL, there is
   // not enough information about the actuall DLL in this context.
-  ACE_DLL tmp_dll;
+  ACE_DLL const tmp_dll;
 
   ACE_NEW_RETURN (service_type,
                   ACE_Service_Type (ssd.name_,
@@ -897,7 +890,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
   // being processed. Anytime we have to open a new file, we then can check
   // to see if it is not already being processed by searching for a dummy
   // service with a matching name.
-  if (this->repo_->find (file, nullptr, 0) >=0)
+  if (this->repo_->find (file, nullptr, false) >= 0)
     {
       ACELIB_DEBUG ((LM_WARNING,
                   ACE_TEXT ("ACE (%P|%t) Configuration file %s is currently")
@@ -914,50 +907,50 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
    * @TODO: Test with ACE_USES_CLASSIC_SVC_CONF turned off!
    */
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
-  int result = 0;
+  int result {};
 
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const configuration_file (
-      ACE_OS::fopen (file, ACE_TEXT ("r")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (ACE_OS::fopen (file, ACE_TEXT ("r")), &ACE_OS::fclose);
 
-    if (!configuration_file)
+  if (fp == nullptr)
+    {
+      // Invalid svc.conf file.  We'll report it here and break out of
+      // the method.
+      if (ACE::debug ())
       {
-        // Invalid svc.conf file.  We'll report it here and break out of
-        // the method.
-        if (ACE::debug ())
-        {
-          ACELIB_DEBUG ((LM_ERROR, ACE_TEXT ("ACE (%P|%t): %p\n"), file));
-        }
-
-        // Use stat to find out if the file exists.  I didn't use access()
-        // because stat is better supported on most non-unix platforms.
-        ACE_stat exists;
-        if (ACE_OS::stat (file, &exists) == 0)
-          // If it exists, but we couldn't open it for reading then we
-          // must not have permission to read it.
-          errno = EPERM;
-        else
-        {
-          errno = ENOENT;
-        }
-        result = -1;
+        ACELIB_DEBUG ((LM_ERROR,
+                    ACE_TEXT ("ACE (%P|%t): %p\n"),
+                    file));
       }
-    else
+
+      // Use stat to find out if the file exists.  I didn't use access()
+      // because stat is better supported on most non-unix platforms.
+      ACE_stat exists;
+      if (ACE_OS::stat (file, &exists) == 0)
       {
-        ACE_Svc_Conf_Param f (this, configuration_file.get ());
-
-        // Keep track of the number of errors.
-        result = this->process_directives_i (&f);
-
+        // If it exists, but we couldn't open it for reading then we
+        // must not have permission to read it.
+        errno = EPERM;
       }
-  }
+      else
+      {
+        errno = ENOENT;
+      }
+      result = -1;
+    }
+  else
+    {
+      ACE_Svc_Conf_Param f (this, fp.get ());
+
+      // Keep track of the number of errors.
+      result = this->process_directives_i (&f);
+    }
   return result;
 #else
   ACE_DLL dll;
 
   std::unique_ptr<ACE_XML_Svc_Conf> xml_svc_conf (this->get_xml_svc_conf (dll));
 
-  if (xml_svc_conf.get () == 0)
+  if (!xml_svc_conf)
     {
       return -1;
     }
@@ -992,7 +985,7 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
 
   std::unique_ptr<ACE_XML_Svc_Conf> xml_svc_conf (this->get_xml_svc_conf (dll));
 
-  if (xml_svc_conf.get () == 0)
+  if (!xml_svc_conf)
     {
       return -1;
     }
@@ -1003,7 +996,7 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
   // other static services registered. Thus this instance will own both the
   // DLL and those static services, which implies that their finalization
   // will be performed in the correct order, i.e. prior to finalizing the DLL
-  ACE_Service_Config_Guard guard (this);
+  ACE_Service_Config_Guard const guard (this);
 
   return xml_svc_conf->parse_string (directive);
 #endif /* ACE_USES_CLASSIC_SVC_CONF == 1 */
@@ -1042,7 +1035,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
                              bool ignore_debug_flag)
 {
   ACE_TRACE ("ACE_Service_Gestalt::open_i");
-  int result = 0;
+  int result {};
   ACE_Log_Msg *log_msg = ACE_LOG_MSG;
 
   this->no_static_svcs_ = ignore_static_svcs;
@@ -1113,8 +1106,10 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
           ACE_Log_Msg::enable_debug_messages ();
         }
       else
-        // The user has requested no debugging info.
-        ACE_Log_Msg::disable_debug_messages ();
+        {
+          // The user has requested no debugging info.
+          ACE_Log_Msg::disable_debug_messages ();
+        }
     }
 
   if (!ignore_default_svc_conf_file)
@@ -1137,15 +1132,12 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
 
           if (add_default)
             {
-              FILE * const fp = ACE_OS::fopen (ACE_DEFAULT_SVC_CONF, ACE_TEXT ("r"));
-              if (fp != nullptr)
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const fp (
+                ACE_OS::fopen (ACE_DEFAULT_SVC_CONF, ACE_TEXT ("r")), &ACE_OS::fclose);
+              if (fp == nullptr)
                 {
-                  ACE_OS::fclose(fp);
+                  add_default = false;
                 }
-              else
-              {
-                add_default = false;
-              }
             }
         }
 
@@ -1165,7 +1157,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
     }
 
   // See if we need to load the static services.
-  if (this->no_static_svcs_ == 0
+  if (!this->no_static_svcs_
       && this->load_static_svcs () == -1)
     {
       result = -1;
@@ -1212,7 +1204,7 @@ ACE_Service_Gestalt::is_opened ()
 int
 ACE_Service_Gestalt::process_commandline_directives ()
 {
-  int result = 0;
+  int result {};
   if (this->svc_queue_ != nullptr)
     {
       ACE_TString *sptr {};
@@ -1262,6 +1254,7 @@ ACE_Service_Gestalt::parse_args_i (int argc,
     }
 
   for (int c; (argc != 0) && ((c = get_opt ()) != -1); )
+  {
     switch (c)
       {
       case 'd':
@@ -1314,6 +1307,7 @@ ACE_Service_Gestalt::parse_args_i (int argc,
                       c));
         }
       }
+  }
 
   return 0;
 } /* parse_args_i () */
@@ -1331,7 +1325,7 @@ ACE_Service_Gestalt::process_directives (bool )
     }
 
   ACE_TString *sptr {};
-  int failed = 0;
+  int failed {};
 
   // Iterate through all the svc.conf files.
   for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_conf_file_queue_);

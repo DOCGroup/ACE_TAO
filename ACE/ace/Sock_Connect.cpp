@@ -8,11 +8,14 @@
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_sys_socket.h"
+#include "ace/OS_NS_stropts.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/net/os_if.h"
+
+#include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_IPV6)
 #  include "ace/Guard_T.h"
@@ -109,18 +112,21 @@ ACE::bind_port (ACE_HANDLE handle, ACE_UINT32 ip_addr, int address_family)
 
 #if defined (ACE_HAS_IPV6)
   if (address_family != PF_INET6)
-    // What do we do if it is PF_"INET6?  Since it's 4 bytes, it must be an
-    // IPV4 address. Is there a difference?  Why is this test done? dhinton
+    {
+      // What do we do if it is PF_"INET6?  Since it's 4 bytes, it must be an
+      // IPV4 address. Is there a difference?  Why is this test done? dhinton
+      addr = ACE_INET_Addr ((u_short)0, ip_addr);
+    }
+  else if (ip_addr != INADDR_ANY)
+    {
+      // address_family == PF_INET6 and a non default IP address means to bind
+      // to the IPv4-mapped IPv6 address
+      addr.set ((u_short)0, ip_addr, 1, 1);
+    }
 #else /* ACE_HAS_IPV6 */
-    ACE_UNUSED_ARG (address_family);
+  ACE_UNUSED_ARG (address_family);
+  addr = ACE_INET_Addr ((u_short)0, ip_addr);
 #endif /* !ACE_HAS_IPV6 */
-    addr = ACE_INET_Addr ((u_short)0, ip_addr);
-#if defined (ACE_HAS_IPV6)
- else if (ip_addr != INADDR_ANY)
- // address_family == PF_INET6 and a non default IP address means to bind
- // to the IPv4-mapped IPv6 address
-   addr.set ((u_short)0, ip_addr, 1, 1);
-#endif /* ACE_HAS_IPV6 */
 
   // The OS kernel should select a free port for us.
   return ACE_OS::bind (handle,
@@ -189,23 +195,25 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
           return -1;
         }
       else
-        std::memcpy (&ip_addr.sin_addr.s_addr,
+        {
+          std::memcpy (&ip_addr.sin_addr.s_addr,
 # ifdef ACE_HOSTENT_H_ADDR
-                    hp->ACE_HOSTENT_H_ADDR,
+                       hp->ACE_HOSTENT_H_ADDR,
 # else
-                    hp->h_addr,
+                       hp->h_addr,
 # endif
-                    hp->h_length);
+                       hp->h_length);
+        }
     }
   else
     {
-      ACE_OS::memset ((void *) &ip_addr, 0, sizeof ip_addr);
+      std::memset (&ip_addr, 0, sizeof ip_addr);
       std::memcpy (&ip_addr.sin_addr, &host_addr, sizeof ip_addr.sin_addr);
     }
 
 #if !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (__Lynx__)
   for (int n = ifc.ifc_len / sizeof (struct ifreq) ; n > 0;
-       n--, ifr++)
+       --n, ++ifr)
 #else
   // see mk_broadcast@SOCK_Dgram_Bcast.cpp
   for (int nbytes = ifc.ifc_len; nbytes >= (int) sizeof (struct ifreq) &&
@@ -215,7 +223,7 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
           (nbytes -= sizeof (ifr->ifr_name) + ifr->ifr_addr.sa_len,
             ifr = (struct ifreq *)
               ((caddr_t) &ifr->ifr_addr + ifr->ifr_addr.sa_len)) :
-          (nbytes -= sizeof (struct ifreq), ifr++)))
+          (nbytes -= sizeof (struct ifreq), ++ifr)))
 #endif /* !defined (__QNX__) && !defined (__FreeBSD__) && !defined(__NetBSD__) && !defined (__Lynx__) */
     {
       struct sockaddr_in if_addr;
@@ -352,7 +360,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
   ACE_HOSTENT_DATA buf;
 
   char * ip_addr {};
-  int ip_addr_size = 0;
+  int ip_addr_size {};
   if (addr.get_type () == AF_INET)
     {
       sockaddr_in * const sock_addr =
@@ -412,23 +420,25 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
                  {
                    // we got an FQDN from an alias. use this
                    if (std::strlen (*q) >= len)
-                     // the hostname is too huge to fit into a
-                     // buffer of size MAXHOSTNAMELEN
-                     // should we check other aliases as well
-                     // before bailing out prematurely?
-                     // for right now, let's do it. this (short name)
-                     // is atleast better than embedding the IP
-                     // address in the profile
-                     continue;
+                     {
+                       // the hostname is too huge to fit into a
+                       // buffer of size MAXHOSTNAMELEN
+                       // should we check other aliases as well
+                       // before bailing out prematurely?
+                       // for right now, let's do it. this (short name)
+                       // is atleast better than embedding the IP
+                       // address in the profile
+                       continue;
+                     }
 
                    if (ACE::debug ())
                      {
                        ACELIB_DEBUG ((LM_DEBUG,
-                                   ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
-                                   ACE_TEXT ("found fqdn within alias as %C\n"),
-                                   *q));
+                                      ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
+                                      ACE_TEXT ("found fqdn within alias as %C\n"),
+                                      *q));
                      }
-                   ACE_OS::strcpy (hostname, *q);
+                   std::strcpy (hostname, *q);
 
                    return 0;
                  }
@@ -463,17 +473,17 @@ get_ip_interfaces_win32 (size_t &count,
   int i, n_interfaces, status;
 
   INTERFACE_INFO info[64];
-  SOCKET sock;
+  ACE_HANDLE sock;
 
   // Get an (overlapped) DGRAM socket to test with
-  sock = socket (AF_INET, SOCK_DGRAM, 0);
-  if (sock == INVALID_SOCKET)
+  sock = ACE_OS::socket (AF_INET, SOCK_DGRAM, 0);
+  if (sock == ACE_INVALID_HANDLE)
     {
       return -1;
     }
 
   DWORD bytes;
-  status = WSAIoctl(sock,
+  status = WSAIoctl (reinterpret_cast<ACE_SOCKET> (sock),
                     SIO_GET_INTERFACE_LIST,
                     0,
                     0,
@@ -482,7 +492,7 @@ get_ip_interfaces_win32 (size_t &count,
                     &bytes,
                     0,
                     0);
-  closesocket (sock);
+  ACE_OS::closesocket (sock);
   if (status == SOCKET_ERROR)
     {
       return -1;
@@ -494,24 +504,23 @@ get_ip_interfaces_win32 (size_t &count,
   // Instead recent versions of Winsock2 add the new opcode
   // SIO_ADDRESS_LIST_QUERY.
   // If this is not available forget about IPv6 local interfaces:-/
-  int n_v6_interfaces = 0;
+  int n_v6_interfaces {};
 
 # if defined (ACE_HAS_IPV6) && defined (SIO_ADDRESS_LIST_QUERY)
 
   LPSOCKET_ADDRESS_LIST v6info {};
-  char *buffer;
+  char *buffer_raw {};
   DWORD buflen = sizeof (SOCKET_ADDRESS_LIST) + (63 * sizeof (SOCKET_ADDRESS));
-  ACE_NEW_RETURN (buffer,
-                  char[buflen],
-                  -1);
-  v6info = reinterpret_cast<LPSOCKET_ADDRESS_LIST> (buffer);
+  ACE_NEW_RETURN (buffer_raw, char[buflen], -1);
+  std::unique_ptr<char[]> buffer (buffer_raw);
+  v6info = reinterpret_cast<LPSOCKET_ADDRESS_LIST> (buffer.get ());
 
   // Get an (overlapped) DGRAM socket to test with.
   // If it fails only return IPv4 interfaces.
-  sock = socket (AF_INET6, SOCK_DGRAM, IPPROTO_UDP);
-  if (sock != INVALID_SOCKET)
+  sock = ACE_OS::socket (AF_INET6, SOCK_DGRAM, IPPROTO_UDP);
+  if (sock != ACE_INVALID_HANDLE)
     {
-      status = WSAIoctl(sock,
+      status = WSAIoctl (reinterpret_cast<ACE_SOCKET> (sock),
                         SIO_ADDRESS_LIST_QUERY,
                         0,
                         0,
@@ -520,7 +529,7 @@ get_ip_interfaces_win32 (size_t &count,
                         &bytes,
                         0,
                         0);
-      closesocket (sock);
+      ACE_OS::closesocket (sock);
       if (status != SOCKET_ERROR)
         {
           n_v6_interfaces = v6info->iAddressCount;
@@ -528,9 +537,9 @@ get_ip_interfaces_win32 (size_t &count,
     }
 # endif /* ACE_HAS_IPV6 */
 
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[n_interfaces + n_v6_interfaces],
-                  -1);
+  ACE_INET_Addr *addr_array {};
+  ACE_NEW_RETURN (addr_array, ACE_INET_Addr[n_interfaces + n_v6_interfaces], -1);
+  std::unique_ptr<ACE_INET_Addr[]> safe_addr_array (addr_array);
 
   // Now go through the list and transfer the good ones to the list of
   // because they're down or don't have an IP address.
@@ -539,7 +548,7 @@ get_ip_interfaces_win32 (size_t &count,
       LPINTERFACE_INFO lpii;
       struct sockaddr_in *addrp {};
 
-      lpii = &info[i];
+      lpii = info + i;
       if (!(lpii->iiFlags & IFF_UP))
         {
           continue;
@@ -553,7 +562,7 @@ get_ip_interfaces_win32 (size_t &count,
         }
 
       // Set the address for the caller.
-      addrs[count].set(addrp, sizeof(sockaddr_in));
+      addr_array[count].set(addrp, sizeof(sockaddr_in));
       ++count;
     }
 
@@ -576,18 +585,18 @@ get_ip_interfaces_win32 (size_t &count,
         }
 
       // Set the address for the caller.
-      addrs[count].set(reinterpret_cast<struct sockaddr_in *> (addr6p), sizeof(sockaddr_in6));
+      addr_array[count].set(reinterpret_cast<struct sockaddr_in *> (addr6p), sizeof(sockaddr_in6));
       ++count;
     }
 
-  delete [] buffer; // Clean up
 # endif /* ACE_HAS_IPV6 */
 
   if (count == 0)
     {
-      delete [] addrs;
-      addrs = 0;
+      return 0;
     }
+
+  addrs = safe_addr_array.release ();
 
   return 0;
 }
@@ -606,18 +615,21 @@ get_ip_interfaces_getifaddrs (size_t &count,
     {
       return -1;
     }
+  std::unique_ptr<struct ifaddrs, decltype (&::freeifaddrs)> const safe_ifap (ifap, ::freeifaddrs);
 
   // Count number of interfaces.
-  size_t num_ifs = 0;
+  size_t num_ifs {};
   for (p_if = ifap; p_if != nullptr; p_if = p_if->ifa_next)
     {
       ++num_ifs;
     }
 
   // Now create and initialize output array.
-  ACE_NEW_RETURN (addrs,
+  ACE_INET_Addr *addr_array {};
+  ACE_NEW_RETURN (addr_array,
                   ACE_INET_Addr[num_ifs],
                   -1); // caller must free
+  std::unique_ptr<ACE_INET_Addr[]> safe_addr_array (addr_array);
 
   // Pull the address out of each INET interface.  Not every interface
   // is for IP, so be careful to count properly.  When setting the
@@ -642,37 +654,32 @@ get_ip_interfaces_getifaddrs (size_t &count,
 
       if (p_if->ifa_addr->sa_family == AF_INET)
         {
-          struct sockaddr_in *addr =
-            reinterpret_cast<sockaddr_in *> (p_if->ifa_addr);
+          sockaddr_in *addr = reinterpret_cast<sockaddr_in *> (p_if->ifa_addr);
 
           // Sometimes the kernel returns 0.0.0.0 as the interface
           // address, skip those...
           if (addr->sin_addr.s_addr != INADDR_ANY)
             {
-              addrs[count].set ((u_short) 0,
-                                addr->sin_addr.s_addr,
-                                0);
+              addr_array[count].set ((u_short) 0, addr->sin_addr.s_addr, 0);
               ++count;
             }
         }
 # if defined (ACE_HAS_IPV6)
       else if (p_if->ifa_addr->sa_family == AF_INET6)
         {
-          struct sockaddr_in6 *addr =
-            reinterpret_cast<sockaddr_in6 *> (p_if->ifa_addr);
+          sockaddr_in6 *addr = reinterpret_cast<sockaddr_in6 *> (p_if->ifa_addr);
 
           // Skip the ANY address
           if (!IN6_IS_ADDR_UNSPECIFIED(&addr->sin6_addr))
             {
-              addrs[count].set(reinterpret_cast<struct sockaddr_in *> (addr),
-                               sizeof(sockaddr_in6));
+              addr_array[count].set(reinterpret_cast<struct sockaddr_in *> (addr), sizeof(sockaddr_in6));
               ++count;
             }
         }
 # endif /* ACE_HAS_IPV6 */
     }
 
-  ::freeifaddrs (ifap);
+  addrs = safe_addr_array.release ();
 
   return 0;
 }
@@ -708,7 +715,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
                           -1);
     }
 
-  size_t num_ifs = 0;
+  size_t num_ifs {};
 
   if (ACE::count_interfaces (handle, num_ifs))
     {
@@ -728,7 +735,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
 
   std::unique_ptr<struct IFREQ[]> p_ifs (ifs);
 
-  if (p_ifs.get() == 0)
+  if (!p_ifs)
     {
       ACE_OS::close (handle);
       errno = ENOMEM;
@@ -762,9 +769,11 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
 
   // Now create and initialize output array.
 
-  ACE_NEW_RETURN (addrs,
+  ACE_INET_Addr *addr_array {};
+  ACE_NEW_RETURN (addr_array,
                   ACE_INET_Addr[num_ifs],
                   -1); // caller must free
+  std::unique_ptr<ACE_INET_Addr[]> safe_addr_array (addr_array);
 
   struct IFREQ *pcur = p_ifs.get ();
   size_t num_ifs_found = ifcfg.IFC_LEN / sizeof (struct IFREQ); // get the number of returned ifs
@@ -775,7 +784,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   // (already in net byte order from the interface structure) as is.
   count = 0;
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < num_ifs_found;
        ++i)
     {
@@ -805,7 +814,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
                   addrlen = static_cast<int> (sizeof (struct sockaddr_in6));
                 }
 #  endif
-              addrs[count].set (addr, addrlen);
+              addr_array[count].set (addr, addrlen);
               ++count;
             }
         }
@@ -829,7 +838,6 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   // Retrieve IPv6 local interfaces by scanning /proc/net/if_inet6 if
   // it exists.  If we cannot open it then ignore possible IPv6
   // interfaces, we did our best;-)
-  FILE* fp {};
   char addr_p[8][5];
   char s_ipaddr[64];
   int scopeid;
@@ -840,9 +848,11 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   hints.ai_flags = AI_NUMERICHOST;
   hints.ai_family = AF_INET6;
 
-  if ((fp = ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r"))) != nullptr)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const fp (
+    ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r")), &ACE_OS::fclose);
+  if (fp != nullptr)
     {
-      while (fscanf (fp,
+      while (fscanf (fp.get (),
                      "%4s%4s%4s%4s%4s%4s%4s%4s %02x %*02x %*02x %*02x %*8s\n",
                      addr_p[0], addr_p[1], addr_p[2], addr_p[3],
                      addr_p[4], addr_p[5], addr_p[6], addr_p[7], &scopeid) != EOF)
@@ -865,15 +875,15 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
           if (res0->ai_family == AF_INET6 &&
                 !IN6_IS_ADDR_UNSPECIFIED (&reinterpret_cast<sockaddr_in6 *> (res0->ai_addr)->sin6_addr))
             {
-              addrs[count].set(reinterpret_cast<sockaddr_in *> (res0->ai_addr), res0->ai_addrlen);
+              addr_array[count].set(reinterpret_cast<sockaddr_in *> (res0->ai_addr), res0->ai_addrlen);
               ++count;
             }
           ACE_OS::freeaddrinfo (res0);
         }
-      ACE_OS::fclose (fp);
     }
 # endif /* ACE_HAS_IPV6 && !ACE_LACKS_FSCANF */
 
+  addrs = safe_addr_array.release ();
   return 0;
 #else
   ACE_UNUSED_ARG (count);
@@ -895,15 +905,14 @@ ACE::count_interfaces (ACE_HANDLE handle, size_t &how_many)
   struct lifnum if_num = {AF_UNSPEC,0,0};
 # else
   ACE_IOCTL_TYPE_ARG2 cmd = SIOCGIFNUM;
-  int if_num = 0;
+  int if_num {};
 # endif /* SIOCGLIFNUM */
   if (ACE_OS::ioctl (handle, cmd, (caddr_t)&if_num) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("%p\n"),
                            ACE_TEXT ("ACE::count_interfaces:")
-                           ACE_TEXT ("ioctl - SIOCGLIFNUM failed")),
-                          -1);
+                           ACE_TEXT ("ioctl - SIOCGLIFNUM failed")), -1);
     }
 # if defined (SIOCGLIFNUM)
   how_many = if_num.lifn_count;
@@ -919,7 +928,7 @@ return 0;
   // algorithm
 
   // Probably hard to put this many ifs in a unix box..
-  int const MAX_INTERFACES = 50;
+  constexpr int MAX_INTERFACES = 50;
 
   // HACK - set to an unreasonable number
   int const num_ifs = MAX_INTERFACES;
@@ -963,8 +972,8 @@ return 0;
                         -1);
     }
 
-  int if_count = 0;
-  int i = 0;
+  int if_count {};
+  int i {};
 
   // get if address out of ifreq buffers.  ioctl puts a blank-named
   // interface to mark the end of the returned interfaces.
@@ -1002,16 +1011,15 @@ return 0;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 # if defined (ACE_HAS_IPV6)
-  FILE* fp {};
-
-  if ((fp = ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r"))) != nullptr)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const fp (
+    ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r")), &ACE_OS::fclose);
+  if (fp != nullptr)
     {
       // Scan the lines according to the expected format but don't really read any input
-      while (fscanf (fp, "%*32s %*02x %*02x %*02x %*02x %*8s\n") != EOF)
+      while (fscanf (fp.get (), "%*32s %*02x %*02x %*02x %*02x %*8s\n") != EOF)
         {
           ++if_count;
         }
-      ACE_OS::fclose (fp);
     }
 # endif /* ACE_HAS_IPV6  && !ACE_LACKS_FSCANF */
 
@@ -1059,7 +1067,7 @@ ip_check (int &ipvn_enabled, int pf)
       // creation test inconsistent. The recommended solution is to get the list of
       // endpoint addresses and see if any match the desired family.
       ACE_INET_Addr *if_addrs {};
-      size_t if_cnt = 0;
+      size_t if_cnt {};
 
       // assume enabled to avoid recursion during interface lookup.
       recursing = true;
@@ -1067,7 +1075,7 @@ ip_check (int &ipvn_enabled, int pf)
       recursing = false;
 
       bool found = false;
-      for (size_t i = 0; !found && i < if_cnt; ++i)
+      for (size_t i {}; !found && i < if_cnt; ++i)
         {
           found = (if_addrs[i].get_type () == pf);
         }

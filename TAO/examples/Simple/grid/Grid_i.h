@@ -7,8 +7,8 @@
 #define GRID_I_H
 
 #include "GridS.h"
-#include "ace/Vector_T.h"
 #include <memory>
+#include <vector>
 
 /**
  * @class Grid_i:
@@ -20,11 +20,11 @@
 class Grid_i: public POA_Grid
 {
 public:
-  Grid_i ();
+  Grid_i () = default;
 
   Grid_i (CORBA::Short,
           CORBA::Short);
-  ~Grid_i () override;
+  ~Grid_i () override = default;
   Grid_i (Grid_i const &) = delete;
   Grid_i &operator= (Grid_i const &) = delete;
   Grid_i (Grid_i &&) = delete;
@@ -55,8 +55,10 @@ public:
   void destroy () override;
 
 private:
+  using GridArray = std::unique_ptr<CORBA::Long[]>;
+
   /// Allocates array
-  static CORBA::Long *allocate_array (CORBA::Short x, CORBA::Short y);
+  static GridArray allocate_array (CORBA::Short x, CORBA::Short y);
 
   /// Width of the grid.
   CORBA::Short width_ {};
@@ -65,7 +67,6 @@ private:
   CORBA::Short height_ {};
 
   /// Pointer to the matrix.  This is organized as an "array of arrays."
-  using GridArray = std::unique_ptr<CORBA::Long[]>;
   GridArray array_;
 
   /// Some Windows compilers don't have min in std namespaces
@@ -82,6 +83,7 @@ class Grid_Factory_i : public POA_Grid_Factory
 public:
   Grid_Factory_i () = default;
   ~Grid_Factory_i () override = default;
+  Grid_Factory_i &operator= (Grid_Factory_i const &) = delete;
   Grid_Factory_i (Grid_Factory_i const &) = delete;
   Grid_Factory_i (Grid_Factory_i &&) = delete;
   Grid_Factory_i &operator= (Grid_Factory_i &&) = delete;
@@ -98,13 +100,11 @@ public:
 
 private:
   /// This container is here only for proper clean up.
-  using GridsHolder = ACE_Vector<PortableServer::ServantBase_var>;
+  using GridsHolder = std::vector<PortableServer::ServantBase_var>;
   GridsHolder grids_holder_;
 
   /// ORB pointer.
   CORBA::ORB_var orb_ {};
-
-  void operator= (const Grid_Factory_i &);
 };
 
 #endif /* GRID_I_H */

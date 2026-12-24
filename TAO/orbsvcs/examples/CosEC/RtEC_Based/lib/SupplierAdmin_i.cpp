@@ -1,11 +1,7 @@
 #include "SupplierAdmin_i.h"
 #include <memory>
 
-TAO_CosEC_SupplierAdmin_i::TAO_CosEC_SupplierAdmin_i ()
-  : qos_ (),
-    rtec_supplieradmin_ (RtecEventChannelAdmin::SupplierAdmin::_nil ())
-{
-}
+TAO_CosEC_SupplierAdmin_i::TAO_CosEC_SupplierAdmin_i () = default;
 
 int
 TAO_CosEC_SupplierAdmin_i::init (RtecEventChannelAdmin::SupplierQOS const &supplierqos,

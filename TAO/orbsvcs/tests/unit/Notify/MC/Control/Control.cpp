@@ -1,8 +1,9 @@
 #include "ace/Log_Msg.h"
-#include <cstring>
 
 #include "orbsvcs/Notify/MonitorControl/Control.h"
 #include "tao/Exception.h"
+
+#include <cstring>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -19,7 +20,7 @@ public:
   bool execute (char const *cmd) override
   {
     command = cmd;
-    return (std::strcmp (cmd, TAO_NS_CONTROL_SHUTDOWN) == 0);
+    return std::strcmp (cmd, TAO_NS_CONTROL_SHUTDOWN) == 0;
   }
 };
 

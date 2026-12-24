@@ -41,8 +41,8 @@ int
 Do_Nothing_Task::close (u_long)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Task 0x%x, thread %t closing\n"),
-              this));
+              ACE_TEXT ("Task %@, thread %t closing\n"),
+              static_cast<void *> (this)));
   this->wait ();
   TaskDone.signal ();
   return 0;
@@ -53,8 +53,8 @@ int
 Do_Nothing_Task::svc ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Task 0x%x, thread %t waiting to exit\n"),
-              this));
+              ACE_TEXT ("Task %@, thread %t waiting to exit\n"),
+              static_cast<void *> (this)));
   ACE_OS::sleep (1);
 
   return 0;
@@ -66,7 +66,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Task_Wait_Test"));
-  int status = 0;
+  int status {};
 
 #if defined (RUN_THIS_TEST)
 

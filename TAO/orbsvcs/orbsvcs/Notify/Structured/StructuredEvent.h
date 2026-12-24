@@ -29,8 +29,8 @@ class TAO_Notify_StructuredEvent;
 class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent_No_Copy : public TAO_Notify_Event
 {
 public:
-  TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const& notification);
-  ~TAO_Notify_StructuredEvent_No_Copy () override;
+  explicit TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const &notification);
+  ~TAO_Notify_StructuredEvent_No_Copy () override = default;
   TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy const &) = delete;
   TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy &&) = delete;
   TAO_Notify_StructuredEvent_No_Copy &operator= (TAO_Notify_StructuredEvent_No_Copy const &) = delete;
@@ -71,6 +71,7 @@ protected:
   TAO_Notify_Event * copy () const override;
 
   /// Structured Event
+  /// Borrowed event; the copying derived type redirects this pointer to its owned copy.
   CosNotification::StructuredEvent const *notification_;
 
   /// Our type.
@@ -85,8 +86,8 @@ protected:
 class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent : public TAO_Notify_StructuredEvent_No_Copy
 {
 public:
-  TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const& notification);
-  ~TAO_Notify_StructuredEvent () override;
+  explicit TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const &notification);
+  ~TAO_Notify_StructuredEvent () override = default;
   TAO_Notify_StructuredEvent (TAO_Notify_StructuredEvent const &) = delete;
   TAO_Notify_StructuredEvent (TAO_Notify_StructuredEvent &&) = delete;
   TAO_Notify_StructuredEvent &operator= (TAO_Notify_StructuredEvent const &) = delete;

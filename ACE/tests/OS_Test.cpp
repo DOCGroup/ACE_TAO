@@ -4,7 +4,6 @@
 /// @author Steve Huston <shuston@riverace.com>
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/ACE.h"
 //FUZZ: disable check_for_include_OS_h
 #include "ace/OS.h"
@@ -20,6 +19,8 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_errno.h"
+#include "ace/OS_QoS.h"
+#include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_netdb.h"
 
@@ -27,6 +28,15 @@
 #include <cmath>
 #include <cstring>
 #include <limits>
+#include <iterator>
+#include <type_traits>
+
+static_assert (std::is_same_v<ACE_TOPTMGMT, struct ::t_optmgmt>);
+static_assert (std::is_same_v<ACE_TBIND, struct ::t_bind>);
+#if !defined (ACE_LACKS_UTSNAME_T)
+static_assert (std::is_same_v<ACE_utsname, struct ::utsname>);
+#endif
+
 #undef THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
 #define THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL(X) \
   ((X)                                                          \
@@ -40,7 +50,7 @@ access_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing access method\n")));
 
-  int test_status = 0;
+  int test_status {};
 
   int const status = ACE_OS::access (ACE_TEXT ("missing_file.txt"), F_OK);
   if (status == -1)
@@ -120,7 +130,7 @@ rename_test ()
     }
   // Verify that the old file was really renamed.
   ACE_stat checking;
-  int result = 0;
+  int result {};
   if (ACE_OS::stat (new_file, &checking) == -1 || checking.st_size == 0)
     {
       result = -1;
@@ -191,13 +201,19 @@ string_emulation_test ()
     // Test memchr
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing memchr\n")));
 
-    char const *memchr1 = "abcdefghijklmnopqrstuvwxyz";
+    char const memchr1[] = "abcdefghijklmnopqrstuvwxyz";
 
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (static_cast<void const *> (nullptr),
                                 'a',
                                 0) == nullptr);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (memchr1, 'a', sizeof (memchr1)) != nullptr);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::memchr (memchr1, '1', sizeof (memchr1)) == nullptr);
+
+    char bytes[] = "abca";
+    void *const match = ACE_OS::memchr (bytes, 'a', sizeof bytes);
+    ACE_TEST_ASSERT (match == bytes);
+    ACE_TEST_ASSERT (ACE_OS::memchr (bytes + 1, 'a', 2) == nullptr);
+    ACE_TEST_ASSERT (ACE_OS::memchr (static_cast<void *> (nullptr), 'a', 0) == nullptr);
 
     // Test strchr
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strchr\n")));
@@ -332,6 +348,14 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcmp1, strcmp4) != 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strcmp (strcmp1, strcmp5) > 0);
 
+    wchar_t const low[] = {L'x', (std::numeric_limits<wchar_t>::min) (), 0};
+    wchar_t const high[] = {L'x', (std::numeric_limits<wchar_t>::max) (), 0};
+    ACE_TEST_ASSERT (ACE_OS::strcmp (low, high) < 0);
+    ACE_TEST_ASSERT (ACE_OS::strcmp (high, low) > 0);
+    ACE_TEST_ASSERT (ACE_OS::strncmp (low, high, 1) == 0);
+    ACE_TEST_ASSERT (ACE_OS::strncmp (low, high, 2) < 0);
+    ACE_TEST_ASSERT (ACE_OS::strncmp (high, low, 2) > 0);
+
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strcpy (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strcpy (wchar_t version)\n")));
@@ -385,6 +409,11 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strspn (strspn1,
                                 ACE_TEXT_WIDE ("mno")) == 0);
 
+    ACE_TEST_ASSERT (ACE_OS::strspn (L"\u2013ab", L"\u2013a") == 2);
+    ACE_TEST_ASSERT (ACE_OS::strcspn (L"ab\u2013", L"\u2013") == 2);
+    ACE_TEST_ASSERT (ACE_OS::strspn (L"abc", L"") == 0);
+    ACE_TEST_ASSERT (ACE_OS::strcspn (L"abc", L"") == 3);
+
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strchr (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strchr (wchar_t version)\n")));
@@ -397,6 +426,9 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strchr (strchr1, ACE_TEXT_WIDE ('h'))
                 == strchr1 + 7);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strchr (strchr1, ACE_TEXT_WIDE ('1')) == nullptr);
+    ACE_TEST_ASSERT (ACE_OS::strchr (strchr1, L'\0') == strchr1 + ACE_OS::strlen (strchr1));
+    wchar_t empty[] = L"";
+    ACE_TEST_ASSERT (ACE_OS::strchr (empty, L'\0') == empty);
 
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strstr (wchar_t version)
@@ -412,6 +444,10 @@ string_emulation_test ()
                   == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strstr (strstr1,
                                 ACE_TEXT_WIDE ("mno")) == nullptr);
+    wchar_t const repeated[] = L"aaab";
+    ACE_TEST_ASSERT (ACE_OS::strstr (repeated, L"") == repeated);
+    ACE_TEST_ASSERT (ACE_OS::strstr (repeated, L"aab") == repeated + 1);
+    ACE_TEST_ASSERT (ACE_OS::strstr (repeated, L"Aab") == nullptr);
 
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strlen (wchar_t version)
@@ -489,6 +525,13 @@ string_emulation_test ()
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
       (ACE_OS::strncasecmp (strncasecmp1, strncasecmp5, 7) > 0);
 
+    wchar_t const *left = L"a\u2013";
+    wchar_t const *right = L"A\u2014";
+    ACE_TEST_ASSERT (ACE_OS::strcasecmp (left, right) < 0);
+    ACE_TEST_ASSERT (ACE_OS::strcasecmp (right, left) > 0);
+    ACE_TEST_ASSERT (ACE_OS::strncasecmp (left, right, 1) == 0);
+    ACE_TEST_ASSERT (ACE_OS::strncasecmp (left, right, 2) < 0);
+
     //FUZZ: disable check_for_lack_ACE_OS
     // Test strncmp (wchar_t version)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing strncmp (wchar_t version)\n")));
@@ -563,7 +606,7 @@ snprintf_test (SNPrintF_t fn)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing snprintf\n")));
 
-  int error_count = 0;
+  int error_count {};
   const int BUFFER_SIZE = 4;
   char buf[2*BUFFER_SIZE];
   int retval;
@@ -630,7 +673,7 @@ snprintf_test (SNPrintF_t fn)
 static int
 getpwnam_r_test ()
 {
-  int result = 0;
+  int result {};
 
 #if !defined (ACE_LACKS_PWD_FUNCTIONS)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing getpwnam_r\n")));
@@ -809,7 +852,7 @@ ctime_r_test ()
     }
   return 0;
 #else
-  int result = 0;
+  int result {};
 
   // test 'normal' buffer
   ACE_TCHAR buf[time_buf_size + 1] {};
@@ -1026,7 +1069,7 @@ string_convert_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing narrow/wide string conversion\n")));
 
-  int result = 0;
+  int result {};
   char const *test1_n = "abcdefg";
   wchar_t const *test1_w = ACE_TEXT_WIDE ("abcdefg");
   char const *test2_n = "\xe9\xe8\xe0\xf9\xea";
@@ -1074,7 +1117,7 @@ strsignal_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing strsignal method\n")));
 
-  int test_status = 0;
+  int test_status {};
 
   char const * result {};
 
@@ -1114,7 +1157,7 @@ cpu_info_test ()
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("This system has %d processors\n"),
+                  ACE_TEXT ("This system has %Ld processors\n"),
                   number_processors));
     }
 
@@ -1127,7 +1170,7 @@ cpu_info_test ()
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("This system has %d processors online\n"),
+                  ACE_TEXT ("This system has %Ld processors online\n"),
                   number_processors_online));
     }
 
@@ -1135,7 +1178,7 @@ cpu_info_test ()
       number_processors_online > number_processors)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%d online processors; should be <= %d\n"),
+                         ACE_TEXT ("%Ld online processors; should be <= %Ld\n"),
                          number_processors_online,
                          number_processors),
                         -1);
@@ -1175,13 +1218,14 @@ pagesize_test ()
   if (pagesize <= 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error, pagesize should return a value bigger ")
-                            ACE_TEXT ("then zero, it returned %d\n"), pagesize));
+                            ACE_TEXT ("then zero, it returned %Ld\n"),
+                            pagesize));
       return 1;
     }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Pagesize returned %d\n"),
+                  ACE_TEXT ("Pagesize returned %Ld\n"),
                   pagesize));
     }
   return 0;
@@ -1193,7 +1237,7 @@ ace_ctype_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing ace ctype methods\n")));
 
-  int retval = 0;
+  int retval {};
   int result = ACE_OS::ace_isprint (ACE_TEXT('\t'));
   if (result != 0)
     {
@@ -1305,7 +1349,7 @@ ceilf_test ()
   float const values[]  = {-2.5, -1.5, 1.5, 2.5};
   float const results[] = {-2.0, -1.0, 2.0, 3.0};
   float result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1333,7 +1377,7 @@ floorf_test ()
   float const values[]  = {-2.5, -1.5, 1.5, 2.5};
   float const results[] = {-3.0, -2.0, 1.0, 2.0};
   float result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1359,7 +1403,7 @@ ceil_test ()
   double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   double const results[] = {-2.0, -1.0, 2.0, 3.0};
   double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1387,7 +1431,7 @@ floor_test ()
   double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   double const results[] = {-3.0, -2.0, 1.0, 2.0};
   double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1415,9 +1459,9 @@ ceill_test ()
   long double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   long double const results[] = {-2.0, -1.0, 2.0, 3.0};
   long double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (long double) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE_OS::ceil (values [i]);
       if (ACE::is_inequal(result, results[i]))
@@ -1443,9 +1487,9 @@ floorl_test ()
   long double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   long double const results[] = {-3.0, -2.0, 1.0, 2.0};
   long double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (long double) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE_OS::floor (values [i]);
       if (ACE::is_inequal(result, results[i]))
@@ -1469,7 +1513,7 @@ log2_test ()
   double const values[] = {1.0, 2.0, 4.0, 8.0, 1048576.0};
   int const results[] = {0, 1, 2, 3, 20};
   int result = 0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1674,7 +1718,7 @@ swab_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing swab method\n")));
 
-  int error_count = 0;
+  int error_count {};
   char const from[] =   "BADCFEHGJILKNMPORQTSVUXWZY";
   char to[] =     "..........................";
   char expect[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -1692,6 +1736,31 @@ swab_test ()
 }
 
 int
+strncpy_test ()
+{
+  char buffer[] = {'x', 'x', 'x', 'x', 'x'};
+
+  ACE_TEST_ASSERT (ACE_OS::strncpy (buffer, "ab", 4) == buffer);
+  ACE_TEST_ASSERT (buffer[0] == 'a' && buffer[1] == 'b'
+                   && buffer[2] == '\0' && buffer[3] == '\0'
+                   && buffer[4] == 'x');
+
+  ACE_TEST_ASSERT (ACE_OS::strncpy (buffer, "abcd", 4) == buffer);
+  ACE_TEST_ASSERT (buffer[0] == 'a' && buffer[1] == 'b'
+                   && buffer[2] == 'c' && buffer[3] == 'd'
+                   && buffer[4] == 'x');
+
+  ACE_TEST_ASSERT (ACE_OS::strncpy (buffer, "123456", 4) == buffer);
+  ACE_TEST_ASSERT (buffer[0] == '1' && buffer[1] == '2'
+                   && buffer[2] == '3' && buffer[3] == '4'
+                   && buffer[4] == 'x');
+
+  ACE_TEST_ASSERT (ACE_OS::strncpy (buffer, "z", 0) == buffer);
+  ACE_TEST_ASSERT (buffer[0] == '1');
+  return 0;
+}
+
+int
 gai_strerror_test ()
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -1704,10 +1773,88 @@ gai_strerror_test ()
   return 0;
 }
 
+// Check cleanup after a file-lock handle has been transferred to a stream.
+int
+flock_detached_handle_test ()
+{
+#if !defined (ACE_LACKS_MKSTEMP) && !defined (ACE_LACKS_FILELOCKS)
+  ACE_TCHAR filename[] = ACE_TEXT ("flock_detached_XXXXXX");
+  ACE_HANDLE const initial = ACE_OS::mkstemp (filename);
+  if (initial == ACE_INVALID_HANDLE)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("mkstemp failed\n")), -1);
+    }
+  ACE_OS::close (initial);
+
+  ACE_OS::ace_flock_t lock {};
+  if (ACE_OS::flock_init (&lock, O_RDWR, filename, 0600) != 0)
+    {
+      ACE_OS::unlink (filename);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("flock_init failed\n")), -1);
+    }
+  ACE_HANDLE const handle = lock.handle_;
+  lock.handle_ = ACE_INVALID_HANDLE;
+  ACE_OS::flock_destroy (&lock, 0);
+  bool const name_released = lock.lockname_ == nullptr;
+  int const close_result = ACE_OS::close (handle);
+  ACE_OS::unlink (filename);
+  if (!name_released || close_result != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Detached file lock cleanup failed\n")), -1);
+    }
+#endif
+  return 0;
+}
+
+static bool
+qos_test ()
+{
+  ACE_Flow_Spec const flow;
+  ACE_QoS qos;
+  if (flow.token_rate () != 0 || flow.token_bucket_size () != 0 ||
+      flow.peak_bandwidth () != 0 || flow.latency () != 0 || flow.delay_variation () != 0 ||
+      flow.service_type () != 0 || flow.max_sdu_size () != 0 || flow.minimum_policed_size () != 0)
+    {
+      return false;
+    }
+
+#if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
+  // Omitted QoS must reach Winsock so it can report the invalid socket.
+  ACE_QoS_Params params;
+  params.flags (JL_BOTH);
+  sockaddr_in address {};
+  address.sin_family = AF_INET;
+  ACE_HANDLE const joined = ACE_OS::join_leaf (ACE_INVALID_HANDLE, reinterpret_cast<sockaddr *> (&address),
+                                               sizeof (address), params);
+  if (joined != ACE_INVALID_HANDLE || errno != WSAENOTSOCK)
+    {
+      return false;
+    }
+
+  iovec const empty = qos.provider_specific ();
+  if (empty.iov_base != nullptr || empty.iov_len != 0 ||
+      qos.SendingFlowspec.TokenRate != 0 || qos.ReceivingFlowspec.TokenRate != 0)
+    {
+      return false;
+    }
+
+  char data[] = "QoS";
+  iovec const input {sizeof (data), data};
+  qos.provider_specific (input);
+  iovec const output = qos.provider_specific ();
+  return output.iov_base == data && output.iov_len == sizeof (data) &&
+         qos.ProviderSpecific.buf == data && qos.ProviderSpecific.len == sizeof (data);
+#else
+  return qos.sending_flowspec () == nullptr && qos.receiving_flowspec () == nullptr &&
+         flow.ttl () == 0 && flow.priority () == 0;
+#endif
+}
+
 int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("OS_Test"));
+  ACE_TEST_ASSERT (qos_test ());
 
   // Enable a locale that has digit grouping so that snprintf's %'d is
   // different than %d.  If the locale is not available the test won't
@@ -1718,8 +1865,20 @@ run_main (int, ACE_TCHAR *[])
   std::setlocale(LC_NUMERIC, "en_US.utf8");
 #endif
 
-  int status = 0;
+  int status {};
   int result;
+
+  result = flock_detached_handle_test ();
+  if (result != 0)
+    {
+      status = result;
+    }
+
+  result = strncpy_test ();
+  if (result != 0)
+  {
+    status = result;
+  }
 
   if ((result = access_test ()) != 0)
   {

@@ -3,10 +3,8 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://ec.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
@@ -21,9 +19,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
+                           ACE_TEXT ("usage:  %s -k <ior>\n"),
                            argv [0]),
                           -1);
       }
@@ -44,28 +40,26 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 {
   try
     {
-      // ORB initialization boiler plate...
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      ACE_TCHAR const *ior = ACE_TEXT ("file://ec.ior");
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel, we could use a naming service, a
       // command line argument or resolve_initial_references(), but
       // this is simpler...
-      object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const event_channel_object = orb->string_to_object (ior);
 
       CosEventChannelAdmin::EventChannel_var const event_channel =
-        CosEventChannelAdmin::EventChannel::_narrow (object.in ());
+        CosEventChannelAdmin::EventChannel::_narrow (event_channel_object.in ());
 
       // The canonical protocol to connect to the EC
       CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->for_suppliers ();
@@ -103,7 +97,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("Supplier::run");
+      ex._tao_print_exception (ACE_TEXT ("Supplier::run"));
       return 1;
     }
   return 0;

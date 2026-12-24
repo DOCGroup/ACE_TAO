@@ -7,7 +7,9 @@ TAO_Notify_Lanes_Consumer::TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& or
 }
 
 void
-TAO_Notify_Lanes_Consumer::init (PortableServer::POA_var& poa, CosNotifyChannelAdmin::ConsumerAdmin_var& admin, ACE_CString& event_type)
+TAO_Notify_Lanes_Consumer::init (PortableServer::POA_ptr poa,
+                                 CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
+                                 std::string const& event_type)
 {
   this->default_POA_ = poa;
   this->admin_ = admin;
@@ -23,12 +25,6 @@ TAO_Notify_Lanes_Consumer::_default_POA ()
 }
 
 void
-TAO_Notify_Lanes_Consumer::run ()
-{
-  // Nothing to do.
-}
-
-void
 TAO_Notify_Lanes_Consumer::connect ()
 {
   // Activate the consumer with the default_POA_
@@ -36,7 +32,7 @@ TAO_Notify_Lanes_Consumer::connect ()
 
   CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
     this->admin_->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                     , proxy_supplier_id_);
+                                                     , this->proxy_supplier_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxysupplier.in ()));
 
@@ -93,13 +89,14 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
           }
         }
 
-      ACE_DEBUG ((LM_DEBUG, "(%P, %t) Consumer received event with priority = %d and thread priority = %d\n",
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P, %t) Consumer received event with priority = %d and thread priority = %d\n"),
                   event_priority, thread_priority));
 
       // The current thread priority and the event priority must match.
       if (event_priority != thread_priority)
         {
-          ACE_DEBUG ((LM_DEBUG, "(%P, %t) Error: Event priority and thread priority are different.\n"));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P, %t) Error: Event priority and thread priority are different.\n")));
         }
 
       // Disconnect from the EC

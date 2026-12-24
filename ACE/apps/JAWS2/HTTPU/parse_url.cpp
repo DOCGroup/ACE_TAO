@@ -1,9 +1,9 @@
 #include "ace/OS_NS_string.h"
-#include <cstdlib>
-#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Log_Msg.h"
 #include "HTTPU/parse_url.h"
+#include <cstdlib>
+#include <cstring>
 
 HTTP_Parse_URL::HTTP_Parse_URL (char const *url)
   : url_ {},
@@ -21,17 +21,10 @@ HTTP_Parse_URL::HTTP_Parse_URL (char const *url)
 
 HTTP_Parse_URL::~HTTP_Parse_URL ()
 {
-  if (this->url_)
+  if (this->url_ != nullptr)
   {
     ACE_OS::free (this->url_);
   }
-  this->url_ = 0;
-  this->scheme_ = 0;
-  this->user_ = 0;
-  this->passwd_ = 0;
-  this->host_ = 0;
-  this->port_ = -1;
-  this->url_path_ = 0;
 }
 
 void
@@ -44,7 +37,7 @@ HTTP_Parse_URL::init( char const *url )
      return;
    }
 
-   if ( url_ )
+   if (url_ != nullptr)
    {
      ACE_OS::free( url_ );
    }
@@ -56,7 +49,7 @@ HTTP_Parse_URL::init( char const *url )
       return;
    }
 
-  if (std::strlen (this->url_) > 3 && ACE_OS::strstr ("://", this->url_))
+  if (std::strlen (this->url_) > 3 && std::strstr (this->url_, "://"))
     {
       // Parse it out completely.  Figure out what it is later.
       parse_url();
@@ -73,10 +66,15 @@ HTTP_Parse_URL::parse_url ()
 {
   char *p = this->url_;
 
-  char *q;
-  if ((q = ACE_OS::strchr (this->url_, '\r'))
-      || (q = ACE_OS::strchr (this->url_, '\n')))
-    *q = '\0';
+  char *q = std::strchr (this->url_, '\r');
+  if (q == nullptr)
+    {
+      q = std::strchr (this->url_, '\n');
+    }
+  if (q != nullptr)
+    {
+      *q = '\0';
+    }
 
   this->parse_scheme (p);
   if (*p == '\0')
@@ -330,13 +328,13 @@ HTTP_Parse_URL::port () const
 char const *
 HTTP_Parse_URL::url_path () const
 {
-  return this->url_path_ ? this->url_path_ : "";
+  return this->url_path_ != nullptr ? this->url_path_ : "";
 }
 
 void
 HTTP_Parse_URL::is_cgi (char const *path)
 {
-  int yes;
+  bool yes;
 
   yes = (std::strchr (path, '?') != nullptr);
   if (!yes && (std::strlen (path) >= 3))
@@ -351,7 +349,7 @@ HTTP_Parse_URL::is_cgi (char const *path)
   this->is_cgi_ = yes;
 }
 
-int
+bool
 HTTP_Parse_URL::is_cgi () const
 {
   return this->is_cgi_;

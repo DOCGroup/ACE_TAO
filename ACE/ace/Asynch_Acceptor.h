@@ -40,7 +40,7 @@ class ACE_Asynch_Acceptor : public ACE_Handler
 {
 public:
   /// A do nothing constructor.
-  ACE_Asynch_Acceptor ();
+  ACE_Asynch_Acceptor () = default;
 
   /// Virtual destruction
   ~ACE_Asynch_Acceptor () override;
@@ -163,14 +163,14 @@ public:
    * Template method for deciding whether to reissue accept.
    *
    * This hook method is called after each accept completes to decide if
-   * another accept should be initiated. If the method returns a non-zero
-   * value, another accept is initiated.
+   * another accept should be initiated. If the method returns true, another
+   * accept is initiated.
    *
    * The default implementation always returns the value passed as the
    * @c open() method's @a reissue_accept argument. That value can also
    * be changed using the @c reissue_accept() method.
    */
-  virtual int should_reissue_accept ();
+  virtual bool should_reissue_accept ();
 
   /// @name Low-level acceptor options
   /// @{
@@ -191,11 +191,11 @@ public:
 
   /// Get flag that indicates if a new accept should be reissued when a accept
   /// completes.
-  virtual int reissue_accept () const;
+  virtual bool reissue_accept () const;
 
   /// Set flag that indicates if a new accept should be reissued when a accept
   /// completes.
-  virtual void reissue_accept (int new_value);
+  virtual void reissue_accept (bool new_value);
 
   /// Get bytes to be read with the @c accept call.
   virtual size_t bytes_to_read () const;
@@ -234,7 +234,7 @@ protected:
 
 private:
   /// Handle used to listen for new connections.
-  ACE_HANDLE listen_handle_;
+  ACE_HANDLE listen_handle_ {ACE_INVALID_HANDLE};
 
   /// Asynch_Accept used to make life easier :-)
   ACE_Asynch_Accept asynch_accept_;
@@ -247,7 +247,7 @@ private:
 
   /// Flag that indicates if a new accept should be reissued when a
   /// accept completes.
-  int reissue_accept_;
+  bool reissue_accept_ {true};
 
   /// Bytes to be read with the @c accept call.
   size_t bytes_to_read_ {};

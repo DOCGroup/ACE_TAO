@@ -1,7 +1,9 @@
 #include "Filter.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <atomic>
+#include <cstring>
 
 #define NOTIFY_FACTORY_NAME "NotifyEventChannelFactory"
 #define NAMING_SERVICE_NAME "NameService"
@@ -17,10 +19,11 @@ int EVENTS_EXPECTED_TO_RECEIVE = 9*4;  // 2 consumers get the same events from 2
 #define DOMAIN_NAME "*"
 #define TYPE_NAME "*"
 
-ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> g_result_count = 0;
+std::atomic<int> g_result_count {0};
 
 FilterClient::FilterClient ()
-  :consumer_1 (0),
+  : ifgop_ (CosNotifyChannelAdmin::AND_OP),
+  consumer_1 (0),
   consumer_2 (0),
   supplier_1 (0),
   supplier_2 (0),
@@ -32,8 +35,6 @@ FilterClient::FilterClient ()
   done_ (false)
 {
   g_result_count = 0;
-  // No-Op.
-  ifgop_ = CosNotifyChannelAdmin::AND_OP;
 }
 
 FilterClient::~FilterClient () = default;
@@ -131,7 +132,7 @@ FilterClient::init_consumer (int argc, ACE_TCHAR *argv [])
 void
 FilterClient::wait_ready ()
 {
-  while ( 1 )
+  while (true)
   {
     CosNotifyChannelAdmin::AdminIDSeq_var cons_ids
       = ec_->get_all_consumeradmins ();
@@ -153,7 +154,7 @@ FilterClient::wait_ready ()
 void
 FilterClient::wait_consumer_complete ()
 {
-  int i = 0;
+  int i {};
   const int TIMEOUT = 30;
 
   while ( i < TIMEOUT )
@@ -198,7 +199,7 @@ FilterClient::run_consumer ()
 {
   this->wait_ready ();
 
-  if (g_result_count != EVENTS_EXPECTED_TO_RECEIVE)
+  if (g_result_count.load (std::memory_order_relaxed) != EVENTS_EXPECTED_TO_RECEIVE)
     { // if we still need to wait for events, run the orb.
       while (!this->done_)
         if (this->orb_->work_pending ())
@@ -285,7 +286,7 @@ FilterClient::create_EC ()
 void
 FilterClient::get_EC ()
 {
-  int i = 0;
+  int i {};
   const int TIMEOUT = 20;
   while (i < TIMEOUT)
   {
@@ -311,7 +312,7 @@ FilterClient::get_EC ()
 void
 FilterClient::create_supplieradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_, adminid);
@@ -473,7 +474,7 @@ FilterClient::verify_filter (CosNotifyFilter::FilterAdmin_var& admin,
 
   ACE_ASSERT (infos->length () == 2);
 
-  u_int index = 0;
+  u_int index {};
 
   for (index = 0; index < infos->length (); ++ index)
   {
@@ -496,19 +497,19 @@ FilterClient::verify_filter (CosNotifyFilter::FilterAdmin_var& admin,
 
   if (modify_constraint_)
   {
-    CosNotifyFilter::ConstraintIDSeq_var ids = new CosNotifyFilter::ConstraintIDSeq (2);
-    ids->length (2);
+    CosNotifyFilter::ConstraintIDSeq_var constraint_ids = new CosNotifyFilter::ConstraintIDSeq (2);
+    constraint_ids->length (2);
     for (index = 0; index < infos->length (); ++ index)
     {
-      ids[index] = infos[index].constraint_id;
+      constraint_ids[index] = infos[index].constraint_id;
       ACE_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t)modify constraint %d \n"), ids[index]));
+      ACE_TEXT ("(%P|%t)modify constraint %d \n"), constraint_ids[index]));
 
       infos[index].constraint_expression.constraint_expr
         = CORBA::string_dup (mod_constraint_expr);
     }
 
-    filter->modify_constraints (ids.in (), infos.in());
+    filter->modify_constraints (constraint_ids.in (), infos.in());
   }
 }
 
@@ -662,10 +663,13 @@ Filter_StructuredPushConsumer::push_structured_event
     my_name_.fast_rep (), val));
 
     ACE_DEBUG ((LM_DEBUG,
-    ACE_TEXT ("event count %d\n"), g_result_count.value ()));
+                ACE_TEXT ("event count %d\n"),
+                g_result_count.load (std::memory_order_relaxed)));
 
-    if (++g_result_count == EVENTS_EXPECTED_TO_RECEIVE)
+    if (g_result_count.fetch_add (1, std::memory_order_relaxed) + 1 == EVENTS_EXPECTED_TO_RECEIVE)
+    {
       this->filter_->done (); // all events received, we're done.
+    }
 }
 
 void

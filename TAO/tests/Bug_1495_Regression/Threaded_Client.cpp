@@ -25,7 +25,7 @@ struct Options
   ACE_TCHAR const *ior_output_file {ACE_TEXT ("thr_server.ior")};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:o:"));
@@ -56,7 +56,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       ACE_Argv_Type_Converter main_args_s (argc, argv);
@@ -65,7 +64,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (main_args_s.get_argc (),
                          main_args_s.get_TCHAR_argv (),
                          "Server_ORB");
-    // Parse command line
+      // Parse the command line.
+      Options options;
       if (parse_args (argc, argv, options) == -1)
         {
           return -1;
@@ -78,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                me,
                                ACE_Thread_Manager::instance ());
 
-      if (server_task.activate (THR_JOINABLE, 1, 1) == -1)
+      if (server_task.activate (THR_JOINABLE, 1, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating the server task."));
           return -1;
@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  corb.in (),
                                  ACE_Thread_Manager::instance ());
 
-        if (client_task.activate (THR_JOINABLE, 1, 1) == -1)
+        if (client_task.activate (THR_JOINABLE, 1, true) == -1)
           {
             ACE_ERROR ((LM_ERROR, "Error activating client thread.\n"));
             return -1;

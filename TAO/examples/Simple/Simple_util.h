@@ -71,7 +71,7 @@ private:
   ACE_TCHAR *ior_output_file_ {};
 
   /// Flag to indicate whether naming service could be used
-  int naming_;
+  bool naming_ {};
 
   /// Used test the INS.
   ACE_TCHAR *ins_ {};
@@ -96,7 +96,7 @@ template <class ServerInterface>
 class Client
 {
 public:
-  Client ();
+  Client () = default;
   ~Client ();
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
@@ -150,10 +150,10 @@ private:
   ServerInterface_var server_;
 
   /// Flag to use the naming service
-  int naming_;
+  bool naming_ {};
 
   /// Flag for shutting down the server
-  int do_shutdown_;
+  bool do_shutdown_ {};
 };
 
 #include "Simple_util.cpp"

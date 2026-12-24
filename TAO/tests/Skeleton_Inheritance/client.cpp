@@ -1,28 +1,25 @@
 #include "idl_3C.h"
 
 #include "ace/Get_Opt.h"
+#include <string>
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        ior.assign (get_opts.opt_arg ());
         break;
 
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
+                           ACE_TEXT ("usage:  %s -k <ior>\n"),
                            argv[0]),
                           -1);
       }
@@ -37,22 +34,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
-      ::Skeleton_Inheritance::Interface_3_var if_3 =
+      ::Skeleton_Inheritance::Interface_3_var const if_3 =
         ::Skeleton_Inheritance::Interface_3::_narrow (tmp.in ());
 
       if (CORBA::is_nil (if_3.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil ::Skeleton_Inheritance::Interface_1 "
-                             "reference <%s>\n",
-                             ior),
+                             ACE_TEXT ("Nil ::Skeleton_Inheritance::Interface_1 "
+                                       "reference <%s>\n"),
+                             ior.c_str ()),
                             1);
         }
 

@@ -1,10 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/default_resource.h"
 
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_strings.h"
+
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -12,8 +13,7 @@ TAO_AV_Default_Resource_Factory::TAO_AV_Default_Resource_Factory ()
 {
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Default_Resource_Factory::TAO_AV_Default_Resource_Factory %d\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_Default_Resource_Factory::TAO_AV_Default_Resource_Factory\n"));
     }
 }
 
@@ -41,8 +41,7 @@ TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory ()
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_Default_Resource_Factory::~TAO_AV_Default_Resource_Factory\n"));
     }
 }
 
@@ -51,13 +50,10 @@ TAO_AV_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
 {
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Default_Resource_Factory::init\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_Default_Resource_Factory::init\n"));
     }
 
-  int curarg = 0;
-
-  for (curarg = 0; curarg < argc; ++curarg)
+  for (int curarg {}; curarg < argc; ++curarg)
     {
       if (ACE_OS::strcasecmp (argv[curarg],
                               ACE_TEXT("-AVTransportFactory")) == 0)
@@ -70,11 +66,17 @@ TAO_AV_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
               ACE_NEW_RETURN (item,
                               TAO_AV_Transport_Item (ACE_TEXT_ALWAYS_CHAR(argv[curarg])),
                               -1);
+              std::unique_ptr<TAO_AV_Transport_Item> item_owner (item);
               if (tset->insert (item) == -1)
-                ORBSVCS_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) Unable to add transport factories for %s: %p\n"),
-
-              argv[curarg]));
+                {
+                  ORBSVCS_ERROR ((LM_ERROR,
+                                  ACE_TEXT ("(%P|%t) Unable to add transport factories for %s: %p\n"),
+                                  argv[curarg], ACE_TEXT ("insert")));
+                }
+              else
+              {
+                item_owner.release ();
+              }
             }
         }
       else if (ACE_OS::strcasecmp (argv[curarg],
@@ -88,11 +90,17 @@ TAO_AV_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
               ACE_NEW_RETURN (item,
                               TAO_AV_Flow_Protocol_Item (ACE_TEXT_ALWAYS_CHAR(argv[curarg])),
                               -1);
+              std::unique_ptr<TAO_AV_Flow_Protocol_Item> item_owner (item);
               if (fpset->insert (item) == -1)
-                ORBSVCS_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) Unable to add flow protocol factories for %s: %p\n"),
-
-              argv[curarg]));
+                {
+                  ORBSVCS_ERROR ((LM_ERROR,
+                                  ACE_TEXT ("(%P|%t) Unable to add flow protocol factories for %s: %p\n"),
+                                  argv[curarg], ACE_TEXT ("insert")));
+                }
+              else
+              {
+                item_owner.release ();
+              }
             }
         }
     }

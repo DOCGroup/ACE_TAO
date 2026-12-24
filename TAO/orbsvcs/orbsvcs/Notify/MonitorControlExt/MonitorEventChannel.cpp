@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 
 #include "ace/Monitor_Point_Registry.h"
@@ -14,6 +12,9 @@
 #include "orbsvcs/Notify/ProxySupplier.h"
 #include "orbsvcs/Notify/ProxyConsumer.h"
 #include "orbsvcs/Notify/ThreadPool_Task.h"
+
+#include <cstring>
+#include <string>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -206,7 +207,7 @@ class QueueOverflows:
   public Monitor_Base
 {
 public:
-  QueueOverflows (ACE_CString const& name)
+  explicit QueueOverflows (ACE_CString const& name)
   : Monitor_Base (
       name.c_str (),
       Monitor_Control_Types::MC_COUNTER) {
@@ -404,7 +405,7 @@ TAO_MonitorEventChannel::map_supplier_proxy (CosNotifyChannelAdmin::ProxyID id, 
     {
       delete rcsc;
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to add control: %s\n",
+                  "Unable to add control: %C\n",
                   full.c_str ()));
     }
 }
@@ -451,7 +452,7 @@ TAO_MonitorEventChannel::map_consumer_proxy (CosNotifyChannelAdmin::ProxyID id, 
     {
       delete rcsc;
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to add control: %s\n",
+                  "Unable to add control: %C\n",
                   full.c_str ()));
     }
 }
@@ -546,7 +547,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, timestamp))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -566,7 +567,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, consumers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -586,7 +587,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, consumers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -606,7 +607,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, tconsumers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -627,7 +628,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, suppliers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -648,7 +649,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, suppliers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -668,7 +669,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, conadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -688,7 +689,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, conadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -709,7 +710,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, supadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -730,7 +731,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, supadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -749,7 +750,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, events))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -779,7 +780,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, oldest))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -798,7 +799,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, slowest))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -813,8 +814,8 @@ TAO_MonitorEventChannel::add_stats (char const *name)
                         CORBA::NO_MEMORY ());
       if (!this->register_statistic (stat_name, overflows))
         {
-          delete overflows;
-          ORBSVCS_ERROR ((LM_ERROR, "Unable to add statistic: %s\n",
+          overflows->remove_ref ();
+          ORBSVCS_ERROR ((LM_ERROR, "Unable to add statistic: %C\n",
                       stat_name.c_str ()));
         }
 
@@ -836,7 +837,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
         {
           delete sd;
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add control: %s\n",
+                      "Unable to add control: %C\n",
                       this->name_.c_str ()));
         }
     }
@@ -880,9 +881,8 @@ TAO_MonitorEventChannel::named_new_for_consumers (
 
       if (name == nullptr)
         {
-          char idname[64];
-          ACE_OS::sprintf (idname, "%d", id);
-          full += idname;
+          std::string const id_name = std::to_string (id);
+          full += id_name.c_str ();
         }
       else
         {
@@ -947,9 +947,8 @@ TAO_MonitorEventChannel::named_new_for_suppliers (
 
       if (name == nullptr)
         {
-          char idname[64];
-          ACE_OS::sprintf (idname, "%d", id);
-          full += idname;
+          std::string const id_name = std::to_string (id);
+          full += id_name.c_str ();
         }
       else
         {
@@ -1199,7 +1198,7 @@ TAO_MonitorEventChannel::calculate_queue_size (bool count)
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j {}; j < length; j++)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       TAO_Notify_ThreadPool_Task* task =
         this->get_threadpool_task (conadmin_ids[j]);

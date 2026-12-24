@@ -10,6 +10,9 @@
 
 #include "orbsvcs/Trader/Trader.h"
 
+#include <memory>
+#include <vector>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -53,7 +56,7 @@ public:
 
   /// Returns 1 if the property at index @a index is dynamic. Returns a
   /// 0 when the index is out of bounds.
-  int is_dynamic_property(int index);
+  bool is_dynamic_property(int index);
 
   /**
     * Returns value of the property whose index is @a index. If the
@@ -64,8 +67,7 @@ public:
     * CosTradingDynamic::DPEvalFailure exception on failure. If the
     * property index is undefined, the method returns a null pointer.
     */
-  CORBA::Any* property_value(int index);
-
+  CORBA::Any const* property_value(int index);
 
   /**
    * Returns the type of the property whose index is @a index. If the
@@ -88,14 +90,13 @@ protected:
   int supports_dp_;
 
   /**
-   * In order for the client to treat the results of property_value
-   * uniformly, we need to collect the dynamically allocated anys
-   * retrieved from dynamic properties and free them upon deletion. If
-   * we didn't do this, then the property_value method would leak or
-   * cause seg faults, since the client wouldn't be able to tell
-   * whether or not the return value should be freed.
+   * Keep ownership of dynamically allocated Any values retrieved from
+   * dynamic properties. property_value() returns borrowed const pointers,
+   * so callers do not need to decide whether the result should be freed.
    */
-  CORBA::Any** dp_cache_;
+  std::unique_ptr<std::unique_ptr<CORBA::Any>[]> dp_cache_;
+
+private:
 };
 
 /**
@@ -133,14 +134,14 @@ public:
    * defined and dynamic. If the property is undefined, this method
    * will throw a Property_Undefined exception with impunity.
    */
-  int is_dynamic_property(char const* property_name);
+  bool is_dynamic_property(char const *property_name);
 
   /**
     * This method is identical to its counterpart in
     * TAO_Property_Evaluator, except property_value first discovers the
     * index through a string matching lookup.
     */
-  CORBA::Any* property_value(char const* property_name);
+  CORBA::Any const* property_value(char const *property_name);
 
   /**
    * This method is identical to its counterpart in
@@ -206,7 +207,6 @@ public:
   TAO_Policies& operator= (TAO_Policies const&) = delete;
   TAO_Policies (TAO_Policies&&) = delete;
   TAO_Policies& operator= (TAO_Policies&&) = delete;
-#define TAO_NUM_POLICIES  11
   /**
     * This enum represents the relative order that properties are
     * passed from one trader to another. Hence, as recommended by the
@@ -230,29 +230,27 @@ public:
 
   static char const *POLICY_NAMES[];
 
+  /// The "policies" parameter allows the importer to specify how the
+  /// search should be performed as opposed to what sort of services
+  /// should be found in the course of the search. This can be viewed
+  /// as parameterizing the algorithms within the trader
+  /// implementation. The "policies" are a sequence of name-value
+  /// pairs. The names available to an importer depend on the
+  /// implementation of the trader. However, some names are
+  /// standardized where they effect the interpretation of other
+  /// parameters or where they may impact linking and federation of
+  /// traders. If a policy name in this parameter does not obey the
+  /// syntactic rules for legal PolicyName's, then an IllegalPolicyName
+  /// exception is raised. If the type of the value associated with a
+  /// policy differs from that specified in this specification, then a
+  /// PolicyTypeMismatch exception is raised. If subsequent
+  /// processing of a PolicyValue yields any errors (e.g., the
+  /// starting_trader policy value is malformed), then an
+  /// InvalidPolicyValue exception is raised. If the same policy name
+  /// is included two or more times in this parameter, then the
+  /// DuplicatePolicyName exception is raised.
   TAO_Policies (TAO_Trader_Base& trader,
                 CosTrading::PolicySeq const& policies);
-  // BEGIN SPEC
-  // The "policies" parameter allows the importer to specify how the
-  // search should be performed as opposed to what sort of services
-  // should be found in the course of the search. This can be viewed
-  // as parameterizing the algorithms within the trader
-  // implementation. The "policies" are a sequence of name-value
-  // pairs. The names available to an importer depend on the
-  // implementation of the trader. However, some names are
-  // standardized where they effect the interpretation of other
-  // parameters or where they may impact linking and federation of
-  // traders. If a policy name in this parameter does not obey the
-  // syntactic rules for legal PolicyName's, then an IllegalPolicyName
-  // exception is raised. If the type of the value associated with a
-  // policy differs from that specified in this specification, then a
-  // PolicyTypeMismatch exception is raised. If subsequent
-  // processing of a PolicyValue yields any errors (e.g., the
-  // starting_trader policy value is malformed), then an
-  // InvalidPolicyValue exception is raised. If the same policy name
-  // is included two or more times in this parameter, then the
-  // DuplicatePolicyName exception is raised.
-  // END SPEC
   ~TAO_Policies ();
 
   /// The "search_card" policy indicates to the trader the maximum
@@ -318,15 +316,6 @@ public:
 
   CORBA::Boolean exact_type_match () const;
 
-  // BEGIN SPEC
-  // The "exact_type_match" policy indicates to the trader whether the
-  // importer's service type must exactly match an offer's service
-  // type; if not (and by default), then any offer of a type
-  // conformant to the importer's service type is considered.
-  // END SPEC
-
-  // = Federated trader policies (not implemented yet)
-
   /**
    * BEGIN SPEC
    * The "starting_trader" policy facilitates the distribution of the
@@ -346,15 +335,12 @@ public:
    */
   CosTrading::TraderName const* starting_trader () const;
 
+  /// The "link_follow_rule" policy indicates how the client wishes
+  /// links to be followed in the resolution of its query. See the
+  /// discussion in "Link Follow Behavior" on page 16-16 for details.
+
   /// Determine the link follow policy for this query overall.
   CosTrading::FollowOption link_follow_rule () const;
-
-  // BEGIN SPEC
-  //The "link_follow_rule" policy indicates how the client wishes
-  //links to be followed in the resolution of its query. See the
-  //discussion in "Link Follow Behavior" on page 16-16 for details.
-  // END SPEC
-
 
   /**
    * Determine the link follow policy for a given @c link_name.
@@ -368,19 +354,17 @@ public:
    */
   CosTrading::FollowOption link_follow_rule (CosTrading::Link::LinkInfo const& link_info) const;
 
-  CORBA::ULong hop_count () const;
+  /// The "hop_count" policy indicates to the trader the maximum number
+  /// of hops across federation links that should be tolerated in the
+  /// resolution of this query. The hop_count at the current trader is
+  /// determined by taking the minimum of the trader's max_hop_count
+  /// attribute and the importer's hop_count policy, if provided, or
+  /// the trader's def_hop_count attribute if it is not. If the
+  /// resulting value is zero, then no federated queries are
+  /// permitted. If it is greater than zero, then it must be
+  /// decremented before passing on to a federated trader.
 
-  // BEGIN SPEC
-  // The "hop_count" policy indicates to the trader the maximum number
-  // of hops across federation links that should be tolerated in the
-  // resolution of this query. The hop_count at the current trader is
-  // determined by taking the minimum of the trader's max_hop_count
-  // attribute and the importer's hop_count policy, if provided, or
-  // the trader's def_hop_count attribute if it is not. If the
-  // resulting value is zero, then no federated queries are
-  // permitted. If it is greater than zero, then it must be
-  // decremented before passing on to a federated trader.
-  // END SPEC
+  CORBA::ULong hop_count () const;
 
   /// Return the request_id passed to the query method across a link to
   /// another trader.
@@ -415,7 +399,7 @@ private:
   CORBA::Boolean boolean_prop (POLICY_TYPE pol) const;
 
   /// The policies indexable from the enumerated type.
-  CosTrading::Policy* policies_[TAO_NUM_POLICIES];
+  CosTrading::Policy const* policies_[REQUEST_ID + 1] {};
 
   /// For the validating identifier names.
   TAO_Trader_Base& trader_;
@@ -435,9 +419,8 @@ public:
   TAO_Policy_Creator& operator= (TAO_Policy_Creator const&) = delete;
   TAO_Policy_Creator (TAO_Policy_Creator&&) = delete;
   TAO_Policy_Creator& operator= (TAO_Policy_Creator&&) = delete;
-  TAO_Policy_Creator (int num_policies = 0);
 
-  // = Routines to set policies.
+  explicit TAO_Policy_Creator (int num_policies = 0);
 
   /// @name Query cardinalities
   /// @note The specification implies that these limits apply to all offers
@@ -539,7 +522,7 @@ public:
 
 private:
   using Property_Table = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
-                                                  CosTrading::Property*,
+                                                  CosTrading::Property const*,
                                                   ACE_Hash<CORBA::String_var>,
                                                   ACE_Equal_To<CORBA::String_var>,
                                                   ACE_Null_Mutex>;
@@ -587,7 +570,7 @@ public:
   TAO_Offer_Filter& operator= (TAO_Offer_Filter&&) = delete;
   /// Glean from the TypeStruct and Policy setting the appropriate way
   /// to screen unsuitable offers from consideration.
-  TAO_Offer_Filter (TAO_Policies& policies);
+  explicit TAO_Offer_Filter (TAO_Policies& policies);
 
   /// Set the offer filter to screen for offers containing properties
   /// that aren't marked as readonly in this TypeStruct.
@@ -659,11 +642,10 @@ class TAO_Property_Filter
 public:
   using SPECIFIED_PROPS = CosTrading::Lookup::SpecifiedProps;
 
-  /// An accomplice to g++'s insane lust for copy constructors.
   TAO_Property_Filter () : policy_ (CosTrading::Lookup::all) {}
 
   /// Verify that the specified properties are correct.
-  TAO_Property_Filter (SPECIFIED_PROPS const& desired_props);
+  explicit TAO_Property_Filter (SPECIFIED_PROPS const& desired_props);
 
   TAO_Property_Filter (TAO_Property_Filter const&) = default;
   TAO_Property_Filter& operator= (TAO_Property_Filter const&) = default;
@@ -672,9 +654,10 @@ public:
   /// destination offer.
   void filter_offer (CosTrading::Offer* source,
                      CosTrading::Offer& destination);
+  void filter_offer (CosTrading::Offer const* source, CosTrading::Offer& destination);
 
 private:
-  using Prop_Queue = ACE_Unbounded_Queue<CosTrading::Property*>;
+  using Prop_Queue = std::vector<CosTrading::Property const*>;
 
   TAO_String_Set props_;
   CosTrading::Lookup::HowManyProps policy_;

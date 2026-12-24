@@ -8,7 +8,7 @@
 #include "ace/Signal.h"
 #include <memory>
 
-inline void
+[[maybe_unused]] static void
 end_server_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 {
   ACE_Reactor::end_event_loop ();
@@ -75,19 +75,22 @@ Svc_Handler<PEER_STREAM>::handle_input (ACE_HANDLE)
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) in handle_input\n")));
 
-  for (ssize_t r_bytes;
-       (r_bytes = this->peer ().recv (buf,
-                                      sizeof buf)) > 0;
-       )
-    if (ACE_OS::write (ACE_STDOUT,
-                       buf,
-                       r_bytes) != r_bytes)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("ACE::send_n")),
-                          -1);
-      }
+  while (true)
+    {
+      ssize_t const r_bytes = this->peer ().recv (buf, sizeof buf);
+      if (r_bytes <= 0)
+        {
+          break;
+        }
+
+      if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("ACE::send_n")),
+                            -1);
+        }
+    }
   // Send back ack.
   if (this->peer ().send_n ("",
                             1) != 1)
@@ -176,9 +179,6 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::fini ()
   return 0;
 }
 
-template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
-IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::~IPC_Server () = default;
-
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
 IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
@@ -215,7 +215,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
 
   // Performs the iterative server activities.
 
-  while (ACE_Reactor::event_loop_done () == 0)
+  while (!ACE_Reactor::event_loop_done ())
     {
       SVC_HANDLER sh (this->reactor ());
 
@@ -230,14 +230,18 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
         {
           if (errno == EWOULDBLOCK
               && this->reactor ())
-            // Handle the accept asynchronously if necessary.
-            this->reactor ()->handle_events ();
+            {
+              // Handle the accept asynchronously if necessary.
+              this->reactor ()->handle_events ();
+            }
           else
-            // We've probably timed out...
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p on handle %H\n"),
-                        ACE_TEXT ("accept"),
-                        this->acceptor ().get_handle ()));
+            {
+              // We've probably timed out...
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("%p on handle %H\n"),
+                          ACE_TEXT ("accept"),
+                          this->acceptor ().get_handle ()));
+            }
         }
 
       // <SVC_HANDLER>'s destructor closes the stream implicitly but the

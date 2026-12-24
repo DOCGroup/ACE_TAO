@@ -37,7 +37,7 @@ public:
   int close ();
 
   /// Reactor accessor.
-  ACE_Reactor *reactor();
+  ACE_Reactor *reactor () const;
 
 private:
   /// Initialises the name server and registers the Notifier server

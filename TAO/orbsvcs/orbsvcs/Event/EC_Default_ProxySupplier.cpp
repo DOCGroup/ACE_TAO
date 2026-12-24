@@ -15,8 +15,6 @@ TAO_EC_Default_ProxyPushSupplier::TAO_EC_Default_ProxyPushSupplier (
 {
 }
 
-TAO_EC_Default_ProxyPushSupplier::~TAO_EC_Default_ProxyPushSupplier () = default;
-
 void
 TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
       RtecEventComm::PushConsumer_ptr push_consumer,
@@ -36,7 +34,7 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
 
     if (this->is_connected_i ())
       {
-        if (this->event_channel_->consumer_reconnect () == 0)
+        if (!this->event_channel_->consumer_reconnect ())
         {
           throw RtecEventChannelAdmin::AlreadyConnected ();
         }
@@ -47,11 +45,9 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
         this->consumer_ =
           RtecEventComm::PushConsumer::_duplicate (push_consumer);
         this->qos_ = qos;
-        this->child_ =
-          this->event_channel_->filter_builder ()->build (this,
-                                                          this->qos_);
+        this->child_.reset (this->event_channel_->filter_builder ()->build (this, this->qos_));
 
-        this->adopt_child (this->child_);
+        this->adopt_child (this->child_.get ());
 
         TAO_EC_Unlock reverse_lock (*this->lock_);
 
@@ -68,9 +64,9 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
         // this is probably an application error, handle it as
         // gracefully as possible
         if (this->is_connected_i ())
-          {
-            return; // @@ Should we throw
-          }
+        {
+          return; // @@ Should we throw
+        }
       }
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)
@@ -93,14 +89,12 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
 
 #if TAO_EC_ENABLE_DEBUG_MESSAGES
     ORBSVCS_DEBUG ((LM_DEBUG,
-                "Building filters for consumer <%x>.\n",
+                "Building filters for consumer <%@>.\n",
                 this));
 #endif /* TAO_EC_ENABLED_DEBUG_MESSAGES */
-    this->child_ =
-      this->event_channel_->filter_builder ()->build (this,
-                                                      this->qos_);
+    this->child_.reset (this->event_channel_->filter_builder ()->build (this, this->qos_));
 
-    this->adopt_child (this->child_);
+    this->adopt_child (this->child_.get ());
   }
 
   // Notify the event channel...

@@ -18,9 +18,11 @@
 #include "ace/Activation_Queue.h"
 #include "ace/Refcounted_Auto_Ptr.h"
 #include "Refcounted_Auto_Ptr_Test.h"
+#include <atomic>
+#include <memory>
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, unsigned int> Printer::current_instance_ (0);
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, long> Printer::instance_count_ (0);
+std::atomic<unsigned int> Printer::current_instance_ (0);
+std::atomic<long> Printer::instance_count_ (0);
 
 Printer::Printer (char const *message)
   : message_ (message)
@@ -122,7 +124,7 @@ Method_Request_print::Method_Request_print (Printer_var &printer)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Method_Request_print created\n")));
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Printer reference count: %d\n"),
+              ACE_TEXT ("(%t) Printer reference count: %Ld\n"),
               printer_.count ()));
 }
 
@@ -131,7 +133,7 @@ Method_Request_print::~Method_Request_print ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Method_Request_print will be deleted.\n")));
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Printer reference count: %d\n"),
+              ACE_TEXT ("(%t) Printer reference count: %Ld\n"),
               printer_.count ()));
 }
 
@@ -362,6 +364,10 @@ static int test_reset_release ()
   {
     ++errors;
   }
+  if (foe || foe.get () != nullptr || foe.count () != 0)
+  {
+    ++errors;
+  }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Test assignment to null\n")));
   Printer_Ptr fee(new Printer ("4"));
@@ -491,7 +497,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) Printer instance count %d; expecting 0\n"),
-                  Printer::instance_count_.value ()));
+                  Printer::instance_count_.load ()));
       ++test_errors;
     }
 
@@ -528,9 +534,11 @@ run_main (int, ACE_TCHAR *[])
     Printer_var r (printer1);
 
     for (int i = 0; i < n_loops; ++i)
-      // Spawn off the methods, which run in a separate thread as
-      // active object invocations.
-      scheduler->print (r);
+      {
+        // Spawn off the methods, which run in a separate thread as
+        // active object invocations.
+        scheduler->print (r);
+      }
   }
 
   // Close things down.
@@ -547,7 +555,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) Printer instance count %d; expecting 0\n"),
-                  Printer::instance_count_.value ()));
+                  Printer::instance_count_.load ()));
       ++test_errors;
     }
 

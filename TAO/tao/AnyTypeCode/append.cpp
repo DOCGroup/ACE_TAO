@@ -22,6 +22,8 @@
 
 #include "ace/Dynamic_Service.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Encode instances of arbitrary data types based only on typecode.
@@ -35,7 +37,7 @@ TAO_Marshal_Primitive::append (CORBA::TypeCode_ptr tc,
                                TAO_InputCDR *src,
                                TAO_OutputCDR *dest)
 {
-  CORBA::Boolean continue_append = true;
+  CORBA::Boolean continue_append {true};
   TAO::traverse_status retval =
     TAO::TRAVERSE_CONTINUE; // status of encode operation
 
@@ -79,7 +81,7 @@ TAO_Marshal_Primitive::append (CORBA::TypeCode_ptr tc,
         CORBA::UShort const length = (tc->fixed_digits () + 2) / 2;
         for (CORBA::UShort i {}; i < length && continue_append; ++i)
           {
-            ACE_CDR::Octet octet;
+            ACE_CDR::Octet octet {};
             continue_append = src->read_octet (octet)
               && dest->write_octet (octet);
           }
@@ -91,7 +93,7 @@ TAO_Marshal_Primitive::append (CORBA::TypeCode_ptr tc,
     }
 
   if (retval == TAO::TRAVERSE_CONTINUE
-      && continue_append == 1)
+      && continue_append)
   {
     return TAO::TRAVERSE_CONTINUE;
   }
@@ -146,18 +148,17 @@ TAO_Marshal_TypeCode::append (CORBA::TypeCode_ptr,
                               TAO_InputCDR *src,
                               TAO_OutputCDR *dest)
 {
-  CORBA::Boolean continue_append = true;
+  CORBA::Boolean continue_append {true};
   TAO::traverse_status retval =
     TAO::TRAVERSE_CONTINUE;
   CORBA::ULong kind {};
 
   // Decode the "kind" field of the typecode from the src for further
   // use. However, also write it back into the destination
-  continue_append = (CORBA::Boolean) (src->read_ulong (kind)
-                                      ? dest->write_ulong (kind)
-                                      : false);
+  continue_append = src->read_ulong (kind)
+                  && dest->write_ulong (kind);
 
-  if (continue_append == true)
+  if (continue_append)
     {
       // Typecodes with empty parameter lists all have preallocated
       // constants.  We use those to reduce memory consumption and
@@ -235,7 +236,7 @@ TAO_Marshal_TypeCode::append (CORBA::TypeCode_ptr,
         }
     }
 
-  if (continue_append == 1 && retval == TAO::TRAVERSE_CONTINUE)
+  if (continue_append && retval == TAO::TRAVERSE_CONTINUE)
     {
       return TAO::TRAVERSE_CONTINUE;
     }
@@ -263,7 +264,7 @@ TAO_Marshal_ObjRef::append (CORBA::TypeCode_ptr,
                             TAO_InputCDR *src,
                             TAO_OutputCDR *dest)
 {
-  CORBA::Boolean continue_append = true;
+  CORBA::Boolean continue_append {true};
 
   // First, append the type hint. This will be the type_id encoded in an
   // object reference.
@@ -282,27 +283,25 @@ TAO_Marshal_ObjRef::append (CORBA::TypeCode_ptr,
 
   // get the count of profiles that follow. This will tell us the
   // length of the sequence
-  continue_append = (CORBA::Boolean) (src->read_ulong (profiles)
-                                      ? dest->write_ulong (profiles)
-                                      : 0);
+  continue_append = src->read_ulong (profiles)
+                 && dest->write_ulong (profiles);
 
   // No profiles means a NIL objref.
-  while (profiles-- != 0 && continue_append)
+  while (profiles != 0 && continue_append)
     {
+      --profiles;
       CORBA::ULong tag {};
 
       // get the profile ID tag
-      if ((continue_append = (CORBA::Boolean) (src->read_ulong (tag)
-                                               ? dest->write_ulong (tag)
-                                               : 0))  == 0)
+      continue_append = src->read_ulong (tag) && dest->write_ulong (tag);
+      if (!continue_append)
         {
           continue;
         }
 
       CORBA::ULong length {};
-      if ((continue_append = (CORBA::Boolean) (src->read_ulong (length)
-                              ? dest->write_ulong (length)
-                              : 0)) == 0)
+      continue_append = src->read_ulong (length) && dest->write_ulong (length);
+      if (!continue_append)
         {
           continue;
         }
@@ -313,14 +312,12 @@ TAO_Marshal_ObjRef::append (CORBA::TypeCode_ptr,
       ACE_NEW_RETURN (body,
                       CORBA::Octet[length],
                       TAO::TRAVERSE_STOP);
-      continue_append =
-        (CORBA::Boolean) (src->read_octet_array (body, length)
-                          ? dest->write_octet_array (body, length)
-                          : 0);
-      delete [] body;
+      std::unique_ptr<CORBA::Octet[]> const body_guard (body);
+      continue_append = src->read_octet_array (body_guard.get (), length)
+                     && dest->write_octet_array (body_guard.get (), length);
     }
 
-  if (continue_append == 1)
+  if (continue_append)
     {
       return TAO::TRAVERSE_CONTINUE;
     }
@@ -382,14 +379,14 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
   CORBA::ULong const kind = discrim_tc->kind ();
 
   // Save the discriminator value in a temporary variable...
-  CORBA::Short short_v = CORBA::Short();
-  CORBA::UShort ushort_v = CORBA::UShort();
-  CORBA::Long long_v = CORBA::Long();
-  CORBA::ULong ulong_v = CORBA::ULong();
-  CORBA::ULong enum_v = CORBA::ULong();
-  CORBA::Char char_v = CORBA::Char();
-  CORBA::WChar wchar_v = CORBA::WChar();
-  CORBA::Boolean boolean_v = false;
+  CORBA::Short short_v {};
+  CORBA::UShort ushort_v {};
+  CORBA::Long long_v {};
+  CORBA::ULong ulong_v {};
+  CORBA::ULong enum_v {};
+  CORBA::Char char_v {};
+  CORBA::WChar wchar_v {};
+  CORBA::Boolean boolean_v {false};
 
   switch (kind)
     {
@@ -653,7 +650,7 @@ TAO_Marshal_String::append (CORBA::TypeCode_ptr,
                             TAO_InputCDR *src,
                             TAO_OutputCDR *dest)
 {
-  CORBA::Boolean continue_append = true;
+  CORBA::Boolean continue_append {true};
 
   // On decode, omit the check against specified string bounds, and
   // cope with illegal "zero length" strings (all lengths on the wire
@@ -664,7 +661,7 @@ TAO_Marshal_String::append (CORBA::TypeCode_ptr,
   // but we will accept them when it's clear how to do so.
 
   continue_append = dest->append_string (*src);
-  if (continue_append == 1)
+  if (continue_append)
     {
       return TAO::TRAVERSE_CONTINUE;
     }
@@ -690,7 +687,10 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
   // here, on the "be gracious in what you accept" principle.  We
   // don't generate illegal sequences (i.e. length > bounds).
 
-  CORBA::Boolean const continue_append = (CORBA::Boolean) (src->read_ulong (bounds) ? dest->write_ulong (bounds) : 0);
+  CORBA::Boolean const continue_append {
+    (CORBA::Boolean) (src->read_ulong (bounds)
+                      ? dest->write_ulong (bounds)
+                      : 0)};
 
   if (!continue_append)
     {
@@ -888,8 +888,9 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
           break;
 
         default:
-          while (bounds-- && retval == TAO::TRAVERSE_CONTINUE)
+          while (bounds != 0 && retval == TAO::TRAVERSE_CONTINUE)
             {
+              --bounds;
               retval = TAO_Marshal_Object::perform_append (tc2.in (), src, dest);
             }
           break;
@@ -1101,8 +1102,9 @@ TAO_Marshal_Array::append (CORBA::TypeCode_ptr  tc,
       }
       break;
     default:
-      while (bounds-- && retval == TAO::TRAVERSE_CONTINUE)
+      while (bounds != 0 && retval == TAO::TRAVERSE_CONTINUE)
         {
+          --bounds;
           retval = TAO_Marshal_Object::perform_append (tc2.in (), src, dest);
         }
       break;
@@ -1130,7 +1132,7 @@ TAO_Marshal_Alias::append (CORBA::TypeCode_ptr  tc,
 {
   // Typecode of the aliased type.
   CORBA::TypeCode_var tc2;
-  CORBA::Boolean const continue_append = true;
+  CORBA::Boolean const continue_append {true};
 
   // Status of decode operation.
   TAO::traverse_status retval =
@@ -1141,7 +1143,7 @@ TAO_Marshal_Alias::append (CORBA::TypeCode_ptr  tc,
   retval = TAO_Marshal_Object::perform_append (tc2.in (), src, dest);
 
   if (retval == TAO::TRAVERSE_CONTINUE
-      && continue_append == true)
+      && continue_append)
   {
     return TAO::TRAVERSE_CONTINUE;
   }
@@ -1168,7 +1170,7 @@ TAO_Marshal_Except::append (CORBA::TypeCode_ptr  tc,
 {
   TAO::traverse_status retval =
     TAO::TRAVERSE_CONTINUE;
-  CORBA::Boolean continue_append = true;
+  CORBA::Boolean continue_append {true};
   CORBA::TypeCode_var param;
 
   // first append the RepositoryID
@@ -1181,7 +1183,7 @@ TAO_Marshal_Except::append (CORBA::TypeCode_ptr  tc,
   for (CORBA::ULong i {};
        i < member_count
          && retval == TAO::TRAVERSE_CONTINUE
-         && continue_append == 1;
+         && continue_append;
        ++i)
     {
       param = tc->member_type (i);
@@ -1192,7 +1194,7 @@ TAO_Marshal_Except::append (CORBA::TypeCode_ptr  tc,
     }
 
   if (retval == TAO::TRAVERSE_CONTINUE
-      && continue_append == 1)
+      && continue_append)
   {
     return TAO::TRAVERSE_CONTINUE;
   }
@@ -1211,7 +1213,7 @@ TAO_Marshal_WString::append (CORBA::TypeCode_ptr,
                              TAO_InputCDR *src,
                              TAO_OutputCDR *dest)
 {
-  CORBA::Boolean continue_append = true;
+  CORBA::Boolean continue_append {true};
 
   // On decode, omit the check against specified wstring bounds, and
   // cope with illegal "zero length" strings (all lengths on the wire
@@ -1223,7 +1225,7 @@ TAO_Marshal_WString::append (CORBA::TypeCode_ptr,
 
   continue_append = dest->append_wstring (*src);
 
-  if (continue_append == 1)
+  if (continue_append)
     {
       return TAO::TRAVERSE_CONTINUE;
     }
@@ -1250,7 +1252,7 @@ TAO_Marshal_Value::append (CORBA::TypeCode_ptr  tc,
   // first-time/nested appends so that we won't attempt to
   // append rep_id several times.
   //
-  if (this->nested_processing_ == 0)
+  if (!this->nested_processing_)
     {
       this->nested_processing_ = true;
 

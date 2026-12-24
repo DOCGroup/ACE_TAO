@@ -1,22 +1,17 @@
 #include "Supplier.h"
 
-
-#include "tao/ORB_Core.h"
-
 TAO_Notify_ThreadPool_Supplier::TAO_Notify_ThreadPool_Supplier (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
-    , proxy_consumer_id_ (0)
-    , expected_consumer_count_ (2)
-    , consumers_connected_ (lock_)
-    , consumer_count_ (0)
-    , max_events_ (10)
-    , proxy_consumer_thread_count_ (0)
+  , consumers_connected_ (lock_)
 {
 }
 
 void
-TAO_Notify_ThreadPool_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_var& admin, int expected_consumer_count ,int max_events,
-                       int proxy_consumer_thread_count)
+TAO_Notify_ThreadPool_Supplier::init (
+  CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
+  int expected_consumer_count,
+  int max_events,
+  int proxy_consumer_thread_count)
 {
   if (expected_consumer_count < 0 || static_cast<size_t> (expected_consumer_count) > test_max_consumers)
     {
@@ -54,7 +49,7 @@ TAO_Notify_ThreadPool_Supplier::run ()
       for (int j {}; j < this->expected_consumer_count_; ++j)
         {
           // send the event
-          this->send_event (this->event_[j]);
+          this->send_event (this->events_[j]);
         }
     }
 
@@ -81,9 +76,9 @@ TAO_Notify_ThreadPool_Supplier::connect ()
       // Narrow to the extended interface.
       NotifyExt::SupplierAdmin_var admin_ext = NotifyExt::SupplierAdmin::_narrow (this->admin_.in ());
 
-      NotifyExt::ThreadPoolParams tp_params = { NotifyExt::CLIENT_PROPAGATED, 0,
-                                                0, static_cast<CORBA::ULong> (this->proxy_consumer_thread_count_),
-                                                0, 0, 0, 0, 0 };
+      NotifyExt::ThreadPoolParams tp_params {};
+      tp_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
+      tp_params.static_threads = static_cast<CORBA::ULong> (this->proxy_consumer_thread_count_);
 
       CosNotification::QoSProperties qos (1);
       qos.length (1);
@@ -91,14 +86,17 @@ TAO_Notify_ThreadPool_Supplier::connect ()
       qos[0].value <<= tp_params;
 
       // Obtain the proxy. The QoS is applied to the POA in which the Proxy is hosted.
-      proxyconsumer = admin_ext->obtain_notification_push_consumer_with_qos (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                                                   , proxy_consumer_id_, qos);
+      proxyconsumer = admin_ext->obtain_notification_push_consumer_with_qos (
+        CosNotifyChannelAdmin::STRUCTURED_EVENT,
+        this->proxy_consumer_id_,
+        qos);
     }
   else
     {
       // Obtain the proxy.
-      proxyconsumer = this->admin_->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                                       , proxy_consumer_id_);
+      proxyconsumer = this->admin_->obtain_notification_push_consumer (
+        CosNotifyChannelAdmin::STRUCTURED_EVENT,
+        this->proxy_consumer_id_);
     }
 
   ACE_ASSERT (!CORBA::is_nil (proxyconsumer.in ()));
@@ -110,9 +108,11 @@ TAO_Notify_ThreadPool_Supplier::connect ()
   ACE_ASSERT (!CORBA::is_nil (proxy_consumer_.in ()));
 
   // connect to the proxyconsumer.
-  proxy_consumer_->connect_structured_push_supplier (objref.in ());
+  this->proxy_consumer_->connect_structured_push_supplier (objref.in ());
 
-  ACE_DEBUG ((LM_DEBUG, "(%P,%t) Created Supplier %d with %d threads at the ProxyConsumer\n", proxy_consumer_id_,
+  ACE_DEBUG ((LM_DEBUG,
+              "(%P,%t) Created Supplier %d with %d threads at the ProxyConsumer\n",
+              this->proxy_consumer_id_,
               this->proxy_consumer_thread_count_));
 }
 
@@ -135,8 +135,9 @@ TAO_Notify_ThreadPool_Supplier::deactivate ()
 }
 
 void
-TAO_Notify_ThreadPool_Supplier::subscription_change (CosNotification::EventTypeSeq const & added,
-                                      CosNotification::EventTypeSeq const & /*removed */)
+TAO_Notify_ThreadPool_Supplier::subscription_change (
+  CosNotification::EventTypeSeq const& added,
+  CosNotification::EventTypeSeq const& /*removed*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
@@ -144,9 +145,11 @@ TAO_Notify_ThreadPool_Supplier::subscription_change (CosNotification::EventTypeS
   // Only 1 consumer connects at a time.
   if (added.length () > 0 && this->consumer_count_ < this->expected_consumer_count_)
     {
-      // Set the domain and type nams in the event's fixed header.
-      this->event_[consumer_count_].header.fixed_header.event_type.domain_name = CORBA::string_dup(added[0].domain_name);
-      this->event_[consumer_count_].header.fixed_header.event_type.type_name = CORBA::string_dup(added[0].type_name);
+      // Set the domain and type names in the event's fixed header.
+      this->events_[this->consumer_count_].header.fixed_header.event_type.domain_name =
+        CORBA::string_dup (added[0].domain_name.in ());
+      this->events_[this->consumer_count_].header.fixed_header.event_type.type_name =
+        CORBA::string_dup (added[0].type_name.in ());
 
       ++this->consumer_count_;
 
@@ -164,7 +167,7 @@ TAO_Notify_ThreadPool_Supplier::send_event (CosNotification::StructuredEvent con
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  proxy_consumer_->push_structured_event (event);
+  this->proxy_consumer_->push_structured_event (event);
 }
 
 void

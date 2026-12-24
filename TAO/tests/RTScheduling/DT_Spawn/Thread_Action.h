@@ -4,13 +4,12 @@
 #include "tao/RTScheduling/RTScheduler.h"
 #include "ace/Log_Msg.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
-#include "ace/SString.h"
+#include <string>
 
 class Data
 {
  public:
-  ACE_CString data;
+  std::string data;
   RTScheduling::Current_var current;
 };
 
@@ -18,15 +17,12 @@ class Test_Thread_Action:
 public RTScheduling::ThreadAction
 {
  public:
-  Test_Thread_Action ();
+  Test_Thread_Action () = default;
 
   void _cxx_do (CORBA::VoidData data) override;
 };
 
 #endif /*Thread_Action_H*/
-
-
-Test_Thread_Action::Test_Thread_Action () = default;
 
 void
 Test_Thread_Action::_cxx_do (CORBA::VoidData data)
@@ -41,17 +37,17 @@ Test_Thread_Action::_cxx_do (CORBA::VoidData data)
   std::memcpy (&count, id->get_buffer (), id->length ());
 
   ACE_DEBUG ((LM_DEBUG,
-              "The spawned DT Guid is %d\n",
+              "The spawned DT Guid is %B\n",
               count));
 
   RTScheduling::Current::NameList_var segment_name_list =
     tmp->current->current_scheduling_segment_names ();
 
   ACE_DEBUG ((LM_DEBUG,
-              "Segment Names for DT %d:\n",
+              "Segment Names for DT %B:\n",
               count));
 
-  for (unsigned int i = 0; i < segment_name_list->length (); i++)
+  for (CORBA::ULong i {}; i < segment_name_list->length (); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "%C\n",

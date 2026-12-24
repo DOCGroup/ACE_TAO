@@ -8,8 +8,12 @@
 class Checkpointable
 {
 public:
-  virtual
-  ~Checkpointable ();
+  Checkpointable () = default;
+  Checkpointable (Checkpointable const &) = delete;
+  Checkpointable (Checkpointable &&) = delete;
+  Checkpointable &operator= (Checkpointable const &) = delete;
+  Checkpointable &operator= (Checkpointable &&) = delete;
+  virtual ~Checkpointable () = default;
 
   virtual CORBA::Any*
   get_state ();

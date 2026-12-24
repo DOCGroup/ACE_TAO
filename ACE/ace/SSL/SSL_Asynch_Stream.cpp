@@ -827,7 +827,7 @@ ACE_SSL_Asynch_Stream::print_error (int err_ssl,
 
 #if OPENSSL_VERSION_NUMBER >= 0x0090601fL
   // OpenSSL < 0.9.6a doesn't have ERR_error_string_n() function.
-  unsigned long lerr = 0;
+  unsigned long lerr {};
   char buf[1024];
 
   while ((lerr = ERR_get_error()) != 0)

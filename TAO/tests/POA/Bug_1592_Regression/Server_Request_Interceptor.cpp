@@ -1,10 +1,10 @@
 #include "Server_Request_Interceptor.h"
+
 #include <cstring>
 
 CORBA::Boolean receive_request_service_contexts_called = false;
 CORBA::Boolean receive_request_called = false;
 CORBA::Boolean ending_interception_point_called = false;
-
 
 Server_Request_Interceptor::Server_Request_Interceptor () = default;
 
@@ -27,7 +27,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
 
   if (std::strcmp (op.in (), "shutdown") != 0)
     {
-      if (::receive_request_service_contexts_called != 0)
+      if (::receive_request_service_contexts_called)
         {
           throw CORBA::INTERNAL ();
         }
@@ -44,7 +44,7 @@ Server_Request_Interceptor::receive_request (
 
   if (std::strcmp (op.in (), "shutdown") != 0)
     {
-      if (::receive_request_called != 0)
+      if (::receive_request_called)
         {
           throw CORBA::INTERNAL ();
         }
@@ -61,7 +61,7 @@ Server_Request_Interceptor::send_reply (
 
   if (std::strcmp (op.in (), "shutdown") != 0)
     {
-      if (::ending_interception_point_called != 0)
+      if (::ending_interception_point_called)
         {
           throw CORBA::INTERNAL ();
         }
@@ -78,7 +78,7 @@ Server_Request_Interceptor::send_exception (
 
   if (std::strcmp (op.in (), "shutdown") != 0)
     {
-      if (::ending_interception_point_called != 0)
+      if (::ending_interception_point_called)
         {
           throw CORBA::INTERNAL ();
         }
@@ -95,7 +95,7 @@ Server_Request_Interceptor::send_other (
 
   if (std::strcmp (op.in (), "shutdown") != 0)
     {
-      if (::ending_interception_point_called != 0)
+      if (::ending_interception_point_called)
         {
           throw CORBA::INTERNAL ();
         }

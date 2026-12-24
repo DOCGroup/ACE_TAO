@@ -131,7 +131,6 @@ FP_Task::perform_task ()
     {
       job_->work (this->load_, this->importance_);
 
-
       for (int j = 0; j < this->iter_; ++j)
         {
           ACE_Time_Value run_time = ACE_OS::gettimeofday () - *base_time_;

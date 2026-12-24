@@ -137,7 +137,7 @@ private:
 
   /// Indicates if TAO_Singleton_Manager is registered with the
   /// ACE_Object_Manager.
-  int registered_with_object_manager_;
+  int registered_with_object_manager_ {-1};
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   /// Lock that is used to guard internal structures.

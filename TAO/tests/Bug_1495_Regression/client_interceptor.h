@@ -20,9 +20,8 @@ class Echo_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  // = Client-side echo interceptor.  For checking interceptor visually only.
 public:
-  Echo_Client_Request_Interceptor (char const *orb_id);
+  explicit Echo_Client_Request_Interceptor (char const *orb_id);
   ~Echo_Client_Request_Interceptor () override = default;
 
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
@@ -46,10 +45,10 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
 private:
-  char const *myname_;
+  char const * const myname_;
 
   /// ID of the ORB where this interceptor was created, usually from ORBInitInfo.
-  CORBA::String_var orb_id_;
+  CORBA::String_var const orb_id_;
 };
 
 #if defined(_MSC_VER)

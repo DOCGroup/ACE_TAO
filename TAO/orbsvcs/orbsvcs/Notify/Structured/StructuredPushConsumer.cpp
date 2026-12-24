@@ -9,11 +9,9 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_StructuredPushConsumer::TAO_Notify_StructuredPushConsumer (TAO_Notify_ProxySupplier* proxy)
-  :TAO_Notify_Consumer (proxy), connection_valid(0)
+  : TAO_Notify_Consumer (proxy)
 {
 }
-
-TAO_Notify_StructuredPushConsumer::~TAO_Notify_StructuredPushConsumer () = default;
 
 void
 TAO_Notify_StructuredPushConsumer::init (CosNotifyComm::StructuredPushConsumer_ptr push_consumer)
@@ -84,7 +82,7 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const &event)
   TAO_Notify_Event::translate (event, notification);
 
   // Check if we have to validate connection
-  if ( !connection_valid ) {
+  if (!this->connection_valid_) {
     try
       {
         CORBA::PolicyList_var inconsistent_policies;
@@ -98,10 +96,10 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const &event)
             ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) Found bad connection.\n"));
           }
       }
-    connection_valid = 1;
+    this->connection_valid_ = true;
   }
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   this->push_consumer_->push_structured_event (notification);
 }
@@ -117,7 +115,7 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const 
   //--cj end
 
   // Check if we have to validate connection
-  if ( !connection_valid ) {
+  if (!this->connection_valid_) {
     try
       {
         CORBA::PolicyList_var inconsistent_policies;
@@ -131,10 +129,10 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const 
             ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) Found bad connection.\n"));
           }
       }
-    connection_valid = 1;
+    this->connection_valid_ = true;
   }
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   this->push_consumer_->push_structured_event (event);
 }

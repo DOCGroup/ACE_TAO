@@ -4,7 +4,7 @@
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  char const *str = "Some string";
+  constexpr char str[] = "Some string";
   constexpr CORBA::ULong initial_length = 100;
   constexpr CORBA::ULong shortened_length = initial_length - 1;
 
@@ -16,7 +16,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   // Save a pointer to the whole buffer.
-  char const * const *wholebuf = seq.get_buffer ();
+  char const *const *const wholebuf {seq.get_buffer ()};
 
   // This call should reinitialize the 100th element
   // (the fact that the shrunk elements are reinitialized is TAO

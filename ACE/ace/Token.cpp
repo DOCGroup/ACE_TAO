@@ -27,10 +27,10 @@ ACE_Token::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthread = %d"), ACE_Thread::self ()));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthread = %@"), reinterpret_cast<void *> (ACE_Thread::self ())));
   // @@ Is there a portable way to do this?
   // ACELIB_DEBUG ((LM_DEBUG, "\nowner_ = %d", (long) this->owner_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nowner_ addr = %x"), std::addressof (this->owner_)));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nowner_ addr = %@"), std::addressof (this->owner_)));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nwaiters_ = %d"), this->waiters_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nin_use_ = %d"), this->in_use_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nnesting level = %d"), this->nesting_level_));
@@ -40,14 +40,12 @@ ACE_Token::dump () const
 
 ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
                                                          ACE_thread_t t_id)
-  : next_ (nullptr),
-    thread_id_ (t_id),
+  : thread_id_ (t_id),
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
-    cv_ (0),
+    cv_ (0)
 #else
-    cv_ (m),
+    cv_ (m)
 #endif /* ACE_TOKEN_USES_SEMAPHORE */
-    runable_ (0)
 {
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
   ACE_UNUSED_ARG (m);
@@ -59,14 +57,12 @@ ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
 ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
                                                          ACE_thread_t t_id,
                                                          ACE_Condition_Attributes &attributes)
-  : next_ (nullptr),
-    thread_id_ (t_id),
+  : thread_id_ (t_id),
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
-    cv_ (0),
+    cv_ (0)
 #else
-    cv_ (m, attributes),
+    cv_ (m, attributes)
 #endif /* ACE_TOKEN_USES_SEMAPHORE */
-    runable_ (0)
 {
 #if defined (ACE_TOKEN_USES_SEMAPHORE)
   ACE_UNUSED_ARG (m);
@@ -77,8 +73,6 @@ ACE_Token::ACE_Token_Queue_Entry::ACE_Token_Queue_Entry (ACE_Thread_Mutex &m,
 }
 
 ACE_Token::ACE_Token_Queue::ACE_Token_Queue ()
-  : head_ (nullptr),
-    tail_ (nullptr)
 {
   ACE_TRACE ("ACE_Token::ACE_Token_Queue::ACE_Token_Queue");
 }
@@ -106,14 +100,20 @@ ACE_Token::ACE_Token_Queue::remove_entry (ACE_Token::ACE_Token_Queue_Entry *entr
     }
 
   if (curr == nullptr)
-    // Didn't find the entry...
-    return;
+    {
+      // Didn't find the entry...
+      return;
+    }
   else if (prev == nullptr)
-    // Delete at the head.
-    this->head_ = this->head_->next_;
+    {
+      // Delete at the head.
+      this->head_ = this->head_->next_;
+    }
   else
-    // Delete in the middle.
-    prev->next_ = curr->next_;
+    {
+      // Delete in the middle.
+      prev->next_ = curr->next_;
+    }
 
   // We need to update the tail of the list if we've deleted the last
   // entry.
@@ -171,11 +171,8 @@ ACE_Token::ACE_Token_Queue::insert_entry (ACE_Token::ACE_Token_Queue_Entry &entr
 }
 
 ACE_Token::ACE_Token (ACE_TCHAR const *name, void *any)
-  : lock_ (name, (ACE_mutexattr_t *) any),
+  : lock_ (name, static_cast<ACE_mutexattr_t *> (any)),
     owner_ (ACE_OS::NULL_thread),
-    in_use_ (0),
-    waiters_ (0),
-    nesting_level_ (0),
     attributes_ (USYNC_THREAD),
     queueing_strategy_ (FIFO)
 {
@@ -194,7 +191,7 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
                            ACE_Token_Op_Type op_type)
 {
   ACE_TRACE ("ACE_Token::shared_acquire");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();
@@ -247,7 +244,7 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
   // Execute appropriate <sleep_hook> callback.  (@@ should these
   // methods return a success/failure status, and if so, what should
   // we do with it?)
-  int ret = 0;
+  int ret {};
   if (sleep_hook_func)
     {
       (*sleep_hook_func) (arg);
@@ -369,7 +366,7 @@ ACE_Token::renew (int requeue_position,
                   ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Token::renew");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();
@@ -383,8 +380,10 @@ ACE_Token::renew (int requeue_position,
   if (this->writers_.head_ == nullptr &&
       (this->in_use_ == ACE_Token::WRITE_TOKEN ||
        this->readers_.head_ == nullptr))
-    // Immediate return.
-    return 0;
+    {
+      // Immediate return.
+      return 0;
+    }
 
   // We've got to sleep until we get the token again.
 
@@ -496,7 +495,7 @@ int
 ACE_Token::release ()
 {
   ACE_TRACE ("ACE_Token::release");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();

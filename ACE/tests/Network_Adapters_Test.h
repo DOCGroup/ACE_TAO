@@ -21,6 +21,8 @@
 #include "ace/Event_Handler.h"
 #include "ace/Mutex.h"
 
+#include <atomic>
+
 /*
  *  Echo_Handler performs echo-checks against a single ICMP echo-point.
  */
@@ -150,7 +152,7 @@ class Stop_Handler : public ACE_Event_Handler
 {
 public:
 #ifdef ACE_HAS_THREADS
-  using counter_sig = ACE_Atomic_Op<ACE_Mutex, long>;
+  using counter_sig = std::atomic<long>;
 #else
   using counter_sig = long;
 #endif

@@ -31,7 +31,7 @@ Test_i::~Test_i ()
   this->policies_[0]->destroy ();
 }
 
-int
+CORBA::Long
 Test_i::try_and_create_POA ()
 {
   try

@@ -12,6 +12,11 @@
 class Pong_Recv_Callback : public TAO_AV_Callback
 {
 public:
+  Pong_Recv_Callback () = default;
+  Pong_Recv_Callback (Pong_Recv_Callback const &) = delete;
+  Pong_Recv_Callback &operator= (Pong_Recv_Callback const &) = delete;
+  Pong_Recv_Callback (Pong_Recv_Callback &&) = delete;
+  Pong_Recv_Callback &operator= (Pong_Recv_Callback &&) = delete;
   int handle_stop () override;
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info = nullptr,
@@ -46,7 +51,6 @@ public:
   Ping_Send_Callback &operator= (Ping_Send_Callback &&) = delete;
 
   int handle_timeout (void *arg) override;
-  int handle_end_stream ();
   void get_timeout (ACE_Time_Value *&tv,
                     void *&arg) override;
 

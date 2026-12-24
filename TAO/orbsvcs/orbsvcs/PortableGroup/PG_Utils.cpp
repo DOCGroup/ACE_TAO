@@ -7,8 +7,6 @@
 #include "tao/CDR.h"
 #include <cstring>
 
-#include "ace/OS_NS_string.h"
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
@@ -38,7 +36,7 @@ namespace TAO
       PG_Utils::encode_properties (cdr,
                                    tg);
 
-    if (retval == 0)
+    if (!retval)
     {
       return retval;
     }
@@ -113,7 +111,8 @@ namespace TAO
         // Look for the primary
         if (pfile_tagged.get_component (tc) == 1)
           {
-            TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
+            TAO_InputCDR cdr (
+              reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
               tc.component_data.length ());
 
             CORBA::Boolean byte_order {};

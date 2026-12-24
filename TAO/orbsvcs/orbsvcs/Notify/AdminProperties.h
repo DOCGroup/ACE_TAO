@@ -21,7 +21,6 @@
 
 #include "tao/orbconf.h"
 
-#include "ace/Atomic_Op.h"
 #include "ace/Bound_Ptr.h"
 #include "ace/Condition_Thread_Mutex.h"
 
@@ -41,6 +40,10 @@ public:
 
   virtual ~TAO_Notify_AdminProperties ();
 
+  TAO_Notify_AdminProperties (TAO_Notify_AdminProperties const &) = delete;
+  TAO_Notify_AdminProperties (TAO_Notify_AdminProperties &&) = delete;
+  TAO_Notify_AdminProperties &operator= (TAO_Notify_AdminProperties const &) = delete;
+  TAO_Notify_AdminProperties &operator= (TAO_Notify_AdminProperties &&) = delete;
   /// Init
   int init (CosNotification::PropertySeq const& prop_seq);
 

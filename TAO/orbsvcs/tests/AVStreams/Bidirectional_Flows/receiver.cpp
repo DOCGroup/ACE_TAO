@@ -1,17 +1,16 @@
 #include "receiver.h"
+#include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdio.h"
+#include <cstddef>
 #include <cstring>
 #include <memory>
-#include "ace/Get_Opt.h"
-#include "ace/High_Res_Timer.h"
 
+// Borrowed by the callback; ACE_TMAIN owns the file for its duration.
 static FILE *output_file {};
-// File handle of the file into which received data is written.
 
-static ACE_TCHAR const *output_file_name = ACE_TEXT ("output");
-// File name of the file into which received data is written.
+static ACE_TCHAR const output_file_name[] = ACE_TEXT ("output");
 
 using RECEIVER = ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>;
-//Create a singleton instance of the receiver.
 
 int
 Receiver_StreamEndPoint::get_callback (char const *,
@@ -35,12 +34,6 @@ Receiver_StreamEndPoint::set_protocol_object (char const *flowname, TAO_AV_Proto
   return 0;
 }
 
-Receiver_Callback::Receiver_Callback ()
-  : frame_count_ (1),
-      mb_ (BUFSIZ)
-{
-}
-
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
@@ -57,9 +50,9 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), frame->length (), 1, output_file);
+      size_t const result = std::fwrite (frame->rd_ptr (), 1, frame->length (), output_file);
 
-      if (result == frame->length ())
+      if (result != frame->length ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Receiver_Callback::fwrite failed\n"),
@@ -70,14 +63,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
     }
 
   // Read from the file into a message block.
-  int n = ACE_OS::fread (this->mb_.wr_ptr (),
-                         1,
-                         this->mb_.size (),
-                         RECEIVER::instance ()->input_file ());
-
-  if (n < 0)
-            ACE_DEBUG ((LM_DEBUG,
-                        "Receiver::receive_frame fread failed\n"));
+  size_t const n = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), RECEIVER::instance ()->input_file ());
 
   if (n == 0)
     {
@@ -130,19 +116,6 @@ Receiver_Callback::handle_destroy ()
   return 0;
 }
 
-Receiver::Receiver ()
-  : mmdevice_ (nullptr),
-    frame_rate_ (30),
-    protocol_object_ (nullptr),
-    input_file_ (nullptr),
-    frame_count_ (0),
-    filename_ ("input"),
-    mb_ (BUFSIZ)
-{
-}
-
-Receiver::~Receiver () = default;
-
 void
 Receiver::protocol_object (TAO_AV_Protocol_Object *object)
 {
@@ -156,7 +129,7 @@ Receiver::parse_args (int argc,
                       ACE_TCHAR *argv[])
 {
   // Parse command line arguments
-  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:r:d"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:d"));
 
   int c;
   while ((c = opts ()) != -1)
@@ -164,10 +137,7 @@ Receiver::parse_args (int argc,
       switch (c)
         {
         case 'f':
-          this->filename_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
-          break;
-        case 'r':
-          this->frame_rate_ = ACE_OS::atoi (opts.opt_arg ());
+          this->options_.filename = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'd':
           ++TAO_debug_level;
@@ -203,14 +173,15 @@ Receiver::init (int argc,
   }
 
   // Open file to read.
-  this->input_file_ =
-    ACE_OS::fopen (this->filename_.c_str (), "r");
+  this->input_file_.reset (std::fopen (this->options_.filename.c_str (), "rb"));
 
-  if (this->input_file_ == nullptr)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Cannot open input file %C\n",
-                       this->filename_.c_str ()),
-                      -1);
+  if (!this->input_file_)
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Cannot open input file %C\n",
+                         this->options_.filename.c_str ()),
+                        -1);
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -218,16 +189,13 @@ Receiver::init (int argc,
     }
 
   // Register the receiver mmdevice object with the ORB
-  ACE_NEW_RETURN (this->mmdevice_,
-                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
-                  -1);
+  TAO_MMDevice *mmdevice_servant {};
+  ACE_NEW_RETURN (mmdevice_servant, TAO_MMDevice (std::addressof (this->reactive_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_mmdevice =
-    this->mmdevice_;
+  PortableServer::ServantBase_var safe_mmdevice = mmdevice_servant;
 
-  CORBA::Object_var mmdevice =
-    this->mmdevice_->_this ();
+  CORBA::Object_var mmdevice = mmdevice_servant->_this ();
 
   // Register the mmdevice with the naming service.
   CosNaming::Name name (1);
@@ -252,25 +220,27 @@ Receiver::init (int argc,
 }
 
 TAO_AV_Protocol_Object *
-Receiver::protocol_object ()
+Receiver::protocol_object () const
 {
   return this->protocol_object_;
 }
 
 FILE *
-Receiver::input_file ()
+Receiver::input_file () const
 {
-  return this->input_file_;
+  return this->input_file_.get ();
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr output_file_owner (nullptr, std::fclose);
+
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
@@ -288,9 +258,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());
 
       // Make sure we have a valid <output_file>
-      output_file = ACE_OS::fopen (output_file_name,
-                                   "w");
-      if (output_file == nullptr)
+      output_file_owner.reset (ACE_OS::fopen (output_file_name, "wb"));
+      output_file = output_file_owner.get ();
+      if (!output_file_owner)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Cannot open output file %s\n",
@@ -306,9 +276,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int const result = RECEIVER::instance ()->init (argc, argv);
 
-      //        // Start sending data.
-      //        result = SENDER::instance ()->pace_data ();
-
       if (result != 0)
       {
         return result;
@@ -323,8 +290,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
-
-  ACE_OS::fclose (output_file);
 
   RECEIVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 

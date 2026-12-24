@@ -26,8 +26,44 @@
 #pragma warning(disable:4503)
 #endif /* _MSC_VER */
 
-int connection_accepted = 0;
-int debug = 0;
+int connection_accepted {};
+int debug {};
+static int caching_strategy_destruction_count {};
+
+class Tracking_Null_Caching_Strategy : public NULL_CACHING_STRATEGY
+{
+public:
+  ~Tracking_Null_Caching_Strategy ()
+  {
+    ++caching_strategy_destruction_count;
+  }
+};
+
+using TRACKING_CACHING_STRATEGY_ADAPTER =
+  ACE_Caching_Strategy_Adapter<ATTRIBUTES, CACHING_UTILITY, Tracking_Null_Caching_Strategy>;
+
+void
+test_caching_strategy_ownership ()
+{
+  int const initial_destruction_count = caching_strategy_destruction_count;
+  Tracking_Null_Caching_Strategy borrowed_implementation;
+  {
+    TRACKING_CACHING_STRATEGY_ADAPTER adapter (&borrowed_implementation, false);
+  }
+  ACE_TEST_ASSERT (caching_strategy_destruction_count == initial_destruction_count);
+
+  Tracking_Null_Caching_Strategy *owned_implementation {};
+  ACE_NEW (owned_implementation, Tracking_Null_Caching_Strategy);
+  {
+    TRACKING_CACHING_STRATEGY_ADAPTER adapter (owned_implementation, true);
+  }
+  ACE_TEST_ASSERT (caching_strategy_destruction_count == initial_destruction_count + 1);
+
+  {
+    TRACKING_CACHING_STRATEGY_ADAPTER adapter;
+  }
+  ACE_TEST_ASSERT (caching_strategy_destruction_count == initial_destruction_count + 2);
+}
 
 template <class SVC_HANDLER, ACE_PEER_ACCEPTOR_1>
 Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::Accept_Strategy (CACHED_CONNECT_STRATEGY &caching_connect_strategy)
@@ -70,13 +106,13 @@ Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_HANDL
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  int reset_new_handle = this->reactor_->uses_event_associations ();
+  bool const reset_new_handle = this->reactor_->uses_event_associations ();
 
   int const result = this->acceptor ().accept (svc_handler->peer (), // stream
-                                               nullptr, // remote address
-                                               nullptr, // timeout
-                                               true, // restart
-                                               reset_new_handle  // reset new handler
+                                         nullptr, // remote address
+                                         nullptr, // timeout
+                                         true, // restart
+                                         reset_new_handle  // reset new handler
                                          );
   if (result == 0)
     {
@@ -134,7 +170,7 @@ Client_Svc_Handler::open (void *)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("opening Client_Svc_Handler %@ with handle %H\n"),
-                  this,
+                  static_cast<void *> (this),
                   this->peer ().get_handle ()));
     }
   return 0;
@@ -145,7 +181,7 @@ Client_Svc_Handler::close (u_long flags)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Closing Client_Svc_Handler %@ with handle %H\n"),
-              this,
+              static_cast<void *> (this),
               this->peer ().get_handle ()));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::close (flags);
 }
@@ -162,7 +198,7 @@ Server_Svc_Handler::open (void *)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("opening Server_Svc_Handler %@ with handle %H\n"),
-                  this,
+                  static_cast<void *> (this),
                   this->peer ().get_handle ()));
     }
 
@@ -386,59 +422,60 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int cc;
 
   while ((cc = get_opt ()) != -1)
-    switch (cc)
       {
-      case 'd':
-        debug = 1;
-        break;
-      case 'l':
-        listen_once = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'i':
-        iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        user_has_specified_iterations = 1;
-        break;
-      case 'p':
-        purge_percentage = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'c':
+      switch (cc)
+        {
+        case 'd':
+          debug = 1;
+          break;
+        case 'l':
+          listen_once = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'i':
+          iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          user_has_specified_iterations = 1;
+          break;
+        case 'p':
+          purge_percentage = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'c':
           // Note that if null caching strategy is used then this test
           // will fail if the number of servers exceed number of open
           // files allowed for the process.
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
-          {
-            caching_strategy_type = ACE_NULL;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)
-          {
-            caching_strategy_type = ACE_LRU;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lfu")) == 0)
-          {
-            caching_strategy_type = ACE_LFU;
-          }
-        if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("fifo")) == 0)
-          {
-            caching_strategy_type = ACE_FIFO;
-          }
-        break;
-      case 'a':
-        keep_handles_available = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case '?':
-      case 'h':
-      default:
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("usage: %s ")
-                    ACE_TEXT ("[-t (timeout)] ")
-                    ACE_TEXT ("[-c (caching strategy: lru / lfu / fifo / null [default = all])] ")
-                    ACE_TEXT ("[-i (iterations)] ")
-                    ACE_TEXT ("[-l (listen once)] ")
-                    ACE_TEXT ("[-d (addition debugging output)] ")
-                    ACE_TEXT ("[-p (purge percent)] ")
-                    ACE_TEXT ("[-a (keep handles available)] "),
-                    ACE_TEXT ("Cached_Accept_Conn_Test")));
-        return -1;
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
+            {
+              caching_strategy_type = ACE_NULL;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)
+            {
+              caching_strategy_type = ACE_LRU;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lfu")) == 0)
+            {
+              caching_strategy_type = ACE_LFU;
+            }
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("fifo")) == 0)
+            {
+              caching_strategy_type = ACE_FIFO;
+            }
+          break;
+        case 'a':
+          keep_handles_available = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case '?':
+        case 'h':
+        default:
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("usage: %s ")
+                      ACE_TEXT ("[-t (timeout)] ")
+                      ACE_TEXT ("[-c (caching strategy: lru / lfu / fifo / null [default = all])] ")
+                      ACE_TEXT ("[-i (iterations)] ")
+                      ACE_TEXT ("[-l (listen once)] ")
+                      ACE_TEXT ("[-d (addition debugging output)] ")
+                      ACE_TEXT ("[-p (purge percent)] ")
+                      ACE_TEXT ("[-a (keep handles available)] "), ACE_TEXT ("Cached_Accept_Conn_Test")));
+          return -1;
+        }
       }
 
   return 0;
@@ -464,6 +501,8 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   // Start the test only if options are valid.
   ACE_START_TEST (ACE_TEXT ("Cached_Accept_Conn_Test"));
+
+  test_caching_strategy_ownership ();
 
   // Remove the extra debugging attributes from Log_Msg output.
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::VERBOSE_LITE);

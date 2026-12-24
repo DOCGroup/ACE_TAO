@@ -22,6 +22,8 @@
 #include "ace/Log_Category.h"
 #include "ace/ACE.h"
 
+#include <memory>
+
 #ifdef ACE_HAS_TSS_EMULATION
 #include "ace/Object_Manager.h"
 #endif
@@ -136,15 +138,13 @@ ACE_Service_Config_Guard::~ACE_Service_Config_Guard ()
 ACE_ALLOC_HOOK_DEFINE (ACE_Service_Config)
 
 // Set the signal handler to point to the handle_signal() function.
-ACE_Sig_Adapter *ACE_Service_Config::signal_handler_ = nullptr;
+ACE_Sig_Adapter *ACE_Service_Config::signal_handler_ {};
 
 // Trigger a reconfiguration.
 sig_atomic_t ACE_Service_Config::reconfig_occurred_ = 0;
 
-// = Set by command-line options.
-
 /// Pathname of file to write process id.
-ACE_TCHAR *ACE_Service_Config::pid_file_name_ = nullptr;
+ACE_TCHAR *ACE_Service_Config::pid_file_name_ {};
 
 /// Shall we become a daemon process?
 bool ACE_Service_Config::be_a_daemon_ = false;
@@ -182,35 +182,36 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   for (int c; (c = getopt ()) != -1; )
   //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
-      {
-      case 'p':
-        ACE_Service_Config::pid_file_name_ = getopt.opt_arg ();
-        break;
-      case 'b':
-        ACE_Service_Config::be_a_daemon_ = true;
-        break;
-      case 's':
+    {
+      switch (c)
         {
+        case 'p':
+          ACE_Service_Config::pid_file_name_ = getopt.opt_arg ();
+          break;
+        case 'b':
+          ACE_Service_Config::be_a_daemon_ = true;
+          break;
+        case 's':
+          {
             // There's no point in dealing with this on NT since it
             // doesn't really support signals very well...
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
-          ACE_Service_Config::signum_ =
-            ACE_OS::atoi (getopt.opt_arg ());
+            ACE_Service_Config::signum_ = ACE_OS::atoi (getopt.opt_arg ());
 
-          if (ACE_Reactor::instance ()->register_handler
-              (ACE_Service_Config::signum_,
-               ACE_Service_Config::signal_handler_) == -1)
-            {
-              ACELIB_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("cannot obtain signal handler\n")),
-                                -1);
-            }
+            if (ACE_Reactor::instance ()->register_handler
+                (ACE_Service_Config::signum_,
+                 ACE_Service_Config::signal_handler_) == -1)
+              {
+                ACELIB_ERROR_RETURN ((LM_ERROR,
+                                      ACE_TEXT ("cannot obtain signal handler\n")),
+                                     -1);
+              }
 #endif /* ACE_LACKS_UNIX_SIGNALS */
             break;
           }
         default:; // unknown arguments are benign
-      }
+        }
+    }
 
   return 0;
 } /* parse_args_i () */
@@ -223,7 +224,7 @@ ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
                             bool )
 {
   ACE_TRACE ("ACE_Service_Config::open_i");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
   ACE_Log_Msg *log_msg = ACE_LOG_MSG;
 
@@ -259,15 +260,14 @@ ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
   // Write process id to file.
   if (this->pid_file_name_ != nullptr)
     {
-      FILE* pidf = ACE_OS::fopen (this->pid_file_name_,
-                                  ACE_TEXT("w"));
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pidf (
+        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT ("w")), &ACE_OS::fclose);
 
       if (pidf != nullptr)
         {
-          ACE_OS::fprintf (pidf,
+          ACE_OS::fprintf (pidf.get (),
                            "%ld\n",
                            static_cast<long> (ACE_OS::getpid()));
-          ACE_OS::fclose (pidf);
         }
     }
 
@@ -395,8 +395,7 @@ ACE_Service_Config::ACE_Service_Config (bool ignore_static_svcs,
   ACE_NEW_NORETURN (tmp,
                     ACE_Service_Gestalt (size, false, ignore_static_svcs));
 
-  this->is_opened_ = false;
-  this->instance_ = tmp;
+  this->instance_.reset (tmp);
   this->threadkey_.set (tmp);
 
   ACE_Service_Config::signum_ = signum;
@@ -414,8 +413,7 @@ ACE_Service_Config::ACE_Service_Config (ACE_TCHAR const program_name[],
   ACE_NEW_NORETURN (tmp,
                     ACE_Service_Gestalt (ACE_Service_Repository::DEFAULT_SIZE, false));
 
-  this->is_opened_ = false;
-  this->instance_ = tmp;
+  this->instance_.reset (tmp);
   this->threadkey_.set (tmp);
 
   if (this->open (program_name,
@@ -586,7 +584,7 @@ ACE_Service_Config::fini_svcs ()
     ACE_Log_Msg::disable_debug_messages ();
   }
 
-  int result = 0;
+  int result {};
   if (ACE_Service_Repository::instance () != nullptr)
   {
     result = ACE_Service_Repository::instance ()->fini ();

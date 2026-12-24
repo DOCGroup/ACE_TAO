@@ -22,9 +22,11 @@
 
 #include "orbsvcs/PortableGroup/portablegroup_export.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Note [] as sizeof used to infer length
+/// @note The array bound is inferred so @c sizeof includes the terminator.
 inline constexpr char CopyPreferredInterfaceToken[] = "$$$$";
 
 // TAO UIPMC_Acceptor concrete call definition
@@ -73,7 +75,7 @@ public:
   int create_profile (TAO::ObjectKey const &object_key,
                       TAO_MProfile &mprofile,
                       CORBA::Short priority) override;
-  int is_collocated (TAO_Endpoint const *endpoint) override;
+  bool is_collocated (TAO_Endpoint const *endpoint) override;
   CORBA::ULong endpoint_count () override;
 
   int object_key (IOP::TaggedProfile &profile,
@@ -110,9 +112,10 @@ protected:
   /// Parse protocol specific options.
   virtual int parse_options (char const *options);
 
+protected:
   /// Array of ACE_INET_Addr instances, each one corresponding to a
   /// given network interface.
-  ACE_INET_Addr *addrs_;
+  std::unique_ptr<ACE_INET_Addr[]> addrs_;
 
   /**
    * Cache the information about the endpoints serviced by this
@@ -121,7 +124,7 @@ protected:
    * example, if the IP address is INADDR_ANY (0.0.0.0) then there
    * will be possibly a different hostname for each interface.
    */
-  char **hosts_;
+  std::unique_ptr<char *[]> hosts_;
 
   /// The number of host names cached in the hosts_ array (equivalent
   /// to the number of endpoints opened by this Acceptor).

@@ -1,9 +1,9 @@
 #include "ace/OS_NS_signal.h"
-#include <memory>
 #include "ace/config-all.h"
 #include "ace/Trace.h"
 #include "ace/Object_Manager_Base.h"
 #include "ace/OS_NS_Thread.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -18,8 +18,10 @@ ACE_Sig_Set::ACE_Sig_Set (sigset_t *ss)
       ACE_OS::sigfillset (&this->sigset_);
     }
   else
-    // Structure assignment.
-    this->sigset_ = *ss;
+    {
+      // Structure assignment.
+      this->sigset_ = *ss;
+    }
 }
 
 ACE_INLINE
@@ -231,6 +233,7 @@ ACE_Sig_Guard::ACE_Sig_Guard (ACE_Sig_Set *mask,
 #  endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
     }
   else
+    {
 #  if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)
     ACE_OS::sigprocmask (SIG_BLOCK,
                          (sigset_t *) *mask,
@@ -242,6 +245,7 @@ ACE_Sig_Guard::ACE_Sig_Guard (ACE_Sig_Set *mask,
                             (sigset_t *)
                             this->omask_);
 #  endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
+    }
 #endif /* ACE_LACKS_UNIX_SIGNALS */
 }
 

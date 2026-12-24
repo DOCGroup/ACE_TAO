@@ -1,4 +1,5 @@
 #include "tao/Strategies/SCIOP_Connection_Handler.h"
+#include <iterator>
 
 #if TAO_HAS_SCIOP == 1
 
@@ -229,10 +230,8 @@ TAO_SCIOP_Connection_Handler::open (void*)
           ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
           ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
-          (void) remote_addr.addr_to_string (remote_as_string,
-                                             sizeof(remote_as_string));
-          (void) local_addr.addr_to_string (local_as_string,
-                                            sizeof(local_as_string));
+          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string));
+          (void) local_addr.addr_to_string (local_as_string, std::size (local_as_string));
           TAOLIB_ERROR ((LM_ERROR,
                       ACE_TEXT("TAO(%P|%t) - TAO_SCIOP_Connection_Handler::open, ")
                       ACE_TEXT("Holy Cow! The remote addr and ")
@@ -247,7 +246,7 @@ TAO_SCIOP_Connection_Handler::open (void*)
       ACE_TCHAR client[MAXHOSTNAMELEN + 16];
 
       // Verify that we can resolve the peer hostname.
-      if (remote_addr.addr_to_string (client, sizeof (client)) == -1)
+      if (remote_addr.addr_to_string (client, std::size (client)) == -1)
         {
           return -1;
         }
@@ -453,8 +452,7 @@ TAO_SCIOP_Connection_Handler::set_tos (int tos)
 int
 TAO_SCIOP_Connection_Handler::set_dscp_codepoint (CORBA::Long dscp)
 {
-  int tos = IPDSFIELD_DSCP_DEFAULT << 2;
-  tos = (int)(dscp) << 2;
+  int const tos = static_cast<int> (dscp) << 2;
   this->set_tos (tos);
   return 0;
 }
@@ -470,8 +468,8 @@ TAO_SCIOP_Connection_Handler::set_dscp_codepoint (CORBA::Boolean set_network_pri
 
       if (tph != nullptr)
         {
-          CORBA::Long codepoint = tph->get_dscp_codepoint ();
-          tos = (int)(codepoint) << 2;
+          CORBA::Long const codepoint = tph->get_dscp_codepoint ();
+          tos = static_cast<int> (codepoint) << 2;
           this->set_tos (tos);
         }
     }

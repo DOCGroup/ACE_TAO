@@ -1,16 +1,18 @@
 #include "tao/CodecFactory/CodecFactory.h"
-#include <cstring>
 #include "tao/Codeset/Codeset.h"
 #include "testC.h"
-#include "ace/OS_NS_string.h"
-
 #include "ace/Log_Msg.h"
+#include "ace/OS_NS_stdlib.h"
+#include <cstring>
+#include <memory>
 
-CORBA::WChar *
-gen_wstring (CORBA::ULong max_length)
+using WString = std::unique_ptr<CORBA::WChar, decltype (&CORBA::wstring_free)>;
+
+WString
+gen_wstring (CORBA::ULong const max_length)
 {
   CORBA::ULong const len = max_length;
-  CORBA::WChar *buf = CORBA::wstring_alloc (len);
+  WString buf (CORBA::wstring_alloc (len), &CORBA::wstring_free);
   CORBA::ULong i {};
   CORBA::WChar const limit = ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
@@ -18,17 +20,17 @@ gen_wstring (CORBA::ULong max_length)
       CORBA::WChar const wc = ACE_OS::rand () % limit;
       if (wc)
         {
-          buf[i] = wc;
+          buf.get ()[i] = wc;
           ++i;
         }
     }
 
-  buf[i] = 0;
+  buf.get ()[i] = 0;
   return buf;
 }
 
 int
-verify_data (Foo::Bar *original, Foo::Bar const *extracted)
+verify_data (Foo::Bar const *const original, Foo::Bar const *const extracted)
 {
   if (!original || !extracted)
   {
@@ -61,7 +63,7 @@ verify_data (Foo::Bar *original, Foo::Bar const *extracted)
       || original->B != extracted->B
       || original->C != extracted->C
       || (std::strcmp (original->D, extracted->D) != 0)
-      || (ACE_OS::strcmp (original->E, extracted->E) != 0))
+      || (std::wcscmp (original->E, extracted->E) != 0))
   {
     return -1;
   }
@@ -70,7 +72,7 @@ verify_data (Foo::Bar *original, Foo::Bar const *extracted)
 }
 
 int
-test_codec (IOP::Codec_ptr codec)
+test_codec (IOP::Codec_ptr const codec)
 {
 
   // Test values to be placed in the test structure.
@@ -78,7 +80,7 @@ test_codec (IOP::Codec_ptr codec)
   constexpr CORBA::Long B = -3427;
   constexpr CORBA::ULongLong C = ACE_UINT64_LITERAL (2001);
   CORBA::Char const D[] = "I'm Batman.";
-  CORBA::WChar* E = gen_wstring (25);
+  WString const E = gen_wstring (25);
 
   // Create the structure to be encoded.
   Foo::Bar value {};
@@ -86,9 +88,7 @@ test_codec (IOP::Codec_ptr codec)
   value.B = B;
   value.C = C;
   value.D = CORBA::string_dup (D);
-  value.E = CORBA::wstring_dup (E);
-
-  CORBA::wstring_free (E);
+  value.E = CORBA::wstring_dup (E.get ());
 
   CORBA::Any data {};
   data <<= value;
@@ -188,12 +188,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retval {};
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "my_orb");
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv, "my_orb")};
 
       // Obtain a reference to the CodecFactory.
-      CORBA::Object_var const obj = orb->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const obj {orb->resolve_initial_references ("CodecFactory")};
 
-      IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (obj.in ());
+      IOP::CodecFactory_var const codec_factory {IOP::CodecFactory::_narrow (obj.in ())};
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.
@@ -205,7 +205,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       encoding_1_2.wchar_codeset = 0x00010109U;
 
       // Obtain the CDR encapsulation Codec.
-      IOP::Codec_var const codec_1_2 = codec_factory->create_codec_with_codesets (encoding_1_2);
+      IOP::Codec_var const codec_1_2 {
+        codec_factory->create_codec_with_codesets (encoding_1_2)};
 
       retval = test_codec (codec_1_2.in ());
 
@@ -217,7 +218,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       encoding.minor_version = 1;
 
       // Obtain the CDR encapsulation Codec.
-      IOP::Codec_var const codec = codec_factory->create_codec (encoding);
+      IOP::Codec_var const codec {codec_factory->create_codec (encoding)};
 
       retval = test_codec (codec.in ());
     }

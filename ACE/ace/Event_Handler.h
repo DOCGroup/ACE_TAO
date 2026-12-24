@@ -16,6 +16,8 @@
 #include "ace/os_include/os_signal.h"
 #include "ace/OS_NS_Thread.h"
 #include <atomic>
+#include <type_traits>
+#include <utility>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -269,7 +271,7 @@ public:
 
   private:
     /// Private constructor.
-    Reference_Counting_Policy (Value value);
+    explicit Reference_Counting_Policy (Value value);
 
     /// The value of the policy.
     Value value_;
@@ -287,7 +289,7 @@ protected:
   using Atomic_Reference_Count = std::atomic<Reference_Count>;
 
   /// Reference count.
-  Atomic_Reference_Count reference_count_;
+  Atomic_Reference_Count reference_count_ {1};
 
 private:
   /// Priority of this Event_Handler.
@@ -369,8 +371,7 @@ namespace ACE
   ///   ACE::make_event_handler<Simple_Handler> (reactor.get());
   /// @endcode
   template<class T,
-           typename = typename
-             std::enable_if<std::is_base_of<ACE_Event_Handler, T>::value>::type,
+           typename = std::enable_if_t<std::is_base_of_v<ACE_Event_Handler, T>>,
            typename ...Args> inline
   ACE_Event_Handler_var make_event_handler (Args&& ...args)
   {

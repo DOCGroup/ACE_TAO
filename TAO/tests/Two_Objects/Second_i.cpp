@@ -5,7 +5,7 @@
 #include "tao/Thread_Lane_Resources.h"
 #include "ace/Auto_Event.h"
 
-Second_i::Second_i (CORBA::ORB_ptr orb,
+Second_i::Second_i (CORBA::ORB_ptr const orb,
                     CORBA::ULong len, ACE_Auto_Event &two_way_done)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     length_ (len),

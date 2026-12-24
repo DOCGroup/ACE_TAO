@@ -40,8 +40,6 @@ public:
   int open (void *v) override;
 
 protected:
-  // = Methods invoked via "pointer to method" table entry.
-
   /// Handle the THREAD case.
   int svc () override;
 
@@ -77,8 +75,7 @@ public:
 
   // Overwrite the process creation method to include connection
   // counting
-  virtual int activate_svc_handler (Counting_Service *svc_handler,
-                                    void *arg = nullptr);
+  int activate_svc_handler (Counting_Service *svc_handler, void *arg = nullptr) override;
 };
 
 /**

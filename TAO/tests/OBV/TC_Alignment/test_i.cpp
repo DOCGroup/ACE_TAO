@@ -2,7 +2,7 @@
 #include <memory>
 
 test_i::test_i (CORBA::ORB_ptr orb)
-  : orb_ (orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -15,6 +15,7 @@ test_i::get_value (CORBA::Long offset)
                     CORBA::NO_MEMORY ());
   CORBA::Any_var retval = retval_ptr;
 
+  // The non-copying Any insertion overloads take ownership of these values.
   switch (offset)
   {
     case 1:

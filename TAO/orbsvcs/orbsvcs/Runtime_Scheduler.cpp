@@ -1,8 +1,7 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/Runtime_Scheduler.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -218,8 +217,10 @@ ACE_Runtime_Scheduler::entry_point_priority (char const *entry_point,
   RtecScheduler::handle_t handle = lookup (entry_point);
 
   if (handle < -1)
-    // The exception was thrown or is in already.
-    return;
+    {
+      // The exception was thrown or is in already.
+      return;
+    }
   this->priority (handle,
                   priority,
                   subpriority,

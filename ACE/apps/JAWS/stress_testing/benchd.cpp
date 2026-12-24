@@ -2,13 +2,15 @@
 // Sumedh Mungee
 
 #include "ace/Process.h"
-#include <cstring>
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Dgram_Mcast.h"
 #include "ace/Reactor.h"
 #include "ace/Get_Opt.h"
 #include "ace/ARGV.h"
+#include "ace/Signal.h"
 #include "ace/OS_NS_stdio.h"
+#include <iostream>
+#include <cstring>
 
 #if defined (ACE_HAS_IP_MULTICAST)
 // network interface to subscribe to
@@ -16,16 +18,14 @@
 //   use netstat (1M) to find whether your interface
 //   is le0 or ie0
 
-// Maximum number of arguments supported for a request
-static constexpr int MAX_ARGS = 16;
 // Name of the client benchmarking tool
-static char const *TESTER = "http_tester";
-static int QUIET {};
+static constexpr char const *TESTER = "http_tester";
+static bool QUIET {};
 static char const *INTERFACE = "le0";
-static char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
+static constexpr char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
-static char const *OUTPUT_FILE_NAME = "benchd.log";
-static ACE_HANDLE OUTPUT_FILE;
+static constexpr char const *OUTPUT_FILE_NAME = "benchd.log";
+static ACE_HANDLE OUTPUT_FILE = ACE_INVALID_HANDLE;
 
 // Handle both multicast and stdin events.
 
@@ -36,7 +36,7 @@ public:
                  char const *ip_addr,
                  char const *interface_,
                  ACE_Reactor &reactor);
-  ~Handle_Events () override;
+  ~Handle_Events () override = default;
   Handle_Events (Handle_Events const &) = delete;
   Handle_Events (Handle_Events &&) = delete;
   Handle_Events &operator= (Handle_Events const &) = delete;
@@ -54,7 +54,7 @@ private:
 int
 Handle_Events::handle_input (ACE_HANDLE h)
 {
-  char buf[BUFSIZ];
+  char buf[BUFSIZ + 1] {};
 
   if (h == 0)
     {
@@ -80,10 +80,11 @@ Handle_Events::handle_input (ACE_HANDLE h)
       ACE_INET_Addr remote_addr;
 
       // receive message from multicast group
-      int retcode = this->mcast_.recv (buf, sizeof buf, remote_addr);
+      ssize_t const retcode = this->mcast_.recv (buf, sizeof buf - 1, remote_addr);
 
       if (retcode != -1)
         {
+          buf[retcode] = '\0';
           /*
             cout << "received datagram from host " << remote_addr.get_host_name ()
             << " on port " << remote_addr.get_port_number ()
@@ -112,14 +113,6 @@ Handle_Events::handle_close (ACE_HANDLE h, ACE_Reactor_Mask)
   return 0;
 }
 
-Handle_Events::~Handle_Events ()
-{
-  // ACE_OS::exit on error (bogus)...
-
-  if (this->mcast_.unsubscribe () == -1)
-    ACE_OS::perror ("unsubscribe fails"), ACE_OS::exit (1);
-}
-
 Handle_Events::Handle_Events (u_short udp_port,
                               char const *ip_addr,
                               char const *interface_,
@@ -131,7 +124,7 @@ Handle_Events::Handle_Events (u_short udp_port,
 
   // subscribe to multicast group.
 
-  if (this->mcast_.subscribe (sockmc_addr, 1, interface_) == -1)
+  if (this->mcast_.join (sockmc_addr, 1, ACE_TEXT_CHAR_TO_TCHAR (interface_)) == -1)
     {
       ACE_OS::perror ("can't subscribe to multicast group"), ACE_OS::exit (1);
     }
@@ -140,10 +133,19 @@ Handle_Events::Handle_Events (u_short udp_port,
   //  if (this->mcast_.set_option (IP_MULTICAST_LOOP, 0) == -1 )
   //    ACE_OS::perror (" can't disable loopbacks " ), ACE_OS::exit (1);
 
-  if (!QUIET) {
-    this->handle_set_.set_bit (0);
-  }
-  this->handle_set_.set_bit (this->mcast_.get_handle ());
+  if (!QUIET)
+    {
+      if (this->handle_set_.set_bit_checked (0) == -1)
+        {
+          ACE_OS::perror ("can't add stdin handle");
+          ACE_OS::exit (1);
+        }
+    }
+  if (this->handle_set_.set_bit_checked (this->mcast_.get_handle ()) == -1)
+    {
+      ACE_OS::perror ("can't add multicast handle");
+      ACE_OS::exit (1);
+    }
 
   // Register callbacks with the ACE_Reactor.
   if (reactor.register_handler (this->handle_set_,
@@ -166,7 +168,7 @@ Handle_Events::serve (char *buf)
 {
   ACE_ARGV arguments (buf);
 
-  if (std::strcmp (arguments[0], TESTER) == 0)
+  if (arguments[0] != nullptr && std::strcmp (arguments[0], TESTER) == 0)
     {
       ACE_Process_Options po;
       ACE_Process p;
@@ -191,20 +193,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'q':
-        QUIET = 1;
-      case 'i':
-        INTERFACE = get_opt.opt_arg ();
-        break;
-      case 'u':
+    {
+      switch (c)
+        {
+        case 'q':
+          QUIET = true;
+          break;
+        case 'i':
+          INTERFACE = get_opt.opt_arg ();
+          break;
+        case 'u':
           // Usage, same as error
-        ACE_FALLTHROUGH;
-      default:
-        ACE_DEBUG ((LM_DEBUG, "%s -i interface\n", argv[0]));
-        ACE_OS::exit (1);
-      }
+          ACE_FALLTHROUGH;
+        default:
+          ACE_DEBUG ((LM_DEBUG, "%s -i interface\n", argv[0]));
+          ACE_OS::exit (1);
+        }
+    }
 }
 
 static sig_atomic_t done {};
@@ -227,7 +232,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   parse_args (argc, argv);
 
   OUTPUT_FILE = ACE_OS::open (OUTPUT_FILE_NAME, O_CREAT | O_WRONLY, 0644);
-  if (OUTPUT_FILE == 0)
+  if (OUTPUT_FILE == ACE_INVALID_HANDLE)
     {
       return 1;
     }
@@ -243,7 +248,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_OS::close (OUTPUT_FILE);
-  cout << "\nbenchd done.\n";
+  std::cout << "\nbenchd done.\n";
   return 0;
 }
 #else

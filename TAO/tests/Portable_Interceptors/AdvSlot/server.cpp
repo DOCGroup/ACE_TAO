@@ -1,6 +1,5 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "tao/LocalObject.h"
-#include <memory>
 #include "tao/ORBInitializer_Registry.h"
 
 #include "tao/PI/PI.h"
@@ -8,6 +7,7 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 #include "StateTransferS.h"
 
@@ -50,7 +50,7 @@ PortableInterceptor::SlotId slot_id {};
 class StateTransferImpl : public virtual POA_StateTransfer
 {
 public:
-  StateTransferImpl (ORB_ptr orb)
+  explicit StateTransferImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
   }
@@ -92,8 +92,9 @@ class ReplicaController : public virtual ServerRequestInterceptor,
                           public virtual ::CORBA::LocalObject
 {
 public:
-  char*
-  name () override
+  ReplicaController () = default;
+
+  char * name () override
   {
     return string_dup ("ReplicaController");
   }
@@ -139,16 +140,21 @@ public:
   void send_other (ServerRequestInfo_ptr) override
   {
   }
-};
 
+  ReplicaController (ReplicaController const &) = delete;
+  ReplicaController (ReplicaController &&) = delete;
+  ReplicaController & operator = (ReplicaController const &) = delete;
+  ReplicaController & operator = (ReplicaController &&) = delete;
+};
 
 //
 class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  void
-  pre_init (ORBInitInfo_ptr) override
+  ORB_Initializer () = default;
+
+  void pre_init (ORBInitInfo_ptr) override
   {
   }
 
@@ -160,6 +166,10 @@ public:
     ServerRequestInterceptor_var const interceptor (new ReplicaController ());
     info->add_server_request_interceptor (interceptor.in ());
   }
+  ORB_Initializer (ORB_Initializer const &) = delete;
+  ORB_Initializer (ORB_Initializer &&) = delete;
+  ORB_Initializer & operator = (ORB_Initializer const &) = delete;
+  ORB_Initializer & operator = (ORB_Initializer &&) = delete;
 };
 
 int
@@ -183,6 +193,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       POAManager_var const poa_manager (root_poa->the_POAManager ());
 
       StateTransferImpl * const impl = new StateTransferImpl (orb.in ());
+      // Transfer the initial servant reference to the owning var.
       ServantBase_var const impl_var (impl);
 
       PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
@@ -196,21 +207,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Dump the ior.
       //
-      {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-        if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot open output file <%s> for writing "
-                            "IOR: %C",
-                            ior_output_file,
-                            ior.in ()),
-                            1);
-        }
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+          if (!output_file)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file <%s> for writing "
+                                 "IOR: %C",
+                                 ior_output_file,
+                                 ior.in ()),
+                                1);
+            }
 
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      }
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        }
 
       ACE_DEBUG ((LM_DEBUG, "Server is ready, IOR is in '%s'\n", ior_output_file));
 

@@ -20,15 +20,15 @@ using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO;
 
 struct Tester
 {
-  typedef unbounded_object_reference_sequence<mock_reference, mock_reference_var> tested_sequence;
-  static_assert (std::is_move_constructible<tested_sequence>::value);
-  static_assert (!std::is_nothrow_move_constructible<tested_sequence>::value);
-  typedef tested_sequence::value_type value_type;
-  typedef tested_sequence::const_value_type const_value_type;
+  using tested_sequence = unbounded_object_reference_sequence<mock_reference, mock_reference_var>;
+  static_assert (std::is_move_constructible_v<tested_sequence>);
+  static_assert (!std::is_nothrow_move_constructible_v<tested_sequence>);
+  using value_type = tested_sequence::value_type;
+  using const_value_type = tested_sequence::const_value_type;
 
-  typedef tested_sequence::element_traits tested_element_traits;
-  typedef tested_sequence::allocation_traits tested_allocation_traits;
-  typedef TAO::details::range_checking<value_type,true> range;
+  using tested_element_traits = tested_sequence::element_traits;
+  using tested_allocation_traits = tested_sequence::allocation_traits;
+  using range = TAO::details::range_checking<value_type,true>;
 
   int test_default_constructor()
   {
@@ -465,7 +465,7 @@ struct Tester
 
   int test_all()
   {
-    int status = 0;
+    int status {};
     status += this->test_default_constructor();
     status += this->test_ulong_constructor();
     status += this->test_ulong_constructor_throw();
@@ -489,7 +489,7 @@ struct Tester
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
   try
     {
       {

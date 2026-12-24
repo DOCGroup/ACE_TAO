@@ -105,7 +105,9 @@ ACE_URL_Local_Locator::withdraw_offer (ACE_WString const &offer_id)
       if (offer_id == *item->id_)
         {
           if (this->repository_.remove (*item) == 0)
-            return 0
+            {
+              return 0;
+            }
           else
             {
               errno = ACE_URL_Locator::UNKNOWN;
@@ -181,8 +183,10 @@ ACE_URL_Local_Locator::modify_offer (ACE_WString const &offer_id,
                 return -1;
               }
           if (modify != nullptr)
-            // In the worst case, all properties in <modify> will be added.
-            psize += modify->size ();
+            {
+              // In the worst case, all properties in <modify> will be added.
+              psize += modify->size ();
+            }
 
           // Now, create a temporary work space.
           ACE_URL_Property_Seq working (psize);
@@ -236,7 +240,7 @@ ACE_URL_Local_Locator::modify_offer (ACE_WString const &offer_id,
 
       // Yes, all operations passed.  We can now copy the working version back.
       item->offer_->url_properties (ACE_URL_Property_Seq (sz));
-      for (size_t i = 0; i < sz; i ++)
+      for (size_t i = 0; i < sz; ++i)
         item->offer_->url_properties ()[i] = working[i];
 
       if (url != nullptr)

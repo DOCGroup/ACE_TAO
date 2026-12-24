@@ -35,7 +35,7 @@ protected:
   CORBA::Long count_ {};
   CORBA::Long first_ {};
   Notify_Test_Client& client_;
-  CORBA::Long sent_;
+  CORBA::Long sent_ { 40 };
 };
 
 #endif /* TAO_NOTIFY_STRUCTURED_PUSH_CONSUMER_H */

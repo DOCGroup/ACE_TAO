@@ -45,7 +45,8 @@ public:
   TAO_Queued_Data &operator= (TAO_Queued_Data &&) = delete;
   TAO_Queued_Data (ACE_Allocator *alloc = nullptr);
 
-  TAO_Queued_Data (ACE_Message_Block *mb, ACE_Allocator *alloc = nullptr);
+  /// Borrow the message block \a mb; the caller retains ownership and controls its lifetime.
+  explicit TAO_Queued_Data (ACE_Message_Block *mb, ACE_Allocator *alloc = nullptr);
 
   TAO_Queued_Data (TAO_Queued_Data const &qd);
 
@@ -104,6 +105,8 @@ public:
 
 private:
   /// The message block that contains the message.
+  /// Owns dynamically allocated message blocks; msg_block_ may also borrow a stack block.
+  ACE_Message_Block_Unique_Ptr msg_block_owner_ {};
   ACE_Message_Block *msg_block_ {};
 
   /*!

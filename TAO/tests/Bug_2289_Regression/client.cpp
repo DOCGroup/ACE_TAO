@@ -1,36 +1,35 @@
 #include "TestS.h"
-#include <memory>
 #include "MyInterfaceImpl.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
-ACE_TCHAR const *server_ior = ACE_TEXT("");
-ACE_TCHAR const *ior_output_file = ACE_TEXT("client.ior");
+#include <memory>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&server_ior, ACE_TCHAR const *&ior_output_file)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        server_ior = get_opts.opt_arg ();
-        break;
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'k':
+          server_ior = get_opts.opt_arg ();
+          break;
+        case 'o':
+          ior_output_file = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -38,6 +37,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *server_ior = ACE_TEXT ("");
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("client.ior");
   int result {};
 
   try
@@ -45,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, server_ior, ior_output_file) != 0)
       {
         return 1;
       }
@@ -63,14 +64,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
-        return 1;
-
       MyInterfaceImpl *test_impl {};
       ACE_NEW_RETURN (test_impl,
                       MyInterfaceImpl (orb.in ()),
                       1);
 
+      // Transfer servant ownership to the reference-counted wrapper.
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
@@ -83,12 +82,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-        if (output_file)
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        if (!output_file)
           {
-            ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
           }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
       poa_manager->activate ();
@@ -100,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil server reference <%s>\n",
+                             "Nil server reference <%C>\n",
                              ior.in ()),
                             1);
         }

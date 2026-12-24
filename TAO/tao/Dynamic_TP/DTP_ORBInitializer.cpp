@@ -17,8 +17,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_ORBInitializer::TAO_DTP_ORBInitializer (/*const ACE_CString &tplist*/) = default;
-
 void
 TAO_DTP_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
 {
@@ -86,13 +84,13 @@ TAO_DTP_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   char const * const dtp_name = tao_info->orb_core ()->orb_params ()->dynamic_thread_pool_config_name ();
 
-  if (dtp_name != nullptr && dtp_name[0] != 0)
+  if (dtp_name != nullptr && dtp_name[0] != '\0')
     {
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) TAO_DTP_ORBInitializer::post_init ")
-                      ACE_TEXT ("using thread pool name %s\n"), dtp_name));
+                      ACE_TEXT ("using thread pool name %C\n"), dtp_name));
         }
 
       TAO_DTP_Config_Registry * const config_registry =

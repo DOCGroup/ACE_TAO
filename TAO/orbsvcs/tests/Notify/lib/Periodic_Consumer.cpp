@@ -1,5 +1,4 @@
 #include "Periodic_Consumer.h"
-#include <cstring>
 
 #include "ace/Arg_Shifter.h"
 #include "ace/High_Res_Timer.h"
@@ -12,6 +11,8 @@
 #include "LookupManager.h"
 #include "Priority_Mapping.h"
 
+#include <cstring>
+
 int WARMUP_COUNT = 10;
 
 TAO_Notify_Tests_Periodic_Consumer::TAO_Notify_Tests_Periodic_Consumer ()
@@ -19,7 +20,6 @@ TAO_Notify_Tests_Periodic_Consumer::TAO_Notify_Tests_Periodic_Consumer ()
   , warmup_countdown_ (WARMUP_COUNT)
   , max_count_ (-1)
   , load_ (0)
-  , client_ (0)
   , check_priority_ (0)
   , stop_received_ (0)
 {
@@ -46,7 +46,8 @@ TAO_Notify_Tests_Periodic_Consumer::init_state (ACE_Arg_Shifter& arg_shifter)
 
   while (arg_shifter.is_anything_left ())
     {
-      if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-MaxCount"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-MaxCount"));
+      if (current_arg != nullptr)
         {
           this->max_count_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
@@ -117,8 +118,8 @@ void
 TAO_Notify_Tests_Periodic_Consumer::check_priority (CosNotification::PropertySeq const & prop_seq)
 {
   // Check if the event carries a Priority.
-  int event_has_priority_set = 0;
-  CORBA::Short event_priority = 0;
+  int event_has_priority_set {};
+  CORBA::Short event_priority {};
 
   for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
     {
@@ -265,7 +266,7 @@ TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::Stru
 }
 
 void
-TAO_Notify_Tests_Periodic_Consumer::dump_stats (ACE_TCHAR* msg, int dump_samples)
+TAO_Notify_Tests_Periodic_Consumer::dump_stats (ACE_TCHAR const *msg, bool dump_samples)
 {
   ACE_TCHAR buf[BUFSIZ];
   ACE_OS::sprintf (buf, ACE_TEXT("%s.dat"), this->name_.c_str ());

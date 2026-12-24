@@ -1,15 +1,16 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 
 #include "test_i.h"
 #include "FOO_IORInterceptor_ORBInitializer.h"
 
 #include "tao/ORBInitializer_Registry.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
+#include <memory>
 
 struct Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_file { ACE_TEXT ("test.ior") };
 };
 
 int
@@ -26,9 +27,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage: %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("Usage: %s -o <iorfile>\n"),
                            argv[0]),
                           -1);
       }
@@ -40,12 +39,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
 #if TAO_HAS_INTERCEPTORS == 1
-      PortableInterceptor::ORBInitializer_ptr temp_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       FOO_IORInterceptor_ORBInitializer,
@@ -103,19 +101,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_INFO, "FOO::test: <%C>\n", ior.in ()));
 
-      // If the ior_output_file exists, output the IOR to it.
-      if (options.ior_output_file != 0)
-        {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
-          if (!output_file)
+      // Write the IOR to the output file.
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!output_file)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing "
-                               "IOR: %s",
-                               options.ior_output_file),
+                               ACE_TEXT ("Cannot open output file <%s> for writing IOR: %C"),
+                               options.ior_output_file.c_str (),
+                               ior.in ()),
                               1);
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-        }
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       orb->run ();
 

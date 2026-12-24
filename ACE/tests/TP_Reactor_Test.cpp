@@ -267,8 +267,10 @@ Acceptor::Acceptor ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_RECEIVERS; ++i)
-     this->list_receivers_[i] =nullptr;
+  for (Receiver *&receiver : this->list_receivers_)
+    {
+      receiver = nullptr;
+    }
 }
 
 Acceptor::~Acceptor ()
@@ -285,10 +287,10 @@ Acceptor::stop ()
 
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_RECEIVERS; ++i)
+  for (Receiver *&receiver : this->list_receivers_)
     {
-      delete this->list_receivers_[i];
-      this->list_receivers_[i] =nullptr;
+      delete receiver;
+      receiver = nullptr;
     }
 }
 
@@ -299,7 +301,7 @@ Acceptor::on_new_receiver (Receiver &rcvr)
   ++this->sessions_;
   this->list_receivers_[rcvr.index_] = std::addressof (rcvr);
   ACE_DEBUG ((LM_DEBUG,
-              "Receiver::CTOR sessions_=%d\n",
+              "Receiver::CTOR sessions_=%B\n",
               this->sessions_));
 }
 
@@ -333,7 +335,7 @@ Acceptor::on_delete_receiver (Receiver &rcvr)
                     rcvr.get_total_r ());
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Receiver::~DTOR index=%d snd=%s rcv=%s sessions_=%d\n"),
+              ACE_TEXT ("Receiver::~DTOR index=%B snd=%s rcv=%s sessions_=%B\n"),
               rcvr.index_,
               bufs,
               bufr,
@@ -366,13 +368,13 @@ Acceptor::make_svc_handler (Receiver *&sh)
     }
 
   for (size_t i = 0; i < MAX_RECEIVERS; ++i)
-    if (this->list_receivers_ [i] == nullptr)
-      {
-        ACE_NEW_RETURN (sh,
-                        Receiver (this , i),
-                        -1);
-        return 0;
-      }
+    {
+      if (this->list_receivers_ [i] == nullptr)
+        {
+          ACE_NEW_RETURN (sh, Receiver (this , i), -1);
+          return 0;
+        }
+    }
   return -1;
 }
 
@@ -504,7 +506,7 @@ Receiver::handle_input (ACE_HANDLE h)
                   ACE_Message_Block (BUFSIZ),
                   -1);
 
-  int err = 0;
+  int err {};
   ssize_t res = this->peer ().recv (mb->rd_ptr (), BUFSIZ-1);
 
   ++this->total_r_;
@@ -525,10 +527,10 @@ Receiver::handle_input (ACE_HANDLE h)
     {
       LogLocker log_lock;
 
-      ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_input () SessionId=%d****\n", index_));
+      ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_input () SessionId=%B****\n", index_));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_read", BUFSIZ));
       ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-      ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+      ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
       ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
       ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -557,7 +559,7 @@ Receiver::handle_input (ACE_HANDLE h)
       return -1 ;
     }
 
-  int rc = 0;
+  int rc {};
 
   if (duplex == 0)      // half-duplex , stop read
     {
@@ -597,9 +599,9 @@ Receiver::handle_output (ACE_HANDLE h)
   ACE_Time_Value tv = ACE_Time_Value::zero;
   ACE_Message_Block *mb {};
 
-  int     err = 0;
-  ssize_t res = 0;
-  size_t  bytes = 0;
+  int     err {};
+  ssize_t res {};
+  size_t  bytes {};
 
   int const qcount = this->getq (mb, std::addressof (tv));
 
@@ -623,10 +625,10 @@ Receiver::handle_output (ACE_HANDLE h)
         {
           LogLocker log_lock;
 
-          ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_output () SessionId=%d****\n", index_));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_write", bytes));
+          ACE_DEBUG ((LM_DEBUG, "**** Receiver::handle_output () SessionId=%B****\n", index_));
+          ACE_DEBUG ((LM_DEBUG, "%C = %B\n", "bytes_to_write", bytes));
           ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+          ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
           ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
           ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
           ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -666,8 +668,10 @@ Connector::Connector ()
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_SENDERS; ++i)
-     this->list_senders_[i] = nullptr;
+  for (Sender *&sender : this->list_senders_)
+    {
+      sender = nullptr;
+    }
 }
 
 Connector::~Connector ()
@@ -685,10 +689,10 @@ Connector::stop ()
 
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  for (size_t i = 0; i < MAX_SENDERS; ++i)
+  for (Sender *&sender : this->list_senders_)
     {
-      delete this->list_senders_[i];
-      this->list_senders_[i] =nullptr;
+      delete sender;
+      sender = nullptr;
     }
 }
 
@@ -699,7 +703,7 @@ Connector::on_new_sender (Sender & sndr)
   ++this->sessions_;
   this->list_senders_[sndr.index_] = std::addressof (sndr);
   ACE_DEBUG ((LM_DEBUG,
-              "Sender::CTOR sessions_=%d\n",
+              "Sender::CTOR sessions_=%B\n",
               this->sessions_));
 }
 
@@ -732,7 +736,7 @@ Connector::on_delete_sender (Sender & sndr)
                     sndr.get_total_r ());
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Sender::~DTOR index=%d snd=%s rcv=%s sessions_=%d\n"),
+              ACE_TEXT ("Sender::~DTOR index=%B snd=%s rcv=%s sessions_=%B\n"),
               sndr.index_,
               bufs,
               bufr,
@@ -752,7 +756,7 @@ Connector::start (ACE_INET_Addr const & addr, int num)
          0);
     }
 
-  int const rc = 0;
+  int const rc {};
 
   for (int i = 0 ; i < num ; ++i)
     {
@@ -782,13 +786,13 @@ Connector::make_svc_handler (Sender * & sh)
     }
 
   for (size_t i = 0; i < MAX_SENDERS; ++i)
-    if (this->list_senders_ [i] == nullptr)
-      {
-        ACE_NEW_RETURN (sh,
-                        Sender (this , i),
-                        -1);
-        return 0;
-      }
+    {
+      if (this->list_senders_ [i] == nullptr)
+        {
+          ACE_NEW_RETURN (sh, Sender (this , i), -1);
+          return 0;
+        }
+    }
 
   return -1;
 }
@@ -961,7 +965,7 @@ Sender::handle_input (ACE_HANDLE h)
                   ACE_Message_Block (BUFSIZ),
                   -1);
 
-  int     err = 0;
+  int     err {};
   ssize_t res = this->peer ().recv (mb->rd_ptr (),
                                     BUFSIZ-1);
   ++this->total_r_;
@@ -982,10 +986,10 @@ Sender::handle_input (ACE_HANDLE h)
     {
       LogLocker log_lock;
 
-      ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_input () SessionId=%d****\n", index_));
+      ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_input () SessionId=%B****\n", index_));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_read", BUFSIZ));
       ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-      ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+      ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
       ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
       ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
       ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -1005,7 +1009,7 @@ Sender::handle_input (ACE_HANDLE h)
     return -1;
   }
 
-  int rc = 0;
+  int rc {};
 
   if (duplex != 0)  // full duplex, continue read
     {
@@ -1038,9 +1042,9 @@ Sender::handle_output (ACE_HANDLE h)
   ACE_Time_Value tv = ACE_Time_Value::zero;
   ACE_Message_Block *mb {};
 
-  int     err=0;
-  ssize_t res=0;
-  size_t  bytes=0;
+  int     err {};
+  ssize_t res {};
+  size_t  bytes {};
 
   int const qcount = this->getq (mb , std::addressof (tv));
 
@@ -1064,10 +1068,10 @@ Sender::handle_output (ACE_HANDLE h)
         {
           LogLocker log_lock;
 
-          ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_output () SessionId=%d****\n", index_));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_to_write", bytes));
+          ACE_DEBUG ((LM_DEBUG, "**** Sender::handle_output () SessionId=%B****\n", index_));
+          ACE_DEBUG ((LM_DEBUG, "%C = %B\n", "bytes_to_write", bytes));
           ACE_DEBUG ((LM_DEBUG, "%C = %H\n", "handle", h));
-          ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "bytes_transferred", res));
+          ACE_DEBUG ((LM_DEBUG, "%C = %b\n", "bytes_transferred", res));
           ACE_DEBUG ((LM_DEBUG, "%C = %d\n", "error", err));
           ACE_DEBUG ((LM_DEBUG, "%C = %s\n", "message_block", mb->rd_ptr ()));
           ACE_DEBUG ((LM_DEBUG, "**** end of message ****************\n"));
@@ -1081,7 +1085,7 @@ Sender::handle_output (ACE_HANDLE h)
     return -1;
   }
 
-  int rc = 0;
+  int rc {};
 
   if (qcount <= 0)  // no more message blocks in queue
     {
@@ -1233,10 +1237,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG(sigmin);
   ACE_UNUSED_ARG(sigmax);
@@ -1266,7 +1272,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   if (task1.start (threads) == 0)
     {
-      int rc = 0;
+      int rc {};
 
       ACE_INET_Addr addr (port);
       if (both != 0 || host == nullptr) // Acceptor

@@ -61,17 +61,12 @@ run_main (int, ACE_TCHAR *[])
 
   // As usual, the exit status from the test is 0 on success, 1 on
   // failure
-  int status = 0;
+  int status {};
 
-  // ... this works with the ACE version of unique_ptr (well, the
-  // namespace is broken, but you get the idea) ...
-  std::unique_ptr<Base> x(new Base);
-  std::unique_ptr<Derived> y(new Derived);
+  std::unique_ptr<Base> x = std::make_unique<Base> ();
+  std::unique_ptr<Derived> y = std::make_unique<Derived> ();
 
-  // ... with a compliant implementation of std::unique_ptr<> you should be
-  // able to write:
-  //    x = y;
-  x.reset(y.release());
+  x = std::move (y);
 
   // ... there should be just one destruction so far ...
   if (Base::destructors != 1)
@@ -91,7 +86,7 @@ run_main (int, ACE_TCHAR *[])
                  ACE_TEXT("Destructor count off, expected 1, found %d\n"),
                  Base::destructors));
     }
-  if (x.get())
+  if (x)
     {
       status = 1;
       ACE_ERROR((LM_ERROR,

@@ -4,23 +4,23 @@
 #include "tao/CORBA_String.h"
 #include "tao/ORB_Constants.h"
 
+#include <utility>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
   ObjectReferenceTemplate::ObjectReferenceTemplate (
-  const char *server_id,
-  const char *orb_id,
-  PortableInterceptor::AdapterName *adapter_name,
-  PortableServer::POA_ptr poa)
+    std::string const &server_id,
+    std::string const &orb_id,
+    PortableInterceptor::AdapterName adapter_name,
+    PortableServer::POA_ptr poa)
   : server_id_ (server_id),
     orb_id_ (orb_id),
-    adapter_name_ (adapter_name),
+    adapter_name_ (std::move (adapter_name)),
     poa_ (PortableServer::POA::_duplicate (poa))
   {
   }
-
-  ObjectReferenceTemplate::~ObjectReferenceTemplate () = default;
 
   ::CORBA::ValueBase *
   ObjectReferenceTemplate::_copy_value ()
@@ -42,13 +42,13 @@ namespace TAO
   char *
   ObjectReferenceTemplate::server_id ()
   {
-    return CORBA::string_dup (this->server_id_);
+    return CORBA::string_dup (this->server_id_.c_str ());
   }
 
   char *
   ObjectReferenceTemplate::orb_id ()
   {
-    return CORBA::string_dup (this->orb_id_);
+    return CORBA::string_dup (this->orb_id_.c_str ());
   }
 
   PortableInterceptor::AdapterName *
@@ -56,14 +56,12 @@ namespace TAO
   {
     PortableInterceptor::AdapterName *adapter_name {};
 
-    ACE_NEW_THROW_EX (adapter_name,
-                      PortableInterceptor::AdapterName (
-                                                        *(this->adapter_name_)),
-                      CORBA::NO_MEMORY (
-                          CORBA::SystemException::_tao_minor_code (
-                              TAO::VMCID,
-                              ENOMEM),
-                          CORBA::COMPLETED_NO));
+    ACE_NEW_THROW_EX (
+      adapter_name,
+      PortableInterceptor::AdapterName (this->adapter_name_),
+      CORBA::NO_MEMORY (
+        CORBA::SystemException::_tao_minor_code (TAO::VMCID, ENOMEM),
+        CORBA::COMPLETED_NO));
 
     return adapter_name;
   }

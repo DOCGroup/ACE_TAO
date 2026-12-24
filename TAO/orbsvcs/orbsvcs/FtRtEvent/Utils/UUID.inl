@@ -37,7 +37,7 @@ bool UUID::operator != (UUID const &other) const
 ACE_INLINE
 bool UUID::is_valid() const
 {
-  return !this->rep_.timestamp.hi;
+  return this->rep_.timestamp.hi != 0;
 }
 
 ACE_INLINE
@@ -49,8 +49,9 @@ void UUID::to_binary(unsigned char *binary_rep) const
 ACE_INLINE
 void UUID::to_string(ACE_CString& string) const
 {
-  string.resize(STRING_LENGTH-1);
-  this->to_string(&string[0]);
+  char buffer[STRING_LENGTH] {};
+  this->to_string (buffer);
+  string = buffer;
 }
 }
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -17,6 +17,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_netdb.h"
+#include <array>
 #include <memory>
 
 unsigned port = 8088;
@@ -59,7 +60,7 @@ public:
   int handle_input (ACE_HANDLE) override;
 private:
   ACE_SOCK_Acceptor& acceptor_;
-  ACE::HTBP::Channel *channels_[2];
+  std::array<ACE::HTBP::Channel *, 2> channels_ {};
 };
 
 class Stream_Handler : public ACE_Event_Handler
@@ -76,7 +77,6 @@ Accept_Handler::Accept_Handler(ACE_SOCK_Acceptor &a)
   :ACE_Event_Handler(),
    acceptor_(a)
 {
-  this->channels_[0] = this->channels_[1] = 0;
   if (this->reactor() == nullptr)
   {
     this->reactor(ACE_Reactor::instance());
@@ -103,23 +103,27 @@ Accept_Handler::handle_input (ACE_HANDLE h)
       ACE_SOCK_Stream *sock = new ACE_SOCK_Stream;
       acceptor_.accept(*sock);
       ch = channels_[0] == nullptr ? std::addressof (channels_[0]) : std::addressof (channels_[1]);
+      // The session takes over this channel when its HTBP data header arrives.
       *ch = new ACE::HTBP::Channel(*sock);
       this->reactor()->register_handler (sock->get_handle(),
                                          this,
                                          ACE_Event_Handler::READ_MASK);
       return 0;
     }
-  for (int i {}; i < 2; i++)
-    if (channels_[i] && channels_[i]->get_handle() == h)
-      {
-        ch = std::addressof (channels_[i]);
-        break;
-      }
+  for (int i {}; i < 2; ++i)
+    {
+      if (channels_[i] != nullptr && channels_[i]->get_handle() == h)
+        {
+          ch = std::addressof (channels_[i]);
+          break;
+        }
+    }
   if (ch == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input, ")
-                         ACE_TEXT ("unknown handle %H\n") ,h),
+                         ACE_TEXT ("unknown handle %H\n"),
+                         h),
                         -1);
     }
   int result = (*ch)->pre_recv();
@@ -133,6 +137,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
       ACE::HTBP::Session * const session = (*ch)->session();
 
       ACE::HTBP::Stream *stream = new ACE::HTBP::Stream(session);
+      // The session stores a borrowed handler pointer.
       ACE_Event_Handler * const handler = session->handler();
 
       if (handler == nullptr)
@@ -256,14 +261,15 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
   if (notifier_file != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const notification_file (
-        ACE_OS::fopen (notifier_file,ACE_TEXT("w+")), &ACE_OS::fclose);
-      if (!notification_file)
+      std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (notifier_file, ACE_TEXT ("w+")), ACE_OS::fclose);
+      if (!file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open notifier file '%s'\n"),
+                             notifier_file), 1);
         }
       char const * const msg = "server ready";
-      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,notification_file.get ());
+      ACE_OS::fwrite (msg, ACE_OS::strlen (msg), 1, file.get ());
     }
 
   ACE_Reactor::instance()->run_reactor_event_loop();

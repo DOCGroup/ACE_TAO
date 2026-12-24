@@ -18,9 +18,7 @@ TAO::ClientRequestInterceptor_Adapter *
 TAO_ClientRequestInterceptor_Adapter_Factory_Impl::create ()
 {
   TAO::ClientRequestInterceptor_Adapter_Impl *obj {};
-  ACE_NEW_RETURN (obj,
-                  TAO::ClientRequestInterceptor_Adapter_Impl ,//(interceptors, invocation),
-                  nullptr);
+  ACE_NEW_RETURN (obj, TAO::ClientRequestInterceptor_Adapter_Impl, nullptr);
   return obj;
 }
 

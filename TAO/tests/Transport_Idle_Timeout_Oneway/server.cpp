@@ -1,27 +1,29 @@
 #include "OnewayIdle_i.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/ORB_Core.h"
 #include "tao/Resource_Factory.h"
-#include <chrono>
 #include "tao/Thread_Lane_Resources.h"
 #include "tao/Transport_Cache_Manager_T.h"
+#include <chrono>
+#include <memory>
+#include <string>
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("test.ior")};
 };
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
-  while ((c = get_opts ()) != -1)
+  int option {};
+
+  while ((option = get_opts ()) != -1)
     {
-      switch (c)
+      switch (option)
         {
         case 'o':
           options.ior_output_file = get_opts.opt_arg ();
@@ -45,9 +47,9 @@ cache_size (CORBA::ORB_ptr orb)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
+      Server_Options options;
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
@@ -71,21 +73,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var ior = orb->object_to_string (test.in ());
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-          ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w")), &ACE_OS::fclose);
-        if (!ior_file)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) Cannot open output file '%s'\n"),
-                             options.ior_output_file),
-                            1);
-        ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
+        std::unique_ptr<FILE, int (*) (FILE *)> file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("(%P|%t) Cannot open output file '%s'\n"),
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
+        ACE_OS::fprintf (file.get (), "%s", ior.in ());
       }
 
       manager->activate ();
 
       // Do not start the idle observation window until the oneway has run.
       // Also fail if no request arrives; an initially empty cache is not a pass.
-      const auto deadline = std::chrono::steady_clock::now () + std::chrono::seconds (30);
+      std::chrono::steady_clock::time_point const deadline =
+        std::chrono::steady_clock::now () + std::chrono::seconds (30);
       while (!impl->request_received () && std::chrono::steady_clock::now () < deadline)
         {
           ACE_Time_Value slice (0, 50000);

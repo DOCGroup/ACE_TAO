@@ -21,6 +21,8 @@
 
 #include "tao/Object_Loader.h"
 #include "tao/Utils/ORB_Manager.h"
+#include "ace/OS_NS_stdio.h"
+#include <memory>
 #include <utility>
 
 class TAO_Trading_Serv_Export TAO_Trading_Loader : public TAO_Object_Loader
@@ -77,7 +79,7 @@ protected:
   CORBA::Boolean federate_ {};
 
   /// File to output the Naming Service IOR.
-  FILE *ior_output_file_;
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_output_file_ {nullptr, ACE_OS::fclose};
 
   /// Name of this trading service: "hostname:pid".
   CORBA::String_var name_;
@@ -88,6 +90,8 @@ protected:
 
   /// Flag indicating whether we're the trader others are bootstrapping to.
   CORBA::Boolean bootstrapper_ {};
+
+private:
 };
 
 ACE_FACTORY_DECLARE (TAO_Trading_Serv, TAO_Trading_Loader)

@@ -8,12 +8,10 @@
  */
 
 #include "ace/OS_main.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Stream.h"
 #include "ace/UPIPE_Acceptor.h"
 #include "ace/UPIPE_Connector.h"
-
+#include <cstring>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -78,7 +76,7 @@ peer1 (void *)
 
   int i = 0;
 
-  for (char c = ' '; c != '!'; i++)
+  for (char c = ' '; c != '!'; ++i)
     {
       if (c_stream.recv (&c, 1) == -1)
         {
@@ -106,9 +104,7 @@ peer2 (void *)
   ACE_UPIPE_Stream s_stream;
 
   // Spawn a peer1 thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (peer1),
-                                              (void *) 0,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (peer1, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -176,9 +172,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Spawn a peer2 thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (peer2),
-                                              (void *) 0,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (peer2, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

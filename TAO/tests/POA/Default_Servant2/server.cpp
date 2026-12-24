@@ -5,40 +5,41 @@
  */
 
 #include "File_i.h"
-#include <memory>
 #include "tao/debug.h"
 #include "ace/streams.h"
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_stdio.h"
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("ior");
+#include <memory>
 
 static int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:d"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
-      case 'd':
-        ++TAO_debug_level;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-oior_output_file]"
-                           "[-d]"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+  while ((option = get_opts ()) != -1)
+    {
+      switch (option)
+        {
+        case 'o':
+          ior_output_file = get_opts.opt_arg ();
+          break;
+        case 'd':
+          ++TAO_debug_level;
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "[-oior_output_file]"
+                             "[-d]"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -49,10 +50,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      ACE_TCHAR const *ior_output_file { ACE_TEXT ("ior") };
+
       // Initialize the ORB
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      int const result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv, ior_output_file);
       if (result != 0)
       {
         return result;
@@ -123,8 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   file_system_ior.in ()));
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file %s for writing IOR", ior_output_file), -1);

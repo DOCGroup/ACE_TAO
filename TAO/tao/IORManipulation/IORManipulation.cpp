@@ -1,13 +1,13 @@
 #include "tao/IORManipulation/IORManipulation.h"
-#include <cstring>
 
 #include "tao/MProfile.h"
 #include "tao/Profile.h"
 #include "tao/Stub.h"
 #include "tao/ORB_Core.h"
 
+#include <array>
+#include <cstring>
 #include <memory>
-#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,8 +23,8 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
   // Determine how many profiles we have
   // Get an estimate of the size - pfile count could change since we
   // neither lock nor get a copy in this loop.
-  CORBA::ULong i, count=0;
-  for (i = 0; i < iors.length (); i++)
+  CORBA::ULong count {};
+  for (CORBA::ULong i {}; i < iors.length (); ++i)
     {
       count += iors[i]->_stubobj ()->base_profiles ().profile_count ();
     }
@@ -48,9 +48,9 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
     }
   CORBA::String_var const id = CORBA::string_dup (iors[0]->_stubobj ()->type_id.in ());
 
-  for (i = 1; i < iors.length () ; i++)
+  for (CORBA::ULong i {1}; i < iors.length (); ++i)
     {
-      // this gets a copy of the MProfile, hence the auto_ptr;
+      // This creates a copy of the MProfile, so keep it under unique ownership.
       tmp_pfiles.reset (iors[i]->_stubobj ()->make_profiles ());
 
       // check to see if any of the profiles in tmp_pfiles are already
@@ -74,19 +74,12 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
       }
     }
 
-  // MS C++ knows nothing about reset!
-  // tmp_pfiles.reset (0); // get rid of last MProfile
   TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
-  TAO_Stub *stub = orb_core->create_stub (id.in (), // give the id string
-                                          Merged_Profiles);
-
-  // Make the stub memory allocation exception safe for the duration
-  // of this method.
-  TAO_Stub_Auto_Ptr safe_stub (stub);
+  TAO_Stub_Auto_Ptr safe_stub (orb_core->create_stub (id.in (), Merged_Profiles));
 
   // Create the CORBA level proxy
-  CORBA::Object_ptr temp_obj = CORBA::Object::_nil ();
+  CORBA::Object_ptr temp_obj {};
   ACE_NEW_THROW_EX (temp_obj,
                     CORBA::Object (safe_stub.get ()),
                     CORBA::NO_MEMORY ());
@@ -99,9 +92,8 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
       throw TAO_IOP::Invalid_IOR ();
     }
 
-  // Release ownership of the pointers protected by the auto_ptrs since they
-  // no longer need to be protected by this point.
-  stub = safe_stub.release ();
+  // The CORBA object now owns the stub.
+  safe_stub.release ();
 
   return new_obj._retn ();
 }
@@ -112,10 +104,8 @@ TAO_IOR_Manipulation_impl::add_profiles (
     CORBA::Object_ptr ior2)
 {
   // Get an estimate of the number of profiles
-  CORBA::Object_ptr buffer [2];
-  buffer [0] = ior1;
-  buffer [1] = ior2;
-  TAO_IOP::TAO_IOR_Manipulation::IORList const iors (2, 2, buffer, 0);
+  std::array<CORBA::Object_ptr, 2> buffer {ior1, ior2};
+  TAO_IOP::TAO_IOR_Manipulation::IORList const iors (2, 2, buffer.data (), false);
   return this->merge_iors (iors);
 }
 
@@ -162,24 +152,19 @@ TAO_IOR_Manipulation_impl::remove_profiles (
   // from below up to here).
   TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
-  TAO_Stub *stub = orb_core->create_stub (id.in (), // give the id string
-                                          Diff_Profiles);
-
-  // Make the stub memory allocation exception safe for the duration
-  // of this method.
-  TAO_Stub_Auto_Ptr safe_stub (stub);
+  TAO_Stub_Auto_Ptr safe_stub (orb_core->create_stub (id.in (), Diff_Profiles));
 
   // Create the CORBA level proxy
-  CORBA::Object_ptr temp_obj = CORBA::Object::_nil ();
+  CORBA::Object_ptr temp_obj {};
   ACE_NEW_THROW_EX (temp_obj,
                     CORBA::Object (safe_stub.get ()),
                     CORBA::NO_MEMORY ());
 
   CORBA::Object_var new_obj = temp_obj;
 
-  // Exception safety is no longer an issue by this point so release
-  // the TAO_Stub from the TAO_Stub_Auto_Ptr.
-  stub = safe_stub.release ();
+  // The CORBA object now owns the stub.
+  TAO_Stub * const stub = safe_stub.get ();
+  safe_stub.release ();
 
   // Clean up in case of errors.
   if (CORBA::is_nil (new_obj.in ()))
@@ -196,9 +181,6 @@ TAO_IOR_Manipulation_impl::remove_profiles (
     {
       throw TAO_IOP::NotFound ();
     }
-
-  // MS C++ knows nothing about reset!
-  // tmp_pfiles.reset (0); // get rid of last MProfile
 
   return new_obj._retn ();
 }
@@ -280,22 +262,24 @@ TAO_IOR_Manipulation_impl::is_in_ior (
     CORBA::Object_ptr ior2)
 {
   CORBA::ULong count {};
-  TAO_Profile *pfile1 = nullptr;
-  TAO_Profile *pfile2 = nullptr;
   std::unique_ptr<TAO_MProfile> tmp_pfiles1 (ior1->_stubobj ()->make_profiles ());
   std::unique_ptr<TAO_MProfile> tmp_pfiles2 (ior2->_stubobj ()->make_profiles ());
 
   tmp_pfiles1->rewind ();
-  while ((pfile1 = tmp_pfiles1->get_next ()) != nullptr)
+  TAO_Profile *pfile1 = tmp_pfiles1->get_next ();
+  while (pfile1 != nullptr)
     {
       tmp_pfiles2->rewind ();
-      while ((pfile2 = tmp_pfiles2->get_next ()) != nullptr)
+      TAO_Profile *pfile2 = tmp_pfiles2->get_next ();
+      while (pfile2 != nullptr)
         {
           if (pfile1->is_equivalent (pfile2))
             {
               ++count;
             }
+          pfile2 = tmp_pfiles2->get_next ();
         }
+      pfile1 = tmp_pfiles1->get_next ();
     }
 
   if (count == 0)

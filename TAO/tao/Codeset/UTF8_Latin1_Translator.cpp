@@ -11,9 +11,10 @@
 #include "tao/debug.h"
 #include "ace/OS_Memory.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// = Documented in $ACE_ROOT/ace/CDR_Stream.h
 ACE_CDR::Boolean
 TAO_UTF8_Latin1_Translator::read_char (ACE_InputCDR &cdr, ACE_CDR::Char &x)
 {
@@ -75,30 +76,35 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
   // the memory is allocated.
   if (len > 0 && len <= cdr.length())
     {
-      ACE_NEW_RETURN (x,
-                      ACE_CDR::Char [len],
-                      0);
+      x = nullptr;
+      ACE_CDR::Char *buffer {};
+      ACE_NEW_RETURN (buffer, ACE_CDR::Char [len], false);
+      std::unique_ptr<ACE_CDR::Char[]> buffer_guard (buffer);
       // pos keeps track of the character position, it will never be
       // greater than len
       size_t pos {};
       ACE_CDR::ULong incr = 1;
       for (ACE_CDR::ULong i {}; incr > 0 && i < len; i += incr)
         {
-          incr = this->read_char_i(cdr,x[pos++]);
+          incr = this->read_char_i (cdr, buffer_guard[pos++]);
         }
       if (incr > 0)
-        return 1;
-      delete [] x;
+        {
+          x = buffer_guard.release ();
+          return true;
+        }
     }
   else if (len == 0)
     {
       // Convert any null strings to empty strings since empty
       // strings can cause crashes. (See bug 58.)
-      ACE_NEW_RETURN (x,
-                      ACE_CDR::Char[1],
-                      0);
-      x[0] = '\x00';
-      return 1;
+      x = nullptr;
+      ACE_CDR::Char *buffer {};
+      ACE_NEW_RETURN (buffer, ACE_CDR::Char[1], false);
+      std::unique_ptr<ACE_CDR::Char[]> buffer_guard (buffer);
+      buffer_guard[0] = '\x00';
+      x = buffer_guard.release ();
+      return true;
     }
   x = nullptr;
   return false;
@@ -162,10 +168,12 @@ TAO_UTF8_Latin1_Translator::read_char_array (ACE_InputCDR & cdr,
   }
 
   for (size_t i {}; i < length; ++i)
-    if (!this->read_char(cdr,x[i]))
-      {
-        return 0;
-      }
+    {
+      if (!this->read_char(cdr,x[i]))
+        {
+          return false;
+        }
+    }
 
   return true;
 }
@@ -226,8 +234,13 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
 
   ACE_CDR::ULong l = len;
   // Compute the real buffer size by adding in multi-byte codepoints.
-  for (ACE_CDR::ULong i {}; i < len; i++)
-    if (static_cast<ACE_CDR::Octet>(x[i]) > 0xbf) l++;
+  for (ACE_CDR::ULong i {}; i < len; ++i)
+    {
+      if (static_cast<ACE_CDR::Octet>(x[i]) > 0xbf)
+        {
+          ++l;
+        }
+    }
 
   // Always add one for the nul
   ++l;
@@ -235,8 +248,10 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
     {
       for (ACE_CDR::ULong i {}; i < len; ++i)
         {
-          if (this->write_char_i (cdr,x[i]) == 0)
-            return 0;
+          if (!this->write_char_i (cdr, x[i]))
+          {
+            return false;
+          }
         }
       ACE_CDR::Octet const s {};
       return this->write_1 (cdr, &s);
@@ -255,12 +270,14 @@ TAO_UTF8_Latin1_Translator::write_char_array (ACE_OutputCDR & cdr,
   }
 
   for (size_t i {}; i < length; ++i)
-    // We still have to write each char individually, as any translated
-    // value may fail to fit in a single octet.
-    if (this->write_char (cdr, x[i]) == 0)
-      {
-        return false;
-      }
+    {
+      // We still have to write each char individually, as any translated
+      // value may fail to fit in a single octet.
+      if (!this->write_char (cdr, x[i]))
+        {
+          return false;
+        }
+    }
 
   return true;
 }

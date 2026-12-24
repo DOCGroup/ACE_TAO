@@ -4,22 +4,17 @@
 
 #include "tao/IORTable/IORTable.h"
 #include <memory>
-
-ACE_TCHAR const *object_key = nullptr;
-ACE_TCHAR const *ior_output_file = ACE_TEXT("server.ior");
+  ACE_TCHAR const *ior_output_file = ACE_TEXT("server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
-      case 'k':
-        object_key = get_opts.opt_arg ();
-        break;
       case 'o':
         ior_output_file = get_opts.opt_arg ();
         break;
@@ -28,7 +23,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "SERVER (%P): usage:  %s "
                            "-o <ior output file>"
-                           "-k <object key>"
                            "\n",
                            argv [0]),
                           -1);
@@ -76,17 +70,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       adapter->bind ("Name-with-hyphens", ior.in ());
 
-
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                                  "SERVER (%P): Cannot open output file "
-                                  "for writing IOR: %s",
-                                  ior_output_file),
-                                 1);
+                               "SERVER (%P): Cannot open output file "
+                               "for writing IOR: %s",
+                               ior_output_file),
+                              1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

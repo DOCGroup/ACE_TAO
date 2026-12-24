@@ -8,8 +8,8 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *primary_ior {ACE_TEXT ("file://test.ior")};
-  ACE_TCHAR const *secondary_ior {ACE_TEXT ("file://amba.ior")};
+  ACE_TString primary_ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString secondary_ior {ACE_TEXT ("file://amba.ior")};
   ACE_TCHAR const *ready_file {};
   bool shutdown {};
 };
@@ -42,20 +42,15 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "-m <secondary ior> "
-                           "[-r <ready file>] [-x] "
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior> -m <ior> [-r <ready file>] [-x]\n"),
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 void
-run_test (Simple_Server_ptr server);
+run_test (Simple_Server_ptr const server);
 
 int
 run_automated_test (Simple_Server_ptr server, Simple_Server_ptr primary, ACE_TCHAR const *ready_file);
@@ -63,9 +58,9 @@ run_automated_test (Simple_Server_ptr server, Simple_Server_ptr primary, ACE_TCH
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
@@ -74,18 +69,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Primary server
-      CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior);
+      CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior.c_str ());
 
-      //Secondary server
-      CORBA::Object_var const object_secondary = orb->string_to_object (options.secondary_ior);
+      // Secondary server
+      CORBA::Object_var const object_secondary = orb->string_to_object (options.secondary_ior.c_str ());
 
       // Get an object reference for the ORBs IORManipultion object!
-      CORBA::Object_ptr IORM =
+      CORBA::Object_var const iorm_object =
         orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                         0);
+                                         {});
 
-      TAO_IOP::TAO_IOR_Manipulation_ptr iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM);
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length (2);
@@ -100,8 +94,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.primary_ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.primary_ior.c_str ()),
                             1);
         }
 
@@ -134,17 +128,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void run_test (Simple_Server_ptr server)
+void run_test (Simple_Server_ptr const server)
 {
-  for (int loop {}; loop < 10; loop++)
+  for (int loop {}; loop < 10; ++loop)
     {
       try
         {
           // Make a remote call
-          CORBA::Long ret =
-            server->remote_call ();
-
-          ACE_UNUSED_ARG (ret);
+          server->remote_call ();
 
           ACE_OS::sleep (25);
         }

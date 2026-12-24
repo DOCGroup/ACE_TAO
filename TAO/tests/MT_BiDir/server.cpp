@@ -1,5 +1,4 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "Sender_i.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
@@ -8,10 +7,12 @@
 #include "tao/Thread_Lane_Resources.h"
 #include "tao/Transport_Cache_Manager.h"
 #include "ace/Manual_Event.h"
+#include "ace/SString.h"
+#include <memory>
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {};
+  ACE_TString ior_output_file;
   int no_iterations {10};
   int no_clients {2};
 };
@@ -52,11 +53,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      Server_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -102,6 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Manual_Event manual_event;
 
+      // The servant reference is owned by owner_transfer below.
       Sender_i *sender {};
       ACE_NEW_RETURN (sender,
                       Sender_i (options.no_clients,
@@ -119,15 +121,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
+      if (!options.ior_output_file.empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+            ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               options.ior_output_file),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                 options.ior_output_file.c_str ()),
+                                1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
@@ -140,8 +145,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                orb.in (),
                                ACE_Thread_Manager::instance ());
 
-
-      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating server task\n"));
         }

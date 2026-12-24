@@ -1,13 +1,14 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "testS.h"
 #include "tao/PortableServer/Root_POA.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
+#include <string>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
-static int done {};
+static std::basic_string<ACE_TCHAR> ior_output_file = ACE_TEXT ("ior");
+static bool done {};
 
-void
+[[noreturn]] void
 throw_exception ()
 {
   throw 1;
@@ -17,7 +18,7 @@ class test_i :
   public POA_test
 {
 public:
-  test_i (CORBA::ORB_ptr orb);
+  explicit test_i (CORBA::ORB_ptr orb);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i & operator= (test_i const &) = delete;
@@ -32,14 +33,14 @@ public:
   void _add_ref () override;
   void _remove_ref () override;
 
-  CORBA::ORB_var orb_;
-
-  int reference_count_;
+private:
+  CORBA::ORB_var const orb_;
+  // The test's manual count deliberately deletes the servant and throws on the last release.
+  int reference_count_ {1};
 };
 
 test_i::test_i (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)),
-    reference_count_ (1)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -106,7 +107,7 @@ class test_factory_i :
   public POA_test_factory
 {
 public:
-  test_factory_i (CORBA::ORB_ptr orb);
+  explicit test_factory_i (CORBA::ORB_ptr orb);
   test_factory_i (test_factory_i const &) = delete;
   test_factory_i (test_factory_i &&) = delete;
   test_factory_i & operator= (test_factory_i const &) = delete;
@@ -116,7 +117,7 @@ public:
 
   void shutdown () override;
 
-  CORBA::ORB_var orb_;
+private: CORBA::ORB_var const orb_;
 };
 //FUZZ: enable check_for_lack_ACE_OS
 
@@ -128,6 +129,7 @@ test_factory_i::test_factory_i (CORBA::ORB_ptr orb)
 test_ptr
 test_factory_i::create_test ()
 {
+  // The servant var below takes ownership of this newly allocated servant.
   test_i *servant =
     new test_i (this->orb_.in ());
 
@@ -157,7 +159,7 @@ test_factory_i::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               "factory_i::shutdown() called\n"));
 
-  done = 1;
+  done = true;
   this->orb_->shutdown (false);
 }
 
@@ -180,7 +182,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\t-o <ior output file> [defaults to %s]\n"
                            "\n",
                            argv [0],
-                           ior_output_file),
+                           ior_output_file.c_str ()),
                           -1);
       }
 
@@ -208,6 +210,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         test_factory_i *servant = new test_factory_i (orb.in ());
 
+        // Transfer local reference ownership to the servant var while the POA registers it.
         PortableServer::ServantBase_var safe_servant (servant);
         ACE_UNUSED_ARG (safe_servant);
 
@@ -219,13 +222,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         CORBA::String_var const ior = orb->object_to_string (test_factory.in ());
 
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             ior_output_file),
-                            -1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file.c_str ()), -1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

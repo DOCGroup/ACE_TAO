@@ -12,10 +12,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Message_Queue_NT::ACE_Message_Queue_NT (DWORD max_threads)
   : max_cthrs_ (max_threads),
-    cur_thrs_ (0),
-    cur_bytes_ (0),
-    cur_length_ (0),
-    cur_count_ (0),
     completion_port_ (ACE_INVALID_HANDLE)
 {
   ACE_TRACE ("ACE_Message_Queue_NT::ACE_Message_Queue_NT");
@@ -29,21 +25,21 @@ ACE_Message_Queue_NT::open (DWORD max_threads)
   this->max_cthrs_ = max_threads;
   this->state_ = ACE_Message_Queue_Base::ACTIVATED;
   this->completion_port_ = ::CreateIoCompletionPort (ACE_INVALID_HANDLE,
-                                                     0,
+                                                     nullptr,
                                                      ACE_Message_Queue_Base::ACTIVATED,
                                                      max_threads);
-  if (this->completion_port_ == 0)
+  if (this->completion_port_ == nullptr)
     {
       this->state_ = ACE_Message_Queue_Base::DEACTIVATED;
     }
-  return (this->completion_port_ == 0 ? -1 : 0);
+  return this->completion_port_ == nullptr ? -1 : 0;
 }
 
 int
 ACE_Message_Queue_NT::close ()
 {
   ACE_TRACE ("ACE_Message_Queue_NT::close");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   this->deactivate ();
   return (::CloseHandle (this->completion_port_) ? 0 : -1 );
 }
@@ -59,15 +55,14 @@ ACE_Message_Queue_NT::enqueue (ACE_Message_Block *new_item,
                                ACE_Time_Value *)
 {
   ACE_TRACE ("ACE_Message_Queue_NT::enqueue");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   if (this->state_ != ACE_Message_Queue_Base::DEACTIVATED)
     {
       size_t const msize = new_item->total_size ();
       size_t const mlength = new_item->total_length ();
       // Note - we send ACTIVATED in the 3rd arg to tell the completion
       // routine it's _NOT_ being woken up because of deactivate().
-      ULONG_PTR state_to_post;
-      state_to_post = ACE_Message_Queue_Base::ACTIVATED;
+      constexpr ULONG_PTR state_to_post = ACE_Message_Queue_Base::ACTIVATED;
       if (::PostQueuedCompletionStatus (this->completion_port_,
                                         static_cast<DWORD> (msize),
                                         state_to_post,
@@ -95,7 +90,7 @@ ACE_Message_Queue_NT::dequeue (ACE_Message_Block *&first_item,
   ACE_TRACE ("ACE_Message_Queue_NT::dequeue_head");
 
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
     // Make sure the MQ is not deactivated before proceeding.
     if (this->state_ == ACE_Message_Queue_Base::DEACTIVATED)
@@ -116,9 +111,9 @@ ACE_Message_Queue_NT::dequeue (ACE_Message_Block *&first_item,
                                           &msize,
                                           &queue_state,
                                           reinterpret_cast<LPOVERLAPPED *> (&first_item),
-                                          (timeout == 0 ? INFINITE : timeout->msec ()));
+                                          (timeout == nullptr ? INFINITE : timeout->msec ()));
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
     --this->cur_thrs_;          // Decrease waiting thread count.
     if (retv)
       {
@@ -130,7 +125,9 @@ ACE_Message_Queue_NT::dequeue (ACE_Message_Block *&first_item,
             return ACE_Utils::truncate_cast<int> (this->cur_count_);
           }
         else                    // Woken up by deactivate () or pulse ().
+          {
             errno = ESHUTDOWN;
+          }
       }
   }
   return -1;
@@ -140,7 +137,7 @@ int
 ACE_Message_Queue_NT::deactivate ()
 {
   ACE_TRACE ("ACE_Message_Queue_NT::deactivate");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
   int const previous_state = this->state_;
   if (previous_state != ACE_Message_Queue_Base::DEACTIVATED)
@@ -164,7 +161,7 @@ int
 ACE_Message_Queue_NT::activate ()
 {
   ACE_TRACE ("ACE_Message_Queue_NT::activate");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   int const previous_status = this->state_;
   this->state_ = ACE_Message_Queue_Base::ACTIVATED;
   return previous_status;
@@ -174,7 +171,7 @@ int
 ACE_Message_Queue_NT::pulse ()
 {
   ACE_TRACE ("ACE_Message_Queue_NT::pulse");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
   int const previous_state = this->state_;
   if (previous_state != ACE_Message_Queue_Base::DEACTIVATED)
@@ -219,14 +216,14 @@ ACE_Message_Queue_NT::dump () const
     }
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("max_cthrs_ = %d\n")
-              ACE_TEXT ("cur_thrs_ = %d\n")
-              ACE_TEXT ("cur_bytes = %d\n")
-              ACE_TEXT ("cur_length = %d\n")
-              ACE_TEXT ("cur_count = %d\n")
+              ACE_TEXT ("max_cthrs_ = %u\n")
+              ACE_TEXT ("cur_thrs_ = %u\n")
+              ACE_TEXT ("cur_bytes = %B\n")
+              ACE_TEXT ("cur_length = %B\n")
+              ACE_TEXT ("cur_count = %B\n")
               ACE_TEXT ("completion_port_ = %H\n"),
-              this->max_cthrs_,
-              this->cur_thrs_,
+              static_cast<unsigned int> (this->max_cthrs_),
+              static_cast<unsigned int> (this->cur_thrs_),
               this->cur_bytes_,
               this->cur_length_,
               this->cur_count_,

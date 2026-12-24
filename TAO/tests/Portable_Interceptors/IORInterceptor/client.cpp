@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 
 #include "testC.h"
 #include "FOO_Client_ORBInitializer.h"
@@ -7,7 +8,7 @@
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior { ACE_TEXT ("file://test.ior") };
 };
 
 int
@@ -24,9 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage: %s "
-                           "-k IOR "
-                           "\n",
+                           ACE_TEXT ("Usage: %s -k IOR\n"),
                            argv[0]),
                           -1);
       }
@@ -36,12 +35,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
 #if TAO_HAS_INTERCEPTORS == 1
-      PortableInterceptor::ORBInitializer_ptr temp_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       FOO_Client_ORBInitializer,
@@ -58,15 +56,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const obj = orb->string_to_object (options.ior);
+      CORBA::Object_var const obj = orb->string_to_object (options.ior.c_str ());
 
       FOO::test_var const server = FOO::test::_narrow (obj.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
 

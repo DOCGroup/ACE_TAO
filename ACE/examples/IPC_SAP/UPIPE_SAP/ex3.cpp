@@ -38,7 +38,7 @@ supplier (void *)
                   "ACE_UPIPE_Acceptor.connect failed"));
     }
 
-  std::unique_ptr<char[]> mybuf (new char[size]);
+  std::unique_ptr<char[]> mybuf = std::make_unique<char[]> (size);
 
   for (int i = 0; i < size; ++i)
     {
@@ -46,12 +46,14 @@ supplier (void *)
     }
 
   for (int j = 0; j < iterations; ++j)
-    if (s_stream.send (mybuf.get (), size) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "(%t) %p\n", "send failed"),
-                           0);
-      }
+    {
+      if (s_stream.send (mybuf.get (), size) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) %p\n", "send failed"),
+                             0);
+        }
+    }
 
   // Insert a 0-sized message block to signal the other side to shut
   // down.
@@ -78,9 +80,7 @@ consumer (void *)
               "(%t) consumer spawning the supplier thread\n"));
 
   // Spawn the supplier thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (supplier),
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (supplier, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -97,7 +97,7 @@ consumer (void *)
     }
 
   // Ensure deletion upon exit.
-  std::unique_ptr<char[]> mybuf (new char[size]);
+  std::unique_ptr<char[]> mybuf = std::make_unique<char[]> (size);
   time_t currsec;
 
   ACE_OS::time (&currsec);
@@ -126,7 +126,7 @@ consumer (void *)
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Transferred %d blocks of size %d\n"
-              "The program ran %d seconds\n",
+              "The program ran %: seconds\n",
               blocks,
               size,
               secs));
@@ -141,9 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : 16;
 
   // Spawn the thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (consumer),
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (consumer, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

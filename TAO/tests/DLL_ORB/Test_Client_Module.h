@@ -31,6 +31,7 @@
 class Test_Client_Module_Export Test_Client_Module : public ACE_Task_Base
 {
 public:
+  Test_Client_Module () = default;
   /// Initializes object when dynamic linking occurs.
   int init (int argc, ACE_TCHAR *argv[]) override;
 
@@ -40,6 +41,10 @@ public:
   /// Run by a daemon thread to handle deferred processing.
   int svc () override;
 
+  Test_Client_Module (Test_Client_Module const &) = delete;
+  Test_Client_Module (Test_Client_Module &&) = delete;
+  Test_Client_Module &operator= (Test_Client_Module const &) = delete;
+  Test_Client_Module &operator= (Test_Client_Module &&) = delete;
 private:
   /// Reference to the ORB.
   CORBA::ORB_var orb_ {};

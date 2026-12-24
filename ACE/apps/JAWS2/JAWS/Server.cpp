@@ -1,6 +1,4 @@
 #include "ace/config-lite.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Get_Opt.h"
 
 #if (ACE_NTRACE != 1)
@@ -14,7 +12,8 @@
 #include "JAWS/IO_Handler.h"
 #include "JAWS/IO_Acceptor.h"
 #include "JAWS/Pipeline_Tasks.h"
-
+#include <cstring>
+#include <memory>
 
 JAWS_Server::JAWS_Server ()
   : port_ (5432),
@@ -91,21 +90,16 @@ int
 JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
                    JAWS_Dispatch_Policy *policy)
 {
-  if (policy == 0)
-    policy = &this->policy_;
+  JAWS_Dispatch_Policy * const selected_policy = policy == nullptr ? std::addressof (this->policy_) : policy;
 
-  JAWS_Data_Block *db = new JAWS_Data_Block;
-  if (db == 0)
-    {
-      ACE_DEBUG ((LM_DEBUG,
-                  "(%t) JAWS_Server::open, could not create Data_Block\n"));
-      return -1;
-    }
+  std::unique_ptr<JAWS_Data_Block, ACE_Message_Block_Unique_Ptr_Deleter> const db {
+    new JAWS_Data_Block
+  };
 
   // initialize data block
 
   db->task (JAWS_Pipeline_Accept_Task_Singleton::instance ());
-  db->policy (policy);
+  db->policy (selected_policy);
   db->io_handler (nullptr);
 
   db->task ()->next (protocol);
@@ -121,8 +115,10 @@ JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
         n = 1;
       }
 
-      for (int i = 0; i < n * this->ratio_ - n; ++i)
-        db->task ()->put (db);
+      for (int i {}; i < n * this->ratio_ - n; ++i)
+        {
+          db->task ()->put (db.get ());
+        }
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO || ACE_HAS_AIO_CALLS */
     }
@@ -130,11 +126,9 @@ JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
   // The message block should contain an INET_Addr, and call the
   // io->accept (INET_Addr) method!
 
-  policy->concurrency ()->put (db);
+  selected_policy->concurrency ()->put (db.get ());
 
   ACE_Thread_Manager::instance ()->wait ();
-
-  db->release ();
 
   return 0;
 }
@@ -143,13 +137,14 @@ void
 JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   int c;
-  int t = 0;
+  int t {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT("t" "p:c:d:n:m:f:r:"));
-  while ((c = getopt ()) != -1)
   //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
+  while ((c = getopt ()) != -1)
+    {
+      switch (c)
       {
       case 't':
         t = !t;
@@ -201,6 +196,7 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
         this->ratio_ = ACE_OS::atoi (getopt.opt_arg ());
         break;
       }
+    }
 
 #if (ACE_NTRACE != 1)
   if (t)

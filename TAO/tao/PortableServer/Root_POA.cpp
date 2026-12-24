@@ -1,5 +1,4 @@
 #include "tao/PortableServer/Root_POA.h"
-#include <cstring>
 #include "tao/PortableServer/Regular_POA.h"
 
 #include "tao/PortableServer/ThreadPolicy.h"
@@ -13,6 +12,7 @@
 #include "tao/PortableServer/Default_Acceptor_Filter.h"
 #include "tao/PortableServer/ORT_Adapter.h"
 #include "tao/PortableServer/ORT_Adapter_Factory.h"
+#include <cstring>
 #include "tao/PortableServer/POA_Current_Impl.h"
 #include "tao/PortableServer/Servant_Upcall.h"
 #include "tao/PortableServer/AdapterActivatorC.h"
@@ -308,7 +308,7 @@ TAO_Root_POA::~TAO_Root_POA ()
 void
 TAO_Root_POA::complete_destruction_i ()
 {
-  bool const doing_complete_destruction = this->waiting_destruction_ != false;
+  bool const doing_complete_destruction = this->waiting_destruction_;
 
   // No longer awaiting destruction.
   this->waiting_destruction_ = false;
@@ -330,7 +330,7 @@ TAO_Root_POA::complete_destruction_i ()
           // Add it to the sequence of object reference templates, we
           // just notify for ourselves that we are now non_existent,
           // our childs will do it for themselves.
-          my_array_obj_ref_template.size (1);
+          my_array_obj_ref_template.resize (1);
           my_array_obj_ref_template[0] = ort;
         }
 
@@ -448,7 +448,7 @@ TAO_Root_POA::create_POA_i (char const *adapter_name,
       PortableServer::POAManagerFactory_var const tao_poa_manager_factory
         = root_poa->the_POAManagerFactory ();
 
-      CORBA::PolicyList empty_policies;
+      CORBA::PolicyList const empty_policies;
 
       // The POAManager name will be generated when the POAManager instance
       // is created.
@@ -766,7 +766,7 @@ TAO_Root_POA::destroy (CORBA::Boolean etherealize_objects,
                        CORBA::Boolean wait_for_completion)
 {
   // Lock access for the duration of this transaction.
-  TAO::Portable_Server::POA_Guard poa_guard (*this , 0);
+  TAO::Portable_Server::POA_Guard poa_guard (*this, false);
   ACE_UNUSED_ARG (poa_guard);
 
   this->destroy_i (etherealize_objects, wait_for_completion);
@@ -809,27 +809,11 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
 
   // Gather all ObjectReferenceTemplates and change all adapter states
   // to INACTIVE.
-  for (CHILDREN::iterator iterator = this->children_.begin ();
-       iterator != this->children_.end ();
-       ++iterator)
+  for (CHILDREN::value_type const &child : this->children_)
     {
-      TAO_Root_POA * const child_poa = (*iterator).int_id_;
-
+      TAO_Root_POA * const child_poa = child.int_id_;
       TAO::ORT_Adapter * const adapter = child_poa->ORT_adapter_i ();
-
-      // In case no ORT library is linked we get zero.
-      if (adapter != nullptr)
-        {
-          // Get the ObjectReferenceTemplate for the child POA.
-          PortableInterceptor::ObjectReferenceTemplate * const ort =
-            adapter->get_adapter_template ();
-
-          // Add it to the sequence of object reference templates that
-          // will be destroyed.
-          array_obj_ref_template.size (1);
-
-          array_obj_ref_template[0] = ort;
-        }
+      array_obj_ref_template[0] = adapter != nullptr ? adapter->get_adapter_template () : nullptr;
 
       child_poa->adapter_state_ =
         PortableInterceptor::INACTIVE;
@@ -843,14 +827,10 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
         }
     }
 
-  // Destroy all child POA's now.
-  for (CHILDREN::iterator destroy_iterator = this->children_.begin ();
-       destroy_iterator != this->children_.end ();
-       ++destroy_iterator)
+  // The parent keeps the child map intact during recursive destruction.
+  for (CHILDREN::value_type const &child : this->children_)
     {
-      TAO_Root_POA *destroy_child_poa = (*destroy_iterator).int_id_;
-
-      destroy_child_poa->destroy_i (etherealize_objects, wait_for_completion);
+      child.int_id_->destroy_i (etherealize_objects, wait_for_completion);
     }
 
   // Notify the lifespan strategy of our shutdown
@@ -895,7 +875,7 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
           // Add it to the sequence of object reference templates, we
           // just notify for ourselves that we are now non_existent,
           // our childs will do it for themselves.
-          my_array_obj_ref_template.size (1);
+          my_array_obj_ref_template.resize (1);
           my_array_obj_ref_template[0] = ort;
         }
 
@@ -956,21 +936,17 @@ PortableServer::POAList *
 TAO_Root_POA::the_children_i ()
 {
   PortableServer::POAList_var children;
-  CORBA::ULong child_current = static_cast <CORBA::ULong>
-                                           (this->children_.current_size ());
+  CORBA::ULong const child_count = static_cast<CORBA::ULong> (this->children_.current_size ());
   ACE_NEW_THROW_EX (children,
-                    PortableServer::POAList (child_current),
+                    PortableServer::POAList (child_count),
                     CORBA::NO_MEMORY ());
 
-  children->length (child_current);
+  children->length (child_count);
 
   CORBA::ULong index {};
-  for (CHILDREN::iterator iterator = this->children_.begin ();
-       iterator != this->children_.end ();
-       ++iterator, ++index)
+  for (CHILDREN::value_type const &child : this->children_)
     {
-      TAO_Root_POA *child_poa = (*iterator).int_id_;
-      children[index] = PortableServer::POA::_duplicate (child_poa);
+      children[index++] = PortableServer::POA::_duplicate (child.int_id_);
     }
 
   return children._retn ();
@@ -995,8 +971,7 @@ TAO_Root_POA::adapter_name_i ()
       ++len;
     }
 
-  // Empty adapter name sequence.
-  PortableInterceptor::AdapterName *names {};
+  PortableInterceptor::AdapterName_var names;
   ACE_NEW_THROW_EX (names,
                     PortableInterceptor::AdapterName (len),
                     CORBA::NO_MEMORY (
@@ -1005,29 +980,26 @@ TAO_Root_POA::adapter_name_i ()
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::AdapterName_var safe_names (names);
-
   names->length (len);
 
   poa = PortableServer::POA::_duplicate (this);
 
-  (*names)[0] = CORBA::string_dup ("RootPOA");
+  names[0] = CORBA::string_dup ("RootPOA");
 
   // Fill in the AdapterName sequence as the POA hierarchy is
   // traversed.
-  CORBA::ULong ilen = len;
-  for (CORBA::ULong i = 1; i < len; ++i)
+  for (CORBA::ULong i = len; i > 1; --i)
     {
-      (*names)[--ilen] = poa->the_name ();
+      names[i - 1] = poa->the_name ();
 
       poa = poa->the_parent ();
 
       // If this condition asserts, the POA hierarchy was modified
       // (i.e. reduced in size) by another thread!
-      ACE_ASSERT ((ilen > 0 ? !CORBA::is_nil (poa.in ()) : 1));
+      ACE_ASSERT (!CORBA::is_nil (poa.in ()));
     }
 
-  return safe_names._retn ();
+  return names._retn ();
 }
 
 void
@@ -1072,7 +1044,7 @@ TAO_Root_POA::add_ior_component_to_profile (
   // According to the Portable Interceptor specification, we're
   // supposed to throw a CORBA::BAD_PARAM exception if no profile
   // matched the given ProfileId.
-  if (found_profile == false)
+  if (!found_profile)
     {
       throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 29, CORBA::COMPLETED_NO);
     }
@@ -1415,7 +1387,7 @@ TAO_Root_POA::is_poa_generated (CORBA::Object_ptr reference,
                                       is_system_id,
                                       poa_creation_time);
   if (result != 0
-      || (this->root () == 0 && poa_system_name != this->system_name ())
+      || (!this->root () && poa_system_name != this->system_name ())
       || is_root != this->root ()
       || is_system_id != this->system_id ()
       || !this->validate_lifespan (is_persistent, poa_creation_time))
@@ -1695,7 +1667,7 @@ TAO_Root_POA::create_object_key (PortableServer::ObjectId const &id)
   CORBA::Octet *buffer = TAO::ObjectKey::allocbuf (buffer_size);
 
   // First copy the POA id into the key.
-  std::memcpy (&buffer[0], this->id_.get_buffer (), this->id_.length ());
+  std::memcpy (buffer, this->id_.get_buffer (), this->id_.length ());
 
   // Then copy the object id into the key.
   std::memcpy (&buffer[this->id_.length ()], id.get_buffer (), id.length ());
@@ -1768,7 +1740,7 @@ TAO_Root_POA::set_id (TAO_Root_POA *parent)
   CORBA::ULong starting_at {};
 
   // Add the object key prefix.
-  std::memcpy (&buffer[starting_at], &objectkey_prefix[0], TAO_OBJECTKEY_PREFIX_SIZE);
+  std::memcpy (&buffer[starting_at], objectkey_prefix, TAO_OBJECTKEY_PREFIX_SIZE);
 
   starting_at += TAO_OBJECTKEY_PREFIX_SIZE;
 
@@ -1805,24 +1777,19 @@ TAO_Root_POA::set_id (TAO_Root_POA *parent)
     }
 }
 
-int
+bool
 TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 {
 #if defined (POA_NAME_IN_POA_GENERATED_ID)
 
-  // Grab the buffer
-  const char *id_buffer = (const char *) id.get_buffer ();
-
   // Check to see if the POA name is the first part of the id
   return
     this->name_.length () < id.length () &&
-    ACE_OS::strncmp (id_buffer,
-                     this->name_.c_str (),
-                     this->name_.length ()) == 0;
+    std::memcmp (id.get_buffer (), this->name_.c_str (), this->name_.length ()) == 0;
 #else /* POA_NAME_IN_POA_GENERATED_ID */
 
   ACE_UNUSED_ARG (id);
-  return 1;
+  return true;
 
 #endif /* POA_NAME_IN_POA_GENERATED_ID */
 }
@@ -1883,7 +1850,7 @@ TAO_Root_POA::object_adapter ()
 CORBA::Object_ptr
 TAO_Root_POA::invoke_key_to_object ()
 {
-  PortableServer::ObjectId_var &system_id =
+  PortableServer::ObjectId_var const &system_id =
     *this->key_to_object_params_.system_id_;
 
   // Create object key.
@@ -1997,15 +1964,13 @@ TAO_Root_POA::key_to_stub_i (TAO::ObjectKey const &key,
   // Give ownership to the unique pointer.
   std::unique_ptr<TAO_Acceptor_Filter> const new_filter (filter);
 
-  TAO_Stub *data =
-    this->create_stub_object (
+  TAO_Acceptor_Registry &registry = this->orb_core_.lane_resources ().acceptor_registry ();
+  return this->create_stub_object (
       key,
       type_id,
       client_exposed_policies._retn (),
       filter,
-      this->orb_core_.lane_resources ().acceptor_registry ());
-
-  return data;
+      registry);
 }
 
 void
@@ -2049,6 +2014,27 @@ save_ior_component_and_profile_id (IOP::TaggedComponent const &component,
   this->profile_components_.emplace_back (profile_id, component);
 }
 
+void
+TAO_Root_POA::encode_profile_endpoints (TAO_MProfile &mprofile,
+                                        TAO_Acceptor_Filter &filter,
+                                        int creation_result)
+{
+  if (creation_result == -1 || filter.encode_endpoints (mprofile) == -1)
+    {
+      throw CORBA::INTERNAL (
+        CORBA::SystemException::_tao_minor_code (TAO_MPROFILE_CREATION_ERROR, 0),
+        CORBA::COMPLETED_NO);
+    }
+
+  // The filter may have found no endpoints matching the object's priority.
+  if (mprofile.profile_count () == 0)
+    {
+      throw CORBA::BAD_PARAM (
+        CORBA::SystemException::_tao_minor_code (TAO_MPROFILE_CREATION_ERROR, 0),
+        CORBA::COMPLETED_NO);
+    }
+}
+
 TAO_Stub *
 TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
                                   char const *type_id,
@@ -2056,70 +2042,17 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
                                   TAO_Acceptor_Filter *filter,
                                   TAO_Acceptor_Registry &acceptor_registry)
 {
-  bool error = false;
+  CORBA::PolicyList_var policies (policy_list);
 
-  // Count the number of endpoints.
-  size_t const profile_count = acceptor_registry.endpoint_count ();
-
-  // Create a profile container and have acceptor registries populate
-  // it with profiles as appropriate.
   TAO_MProfile mprofile (0);
-
-  // Allocate space for storing the profiles.  There can never be more
-  // profiles than there are endpoints.  In some cases, there can be
-  // less profiles than endpoints.
-  int result = mprofile.set (static_cast <CORBA::ULong> (profile_count));
-  if (result == -1)
+  int result = mprofile.set (static_cast<CORBA::ULong> (acceptor_registry.endpoint_count ()));
+  if (result != -1)
     {
-      error = true;
+      result = filter->fill_profile (object_key, mprofile, acceptor_registry.acceptors ());
     }
+  this->encode_profile_endpoints (mprofile, *filter, result);
 
-  if (!error)
-    {
-      result =
-        filter->fill_profile (object_key,
-                              mprofile,
-                              acceptor_registry.begin (),
-                              acceptor_registry.end ());
-      if (result == -1)
-        {
-          error = true;
-        }
-    }
-
-  if (!error)
-    {
-      result = filter->encode_endpoints (mprofile);
-    }
-
-  if (result == -1)
-    {
-      error = true;
-    }
-
-  if (error)
-    {
-      throw ::CORBA::INTERNAL (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
-        CORBA::COMPLETED_NO);
-    }
-
-  // Make sure we have at least one profile.  <mp> may end up being
-  // empty if none of the acceptor endpoints have the right priority
-  // for this object, for example.
-  if (mprofile.profile_count () == 0)
-    {
-      throw ::CORBA::BAD_PARAM (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
-        CORBA::COMPLETED_NO);
-    }
-
-  TAO_Stub *stub =
-    this->orb_core_.create_stub_object (mprofile, type_id, policy_list);
+  TAO_Stub_Auto_Ptr stub (this->orb_core_.create_stub_object (mprofile, type_id, policies._retn ()));
 
   // Add the saved tagged components methods to the profiles.
   CORBA::ULong const len = this->tagged_component_.length ();
@@ -2133,7 +2066,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
       this->add_ior_component_to_profile (mprofile, entry.second, entry.first);
     }
 
-  return stub;
+  return stub.release ();
 }
 
 CORBA::PolicyList *
@@ -2193,35 +2126,38 @@ TAO_Root_POA::find_servant_priority (
 TAO::ORT_Adapter *
 TAO_Root_POA::ORT_adapter_i ()
 {
-  if ((this->ort_adapter_factory_) && (this->ort_adapter_ == nullptr))
+  if (this->ort_adapter_ != nullptr || this->ort_adapter_factory_ == nullptr)
     {
-      try
-        {
-          // Get the full adapter name of this POA, do this before we
-          // create the adapter so that in case this fails, we just
-          // return 0 and not a not activated adapter
-          PortableInterceptor::AdapterName *adapter_name = this->adapter_name_i ();
+      return this->ort_adapter_;
+    }
 
-          this->ort_adapter_ = this->ort_adapter_factory_->create ();
+  struct Adapter_Deleter
+  {
+    TAO::ORT_Adapter_Factory &factory;
+    void operator() (TAO::ORT_Adapter *adapter) const
+    {
+      this->factory.destroy (adapter);
+    }
+  };
 
-          if (this->ort_adapter_)
-            {
-              // @todo We have to look at this, we activate it but hold the POA lock,
-              // in case we are called by ORT_adapter, we shouldn't keep the lock
-              // here, but then the ort_adapter should be guarded against multiple
-              // activations.
-              this->ort_adapter_->activate (this->orb_core_.server_id (),
-                                            this->orb_core_.orbid (),
-                                            adapter_name,
-                                            this);
-            }
-        }
-      catch (const ::CORBA::Exception& ex)
+  try
+    {
+      PortableInterceptor::AdapterName_var name = this->adapter_name_i ();
+      std::unique_ptr<TAO::ORT_Adapter, Adapter_Deleter> adapter (
+        this->ort_adapter_factory_->create (), Adapter_Deleter {*this->ort_adapter_factory_});
+
+      // @todo Activation runs under the POA lock. Releasing it here would
+      // require separate synchronization to prevent concurrent activation.
+      if (adapter && adapter->activate (this->orb_core_.server_id (), this->orb_core_.orbid (),
+                                        name._retn (), this) == 0)
         {
-          ex._tao_print_exception (
-            "(%P|%t) Cannot initialize the "
-            "object_reference_template_adapter\n");
+          this->ort_adapter_ = adapter.release ();
         }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception (
+        "(%P|%t) Cannot initialize the object_reference_template_adapter");
     }
 
   return this->ort_adapter_;
@@ -2555,7 +2491,7 @@ TAO_Root_POA::_get_orb ()
 // Initialize instance_ to null, since this is what we test for in the call
 // to instance ().  Note that this does not require a constructor call, so
 // it is always initialized by the time that instance () can be called.
-TAO_POA_Static_Resources* TAO_POA_Static_Resources::instance_ = nullptr;
+TAO_POA_Static_Resources* TAO_POA_Static_Resources::instance_ {};
 
 // Force an instance to be created at module initialization time,
 // since we do not want to worry about double checked locking and

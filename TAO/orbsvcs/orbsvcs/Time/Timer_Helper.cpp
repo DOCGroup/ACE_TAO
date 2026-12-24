@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Time/Timer_Helper.h"
 #include "orbsvcs/Time/TAO_Time_Service_Clerk.h"
 
@@ -8,23 +7,19 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_sys_time.h"
 
-TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+#include <cstddef>
 
-Timer_Helper::Timer_Helper () = default;
+TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 Timer_Helper::Timer_Helper (TAO_Time_Service_Clerk * clerk)
   : clerk_ (clerk)
 {
 }
 
-Timer_Helper::~Timer_Helper ()
-= default;
-
 int
 Timer_Helper::handle_timeout (ACE_Time_Value const &,
                               void const *)
 {
-  int no_of_servers = 0;
   CORBA::ULongLong sum {};
 
   // The following are used to keep a track of the inaccuracy
@@ -34,13 +29,11 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
 
   try
     {
-      IORS::TYPE* value;
-      for (IORS::ITERATOR server_iterator (this->clerk_->server_);
-           server_iterator.next (value) != 0;
-           server_iterator.advance ())
+      size_t no_of_servers {};
+      for (CosTime::TimeService_var const & server : this->clerk_->server_)
         {
           // This is a remote call.
-          CosTime::UTO_var const UTO_server = (*value)->universal_time ();
+          CosTime::UTO_var const UTO_server = server->universal_time ();
 
           if (TAO_debug_level > 0)
             {
@@ -78,8 +71,8 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "\nUpdated time from %d servers in the network",
-                      no_of_servers));
+                          "\nUpdated time from %B servers in the network",
+                          no_of_servers));
         }
 
       // Return the average of the times retrieved from the various

@@ -33,13 +33,13 @@ public:
   TAO_UIOP_Protocol_Factory (TAO_UIOP_Protocol_Factory &&) = delete;
   TAO_UIOP_Protocol_Factory &operator= (TAO_UIOP_Protocol_Factory &&) = delete;
   TAO_UIOP_Protocol_Factory ();
-  ~TAO_UIOP_Protocol_Factory () override;
+  ~TAO_UIOP_Protocol_Factory () override = default;
 
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR* argv[]) override;
 
   /// Verify prefix is a match
-  int match_prefix (ACE_CString const &prefix) override;
+  int match_prefix (std::string const &prefix) override;
 
   /// Returns the prefix used by the protocol.
   char const *prefix () const override;

@@ -5,10 +5,13 @@
 
 namespace Test
 {
-  const ACE_TCHAR *ior_output_file = ACE_TEXT("server.ior");
+  struct Server_Options
+  {
+    ACE_TString ior_output_file {ACE_TEXT ("server.ior")};
+  };
 
   int
-  parse_args (int argc, ACE_TCHAR *argv[])
+  parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
   {
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
     int c {};
@@ -17,7 +20,7 @@ namespace Test
       switch (c)
         {
         case 'o':
-          ior_output_file = get_opts.optarg;
+          options.ior_output_file = get_opts.opt_arg ();
           break;
 
         case '?':
@@ -39,6 +42,7 @@ namespace Test
   {
     try
       {
+        Server_Options options;
         CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
         CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
@@ -54,12 +58,13 @@ namespace Test
 
         PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-        if (parse_args (argc, argv) != 0)
+        if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
 
         test_i *test_impl {};
+        // ServantBase_var takes ownership of this reference-counted TAO servant.
         ACE_NEW_RETURN (test_impl,
                         test_i (),
                         1);
@@ -75,10 +80,16 @@ namespace Test
 
         // If the ior_output_file exists, output the ior to it
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+            ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                 options.ior_output_file.c_str ()),
+                                1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 

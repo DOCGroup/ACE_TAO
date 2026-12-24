@@ -6,7 +6,7 @@ class test_i :
 public POA_test
 {
 public:
-  test_i (CORBA::ORB_ptr orb);
+  explicit test_i (CORBA::ORB_ptr orb);
   test_i (test_i const &) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i (test_i &&) = delete;
@@ -17,6 +17,6 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 #endif

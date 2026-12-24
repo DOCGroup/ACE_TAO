@@ -3,16 +3,10 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-ACE_SOCK_IO::ACE_SOCK_IO ()
-{
-  // ACE_TRACE ("ACE_SOCK_IO::ACE_SOCK_IO");
-}
+ACE_SOCK_IO::ACE_SOCK_IO () = default;
 
 ACE_INLINE
-ACE_SOCK_IO::~ACE_SOCK_IO ()
-{
-  // ACE_TRACE ("ACE_SOCK_IO::~ACE_SOCK_IO");
-}
+ACE_SOCK_IO::~ACE_SOCK_IO () = default;
 
 ACE_INLINE ssize_t
 ACE_SOCK_IO::recv (void *buf,
@@ -58,10 +52,7 @@ ACE_SOCK_IO::recv (void *buf,
                    ACE_OVERLAPPED *overlapped) const
 {
   ACE_TRACE ("ACE_SOCK_IO::recv");
-  return ACE_OS::read (this->get_handle (),
-                       (char *) buf,
-                       n,
-                       overlapped);
+  return ACE_OS::read (this->get_handle (), buf, n, overlapped);
 }
 
 /// Send an n byte message to the connected socket.

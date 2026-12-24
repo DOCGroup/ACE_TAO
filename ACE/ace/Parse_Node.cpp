@@ -73,8 +73,6 @@ ACE_Stream_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   for (iter = mod_list.begin (); iter != mod_list.end (); ++iter)
     {
       module = *iter;
-      ACE_ARGV args (module->parameters ());
-
       ACE_Service_Type const *mst = module->record (config);
       if (mst == nullptr)
       {
@@ -173,22 +171,17 @@ ACE_Stream_Node::ACE_Stream_Node (ACE_Static_Node const *str_ops,
 ACE_Stream_Node::~ACE_Stream_Node ()
 {
   ACE_TRACE ("ACE_Stream_Node::~ACE_Stream_Node");
-  ACE_Static_Node *n = const_cast<ACE_Static_Node *> (this->node_);
-  delete n;
-  ACE_Parse_Node *m = const_cast<ACE_Parse_Node *> (this->mods_);
-  delete m;
+  delete this->node_;
+  delete this->mods_;
 }
 
 ACE_Parse_Node::ACE_Parse_Node ()
-  : name_ (nullptr),
-    next_ (nullptr)
 {
   ACE_TRACE ("ACE_Parse_Node::ACE_Parse_Node");
 }
 
 ACE_Parse_Node::ACE_Parse_Node (ACE_TCHAR const *nm)
-  : name_ (ACE::strnew (nm)),
-    next_ (nullptr)
+  : name_ (ACE::strnew (nm))
 {
   ACE_TRACE ("ACE_Parse_Node::ACE_Parse_Node");
 }
@@ -214,7 +207,7 @@ ACE_Parse_Node::~ACE_Parse_Node ()
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free(const_cast<ACE_TCHAR*> (this->name_));
 #else
-  delete[] const_cast<ACE_TCHAR*> (this->name_);
+  delete[] this->name_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
   delete this->next_;
 }
@@ -465,10 +458,7 @@ ACE_Location_Node::dump () const
 }
 
 ACE_Location_Node::ACE_Location_Node ()
-  : pathname_ (nullptr),
-    must_delete_ (0),
-    dll_ (),
-    symbol_ (nullptr)
+  : dll_ ()
 {
   ACE_TRACE ("ACE_Location_Node::ACE_Location_Node");
 }
@@ -574,7 +564,7 @@ ACE_Object_Node::symbol (ACE_Service_Gestalt *,
   ACE_TRACE ("ACE_Object_Node::symbol");
   if (this->open_dll (yyerrno) == 0)
     {
-      ACE_TCHAR *object_name = const_cast<ACE_TCHAR *> (this->object_name_);
+      ACE_TCHAR const * const object_name = this->object_name_;
 
       this->symbol_ = this->dll_.symbol (object_name);
       if (this->symbol_ == nullptr)
@@ -608,7 +598,7 @@ ACE_Object_Node::~ACE_Object_Node ()
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free(const_cast<ACE_TCHAR *> (this->object_name_));
 #else
-  delete[] const_cast<ACE_TCHAR *> (this->object_name_);
+  delete[] this->object_name_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
@@ -650,24 +640,19 @@ ACE_Function_Node::make_func_name (ACE_TCHAR const * func_name)
   // name as is done in the ACE macros.  Otherwise, leave the function
   // name as is.
 
-  static ACE_TCHAR const make_prefix[] = ACE_TEXT ("_make_");
-  static size_t const make_prefix_len = std::size (make_prefix) - 1;
+  static constexpr ACE_TCHAR make_prefix[] = ACE_TEXT ("_make_");
+  static constexpr size_t make_prefix_len = std::size (make_prefix) - 1;
 
   if (ACE_OS::strncmp (make_prefix, func_name, make_prefix_len) == 0)
     {
-      static ACE_TCHAR const versioned_namespace_name[] =
+      static constexpr ACE_TCHAR versioned_namespace_name[] =
         ACE_TEXT (ACE_VERSIONED_NAMESPACE_NAME_STRING) ACE_TEXT("_") ;
 
       // Null terminator included in versioned_namespace_name_len since
       // it is static constant.
-      static size_t const versioned_namespace_name_len =
-        sizeof (versioned_namespace_name)
-        / sizeof (versioned_namespace_name[0]); // - 1;
+      static constexpr size_t versioned_namespace_name_len = std::size (versioned_namespace_name);
 
-      size_t const len =
-        ACE_OS::strlen (func_name)
-        + versioned_namespace_name_len;
-      // + 1;  // Null terminator.
+      size_t const len = ACE_OS::strlen (func_name) + versioned_namespace_name_len;
 
       ACE_TCHAR * mangled_func_name;
       ACE_NEW_RETURN (mangled_func_name,
@@ -704,8 +689,7 @@ ACE_Function_Node::symbol (ACE_Service_Gestalt *,
 
       // Locate the factory function <function_name> in the shared
       // object.
-      ACE_TCHAR * const function_name =
-        const_cast<ACE_TCHAR *> (this->function_name_);
+      ACE_TCHAR const * const function_name = this->function_name_;
 
       void * const func_p = this->dll_.symbol (function_name);
       if (func_p == nullptr)
@@ -756,8 +740,8 @@ ACE_Function_Node::~ACE_Function_Node ()
   ACE_Allocator::instance()->free(const_cast<ACE_TCHAR *> (function_name_));
   ACE_Allocator::instance()->free(const_cast<ACE_TCHAR *> (pathname_));
 #else
-  delete[] const_cast<ACE_TCHAR *> (function_name_);
-  delete[] const_cast<ACE_TCHAR *> (pathname_);
+  delete[] this->function_name_;
+  delete[] this->pathname_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
@@ -801,10 +785,8 @@ ACE_Dummy_Node::apply (ACE_Service_Gestalt *, int &yyerrno)
 ACE_Dummy_Node::~ACE_Dummy_Node ()
 {
   ACE_TRACE ("ACE_Dummy_Node::~ACE_Dummy_Node");
-  ACE_Static_Node *n = const_cast<ACE_Static_Node *> (this->node_);
-  delete n;
-  ACE_Parse_Node *m = const_cast<ACE_Parse_Node *> (this->mods_);
-  delete m;
+  delete this->node_;
+  delete this->mods_;
 }
 
 ACE_ALLOC_HOOK_DEFINE (ACE_Static_Function_Node)
@@ -893,7 +875,7 @@ ACE_Static_Function_Node::~ACE_Static_Function_Node ()
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free(const_cast<ACE_TCHAR *> (function_name_));
 #else
-  delete[] const_cast<ACE_TCHAR *> (this->function_name_);
+  delete[] this->function_name_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
@@ -920,7 +902,7 @@ ACE_Service_Type_Factory::make_service_type (ACE_Service_Gestalt *cfg) const
   u_int const flags = ACE_Service_Type::DELETE_THIS
     | (this->location_->dispose () == 0 ? 0 : ACE_Service_Type::DELETE_OBJ);
 
-  int yyerrno = 0;
+  int yyerrno {};
   ACE_Service_Object_Exterminator gobbler = nullptr;
 
   void *sym = this->location_->symbol (cfg, yyerrno, &gobbler);

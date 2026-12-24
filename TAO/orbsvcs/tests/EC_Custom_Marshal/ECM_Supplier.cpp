@@ -1,8 +1,9 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "ace/Sched_Params.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
+#include <string>
 
 #include "tao/Timeprobe.h"
 #include "tao/CDR.h"
@@ -15,7 +16,8 @@
 #include "ace/OS_NS_errno.h"
 
 ECMS_Driver::ECMS_Driver ()
-  : n_suppliers_ (1),
+  : suppliers_ {},
+    n_suppliers_ (1),
     event_count_ (100),
     event_period_ (100),
     event_size_ (32),
@@ -70,15 +72,15 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
                   this->event_a_,
                   this->event_b_,
 
-                  this->pid_file_name_?this->pid_file_name_:ACE_TEXT("nil")));
+                  this->pid_file_name_ != nullptr ? this->pid_file_name_ : ACE_TEXT ("nil")));
 
       if (this->pid_file_name_ != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
-            ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
-          if (pid_file)
+          std::unique_ptr<FILE, int (*) (FILE *)> pid (ACE_OS::fopen (this->pid_file_name_, "w"), ACE_OS::fclose);
+          if (pid != nullptr)
             {
-              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
+              ACE_OS::fprintf (pid.get (), "%ld\n",
+                               static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
@@ -172,14 +174,13 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 }
 
 int
-ECMS_Driver::supplier_task (Test_Supplier *supplier,
-                            void* /* cookie */)
+ECMS_Driver::supplier_task (Test_Supplier& supplier)
 {
   try
     {
       ACE_Time_Value tv (0, this->event_period_);
 
-      CORBA::ULong const n = this->event_size_;
+      CORBA::ULong const n = static_cast<CORBA::ULong> (this->event_size_);
 
       ECM_IDLData::Info info {};
       info.mobile_name = CORBA::string_dup ("test");
@@ -233,7 +234,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
         {
           RtecEventComm::EventSet event (1);
           event.length (1);
-          event[0].header.source = supplier->supplier_id ();
+          event[0].header.source = supplier.supplier_id ();
           event[0].header.ttl = 1;
 
           ACE_hrtime_t const t = ACE_OS::gethrtime ();
@@ -263,13 +264,13 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
 
           // Now copy over each byte.
           char* base = mb->data_block ()->base ();
-          for(CORBA::ULong i = 0; i < mblen; i++)
+          for (CORBA::ULong byte_index {}; byte_index < mblen; ++byte_index)
             {
-              event[0].data.payload[i] = base[i];
+              event[0].data.payload[byte_index] = base[byte_index];
             }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-          supplier->consumer_proxy ()->push(event);
+          supplier.consumer_proxy ()->push (event);
 
           // ACE_DEBUG ((LM_DEBUG, "(%t) supplier push event\n"));
 
@@ -292,15 +293,12 @@ ECMS_Driver::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
   for (int i {}; i < this->n_suppliers_; ++i)
     {
-      char buf[BUFSIZ];
-      ACE_OS::sprintf (buf, "supplier_%02d", i);
+      std::string const name = std::string ("supplier_")
+        + (i < 10 ? "0" : "") + std::to_string (i);
 
-      ACE_NEW (this->suppliers_[i], Test_Supplier (this));
+      this->suppliers_[i] = std::make_unique<Test_Supplier> (*this);
 
-      this->suppliers_[i]->connect (buf,
-                                    this->event_a_,
-                                    this->event_b_,
-                                    channel);
+      this->suppliers_[i]->connect (name.c_str (), this->event_a_, this->event_b_, channel);
     }
 }
 
@@ -319,6 +317,7 @@ ECMS_Driver::disconnect_suppliers ()
   for (int i {}; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->disconnect ();
+      this->suppliers_[i].reset ();
     }
 }
 
@@ -350,12 +349,20 @@ ECMS_Driver::parse_args (int argc, ACE_TCHAR *argv [])
 
         case 'h':
           {
-            char* aux;
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            std::string event_types (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
+            char* state {};
+            char* first = ACE_OS::strtok_r (event_types.data (), ",", &state);
+            char* second = ACE_OS::strtok_r (nullptr, ",", &state);
+            char* extra = ACE_OS::strtok_r (nullptr, ",", &state);
+            if (first == nullptr || second == nullptr || extra != nullptr)
+              {
+                ACE_ERROR_RETURN ((LM_ERROR,
+                                   "Expected two comma-separated event types\n"),
+                                  -1);
+              }
 
-            this->event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
-                arg = ACE_OS::strtok_r (0, ",", &aux);
-            this->event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (arg);
+            this->event_a_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (first);
+            this->event_b_ = ACE_ES_EVENT_UNDEFINED + ACE_OS::atoi (second);
           }
           break;
 
@@ -396,10 +403,10 @@ ECMS_Driver::parse_args (int argc, ACE_TCHAR *argv [])
                   "reset to default (%d)\n",
                   argv[0], this->event_size_,
                   32));
-      this->event_count_ = 32;
+      this->event_size_ = 32;
     }
 
-  if (this->n_suppliers_ <= 0)
+  if (this->n_suppliers_ <= 0 || this->n_suppliers_ > MAX_SUPPLIERS)
     {
       this->n_suppliers_ = 1;
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -411,9 +418,11 @@ ECMS_Driver::parse_args (int argc, ACE_TCHAR *argv [])
   return 0;
 }
 
-Test_Supplier::Test_Supplier (ECMS_Driver *driver)
+Test_Supplier::Test_Supplier (ECMS_Driver& driver)
   : driver_ (driver),
-     supplier_ (this)
+    supplier_id_ {},
+    consumer_proxy_ {},
+    supplier_ (this)
 {
 }
 
@@ -479,12 +488,16 @@ Test_Supplier::disconnect ()
     {
       throw;
     }
+
+  PortableServer::POA_var poa = this->supplier_._default_POA ();
+  PortableServer::ObjectId_var id = poa->servant_to_id (std::addressof (this->supplier_));
+  poa->deactivate_object (id.in ());
 }
 
 int
 Test_Supplier::svc ()
 {
-  return this->driver_->supplier_task (this, this->cookie_);
+  return this->driver_.supplier_task (*this);
 }
 
 void
@@ -494,7 +507,7 @@ Test_Supplier::disconnect_push_supplier ()
     RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
 }
 
-int Test_Supplier::supplier_id () const
+RtecEventComm::EventSourceID Test_Supplier::supplier_id () const
 {
   return this->supplier_id_;
 }

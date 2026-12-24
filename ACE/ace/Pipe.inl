@@ -58,22 +58,14 @@ ACE_Pipe::send_n (ACE_Message_Block const *message_block,
 #endif /* ACE_WIN32 */
 }
 
-/// Recv an n byte message from the file.
-
 ACE_INLINE ssize_t
 ACE_Pipe::recvv_n (iovec iov[], int n) const
 {
   ACE_TRACE ("ACE_Pipe::recvv_n");
-  // @@ Carlos, can you please update this to call the
-  // new ACE::recvv_n() method that you write?
 #if defined (ACE_WIN32)
-  return ACE_OS::sendv (this->read_handle (),
-                        iov,
-                        n);
+  return ACE::recvv_n (this->read_handle (), iov, n);
 #else
-  return ACE_OS::readv (this->read_handle (),
-                        iov,
-                        n);
+  return ACE::readv_n (this->read_handle (), iov, n);
 #endif /* ACE_WIN32 */
 }
 
@@ -184,7 +176,7 @@ ACE_Pipe::recv (void *buf, size_t n,
 ACE_INLINE int
 ACE_Pipe::close_handle (int which)
 {
-  int result = 0;
+  int result {};
 
   // Note that the following will work even if we aren't closing down
   // sockets because <ACE_OS::closesocket> will just call <::close> in

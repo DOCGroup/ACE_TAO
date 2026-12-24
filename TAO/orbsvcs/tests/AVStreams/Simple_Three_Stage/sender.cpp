@@ -52,14 +52,8 @@ Sender_StreamEndPoint::set_protocol_object (char const *,
 }
 
 Sender::Sender ()
-  : sender_mmdevice_ (0),
-    streamctrl_ (0),
-    frame_count_ (0),
-    filename_ ("input"),
-    input_file_ (0),
-    frame_rate_ (10.0),
-    mb_ (BUFSIZ),
-    protocol_object_ (0)
+  : input_file_ (nullptr, ACE_OS::fclose),
+    mb_ (BUFSIZ)
 {
 }
 
@@ -92,10 +86,10 @@ Sender::parse_args (int argc,
       switch (c)
         {
         case 'f':
-          this->filename_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.filename = opts.opt_arg ();
           break;
         case 'r':
-          this->frame_rate_ = static_cast<double> (ACE_OS::atoi (opts.opt_arg ()));
+          this->options_.frame_rate = static_cast<double> (ACE_OS::atoi (opts.opt_arg ()));
           break;
         case 'd':
           ++TAO_debug_level;
@@ -139,18 +133,18 @@ Sender::init (int argc,
   }
 
   // Open file to read.
-  this->input_file_ =
-    ACE_OS::fopen (this->filename_.c_str (),
-                   "r");
+  this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (), ACE_TEXT ("rb")));
 
-  if (this->input_file_ == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Cannot open input file %C\n",
-                       this->filename_.c_str ()),
-                      -1);
-  else
-    ACE_DEBUG ((LM_DEBUG,
-                "File opened successfully\n"));
+  if (!this->input_file_)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Cannot open input file %s\n"),
+                         this->options_.filename.c_str ()),
+                        -1);
+    }
+
+  ACE_DEBUG ((LM_DEBUG,
+              "File opened successfully\n"));
 
   // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
@@ -184,14 +178,14 @@ Sender::pace_data ()
   ACE_Time_Value inter_frame_time;
 
   // The time between two consecutive frames.
-  inter_frame_time.set (1.0 / this->frame_rate_);
+  inter_frame_time.set (1.0 / this->options_.frame_rate);
 
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Frame Rate = %f / second\n"
-                  "Inter Frame Time = %d (msec)\n",
-                  this->frame_rate_,
+                  "Inter Frame Time = %Lu (msec)\n",
+                  this->options_.frame_rate,
                   inter_frame_time.msec ()));
     }
 
@@ -213,9 +207,9 @@ Sender::pace_data ()
       while (true)
         {
           // Read from the file into a message block.
-          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_);
+          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
-          if (n == 0 && ferror (this->input_file_))
+          if (n == 0 && std::ferror (this->input_file_.get ()))
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "Sender::pace_data fread failed\n"),
@@ -250,7 +244,7 @@ Sender::pace_data ()
               if (TAO_debug_level > 0)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "Elapsed Time = %d\n",
+                              "Elapsed Time = %Lu\n",
                               elapsed_time.msec ()));
                 }
 
@@ -265,7 +259,7 @@ Sender::pace_data ()
                   if (TAO_debug_level > 0)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "Wait Time = %d\n",
+                                  "Wait Time = %Lu\n",
                                   wait_time.msec ()));
                     }
 
@@ -285,9 +279,8 @@ Sender::pace_data ()
           if (result < 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "send failed:%p",
-                                 "Sender::pace_data send\n"),
-                                 -1);
+                                 "Sender::pace_data send failed\n"),
+                                -1);
             }
 
           ACE_DEBUG ((LM_DEBUG,
@@ -299,7 +292,7 @@ Sender::pace_data ()
         } // end while
 
       // If a stream was setup, destroy it.
-      if (this->streamctrl_)
+      if (!CORBA::is_nil (this->streamctrl_.in ()))
         {
           // File reading is complete, destroy the stream.
           AVStreams::flowSpec stop_spec;
@@ -317,6 +310,7 @@ Sender::pace_data ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  int result {};
   try
     {
       CORBA::ORB_var orb =
@@ -339,7 +333,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                       root_poa.in ());
 
       // Initialize the Sender.
-      int result = 0;
       result = SENDER::instance ()->init (argc,
                                           argv);
 
@@ -350,12 +343,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      SENDER::instance ()->pace_data ();
-
-      ACE_Time_Value tv (10);
-      orb->run (tv);
-      // Hack for now....
-      ACE_OS::sleep (1);
+      result = SENDER::instance ()->pace_data ();
+      if (result == 0)
+        {
+          ACE_Time_Value tv (10);
+          orb->run (tv);
+          // Hack for now....
+          ACE_OS::sleep (1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -365,7 +360,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   SENDER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 
-  return 0;
+  return result;
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)

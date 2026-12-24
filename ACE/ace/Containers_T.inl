@@ -66,6 +66,7 @@ ACE_Bounded_Stack<T>::size () const
   return this->size_;
 }
 
+
 template <class T, size_t ACE_SIZE> ACE_INLINE bool
 ACE_Fixed_Stack<T, ACE_SIZE>::is_empty () const
 {
@@ -157,7 +158,7 @@ template <class T> ACE_INLINE bool
 ACE_Unbounded_Stack<T>::is_full () const
 {
   ACE_TRACE ("ACE_Unbounded_Stack<T>::is_full");
-  return false;
+  return false; // ???
 }
 
 template <class T> ACE_INLINE size_t
@@ -258,7 +259,7 @@ template <class T> ACE_INLINE bool
 ACE_Ordered_MultiSet<T>::is_empty () const
 {
   ACE_TRACE ("ACE_Ordered_MultiSet<T>::is_empty");
-  return this->cur_size_ > 0 ? 0 : 1;
+  return this->cur_size_ == 0;
 }
 
 template <class T> ACE_INLINE size_t
@@ -315,7 +316,7 @@ ACE_Array<T>::operator!= (ACE_Array<T> const &s) const
 template <class T> ACE_INLINE void
 ACE_DLList<T>::operator= (ACE_DLList<T> const &l)
 {
-  *(ACE_DLList_Base *) this = l;
+  ACE_DLList_Base::operator= (l);
 }
 
 template <class T> ACE_INLINE int
@@ -356,7 +357,7 @@ ACE_DLList<T>::ACE_DLList (ACE_Allocator *alloc)
 
 template <class T> ACE_INLINE
 ACE_DLList<T>::ACE_DLList (ACE_DLList<T> const &l)
-  : ACE_DLList_Base ((ACE_DLList<T> &) l)
+  : ACE_DLList_Base (l)
 {
 }
 
@@ -404,7 +405,7 @@ template <class T> ACE_INLINE T *
 ACE_DLList_Iterator<T>::next () const
 {
   ACE_DLList_Node *temp = ACE_Double_Linked_List_Iterator <ACE_DLList_Node>::next ();
-  return static_cast<T *> (temp ? temp->item_ : 0);
+  return temp != nullptr ? static_cast<T *> (temp->item_) : nullptr;
 }
 
 template <class T> ACE_INLINE int
@@ -466,7 +467,7 @@ template <class T> ACE_INLINE T *
 ACE_DLList_Reverse_Iterator<T>::next () const
 {
   ACE_DLList_Node *temp = ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node>::next ();
-  return static_cast<T *> (temp ? temp->item_ : 0);
+  return temp != nullptr ? static_cast<T *> (temp->item_) : nullptr;
 }
 
 template <class T> ACE_INLINE void

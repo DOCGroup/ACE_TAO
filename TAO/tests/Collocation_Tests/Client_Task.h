@@ -2,6 +2,7 @@
 #define COLLOCATED_TEST_CLIENT_TASK_H
 #include /**/ "ace/pre.h"
 #include "ace/Task.h"
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -24,7 +25,7 @@ public:
   int svc () override;
 
 private:
-  const ACE_TCHAR *input_;
+  std::basic_string<ACE_TCHAR> const input_;
 
   CORBA::ORB_var corb_;
 };

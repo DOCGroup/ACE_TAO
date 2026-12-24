@@ -4,23 +4,15 @@
 #include "tao/TAO_Internal.h"
 #include "ace/Barrier.h"
 
-Cubit_Task::Cubit_Task ()
-{
-  // No-op.
-}
-
 Cubit_Task::Cubit_Task (const ACE_TCHAR *args,
                         const char *orbname,
                         u_int num_of_objs,
                         ACE_Thread_Manager *thr_mgr,
                         u_int task_id)
   : ACE_Task<ACE_SYNCH> (thr_mgr),
-    key_ ("Cubit"),
     orbname_ (orbname),
     orbargs_ (args),
     num_of_objs_ (num_of_objs),
-    servants_ (0),
-    servants_iors_ (0),
     task_id_ (task_id)
 {
 }
@@ -99,9 +91,9 @@ Cubit_Task::svc ()
   // created!
 
   for (u_int i = 0; i < num_of_objs_; ++i)
-    {
+        {
       delete this->servants_[i];
-    }
+        }
 
   return 0;
 }
@@ -140,11 +132,10 @@ Cubit_Task::initialize_orb ()
           {
             return -1;
           }
-          ACE_NEW_RETURN (GLOBALS::instance ()->barrier_,
-                          ACE_Barrier (GLOBALS::instance ()->num_of_objs + 1),
-                          -1);
-          ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon,
-                                    GLOBALS::instance ()->ready_mtx_, 1));
+          ACE_Barrier *barrier {};
+          ACE_NEW_RETURN (barrier, ACE_Barrier (GLOBALS::instance ()->num_of_objs + 1), -1);
+          GLOBALS::instance ()->barrier_.reset (barrier);
+          ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, GLOBALS::instance ()->ready_mtx_, 1));
           GLOBALS::instance ()->ready_ = 1;
           GLOBALS::instance ()->ready_cnd_.broadcast ();
         }

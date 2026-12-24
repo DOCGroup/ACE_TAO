@@ -56,7 +56,7 @@ namespace ACE
 #endif
     {
     public:
-      Bytes_Sent_Monitor (char const* name);
+      explicit Bytes_Sent_Monitor (char const* name);
 
       /// Implementation of the pure virtual method.
       void update () override;
@@ -67,9 +67,6 @@ namespace ACE
     private:
       /// Overridden reset, calls platform-specific reset.
       void clear_i () override;
-
-    private:
-      static const char* default_name_;
     };
   }
 }

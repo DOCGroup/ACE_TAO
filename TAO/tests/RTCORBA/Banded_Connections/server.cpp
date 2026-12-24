@@ -1,11 +1,13 @@
 #include "testS.h"
-#include <memory>
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+
+#include <cstdio>
+#include <cstring>
+#include <memory>
 
 class Test_i : public POA_Test
 {
@@ -14,8 +16,7 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
-  Test_i (CORBA::ORB_ptr orb,
-          RTCORBA::PriorityBands &bands);
+  Test_i (CORBA::ORB_ptr orb, RTCORBA::PriorityBands const &bands);
 
   void test_method (CORBA::Boolean client_propagated,
                     CORBA::Short priority) override;
@@ -26,12 +27,12 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  RTCORBA::PriorityBands &bands_;
+  RTCORBA::PriorityBands const &bands_;
   RTCORBA::Current_var rt_current_;
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb,
-                RTCORBA::PriorityBands &bands)
+                RTCORBA::PriorityBands const &bands)
   : orb_ (CORBA::ORB::_duplicate (orb)),
      bands_ (bands),
      rt_current_ ()
@@ -73,10 +74,10 @@ Test_i::test_method (CORBA::Boolean client_propagated,
       // using thread pools with lanes.
       //
       // Print out the bands.
-      int index = -1;
+      CORBA::ULong index {};
       ACE_DEBUG ((LM_DEBUG,
                   "\nPriority Bands:\n"));
-      for (CORBA::ULong i = 0; i < this->bands_.length (); ++i)
+      for (CORBA::ULong i {}; i < this->bands_.length (); ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%d) %d  %d\n",
@@ -100,7 +101,7 @@ Test_i::test_method (CORBA::Boolean client_propagated,
                   client_priority,
                   server_priority));
 
-      if (index == -1)
+      if (index == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "ERROR: object and thread priorities do not "
@@ -109,7 +110,7 @@ Test_i::test_method (CORBA::Boolean client_propagated,
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Band %d was used for this invocation\n", index));
+                      "Band %u was used for this invocation\n", index));
         }
     }
 }
@@ -165,13 +166,12 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 }
 
 int
-get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options)
+get_priority_bands (RTCORBA::PriorityBands &bands, ACE_TCHAR const *bands_file)
 {
   //
   // Read bands from a file.
   //
-  FILE *file =
-    ACE_OS::fopen (options.bands_file, "r");
+  FILE *file = ACE_OS::fopen (bands_file, "r");
 
   if (file == nullptr)
   {
@@ -180,10 +180,10 @@ get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options
 
   ACE_Read_Buffer reader (file, true);
 
-  char *string =
-    reader.read (EOF, ' ', '\0');
+  ACE_Read_Buffer_Unique_Ptr string (
+    reader.read (EOF, ' ', '\0'), {reader.alloc ()});
 
-  if (string == 0)
+  if (!string)
   {
     return -1;
   }
@@ -192,12 +192,10 @@ get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options
   bands.length (bands_length);
 
   int result = 1;
-  char* working_string = string;
-  for (CORBA::ULong i = 0; i < bands_length; ++i)
+  char *working_string = string.get ();
+  for (CORBA::ULong i {}; i < bands_length; ++i)
     {
-      result = ::sscanf (working_string,
-                         "%hd",
-                         &bands[i].low);
+      result = std::sscanf (working_string, "%hd", &bands[i].low);
       if (result == 0 || result == EOF)
       {
         break;
@@ -206,9 +204,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options
       working_string += std::strlen (working_string);
       working_string += 1;
 
-      result = ::sscanf (working_string,
-                         "%hd",
-                         &bands[i].high);
+      result = std::sscanf (working_string, "%hd", &bands[i].high);
       if (result == 0 || result == EOF)
       {
         break;
@@ -224,8 +220,6 @@ get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options
         }
     }
 
-  reader.alloc ()->free (string);
-
   if (result == 0 || result == EOF)
     {
       return -1;
@@ -237,10 +231,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands, Server_Options const &options
 }
 
 int
-create_object (PortableServer::POA_ptr poa,
-               CORBA::ORB_ptr orb,
-               Test_i *server_impl,
-               ACE_TCHAR const *filename)
+create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const server_impl, ACE_TCHAR const *filename)
 {
   // Register servant with the POA.
   PortableServer::ObjectId_var id;
@@ -257,14 +248,10 @@ create_object (PortableServer::POA_ptr poa,
   // Print ior to the file.
   if (filename != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-        ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
       if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             filename),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
         }
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
@@ -273,9 +260,7 @@ create_object (PortableServer::POA_ptr poa,
 }
 
 void
-object_activation_exception_test (RTPortableServer::POA_ptr poa,
-                                  Test_i *server_impl,
-                                  CORBA::Short priority)
+object_activation_exception_test (RTPortableServer::POA_ptr poa, Test_i * const server_impl, CORBA::Short priority)
 {
   try
     {
@@ -305,7 +290,7 @@ object_activation_exception_test (RTPortableServer::POA_ptr poa,
 void
 poa_creation_exception_test (PortableServer::POA_ptr root_poa,
                              PortableServer::POAManager_ptr manager,
-                             CORBA::PolicyList &policies)
+                             CORBA::PolicyList const &policies)
 {
   try
     {
@@ -336,7 +321,6 @@ poa_creation_exception_test (PortableServer::POA_ptr root_poa,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   CORBA::ORB_var orb;
 
   try
@@ -347,8 +331,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          argv);
 
       // Parse arguments.
-      int result =
-        parse_args (argc, argv, options);
+      Server_Options options;
+      int result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -379,7 +363,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Obtain priority bands to be used in this test from the file
       // specified by the user.
       RTCORBA::PriorityBands bands;
-      result = get_priority_bands (bands, options);
+      result = get_priority_bands (bands, options.bands_file);
       if (result != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -393,7 +377,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ULong const max_buffered_requests {};
       CORBA::ULong const max_request_buffer_size {};
       CORBA::Boolean const allow_borrowing {};
-      CORBA::ULong const static_threads = 1;
+      CORBA::ULong const static_threads {1};
       CORBA::ULong const dynamic_threads {};
 
       // The lanes in the pool should match the bands.
@@ -503,10 +487,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         RTPortableServer::POA::_narrow (server_declared_poa.in ());
 
       // Activation with incorrect priority should fail.
-      CORBA::Short const wrong_priority = 10000;
-      object_activation_exception_test (rt_server_declared_poa.in (),
-                                        nullptr,
-                                        wrong_priority);
+      CORBA::Short const wrong_priority {10000};
+      object_activation_exception_test (rt_server_declared_poa.in (), nullptr, wrong_priority);
 
       // Create first servant and register with <client_propagated_poa>.
       Test_i server_impl (orb.in (),
@@ -543,14 +525,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::INTERNAL const& exception)
     {
-      int const minor_code = exception.minor ();
+      const int minor_code = exception.minor ();
 
       if (errno == EPERM)
         {
           if (ACE_BIT_ENABLED (minor_code, TAO_RTCORBA_THREAD_CREATION_LOCATION_CODE))
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
@@ -566,8 +548,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          exception._tao_print_exception (
-            "Unexpected exception caught in Banded_Connections test server:");
+          exception._tao_print_exception ("Unexpected exception caught in Banded_Connections test server:");
           return -1;
         }
     }

@@ -18,6 +18,8 @@
 #include "ace/Memory_Pool.h"
 #include "ace/Malloc_T.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -39,7 +41,7 @@ class Object_Group_Factory_i :
 public:
   Object_Group_Factory_i (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
-  ~Object_Group_Factory_i () override;
+  ~Object_Group_Factory_i () override = default;
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
@@ -125,14 +127,14 @@ private:
   void update_objects ();
   /// @}
 
-  /// Map containing all random <Object_Group>s created by this factory.
+  /// Raw pointer to persistent map storage owned by the memory pool.
   HASH_MAP *random_groups_ {};
 
-  /// Map containing all round robin <Object_Group>s created by this factory.
+  /// Raw pointer to persistent map storage owned by the memory pool.
   HASH_MAP *rr_groups_ {};
 
   /// Memory pool that will have the data
-  ALLOCATOR *mem_pool_;
+  std::unique_ptr<ALLOCATOR> mem_pool_;
 
   /**
    * This would be kind of a hack.. As I am not able to think of
@@ -228,24 +230,23 @@ protected:
   using LIST = ACE_DLList<char *>;
   using ITERATOR = ACE_DLList_Iterator<char *>;
 
+  /**
+   * Member IDs are stored in both the list and map: the list supports
+   * policy-specific resolve operations, while the map supports lookup by ID.
+   */
+  /// These raw pointers refer to map/list structures in the persistent allocator.
+  /// They are rebound from the memory map after restart and do not own that storage.
   /// List of ids of all the members of this group.
   LIST *member_id_list_ {};
 
   /// Mapping of member_id to obj for all the members of this group.
   HASH_MAP *members_ {};
 
-  // Note, we store information redundantly in this implementation,
-  // i.e., both <member_id_list_> and <members_> store member ids.
-  // However, this redundancy eases/speeds up the implementation of
-  // certain operations.  <member_id_list_> is useful for implementing
-  // variations of <resolve> method to implement different policies.
-  // <members_> is useful for doing id-based look-up.
-
   /// This group's id.
   ACE_CString id_;
 
-  /// Pointer to the location where I can allocate memory...
-  ALLOCATOR *allocator_;
+  /// Owns the process-local allocator wrapper for persistent storage.
+  std::unique_ptr<ALLOCATOR> allocator_;
 };
 
 /**

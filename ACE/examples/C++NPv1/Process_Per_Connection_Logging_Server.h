@@ -13,6 +13,7 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/Signal.h"
 #include "Logging_Server.h"
+#include <string>
 
 class Logging_Process : public ACE_Process
 {
@@ -29,24 +30,29 @@ public:
   void unmanage () override;
 
 private:
-  char prog_name_[MAXPATHLEN + 1];
+  std::string prog_name_;
   ACE_SOCK_Stream logging_peer_;
 };
 
 class Process_Per_Connection_Logging_Server : public Logging_Server
 {
-protected:
-  char prog_name_[MAXPATHLEN + 1];
+private:
+  std::string prog_name_;
 
 protected:
   int handle_connections () override;
   int handle_data (ACE_SOCK_Stream *client = nullptr) override;
 
-  int run_master (int argc, char *argv[]);
-  int run_worker (int argc, char *argv[]);
+  int run_master (int argc, ACE_TCHAR *argv[]);
+  int run_worker (int argc, ACE_TCHAR *argv[]);
 
 public:
-  int run (int argc, char *argv[]) override;
+  Process_Per_Connection_Logging_Server () = default;
+  Process_Per_Connection_Logging_Server (Process_Per_Connection_Logging_Server const &) = delete;
+  Process_Per_Connection_Logging_Server (Process_Per_Connection_Logging_Server &&) = delete;
+  Process_Per_Connection_Logging_Server &operator= (Process_Per_Connection_Logging_Server const &) = delete;
+  Process_Per_Connection_Logging_Server &operator= (Process_Per_Connection_Logging_Server &&) = delete;
+  int run (int argc, ACE_TCHAR *argv[]) override;
 };
 
 #endif /* _PROCESS_PER_CONNECTION_LOGGING_SERVER_H */

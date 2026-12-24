@@ -34,7 +34,7 @@ namespace ACE
           {
             public:
               URL ();
-              URL (ACE_CString const& url_string);
+              explicit URL (ACE_CString const& url_string);
               URL (URL const& url);
               ~URL () override;
 

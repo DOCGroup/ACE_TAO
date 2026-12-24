@@ -1,7 +1,7 @@
 #include "ace/Registry_Name_Space.h"
 
 #if (defined (ACE_WIN32) && defined (ACE_USES_WCHAR))
-// This only works on Win32 platforms when ACE_USES_WCHAR is turned on
+#include <string>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -63,9 +63,7 @@ ACE_Registry_Name_Space::bind (ACE_NS_WString const &name,
   size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
-  ACE_Registry::Object object ((void *) data,
-                               static_cast<u_long> (size),
-                               REG_SZ);
+  ACE_Registry::Object object (const_cast<ACE_WSTRING_TYPE *> (data), static_cast<u_long> (size), REG_SZ);
   // Add new <key>/<value> pair
 #if defined ACE_USES_WCHAR
   return this->context_.bind (name.fast_rep(),
@@ -90,9 +88,7 @@ ACE_Registry_Name_Space::rebind (ACE_NS_WString const &name,
   size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
-  ACE_Registry::Object object ((void *) data,
-                               static_cast<u_long> (size),
-                               REG_SZ);
+  ACE_Registry::Object object (const_cast<ACE_WSTRING_TYPE *> (data), static_cast<u_long> (size), REG_SZ);
   // Add new <key>/<value> pair
 #if defined (ACE_USES_WCHAR)
   return this->context_.rebind (name.fast_rep (),
@@ -134,28 +130,29 @@ ACE_Registry_Name_Space::resolve (ACE_NS_WString const &name,
       return result;
     }
 
-  // Resize the value passed by the user
-  // Note: -1 is used because the size includes the null terminator
-  value.resize ((query_object.size () - 1) / sizeof (ACE_WSTRING_TYPE));
-
-  // Represent new space as an ACE_Registry::Object
-  ACE_Registry::Object object ((void *) value.fast_rep (),
-                               query_object.size (),
-                               REG_SZ);
-
-#if defined (ACE_USES_WCHAR)
-  result = this->context_.resolve (name.fast_rep (), object);
-#else
-  result = this->context_.resolve (name.char_rep (), object);
-#endif /* ACE_USES_WCHAR */
-  if (object.size () != query_object.size ())
+  if (query_object.size () % sizeof (ACE_WSTRING_TYPE) != 0)
     {
       return -1;
     }
+
+  std::basic_string<ACE_WSTRING_TYPE> data (query_object.size () / sizeof (ACE_WSTRING_TYPE), 0);
+  ACE_Registry::Object object (data.data (), query_object.size (), REG_SZ);
+  result = this->context_.resolve (name.fast_rep (), object);
   if (result != 0)
     {
       return result;
     }
+  if (object.size () != query_object.size ())
+    {
+      return -1;
+    }
+
+  // Older bindings omit the terminating NUL from the registry byte count.
+  if (!data.empty () && data.back () == 0)
+    {
+      data.pop_back ();
+    }
+  value.set (data.data (), data.size (), true);
 
   return 0;
 }
@@ -174,7 +171,7 @@ ACE_Registry_Name_Space:: list_names (ACE_WSTRING_SET &set,
 
   ACE_BINDING_ITERATOR iterator (binding_set);
 
-  for (ACE_Name_Binding *entry = nullptr;
+  for (ACE_Name_Binding *entry {};
        iterator.next (entry) !=0;
        iterator.advance())
     {
@@ -197,7 +194,7 @@ ACE_Registry_Name_Space::list_values (ACE_WSTRING_SET &set,
 
   ACE_BINDING_ITERATOR iterator (binding_set);
 
-  for (ACE_Name_Binding *entry = nullptr;
+  for (ACE_Name_Binding *entry {};
        iterator.next (entry) !=0;
        iterator.advance())
     {
@@ -258,8 +255,8 @@ ACE_Registry_Name_Space::list_name_entries (ACE_BINDING_SET &set,
             }
 
           // Complete binding
-          ACE_Name_Binding binding (key, value, type);
-          set.insert (binding);
+          ACE_Name_Binding name_binding (key, value, type);
+          set.insert (name_binding);
         }
     }
   return 0;

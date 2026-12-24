@@ -54,8 +54,6 @@ Server (void *arg)
 
   ACE_Time_Value tv (def_timeout);
 
-  int select_width;
-
   int result;
 
   //
@@ -72,10 +70,17 @@ Server (void *arg)
   //
   // Set up select to wait for I/O events.
   //
+  ACE_HANDLE const acceptor_handle = AcceptorSocket->get_handle ();
   handle_set.reset ();
-  handle_set.set_bit (AcceptorSocket->get_handle ());
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      return nullptr;
+    }
 
-  select_width = handle_set.select_width ();
+  int const select_width = handle_set.select_width ();
 
   result = ACE_OS::select(select_width,
                           handle_set,
@@ -141,11 +146,13 @@ Server (void *arg)
     // Negative test: make sure that we cannot send on a closed association.
     //
     if (-1 != Stream.send_n (&byte, 1))
-      //FUZZ: disable check_for_lack_ACE_OS
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) Negative test fail: Association")
-                  ACE_TEXT (".send_n succeeded after abort()\n")));
-      //FUZZ: enable check_for_lack_ACE_OS
+      {
+        //FUZZ: disable check_for_lack_ACE_OS
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("(%P|%t) Negative test fail: Association")
+                    ACE_TEXT (".send_n succeeded after abort()\n")));
+        //FUZZ: enable check_for_lack_ACE_OS
+      }
   }
 
   //
@@ -349,7 +356,7 @@ int run_main (int, ACE_TCHAR *[])
   // If not, just pass because there is not a hope of testing
   // SOCK_SEQPACK.
   //
-  int const status = 0;
+  int const status {};
 
 #ifdef ACE_HAS_SCTP
   status = do_test();

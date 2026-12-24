@@ -31,7 +31,6 @@ ACE_Semaphore::ACE_Semaphore (unsigned int count,
                               ACE_TCHAR const *name,
                               void *arg,
                               int max)
-  : removed_ (false)
 {
 // ACE_TRACE ("ACE_Semaphore::ACE_Semaphore");
 #if defined(ACE_LACKS_UNNAMED_SEMAPHORE)
@@ -48,9 +47,11 @@ ACE_Semaphore::ACE_Semaphore (unsigned int count,
   if (ACE_OS::sema_init (&this->semaphore_, count, type,
                          name, arg, max) != 0)
 #endif
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_Semaphore::ACE_Semaphore")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Semaphore::ACE_Semaphore")));
+    }
 }
 
 ACE_Semaphore::~ACE_Semaphore ()

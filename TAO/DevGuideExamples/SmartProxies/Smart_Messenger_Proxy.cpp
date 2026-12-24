@@ -28,7 +28,7 @@ Smart_Messenger_Proxy_Factory::create_proxy (
   Messenger_ptr proxy)
 {
   Messenger_ptr smart_proxy = nullptr;
-  if (CORBA::is_nil(proxy) == 0)
+  if (!CORBA::is_nil (proxy))
     {
       smart_proxy = new Smart_Messenger_Proxy (proxy, logger_.in ());
     }

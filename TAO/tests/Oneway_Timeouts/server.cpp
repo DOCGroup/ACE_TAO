@@ -26,7 +26,7 @@ class Tester_i
   , public virtual ACE_Event_Handler
 {
 public:
-  Tester_i (CORBA::ORB_ptr orb)
+  explicit Tester_i (CORBA::ORB_ptr orb)
     : orb_ (orb)
     , count_ (0)
     , failed_ (false)

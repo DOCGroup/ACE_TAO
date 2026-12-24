@@ -110,10 +110,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   char buffer[1000];
   ssize_t n {};
   int retrycount = 10;
-  for (int i {}; i < 3; i++)
+  for (int i {}; i < 3; ++i)
     {
       ACE_OS::sprintf (buffer, "Do you hear me? %d", i);
-      ACE::HTBP::Channel *ob = session.outbound ();
+      ACE::HTBP::Channel * const ob = session.outbound ();
       n = stream.send (buffer, ACE_OS::strlen (buffer)+1);
       if (n == -1)
       {

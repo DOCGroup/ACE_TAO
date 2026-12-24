@@ -13,7 +13,7 @@ ACE::HTBP::Filter_Factory::Filter_Factory () = default;
 ACE::HTBP::Filter_Factory::~Filter_Factory () = default;
 
 ACE::HTBP::Filter *
-ACE::HTBP::Filter_Factory::get_filter (int inside)
+ACE::HTBP::Filter_Factory::get_filter (bool inside)
 {
   ACE::HTBP::Filter *filter {};
   if (inside)

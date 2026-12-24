@@ -19,18 +19,20 @@
 #include <memory>
 
 // Data Section
-const int PER_BATCH = 4;
-static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
-static int num_batches = 10;
-static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
+constexpr int events_per_batch { 4 };
+
+struct Supplier_Options
+{
+  int num_batches { 10 };
+  ACE_TCHAR const* ior_output_file { ACE_TEXT ("supplier.ior") };
+};
 
 // Subroutine Section
 class sig_i : public POA_sig
 {
 public:
-  sig_i(CORBA::ORB_ptr orb)
-    : orb_(orb)
-    , started_(false)
+  explicit sig_i (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
   sig_i (sig_i const&) = delete;
@@ -50,29 +52,45 @@ public:
 
   void wait_for_startup ()
   {
-    while (! started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (!started_)
+      {
+        ACE_Time_Value timeout (0, 100 * 1000);
+        orb_->run (timeout);
+      }
   }
 
   void wait_for_completion ()
   {
-    while (started_) {
-      ACE_Time_Value tv(0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (started_)
+      {
+        ACE_Time_Value timeout (0, 100 * 1000);
+        orb_->run (timeout);
+      }
   }
 
 private:
-  CORBA::ORB_ptr orb_;
+  CORBA::ORB_var orb_;
   bool started_ {};
 };
 
 class Supplier_Client : public Notify_Test_Client
 {
 public:
+  Supplier_Client () = default;
+  Supplier_Client (Supplier_Client const&) = delete;
+  Supplier_Client (Supplier_Client&&) = delete;
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
+
+  Supplier_Options const& options () const
+  {
+    return this->options_;
+  }
+
+private:
+  Supplier_Options options_;
 };
 
 int
@@ -85,23 +103,20 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
   {
     case 'e':
-      num_batches = ACE_OS::atoi(get_opts.optarg);
+      this->options_.num_batches = ACE_OS::atoi (get_opts.optarg);
       break;
 
     case 'o':
-      ior_output_file = get_opts.optarg;
+      this->options_.ior_output_file = get_opts.optarg;
       break;
 
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
-        "usage:  %s "
-        "-o <iorfile> -e <# of events>"
-        "\n",
-        argv [0]),
-        -1);
+                         ACE_TEXT ("usage: %s -o <iorfile> -e <# of events>\n"),
+                         argv [0]),
+                        -1);
   }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -117,9 +132,9 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static void
-SendEvents (int id)
+SendEvents (TAO_Notify_Tests_SequencePushSupplier& supplier, int id, int num_batches)
 {
-  static char const* types[] = { "good", "bad", "ugly" };
+  static constexpr char const* types[] = { "good", "bad", "ugly" };
   CosNotification::EventBatch events {};
 
   CosNotification::StructuredEvent event {};
@@ -140,17 +155,20 @@ SendEvents (int id)
   event.filterable_data[1].name = CORBA::string_dup("Index");
   event.filterable_data[2].name = CORBA::string_dup("enum");
 
-  events.length(PER_BATCH);
+  events.length (events_per_batch);
 
-  for(int z = 0; z < PER_BATCH; ++z) {
-    event.header.variable_header[0].value <<= static_cast<CORBA::Short> (id > num_batches / 2 ?
-      -id : id);
+  for (int z = 0; z < events_per_batch; ++z)
+    {
+      event.header.variable_header[0].value <<= static_cast<CORBA::Short> (id > num_batches / 2 ? -id : id);
 
-    if (z % 2 == 0) {
-      event.filterable_data[0].value <<= static_cast<CORBA::Long> (20);
-    } else {
-      event.filterable_data[0].value <<= static_cast<CORBA::Long> (10);
-    }
+      if (z % 2 == 0)
+        {
+          event.filterable_data[0].value <<= static_cast<CORBA::Long> (20);
+        }
+      else
+      {
+        event.filterable_data[0].value <<= static_cast<CORBA::Long> (10);
+      }
 
       event.filterable_data[1].value <<= z;
 
@@ -160,7 +178,7 @@ SendEvents (int id)
 
   try
   {
-    supplier_1->send_events(events);
+    supplier.send_events (events);
   }
   catch (CORBA::Exception const& e)
   {
@@ -168,25 +186,24 @@ SendEvents (int id)
   }
 }
 
-static void
-create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
-                  PortableServer::POA_ptr poa)
+static TAO_Notify_Tests_SequencePushSupplier*
+create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, PortableServer::POA_ptr poa)
 {
-  // startup the first supplier
-  ACE_NEW_THROW_EX (supplier_1,
-    TAO_Notify_Tests_SequencePushSupplier (),
-    CORBA::NO_MEMORY ());
+  // connect() transfers the servant's initial reference to its POA.
+  TAO_Notify_Tests_SequencePushSupplier* supplier {};
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_SequencePushSupplier (), CORBA::NO_MEMORY ());
 
-  supplier_1->init (poa);
+  supplier->init (poa);
 
-  supplier_1->connect (admin);
+  supplier->connect (admin);
+  return supplier;
 }
 
 // Main Section
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  std::unique_ptr<sig_i> sig_impl;
+  sig_i* sig_impl {};
   int status {};
   try
   {
@@ -201,40 +218,42 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_ptr const orb = client.orb ();
 
-      sig_impl.reset( new sig_i(orb));
+      // sig_impl is a borrowed alias; sig_impl_owner manages its servant reference.
+      ACE_NEW_RETURN (sig_impl, sig_i (orb), 1);
+      PortableServer::ServantBase_var sig_impl_owner (sig_impl);
       sig_var sig = sig_impl->_this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (sig.in ());
+      CORBA::String_var ior = orb->object_to_string (sig.in ());
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE*)> output_file (
+          ACE_OS::fopen (client.options ().ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR,
-          "Cannot open output file %s for "
-          "writing IOR: %C",
-          ior_output_file,
-          ior.in ()),
-          1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file %s for writing IOR: %C"),
+                               client.options ().ior_output_file,
+                               ior.in ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {
-        create_suppliers (admin.in (), client.root_poa ());
+        TAO_Notify_Tests_SequencePushSupplier* supplier = create_suppliers (admin.in (), client.root_poa ());
 
         sig_impl->wait_for_startup ();
 
-        ACE_DEBUG((LM_DEBUG, " 1 supplier sending %d batches of %d events...\n", num_batches, PER_BATCH));
-        for (int i = 0; i < num_batches; ++i)
+        ACE_DEBUG ((LM_DEBUG,
+                    "1 supplier sending %d batches of %d events...\n",
+                    client.options ().num_batches,
+                    events_per_batch));
+        for (int i = 0; i < client.options ().num_batches; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "+"));
-          SendEvents (i);
+          SendEvents (*supplier, i, client.options ().num_batches);
         }
         ACE_DEBUG ((LM_DEBUG, "\nSupplier waiting for consumer completion...\n"));
 
@@ -242,8 +261,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         ACE_DEBUG ((LM_DEBUG, "\nSupplier finished.\n"));
 
-        ACE_OS::unlink (ior_output_file);
+        ACE_OS::unlink (client.options ().ior_output_file);
 
+        supplier->disconnect ();
         ec->destroy ();
       }
     }

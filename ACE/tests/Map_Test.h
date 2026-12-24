@@ -10,15 +10,14 @@
 #ifndef ACE_TESTS_MAP_TEST_H
 #define ACE_TESTS_MAP_TEST_H
 
-#include "ace/OS_NS_string.h"
-#include <cstring>
+#include "ace/Active_Map_Manager.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Active_Map_Manager.h"
 #include "ace/Containers.h"
+#include <cstring>
 #include <memory>
 
 // Key data type.
@@ -34,10 +33,7 @@ using KEY = ACE_Array<char>;
 class Key_Generator
 {
 public:
-  Key_Generator ()
-    : counter_ (0)
-    {
-    }
+  Key_Generator () = default;
 
   int operator() (KEY &key)
     {
@@ -58,7 +54,7 @@ public:
     }
 
 private:
-  u_long counter_;
+  u_long counter_ {};
 };
 
 class Hash_Key

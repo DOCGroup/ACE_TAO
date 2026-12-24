@@ -169,7 +169,7 @@ UTL_IdList::first_component () const
 int
 UTL_IdList::compare (UTL_IdList const *other) const
 {
-  ACE_CDR::Long this_length = 0;
+  ACE_CDR::Long this_length {};
   UTL_IdList const *this_list = this;
   while (this_list != nullptr)
     {
@@ -203,7 +203,7 @@ UTL_IdList::compare (UTL_IdList const *other) const
       return this->compare (static_cast<UTL_IdList const *> (other->tail ()));
     }
 
-  ACE_CDR::Long other_length = 0;
+  ACE_CDR::Long other_length {};
   UTL_IdList const *other_list = other;
   while (other_list != nullptr)
     {

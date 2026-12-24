@@ -5,7 +5,6 @@
  */
 
 #include "test_config.h"
-#include <iterator>
 #include "ace/Log_Msg.h"
 #include "ace/Sched_Params.h"
 #include "ace/Get_Opt.h"
@@ -13,6 +12,7 @@
 
 #include <ndds/ndds_cpp.h>
 #include <ndds/clock/clock_highResolution.h>
+#include <iterator>
 
 static
 u_int

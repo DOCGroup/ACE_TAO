@@ -63,7 +63,7 @@ public:
 private:
   /// Destructor (private to ensure that Callback_Handler is allocated
   /// on the heap).
-  ~Callback_Handler () override;
+  ~Callback_Handler () override = default;
 
   /// Open the file to be uploaded to the client callback.
   void open_file ();
@@ -95,7 +95,7 @@ private:
   CORBA::ULong chunk_index_ {};
 
   /// Flag that indicates all chunks of data have been sent.
-  int last_chunk_;
+  bool last_chunk_ {};
 };
 
 #endif  /* CALLBACK_HANDLER_H */

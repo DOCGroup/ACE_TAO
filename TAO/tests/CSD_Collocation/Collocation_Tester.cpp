@@ -40,7 +40,7 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
 
   // Create our own child POA
   // Empty sequence means all default policies
-  int nPolicies = 0;
+  int nPolicies {};
   CORBA::PolicyList policies;
 
   policies.length(1);
@@ -51,7 +51,7 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   PortableServer::POA_var childPOA = PortableServer::POA::_narrow (obj.in ());
 
   // Destroy the Policy objects (before we may exit as a result of failures)
-  for (CORBA::ULong i = 0; i < policies.length(); ++i)
+  for (CORBA::ULong i {}; i < policies.length(); ++i)
     {
       policies[i]->destroy();
     }
@@ -59,9 +59,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   // Activate the diamond servant and its base classes under childPOA.
   PortableServer::ObjectId_var id =
     childPOA->activate_object (std::addressof (this->top_servant_));
-
-//    // We only care about the most derived class here.
-//    this->diamond_obj_ = this->diamond_servant_._this ();
 
   id =
     childPOA->activate_object (std::addressof (this->diamond_servant_));

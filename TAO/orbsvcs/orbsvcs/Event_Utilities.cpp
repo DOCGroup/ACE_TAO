@@ -1,7 +1,6 @@
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/Log_Macros.h"
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <cstdio>
 #include <cstring>
 
 #if !defined (__ACE_INLINE__)
@@ -13,8 +12,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ConsumerQOS_Factory::
     ACE_ConsumerQOS_Factory (TAO_EC_Event_Initializer initializer,
                              CORBA::ULong qos_max_len)
-  : designator_set_ (0),
-    event_initializer_ (initializer)
+  : event_initializer_ (initializer)
 {
   qos_.is_gateway = false;
 
@@ -40,7 +38,7 @@ ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)
   qos_.dependencies[l].event.header.type = ACE_ES_CONJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = 1;
+  this->designator_set_ = true;
   return 0;
 }
 
@@ -56,7 +54,7 @@ ACE_ConsumerQOS_Factory::start_disjunction_group (int nchildren)
   qos_.dependencies[l].event.header.type = ACE_ES_DISJUNCTION_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = 1;
+  this->designator_set_ = true;
   return 0;
 }
 
@@ -72,7 +70,7 @@ ACE_ConsumerQOS_Factory::start_logical_and_group (int nchildren)
   qos_.dependencies[l].event.header.type = ACE_ES_LOGICAL_AND_DESIGNATOR;
   qos_.dependencies[l].event.header.source = nchildren;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = 1;
+  this->designator_set_ = true;
   return 0;
 }
 
@@ -87,7 +85,7 @@ ACE_ConsumerQOS_Factory::start_negation ()
   }
   qos_.dependencies[l].event.header.type = ACE_ES_NEGATION_DESIGNATOR;
   qos_.dependencies[l].rt_info = 0;
-  this->designator_set_ = 1;
+  this->designator_set_ = true;
   return 0;
 }
 
@@ -109,7 +107,7 @@ ACE_ConsumerQOS_Factory::start_bitmask (CORBA::ULong source_mask,
   qos_.dependencies[l+1].event.header.type = type_mask;
   qos_.dependencies[l+1].rt_info = 0;
 
-  this->designator_set_ = 1;
+  this->designator_set_ = true;
   return 0;
 }
 
@@ -117,7 +115,7 @@ int
 ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscribe)
 {
   // Make sure that a designator is first.
-  if (designator_set_ == 0)
+  if (!designator_set_)
     {
       int const l = qos_.dependencies.length ();
       qos_.dependencies.length (l + 1);
@@ -128,7 +126,7 @@ ACE_ConsumerQOS_Factory::insert (RtecEventChannelAdmin::Dependency const &subscr
       qos_.dependencies[l].rt_info = 0;
       qos_.dependencies[l].event.header.type = ACE_ES_GLOBAL_DESIGNATOR;
 
-      this->designator_set_ = 1;
+      this->designator_set_ = true;
     }
 
   int const l = qos_.dependencies.length ();
@@ -144,8 +142,10 @@ void event_debug (char const* p,
   ORBSVCS_DEBUG ((LM_DEBUG,
               "%*.*s - event.source: %d (0x%x)\n"
               "%*.*s   event.type: %d (0x%x)\n",
-              l, l, p, event.header.source, event.header.source,
-              l, l, p, event.header.type, event.header.type));
+              static_cast<int> (l), static_cast<int> (l), p,
+              event.header.source, event.header.source,
+              static_cast<int> (l), static_cast<int> (l), p,
+              event.header.type, event.header.type));
 }
 
 void
@@ -157,7 +157,7 @@ ACE_ConsumerQOS_Factory::debug (RtecEventChannelAdmin::ConsumerQOS const& qos)
   for (u_int i {}; i < qos.dependencies.length (); ++i)
     {
       char buf[128] {};
-      ACE_OS::sprintf (buf, " dep[%d]", i);
+      std::snprintf (buf, sizeof (buf), " dep[%u]", i);
       event_debug (buf, qos.dependencies[i].event);
       ORBSVCS_DEBUG ((LM_DEBUG, "%s  rt_info: %d\n",
                   buf, qos.dependencies[i].rt_info));
@@ -216,7 +216,7 @@ void ACE_SupplierQOS_Factory::debug (RtecEventChannelAdmin::SupplierQOS const& q
   for (u_int i {}; i < qos.publications.length (); ++i)
     {
       char buf[128] {};
-      ACE_OS::sprintf (buf, " publications[%d]", i);
+      std::snprintf (buf, sizeof (buf), " publications[%u]", i);
       event_debug (buf, qos.publications[i].event);
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "%s   dependency_info.rt_info: %d\n"

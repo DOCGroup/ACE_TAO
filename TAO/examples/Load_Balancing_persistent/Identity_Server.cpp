@@ -4,13 +4,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-Identity_Server::Identity_Server ()
-  : group_factory_ior_ (0),
-    random_objects_ (5),
-    rr_objects_ (5)
-{
-}
-
 int
 Identity_Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -228,7 +221,7 @@ int
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   Identity_Server server;
 
   if (server.init (argc, argv) == -1)

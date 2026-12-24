@@ -2,6 +2,8 @@
 #include "ace/Token_Manager.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_time.h"
+#include <array>
+#include <memory>
 
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
@@ -16,19 +18,16 @@ public:
   HA_Device_Repository ()
   {
     for (int i = 0; i < N_DEVICES; ++i)
-      tokens_[i] = new ACE_Local_Mutex (0, 0, 1);
-  }
-  ~HA_Device_Repository ()
-  {
-    for (int i = 0; i < N_DEVICES; ++i)
-      delete tokens_[i];
+      {
+        tokens_[i] = std::make_unique<ACE_Local_Mutex> (0, 0, 1);
+      }
   }
   HA_Device_Repository (HA_Device_Repository const &) = delete;
   HA_Device_Repository (HA_Device_Repository &&) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
-  int update_device (int device_id, char *commands)
+  int update_device (int device_id, char const *commands)
   {
     this->tokens_[device_id]->acquire ();
 
@@ -43,8 +42,8 @@ public:
   void internal_do (Device *device);
 
 private:
-  Device *devices_[N_DEVICES];
-  ACE_Local_Mutex *tokens_[N_DEVICES];
+  std::array<Device *, N_DEVICES> devices_ {};
+  std::array<std::unique_ptr<ACE_Local_Mutex>, N_DEVICES> tokens_ {};
   unsigned int seed_ {};
 };
 // Listing 1
@@ -64,8 +63,7 @@ class HA_CommandHandler : public ACE_Task_Base
 public:
   static constexpr int N_THREADS {5};
 
-  HA_CommandHandler (HA_Device_Repository &rep) : rep_(rep)
-  { }
+  explicit HA_CommandHandler (HA_Device_Repository &rep) : rep_ (rep) {}
   HA_CommandHandler (HA_CommandHandler const &) = delete;
   HA_CommandHandler (HA_CommandHandler &&) = delete;
   HA_CommandHandler &operator= (HA_CommandHandler const &) = delete;

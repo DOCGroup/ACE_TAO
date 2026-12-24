@@ -11,6 +11,12 @@
 #include "ace/Argv_Type_Converter.h"
 #include "test_config.h"
 
+#include <array>
+
+#if defined (ACE_HAS_ALLOC_HOOKS)
+# include "ace/Malloc_Allocator.h"
+#endif
+
 static void
 consume_arg (int argc, ACE_TCHAR *argv[])
 {
@@ -61,39 +67,39 @@ test_simple_argv (ACE_TCHAR *argv[])
 static int
 test_argv_type_converter ()
 {
-  char *argv[20];
-  argv[0] = ACE_OS::strdup ("one");
-  argv[1] = ACE_OS::strdup ("two");
-  argv[2] = ACE_OS::strdup ("three");
-  argv[3] = ACE_OS::strdup ("four");
-  argv[4] = nullptr;
-
-  char *save_argv[20];
-  ACE_OS::memcpy (save_argv, argv, sizeof (argv));
+  std::array<char *, 5> argv {
+    ACE_OS::strdup ("one"),
+    ACE_OS::strdup ("two"),
+    ACE_OS::strdup ("three"),
+    ACE_OS::strdup ("four"),
+    nullptr
+  };
+  std::array<char *, 5> const save_argv = argv;
 
   int argc = 4;
 
   {
-    ACE_Argv_Type_Converter ct2 (argc, argv);
+    ACE_Argv_Type_Converter ct2 (argc, argv.data ());
   }
 
   {
-    ACE_Argv_Type_Converter ct (argc, argv);
+    ACE_Argv_Type_Converter ct (argc, argv.data ());
     ct.get_argc (); ct.get_TCHAR_argv ();
     consume_arg ( ct.get_argc (), ct.get_TCHAR_argv ());
   }
   {
-    ACE_Argv_Type_Converter ct3 (argc, argv);
+    ACE_Argv_Type_Converter ct3 (argc, argv.data ());
     ct3.get_argc (); ct3.get_ASCII_argv ();
     consume_arg ( ct3.get_argc (), ct3.get_TCHAR_argv ());
   }
 
   {
     for (size_t i = 0; i < 4; ++i)
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT (" (%d) %C\n"),
-                  i,
-                  argv[i]));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT (" (%B) %C\n"),
+                    i, argv[i]));
+      }
   }
 
   for (size_t i = 0; save_argv[i]; ++i)
@@ -107,32 +113,32 @@ test_argv_type_converter ()
 static int
 test_argv_type_converter2 ()
 {
-  ACE_TCHAR *argv[20];
-  argv[0] = ACE_OS::strdup (ACE_TEXT ("one"));
-  argv[1] = ACE_OS::strdup (ACE_TEXT ("two"));
-  argv[2] = ACE_OS::strdup (ACE_TEXT ("three"));
-  argv[3] = ACE_OS::strdup (ACE_TEXT ("four"));
-  argv[4] = nullptr;
-
-  ACE_TCHAR *save_argv[20];
-  ACE_OS::memcpy (save_argv, argv, sizeof (argv));
+  std::array<ACE_TCHAR *, 5> argv {
+    ACE_OS::strdup (ACE_TEXT ("one")),
+    ACE_OS::strdup (ACE_TEXT ("two")),
+    ACE_OS::strdup (ACE_TEXT ("three")),
+    ACE_OS::strdup (ACE_TEXT ("four")),
+    nullptr
+  };
+  std::array<ACE_TCHAR *, 5> const save_argv = argv;
 
   int argc = 4;
 
   {
-    ACE_Argv_Type_Converter ct (argc, argv);
+    ACE_Argv_Type_Converter ct (argc, argv.data ());
     ct.get_argc (); ct.get_TCHAR_argv ();
     consume_arg ( ct.get_argc (), ct.get_TCHAR_argv ());
   }
 
-  consume_arg (argc, argv);
+  consume_arg (argc, argv.data ());
 
   {
     for (size_t i = 0; i < 4; ++i)
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT (" (%d) %s\n"),
-                  i,
-                  argv[i]));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT (" (%B) %s\n"),
+                    i, argv[i]));
+      }
   }
 
   for (size_t i = 0; save_argv[i]; ++i)
@@ -279,6 +285,79 @@ test_argv_quotes ()
   return 0;
 }
 
+#if defined (ACE_HAS_ALLOC_HOOKS)
+class Argv_Test_Allocator : public ACE_New_Allocator
+{
+public:
+  explicit Argv_Test_Allocator (size_t fail_at) : fail_at_ (fail_at) {}
+
+  void *malloc (size_t size) override
+  {
+    if (++attempt_ == fail_at_)
+      {
+        return nullptr;
+      }
+    void *const ptr = ACE_New_Allocator::malloc (size);
+    if (ptr != nullptr)
+      {
+        ++outstanding_;
+      }
+    return ptr;
+  }
+
+  void free (void *ptr) override
+  {
+    if (ptr != nullptr)
+      {
+        --outstanding_;
+      }
+    ACE_New_Allocator::free (ptr);
+    errno = EIO;
+  }
+
+  bool failed () const { return attempt_ >= fail_at_; }
+  size_t outstanding () const { return outstanding_; }
+
+private:
+  size_t const fail_at_;
+  size_t attempt_ {};
+  size_t outstanding_ {};
+};
+
+static void
+test_argv_allocation_failures ()
+{
+  ACE_TCHAR first[] = ACE_TEXT ("one word");
+  ACE_TCHAR second[] = ACE_TEXT ("two words");
+  ACE_TCHAR *argv[] {first, second, nullptr};
+  for (size_t fail_at = 1; ; ++fail_at)
+    {
+      Argv_Test_Allocator allocator (fail_at);
+      ACE_Allocator *const previous = ACE_Allocator::instance (&allocator);
+      ACE_TCHAR *result {};
+      int const count = ACE_OS::argv_to_string (argv, result, false, true);
+      int const error = errno;
+      ACE_Allocator::instance (previous);
+      ACE_TEST_ASSERT ((count == 0) == allocator.failed ());
+      if (count != 0)
+        {
+          ACE_TEST_ASSERT (count == 2);
+          ACE_TEST_ASSERT (ACE_OS::strcmp (result, ACE_TEXT ("\"one word\" \"two words\" ")) == 0);
+          allocator.free (result);
+        }
+      else
+        {
+          ACE_TEST_ASSERT (result == nullptr && error == ENOMEM);
+        }
+      ACE_TEST_ASSERT (allocator.outstanding () == 0);
+      if (count != 0)
+        {
+          break;
+        }
+    }
+}
+#endif
+
 int
 run_main (int, ACE_TCHAR *argv[])
 {
@@ -289,6 +368,9 @@ run_main (int, ACE_TCHAR *argv[])
   test_argv_type_converter ();
   test_argv_quotes ();
   test_argv_buf ();
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  test_argv_allocation_failures ();
+#endif
 
   ACE_END_TEST;
   return 0;

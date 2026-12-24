@@ -2,10 +2,11 @@
 #include "Global.h"
 #include "ace/Get_Opt.h"
 #include "ace/streams.h"
+#include "ace/SString.h"
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://server.ior")};
+  ACE_TString ior {ACE_TEXT ("file://server.ior")};
 };
 
 int
@@ -37,8 +38,8 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   int status {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -48,37 +49,35 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Test::LongDoubleTest_var longDoubleTest =
-        Test::LongDoubleTest::_narrow (tmp.in ());
+      Test::LongDoubleTest_var const long_double_test = Test::LongDoubleTest::_narrow (object.in ());
 
-      if (CORBA::is_nil (longDoubleTest.in ()))
+      if (CORBA::is_nil (long_double_test.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::LongDoubleTest reference <%s>\n",
-                             options.ior),
+                             ACE_TEXT ("Nil Test::LongDoubleTest reference <%s>\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
-      CORBA::LongDouble const ld = longDoubleTest->get_long_double ();
+      CORBA::LongDouble const ld = long_double_test->get_long_double ();
 
       if (ld == Global::get_long_double ())
         {
-          cout << "Received: " << ld << endl;
+          std::cout << "Received: " << ld << std::endl;
         }
       else
         {
           ACE_ERROR ((LM_DEBUG,
                       "Client did not receive "
                       "expected CORBA::LongDouble\n"));
-          cerr << "Received: " << ld << " instead of "
-               << Global::get_long_double () << endl;
+          std::cerr << "Received: " << ld << " instead of "
+                    << Global::get_long_double () << std::endl;
           status = 1;
         }
 
-      longDoubleTest->shutdown ();
+      long_double_test->shutdown ();
 
       orb->destroy ();
     }

@@ -1,20 +1,24 @@
-#include "ace/OS_Memory.h"
+#include "ace/OS_Errno.h"
 #include "ace/OS_NS_string.h"
 #include "ACEXML/common/XML_Codecs.h"
 #include <memory>
+#include <new>
 
 ACEXML_Char*
 ACEXML_Base64::encode (ACEXML_Char const * input, size_t* output_len)
 {
-  if (!input)
-    return 0;
-  size_t len = ACE_OS::strlen (input);
+  if (input == nullptr)
+    {
+      return nullptr;
+    }
+  size_t const len = ACE_OS::strlen (input);
 
-  ACE_Byte* buf = 0;
-  ACE_NEW_RETURN (buf,
-                  ACE_Byte[len],
-                  0);
-  std::unique_ptr<ACE_Byte[]> cleanup_buf (buf);
+  std::unique_ptr<ACE_Byte[]> const buf {new (std::nothrow) ACE_Byte[len + 1]};
+  if (!buf)
+    {
+      errno = ENOMEM;
+      return nullptr;
+    }
 
   for (size_t i = 0; i < len; ++i)
     {
@@ -23,10 +27,12 @@ ACEXML_Base64::encode (ACEXML_Char const * input, size_t* output_len)
   buf[len] = 0;
 
   size_t encode_len = 0;
-  ACE_Byte* encodedBuf = ACE_Base64::encode (buf, len, &encode_len);
+  ACE_Base64::Buffer const encoded_buf (ACE_Base64::encode (buf.get (), len, &encode_len));
 
-  if (!encodedBuf)
-    return 0;
+  if (encoded_buf == nullptr)
+    {
+      return nullptr;
+    }
 
   ACEXML_Char *result {};
   ACE_NEW_RETURN (result,
@@ -35,30 +41,30 @@ ACEXML_Base64::encode (ACEXML_Char const * input, size_t* output_len)
 
   for (size_t j = 0; j < encode_len; ++j)
     {
-      result[j] = static_cast<ACEXML_Char> (encodedBuf[j]);
+      result[j] = static_cast<ACEXML_Char> (encoded_buf[j]);
     }
   result[encode_len] = 0;
 
   *output_len = encode_len;
-  delete[] encodedBuf;
   return result;
 }
 
 ACEXML_Char*
 ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
 {
-  if (!input)
-    return 0;
+  if (input == nullptr)
+    {
+      return nullptr;
+    }
 
   size_t const len = ACE_OS::strlen (input);
 
-  ACE_Byte* buf = 0;
-
-  ACE_NEW_RETURN (buf,
-                  ACE_Byte[len],
-                  0);
-
-  std::unique_ptr<ACE_Byte[]> cleanup (buf);
+  std::unique_ptr<ACE_Byte[]> const buf {new (std::nothrow) ACE_Byte[len + 1]};
+  if (!buf)
+    {
+      errno = ENOMEM;
+      return nullptr;
+    }
 
   for (size_t i = 0; i < len; ++i)
     {
@@ -69,10 +75,12 @@ ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
 
   size_t decode_len = 0;
 
-  ACE_Byte* decodedBuf = ACE_Base64::decode (buf, &decode_len);
+  ACE_Base64::Buffer const decoded_buf (ACE_Base64::decode (buf.get (), &decode_len));
 
-  if (!decodedBuf)
-    return 0;
+  if (decoded_buf == nullptr)
+    {
+      return nullptr;
+    }
 
   ACEXML_Char *result {};
 
@@ -82,13 +90,12 @@ ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
 
   for (size_t j = 0; j < decode_len; ++j)
     {
-      result[j] = static_cast<ACEXML_Char> (decodedBuf[j]);
+      result[j] = static_cast<ACEXML_Char> (decoded_buf[j]);
     }
 
   result[decode_len] = 0;
 
   *output_len = decode_len;
-  delete[] decodedBuf;
 
   return result;
 }

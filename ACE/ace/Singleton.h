@@ -71,6 +71,10 @@ template <class TYPE, class ACE_LOCK>
 class ACE_Singleton : public ACE_Cleanup
 {
 public:
+  ACE_Singleton (ACE_Singleton const &) = delete;
+  ACE_Singleton (ACE_Singleton &&) = delete;
+  ACE_Singleton &operator= (ACE_Singleton const &) = delete;
+  ACE_Singleton &operator= (ACE_Singleton &&) = delete;
   /// Global access point to the Singleton.
   static TYPE *instance ();
 
@@ -171,8 +175,8 @@ class ACE_TSS_Singleton : public ACE_Cleanup
 public:
   ACE_TSS_Singleton (ACE_TSS_Singleton &&) = delete;
   ACE_TSS_Singleton &operator= (ACE_TSS_Singleton &&) = delete;
-  void operator= (const ACE_TSS_Singleton<TYPE,ACE_LOCK> &) = delete;
-  ACE_TSS_Singleton (const ACE_TSS_Singleton<TYPE,ACE_LOCK> &) = delete;
+  ACE_TSS_Singleton &operator= (ACE_TSS_Singleton const &) = delete;
+  ACE_TSS_Singleton (ACE_TSS_Singleton const &) = delete;
   /// Global access point to the singleton.
   static TYPE *instance ();
 

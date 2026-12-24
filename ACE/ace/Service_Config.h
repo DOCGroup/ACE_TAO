@@ -297,8 +297,8 @@ public:
    * @a logger_key indicates where to write the logging output, which
    * is typically either a STREAM pipe or a socket address.
    */
-  ACE_Service_Config (ACE_TCHAR const program_name[],
-                      ACE_TCHAR const *logger_key = ACE_DEFAULT_LOGGER_KEY);
+  explicit ACE_Service_Config (ACE_TCHAR const program_name[], ACE_TCHAR const *logger_key = ACE_DEFAULT_LOGGER_KEY);
+
   /// Perform user-specified close activities and remove dynamic
   /// memory.
   virtual ~ACE_Service_Config ();
@@ -701,9 +701,9 @@ private:
 class ACE_Export ACE_Service_Config_Guard
 {
 public:
-  ACE_Service_Config_Guard(const ACE_Service_Config_Guard&) = delete;
-  ACE_Service_Config_Guard& operator= (const ACE_Service_Config_Guard&) = delete;
-  ACE_Service_Config_Guard (ACE_Service_Gestalt* psg);
+  ACE_Service_Config_Guard (ACE_Service_Config_Guard const &) = delete;
+  ACE_Service_Config_Guard &operator= (ACE_Service_Config_Guard const &) = delete;
+  explicit ACE_Service_Config_Guard (ACE_Service_Gestalt *psg);
   ~ACE_Service_Config_Guard ();
   ACE_Service_Config_Guard (ACE_Service_Config_Guard &&) = delete;
   ACE_Service_Config_Guard &operator= (ACE_Service_Config_Guard &&) = delete;

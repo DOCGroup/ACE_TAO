@@ -13,7 +13,7 @@ char *
 Hello::get_string ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Upcall in process ..\n"));
+              ACE_TEXT ("(%P|%t) Upcall in process ..\n")));
 
   // Use portable thread IDs
   ACE_Thread_ID self_ID;
@@ -26,13 +26,14 @@ Hello::get_string ()
           && this->orb_->orb_core ()->use_global_collocation ())
         {
           ACE_ERROR ((LM_ERROR,
-                      "(%P|%t) ERROR: A remote call has been made "
-                      " exiting ..\n"));
+                      ACE_TEXT ("(%P|%t) ERROR: A remote call has been made "
+                               " exiting ..\n")));
           ACE_OS::abort ();
         }
       else if (this->orb_->orb_core ()->optimize_collocation_objects ()
                && !this->orb_->orb_core ()->use_global_collocation ())
         {
+          // The ORB table is a process-wide singleton; this pointer is borrowed.
           TAO::ORB_Table * const orb_table =
             TAO::ORB_Table::instance ();
 
@@ -40,9 +41,9 @@ Hello::get_string ()
             {
               // We are running on a single ORB and this is an error.
               ACE_ERROR ((LM_ERROR,
-                          "(%P|%t) ERROR: A remote call has been made "
-                          " with a single ORB "
-                          " exiting ..\n"));
+                          ACE_TEXT ("(%P|%t) ERROR: A remote call has been made "
+                                    " with a single ORB "
+                                    " exiting ..\n")));
               ACE_OS::abort ();
             }
         }

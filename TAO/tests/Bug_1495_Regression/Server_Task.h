@@ -36,7 +36,7 @@ class Server_Task : public ACE_Task_Base
 
   private:
     /// Borrowed command-line path; argv outlives this task.
-    ACE_TCHAR const *output_;
+    ACE_TCHAR const * const output_;
 
     /// Manual thread event to signal the main thread to create
     /// the client thread.
@@ -44,7 +44,7 @@ class Server_Task : public ACE_Task_Base
     ACE_Manual_Event &me_;
 
     /// Points to my ORB.
-    CORBA::ORB_var sorb_;
+    CORBA::ORB_var const sorb_;
 };
 
 #include /**/ "ace/post.h"

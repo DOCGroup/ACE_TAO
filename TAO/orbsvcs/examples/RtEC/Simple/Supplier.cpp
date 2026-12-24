@@ -12,6 +12,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return supplier.run (argc, argv);
 }
 
+
 int
 Supplier::run (int argc, ACE_TCHAR *argv[])
 {
@@ -75,7 +76,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       consumer->connect_push_supplier (supplier.in (), qos);
 
       // Push the events...
-      ACE_Time_Value const sleep_time (0, 10000); // 10 milliseconds
+      ACE_Time_Value const sleep_time {0, 10000}; // 10 milliseconds
 
       RtecEventComm::EventSet event (1);
       event.length (1);

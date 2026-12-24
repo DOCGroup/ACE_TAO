@@ -8,22 +8,21 @@
 #include "ace/Thread.h"
 #include "ace/Get_Opt.h"
 #include <memory>
+#include <string>
 
 TAO_SYNCH_MUTEX test_lock;
 ACE_Condition<TAO_SYNCH_MUTEX> cond (test_lock);
 bool is_ok {};
-CORBA::ORB_var orb;
-
-ACE_TCHAR const *ior = ACE_TEXT ("corbaloc::localhost:5678/Test");
+CORBA::ORB_var orb {};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c {};
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -32,13 +31,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
+                           "usage:  %s -k <ior>\n",
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -61,6 +57,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("corbaloc::localhost:5678/Test")};
+      if (parse_args (argc, argv, ior) != 0)
+      {
+        return 1;
+      }
+
       orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
@@ -97,7 +99,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Thread::spawn (failsafe);
 
-      object = orb->string_to_object ("corbaloc::localhost:5678/Test");
+      object = orb->string_to_object (ior.c_str ());
       Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       is_ok = true;

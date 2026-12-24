@@ -7,6 +7,7 @@
 
 #include "tao/debug.h"
 #include <cstring>
+#include <string>
 //#define DEBUG_LEVEL 10
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
@@ -24,10 +25,8 @@ TAO_Notify_POA_Helper::get_unique_id ()
   /// Factory for generating unique ids for the POAs.
   static TAO_Notify_ID_Factory poa_id_factory;
 
-  char buf[32];
-  ACE_OS::itoa (poa_id_factory.id (), buf, 10);
-
-  return ACE_CString (buf);
+  std::string const id = std::to_string (poa_id_factory.id ());
+  return ACE_CString (id.c_str ());
 }
 
 void
@@ -125,7 +124,7 @@ TAO_Notify_POA_Helper::long_to_ObjectId (CORBA::Long id) const
   CORBA::Octet *buffer = PortableServer::ObjectId::allocbuf (buffer_size);
 
   // Copy the contents
-  std::memcpy (buffer, &id, buffer_size);
+  std::memcpy (buffer, (char*)&id, buffer_size);
 
   // @@ Pradeep: TAO guarantees that Long is 4 bytes wide, but the
   // standard only guarantees that it is at least 4 bytes wide. You

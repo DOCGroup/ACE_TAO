@@ -7,12 +7,11 @@
 #include "tao/IORTable/IORTable.h"
 #include "tao/LocalObject.h"
 #include "tao/PortableServer/PortableServer.h"
-
-CORBA::String_var testIOR;
+#include <string>
 
 struct Server_Options
 {
-  ACE_CString ior_table_name {"IORTable"};
+  std::string ior_table_name {"IORTable"};
   bool use_async_locator {};
 };
 
@@ -21,7 +20,7 @@ class AsyncLocatorTask
     public virtual CORBA::LocalObject
 {
 public:
-  AsyncLocatorTask (CORBA::ORB_ptr orb);
+  explicit AsyncLocatorTask (CORBA::ORB_ptr orb, std::string const &test_ior);
   AsyncLocatorTask (AsyncLocatorTask const &) = delete;
   AsyncLocatorTask (AsyncLocatorTask &&) = delete;
   AsyncLocatorTask &operator= (AsyncLocatorTask const &) = delete;
@@ -32,19 +31,20 @@ public:
 
 private:
   CORBA::ORB_var orb_;
+  std::string test_ior_;
 };
 
 void
 AsyncLocatorTask::async_locate (IORTable::Locate_ResponseHandler rh, char const *id)
 {
-  CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
-  CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
+  CORBA::Object_var const fwd_object = this->orb_->string_to_object (this->test_ior_.c_str ());
+  CORBA::String_var fwd_string = this->orb_->object_to_string (fwd_object.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("in async_locate!  Forwarding client %C to: %C\n"),
-              id, fwdString.in ()));
+              id, fwd_string.in ()));
 
-  rh->forward_ior (fwdString._retn(), false);
+  rh->forward_ior (fwd_string._retn (), false);
 }
 
 char *
@@ -54,12 +54,11 @@ AsyncLocatorTask::locate (char const *id)
               ACE_TEXT ("In async locator::locate, id = %C, throwing\n"),
               id));
   throw IORTable::NotFound ();
-  return 0;
 }
 
-
-AsyncLocatorTask::AsyncLocatorTask (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb))
+AsyncLocatorTask::AsyncLocatorTask (CORBA::ORB_ptr orb, std::string const &test_ior)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    test_ior_ (test_ior)
 {
 }
 
@@ -68,7 +67,7 @@ class SyncLocatorTask
     public virtual CORBA::LocalObject
 {
 public:
-  SyncLocatorTask (CORBA::ORB_ptr orb);
+  explicit SyncLocatorTask (CORBA::ORB_ptr orb, std::string const &test_ior, IORTable::Table_ptr table);
   SyncLocatorTask (SyncLocatorTask const &) = delete;
   SyncLocatorTask (SyncLocatorTask &&) = delete;
   SyncLocatorTask &operator= (SyncLocatorTask const &) = delete;
@@ -78,24 +77,33 @@ public:
 
 private:
   CORBA::ORB_var orb_;
+  std::string test_ior_;
+  IORTable::Table_var table_;
 };
 
 char *
 SyncLocatorTask::locate (char const *id)
 {
-  CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
-  CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
+  this->table_->bind ("sync_locator_callback", this->test_ior_.c_str ());
+  this->table_->unbind ("sync_locator_callback");
+
+  CORBA::Object_var const fwd_object = this->orb_->string_to_object (this->test_ior_.c_str ());
+  CORBA::String_var fwd_string = this->orb_->object_to_string (fwd_object.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("in synch locate: Forwarding client %C to: %C\n"),
               id,
-              fwdString.in ()));
+              fwd_string.in ()));
 
-  return fwdString._retn();
+  return fwd_string._retn ();
 }
 
-SyncLocatorTask::SyncLocatorTask (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb))
+SyncLocatorTask::SyncLocatorTask (CORBA::ORB_ptr orb,
+                                 std::string const &test_ior,
+                                 IORTable::Table_ptr table)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    test_ior_ (test_ior),
+    table_ (IORTable::Table::_duplicate (table))
 {
 }
 
@@ -125,11 +133,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      Server_Options options;
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) == -1)
       {
@@ -159,10 +166,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      simple::SimpleTest_T_var theServer =
-        simple::SimpleTest_T::_narrow (object.in ());
+      simple::SimpleTest_T_var const the_server = simple::SimpleTest_T::_narrow (object.in ());
 
-      testIOR = orb->object_to_string (theServer.in ());
+      CORBA::String_var const test_ior = orb->object_to_string (the_server.in ());
+
+      // Resolve the IORTable before creating a locator so the synchronous
+      // locator can verify that it is called without the table lock held.
+      CORBA::Object_var const ior_table_object = orb->resolve_initial_references (options.ior_table_name.c_str ());
+
+      IORTable::Table_var const local_ior_table = IORTable::Table::_narrow (ior_table_object.in ());
 
       poa_manager->activate ();
 
@@ -171,27 +183,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (options.use_async_locator)
         {
           ACE_NEW_RETURN (iorloc_ptr,
-                          AsyncLocatorTask (orb.in ()),
+                          AsyncLocatorTask (orb.in (), test_ior.in ()),
                           1);
         }
       else
         {
-          ACE_NEW_RETURN (iorloc_ptr,
-                          SyncLocatorTask (orb.in ()),
-                          1);
+          ACE_NEW_RETURN (iorloc_ptr, SyncLocatorTask (orb.in (), test_ior.in (), local_ior_table.in ()), 1);
         }
-      IORTable::Locator_var const iorloc = iorloc_ptr;
+      IORTable::Locator_var const iorloc (iorloc_ptr);
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Server - using ior table object: %C\n"),
                   options.ior_table_name.c_str()));
-      // Resolve the IORTable and set the locator
-      CORBA::Object_var iorTableObj =
-        orb->resolve_initial_references(options.ior_table_name.c_str());
-
-      IORTable::Table_var local_ior_table =
-        IORTable::Table::_narrow (iorTableObj.in ());
-
       local_ior_table->set_locator (iorloc.in ());
 
       orb->run ();

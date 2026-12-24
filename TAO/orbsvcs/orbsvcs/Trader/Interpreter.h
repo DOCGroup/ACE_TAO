@@ -11,6 +11,8 @@
 #include "orbsvcs/Trader/Constraint_Visitors.h"
 #include "orbsvcs/Trader/trading_serv_export.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Constraint_Evaluator;
@@ -25,6 +27,11 @@ class TAO_Constraint_Validator;
  */
 class TAO_Trading_Serv_Export TAO_Interpreter
 {
+public:
+  TAO_Interpreter (TAO_Interpreter const&) = delete;
+  TAO_Interpreter& operator= (TAO_Interpreter const&) = delete;
+  TAO_Interpreter (TAO_Interpreter&&) = delete;
+  TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
 protected:
   TAO_Interpreter ();
   ~TAO_Interpreter ();
@@ -33,17 +40,11 @@ protected:
   /// representing @a preferences from the tokens returned by it.
   int build_tree (char const *preferences);
 
-  static int is_empty_string (char const* str);
+  static bool is_empty_string (char const *str);
 
   /// The root of the expression tree, not equal to null if build_tree
   /// successfully builds a tree from the constraints.
-  TAO_Constraint* root_;
-public:
-  TAO_Interpreter (TAO_Interpreter const&) = delete;
-  TAO_Interpreter& operator= (TAO_Interpreter const&) = delete;
-  TAO_Interpreter (TAO_Interpreter&&) = delete;
-  TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
-
+  std::unique_ptr<TAO_Constraint> root_;
 private:
   /// This mutex protects the @c build_tree method from reentrance.
   static TAO_SYNCH_MUTEX parserMutex__;

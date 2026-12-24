@@ -42,7 +42,7 @@ class TAO_Security_Export TAO_Security_Current
     public ::CORBA::LocalObject
 {
 public:
-  TAO_Security_Current (const TAO_Security_Current &) = delete;
+  TAO_Security_Current (TAO_Security_Current const &) = delete;
   TAO_Security_Current (TAO_Security_Current &&) = delete;
   TAO_Security_Current &operator= (TAO_Security_Current const &) = delete;
   TAO_Security_Current &operator= (TAO_Security_Current &&) = delete;
@@ -82,7 +82,7 @@ public:
 
 protected:
   /// Protected to force allocation on the heap.
-  ~TAO_Security_Current () override;
+  ~TAO_Security_Current () override = default;
 
   /// Fully initialize this object.  This method is used predominantly
   /// to set the ORB core pointer.

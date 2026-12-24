@@ -34,6 +34,10 @@ class TAO_Notify_Serv_Export TAO_Notify_Find_Worker_T : public TAO_ESF_Worker<TY
 public:
   TAO_Notify_Find_Worker_T ();
 
+  TAO_Notify_Find_Worker_T (TAO_Notify_Find_Worker_T const &) = delete;
+  TAO_Notify_Find_Worker_T (TAO_Notify_Find_Worker_T &&) = delete;
+  TAO_Notify_Find_Worker_T &operator= (TAO_Notify_Find_Worker_T const &) = delete;
+  TAO_Notify_Find_Worker_T &operator= (TAO_Notify_Find_Worker_T &&) = delete;
   /// Find the Type.
   TYPE* find (TAO_Notify_Object::ID const id, CONTAINER& container);
 
@@ -41,7 +45,6 @@ public:
   INTERFACE_PTR resolve (TAO_Notify_Object::ID const id, CONTAINER& container);
 
 protected:
-  ///= TAO_ESF_Worker method
   void work (TYPE* object) override;
 
   /// The id we're looking for.

@@ -13,7 +13,7 @@ public:
   TimeoutClient (CORBA::ORB_ptr orb,
                  TimeoutObj_ptr timeoutObject,
                  AMI_TimeoutObjHandler_ptr replyHandlerObject,
-                 TimeoutHandler_i *timeoutHandler_i,
+                 TimeoutHandler_i &timeoutHandler_i,
                  unsigned long timeToWait);
 
   ~TimeoutClient () = default;
@@ -29,10 +29,8 @@ private:
   /// Run in a separate thread.
   int svc () override;
 
-  // Wrapps complex invocations logic.
-  void send (CORBA::Boolean async,
-             unsigned long local_timeout,
-             unsigned long remote_sleep);
+  /// Wrapps complex invocations logic.
+  void send (bool async, unsigned long local_timeout, unsigned long remote_sleep);
 
   /// Test if the synchronous timeouts still work.
   int synch_test ();
@@ -52,18 +50,14 @@ private:
   /// A CORBA object reference to the reply handler
   AMI_TimeoutObjHandler_var replyHandlerObject_;
 
-  // A pointer to the actual C++ reply handler implementation
-  TimeoutHandler_i *timeoutHandler_i_ {};
+  /// The actual C++ reply handler implementation
+  TimeoutHandler_i &timeoutHandler_i_;
 
   /// Remember the policy manager.
   CORBA::PolicyManager_var policy_manager_;
 
   /// Count test local exceptions
   unsigned short local_reply_excep_counter_ {};
-
-  CORBA::Boolean const INVOKE_SYNCH;
-
-  CORBA::Boolean const INVOKE_ASYNCH;
 
   unsigned long timeToWait_;
 };

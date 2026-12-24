@@ -5,8 +5,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_TypeCodeFactory_Adapter_Impl::~TAO_TypeCodeFactory_Adapter_Impl () = default;
-
 CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_Adapter_Impl::create_struct_tc (
     char const * id,
@@ -220,9 +218,8 @@ CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_Adapter_Impl::create_enum_tc (
   char const * /* id */,
   char const * /* name */,
-  ACE_Array_Base<CORBA::String_var> const & /* enumerators */,
-  CORBA::ULong /* ncases */
-  )
+  std::vector<CORBA::String_var> const & /* enumerators */,
+  CORBA::ULong /* ncases */)
 {
   throw ::CORBA::NO_IMPLEMENT ();
 }
@@ -232,7 +229,7 @@ TAO_TypeCodeFactory_Adapter_Impl::create_struct_except_tc (
   CORBA::TCKind /* kind */,
   char const * /* id */,
   char const * /* name */,
-  ACE_Array_Base<
+  std::vector<
     TAO::TypeCode::Struct_Field<CORBA::String_var,
                                 CORBA::TypeCode_var>> const & /* fields */,
   CORBA::ULong /* nfields */)
@@ -245,8 +242,8 @@ TAO_TypeCodeFactory_Adapter_Impl::create_union_tc (
   char const * /* id */,
   char const * /* name */,
   CORBA::TypeCode_ptr /* discriminant_type */,
-  ACE_Array_Base<TAO::TypeCode::Case<CORBA::String_var,
-                                     CORBA::TypeCode_var>> const & /* cases */,
+  std::vector<TAO::TypeCode::Case<CORBA::String_var,
+                                  CORBA::TypeCode_var>> const & /* cases */,
   CORBA::ULong /* ncases */,
   CORBA::Long /* default_index */,
   char const * /* default_case_name */,
@@ -262,7 +259,7 @@ TAO_TypeCodeFactory_Adapter_Impl::create_value_event_tc (
   char const * /* name */,
   CORBA::ValueModifier /* modifier */,
   CORBA::TypeCode_ptr /* concrete_base */,
-  ACE_Array_Base<
+  std::vector<
     TAO::TypeCode::Value_Field<CORBA::String_var,
                                CORBA::TypeCode_var>> const & /* fields */,
   CORBA::ULong /* nfields */)

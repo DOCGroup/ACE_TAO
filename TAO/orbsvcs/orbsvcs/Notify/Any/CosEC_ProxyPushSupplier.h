@@ -42,7 +42,7 @@ class TAO_Notify_Serv_Export TAO_Notify_CosEC_ProxyPushSupplier
 
 public:
   TAO_Notify_CosEC_ProxyPushSupplier ();
-  ~TAO_Notify_CosEC_ProxyPushSupplier () override;
+  ~TAO_Notify_CosEC_ProxyPushSupplier () override = default;
   TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier const &) = delete;
   TAO_Notify_CosEC_ProxyPushSupplier (TAO_Notify_CosEC_ProxyPushSupplier &&) = delete;
   TAO_Notify_CosEC_ProxyPushSupplier &operator= (TAO_Notify_CosEC_ProxyPushSupplier const &) = delete;
@@ -50,11 +50,12 @@ public:
 
   char const * get_proxy_type_name () const override;
 
-  // = Interface methods
-  void connect_push_consumer (
-    CosEventComm::PushConsumer_ptr push_consumer) override;
+  /// @name Interface methods
+  /// @{
+  void connect_push_consumer (CosEventComm::PushConsumer_ptr push_consumer) override;
 
   void disconnect_push_supplier () override;
+  /// @}
 
   void validate () override;
   virtual void configure (TAO_Notify_ConsumerAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);

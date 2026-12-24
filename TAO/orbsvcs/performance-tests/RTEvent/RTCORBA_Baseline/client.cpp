@@ -107,7 +107,6 @@ public:
                      int period_in_usecs,
                      int workload)
     : Roundtrip_Task (roundtrip, the_barrier)
-    , stopped_ (0)
     , period_in_usecs_ (period_in_usecs)
     , workload_ (workload)
   {
@@ -116,7 +115,7 @@ public:
   void stop ()
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
-    this->stopped_ = 1;
+    this->stopped_ = true;
   }
 
   void run_test () override
@@ -135,7 +134,7 @@ public:
         }
 
         try{
-          CORBA::ULongLong dummy = 0;
+          CORBA::ULongLong dummy {};
           (void) this->roundtrip_->test_method (dummy,
                                                 this->workload_);
         } catch (CORBA::Exception const&) {
@@ -146,7 +145,7 @@ public:
 private:
   TAO_SYNCH_MUTEX mutex_;
 
-  int stopped_;
+  bool stopped_ {};
 
   int period_in_usecs_;
 

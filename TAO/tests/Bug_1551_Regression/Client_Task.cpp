@@ -40,9 +40,9 @@ Client_Task::svc ()
 
       // Start 25 separate concurrent request streams
       for (CORBA::Short i {}; i != 25; ++i)
-      {
-        this->receiver_->sendc_short_sleep (this->handler_var_.in ());
-      }
+        {
+          this->receiver_->sendc_short_sleep (this->handler_var_.in ());
+        }
 
       ACE_Time_Value tv (10, 0);
       this->orb_->run (tv);

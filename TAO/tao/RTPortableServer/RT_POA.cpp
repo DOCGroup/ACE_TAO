@@ -14,7 +14,6 @@
 #include "tao/RTCORBA/Thread_Pool.h"
 #include "tao/Thread_Lane_Resources.h"
 #include "tao/Acceptor_Registry.h"
-#include "tao/Thread_Lane_Resources.h"
 #include "tao/Thread_Lane_Resources_Manager.h"
 
 #include "tao/RTCORBA/RT_Policy_i.h"
@@ -22,7 +21,9 @@
 #include "tao/PortableServer/Default_Acceptor_Filter.h"
 #include "tao/RTPortableServer/RT_Policy_Validator.h"
 
+#include <algorithm>
 #include <memory>
+#include <numeric>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/RTPortableServer/RT_POA.inl"
@@ -123,14 +124,17 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
   // when the POA was created, the bands had to match the lanes.
   if (this->thread_pool_ != nullptr && this->thread_pool_->with_lanes ())
     {
-      TAO_Thread_Lane **lanes = this->thread_pool_->lanes ();
+      bool const priority_found =
+        std::any_of (this->thread_pool_->lanes ().begin (),
+                     this->thread_pool_->lanes ().end (),
+                     [priority] (std::unique_ptr<TAO_Thread_Lane> const &lane)
+                     {
+                       return lane->lane_priority () == priority;
+                     });
 
-      for (CORBA::ULong i = 0;
-           i != this->thread_pool_->number_of_lanes ();
-           ++i)
+      if (priority_found)
         {
-          if (lanes[i]->lane_priority () == priority)
-            return;
+          return;
         }
 
       throw ::CORBA::BAD_PARAM ();
@@ -150,19 +154,19 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
         dynamic_cast <TAO_PriorityBandedConnectionPolicy *>
                           (priority_bands.in ());
 
-      if (priority_bands_i)
+      if (priority_bands_i != nullptr)
         {
           // If we do have bands, make sure that the priority is
           // matching one of the bands.
-          RTCORBA::PriorityBands &bands =
+          RTCORBA::PriorityBands &priority_bands_rep =
             priority_bands_i->priority_bands_rep ();
 
           for (CORBA::ULong i {};
-               i < bands.length ();
+               i < priority_bands_rep.length ();
                ++i)
             {
-              if (bands[i].low <= priority &&
-                  bands[i].high >= priority)
+              if (priority_bands_rep[i].low <= priority &&
+                  priority_bands_rep[i].high >= priority)
                 {
                   return;
                 }
@@ -244,9 +248,8 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
         }
       else
         {
-          TAO_Thread_Lane **lanes = this->thread_pool_->lanes ();
-
-          TAO_Thread_Lane_Resources &resources = lanes[0]->resources ();
+          TAO_Thread_Lane_Resources &resources =
+            this->thread_pool_->lanes ().front ()->resources ();
 
           acceptor_registry = std::addressof (resources.acceptor_registry ());
         }
@@ -265,19 +268,22 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
   if (this->cached_policies_.priority_model () ==
       TAO::Portable_Server::Cached_Policies::SERVER_DECLARED)
     {
-      TAO_Thread_Lane **lanes =
-        this->thread_pool_->lanes ();
+      TAO_Thread_Lanes const &lanes = this->thread_pool_->lanes ();
+      TAO_Thread_Lanes::const_iterator const lane = std::find_if (lanes.begin (),
+                                      lanes.end (),
+                                      [priority] (std::unique_ptr<TAO_Thread_Lane> const &candidate)
+                                      {
+                                        return candidate->lane_priority () == priority;
+                                      });
 
-      for (CORBA::ULong i = 0;
-           i != this->thread_pool_->number_of_lanes ();
-           ++i)
+      if (lane != lanes.end ())
         {
-          if (lanes[i]->lane_priority () == priority)
-            return this->TAO_Regular_POA::create_stub_object (object_key,
-                                                      type_id,
-                                                      client_exposed_policies._retn (),
-                                                      &filter,
-                                                      lanes[i]->resources ().acceptor_registry ());
+          TAO_Acceptor_Registry &registry = (*lane)->resources ().acceptor_registry ();
+          return this->TAO_Regular_POA::create_stub_object (object_key,
+                                                            type_id,
+                                                            client_exposed_policies._retn (),
+                                                            &filter,
+                                                            registry);
         }
 
       ACE_ASSERT (false);
@@ -308,104 +314,50 @@ TAO_RT_POA::create_stub_object (TAO::ObjectKey const &object_key,
                                 TAO_Acceptor_Filter *filter,
                                 TAO_PriorityBandedConnectionPolicy *priority_bands)
 {
-  bool error = false;
+  CORBA::PolicyList_var policies (policy_list);
 
-  // Count the number of endpoints.
-  size_t const profile_count = this->endpoint_count ();
-
-  // Create a profile container and have acceptor registries populate
-  // it with profiles as appropriate.
   TAO_MProfile mprofile (0);
-
-  // Allocate space for storing the profiles.  There can never be more
-  // profiles than there are endpoints.  In some cases, there can be
-  // less profiles than endpoints.
-  int result =
-    mprofile.set (static_cast <CORBA::ULong> (profile_count));
-  if (result == -1)
-    error = true;
-
-  TAO_Thread_Lane **lanes =
-    this->thread_pool_->lanes ();
-
-  // Leave it to the filter to decide which acceptors/in which order
-  // go into the mprofile.
-  for (CORBA::ULong i = 0;
-       i != this->thread_pool_->number_of_lanes () &&
-         !error;
-       ++i)
+  int result = mprofile.set (static_cast<CORBA::ULong> (this->endpoint_count ()));
+  for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->thread_pool_->lanes ())
     {
-      if (this->lane_required (lanes[i],
-                               priority_bands))
+      if (result == -1)
         {
-          TAO_Acceptor_Registry &acceptor_registry =
-            lanes[i]->resources ().acceptor_registry ();
+          break;
+        }
 
-          result =
-            filter->fill_profile (object_key,
-                                  mprofile,
-                                  acceptor_registry.begin (),
-                                  acceptor_registry.end (),
-                                  lanes[i]->lane_priority ());
-          if (result == -1)
-            error = true;
+      if (this->lane_required (lane.get (), priority_bands))
+        {
+          TAO_Acceptor_Registry const &registry = lane->resources ().acceptor_registry ();
+          result = filter->fill_profile (object_key, mprofile, registry.acceptors (), lane->lane_priority ());
         }
     }
-
-  if (!error)
-    result = filter->encode_endpoints (mprofile);
-  if (result == -1)
-    error = 1;
-
-  if (error)
-    {
-      throw ::CORBA::INTERNAL (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
-        CORBA::COMPLETED_NO);
-    }
-
-  // Make sure we have at least one profile.  <mp> may end up being
-  // empty if none of the acceptor endpoints have the right priority
-  // for this object, for example.
-  if (mprofile.profile_count () == 0)
-    {
-      throw ::CORBA::BAD_PARAM (
-        CORBA::SystemException::_tao_minor_code (
-          TAO_MPROFILE_CREATION_ERROR,
-          0),
-        CORBA::COMPLETED_NO);
-    }
+  this->encode_profile_endpoints (mprofile, *filter, result);
 
   return
-    this->orb_core_.create_stub_object (mprofile, type_id, policy_list);
+    this->orb_core_.create_stub_object (mprofile, type_id, policies._retn ());
 }
 
 size_t
 TAO_RT_POA::endpoint_count ()
 {
-  size_t profile_count = 0;
-
-  TAO_Thread_Lane **lanes =
-    this->thread_pool_->lanes ();
-
-  for (CORBA::ULong i = 0;
-       i != this->thread_pool_->number_of_lanes ();
-       ++i)
-    profile_count +=
-      lanes[i]->resources ().acceptor_registry ().endpoint_count ();
-
-  return profile_count;
+  TAO_Thread_Lanes const &lanes = this->thread_pool_->lanes ();
+  return std::accumulate (lanes.begin (),
+                          lanes.end (),
+                          size_t {},
+                          [] (size_t count, std::unique_ptr<TAO_Thread_Lane> const &lane)
+                          {
+                            return count +
+                              lane->resources ().acceptor_registry ().endpoint_count ();
+                          });
 }
 
-int
+bool
 TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
                            TAO_PriorityBandedConnectionPolicy *priority_bands)
 {
   if (priority_bands == nullptr)
     {
-      return 1;
+      return true;
     }
 
   RTCORBA::PriorityBands &bands =
@@ -418,26 +370,17 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
       if (bands[i].low <= lane->lane_priority () &&
           bands[i].high >= lane->lane_priority ())
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
 CORBA::PolicyList *
 TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
 {
-  CORBA::PolicyList *client_exposed_policies {};
-  ACE_NEW_THROW_EX (client_exposed_policies,
-                    CORBA::PolicyList (),
-                    CORBA::NO_MEMORY (TAO::VMCID,
-                                      CORBA::COMPLETED_NO));
-
-  CORBA::PolicyList_var safe_client_exposed_policies = client_exposed_policies;
-
-  // Add in all of the client exposed policies.
-  this->policies_.add_client_exposed_fixed_policies (client_exposed_policies);
+  CORBA::PolicyList_var policies = this->TAO_Regular_POA::client_exposed_policies (object_priority);
 
   // Check if the priority model policy has been set, and if so, let
   // the client know about it.
@@ -448,21 +391,13 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
       TAO::Portable_Server::Cached_Policies::PriorityModel const priority_model =
         this->cached_policies_.priority_model ();
 
-      // If the priority model is client propagated, let the client
-      // about the default server priority (the POA priority).  If
-      // the priority model is server declared, tell the client the
-      // servant's priority.
-      CORBA::Short priority;
-      if (priority_model == TAO::Portable_Server::Cached_Policies::CLIENT_PROPAGATED)
-        {
-          priority = poa_priority;
-        }
-      else
-        priority = object_priority;
+      // Client-propagated references expose the POA priority as the default.
+      // Server-declared references expose the servant's priority.
+      CORBA::Short const priority = priority_model == TAO::Portable_Server::Cached_Policies::CLIENT_PROPAGATED
+        ? poa_priority : object_priority;
 
-      CORBA::ULong const current_length =
-        client_exposed_policies->length ();
-      client_exposed_policies->length (current_length + 1);
+      CORBA::ULong const current_length = policies->length ();
+      policies->length (current_length + 1);
 
       TAO_PriorityModelPolicy *priority_model_policy {};
       ACE_NEW_THROW_EX (priority_model_policy,
@@ -471,10 +406,10 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
                         CORBA::NO_MEMORY (TAO::VMCID,
                                           CORBA::COMPLETED_NO));
 
-      (*client_exposed_policies)[current_length] = priority_model_policy;
+      policies[current_length] = priority_model_policy;
     }
 
-  return safe_client_exposed_policies._retn ();
+  return policies._retn ();
 }
 
 // Standard POA interfaces

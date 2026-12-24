@@ -11,8 +11,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Pipe.h"
@@ -21,6 +19,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
+#include <cstring>
 
 static char const *message =
 "Hello there! Hope you get this message";

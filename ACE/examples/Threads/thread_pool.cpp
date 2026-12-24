@@ -9,14 +9,14 @@
 // Dorn <Karlheinz.Dorn@med.siemens.de>.  It was modified to utilize
 // more ACE features by Doug Schmidt <d.schmidt@vanderbilt.edu>.
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
 #include "ace/Task.h"
 #include "ace/Service_Config.h"
 #include "ace/Truncate.h"
+
+#include <cstdio>
+#include <cstring>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -33,7 +33,7 @@ public:
   /// Activates n_threads worker threads in the pool.
   Thread_Pool (ACE_Thread_Manager *thr_mgr,
                int n_threads);
-  // Constructor activates <n_threads> in the thread pool.
+
   ~Thread_Pool () override;
   Thread_Pool (Thread_Pool const &) = delete;
   Thread_Pool (Thread_Pool &&) = delete;
@@ -46,7 +46,6 @@ public:
   /// Passes a message to the thread pool.
   int put (ACE_Message_Block *mb,
                    ACE_Time_Value *tv = nullptr) override;
-  // This allows the producer to pass messages to the <Thread_Pool>.
 
 private:
   //FUZZ: disable check_for_lack_ACE_OS
@@ -85,6 +84,7 @@ int
 Thread_Pool::put (ACE_Message_Block *mb,
                   ACE_Time_Value *tv)
 {
+  // The queue owns the message block after a successful enqueue.
   return this->putq (mb, tv);
 }
 
@@ -118,20 +118,18 @@ Thread_Pool::svc ()
           break;
         }
 
+      ACE_Message_Block_Unique_Ptr message_block {mb};
       size_t const length = mb->length ();
 
       if (length > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) in iteration %d, length = %d, text = \"%*s\"\n",
+                      "(%t) in iteration %d, length = %B, text = \"%*s\"\n",
                       count,
                       length,
-                      length - 1,
+                      static_cast<int> (length - 1),
                       mb->rd_ptr ()));
         }
-
-      // We're responsible for deallocating this.
-      mb->release ();
 
       if (length == 0)
         {
@@ -163,6 +161,7 @@ producer (Thread_Pool &thread_pool)
       ACE_Message_Block *mb {};
       ACE_NEW (mb,
                ACE_Message_Block (BUFSIZ));
+      ACE_Message_Block_Unique_Ptr message_block {mb};
 
       if (manual)
         {
@@ -176,9 +175,7 @@ producer (Thread_Pool &thread_pool)
         {
           static int count = 0;
 
-          ACE_OS::sprintf (mb->rd_ptr (),
-                           "%d\n",
-                           count);
+          std::snprintf (mb->rd_ptr (), mb->size (), "%d\n", count);
           n = ACE_Utils::truncate_cast<int> (std::strlen (mb->rd_ptr ()));
 
           if (count == n_iterations)
@@ -207,6 +204,10 @@ producer (Thread_Pool &thread_pool)
             {
               ACE_ERROR ((LM_ERROR, " (%t) %p\n", "put"));
             }
+          else
+          {
+            message_block.release ();
+          }
         }
       else
         {
@@ -219,7 +220,7 @@ producer (Thread_Pool &thread_pool)
             {
               //FUZZ: disable check_for_NULL
               ACE_DEBUG ((LM_DEBUG,
-                          "(%t) EOF, enqueueing NULL block for thread = %d\n",
+                          "(%t) EOF, enqueueing NULL block for thread = %B\n",
                           i));
               //FUZZ: enable check_for_NULL
 
@@ -228,10 +229,15 @@ producer (Thread_Pool &thread_pool)
               ACE_Message_Block *mb {};
               ACE_NEW (mb,
                        ACE_Message_Block);
+              ACE_Message_Block_Unique_Ptr message_block {mb};
               if (thread_pool.put (mb) == -1)
                 {
                   ACE_ERROR ((LM_ERROR, " (%t) %p\n", "put"));
                 }
+              else
+              {
+                message_block.release ();
+              }
             }
 
           ACE_DEBUG ((LM_DEBUG,
@@ -265,10 +271,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               "(%t) waiting for threads to exit in Thread_Pool destructor...\n"));
   // Wait for all the threads to reach their exit point.
   if (thread_pool.wait () == -1)
-    //FUZZ: disable check_for_lack_ACE_OS
-    ACE_ERROR_RETURN ((LM_ERROR, "(%t) wait() failed\n"),
-                      1);
-    //FUZZ: enable check_for_lack_ACE_OS
+    {
+      //FUZZ: disable check_for_lack_ACE_OS
+      ACE_ERROR_RETURN ((LM_ERROR, "(%t) wait() failed\n"),
+                        1);
+      //FUZZ: enable check_for_lack_ACE_OS
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) destroying worker tasks and exiting...\n"));

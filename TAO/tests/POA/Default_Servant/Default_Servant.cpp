@@ -7,12 +7,17 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
-#include "ace/SString.h"
 #include "tao/PortableServer/ServantManagerC.h"
 #include <memory>
 
 class test_i : public POA_test
 {
+public:
+  test_i () = default;
+  test_i (test_i const &) = delete;
+  test_i (test_i &&) = delete;
+  test_i &operator= (test_i const &) = delete;
+  test_i &operator= (test_i &&) = delete;
 };
 
 void
@@ -99,7 +104,7 @@ void
 test_reference_to_servant_active_object (PortableServer::POA_ptr root_poa)
 {
   test_i test;
-  CORBA::ULong expected_refcount = 1;
+  CORBA::ULong expected_refcount {1};
 
   PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (test));
   ++expected_refcount;
@@ -154,9 +159,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
 
       // Create POA to host default servant.
-      ACE_CString name = "Default Servant";
       PortableServer::POA_var const default_servant_poa =
-        root_poa->create_POA (name.c_str (),
+        root_poa->create_POA ("Default Servant",
                               poa_manager.in (),
                               policies);
 
@@ -176,7 +180,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Test servant.
       test_i test;
-      CORBA::ULong expected_refcount = 1;
+      CORBA::ULong expected_refcount {1};
 
       test_get_servant_with_no_set (default_servant_poa.in ());
 

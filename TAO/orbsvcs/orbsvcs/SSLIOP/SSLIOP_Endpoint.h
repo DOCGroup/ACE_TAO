@@ -143,7 +143,7 @@ namespace TAO
       /// necessary to have a new method to distinguish between a
       /// credential that is nil because it has not been set, vs one
       /// that was set to nil explicitly.
-      int credentials_set () const;
+      bool credentials_set () const;
 
     protected:
       /// Cache the SSL tagged component in a decoded format. Notice
@@ -181,7 +181,7 @@ namespace TAO
       TAO::SSLIOP::OwnCredentials_var credentials_;
 
       /// A flag indicating that credentials_ was explicitly initialized
-      int credentials_set_;
+      bool credentials_set_ {};
     };
 
     /**
@@ -207,8 +207,8 @@ namespace TAO
     class TAO_SSLIOP_Export TAO_SSLIOP_Synthetic_Endpoint : public TAO_SSLIOP_Endpoint
     {
     public:
-      TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp);
-      ~TAO_SSLIOP_Synthetic_Endpoint () override;
+      explicit TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp);
+      ~TAO_SSLIOP_Synthetic_Endpoint () override = default;
 
       /**
        * Return true if this endpoint is equivalent to @p other_endpoint.
@@ -223,7 +223,7 @@ namespace TAO
       TAO_Endpoint *duplicate () override;
 
     private:
-      TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL const *ssl);
+      explicit TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL const *ssl);
     };
 //   }  // End SSLIOP namespace.
 // }  // End TAO namespace.

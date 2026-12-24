@@ -3,21 +3,29 @@
 #include "ace/Stats.h"
 #include "ace/Throughput_Stats.h"
 
+enum class Benchmark_Method
+{
+  ready,
+  authenticate,
+  update_records
+};
+
 class Marker
 {
- public:
-  void accumulate_into (ACE_Throughput_Stats &throughput,
-                        int which_method) const;
-  // Accumulate the throughput statistics into <throughput>
+public:
+  Marker () = default;
+  Marker (Marker const &) = delete;
+  Marker (Marker &&) = delete;
+  Marker &operator= (Marker const &) = delete;
+  Marker &operator= (Marker &&) = delete;
+  /// Accumulate the throughput statistics into @a throughput.
+  void accumulate_into (ACE_Throughput_Stats &throughput, Benchmark_Method method) const;
 
-  void dump_stats (ACE_TCHAR const *msg, ACE_High_Res_Timer::global_scale_factor_type gsf, int which_method);
-  // Print stats
+  /// Print the statistics.
+  void dump_stats (ACE_TCHAR const *msg, ACE_High_Res_Timer::global_scale_factor_type gsf, Benchmark_Method method);
 
   /// Get a sample.
-  void sample (ACE_hrtime_t throughput_diff,
-               ACE_hrtime_t latency_diff,
-               int which_method);
-  // get the sample.
+  void sample (ACE_hrtime_t throughput_diff, ACE_hrtime_t latency_diff, Benchmark_Method method);
 
  private:
   /// Per-thread throughput statistics for the ready method.

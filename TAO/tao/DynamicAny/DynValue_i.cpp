@@ -1,6 +1,4 @@
 #include "tao/DynamicAny/DynValue_i.h"
-#include <cstring>
-#include <memory>
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "tao/DynamicAny/DynAnyUtils_T.h"
 
@@ -12,6 +10,9 @@
 #include "tao/Valuetype/ValueBase.h"
 
 #include "ace/Truncate.h"
+
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -61,8 +62,7 @@ TAO_DynValue_i::init (CORBA::TypeCode_ptr tc)
        ++i)
     {
       CORBA::TypeCode_var
-        member_type (
-          get_member_type (this->da_base_types_, i));
+        const member_type (get_member_type (this->da_base_types_, i));
 
       this->da_members_[i] = TAO::MakeDynAnyUtils::
         make_dyn_any_t<CORBA::TypeCode_ptr>
@@ -318,8 +318,9 @@ TAO_DynValue_i::set_members (
     }
 
   // Check each member typecodes match.
-  CORBA::ULong i;
-  for (i = 0u; i < length; ++i)
+  for (CORBA::ULong i {};
+       i < length;
+       ++i)
     {
       CORBA::TypeCode_var const my_member (get_member_type (this->da_base_types_, i));
       CORBA::TypeCode_var const value_member (values[i].value.type ());
@@ -330,7 +331,9 @@ TAO_DynValue_i::set_members (
     }
 
   // Copy in the new values to each member ()
-  for (i = 0u; i < length; ++i)
+  for (CORBA::ULong i {};
+       i < length;
+       ++i)
     {
       this->da_members_[i] = TAO::MakeDynAnyUtils::
         make_dyn_any_t<CORBA::Any const&> (
@@ -398,14 +401,12 @@ TAO_DynValue_i::set_members_as_dyn_any (
     }
 
   // Check each member typecodes match.
-  CORBA::ULong i {};
-  for (; i < length; ++i)
+  for (CORBA::ULong i {};
+       i < length;
+       ++i)
     {
-      CORBA::TypeCode_var
-        my_member (
-          get_member_type (this->da_base_types_, i)),
-        value_member (
-          values[i].value->type ());
+      CORBA::TypeCode_var const my_member (get_member_type (this->da_base_types_, i));
+      CORBA::TypeCode_var const value_member (values[i].value->type ());
       if (!my_member->equivalent (value_member.in ()))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
@@ -413,7 +414,9 @@ TAO_DynValue_i::set_members_as_dyn_any (
     }
 
   // Copy in the new values to each member ()
-  for (i = 0u; i < length; ++i)
+  for (CORBA::ULong i {};
+       i < length;
+       ++i)
     {
       this->da_members_[i] = values[i].value->copy ();
     }
@@ -712,10 +715,9 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       CORBA::ULong const num_ids =
           ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
       CORBA::ULong trunc_ids {};
-      for (trunc_ids= 0u; trunc_ids < num_ids - 1u; ++trunc_ids)
+      for (; trunc_ids < num_ids - 1u; ++trunc_ids)
         {
-          if (CORBA::VM_TRUNCATABLE !=
-              this->da_base_types_[trunc_ids]->type_modifier ())
+          if (CORBA::VM_TRUNCATABLE != this->da_base_types_[trunc_ids]->type_modifier ())
             {
               break; // Found the first type that is not truncatable
             }
@@ -763,11 +765,11 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       // order. NOTE these type_ids are the real / full /
       // non-dealliased versions not the dealliased ones that
       // are stored in the da_base_types_[] list.
-      CORBA::ULong i= 0u;
+      CORBA::ULong type_index {};
       for (CORBA::TypeCode_var
              next (CORBA::TypeCode::_duplicate (this->type_.in ()));
-           i < trunc_ids;
-           ++i)
+           type_index < trunc_ids;
+           ++type_index)
         {
           ACE_CString repo_id (next->id ());
           if (!CORBA::ValueBase::_tao_write_repository_id (out_cdr, repo_id) )
@@ -783,7 +785,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
 
           // Using the dealliased tc for this current type, find
           // the next non-dealliased base typecode.
-          next = this->da_base_types_[i]->concrete_base_type ();
+          next = this->da_base_types_[type_index]->concrete_base_type ();
         }
 
       // Write out the start chunking markers for the number
@@ -791,7 +793,9 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       // type there are none to write (i.e. we are writing one
       // less than the trunc_ids we actually have).
       TAO_ChunkInfo ci (we_are_chunking);
-      for (i= 0u; i < trunc_ids - 1u; ++i)
+      for (CORBA::ULong chunk_index {};
+           chunk_index < trunc_ids - 1u;
+           ++chunk_index)
         {
           if (!ci.start_chunk (out_cdr))
             {
@@ -807,10 +811,9 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
 
       // Now write out every member's value (add further chunking
       // marks for each separate base-type's state).
-      CORBA::Boolean need_first = true;
-      CORBA::ULong
-        currentBase= num_ids,  // Note NOT just the trunc_ids
-        currentBaseMember = 0u;
+      CORBA::Boolean need_first { true };
+      CORBA::ULong currentBase = num_ids; // Note NOT just the trunc_ids
+      CORBA::ULong currentBaseMember {};
       for (CORBA::ULong currentMember {};
            currentMember < this->component_count_;
            ++currentMember)
@@ -847,8 +850,8 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
             }
 
           // Recursive step - Add this member to the out_cdr
-          if (TAO_DynValue_i *member= // Assignment
-              dynamic_cast<TAO_DynValue_i *> (this->da_members_[currentMember].in ()))
+          TAO_DynValue_i *member = dynamic_cast<TAO_DynValue_i *> (this->da_members_[currentMember].in ());
+          if (member != nullptr)
             {
               member->to_outputCDR (out_cdr);
             }
@@ -922,7 +925,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
 
       // Write out the end chunking markers for the number
       // of base types we have written.
-      for (i= 1u; i < trunc_ids; ++i)
+      for (CORBA::ULong i { 1u }; i < trunc_ids; ++i)
         {
           if (!ci.end_chunk (out_cdr))
             {
@@ -1073,7 +1076,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
   CORBA::Boolean requires_truncation {};
   char const* const our_id = this->da_base_types_[0]->id ();
   CORBA::ULong i {};
-  for (i= 0u; i < num_ids; ++i)
+  for (; i < num_ids; ++i)
     {
       // Does the current id match our DynValue id?
       if (!std::strcmp (our_id, ids[i].c_str ()))
@@ -1123,7 +1126,9 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
   // type there are none to read (i.e. we are reading one
   // less than the num_ids we actually have received).
   TAO_ChunkInfo ci (is_chunked, 1);
-  for (i= 0u; i < num_ids - 1u; ++i)
+  for (CORBA::ULong chunk_index {};
+       chunk_index < num_ids - 1u;
+       ++chunk_index)
     {
       if (!ci.handle_chunking (strm))
         {
@@ -1140,10 +1145,9 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
   // Now read in every member's value (reading further chunking
   // marks for each separate base-type's state we pass).
-  CORBA::Boolean const need_first = true;
-  CORBA::ULong
-    currentBase = ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ()),
-    currentBaseMember = 0u;
+  CORBA::Boolean const need_first { true };
+  CORBA::ULong currentBase = ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
+  CORBA::ULong currentBaseMember {};
   for (CORBA::ULong currentMember {};
        currentMember < num_fields;
        ++currentMember)
@@ -1181,7 +1185,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
 
       // OK read in the current member
       CORBA::TypeCode_var
-        field_tc (this->da_base_types_[currentBase]
+        const field_tc (this->da_base_types_[currentBase]
                   ->member_type (currentBaseMember));
       if (CORBA::tk_value == field_tc->kind ())
         {

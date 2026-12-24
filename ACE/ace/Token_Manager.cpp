@@ -2,6 +2,7 @@
 
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
+#include <memory>
 #include "ace/Object_Manager.h"
 #include "ace/os_include/os_typeinfo.h"
 
@@ -12,7 +13,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // singleton token manager
-ACE_Token_Manager *ACE_Token_Manager::token_manager_ = 0;
+ACE_Token_Manager *ACE_Token_Manager::token_manager_ {};
 
 ACE_Token_Manager::ACE_Token_Manager ()
 {
@@ -25,12 +26,12 @@ ACE_Token_Manager::~ACE_Token_Manager ()
 
   COLLECTION::ITERATOR iterator (collection_);
 
-  for (COLLECTION::ENTRY *temp = nullptr;
+  for (COLLECTION::ENTRY *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
       // @ should I be doing an unbind here?
-      delete temp->int_id_;
+      std::unique_ptr<ACE_Tokens> owned_token {temp->int_id_};
       // The ext_id_'s delete themselves when the array of
       // COLLECTION::ENTRYs goes away.
     }
@@ -82,13 +83,17 @@ ACE_Token_Manager::get_token (ACE_Token_Proxy *proxy,
     // We did not find one in the collection.
     {
       // Make one.
-      proxy->token_ = proxy->create_token (token_name);
+      std::unique_ptr<ACE_Tokens> token {proxy->create_token (token_name)};
+      proxy->token_ = token.get ();
 
       // Put it in the collection.
       if (collection_.bind (name, proxy->token_) == -1)
         {
-          delete proxy->token_;
           proxy->token_ = nullptr;
+        }
+      else
+        {
+          token.release ();
         }
     }
 
@@ -121,7 +126,7 @@ ACE_Token_Manager::check_deadlock (ACE_Token_Proxy *proxy)
   // Whether or not we detect deadlock, we have to unmark all tokens
   // for the next time.
   COLLECTION::ITERATOR iterator (collection_);
-  for (COLLECTION::ENTRY *temp = nullptr;
+  for (COLLECTION::ENTRY *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
       temp->int_id_->visit (0);
@@ -196,7 +201,7 @@ ACE_Tokens *
 ACE_Token_Manager::token_waiting_for (ACE_TCHAR const *client_id)
 {
   COLLECTION::ITERATOR iterator (collection_);
-  for (COLLECTION::ENTRY *temp = nullptr;
+  for (COLLECTION::ENTRY *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
@@ -242,8 +247,8 @@ ACE_Token_Manager::release_token (ACE_Tokens *&token)
         {
           // sanity pointer comparison.  The token referenced by the
           // proxy better be the one we found in the list.
-          ACE_ASSERT (token == temp);
-          delete token;  // or delete temp
+          std::unique_ptr<ACE_Tokens> owned_token {temp};
+          ACE_ASSERT (token == owned_token.get ());
           // we set their token to zero.  if the calling proxy is
           // still going to be used, it had better check it's token
           // value before calling a method on it!

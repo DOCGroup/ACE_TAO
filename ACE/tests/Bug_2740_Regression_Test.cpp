@@ -11,7 +11,7 @@
 
 #if defined (ACE_HAS_DEV_POLL) || defined (ACE_HAS_EVENT_POLL)
 
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Reactor.h"
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Connector.h"
@@ -29,7 +29,7 @@ ACE_Time_Value const MAX_CLIENT_TIMEOUT (30);  // 30 secs
 // The number of clients we'll run. When the ClientsLeft gets back to 0 (it's
 // decremented when a ClientSvcHandler is deleted) the event loop can stop.
 const long NrClients = 10;
-static ACE_Atomic_Op<ACE_Thread_Mutex, long> ClientsLeft (10);
+static std::atomic<long> ClientsLeft (10);
 
 class ClientSvcHandler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
@@ -59,7 +59,7 @@ protected:
   // content - this is mostly a stress test for multithreaded reactor.
   size_t echo_cnt_ {};
   size_t iter_ {};
-  unsigned long timer_;
+  long timer_ {-1};
 };
 
 char const *ClientSvcHandler::send_str =
@@ -249,8 +249,8 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
       if (-1 == this->peer ().send_n (buffer, bc))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%t: server h %H: %p\n"),
-                             handle, ACE_TEXT ("send")),
+                             ACE_TEXT ("%t: server h %H: send failed %p\n"),
+                             handle),
                             -1);
         }
     }
@@ -272,9 +272,8 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
     }
   else
     {
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: server h %H: %p\n"),
-                         handle,
-                         ACE_TEXT ("recv")),
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: server h %H: recv failed %p\n"),
+                         handle),
                         -1);
     }
 
@@ -314,10 +313,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);

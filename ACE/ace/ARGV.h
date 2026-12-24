@@ -30,7 +30,7 @@ class ACE_ARGV_Queue_Entry_T
 {
 public:
   /// Initialize a ACE_ARGV_Queue_Entry_T.
-  ACE_ARGV_Queue_Entry_T ();
+  ACE_ARGV_Queue_Entry_T () = default;
 
   /**
    * Initialize a ACE_ARGV_Queue_Entry_T.
@@ -48,14 +48,12 @@ public:
    *
    * @param entry Pointer to a queue entry
    */
-  ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> const &entry);
+  ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> const &entry) = default;
 
   ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T &&) = default;
   ACE_ARGV_Queue_Entry_T &operator= (ACE_ARGV_Queue_Entry_T const &) = default;
   ACE_ARGV_Queue_Entry_T &operator= (ACE_ARGV_Queue_Entry_T &&) = default;
 
-  /// We need this destructor to keep some compilers from complaining.
-  /// It's just a no-op, however.
   ~ACE_ARGV_Queue_Entry_T () = default;
 
   /// Dump the state of this object.
@@ -92,10 +90,10 @@ template <typename CHAR_TYPE>
 class ACE_ARGV_T
 {
 public:
-  ACE_ARGV_T (const ACE_ARGV_T<CHAR_TYPE>&) = delete;
-  ACE_ARGV_T operator= (const ACE_ARGV_T<CHAR_TYPE>&) = delete;
-  ACE_ARGV_T (ACE_ARGV_T<CHAR_TYPE>&&) = delete;
-  ACE_ARGV_T operator= (ACE_ARGV_T<CHAR_TYPE>&&) = delete;
+  ACE_ARGV_T (ACE_ARGV_T const &) = delete;
+  ACE_ARGV_T &operator= (ACE_ARGV_T const &) = delete;
+  ACE_ARGV_T (ACE_ARGV_T &&) = delete;
+  ACE_ARGV_T &operator= (ACE_ARGV_T &&) = delete;
   /**
    * Splits the specified string into an argument vector. Arguments in the
    * string are delimited by whitespace. Whitespace-containing arguments
@@ -190,7 +188,7 @@ public:
    * of the add methods. This is referred to as the iterative method
    * of adding arguments to this object.
    */
-  explicit ACE_ARGV_T (bool substitute_env_args = true);
+  ACE_ARGV_T (bool substitute_env_args = true);
   ~ACE_ARGV_T ();
 
   /** @name Accessor methods

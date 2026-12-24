@@ -6,8 +6,7 @@ Test_impl::Test_impl (CORBA::ORB_ptr orb)
 {
 }
 
-
-void
+static void
 reflect_node (BaseNode *bn)
 {
   if (bn == nullptr)

@@ -20,30 +20,30 @@
 #include "ace/SString.h"
 #include "ace/Truncate.h"
 #include "ace/Tokenizer_T.h"
-
+#include <memory>
 
 #if defined (ACE_WIN32)
 #define EXEC_NAME ACE_TEXT ("MORE.COM")
-ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date.exe");
-ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls.exe");
-ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep.exe");
+constexpr ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date.exe");
+constexpr ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls.exe");
+constexpr ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep.exe");
 #else
 #define EXEC_NAME ACE_TEXT ("less")
-ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date");
-ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls");
-ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
+constexpr ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date");
+constexpr ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls");
+constexpr ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
 #endif /* ACE_WIN32 */
 
 static ACE_TCHAR const *executable = EXEC_NAME;
-static ACE_TCHAR *print_file {};
-static ACE_TCHAR *environment_string {};
-static int get_env {};
-static int run_date {};
-static int run_ls {};
-static int run_all {};
-static int run_setenv {};
-static int run_tokenizer {};
-static int run_wait {};
+static ACE_TCHAR const *print_file {};
+static ACE_TCHAR const *environment_string {};
+static bool get_env {};
+static bool run_date {};
+static bool run_ls {};
+static bool run_all {};
+static bool run_setenv {};
+static bool run_tokenizer {};
+static bool run_wait {};
 
 // Parse the command-line arguments and set options.
 static int
@@ -57,19 +57,19 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 't':
-        run_tokenizer = 1;
+        run_tokenizer = true;
         break;
       case 's':
-        run_setenv = 1;
+        run_setenv = true;
         break;
       case 'a':
-        run_all = 1;
+        run_all = true;
         break;
       case 'd':
-        run_date = 1;
+        run_date = true;
         break;
       case 'l':
-        run_ls = 1;
+        run_ls = true;
         break;
       case 'x':
         executable = get_opt.opt_arg ();
@@ -81,10 +81,10 @@ parse_args (int argc, ACE_TCHAR **argv)
         environment_string = get_opt.opt_arg ();
         break;
       case 'g':
-        get_env = 1;
+        get_env = true;
         break;
       case 'w':
-        run_wait = 1;
+        run_wait = true;
         break;
       case 'u':
       default:
@@ -275,12 +275,6 @@ win32_test_ls ()
 {
   PROCESS_INFORMATION process_info {};
   ACE_TEXT_STARTUPINFO startup_info {};
-  ACE_OS::memset ((void *) &startup_info,
-                  0,
-                  sizeof startup_info);
-  ACE_OS::memset ((void *) &process_info,
-                  0,
-                  sizeof process_info);
   startup_info.cb = sizeof startup_info;
   startup_info.dwFlags = STARTF_USESTDHANDLES;
 
@@ -301,7 +295,7 @@ win32_test_ls ()
     }
 
   ACE_TCHAR cmd_line[8] {};
-  ACE_OS::strncpy (cmd_line, ACE_TEXT ("-a"), sizeof (cmd_line));
+  ACE_OS::strcpy (cmd_line, ACE_TEXT ("-a"));
   BOOL const fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("c:\\Utils\\bin\\ls.exe"),
                             cmd_line,
@@ -340,12 +334,6 @@ win32_spawn_environment_process ()
 {
   PROCESS_INFORMATION process_info {};
   ACE_TEXT_STARTUPINFO startup_info {};
-  ACE_OS::memset ((void *) &startup_info,
-                  0,
-                  sizeof startup_info);
-  ACE_OS::memset ((void *) &process_info,
-                  0,
-                  sizeof process_info);
   startup_info.cb = sizeof (startup_info);
   startup_info.dwFlags = STARTF_USESTDHANDLES;
 
@@ -397,26 +385,34 @@ win32_spawn_environment_process ()
 
   // Normally, this would be just GetEnvironmentStrings, but it
   // doesn't follow the same rules as the rest of the Win32 API
-  ACE_TCHAR *existing_environment = ACE_OS::getenvstrings ();
+  struct Environment_Deleter
+  {
+    void operator() (ACE_TCHAR *environment) const
+    {
+      ACE_TEXT_FreeEnvironmentStrings (environment);
+    }
+  };
+  std::unique_ptr<ACE_TCHAR, Environment_Deleter> existing_environment (ACE_OS::getenvstrings ());
+  if (!existing_environment)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("getenvstrings failed\n")));
+      return;
+    }
+
   ACE_TCHAR environment[10240] {};
   ACE_OS::sprintf (environment,
                    ACE_TEXT("ACE_PROCESS_TEST=%s"),
                    environment_string);
 
   int size {};
-  while (existing_environment[size] != '\0')
-    size +=
-      ACE_Utils::truncate_cast<int> (
-        ACE_OS::strlen (existing_environment + size) + 1);
+  while (existing_environment.get ()[size] != '\0')
+    size += ACE_Utils::truncate_cast<int> (ACE_OS::strlen (existing_environment.get () + size) + 1);
 
-  ACE_OS::memcpy (environment + (ACE_OS::strlen (environment) + 1),
-                  existing_environment,
-                  size);
-
-  ACE_TEXT_FreeEnvironmentStrings (existing_environment);
+  ACE_OS::memcpy (environment + (ACE_OS::strlen (environment) + 1), existing_environment.get (), size);
 
   ACE_TCHAR cmd_line[16] {};
-  ACE_OS::strncpy (cmd_line, ACE_TEXT ("process -g"), sizeof (cmd_line));
+  ACE_OS::strcpy (cmd_line, ACE_TEXT ("process -g"));
   BOOL const fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("d:\\harrison\\ACE_wrappers\\examples\\OS\\Process\\process.exe"),
                             cmd_line,
@@ -485,11 +481,10 @@ tokenize (ACE_TCHAR *buffer)
   parser.preserve_designators ('\"', '\"'); // "  This quote is for emacs
   parser.preserve_designators ('\'', '\'');
 
-  for (ACE_TCHAR const *temp; ;)
+  for (ACE_TCHAR const *temp = parser.next ();
+       temp != nullptr;
+       temp = parser.next ())
     {
-      temp = parser.next ();
-      if (temp == nullptr)
-        break;
       ACE_DEBUG ((LM_DEBUG, temp));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
     }
@@ -543,8 +538,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (get_env)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("checking ACE_PROCESS_TEST\n")));
-      char *value = ACE_OS::getenv ("ACE_PROCESS_TEST");
-      char *value2 = ACE_OS::getenv ("ACE_PROCESS_TEST2");
+      char const *value = ACE_OS::getenv ("ACE_PROCESS_TEST");
+      char const *value2 = ACE_OS::getenv ("ACE_PROCESS_TEST2");
       ACE_DEBUG ((LM_DEBUG,
                   "ACE_PROCESS_TEST = %C.\n"
                   "ACE_PROCESS_TEST2 = %C.\n",

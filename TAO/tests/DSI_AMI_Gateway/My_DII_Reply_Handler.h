@@ -22,6 +22,6 @@ public:
                      CORBA::ULong reply_status) override;
 
 private:
-  TAO_AMH_DSI_Response_Handler_var response_handler_;
-  CORBA::ORB_var orb_;
+  TAO_AMH_DSI_Response_Handler_var const response_handler_;
+  CORBA::ORB_var const orb_;
 };

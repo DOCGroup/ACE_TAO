@@ -43,6 +43,7 @@ public:
   // = The RtecEventComm::PushSupplier methods
 
   void disconnect_push_supplier () override;
+  /// @}
 
 private:
   /// The proxy

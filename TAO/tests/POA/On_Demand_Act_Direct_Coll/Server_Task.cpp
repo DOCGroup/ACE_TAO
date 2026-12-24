@@ -1,31 +1,27 @@
 #include "Server_Task.h"
-#include <memory>
-#include <cstring>
 #include "Servant_Activator.h"
+#include <cstring>
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "ace/Manual_Event.h"
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
-
 static int
-write_iors_to_file (char const *first_ior)
+write_iors_to_file (ACE_TCHAR const *output_file_name, char const *first_ior)
 {
-  int result {};
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-    if (!output_file )
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn", ior_output_file), -1);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (output_file_name, "w"), ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn", output_file_name), -1);
+    }
 
-    result = ACE_OS::fprintf (output_file.get (), "%s", first_ior);
-  }
+  int const result = ACE_OS::fprintf (output_file.get (), "%s", first_ior);
 
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        first_ior,
-                       ior_output_file),
+                       output_file_name),
                       -1);
 
   return 0;
@@ -45,28 +41,26 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
 int
 Server_Task::svc ()
 {
- try
-   {
-     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
+  try
+    {
+      CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-     if (CORBA::is_nil (root_poa.in ()))
-       {
-         ACE_ERROR_RETURN ((LM_ERROR,
-                            " (%P|%t) Panic: nil RootPOA\n"),
-                           1);
-       }
+      if (CORBA::is_nil (root_poa.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             " (%P|%t) Panic: nil RootPOA\n"),
+                            1);
+        }
 
-     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-
-     CORBA::PolicyList policies (4);
-     policies.length (4);
+      CORBA::PolicyList policies;
+      policies.length (4);
 
       // ID Assignment Policy
-      policies[0] =
-        root_poa->create_id_assignment_policy (PortableServer::USER_ID);
+      policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
       // Lifespan Policy
       policies[1] =
@@ -86,40 +80,34 @@ Server_Task::svc ()
 
         // Create firstPOA as the child of RootPOA with the above policies.
         // firstPOA will use SERVANT_ACTIVATOR because of RETAIN policy.
-       first_poa = root_poa->create_POA (name.c_str (),
-                                         poa_manager.in (),
-                                         policies);
-     }
+        first_poa = root_poa->create_POA (name.c_str (), poa_manager.in (), policies);
+      }
 
-     // Destroy the policy objects as they have been passed to
-     // create_POA and no longer needed.
-     for (CORBA::ULong i {};
-          i < policies.length ();
-          ++i)
-       {
-         CORBA::Policy_ptr const policy = policies[i];
-         policy->destroy ();
-       }
+      // Destroy the policy objects as they have been passed to create_POA.
+      for (CORBA::ULong i {};
+           i < policies.length ();
+           ++i)
+        {
+          CORBA::Policy_ptr const policy = policies[i];
+          policy->destroy ();
+        }
 
-     ServantActivator activator (this->sorb_.in (), ACE_Thread::self ());
-     first_poa->set_servant_manager (&activator);
+      ServantActivator activator (this->sorb_.in (), ACE_Thread::self ());
+      first_poa->set_servant_manager (&activator);
 
-     PortableServer::ObjectId_var const first_test_oid = PortableServer::string_to_ObjectId ("first test");
+      PortableServer::ObjectId_var const first_test_oid = PortableServer::string_to_ObjectId ("first test");
 
-     CORBA::Object_var const first_test = first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
-        // Invoke object_to_string on the references created in firstPOA
+      CORBA::Object_var const first_test = first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
 
-     CORBA::String_var const first_test_ior = this->sorb_->object_to_string (first_test.in ());
+      CORBA::String_var const first_test_ior = this->sorb_->object_to_string (first_test.in ());
 
-     // Print the ior's of first_test.
-     ACE_DEBUG((LM_DEBUG,"<%C>\n",
-                  first_test_ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, "<%C>\n", first_test_ior.in ()));
 
-     int const write_result = write_iors_to_file (first_test_ior.in ());
-     if (write_result != 0)
-     {
+      int const write_result = write_iors_to_file (this->output_, first_test_ior.in ());
+      if (write_result != 0)
+      {
         return write_result;
-     }
+      }
 
      // Set the poa_manager state to active, ready to process requests.
      poa_manager->activate ();

@@ -10,6 +10,8 @@
 #include "ace/Truncate.h"
 #include <cstring>
 
+#include <vector>
+
 #ifndef __ACE_INLINE__
 # include "tao/AnyTypeCode/Value_TypeCode_Static.inl"
 #endif  /* !__ACE_INLINE__ */
@@ -58,17 +60,9 @@ TAO::TypeCode::Value<char const *,
       return false;
     }
 
-  Value_Field<char const *, CORBA::TypeCode_ptr const *> const * const begin =
-    &this->fields_[0];
-  Value_Field<char const *, CORBA::TypeCode_ptr const *> const * const end =
-    begin + this->nfields_;
-
-  for (Value_Field<char const *, CORBA::TypeCode_ptr const *> const * i =
-         begin;
-       i != end;
-       ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
-      Value_Field<char const *, CORBA::TypeCode_ptr const *> const & field = *i;
+      Value_Field<char const *, CORBA::TypeCode_ptr const *> const & field = this->fields_[i];
 
       if (!(enc << Traits<char const *>::get_string (field.name))
           || !marshal (enc,
@@ -251,7 +245,7 @@ TAO::TypeCode::Value<char const *,
                                                 CORBA::TypeCode_ptr const *> const *,
                      TAO::Null_RefCount_Policy>::get_compact_typecode_i () const
 {
-  ACE_Array_Base<Value_Field<CORBA::String_var, CORBA::TypeCode_var> >
+  std::vector<Value_Field<CORBA::String_var, CORBA::TypeCode_var>>
     tc_fields (this->nfields_);
 
   if (this->nfields_ > 0)

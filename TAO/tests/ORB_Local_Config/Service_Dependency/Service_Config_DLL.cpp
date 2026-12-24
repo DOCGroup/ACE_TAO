@@ -1,13 +1,12 @@
 #include "Service_Config_DLL.h"
 #include "ace/Service_Config.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <iterator>
 
 static ACE_THR_FUNC_RETURN
 invoke_service_config (void *arg)
 {
-  ACE_TCHAR const * const directive = reinterpret_cast<ACE_TCHAR const *> (arg);
-
+  ACE_TCHAR const * const directive = static_cast<ACE_TCHAR const *> (arg);
 
   // Process a Service Configurator directive in the current thread.
   if (ACE_Service_Config::process_directive (directive) != 0)
@@ -22,12 +21,6 @@ invoke_service_config (void *arg)
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-Service_Config_DLL::Service_Config_DLL ()
-{
-  ACE_OS::memset (this->directive_[0], 0, BUFSIZ * sizeof (ACE_TCHAR));
-  ACE_OS::memset (this->directive_[1], 0, BUFSIZ * sizeof (ACE_TCHAR));
-}
-
 int
 Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
 {
@@ -38,32 +31,59 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
                   argv[0],
                   argv[1]));
 
-      ACE_OS::sprintf (this->directive_[0],
+      int const directive_0_length =
+        ACE_OS::snprintf (this->directive_[0],
+                          std::size (this->directive_[0]),
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
-                       ACE_TEXT ("dynamic Test_Object_%s Service_Object * Service_Config_Dependent_DLL:_make_Service_Config_DLL() \"Test_Object_%s\""),
+                          ACE_TEXT ("dynamic Test_Object_%s Service_Object * ")
+                          ACE_TEXT ("Service_Config_Dependent_DLL:_make_Service_Config_DLL() ")
+                          ACE_TEXT ("\"Test_Object_%s\""),
 #else
-                       ACE_TEXT ("<?xml version='1.0'?> <dynamic id='Test_Object_%s' type='service_object'> <initializer init='_make_Service_Config_DLL' path='Service_Config_Dependent_DLL' params='Test_Object_%s'/> </dynamic>"),
+                          ACE_TEXT ("<?xml version='1.0'?> <dynamic id='Test_Object_%s' ")
+                          ACE_TEXT ("type='service_object'> <initializer ")
+                          ACE_TEXT ("init='_make_Service_Config_DLL' ")
+                          ACE_TEXT ("path='Service_Config_Dependent_DLL' ")
+                          ACE_TEXT ("params='Test_Object_%s'/> </dynamic>"),
 #endif
-                       argv[0],
-                       argv[0]);
+                          argv[0], argv[0]);
+      if (directive_0_length < 0
+          || static_cast<size_t> (directive_0_length)
+             >= std::size (this->directive_[0]))
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Service directive is too long\n")),
+                          -1);
 
-      ACE_OS::sprintf (this->directive_[1],
+      int const directive_1_length =
+        ACE_OS::snprintf (this->directive_[1],
+                          std::size (this->directive_[1]),
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
-                       ACE_TEXT ("dynamic Test_Object_%s Service_Object * Service_Config_Dependent_DLL:_make_Service_Config_DLL() \"Test_Object_%s\""),
+                          ACE_TEXT ("dynamic Test_Object_%s Service_Object * ")
+                          ACE_TEXT ("Service_Config_Dependent_DLL:_make_Service_Config_DLL() ")
+                          ACE_TEXT ("\"Test_Object_%s\""),
 #else
-                       ACE_TEXT ("<?xml version='1.0'?> <dynamic id='Test_Object_%s' type='service_object'> <initializer init='_make_Service_Config_DLL' path='Service_Config_Dependent_DLL' params='Test_Object_%s'/> </dynamic>"),
+                          ACE_TEXT ("<?xml version='1.0'?> <dynamic id='Test_Object_%s' ")
+                          ACE_TEXT ("type='service_object'> <initializer ")
+                          ACE_TEXT ("init='_make_Service_Config_DLL' ")
+                          ACE_TEXT ("path='Service_Config_Dependent_DLL' ")
+                          ACE_TEXT ("params='Test_Object_%s'/> </dynamic>"),
 #endif
 
-                       argv[1],
-                       argv[1]);
+                          argv[1], argv[1]);
+      if (directive_1_length < 0
+          || static_cast<size_t> (directive_1_length)
+             >= std::size (this->directive_[1]))
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Service directive is too long\n")),
+                          -1);
 
       if (ACE_Service_Config::process_directive (this->directive_[0]) != 0)
         {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Service_Config_DLL::init() - ")
-                      ACE_TEXT ("process_directive() failed for:\n")
-                      ACE_TEXT ("\"%s\"\n"),
-                      this->directive_[0]));
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) Service_Config_DLL::init() - ")
+                             ACE_TEXT ("process_directive() failed for:\n")
+                             ACE_TEXT ("\"%s\"\n"),
+                             this->directive_[0]),
+                            -1);
         }
 
 #if defined (ACE_HAS_THREADS)

@@ -3,7 +3,6 @@
  */
 
 #include "ace/Log_Msg.h"
-#include <memory>
 
 #include "ace/HTBP/HTBP_Session.h"
 #include "ace/HTBP/HTBP_Stream.h"
@@ -16,6 +15,8 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_netdb.h"
 
+#include <memory>
+
 unsigned port = 8088;
 ACE_TCHAR const *notifier_file {};
 int
@@ -25,6 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'o':
@@ -42,6 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -76,14 +79,15 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
               host));
   if (notifier_file != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const notification_file (
-        ACE_OS::fopen (notifier_file,ACE_TEXT("w+")), &ACE_OS::fclose);
-      if (!notification_file)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
-        }
+      std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (notifier_file, ACE_TEXT ("w+")), ACE_OS::fclose);
+      if (!file)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Cannot open notifier file '%s'\n"),
+                           notifier_file), 1);
+      }
       char const * const msg = "server ready";
-      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,notification_file.get ());
+      ACE_OS::fwrite (msg, ACE_OS::strlen (msg), 1, file.get ());
     }
   acc.accept (sock[0]);
   ACE::HTBP::Channel channel1(sock[0]);
@@ -170,7 +174,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Server: Send returned %d\n"), n));
+                  ACE_TEXT ("(%P|%t) Server: Send returned %b\n"), n));
 
       int got[2] = {-1,-1};
       while (got[0] == -1 || got[1] == -1)

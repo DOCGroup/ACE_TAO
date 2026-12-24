@@ -14,21 +14,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'o':
+          ior_output_file = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <iorfile>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -61,9 +63,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     PortableServer::ObjectId_var const oid = poa->activate_object (logger_servant.in ());
     CORBA::Object_var const logger_obj = poa->id_to_reference (oid.in ());
     CORBA::String_var const str = orb->object_to_string (logger_obj.in ());
-    std::ofstream iorFile(ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-    iorFile << str.in() << std::endl;
-    iorFile.close();
+    std::ofstream ior_file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
+    ior_file << str.in () << std::endl;
+    ior_file.close ();
     std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
 
     // Accept requests from clients.

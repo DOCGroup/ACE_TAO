@@ -7,10 +7,8 @@
 #include "ace/Get_Opt.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
@@ -38,10 +36,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ORB_Run_Task : public ACE_Task_Base
 {
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 
 public:
-  ORB_Run_Task (CORBA::ORB_ptr orb)
+  explicit ORB_Run_Task (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
@@ -72,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       bool endpoint_found {};
-      for (int i = 0; i < argc; ++i)
+      for (int i {}; i < argc; ++i)
         {
           if ((ACE_OS::strcasecmp (argv [i], ACE_TEXT ("-ORBEndpoint")) == 0) ||
               (ACE_OS::strcasecmp (argv [i], ACE_TEXT ("-ORBListenEndpoints")) == 0))
@@ -89,16 +87,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server started\n"));
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      // This path points to either the default literal or an argv entry.
+      ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -107,11 +106,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      obj = orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const ior_table_object = orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var const iortable = IORTable::Table::_narrow (obj.in ());
+      IORTable::Table_var const iortable = IORTable::Table::_narrow (ior_table_object.in ());
 
-      if (CORBA::is_nil (root_poa.in ()))
+      if (CORBA::is_nil (iortable.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Panic: nil IORTable\n"),
@@ -123,6 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (servant,
                       test_i (std::addressof (killer)),
                       1);
+      // The ServantBase_var takes ownership of the allocated servant.
       PortableServer::ServantBase_var owner_transfer (servant);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (servant);
@@ -148,15 +148,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file> - to signal readiness.
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        // The IOR file signals readiness to the test harness.
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", ior_output_file), 1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
+      // Borrowed from the task; ACE owns the thread manager.
       ACE_Thread_Manager * const tm = ort.thr_mgr ();
       tm->wait ();
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));

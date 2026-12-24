@@ -36,8 +36,13 @@ namespace TAO
     class TAO_Security_Export CredentialsAcquirerFactory
     {
     public:
+      CredentialsAcquirerFactory () = default;
       virtual ~CredentialsAcquirerFactory ();
 
+      CredentialsAcquirerFactory (CredentialsAcquirerFactory const &) = delete;
+      CredentialsAcquirerFactory (CredentialsAcquirerFactory &&) = delete;
+      CredentialsAcquirerFactory &operator= (CredentialsAcquirerFactory const &) = delete;
+      CredentialsAcquirerFactory &operator= (CredentialsAcquirerFactory &&) = delete;
       /// Create a TAO::SL3::CredentialsAcquirerFactory.
       virtual SecurityLevel3::CredentialsAcquirer_ptr make (
         TAO::SL3::CredentialsCurator_ptr curator,

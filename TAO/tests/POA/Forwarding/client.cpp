@@ -9,12 +9,11 @@
 
 #include "ace/streams.h"
 #include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
 #include "testC.h"
 
 struct Client_Options
 {
-  ACE_TCHAR *ior {};
+  ACE_TCHAR const *ior {};
   int servers { 2 };
   int iterations { 3 };
 };
@@ -23,10 +22,10 @@ static int
 parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:i:k:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -48,7 +47,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                           -1);
       }
 
-  if (options.ior == 0)
+  if (options.ior == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR for the servant\n"),
@@ -60,11 +59,11 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 }
 
 void
-do_calls (test_ptr test, Client_Options const &options)
+do_calls (test_ptr test, int servers, int iterations)
 {
-  for (int j = 1; j <= options.servers; j++)
+  for (int server = 1; server <= servers; ++server)
     {
-      for (int i = 1; i <= options.iterations; i++)
+      for (int iteration = 1; iteration <= iterations; ++iteration)
         {
           // Invoke the doit() method of the test reference.
           CORBA::Long const result = test->doit ();
@@ -76,7 +75,7 @@ do_calls (test_ptr test, Client_Options const &options)
         }
 
       // Don't forward the last server
-      if (j != options.servers)
+      if (server != servers)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Asking server to forward next time\n"));
@@ -88,12 +87,12 @@ do_calls (test_ptr test, Client_Options const &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       // Initialize the ORB
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       // Initialize options based on command-line arguments.
       int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
@@ -107,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Try to narrow the object reference to a test reference.
       test_var const test = test::_narrow (object.in ());
 
-      do_calls (test.in (), options);
+      do_calls (test.in (), options.servers, options.iterations);
 
       test->shutdown ();
 

@@ -28,14 +28,17 @@ namespace ACE
                             false);
         }
 
-      int status = 0;
+      int status {};
 
       {
-        ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
-
-        type->add_ref ();
+        ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
 
         status = this->map_.bind (type->name (), type);
+
+        if (status == 0)
+          {
+            type->add_ref ();
+          }
       }
 
       if (status == -1)
@@ -58,11 +61,11 @@ namespace ACE
                             false);
         }
 
-      int status = 0;
-      Map::data_type mp = nullptr;
+      int status {};
+      Map::data_type mp {};
 
       {
-        ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
+        ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
 
         ACE_CString const name_str (name, nullptr, false);
         status = this->map_.unbind (name_str, mp);
@@ -95,7 +98,7 @@ namespace ACE
       Monitor_Control_Types::NameList name_holder_;
 
       {
-        ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, 0);
+        ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, Monitor_Control_Types::NameList {});
 
         for (Map::CONST_ITERATOR i (this->map_); !i.done (); i.advance ())
           {
@@ -109,10 +112,10 @@ namespace ACE
     Monitor_Base*
     Monitor_Point_Registry::get (ACE_CString const& name) const
     {
-      Map::data_type mp = nullptr;
+      Map::data_type mp {};
 
       {
-        ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, nullptr);
+        ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, nullptr);
 
         this->map_.find (name, mp);
       }
@@ -128,10 +131,10 @@ namespace ACE
     long
     Monitor_Point_Registry::constraint_id ()
     {
-      long retval = 0;
+      long retval {};
 
       {
-        ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1);
+        ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, -1);
 
         retval = this->constraint_id_++;
       }

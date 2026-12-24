@@ -1,8 +1,7 @@
 #include "tao/IFR_Client/IFR_BasicC.h"
-#include <cstring>
 #include "tao/ORB.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
@@ -20,24 +19,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ULong const length = interfaces->length ();
 
       if (length != 1)
-      {
-        ACE_DEBUG ((LM_DEBUG, "CLIENT (%P): Incorrect number of elements in IFR - length is %d\n", length));
-        return -1;
-      }
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("CLIENT (%P): Incorrect number of elements in IFR - length is ")
+                      ACE_TEXT ("%u")
+                      ACE_TEXT ("\n"),
+                      length));
+          return -1;
+        }
 
-      CORBA::ULong first_one = 0;
+      CORBA::InterfaceDef_var const the_interface = CORBA::InterfaceDef::_narrow (interfaces[0]);
+      CORBA::String_var const name = the_interface->name ();
 
-      CORBA::InterfaceDef_var the_interface =
-            CORBA::InterfaceDef::_narrow (interfaces[first_one]);
-
-      CORBA::String_var name = the_interface->name();
-
-      if (std::strcmp (name.in(), "int"))
-      {
-        ACE_DEBUG ((LM_DEBUG, "CLIENT (%P): Interface name has been munged - it is now %C\n",
+      if (std::strcmp (name.in (), "int") != 0)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "CLIENT (%P): Interface name has been munged - it is now %C\n",
                       name.in ()));
-        return -1;
-      }
+          return -1;
+        }
     }
   catch (CORBA::Exception const &ex)
     {

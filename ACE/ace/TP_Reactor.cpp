@@ -24,7 +24,7 @@ ACE_TP_Token_Guard::acquire_read_token (ACE_Time_Value *max_wait_time)
 
   // Try to grab the lock.  If someone if already there, don't wake
   // them up, just queue up in the thread pool.
-  int result = 0;
+  int result {};
 
   if (max_wait_time)
     {
@@ -66,7 +66,7 @@ ACE_TP_Token_Guard::acquire_token (ACE_Time_Value *max_wait_time)
 
   // Try to grab the lock.  If someone if already there, don't wake
   // them up, just queue up in the thread pool.
-  int result = 0;
+  int result {};
 
   if (max_wait_time)
     {
@@ -193,7 +193,7 @@ ACE_TP_Reactor::dispatch_i (ACE_Time_Value *max_wait_time,
   // in bug 2540.
   int const initial_event_count = event_count;
 
-  int result = 0;
+  int result {};
 
   // Note: We are passing the <event_count> around, to have record of
   // how many events still need processing. May be this could be
@@ -332,7 +332,7 @@ ACE_TP_Reactor::handle_notify_events (int & /*event_count*/,
   // Get the handle on which notify calls could have occurred
   ACE_HANDLE const notify_handle = this->get_notify_handle ();
 
-  int result = 0;
+  int result {};
 
   // The notify was not in the list returned by
   // wait_for_multiple_events ().
@@ -345,7 +345,7 @@ ACE_TP_Reactor::handle_notify_events (int & /*event_count*/,
   ACE_Notification_Buffer buffer;
 
   // Clear the handle of the read_mask of our <ready_set_>
-  this->ready_set_.rd_mask_.clr_bit (notify_handle);
+  (void) this->ready_set_.rd_mask_.clr_bit_checked (notify_handle);
 
   // Keep reading notifies till we empty it or till we have a
   // dispatchable buffer
@@ -407,10 +407,12 @@ ACE_TP_Reactor::handle_socket_events (int &event_count,
   // NOTE: This check was performed in older versions of the
   // TP_Reactor. Looks like it is a waste..
   if (dispatch_info.event_handler_ != this->notify_handler_)
-    if (this->suspend_i (dispatch_info.handle_) == -1)
-      {
-        return 0;
-      }
+    {
+      if (this->suspend_i (dispatch_info.handle_) == -1)
+        {
+          return 0;
+        }
+    }
 
   // Call add_reference() if needed.
   if (dispatch_info.reference_counting_required_)
@@ -421,7 +423,7 @@ ACE_TP_Reactor::handle_socket_events (int &event_count,
   // Release the lock.  Others threads can start waiting.
   guard.release_token ();
 
-  int result = 0;
+  int result {};
 
   // If there was an event handler ready, dispatch it.
   // Decrement the event left
@@ -479,7 +481,7 @@ ACE_TP_Reactor::get_socket_event_info (ACE_EH_Dispatch_Info &event)
   // there is more than one mask set for it. This would cause problems
   // if the handler is suspended for dispatching, but its set bit in
   // another part of ready_set_ kept it from being dispatched.
-  int found_io = 0;
+  int found_io {};
   ACE_HANDLE handle;
 
   // @@todo: We can do quite a bit of code reduction here. Let me get
@@ -587,7 +589,7 @@ int
 ACE_TP_Reactor::post_process_socket_event (ACE_EH_Dispatch_Info &dispatch_info,
                                            int status)
 {
-  int result = 0;
+  int result {};
 
   // First check if we really have to post process something, if not, then
   // we don't acquire the token which saves us a lot of time.
@@ -685,7 +687,7 @@ ACE_TP_Reactor::get_notify_handle ()
   // Check whether the rd_mask has been set on that handle. If so
   // return the handle.
   if (read_handle != ACE_INVALID_HANDLE &&
-      this->ready_set_.rd_mask_.is_set (read_handle))
+      this->ready_set_.rd_mask_.is_set_checked (read_handle) == 1)
     {
       return read_handle;
     }

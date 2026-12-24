@@ -1,6 +1,7 @@
-#include "ace/Log_Msg.h"
-#include <cstdlib>
 #include <cstring>
+#include <cstdlib>
+#include <string>
+#include "ace/Log_Msg.h"
 
 #include "HTBP_Session.h"
 #include "HTBP_Outside_Squid_Filter.h"
@@ -39,8 +40,10 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
 
   bool is_inbound = false;
   ACE_CString token ("POST ");
-  if (ACE_OS::strncmp (start,token.c_str(),token.length()) == 0)
-    is_inbound = true;
+  if (std::strncmp (start, token.c_str (), token.length ()) == 0)
+    {
+      is_inbound = true;
+    }
   else
     {
       token = "GET ";
@@ -170,9 +173,8 @@ ACE::HTBP::Outside_Squid_Filter::send_data_header (ssize_t data_len,
   ACE_CString header ("HTTP/1.1 200 OK\n"
                       "Content-Type: application/octet-stream\n"
                       "Content-Length: ");
-  char datalenstr[20];
-  ACE_OS::itoa (data_len,datalenstr,10);
-  header += datalenstr;
+  std::string const data_length = std::to_string (data_len);
+  header += data_length.c_str ();
   header += "\n\n";
   ssize_t const result = ch->ace_stream().send(header.c_str(),header.length());
   ch->state(result == -1 ?

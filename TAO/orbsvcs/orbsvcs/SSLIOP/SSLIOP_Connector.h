@@ -21,6 +21,8 @@
 
 #include "ace/SSL/SSL_SOCK_Connector.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Forward declarations.
@@ -119,10 +121,14 @@ namespace TAO
 
       /// if true, do a match between the host name we connected to and what is
       /// in the server's certificate.
-      bool check_host_;
+      bool const check_host_;
 
       /// Our connect strategy
       CONNECT_STRATEGY connect_strategy_;
+
+      /// Owned here; base_connector_ borrows these strategy pointers.
+      std::unique_ptr<CONNECT_CREATION_STRATEGY> creation_strategy_ {};
+      std::unique_ptr<CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_ {};
 
       /// The connector initiating connection requests for IIOP.
       BASE_CONNECTOR base_connector_;

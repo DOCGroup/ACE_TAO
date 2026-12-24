@@ -297,8 +297,7 @@ TAO_RT_Stub::effective_client_protocol ()
 
   // Both override and exposed have been set.
   // See if either of them has empty priority bands.
-  RTCORBA::ProtocolList &protocols_rep_var =
-    exposed_policy->protocols_rep ();
+  RTCORBA::ProtocolList const &protocols_rep_var = exposed_policy->protocols_rep ();
 
   if (protocols_rep_var.length () == 0)
     {

@@ -65,17 +65,17 @@ private:
   int fewest_collisions {};
 
   /// Number of keywords processed without a collision.
-  int num_done;
+  int num_done {1};
 
   /// Disjoint union.
-  std::unique_ptr<char[]> union_set;
+  std::unique_ptr<char[]> union_set {};
 
   /// List of the keys we're trying to map into a perfect hash
   /// function.
-  Key_List key_list;
+  Key_List key_list {};
 
   /// Table that keeps track of key collisions.
-  Bool_Array char_search;
+  Bool_Array char_search {};
 };
 
 #endif /* GEN_PERF_H */

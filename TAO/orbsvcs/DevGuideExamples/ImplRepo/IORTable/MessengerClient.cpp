@@ -1,15 +1,20 @@
 #include "MessengerC.h"
 #include "ace/SString.h"
+
 #include <iostream>
 
-
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
-  try {
-    if (argc <= 1) {
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+{
+  if (argc <= 1)
+    {
       std::cerr << "Error: Must specify the name of an IOR file." << std::endl;
       return 1;
     }
-    ACE_TString ior = ACE_TEXT("file://");
+
+  try
+  {
+    ACE_TString ior (ACE_TEXT ("file://"));
     ior += argv[1];
 
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -29,8 +34,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
     std::cout << "Reply was : " << message.in () << std::endl;
 
     return 0;
-  } catch (CORBA::Exception const & ex) {
-    std::cerr << "Client main() Caught Exception: " << ex << std::endl;
   }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Client main() Caught Exception: " << ex << std::endl;
+    }
   return 1;
 }

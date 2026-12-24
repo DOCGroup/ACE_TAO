@@ -9,18 +9,32 @@
 
 // Data Section
 
-static ACE_TCHAR const* ior = ACE_TEXT ("file://supplier.ior");
-static Notify_Sequence_Push_Consumer* consumer_1;
-static bool go = false;
+struct Consumer_Options
+{
+  ACE_TCHAR const* ior { ACE_TEXT ("file://supplier.ior") };
+  bool wait_for_supplier {};
+};
 
 // Subroutine Section
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
-  int parse_args (int argc, ACE_TCHAR* argv[]) override;
-};
+  Consumer_Client () = default;
+  Consumer_Client (Consumer_Client const&) = delete;
+  Consumer_Client (Consumer_Client&&) = delete;
+  Consumer_Client& operator= (Consumer_Client const&) = delete;
+  Consumer_Client& operator= (Consumer_Client&&) = delete;
 
+  int parse_args (int argc, ACE_TCHAR* argv[]) override;
+  Consumer_Options const& options () const
+  {
+    return this->options_;
+  }
+
+private:
+  Consumer_Options options_;
+};
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
@@ -34,18 +48,15 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'g':
-        go = true;
+        this->options_.wait_for_supplier = true;
         break;
       case 'k':
-        ior = get_opts.optarg;
+        this->options_.ior = get_opts.optarg;
         break;
 
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage: %s "
-                           "-g "
-                           "-k <ior> "
-                           "\n",
+                           ACE_TEXT ("usage: %s -g -k <ior>\n"),
                            argv[0]),
                           -1);
       }
@@ -64,18 +75,15 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
 
-
-static void
-create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
-                  Notify_Test_Client* client)
+static Notify_Sequence_Push_Consumer*
+create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin, Notify_Test_Client& client)
 {
-  // startup the consumer
-  ACE_NEW_THROW_EX (consumer_1,
-                    Notify_Sequence_Push_Consumer (*client),
-                    CORBA::NO_MEMORY ());
-  consumer_1->init (client->root_poa ());
+  Notify_Sequence_Push_Consumer* consumer {};
+  ACE_NEW_THROW_EX (consumer, Notify_Sequence_Push_Consumer (client), CORBA::NO_MEMORY ());
+  consumer->init (client.root_poa ());
 
-  consumer_1->_connect (admin);
+  consumer->_connect (admin);
+  return consumer;
 }
 
 // Main Section
@@ -95,27 +103,24 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           CosNotifyChannelAdmin::EventChannel_var ec =
             client.create_event_channel ("MyEventChannel", true);
 
-          CORBA::ORB_ptr orb = client.orb ();
-          CORBA::Object_var object =
-                              orb->string_to_object (ior);
+          CORBA::Object_var object = client.orb ()->string_to_object (client.options ().ior);
 
           sig_var sig = sig::_narrow (object.in ());
 
           if (CORBA::is_nil (sig.in ()))
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Object reference <%s> is nil\n",
-                                 ior),
+                                 ACE_TEXT ("Object reference <%s> is nil\n"),
+                                 client.options ().ior),
                                 1);
             }
 
-          CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-            create_consumeradmin (ec.in ());
+          CosNotifyChannelAdmin::ConsumerAdmin_var admin = create_consumeradmin (ec.in ());
 
           if (!CORBA::is_nil (admin.in ()))
             {
-              create_consumers (admin.in (), &client);
-              if (go)
+              Notify_Sequence_Push_Consumer* consumer = create_consumers (admin.in (), client);
+              if (client.options ().wait_for_supplier)
                 {
                   // Tell the supplier to go
                   sig->go ();
@@ -126,9 +131,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
               client.ORB_run ();
 
               ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
-              consumer_1->disconnect ();
+              consumer->disconnect ();
 
-              if (go)
+              if (client.options ().wait_for_supplier)
                 {
                   sig->done ();
                 }

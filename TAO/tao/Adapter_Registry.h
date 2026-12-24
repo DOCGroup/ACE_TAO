@@ -20,6 +20,8 @@
 #endif /* _MSC_VER */
 
 #include "tao/Pseudo_VarOut_T.h"
+#include <memory>
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -66,7 +68,7 @@ public:
    */
   void check_close (int wait_for_completion);
 
-  /// Insert a new adapter into the registry.
+  /// Insert an adapter; ownership transfers to the registry after successful insertion.
   void insert (TAO_Adapter *adapter);
 
   /**
@@ -89,14 +91,11 @@ public:
   TAO_Adapter *find_adapter (char const *name) const;
 
 private:
-  /**
-   * @name A simple array of adapters.
-   */
-  //@{
-  size_t adapters_capacity_;
-  size_t adapters_count_;
-  TAO_Adapter **adapters_;
-  //@}
+  using adapter_type = std::unique_ptr<TAO_Adapter>;
+  using adapter_container_type = std::vector<adapter_type>;
+
+  /// The registry owns adapters after a successful insert, ordered by priority.
+  adapter_container_type adapters_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

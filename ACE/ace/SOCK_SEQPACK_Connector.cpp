@@ -4,9 +4,9 @@
 #include "ace/Log_Category.h"
 #include "ace/Time_Value.h"
 #include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_fcntl.h"
+#include <cstring>
 
 #if defined (ACE_WIN32)
 #include "ace/OS_NS_unistd.h"
@@ -46,7 +46,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                protocol_family,
                                protocol,
                                reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return 0;
@@ -77,7 +79,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                g,
                                flags,
                                reuse_addr) == -1)
+    {
       return -1;
+    }
   else
     {
       return 0;
@@ -190,9 +194,9 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
         }
 
         // copy all of the secondary addrs into a sockaddr structure
-        for (size_t i = 0; i < num_addresses - 1; ++i)
+        for (size_t i {}; i < num_addresses - 1; ++i)
         {
-          ACE_OS::memcpy(&(local_sockaddr[i]), &(local_inet_addrs[i + 1]), sizeof(sockaddr_in));
+          std::memcpy (&local_sockaddr[i], &local_inet_addrs[i + 1], sizeof (sockaddr_in));
         }
 
         // bind other ifaces
@@ -278,8 +282,10 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_finish (ACE_SOCK_SEQPACK_Association 
   // EISCONN is treated specially since this routine may be used to
   // check if we are already connected.
   if (result != -1 || error == EISCONN)
-    // Start out with non-blocking disabled on the <new_association>.
-    new_association.disable (ACE_NONBLOCK);
+    {
+      // Start out with non-blocking disabled on the <new_association>.
+      new_association.disable (ACE_NONBLOCK);
+    }
   else if (!(error == EWOULDBLOCK || error == ETIMEDOUT))
     {
       new_association.close ();

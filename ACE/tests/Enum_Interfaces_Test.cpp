@@ -33,7 +33,7 @@ run_main (int, ACE_TCHAR *[])
               uname.sysname, uname.release, uname.version ));
 
   ACE_INET_Addr *the_addr_array {};
-  size_t how_many = 0;
+  size_t how_many {};
 
   int rc = ACE::get_ip_interfaces (how_many, the_addr_array);
 
@@ -50,9 +50,9 @@ run_main (int, ACE_TCHAR *[])
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" there are %d interfaces\n"), how_many));
-      int num_ipv4 = 0;
-      int num_ipv6 = 0;
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" there are %B interfaces\n"), how_many));
+      int num_ipv4 {};
+      int num_ipv6 {};
       for (size_t i = 0; i < how_many; ++i)
         {
           if (the_addr_array[i].get_type() == AF_INET)

@@ -10,10 +10,7 @@
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 
 int
-test_with_bidir_poa (int argc,
-                     ACE_TCHAR **argv,
-                     char const *orb_name,
-                     int destroy_orb)
+test_with_bidir_poa (int argc, ACE_TCHAR *argv[], char const *orb_name, bool destroy_orb)
 {
   try
     {
@@ -47,7 +44,7 @@ test_with_bidir_poa (int argc,
                               policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {
@@ -76,14 +73,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   int result {};
 
-  for (int i {}; i<10; i++)
-  {
-    result = test_with_bidir_poa (argc, argv, "poa_1", 1);
-    ACE_ASSERT (result == 0);
+  for (int i {}; i < 10; ++i)
+    {
+      result = test_with_bidir_poa (argc, argv, "poa_1", true);
+      ACE_ASSERT (result == 0);
 
-    result = test_with_bidir_poa (argc, argv, "poa_2", 1);
-    ACE_ASSERT (result == 0);
-  }
+      result = test_with_bidir_poa (argc, argv, "poa_2", true);
+      ACE_ASSERT (result == 0);
+    }
   ACE_DEBUG ((LM_DEBUG, "Completed OK\n"));
   return result;
 }

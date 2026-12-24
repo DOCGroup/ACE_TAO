@@ -79,7 +79,7 @@ class My_Reactor : public ACE_Select_Reactor
 public:
   int handle_events (ACE_Time_Value *max_wait_time) override
   {
-    int ret = 0;
+    int ret {};
 
     try
       {
@@ -108,10 +108,12 @@ worker (void*)
   ACE_Reactor::instance ()->owner (ACE_OS::thr_self ());
 
   for (;;)
-    if (ACE_Reactor::instance ()->handle_events () == -1)
       {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) exception return\n")));
-        break;
+        if (ACE_Reactor::instance ()->handle_events () == -1)
+          {
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) exception return\n")));
+            break;
+          }
       }
 
   return ACE_THR_FUNC_RETURN_NULL;
@@ -151,7 +153,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       }
 
 #if defined (ACE_HAS_THREADS)
-    thr_mgr->spawn (ACE_THR_FUNC (worker));
+    thr_mgr->spawn (worker);
 #else
     // Need to figure out how to implement this test.
     ACE_ERROR ((LM_INFO,

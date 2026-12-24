@@ -17,6 +17,8 @@
 #endif /* __ACE_INLINE__ */
 
 #include "ace/Malloc_Base.h"
+#include <cerrno>
+#include <limits>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -81,8 +83,8 @@ ACE_Hash_Map_Entry<EXT_ID, INT_ID>::dump () const
 {
 #if defined (ACE_HAS_DUMP)
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("next_ = %d"), this->next_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("prev_ = %d"), this->prev_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("next_ = %@"), this->next_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("prev_ = %@"), this->prev_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -92,8 +94,8 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::dump 
 {
 #if defined (ACE_HAS_DUMP)
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("total_size_ = %d\n"), this->total_size_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("cur_size_ = %d\n"), this->cur_size_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("total_size_ = %B\n"), this->total_size_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("cur_size_ = %B\n"), this->cur_size_));
   this->table_allocator_->dump ();
   this->entry_allocator_->dump ();
   this->lock_.dump ();
@@ -104,23 +106,45 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::dump 
 template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class ACE_LOCK> int
 ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::create_buckets (size_t size)
 {
-  size_t const bytes = size * sizeof (ACE_Hash_Map_Entry<EXT_ID, INT_ID>);
+  using Entry = ACE_Hash_Map_Entry<EXT_ID, INT_ID>;
+  if (size > (std::numeric_limits<size_t>::max) () / sizeof (Entry))
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+  size_t const bytes = size * sizeof (Entry);
   void *ptr {};
 
   ACE_ALLOCATOR_RETURN (ptr,
                         this->table_allocator_->malloc (bytes),
                         -1);
 
-  this->table_ = (ACE_Hash_Map_Entry<EXT_ID, INT_ID> *) ptr;
-
-  this->total_size_ = size;
+  Entry *const table = static_cast<Entry *> (ptr);
 
   // Initialize each entry in the hash table to be a circular linked
   // list with the dummy node in the front serving as the anchor of
   // the list.
-  for (size_t i = 0; i < size; i++)
-    new (std::addressof (this->table_[i])) ACE_Hash_Map_Entry<EXT_ID, INT_ID> (&this->table_[i],
-                                                               &this->table_[i]);
+  size_t constructed {};
+  try
+    {
+      for (; constructed < size; ++constructed)
+        {
+          new (std::addressof (table[constructed]))
+            Entry (std::addressof (table[constructed]), std::addressof (table[constructed]));
+        }
+    }
+  catch (...)
+    {
+      while (constructed > 0)
+        {
+          --constructed;
+          table[constructed].~Entry ();
+        }
+      this->table_allocator_->free (ptr);
+      throw;
+    }
+  this->table_ = table;
+  this->total_size_ = size;
   return 0;
 }
 
@@ -172,10 +196,10 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::close
       this->unbind_all_i ();
 
       // Iterate through the buckets cleaning up the sentinels.
-      for (size_t i {}; i < this->total_size_; i++)
+      for (size_t i {}; i < this->total_size_; ++i)
         {
           // Destroy the dummy entry.
-          ACE_Hash_Map_Entry<EXT_ID, INT_ID> *entry = &this->table_[i];
+          ACE_Hash_Map_Entry<EXT_ID, INT_ID> *entry = std::addressof (this->table_[i]);
 
           // The second argument results in a no-op instead of
           // deallocation.
@@ -201,7 +225,7 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::unbin
 {
   // Iterate through the entire map calling the destuctor of each
   // <ACE_Hash_Map_Entry>.
-  for (size_t i {}; i < this->total_size_; i++)
+  for (size_t i {}; i < this->total_size_; ++i)
     {
       for (ACE_Hash_Map_Entry<EXT_ID, INT_ID> *temp_ptr = this->table_[i].next_;
            temp_ptr != std::addressof (this->table_[i]);
@@ -239,10 +263,18 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::bind_
                             this->entry_allocator_->malloc (sizeof (ACE_Hash_Map_Entry<EXT_ID, INT_ID>)),
                             -1);
 
-      entry = new (ptr) ACE_Hash_Map_Entry<EXT_ID, INT_ID> (ext_id,
-                                                            int_id,
-                                                            this->table_[loc].next_,
-                                                            std::addressof (this->table_[loc]));
+      try
+        {
+          entry = new (ptr) ACE_Hash_Map_Entry<EXT_ID, INT_ID> (ext_id,
+                                                                int_id,
+                                                                this->table_[loc].next_,
+                                                                std::addressof (this->table_[loc]));
+        }
+      catch (...)
+        {
+          this->entry_allocator_->free (ptr);
+          throw;
+        }
       this->table_[loc].next_ = entry;
       entry->next_->prev_ = entry;
       ++this->cur_size_;
@@ -268,10 +300,18 @@ ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::trybi
                             this->entry_allocator_->malloc (sizeof (ACE_Hash_Map_Entry<EXT_ID, INT_ID>)),
                             -1);
 
-      entry = new (ptr) ACE_Hash_Map_Entry<EXT_ID, INT_ID> (ext_id,
-                                                            int_id,
-                                                            this->table_[loc].next_,
-                                                            std::addressof (this->table_[loc]));
+      try
+        {
+          entry = new (ptr) ACE_Hash_Map_Entry<EXT_ID, INT_ID> (ext_id,
+                                                                int_id,
+                                                                this->table_[loc].next_,
+                                                                std::addressof (this->table_[loc]));
+        }
+      catch (...)
+        {
+          this->entry_allocator_->free (ptr);
+          throw;
+        }
       this->table_[loc].next_ = entry;
       entry->next_->prev_ = entry;
       ++this->cur_size_;
@@ -413,8 +453,8 @@ ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>:
   ACE_TRACE ("ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::dump_i");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("index_ = %d "), this->index_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("next_ = %x"), this->next_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("index_ = %b "), this->index_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("next_ = %@"), this->next_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 }
 
@@ -495,8 +535,8 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
   ACE_TRACE ("ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::dump_i");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("index_ = %d "), this->index_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("next_ = %x"), this->next_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("index_ = %b "), this->index_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("next_ = %@"), this->next_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 }
 
@@ -515,7 +555,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
       ++this->index_;
       return this->forward_i ();
     }
-  else if (this->index_ >= (ssize_t) this->map_man_->total_size_)
+  else if (this->index_ >= static_cast<ssize_t> (this->map_man_->total_size_))
     {
       return 0;
     }
@@ -523,7 +563,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
   this->next_ = this->next_->next_;
   if (this->next_ == std::addressof (this->map_man_->table_[this->index_]))
     {
-      while (++this->index_ < (ssize_t) this->map_man_->total_size_)
+      while (++this->index_ < static_cast<ssize_t> (this->map_man_->total_size_))
         {
           this->next_ = this->map_man_->table_[this->index_].next_;
           if (this->next_ != std::addressof (this->map_man_->table_[this->index_]))
@@ -533,7 +573,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
         }
     }
 
-  return this->index_ < (ssize_t) this->map_man_->total_size_;
+  return this->index_ < static_cast<ssize_t> (this->map_man_->total_size_);
 }
 
 template <class EXT_ID, class INT_ID, class HASH_KEY, class COMPARE_KEYS, class ACE_LOCK> int
@@ -545,7 +585,7 @@ ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_
     {
       return -1;
     }
-  else if (this->index_ == (ssize_t) this->map_man_->total_size_)
+  else if (this->index_ == static_cast<ssize_t> (this->map_man_->total_size_))
     {
       --this->index_;
       return this->reverse_i ();

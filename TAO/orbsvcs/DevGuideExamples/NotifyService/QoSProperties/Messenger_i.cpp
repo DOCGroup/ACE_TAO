@@ -39,7 +39,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   initial_admin[2].value <<= static_cast<CORBA::Long> (1);
 
   initial_admin[3].name = CORBA::string_dup (CosNotification::RejectNewEvents);
-  initial_admin[3].value <<= CORBA::Any::from_boolean((CORBA::Boolean)1);
+  initial_admin[3].value <<= CORBA::Any::from_boolean (true);
 
   CosNotifyChannelAdmin::EventChannel_var ec =
     notify_factory->create_channel (initial_qos, initial_admin, id);
@@ -61,17 +61,16 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
-  StructuredEventSupplier_i *servant =
-    new StructuredEventSupplier_i (orb_.in ());
+  PortableServer::Servant_var<StructuredEventSupplier_i> servant = new StructuredEventSupplier_i (orb_.in ());
 
   CORBA::Object_var poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in ());
-  PortableServer::POAManager_var mgr = poa->the_POAManager ();
+  PortableServer::POAManager_var manager = poa->the_POAManager ();
 
-  mgr->activate ();
-  PortableServer::ObjectId_var objectId = poa->activate_object (servant);
+  manager->activate ();
+  PortableServer::ObjectId_var object_id = poa->activate_object (servant.in ());
 
-  CORBA::Object_var supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var supplier_obj = poa->id_to_reference (object_id.in ());
 
   CosNotifyComm::StructuredPushSupplier_var supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
@@ -88,33 +87,23 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   std::cout << "Subject:      " << subject << std::endl;
   std::cout << "Message:      " << message << std::endl;
 
-  // Event Definition
   CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup ("OCI_TAO");
-  // string
   event.header.fixed_header.event_type.type_name =
     CORBA::string_dup ("examples");
-  // string
   event.header.fixed_header.event_name =
     CORBA::string_dup ("myevent");
 
-  // OptionalHeaderFields
-  // PropertySeq
-
-  // sequence<Property>: string name, any value
-  event.filterable_data.length (1);
-  event.filterable_data[0].name = CORBA::string_dup("Message from:");
-  event.filterable_data[0].value <<= (const char *)user_name;
-  event.filterable_data.length (2);
-  event.filterable_data[1].name = CORBA::string_dup("Subject:");
-  event.filterable_data[1].value <<= (const char *)subject;
   event.filterable_data.length (3);
+  event.filterable_data[0].name = CORBA::string_dup ("Message from:");
+  event.filterable_data[0].value <<= user_name;
+  event.filterable_data[1].name = CORBA::string_dup ("Subject:");
+  event.filterable_data[1].value <<= subject;
   event.filterable_data[2].name = CORBA::string_dup ("Message:");
-  event.filterable_data[2].value <<= (const char *)message;
+  event.filterable_data[2].value <<= message;
 
-  std::cout << "pushing " << std::endl;
   consumer_proxy_->push_structured_event (event);
 
   return true;

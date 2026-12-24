@@ -26,16 +26,18 @@ public:
   TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter const &) = delete;
   TAO_Async_Table_Adapter (TAO_Async_Table_Adapter &&) = delete;
   TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter &&) = delete;
-  TAO_Async_Table_Adapter (TAO_ORB_Core &orb_core);
-  ~TAO_Async_Table_Adapter () override;
+  explicit TAO_Async_Table_Adapter (TAO_ORB_Core &orb_core);
+  ~TAO_Async_Table_Adapter () override = default;
+  /// @name TAO_Adapter methods
+  /// @{
 
-  // = The TAO_Adapter methods, please check tao/Adapter.h for the
-  // documentation
   void open () override;
 
   int dispatch (TAO::ObjectKey &key,
                 TAO_ServerRequest &request,
                 CORBA::Object_out foward_to) override;
+
+  /// @}
 
 protected:
   /// Helper method to find an object bound in the table.

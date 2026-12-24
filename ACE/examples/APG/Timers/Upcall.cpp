@@ -28,7 +28,7 @@ UpcallHandler::cancellation (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::cancellation");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been cancelled\n"),
+              ACE_TEXT ("Handler %Ld has been cancelled\n"),
               handler->getID ()));
 
   return handler->handleCancel ();
@@ -44,7 +44,7 @@ UpcallHandler::deletion (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::deletion");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been deleted\n"),
+              ACE_TEXT ("Handler %Ld has been deleted\n"),
               handler->getID ()));
 
   return handler->handleClose ();
@@ -62,8 +62,8 @@ UpcallHandler::registration (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::registration");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been registered.\n"),
-              handler->getID ()));
+              ACE_TEXT ("Handler %@ has been registered.\n"),
+              handler));
   return 0;
 }
 
@@ -81,7 +81,7 @@ UpcallHandler::preinvoke (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::preinvoke");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d is about to upcalled.\n"),
+              ACE_TEXT ("Handler %Ld is about to upcalled.\n"),
               handler->getID ()));
   return 0;
 }
@@ -100,7 +100,7 @@ UpcallHandler::postinvoke (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::postinvoke");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d returned from upcall.\n"),
+              ACE_TEXT ("Handler %Ld returned from upcall.\n"),
               handler->getID ()));
   return 0;
 }
@@ -115,7 +115,7 @@ UpcallHandler::cancel_type (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::cancel_type");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been cancelled\n"),
+              ACE_TEXT ("Handler %Ld has been cancelled\n"),
               handler->getID ()));
   if (!dont_call)
   {
@@ -134,7 +134,7 @@ UpcallHandler::cancel_timer (PTimerQueue &,
   ACE_TRACE ("UpcallHandler::cancel_timer");
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Handler %d has been cancelled\n"),
+              ACE_TEXT ("Handler %Ld has been cancelled\n"),
               handler->getID ()));
   if (!dont_call)
   {
@@ -146,23 +146,23 @@ UpcallHandler::cancel_timer (PTimerQueue &,
 // Listing 3 code/ch20
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  PCB cb1, cb2;
-  cb1.setID (1);
-  cb2.setID (2);
-  int arg1 = 1, arg2 = 2;
+  PCB callbacks[2];
+  long ids[2] {};
+  PTimerHeap timer_queue;
+  PTimer::instance ()->set (&timer_queue);
 
-  PTimerQueue *timerQueue {};
+  ACE_Time_Value const tv = ACE_OS::gettimeofday () + ACE_Time_Value (20);
 
-  ACE_NEW_RETURN (timerQueue, PTimerHeap (), -1);
-
-  PTimer::instance ()->set (timerQueue);
-
-  ACE_Time_Value tv = ACE_OS::gettimeofday ();
-  tv += 20L;
-
-  // Schedule two different timers to go off.
-  PTimer::instance ()->schedule (&cb1, &arg1, tv, ACE_Time_Value (1));
-  PTimer::instance ()->schedule (&cb2, &arg2, tv, ACE_Time_Value (2));
+  // The callbacks receive the IDs assigned by the timer queue.
+  for (int i = 0; i < 2; ++i)
+    {
+      ids[i] = PTimer::instance ()->schedule (&callbacks[i], &ids[i], tv, ACE_Time_Value (i + 1));
+      if (ids[i] == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot schedule timer\n")), 1);
+        }
+      callbacks[i].setID (ids[i]);
+    }
 
   // Run the timer event loop forever.
   PTimer::instance ()->wait_for_event ();

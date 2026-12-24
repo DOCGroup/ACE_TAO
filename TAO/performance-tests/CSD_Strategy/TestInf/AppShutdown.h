@@ -8,7 +8,7 @@
 class CSD_PT_TestInf_Export AppShutdown
 {
   public:
-    AppShutdown();
+    AppShutdown () = default;
     virtual ~AppShutdown ();
     AppShutdown (AppShutdown const &) = delete;
     AppShutdown (AppShutdown &&) = delete;

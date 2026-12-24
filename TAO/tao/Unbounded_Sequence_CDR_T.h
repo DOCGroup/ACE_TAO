@@ -11,6 +11,7 @@
 #include "tao/CORBA_String.h"
 #include "tao/SystemException.h"
 #include "tao/Basic_Types_IDLv4.h"
+#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -418,9 +419,10 @@ namespace TAO {
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
     for(CORBA::ULong i {}; i < new_length; ++i) {
-      if (!(strm >> buffer[i])) {
-        return false;
-      }
+      if (!(strm >> buffer[i]))
+        {
+          return false;
+        }
     }
     tmp.swap(target);
     return true;
@@ -477,16 +479,19 @@ namespace TAO {
                  true);
     for(CORBA::ULong i {}; i < new_length; ++i) {
       string_var string;
-      if (!(strm >> string.inout ())) {
-        return false;
-      }
-      else {
-        if (string.in () != nullptr &&
-            ACE_OS::strlen (string.in ()) > tmp.bd_string_maximum ()) {
-          throw ::CORBA::BAD_PARAM ();
+      if (!(strm >> string.inout ()))
+        {
+          return false;
         }
-        tmp[i] = string._retn ();
-      }
+      else
+        {
+          if (string.in () != nullptr &&
+              ACE_OS::strlen (string.in ()) > tmp.bd_string_maximum ())
+            {
+              throw ::CORBA::BAD_PARAM ();
+            }
+          tmp[i] = string._retn ();
+        }
     }
     tmp.swap(target);
     return true;
@@ -510,9 +515,10 @@ namespace TAO {
                  true);
     typename sequence::value_type * buffer = tmp.get_buffer();
     for(CORBA::ULong i {}; i < new_length; ++i) {
-      if (!(strm >> buffer[i])) {
-        return false;
-      }
+      if (!(strm >> buffer[i]))
+        {
+          return false;
+        }
     }
     tmp.swap(target);
     return true;
@@ -691,13 +697,15 @@ namespace TAO {
   template <typename stream, typename value_t>
   bool marshal_sequence(stream & strm, TAO::unbounded_value_sequence <value_t> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (!(strm << length)) {
-      return false;
-    }
-    for(CORBA::ULong i = 0; i < length; ++i) {
-      if (!(strm << source[i])) {
+    if (!(strm << length))
+      {
         return false;
       }
+    for(CORBA::ULong i {}; i < length; ++i) {
+      if (!(strm << source[i]))
+        {
+          return false;
+        }
     }
     return true;
   }
@@ -705,13 +713,15 @@ namespace TAO {
   template <typename stream, typename charT>
   bool marshal_sequence(stream & strm, TAO::unbounded_basic_string_sequence <charT> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (!(strm << length)) {
-      return false;
-    }
-    for(CORBA::ULong i = 0; i < length; ++i) {
-      if (!(strm << source[i])) {
+    if (!(strm << length))
+      {
         return false;
       }
+    for(CORBA::ULong i {}; i < length; ++i) {
+      if (!(strm << source[i]))
+        {
+          return false;
+        }
     }
     return true;
   }
@@ -719,9 +729,10 @@ namespace TAO {
   template <typename stream, typename charT, CORBA::ULong BD_STR_MAX>
   bool marshal_sequence(stream & strm, TAO::unbounded_bd_string_sequence <charT, BD_STR_MAX> const &source) {
     ::CORBA::ULong const length = source.length ();
-    if (!(strm << length)) {
-      return false;
-    }
+    if (!(strm << length))
+      {
+        return false;
+      }
     for(CORBA::ULong i {}; i < length; ++i) {
       if (source[i].in () != nullptr &&
           ACE_OS::strlen (source[i]) > source.bd_string_maximum ()) {
@@ -739,13 +750,15 @@ namespace TAO {
   bool marshal_sequence(stream & strm, TAO::unbounded_object_reference_sequence<object_t, object_t_var> const &source) {
     using objec_t = typename TAO::unbounded_object_reference_sequence<object_t, object_t_var>::object_type;
     ::CORBA::ULong const length = source.length ();
-    if (!(strm << length)) {
-      return false;
-    }
-    for(CORBA::ULong i = 0; i < length; ++i) {
-      if (!TAO::Objref_Traits<objec_t>::marshal (source[i], strm)) {
+    if (!(strm << length))
+      {
         return false;
       }
+    for(CORBA::ULong i {}; i < length; ++i) {
+      if (!TAO::Objref_Traits<objec_t>::marshal (source[i], strm))
+        {
+          return false;
+        }
     }
     return true;
   }

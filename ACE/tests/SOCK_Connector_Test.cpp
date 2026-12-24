@@ -8,7 +8,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Connector.h"
@@ -16,6 +15,8 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/OS_NS_sys_utsname.h"
 #include "ace/OS_NS_netdb.h"
+
+#include <cstring>
 
 #if defined(ACE_LACKS_GETHOSTENT) || defined(ACE_LACKS_SETHOSTENT) || defined(ACE_LACKS_ENDHOSTENT)
 #  define MISSING_HOSTENT_FUNCTIONS
@@ -86,15 +87,17 @@ find_another_host (ACE_TCHAR other_host[])
           ACE_OS::strcpy (other_host, ACE_LOCALHOST);
         }
       else
-        // Use me if can't find another
-        ACE_OS::strcpy (other_host, ACE_TEXT_CHAR_TO_TCHAR (h->h_name));
+        {
+          // Use me if can't find another
+          ACE_OS::strcpy (other_host, ACE_TEXT_CHAR_TO_TCHAR (h->h_name));
+        }
 
       // @@ We really need to add wrappers for these hostent methods.
 
       // Optimize for sequential access of DNS or hosts file.
       sethostent (1);
 
-      int candidate_count = 0;
+      int candidate_count {};
 
       // Accumulate candidates first.  There is some interaction on
       // Linux systems between <gethostent> and <gethostbyname_r>
@@ -127,11 +130,13 @@ find_another_host (ACE_TCHAR other_host[])
 
       // Now try to connect to candidates
       for (int i = 0; i < candidate_count; ++i)
-        if (host_is_up (candidate[i].host_name))
+        {
+          if (host_is_up (candidate[i].host_name))
           {
             ACE_OS::strcpy (other_host, candidate[i].host_name);
             break;
           }
+        }
 
       sethostent (0);
       endhostent ();
@@ -310,7 +315,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("SOCK_Connector_Test"));
 
-  int status = 0;
+  int status {};
 
   if (fail_no_listener_nonblocking () == -1)
   {

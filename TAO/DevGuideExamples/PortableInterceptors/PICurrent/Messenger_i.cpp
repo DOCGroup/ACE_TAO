@@ -9,14 +9,7 @@
 #include "ace/OS_NS_time.h"
 #include <iostream>
 
-// Implementation skeleton constructor
-Messenger_i::Messenger_i () = default;
-
-// Implementation skeleton destructor
-Messenger_i::~Messenger_i () = default;
-
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
-
 {
   //Add your implementation here
   std::cerr << "Message from: " << user_name << std::endl;
@@ -28,11 +21,18 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
 char * Messenger_i::get_time ()
 {
   time_t thetime {};
-  struct tm * timeinfo = 0;
 
   ACE_OS::time (&thetime);
-  timeinfo = ACE_OS::localtime(&thetime);
-  char *timestring = CORBA::string_dup(ACE_OS::asctime(timeinfo));
+  struct tm timeinfo {};
+  if (ACE_OS::localtime_r (&thetime, &timeinfo) == nullptr)
+    {
+      throw CORBA::INTERNAL ();
+    }
 
-  return timestring;
+  char time_string[26] {};
+  if (ACE_OS::asctime_r (&timeinfo, time_string, sizeof (time_string)) == nullptr)
+    {
+      throw CORBA::INTERNAL ();
+    }
+  return CORBA::string_dup (time_string);
 }

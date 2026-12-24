@@ -3,6 +3,7 @@
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/RtecEventChannelAdminC.h"
 #include "orbsvcs/RtecEventCommS.h"
+#include <cstddef>
 
 class EC_Consumer:
   public POA_RtecEventComm::PushConsumer
@@ -41,13 +42,7 @@ private:
   RtecEventChannelAdmin::EventChannel_var ec_;
 };
 
-EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
-                          RtecEventChannelAdmin::EventChannel_var ec)
-  : a_events_ (0),
-    b_events_ (0),
-    c_events_ (0),
-    orb_ (orb),
-    ec_ (ec)
+EC_Consumer::EC_Consumer (CORBA::ORB_var orb, RtecEventChannelAdmin::EventChannel_var ec) : orb_ (orb), ec_ (ec)
 {
 }
 

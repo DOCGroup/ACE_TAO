@@ -7,6 +7,7 @@
 #define ACEXML_PRINT_HANDLER_H
 
 #include "ACEXML/common/DefaultHandler.h"
+#include <string>
 
 /**
  * @class ACEXML_Print_Handler
@@ -19,20 +20,15 @@
 class ACEXML_Print_Handler : public ACEXML_DefaultHandler
 {
 public:
-  /*
-   * Default constructor.
-   */
-  ACEXML_Print_Handler (ACEXML_Char* fileName);
-  /*
-   * Default destructor.
-   */
-  ~ACEXML_Print_Handler () override;
+  explicit ACEXML_Print_Handler (ACEXML_Char const *fileName);
+  ~ACEXML_Print_Handler () override = default;
   ACEXML_Print_Handler (ACEXML_Print_Handler const &) = delete;
   ACEXML_Print_Handler (ACEXML_Print_Handler &&) = delete;
   ACEXML_Print_Handler &operator= (ACEXML_Print_Handler const &) = delete;
   ACEXML_Print_Handler &operator= (ACEXML_Print_Handler &&) = delete;
 
-  // Methods inherited from ACEXML_ContentHandler.
+  /// @name Methods inherited from ACEXML_ContentHandler.
+  /// @{
 
   /// Receive notification of character data.
   void characters (ACEXML_Char const *ch,
@@ -78,7 +74,9 @@ public:
   void startPrefixMapping (ACEXML_Char const *prefix,
                            ACEXML_Char const *uri) override;
 
-  // *** Methods inherit from ACEXML_DTDHandler.
+  /// @}
+  /// @name Methods inherited from ACEXML_DTDHandler.
+  /// @{
 
   /// Receive notification of a notation declaration event.
   void notationDecl (ACEXML_Char const *name,
@@ -91,13 +89,17 @@ public:
                            ACEXML_Char const *systemId,
                            ACEXML_Char const *notationName) override;
 
-  // Methods inherit from ACEXML_EnitityResolver.
+  /// @}
+  /// @name Methods inherited from ACEXML_EntityResolver.
+  /// @{
 
   /// Allow the application to resolve external entities.
   ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
                                      ACEXML_Char const *systemId) override;
 
-  // Methods inherit from ACEXML_ErrorHandler.
+  /// @}
+  /// @name Methods inherited from ACEXML_ErrorHandler.
+  /// @{
 
   /// Receive notification of a recoverable error.
   void error (ACEXML_SAXParseException &exception) override;
@@ -105,12 +107,12 @@ public:
   /// Receive notification of a non-recoverable error.
   void fatalError (ACEXML_SAXParseException &exception) override;
 
-  /*
-   * Receive notification of a warning.
-   */
+  /// Receive notification of a warning.
   void warning (ACEXML_SAXParseException &exception) override;
+  /// @}
 private:
-  ACEXML_Char* fileName_;
+  std::basic_string<ACEXML_Char> file_name_;
+  /// Non-owning; the parser owns the locator.
   ACEXML_Locator *locator_ {};
 };
 

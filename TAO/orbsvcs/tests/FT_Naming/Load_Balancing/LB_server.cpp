@@ -2,13 +2,14 @@
 #include "Basic.h"
 
 #include "TestC.h"
+#include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <cstdio>
 #include <memory>
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
-  : argc_ (argc)
-  , argv_ (argv)
-  , ior_output_file_(ACE_TEXT("obj.ior"))
+  : argc_ (argc),
+    argv_ (argv)
 {
 }
 
@@ -33,19 +34,19 @@ LB_server::destroy ()
 }
 
 CORBA::ORB_ptr
-LB_server::orb ()
+LB_server::orb () const
 {
   return this->orb_.in ();
 }
 
 CORBA::Object_ptr
-LB_server::object_group ()
+LB_server::object_group () const
 {
   return this->object_group_.in ();
 }
 
 FT_Naming::NamingManager_ptr
-LB_server::naming_manager ()
+LB_server::naming_manager () const
 {
   return this->naming_manager_.in ();
 }
@@ -53,18 +54,21 @@ LB_server::naming_manager ()
 int
 LB_server::write_ior_to_file (char const *ior)
 {
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-      ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr output_file (ACE_OS::fopen (this->options_.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
 
-    if (!output_file)
-      {
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR:")));
-        return -1;
-      }
+  if (!output_file)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Cannot open output file for writing IOR\n")));
+      return -1;
+    }
 
-    ACE_OS::fprintf (output_file.get (), "%s", ior);
-  }
+  if (std::fprintf (output_file.get (), "%s", ior) < 0)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot write IOR to output file\n")));
+      return -1;
+    }
   return 0;
 }
 
@@ -75,20 +79,20 @@ LB_server::parse_args (int argc, ACE_TCHAR *argv[])
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        this->ior_output_file_ = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           ACE_TEXT ("-o <iorfile>")
-                           ACE_TEXT ("\n"),
-                           argv[0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'o':
+          this->options_.ior_output_file = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage: %s -o <iorfile>\n"),
+                             argv[0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -117,7 +121,7 @@ LB_server::start_orb_and_poa ()
       poa_manager->activate ();
 
       ACE_Time_Value timeout (10);
-      if (name_svc_.init (this->orb_.in (), std::addressof (timeout)) != 0)
+      if (this->name_svc_.init (this->orb_.in (), std::addressof (timeout)) != 0)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              ACE_TEXT ("LB_server: Could not connect to naming ")
@@ -133,8 +137,7 @@ LB_server::start_orb_and_poa ()
       if (CORBA::is_nil (this->naming_manager_.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT (" (%P|%t) Unable to get Naming ")
-                             ACE_TEXT ("Manager Reference\n")),
+                             ACE_TEXT ("(%P|%t) Unable to get Naming Manager Reference\n")),
                             -1);
         }
     }
@@ -177,7 +180,10 @@ LB_server::create_object_group ()
 
       CORBA::String_var const ior = this->orb_->object_to_string (this->object_group_.in ());
 
-      this->write_ior_to_file (ior.in ());
+      if (this->write_ior_to_file (ior.in ()) != 0)
+      {
+        return -1;
+      }
     }
   catch (CORBA::Exception const & ex)
     {

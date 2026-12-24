@@ -43,9 +43,8 @@ namespace TAO
       AccessDecision (AccessDecision &&) = delete;
       AccessDecision &operator= (AccessDecision const &) = delete;
       AccessDecision &operator= (AccessDecision &&) = delete;
-      /*! Constructor */
-      AccessDecision ();
-      ~AccessDecision () override;
+      AccessDecision () = default;
+      ~AccessDecision () override = default;
 
       ::CORBA::Boolean access_allowed (
         ::SecurityLevel2::CredentialsList const & cred_list,
@@ -92,16 +91,6 @@ namespace TAO
       /*!
        * Map containing references and their designated insecure access.
        */
-      // What sorts of maps are available in ACE?  We'll be mapping
-      // an object reference to a boolean, basically.  Looks like for
-      // now we'll map a stringified IOR to the boolean, and provide some
-      // (for now) simple keys and functions for comparing them.
-      //
-      // Locking on this needs to be exclusive to add_object,
-      // remove_object, and access_allowed.  I think that the lock on the
-      // map itself will be sufficient, but we'll model this after the
-      // Active Object map in the POA...so whatever way that goes, so, too,
-      // will this.
       struct ReferenceKeyType
       {
         PortableServer::ObjectId_var oid_;
@@ -149,7 +138,7 @@ namespace TAO
       SecurityManager (SecurityManager &&) = delete;
       SecurityManager &operator= (SecurityManager const &) = delete;
       SecurityManager &operator= (SecurityManager &&) = delete;
-      SecurityManager (/* not sure what's needed yet */);
+      SecurityManager ();
 
       /**
        * @name SecurityLevel2::SecurityManager Methods
@@ -174,7 +163,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~SecurityManager () override;
+      ~SecurityManager () override = default;
 
     private:
       /// The ORB-specific SecurityLevel2::PrincipalAuthenticator

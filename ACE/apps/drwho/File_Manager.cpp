@@ -1,13 +1,14 @@
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_stdlib.h"
-#include "ace/OS_NS_unistd.h"
 #include "ace/OS_Errno.h"
-#include <cstdio>
-#include <memory>
 #include "ace/OS_NS_pwd.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
+#include "ace/OS_NS_unistd.h"
 #include "File_Manager.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+#include <string>
 
 File_Manager::File_Manager () = default;
 
@@ -51,14 +52,17 @@ File_Manager::get_login_and_real_name (char const *&login_name, char const *&rea
   real_name = buf_ptr;
 
   while (*buf_ptr++ != '\n')
-    continue;
+    {
+    }
 
   // Clear the trailing blanks and junk.
 
   for (char *tmp_ptr = buf_ptr - 1;
        ACE_OS::ace_isspace (*tmp_ptr);
        --tmp_ptr)
-    *tmp_ptr = '\0';
+    {
+      *tmp_ptr = '\0';
+    }
 
   // Skip over consecutive blank lines.
 
@@ -76,19 +80,20 @@ int
 File_Manager::open_passwd_file ()
 {
   char filename[] = "passwd-XXXXXX";
-  ACE_HANDLE const handle = ACE_OS::mkstemp (filename);
-  if (handle == ACE_INVALID_HANDLE)
+  ACE_HANDLE const f = ACE_OS::mkstemp (filename);
+  if (f == ACE_INVALID_HANDLE)
     {
       return -1;
     }
 
   {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> passwd_file (ACE_OS::fdopen (handle, "w"), &ACE_OS::fclose);
+    using File_Ptr = std::unique_ptr<std::FILE, int (*) (std::FILE *)>;
+    File_Ptr fp (ACE_OS::fdopen (f, "w"), std::fclose);
 
-    if (!passwd_file)
+    if (!fp)
       {
         ACE_Errno_Guard const guard (errno);
-        ACE_OS::close (handle);
+        ACE_OS::close (f);
         ACE_OS::unlink (filename);
         return -1;
       }
@@ -97,22 +102,27 @@ File_Manager::open_passwd_file ()
 
     for (ACE_OS::setpwent ();
          (pwent = ACE_OS::getpwent ()) != nullptr; )
-      if (*pwent->pw_gecos != '\0')
+      {
+        if (*pwent->pw_gecos != '\0')
         {
-          char *cp = ACE_OS::strchr (pwent->pw_gecos, ',');
+          char *cp = std::strchr (pwent->pw_gecos, ',');
 
           if (cp != nullptr)
           {
             *cp = '\0';
           }
 
-          ACE_OS::fprintf (passwd_file.get (), "%-8.8s %s\n", pwent->pw_name, pwent->pw_gecos);
+          std::fprintf (fp.get (),
+                        "%-8.8s %s\n",
+                        pwent->pw_name,
+                        pwent->pw_gecos);
           ++this->number_of_friends;
         }
+      }
 
     ACE_OS::endpwent ();
-    bool const write_error = std::ferror (passwd_file.get ()) != 0;
-    int const close_result = ACE_OS::fclose (passwd_file.release ());
+    bool const write_error = std::ferror (fp.get ()) != 0;
+    int const close_result = std::fclose (fp.release ());
     if (write_error || close_result != 0)
       {
         ACE_Errno_Guard const guard (errno);
@@ -144,25 +154,21 @@ File_Manager::open_passwd_file ()
 int
 File_Manager::open_friends_file (char const *filename)
 {
-  char directory[MAXPATHLEN];
-  char const *pathname = directory;
+  std::string directory;
+  char const *pathname = filename;
 
   // See if we've got a filename or a pathname (i.e., directory/filename).
 
-  if (ACE_OS::strrchr (filename, '/') != 0)
-    // We've got a complete pathname.
-    pathname = filename;
-  else
+  if (std::strrchr (filename, '/') == nullptr)
     {
-      directory[0] = '\0';
-
-      char const * const home = ACE_OS::getenv ("HOME");
+      char const * const home = std::getenv ("HOME");
       if (home != nullptr)
         {
-          ACE_OS::strcat (directory, home);
-          ACE_OS::strcat (directory, "/");
+          directory = home;
+          directory += '/';
         }
-      ACE_OS::strcat (directory, filename);
+      directory += filename;
+      pathname = directory.c_str ();
     }
 
   // Do the mmap'ing.
@@ -182,16 +188,18 @@ File_Manager::open_friends_file (char const *filename)
   for (char *cp = this->buffer_ptr + this->buffer_size;
        cp > this->buffer_ptr
        ;)
-    if (*--cp == '\n')
-      {
-        ++this->number_of_friends;
+    {
+      if (*--cp == '\n')
+        {
+          ++this->number_of_friends;
 
           // Skip consecutive newlines.
-        while (cp[-1] == '\n')
-          {
-            --cp;
-          }
-      }
+          while (cp[-1] == '\n')
+            {
+              --cp;
+            }
+        }
+    }
 
   return this->number_of_friends;
 }

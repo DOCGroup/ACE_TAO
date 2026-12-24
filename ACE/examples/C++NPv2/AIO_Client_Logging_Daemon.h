@@ -20,8 +20,8 @@ class AIO_CLD_Acceptor;
 
 class AIO_Input_Handler : public ACE_Service_Handler {
 public:
-  AIO_Input_Handler (AIO_CLD_Acceptor *acc = nullptr)
-    : acceptor_ (acc), mblk_ (0) {}
+  explicit AIO_Input_Handler (AIO_CLD_Acceptor *acc = nullptr)
+    : acceptor_ (acc) {}
   ~AIO_Input_Handler () override;
   AIO_Input_Handler (AIO_Input_Handler const &) = delete;
   AIO_Input_Handler (AIO_Input_Handler &&) = delete;
@@ -37,20 +37,20 @@ protected:
   enum { LOG_HEADER_SIZE = 8 };
   /// Acceptor that created this handler.
   AIO_CLD_Acceptor *acceptor_;
-  ACE_Message_Block *mblk_;       // Block to receive log record
+  /// Block to receive a log record.
+  ACE_Message_Block_Unique_Ptr mblk_ {};
   /// Asynchronous read factory.
   ACE_Asynch_Read_Stream reader_;
 
-  // Handle input from logging clients.
-  void handle_read_stream
-    (ACE_Asynch_Read_Stream::Result const &result) override;
+  /// Handle input from logging clients.
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 };
 
 class AIO_Output_Handler
   : public ACE_Task<ACE_NULL_SYNCH>,
     public ACE_Service_Handler {
 public:
-  AIO_Output_Handler () : can_write_ (0) {}
+  AIO_Output_Handler () : can_write_ (false) {}
   ~AIO_Output_Handler () override;
   AIO_Output_Handler (AIO_Output_Handler const &) = delete;
   AIO_Output_Handler (AIO_Output_Handler &&) = delete;
@@ -76,18 +76,17 @@ protected:
   ACE_Asynch_Read_Stream  reader_;
   /// Sends to the server.
   ACE_Asynch_Write_Stream writer_;
-  int can_write_;    // Safe to begin send a log record?
+  /// Safe to begin sending a log record?
+  bool can_write_;
 
   /// Initiate the send of a log record
   void start_write (ACE_Message_Block *mblk = nullptr);
 
-  // Handle disconnects from the logging server.
-  void handle_read_stream
-    (ACE_Asynch_Read_Stream::Result const &result) override;
+  /// Handle disconnects from the logging server.
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
-  // Handle completed write to logging server.
-  void handle_write_stream
-    (ACE_Asynch_Write_Stream::Result const &result) override;
+  /// Handle completed write to logging server.
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 };
 
 using OUTPUT_HANDLER = ACE_Unmanaged_Singleton<AIO_Output_Handler, ACE_Null_Mutex>;
@@ -122,9 +121,8 @@ public:
   int reconnect () { return connect (remote_addr_); }
 
 protected:
-  // Hook method called on timer expiration - retry connect
-  void handle_time_out
-    (ACE_Time_Value const&, void const *) override;
+  /// Hook method called on timer expiration - retry connect
+  void handle_time_out (ACE_Time_Value const &, void const *) override;
 
   /// Template method to create a new handler
   AIO_Output_Handler *make_handler () override

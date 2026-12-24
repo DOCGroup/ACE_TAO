@@ -19,11 +19,13 @@
  */
 
 #include "ace/Stack_Trace.h"
-#include <iterator>
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_stdlib.h"
 #include <algorithm>
+
+#include <cstring>
+#include <iterator>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -31,11 +33,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   This is ugly, simply because it's very platform-specific.
 */
 
-const char ACE_Stack_Trace::UNSUPPORTED[] = "<stack traces unsupported platform>";
-const char ACE_Stack_Trace::UNABLE_TO_GET_TRACE[] = "<unable to get trace>";
-
 ACE_Stack_Trace::ACE_Stack_Trace (ssize_t starting_frame_offset, size_t num_frames)
-  : buflen_(0)
 {
   // cannot initialize arrays, so we must assign.
   this->buf_[0] = '\0';
@@ -45,7 +43,7 @@ ACE_Stack_Trace::ACE_Stack_Trace (ssize_t starting_frame_offset, size_t num_fram
 char const *
 ACE_Stack_Trace::c_str () const
 {
-  return &this->buf_[0];
+  return this->buf_;
 }
 
 #if defined(__GLIBC__) || defined(ACE_HAS_EXECINFO_H) || defined(VXWORKS) || \
@@ -63,7 +61,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
 {
   ACE_UNUSED_ARG (starting_frame_offset);
   ACE_UNUSED_ARG (num_frames);
-  ACE_OS::strcpy (&this->buf_[0], UNABLE_TO_GET_TRACE);
+  std::strcpy (this->buf_, UNABLE_TO_GET_TRACE);
 }
 
 #elif (defined(__GLIBC__) || defined(ACE_HAS_EXECINFO_H))
@@ -73,11 +71,11 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
 void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frames)
 {
-  size_t const MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 3;
+  constexpr size_t MAX_FRAMES = 128;
+  constexpr ssize_t INITIAL_FRAME = 3;
 
   void* stack[MAX_FRAMES];
-  size_t stack_size = 0;
+  size_t stack_size {};
   char** stack_syms;
 
   if (num_frames == 0)
@@ -87,17 +85,17 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
 
   size_t const starting_frame = determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
-  stack_size = ::backtrace (&stack[0], std::size (stack));
+  stack_size = ::backtrace (stack, std::size (stack));
   if (stack_size != 0)
     {
       stack_syms = ::backtrace_symbols (stack, stack_size);
 
       for (size_t i = starting_frame;
            i < stack_size && num_frames > 0;
-           i++, num_frames--)
+           ++i, --num_frames)
         {
           // this could be more efficient by remembering where we left off in buf_
-          char *symp = &stack_syms[i][0];
+          char *symp = stack_syms[i];
           while (this->buflen_ < SYMBUFSIZ - 2 && *symp != '\0')
             {
               this->buf_[this->buflen_++] = *symp++;
@@ -106,11 +104,11 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
         }
       this->buf_[this->buflen_] = '\0'; // zero terminate the string
 
-      ::free (stack_syms);
+      ACE_OS::free (stack_syms);
     }
   else
     {
-      ACE_OS::strcpy (&this->buf_[0], UNABLE_TO_GET_TRACE);
+      std::strcpy (this->buf_, UNABLE_TO_GET_TRACE);
     }
 }
 #elif defined(VXWORKS) && !defined(__RTP__)
@@ -170,25 +168,25 @@ ACE_Stack_Trace_Add_Frame_To_Buf (INSTR *caller,
       nargs = 0;
     }
 
-  len += ACE_OS::sprintf (&buf[len], "%p: %p (", caller, func);
-  for (int i = 0; i < nargs; ++i)
+  len += ACE_OS::sprintf (buf + len, "%p: %p (", caller, func);
+  for (int i {}; i < nargs; ++i)
     {
       if (i != 0)
         {
-          len += ACE_OS::sprintf (&buf[len], ", ");
+          len += ACE_OS::sprintf (buf + len, ", ");
         }
-      len += ACE_OS::sprintf(&buf[len], "0x" ACE_VX_ARG_FORMAT, args[i]);
+      len += ACE_OS::sprintf (buf + len, "0x" ACE_VX_ARG_FORMAT, args[i]);
     }
 
-  len += ACE_OS::sprintf(&buf[len], ")\n");
+  len += ACE_OS::sprintf (buf + len, ")\n");
 }
 
 void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  size_t const MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 3;
+  constexpr size_t MAX_FRAMES = 128;
+  constexpr ssize_t INITIAL_FRAME = 3;
 
   if (num_frames == 0)
     {
@@ -198,8 +196,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   size_t starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
-  ACE_Stack_Trace_stackstate state (&this->buf_[0], this->buflen_,
-                                    num_frames, starting_frame);
+  ACE_Stack_Trace_stackstate state (this->buf_, this->buflen_, num_frames, starting_frame);
 
   REG_SET regs;
 
@@ -225,8 +222,8 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  size_t const MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 2;
+  constexpr size_t MAX_FRAMES = 128;
+  constexpr ssize_t INITIAL_FRAME = 2;
 
   if (num_frames == 0)
     {
@@ -257,7 +254,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   char *fp = _WRS_FRAMEP_FROM_JMP_BUF (regs);
   INSTR *pc = _WRS_RET_PC_FROM_JMP_BUF (regs);
 
-  for (size_t depth = 0; depth < num_frames + starting_frame; ++depth)
+  for (size_t depth {}; depth < num_frames + starting_frame; ++depth)
     {
       char *prevFp;
       INSTR *prevPc;
@@ -307,7 +304,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
             {
               return; //no point in logging when we're out of buffer
             }
-          for (int arg = 0; numArgs != -1 && pArgs && arg < numArgs; ++arg)
+          for (int arg {}; numArgs != -1 && pArgs && arg < numArgs; ++arg)
             {
               if (arg == 0)
                 {
@@ -349,7 +346,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
 void
 ACE_Stack_Trace::generate_trace (ssize_t, size_t)
 {
-  ACE_OS::strcpy (&this->buf_[0], "<stack traces unsupported on Win64 unless "
+      std::strcpy (this->buf_, "<stack traces unsupported on Win64 unless "
     "ACE is built with _WIN32_WINNT set to 0x501 or above>");
 }
 
@@ -363,7 +360,7 @@ ACE_Stack_Trace::generate_trace (ssize_t, size_t)
 //@TODO: Test with WCHAR
 //@TODO: Need a common CriticalSection since dbghelp is not thread-safe
 
-typedef struct _dbghelp_functions
+struct dbghelp_functions
 {
   HMODULE hMod; //our handle to dbghelp.dll
 
@@ -400,7 +397,7 @@ typedef struct _dbghelp_functions
 
   using SymCleanup_t = BOOL (WINAPI *) (HANDLE hProc);
   SymCleanup_t SymCleanup;
-} dbghelp_functions;
+};
 
 #  pragma warning (push)
 #  pragma warning (disable:4706)
@@ -576,7 +573,7 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
   dbg.SymInitialize (GetCurrentProcess (), 0, true);
   //What does the "true" parameter mean when tracing the current process?
 
-  for (size_t current_frame = 0; current_frame < num_frames + starting_frame;
+  for (size_t current_frame {}; current_frame < num_frames + starting_frame;
        ++current_frame)
     {
       BOOL ok = dbg.StackWalk64 (machine,
@@ -614,8 +611,8 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  size_t const MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 3;
+  constexpr size_t MAX_FRAMES = 128;
+  constexpr ssize_t INITIAL_FRAME = 3;
 
   if (num_frames == 0)
     {
@@ -625,14 +622,14 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   size_t starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
-  cs_operate (&add_frame_to_buf, &this->buf_[0], starting_frame, num_frames);
+  cs_operate (&add_frame_to_buf, this->buf_, starting_frame, num_frames);
 }
 
 #else // Unsupported platform
 void
 ACE_Stack_Trace::generate_trace (ssize_t, size_t)
 {
-  ACE_OS::strcpy (&this->buf_[0], UNSUPPORTED);
+  std::strcpy (this->buf_, UNSUPPORTED);
 }
 #endif
 

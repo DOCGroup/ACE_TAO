@@ -14,20 +14,21 @@
 // Parses the command line arguments and returns an error status.
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_filename {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_filename {ACE_TEXT ("test.ior")};
+  int debug_level {};
 };
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("do:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++options.debug_level;
         break;
       case 'o':
         options.ior_output_filename = get_opts.opt_arg ();
@@ -48,8 +49,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
-  Param_Test_i *param_test = 0;
+  std::unique_ptr<Param_Test_i> param_test;
 
   try
     {
@@ -86,20 +86,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var const good_poa = oa_ptr->create_POA ("child_poa", poa_manager.in (), policies);
 
       // Parse remaining command line and verify parameters.
-      parse_args (argc, argv, options);
+      Server_Options options;
+      if (parse_args (argc, argv, options) != 0)
+      {
+        return 1;
+      }
+      TAO_debug_level += options.debug_level;
 
       // initialize a param_test target object and register it with the object
       // adapter
 
       // Create the implementation object
-      ACE_NEW_RETURN (param_test,
-                      Param_Test_i ("unknown",
-                                    orb_ptr.in ()), 1);
+      param_test = std::make_unique<Param_Test_i> ("unknown", orb_ptr.in ());
 
       // Register with GoodPOA with a specific name
       PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("param_test");
-      good_poa->activate_object_with_id (id.in (),
-                                         param_test);
+      good_poa->activate_object_with_id (id.in (), param_test.get ());
 
       // Stringify the objref we'll be implementing, and print it to
       // stdout.  Someone will take that string and give it to a
@@ -112,22 +114,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P|%t) The IOR is <%s>\n",
+                      "(%P|%t) The IOR is <%C>\n",
                       str.in ()));
         }
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_output_file (
-          ACE_OS::fopen (options.ior_output_filename, "w"), &ACE_OS::fclose);
-
+        std::unique_ptr<FILE, int (*) (FILE *)> const ior_output_file (
+          ACE_OS::fopen (options.ior_output_filename.c_str (), ACE_TEXT ("w")),
+          ACE_OS::fclose);
         if (!ior_output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR, "Unable to open %s for writing: %p\n", options.ior_output_filename), -1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Unable to open %s for writing: %p\n"),
+                               options.ior_output_filename.c_str (), ACE_TEXT ("fopen")),
+                              -1);
           }
 
         ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
       }
-
 
       // Make the POAs controlled by this manager active
       poa_manager->activate ();
@@ -148,8 +152,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       userex._tao_print_exception ("User Exception");
       return -1;
     }
-  // Free resources
-  delete param_test;
-
   return 0;
 }

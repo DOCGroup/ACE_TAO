@@ -12,16 +12,8 @@ CORBA::ULong const MAX_SEQ_LENGTH = 2;
 //               Test_Recursive_Union
 
 Test_Recursive_Union::Test_Recursive_Union ()
-  : opname_ (CORBA::string_dup ("test_recursive_union"))
+  : opname_ ("test_recursive_union")
 {
-}
-
-Test_Recursive_Union::~Test_Recursive_Union ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -200,7 +192,7 @@ Test_Recursive_Union::deep_init (Param_Test::Recursive_Union &ru,
       ru.rec_member (tmp);
 
       // We recurse for each element of the member sequence.
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           this->deep_init (ru.rec_member ()[i],
                            gen,
@@ -237,7 +229,7 @@ Test_Recursive_Union::deep_init_nested (Param_Test::nested_rec_union &nu,
       nu.nested_rec_member (tmp);
 
       // We recurse for each element of the member sequence.
-      for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
         {
           this->deep_init_nested (nu.nested_rec_member ()[i],
                                   gen,
@@ -275,7 +267,7 @@ Test_Recursive_Union::deep_check (const Param_Test::Recursive_Union &in_union,
               return false;
             }
 
-          for (CORBA::ULong i = 0; i < in_union.rec_member ().length (); ++i)
+          for (CORBA::ULong i {}; i < in_union.rec_member ().length (); ++i)
             {
               if (!this->deep_check (in_union.rec_member ()[i],
                                      test_union.rec_member ()[i]))
@@ -345,7 +337,7 @@ Test_Recursive_Union::deep_check_nested (const Param_Test::nested_rec_union &in,
               return false;
             }
 
-          for (CORBA::ULong i = 0; i < in.nested_rec_member ().length (); ++i)
+          for (CORBA::ULong i {}; i < in.nested_rec_member ().length (); ++i)
             {
               if (!this->deep_check_nested (in.nested_rec_member ()[i],
                                             test.nested_rec_member ()[i]))

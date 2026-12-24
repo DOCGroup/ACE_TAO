@@ -28,17 +28,16 @@
 class Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
+  Supplier () = default;
 
   // = The RtecEventComm::PushSupplier methods
 
   void disconnect_push_supplier () override;
-
-private:
+  /// @}
 };
 
 #endif /* SUPPLIER_H */

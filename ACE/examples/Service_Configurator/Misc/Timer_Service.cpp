@@ -1,13 +1,7 @@
-#include "ace/OS_NS_string.h"
 #include "Timer_Service.h"
 #include "ace/Log_Msg.h"
 
-
-Timer_Service_1::Timer_Service_1 ()
-{
-  ACE_OS::strcpy (this->name_,
-                  ACE_TEXT ("Timer_Service_1"));
-}
+Timer_Service_1::Timer_Service_1 () = default;
 
 int
 Timer_Service_1::init (int argc, ACE_TCHAR *argv[])
@@ -76,8 +70,7 @@ Timer_Service_1::init (int argc, ACE_TCHAR *argv[])
   {
     return -1;
   }
-  else
-    return 0;
+  return 0;
 }
 
 int
@@ -85,22 +78,23 @@ Timer_Service_1::handle_timeout (ACE_Time_Value const &tv,
                                  void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%x) in %s::handle_timeout sec = %d, usec = %d")
+              ACE_TEXT ("(%@) in %s::handle_timeout sec = %:, usec = %q")
               ACE_TEXT (" cur_timeouts = %d, max_timeouts = %d\n"),
-              this,
-              this->name_,
+              static_cast<void *> (this),
+              this->name_.c_str (),
               tv.sec (),
-              tv.usec (),
+              static_cast<ACE_INT64> (tv.usec ()),
               this->cur_timeouts_,
               this->max_timeouts_));
 
   ++this->cur_timeouts_;
 
   if (this->cur_timeouts_ == this->max_timeouts_)
+  {
     // Shutdown the test.
     return -1;
-  else
-    return 0;
+  }
+  return 0;
 }
 
 int
@@ -118,14 +112,12 @@ Timer_Service_1::handle_close (ACE_HANDLE,
 
 Timer_Service_2::Timer_Service_2 ()
 {
-  ACE_OS::strcpy (this->name_,
-                  ACE_TEXT ("Timer_Service_2"));
+  this->name_ = ACE_TEXT ("Timer_Service_2");
 }
 
 Timer_Service_3::Timer_Service_3 ()
 {
-  ACE_OS::strcpy (this->name_,
-                  ACE_TEXT ("Timer_Service_3"));
+  this->name_ = ACE_TEXT ("Timer_Service_3");
 }
 
 // Define the object that describes the service.

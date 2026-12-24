@@ -83,11 +83,10 @@ namespace ACE
               Status();
 
               /// Constructor; sets corresponding reason
-              Status(Code status);
+              explicit Status(Code status);
               Status(Code status, ACE_CString const& reason);
               Status(Status const& status);
 
-              /// Copy assignment
               Status& operator =(Status const& status);
 
               /// Set the status code.

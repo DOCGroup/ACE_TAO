@@ -6,6 +6,7 @@
 #ifndef _ACEXML_SAXEXCEPTIONS_H_
 #define _ACEXML_SAXEXCEPTIONS_H_
 
+#include <memory>
 #include /**/ "ace/pre.h"
 #include "ACEXML/common/ACEXML_Export.h"
 
@@ -28,7 +29,7 @@ public:
   ACEXML_SAXException ();
 
   /// Constructor initializing the exception message.
-  ACEXML_SAXException (ACEXML_Char const *msg);
+  explicit ACEXML_SAXException (ACEXML_Char const *msg);
   ACEXML_SAXException& operator= (ACEXML_SAXException const& src);
   ACEXML_SAXException (ACEXML_SAXException const &ex);
   ~ACEXML_SAXException () override;
@@ -55,7 +56,7 @@ protected:
   static ACEXML_Char const * exception_name_;
 
   /// A message providing more information about the exception being thrown.
-  ACEXML_Char *message_;
+  std::unique_ptr<ACEXML_Char[]> message_;
 };
 
 /**
@@ -72,7 +73,7 @@ public:
   ACEXML_SAXNotSupportedException& operator= (ACEXML_SAXNotSupportedException const &ex);
 
   /// Constructor which accepts an informational message
-  ACEXML_SAXNotSupportedException (ACEXML_Char const* msg);
+  explicit ACEXML_SAXNotSupportedException (ACEXML_Char const * msg);
   ~ACEXML_SAXNotSupportedException () override;
 
   /// Throw the exception.
@@ -105,7 +106,7 @@ public:
   ACEXML_SAXNotRecognizedException ();
 
   /// Constructor with an initializing exception message.
-  ACEXML_SAXNotRecognizedException (ACEXML_Char const *msg);
+  explicit ACEXML_SAXNotRecognizedException (ACEXML_Char const *msg);
   ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &ex);
   ACEXML_SAXNotRecognizedException& operator= (ACEXML_SAXNotRecognizedException const &ex);
   ~ACEXML_SAXNotRecognizedException () override;
@@ -140,7 +141,7 @@ public:
   ACEXML_SAXParseException ();
 
   /// Constructor with an initializing exception message.
-  ACEXML_SAXParseException (ACEXML_Char const *msg);
+  explicit ACEXML_SAXParseException (ACEXML_Char const *msg);
   ACEXML_SAXParseException (ACEXML_SAXParseException const &ex);
   ACEXML_SAXParseException& operator= (ACEXML_SAXParseException const &ex);
   ~ACEXML_SAXParseException () override;

@@ -8,6 +8,7 @@
 
 #include "helper.h"
 #include <cstring>
+#include <cstdlib>
 #include "complex_any.h"
 #include "tao/debug.h"
 
@@ -19,16 +20,10 @@ const int LEVEL_3_LENGTH = 3;
 size_t Test_Complex_Any::counter = 0;
 
 Test_Complex_Any::Test_Complex_Any ()
-  : opname_ (CORBA::string_dup ("test_complex_any")),
+  : opname_ ("test_complex_any"),
     out_ (new CORBA::Any),
     ret_ (new CORBA::Any)
 {
-}
-
-Test_Complex_Any::~Test_Complex_Any ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -55,7 +50,8 @@ Test_Complex_Any::dii_req_invoke (CORBA::Request *req)
   CORBA::NamedValue_ptr o2 =
     req->arguments ()->item (1);
   *o2->value () >>= tmp;
-  this->inout_ = CORBA::Any (*tmp);
+  CORBA::Any const value (*tmp);
+  this->inout_ = value;
 
   CORBA::NamedValue_ptr o3 =
     req->arguments ()->item (2);
@@ -85,9 +81,9 @@ Test_Complex_Any::reset_parameters ()
   level2_seq.length (LEVEL_2_LENGTH);
   level3_seq.length (LEVEL_3_LENGTH);
 
-  for (int j = 0; j < LEVEL_2_LENGTH; ++j)
+  for (int j {}; j < LEVEL_2_LENGTH; ++j)
     {
-      for (int i = 0; i < LEVEL_3_LENGTH; ++i)
+      for (int i {}; i < LEVEL_3_LENGTH; ++i)
         {
           Param_Test::level4 level4_struct;
 
@@ -117,7 +113,7 @@ Test_Complex_Any::reset_parameters ()
 
           level8_struct.level9_string = l9_str;
 
-          CORBA::Short const l9_bool = ACE_OS::rand () % 2;
+          CORBA::Short const l9_bool = std::rand () % 2;
 
           if (TAO_debug_level > 0)
             {
@@ -228,7 +224,7 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < level2_in_seq->length (); ++i)
+  for (CORBA::ULong i {}; i < level2_in_seq->length (); ++i)
     {
       CORBA::AnySeq const *level3_in_seq {};
       CORBA::AnySeq const *level3_test_seq {};
@@ -249,7 +245,7 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
           return false;
         }
 
-      for (CORBA::ULong j = 0; j < level3_in_seq->length (); j ++)
+      for (CORBA::ULong j {}; j < level3_in_seq->length (); ++j)
         {
           Param_Test::level4 const *level4_in_struct {};
           Param_Test::level4 const *level4_test_struct {};

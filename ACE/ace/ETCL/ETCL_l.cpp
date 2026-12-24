@@ -627,7 +627,9 @@ YY_DECL
 #endif
 
     if ( ! yy_start )
+    {
       yy_start = 1; /* first start state */
+    }
 
     if ( ! yyin )
     {
@@ -1845,13 +1847,21 @@ extract_string(char* str)
               return nullptr;
             }
           else if (*i == 't')
-            *t = '\t';
+            {
+              *t = '\t';
+            }
           else if (*i == 'n')
-            *t = '\n';
+            {
+              *t = '\n';
+            }
           else if (*i == '\\')
-            *t = '\\';
+            {
+              *t = '\\';
+            }
           else
-            *t = *i;
+            {
+              *t = *i;
+            }
           continue;
         }
 

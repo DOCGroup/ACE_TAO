@@ -183,7 +183,7 @@ Ptest::query ()
                         -1);
     }
 
-  CORBA::ULong const i = 0;
+  CORBA::ULong const i {};
 
   CORBA::StructDef_var const svar = CORBA::StructDef::_narrow (contents[i]);
 

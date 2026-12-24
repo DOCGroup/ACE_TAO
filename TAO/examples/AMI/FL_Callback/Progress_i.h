@@ -8,6 +8,7 @@
 
 #include "testS.h"
 
+#include <vector>
 #include <FL/Fl_Box.H>
 
 class Progress_Window : public Fl_Box
@@ -18,6 +19,7 @@ public:
                    int x, int y,
                    int w, int h,
                    char const *l = nullptr);
+  ~Progress_Window () override = default;
   Progress_Window (Progress_Window const &) = delete;
   Progress_Window &operator= (Progress_Window const &) = delete;
   Progress_Window (Progress_Window &&) = delete;
@@ -37,7 +39,6 @@ private:
   /// The callback method
   static void start_callback (Fl_Widget *widget, void *data);
 
-private:
   /// The total number of peers
   int n_peers_ {};
 
@@ -48,8 +49,8 @@ private:
   int n_iterations_ {};
 
   /// The set of sliders where we keep track of each client
-  Fl_Widget** request_progress_;
-  Fl_Widget** reply_progress_;
+  std::vector<Fl_Widget *> request_progress_;
+  std::vector<Fl_Widget *> reply_progress_;
 };
 
 /**
@@ -63,17 +64,18 @@ private:
 class Progress_i : public POA_Progress
 {
 public:
-  /// ctor
-  Progress_i (Progress_Window* window);
+  explicit Progress_i (Progress_Window *window);
   Progress_i (Progress_i const &) = delete;
   Progress_i &operator= (Progress_i const &) = delete;
   Progress_i (Progress_i &&) = delete;
   Progress_i &operator= (Progress_i &&) = delete;
 
-  // = The Progress methods.
+  /// @name Progress methods
+  /// @{
   void sent_request (CORBA::Long id) override;
   void recv_reply (CORBA::Long id) override;
   CORBA::Long bind (Peer_ptr a_peer) override;
+  /// @}
 
 private:
   /// Display the graphics...

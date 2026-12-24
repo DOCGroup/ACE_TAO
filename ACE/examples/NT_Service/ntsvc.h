@@ -41,14 +41,13 @@ public:
   int svc () override;
 
   /// Where the real work is done:
-  virtual int handle_timeout (ACE_Time_Value const& tv,
-                              void const *arg = nullptr);
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
 
 private:
   using inherited = ACE_NT_Service;
 
 private:
-  int stop_;
+  bool stop_ {};
 };
 
 // Define a singleton class as a way to insure that there's only one

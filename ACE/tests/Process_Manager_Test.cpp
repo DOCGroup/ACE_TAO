@@ -14,9 +14,10 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Dave Madden <dhm@mersenne.com>
  */
 
+#include <string>
 #include "test_config.h"
 #include "ace/SString.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
@@ -164,7 +165,7 @@ ACE_TCHAR const *cmdline_format = ACE_TEXT (".") ACE_DIRECTORY_SEPARATOR_STR ACE
 
 ACE_CString order;
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> running_tasks = 0;
+std::atomic<int> running_tasks {0};
 
 class Process_Task : public ACE_Task<ACE_SYNCH>
 {
@@ -180,8 +181,7 @@ public:
       /// FUZZ: enable check_for_lack_ACE_OS
   int open (void*) override
   {
-    char tmp[10];
-    order += ACE_OS::itoa (sleep_time_, tmp, 10);
+    order += std::to_string (sleep_time_).c_str ();
     ++running_tasks;
     activate ();
     return 0;
@@ -189,7 +189,7 @@ public:
 
   int svc () override
   {
-    int result = 0;
+    int result {};
     ACE_exitcode exitcode;
     pid_t const my_child = spawn_child (argv0_, mgr_, sleep_time_, 0);
     result = mgr_.wait (my_child,
@@ -213,8 +213,7 @@ public:
                     my_child,
                     exitcode));
       }
-    char tmp[10];
-    order += ACE_OS::itoa (sleep_time_, tmp, 10);
+    order += std::to_string (sleep_time_).c_str ();
     return 0;
   }
 
@@ -238,7 +237,7 @@ command_line_test ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing for last character of command line\n")));
-  int result = 0;
+  int result {};
   ACE_TCHAR const *command = ACE_TEXT ("test Hello");
   size_t const command_len = ACE_OS::strlen (command);
   ACE_Process_Options options (true, command_len + 1);
@@ -347,7 +346,9 @@ run_main (int argc, ACE_TCHAR *argv[])
           ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'realtime'"));
         }
 #else
-      prio[0] = ACE_TEXT ('\0');
+      {
+        prio[0] = ACE_TEXT ('\0');
+      }
 #endif
       if (debug_test)
         {
@@ -368,11 +369,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_START_TEST (ACE_TEXT ("Process_Manager_Test"));
 
-  int test_status = 0;
+  int test_status {};
 
 #ifdef ACE_HAS_PROCESS_SPAWN
 
-  int result = 0;
+  int result {};
   if ((result = command_line_test ()) != 0)
   {
     test_status = result;
@@ -624,7 +625,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (nr_procs != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P) %d processes left in manager\n"),
+                  ACE_TEXT ("(%P) %B processes left in manager\n"),
                   nr_procs));
     }
 #endif /* defined (ACE_WIN32) */

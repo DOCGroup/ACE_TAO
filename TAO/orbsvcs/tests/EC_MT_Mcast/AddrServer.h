@@ -20,12 +20,17 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
-  AddrServer (ACE_INET_Addr const &addr);
-
-  // = The RtecUDPAdmin::AddrServer methods
+  explicit AddrServer (ACE_INET_Addr const& addr);
+  AddrServer (AddrServer const&) = delete;
+  AddrServer (AddrServer&&) = delete;
+  AddrServer& operator= (AddrServer const&) = delete;
+  AddrServer& operator= (AddrServer&&) = delete;
+  /// @name RtecUDPAdmin::AddrServer methods
+  /// @{
   void get_addr (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Addr_out addr) override;
 
   void get_address (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Address_out addr) override;
+  /// @}
 
 private:
   /// Address returned for event types.

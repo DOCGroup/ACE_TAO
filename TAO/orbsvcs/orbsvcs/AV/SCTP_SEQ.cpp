@@ -1,6 +1,4 @@
 #include "orbsvcs/AV/SCTP_SEQ.h"
-#include <cstring>
-#include <memory>
 
 #if defined (ACE_HAS_SCTP)
 
@@ -9,6 +7,11 @@
 #include "tao/debug.h"
 #include "ace/Arg_Shifter.h"
 #include "ace/os_include/os_netdb.h"
+
+#include <cstring>
+#include <memory>
+#include <string>
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -56,9 +59,9 @@ TAO_AV_SCTP_SEQ_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *
   //  ACE_Time_Value timeout;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;
@@ -168,13 +171,12 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor
   this->reactor_ = reactor;
   this->entry_ = entry;
 
-  std::unique_ptr<ACE_UINT32[]> local_ip_addr
-    (new ACE_UINT32[entry->num_local_sec_addrs ()]);
+  std::vector<ACE_UINT32> local_ip_addr (entry->num_local_sec_addrs ());
   ACE_INET_Addr ip_addr;
-  char** addrs = entry->get_local_sec_addr ();
-  for (int i {}; i < entry->num_local_sec_addrs (); i++)
+  std::vector<std::string> const &addrs = entry->get_local_sec_addrs ();
+  for (size_t i {}; i < addrs.size (); ++i)
     {
-      ACE_CString addr_str (addrs[i]);
+      ACE_CString addr_str (addrs[i].c_str ());
       addr_str += ":";
       ip_addr.set (addr_str.c_str ());
       local_ip_addr[i] = ip_addr.get_ip_address ();
@@ -183,8 +185,8 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor
   ACE_Multihomed_INET_Addr multi_addr;
   multi_addr.set (local_addr.get_port_number (),
                   local_addr.get_ip_address (),
-                  1,
-                  local_ip_addr.get(),
+                  true,
+                  local_ip_addr.data (),
                   entry->num_local_sec_addrs ());
 
   char buf[BUFSIZ];
@@ -192,9 +194,7 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %s",
-                  buf));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %C", buf));
     }
 
   if (this->open (multi_addr,reactor) < 0)
@@ -285,9 +285,7 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_SCTP_SEQ_Acceptor::open: %s",
-                  buf));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_SCTP_SEQ_Acceptor::open: %C", buf));
     }
 
   //Add code for reading multihomed addresses and pass the multihomed
@@ -356,7 +354,7 @@ TAO_AV_SCTP_SEQ_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_SCTP_SEQ_Acceptor::open_default: %s\n",
+                  "TAO_AV_SCTP_SEQ_Acceptor::open_default: %C\n",
                   buf));
     }
 
@@ -497,25 +495,23 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
                          0);
 
   ACE_Multihomed_INET_Addr local_addr; //This can be a multihomed address
-  ACE_INET_Addr *addr;
+  ACE_INET_Addr const default_addr ("0");
+  ACE_INET_Addr const *addr = std::addressof (default_addr);
   if (entry->get_peer_addr () != nullptr)
     {
-      addr = dynamic_cast<ACE_INET_Addr *> (entry->get_peer_addr ());
-    }
-  else
-    {
-      ACE_NEW_RETURN (addr,
-                      ACE_INET_Addr ("0"),
-                      -1);
+      addr = dynamic_cast<ACE_INET_Addr const *> (entry->get_peer_addr ());
+      if (addr == nullptr)
+        {
+          return -1;
+        }
     }
 
-  std::unique_ptr<ACE_UINT32[]> local_ip_addr
-    (new ACE_UINT32[entry->num_peer_sec_addrs ()]);
+  std::vector<ACE_UINT32> local_ip_addr (entry->num_peer_sec_addrs ());
   ACE_INET_Addr ip_addr;
-  char** addrs = entry->get_peer_sec_addr ();
-  for (int i {}; i < entry->num_peer_sec_addrs (); i++)
+  std::vector<std::string> const &addrs = entry->get_peer_sec_addrs ();
+  for (size_t i {}; i < addrs.size (); ++i)
     {
-      ACE_CString addr_str (addrs[i]);
+      ACE_CString addr_str (addrs[i].c_str ());
       addr_str += ":";
       ip_addr.set (addr_str.c_str ());
       local_ip_addr[i] = ip_addr.get_ip_address ();
@@ -525,8 +521,8 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
     {
       local_addr.set (addr->get_port_number (),
                       addr->get_ip_address (),
-                      1,
-                      local_ip_addr.get(),
+                      true,
+                      local_ip_addr.data (),
                       entry->num_peer_sec_addrs ());
     }
   else
@@ -555,30 +551,31 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
                   "Local Addrs\n"));
       char buf [BUFSIZ];
       size_t size = BUFSIZ;
-      ACE_INET_Addr *peer_addrs = nullptr;
-      ACE_NEW_RETURN (peer_addrs,ACE_INET_Addr [size], -1);
-      handler->peer ().get_local_addrs (peer_addrs, size);
-      for (unsigned int i {}; i < size;i++)
+      ACE_INET_Addr *peer_addrs_raw {};
+      ACE_NEW_RETURN (peer_addrs_raw, ACE_INET_Addr[size], -1);
+      std::unique_ptr<ACE_INET_Addr[]> peer_addrs (peer_addrs_raw);
+      handler->peer ().get_local_addrs (peer_addrs.get (), size);
+      for (unsigned int i {}; i < size; ++i)
         {
           peer_addrs[i].addr_to_string (buf, BUFSIZ);
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "%s %d\n",
-                      buf,
-                      size));
+                          "%C %B\n",
+                          buf,
+                          size));
         }
 
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "Remote Addrs\n"));
 
       size = BUFSIZ;
-      handler->peer ().get_remote_addrs (peer_addrs, size);
-      for (unsigned int i {}; i < size;i++)
+      handler->peer ().get_remote_addrs (peer_addrs.get (), size);
+      for (unsigned int i {}; i < size; ++i)
         {
           peer_addrs[i].addr_to_string (buf, BUFSIZ);
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "%s %d\n",
-                      buf,
-                      size));
+                          "%C %B\n",
+                          buf,
+                          size));
         }
     }
 
@@ -709,19 +706,15 @@ TAO_AV_SCTP_SEQ_Object::destroy ()
 TAO_AV_SCTP_SEQ_Flow_Handler::TAO_AV_SCTP_SEQ_Flow_Handler (TAO_AV_Callback * /*callback*/)
   //  :TAO_AV_Flow_Handler (callback)
 {
-  ACE_NEW (this->transport_,
-           TAO_AV_SCTP_SEQ_Transport (this));
+  this->transport_ = std::make_unique<TAO_AV_SCTP_SEQ_Transport> (this);
 }
 
-TAO_AV_SCTP_SEQ_Flow_Handler::~TAO_AV_SCTP_SEQ_Flow_Handler ()
-{
-  delete this->transport_;
-}
+TAO_AV_SCTP_SEQ_Flow_Handler::~TAO_AV_SCTP_SEQ_Flow_Handler () = default;
 
 TAO_AV_Transport *
 TAO_AV_SCTP_SEQ_Flow_Handler::transport ()
 {
-  return this->transport_;
+  return this->transport_.get ();
 }
 
 int
@@ -733,12 +726,12 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
                   "(%N,%l) TAO_AV_SCTP_SEQ_Flow_Handler::change_qos\n"));
     }
 
-  unsigned int i=0;
+  unsigned int i {};
 
-  int ret = 0;
-  CORBA::Long dscp = 0;
-  CORBA::Long ecn = 0;
-  int dscp_flag=0;
+  int ret {};
+  CORBA::Long dscp {};
+  CORBA::Long ecn {};
+  bool dscp_flag = false;
   for(i=0; i < qos.QoSParams.length(); ++i)
     {
       if( std::strcmp( qos.QoSParams[i].property_name.in(), "Diffserv_Codepoint") == 0)
@@ -747,11 +740,11 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "DSCP %d\n",
                       dscp));
-          dscp_flag=1;
+          dscp_flag = true;
           // DSCP value can only be 6 bits wide
           if(!((dscp >= 0) && (dscp <= 63)))
             {
-              dscp_flag = 0;
+              dscp_flag = false;
               ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) ECN value can only be (0-3) not %d\n", ecn));
               return -1;
             }
@@ -772,11 +765,10 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
   // Set the Diffserv byte only if we specified
   // the Diffserv Codepoint (DSCP) or ECN via QoSParams
   // passed into this method
-  if(dscp_flag || ecn)
+  if (dscp_flag || ecn != 0)
     {
-      int tos;
-      tos = static_cast<int> (dscp << 2);
-      if(ecn)
+      int tos = static_cast<int> (dscp << 2);
+      if (ecn != 0)
         {
           tos |= ecn;
         }
@@ -792,7 +784,7 @@ TAO_AV_SCTP_SEQ_Flow_Handler::change_qos (AVStreams::QoS qos)
     {
       if(ret < 0 )
         {
-          ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) errno: %p\n"));
+          ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) errno: %m\n"));
         }
     }
   return ret;
@@ -829,12 +821,14 @@ TAO_AV_SCTP_SEQ_Flow_Handler::open (void * /*arg*/)
   (void) addr.addr_to_string (server, sizeof (server));
 
   if (TAO_debug_level > 0)
-    if (TAO_debug_level > 0)
-      {
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    "(%P|%t) connection to server <%s> on %H\n",
-                    server, this->peer ().get_handle ()));
-      }
+    {
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                      "(%P|%t) connection to server <%C> on %H\n",
+                      server, this->peer ().get_handle ()));
+        }
+    }
 
   this->peer ().disable (ACE_NONBLOCK);
 
@@ -894,17 +888,14 @@ TAO_AV_SCTP_SEQ_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                     TAO_AV_Transport *transport)
 {
   TAO_AV_Callback *callback {};
-  if( endpoint->get_callback (entry->flowname (), callback) ) {
-    ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), 0);
-  }
+  if (endpoint->get_callback (entry->flowname (), callback))
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), nullptr);
+    }
 
   TAO_AV_SCTP_SEQ_Object *object {};
-  ACE_NEW_RETURN (object,
-                  TAO_AV_SCTP_SEQ_Object (callback,
-                                          transport),
-                  nullptr);
-  callback->open (object,
-                  handler);
+  ACE_NEW_RETURN (object, TAO_AV_SCTP_SEQ_Object (callback, transport), nullptr);
+  callback->open (object, handler);
   endpoint->set_protocol_object (entry->flowname (),
                                  object);
 

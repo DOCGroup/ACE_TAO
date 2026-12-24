@@ -1,35 +1,40 @@
 #include "_pch.h"
 
 #include "bankC.h"
+#include "ace/Get_Opt.h"
 
 #include <iostream>
 #include <stdexcept>
-#include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://server.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://server.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'k':
+          options.ior = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -42,10 +47,10 @@ class Person_i
   , public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  Person_i(char const* n, CORBA::Long bal)
+  Person_i (char const *name, CORBA::Long balance)
   {
-    name(n);
-    balance(bal);
+    this->name (name);
+    this->balance (balance);
   }
   Person_i (Person_i const &) = delete;
   Person_i (Person_i &&) = delete;
@@ -71,19 +76,22 @@ private:
   {
     throw std::runtime_error ("Not supported.");
   }
+
+public:
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try {
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+    Client_Options options;
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, options) != 0)
     {
       return 1;
     }
 
-    CORBA::Object_var const obj = orb->string_to_object(ior);
+    CORBA::Object_var const obj = orb->string_to_object (options.ior);
     Transaction_var const trans = Transaction::_narrow (obj.in ());
     if (CORBA::is_nil (trans.in ()))
     {

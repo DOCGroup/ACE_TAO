@@ -12,7 +12,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT("Compiler_Features_26_Test"));
 
-  int retval = 0;
+  int retval {};
   std::shared_ptr<int> a,b,c,d;
 
   a = std::make_shared<int> (10);

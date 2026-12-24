@@ -2,6 +2,7 @@
 #define ACE_TIMER_HASH_T_CPP
 
 #include "ace/Timer_Hash_T.h"
+#include <limits>
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -19,13 +20,11 @@ class Hash_Token
 {
 public:
   // This constructor is required by ACE_Locked_Free_List::alloc.
-  Hash_Token () :
-    act_ (nullptr),
-    pos_ (0),
-    orig_id_ (0),
-    next_ (0)
-  {
-  }
+  Hash_Token () = default;
+  Hash_Token (Hash_Token const &) = delete;
+  Hash_Token (Hash_Token &&) = delete;
+  Hash_Token &operator= (Hash_Token const &) = delete;
+  Hash_Token &operator= (Hash_Token &&) = delete;
 
   Hash_Token<TYPE> *get_next ()
   {
@@ -56,15 +55,6 @@ public:
   /// Pointer to next token.
   Hash_Token<TYPE> *next_ {};
 };
-
-template <class TYPE, class FUNCTOR, class ACE_LOCK>
-ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::ACE_Timer_Hash_Upcall ()
-  : timer_hash_ (0)
-{
-  // Nothing
-}
-
-// Constructor that specifies a Timer_Hash to call up to
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK>
 ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::ACE_Timer_Hash_Upcall (
@@ -284,14 +274,8 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
   ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist,
   TIME_POLICY const &time_policy)
   : Base_Timer_Queue (upcall_functor, freelist, time_policy),
-    size_ (0),
     table_size_ (table_size),
-    table_functor_ (this),
-    earliest_position_ (0),
-    iterator_ (0)
-#if defined (ACE_WIN64)
-  , pointer_base_ (0)
-#endif /* ACE_WIN64 */
+    table_functor_ (this)
   , token_list_ ()
 {
   ACE_TRACE ("ACE_Timer_Hash_T::ACE_Timer_Hash_T");
@@ -299,7 +283,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
   ACE_NEW (table_,
            BUCKET *[table_size]);
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < table_size;
        ++i)
     {
@@ -319,13 +303,8 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
   ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist,
   TIME_POLICY const &time_policy)
   : Base_Timer_Queue (upcall_functor, freelist, time_policy),
-    size_ (0),
     table_size_ (ACE_DEFAULT_TIMER_HASH_TABLE_SIZE),
-    table_functor_ (this),
-    earliest_position_ (0)
-#if defined (ACE_WIN64)
-  , pointer_base_ (0)
-#endif /* ACE_WIN64 */
+    table_functor_ (this)
   , token_list_ ()
 {
   ACE_TRACE ("ACE_Timer_Hash_T::ACE_Timer_Hash_T");
@@ -333,7 +312,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
   ACE_NEW (table_,
            BUCKET *[ACE_DEFAULT_TIMER_HASH_TABLE_SIZE]);
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->table_size_;
        ++i)
     {
@@ -353,13 +332,13 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::~ACE_Timer_Hash_T ()
 {
   ACE_TRACE ("ACE_Timer_Hash_T::~ACE_Timer_Hash_T");
-  ACE_MT (ACE_GUARD (ACE_LOCK, ace_mon, this->mutex_));
+  ACE_MT (ACE_GUARD_CONST (ACE_LOCK, ace_mon, this->mutex_));
 
   delete iterator_;
 
   this->close ();
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->table_size_;
        ++i)
     {
@@ -373,7 +352,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::close ()
 {
   ACE_TRACE ("ACE_Timer_Hash_T::close");
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   // Remove all remaining items from the queue.
   while (!this->is_empty())
@@ -414,13 +393,13 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Timer_Hash_T::dump");
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntable_size_ = %d"), this->table_size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntable_size_ = %B"), this->table_size_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nearliest_position_ = %d"), this->earliest_position_));
 
-  for (size_t i = 0; i < this->table_size_; ++i)
+  for (size_t i {}; i < this->table_size_; ++i)
     if (!this->table_[i]->is_empty ())
       {
-        ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nBucket %d contains nodes"), i));
+        ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nBucket %B contains nodes"), i));
       }
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
@@ -551,7 +530,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::reset_interval (
   unsigned long const timer_offset =
     static_cast<unsigned long> (timer_id);
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   Hash_Token<TYPE> * const h =
     reinterpret_cast<Hash_Token<TYPE> *> (this->pointer_base_ + timer_offset);
@@ -561,7 +540,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::reset_interval (
 
   // Grab the lock before accessing the table.  We don't need to do so
   // before this point since no members are accessed until now.
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 #endif /* ACE_WIN64 */
 
   return this->table_[h->pos_]->reset_interval (h->orig_id_,
@@ -590,7 +569,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
   unsigned long const timer_offset =
     static_cast<unsigned long> (timer_id);
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   Hash_Token<TYPE> * const h =
     reinterpret_cast<Hash_Token<TYPE> *> (this->pointer_base_ + timer_offset);
@@ -600,7 +579,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
 
   // Grab the lock before accessing the table.  We don't need to do so
   // before this point since no members are accessed until now.
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 #endif /* ACE_WIN64 */
 
   int const result = this->table_[h->pos_]->cancel (h->orig_id_,
@@ -610,7 +589,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
   if (result == 1)
     {
       // Call the close hooks.
-      int cookie = 0;
+      int cookie {};
 
       // cancel_type() called once per <type>.
       this->upcall_functor ().cancel_type (*this,
@@ -656,14 +635,13 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
 
   size_t i; // loop variable.
 
-  Hash_Token<TYPE> **timer_ids = nullptr;
-  size_t pos = 0;
+  Hash_Token<TYPE> **raw_timer_ids {};
+  size_t pos {};
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
-  ACE_NEW_RETURN (timer_ids,
-                  Hash_Token<TYPE> *[this->size_],
-                  -1);
+  ACE_NEW_RETURN (raw_timer_ids, Hash_Token<TYPE> *[this->size_], -1);
+  std::unique_ptr<Hash_Token<TYPE> *[]> const timer_ids (raw_timer_ids);
 
   for (i = 0;
        i < this->table_size_;
@@ -675,12 +653,12 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
       for (iter.first ();
            !iter.isdone ();
            iter.next ())
-        if (iter.item ()->get_type () == type)
-          {
-            timer_ids[pos++] =
-              reinterpret_cast<Hash_Token<TYPE> *> (
-                const_cast<void *> (iter.item ()->get_act ()));
-          }
+        {
+          if (iter.item ()->get_type () == type)
+            {
+              timer_ids[pos++] = reinterpret_cast<Hash_Token<TYPE> *> (const_cast<void *> (iter.item ()->get_act ()));
+            }
+        }
     }
 
   if (pos > this->size_)
@@ -704,18 +682,13 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
       --this->size_;
     }
 
-  delete [] timer_ids;
-
   this->find_new_earliest ();
 
   // Call the close hooks.
-  int cookie = 0;
+  int cookie {};
 
   // cancel_type() called once per <type>.
-  this->upcall_functor ().cancel_type (*this,
-                                       type,
-                                       dont_call,
-                                       cookie);
+  this->upcall_functor ().cancel_type (*this, type, dont_call, cookie);
 
   for (i = 0;
        i < pos;
@@ -756,14 +729,18 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::remove_first ()
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY> void
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::find_new_earliest ()
 {
-  for (size_t i = 0; i < this->table_size_; ++i)
-    if (!this->table_[i]->is_empty ())
-      if (this->table_[this->earliest_position_]->is_empty ()
-          || this->earliest_time () == ACE_Time_Value::zero
-          || this->table_[i]->earliest_time () <= this->earliest_time ())
+  for (size_t i {}; i < this->table_size_; ++i)
+    {
+      if (!this->table_[i]->is_empty ())
         {
-          this->earliest_position_ = i;
+          if (this->table_[this->earliest_position_]->is_empty ()
+              || this->earliest_time () == ACE_Time_Value::zero
+              || this->table_[i]->earliest_time () <= this->earliest_time ())
+            {
+              this->earliest_position_ = i;
+            }
         }
+    }
 }
 
 // Returns the earliest node without removing it
@@ -824,15 +801,15 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (ACE_Time
 {
   ACE_TRACE ("ACE_Timer_Hash_T::expire");
 
-  int number_of_timers_expired = 0;
+  int number_of_timers_expired {};
 
   ACE_Timer_Node_T<TYPE> *expired {};
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   // Go through the table and expire anything that can be expired
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->table_size_;
        ++i)
     {

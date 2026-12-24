@@ -76,7 +76,7 @@ ifr_adding_visitor_operation::visit_operation (AST_Operation *node)
       exceptions.length (length);
 
       AST_Type *ex {};
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
 
       for (UTL_ExceptlistActiveIterator ex_iter (excepts);
            !ex_iter.is_done ();

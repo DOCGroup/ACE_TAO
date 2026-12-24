@@ -12,7 +12,6 @@
 #define ISERVER_REQUEST_INTERCEPTOR_H
 
 #include "ace/config-all.h"
-#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -21,6 +20,9 @@
 #include "tao/TransportCurrent/IIOP_Transport_Current.h"
 
 #include "Server_Request_Interceptor.h"
+
+#include <array>
+#include <cstring>
 
 namespace Test
 {
@@ -83,37 +85,35 @@ namespace Test
 
   private:
     /// transport ID dtata structure
-    typedef struct EP {
+    struct EndPoint
+    {
       CORBA::UShort port_ {};
       CORBA::String_var host_ {};
 
-      EP ()
-        : port_(0)
-        , host_ ()
-      {};
+      EndPoint () = default;
 
-      EP (CORBA::UShort port, char const* host)
+      EndPoint (CORBA::UShort port, char const *host)
         : port_ (port)
         , host_ (host)
-      {};
+      {}
 
-      bool operator== (const struct EP &ep) const
+      bool operator== (EndPoint const &ep) const
       {
         return (this->port_ == ep.port_) &&
           (std::strcmp (this->host_.in (), ep.host_.in ()) == 0);
-      };
-      bool operator!= (const struct EP &ep) const
+      }
+      bool operator!= (EndPoint const &ep) const
       {
-        return !(this->operator== (ep));
-      };
-    } EndPoint;
+        return !(*this == ep);
+      }
+    };
 
   private:
     /// IIOPTraits test status
     bool iiop_test_successful_;
 
     /// Endpoints hash table
-    EndPoint endPoints_[1001];
+    std::array<EndPoint, 1001> endPoints_ {};
   };
 } // namespace Test
 

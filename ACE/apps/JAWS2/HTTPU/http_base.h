@@ -60,12 +60,13 @@ protected:
 
 protected:
   int status_;
+  /// Owns the buffer allocated by ACE_OS::strdup.
   char *line_;
   int deliver_state_;
-  int no_headers_;
+  bool no_headers_;
   HTTP_Headers info_;
   JAWS_Header_Table_Iterator iter_;
-  ACE_Message_Block *mb_;
+  ACE_Message_Block_Unique_Ptr mb_ {};
   ACE_Message_Block payload_;
 };
 

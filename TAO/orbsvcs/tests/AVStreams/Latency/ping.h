@@ -23,7 +23,8 @@ public:
                      TAO_AV_frame_info *frame_info = nullptr,
                      ACE_Addr const &peer_address = ACE_Addr::sap_any) override;
   int handle_destroy () override;
- protected:
+
+protected:
   int count_ {};
 };
 
@@ -47,12 +48,16 @@ private:
 class Pong_Send_Callback : public TAO_AV_Callback
 {
 public:
+  Pong_Send_Callback () = default;
+  Pong_Send_Callback (Pong_Send_Callback const &) = delete;
+  Pong_Send_Callback &operator= (Pong_Send_Callback const &) = delete;
+  Pong_Send_Callback (Pong_Send_Callback &&) = delete;
+  Pong_Send_Callback &operator= (Pong_Send_Callback &&) = delete;
   /// Ad-hoc method to send a response outside the context of a
   /// handle_timeout.
   int send_response (ACE_hrtime_t stamp);
 
   int handle_timeout (void *arg) override;
-  int handle_end_stream ();
   void get_timeout (ACE_Time_Value *&tv,
                     void *&arg) override;
 };

@@ -8,11 +8,11 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *primary_ior {ACE_TEXT ("file://test.ior")};
-  ACE_TCHAR const *secondary_ior {ACE_TEXT ("file://amba.ior")};
+  ACE_TString primary_ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString secondary_ior {ACE_TEXT ("file://amba.ior")};
 };
 
-TimeBase::TimeT timeout_period = 1000000;
+constexpr TimeBase::TimeT timeout_period {1000000};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
-                           "-m <secondary ior> "
+                           "-m <ior> "
                            "\n",
                            argv [0]),
                           -1);
@@ -46,14 +46,14 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 CORBA::ULongLong
-run_test (Simple_Server_ptr server);
+run_test (Simple_Server_ptr const server);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
@@ -62,16 +62,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Primary server
-      CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior);
+      CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior.c_str ());
 
-      //Secondary server
-      CORBA::Object_var const object_secondary = orb->string_to_object (options.secondary_ior);
+      // Secondary server
+      CORBA::Object_var const object_secondary = orb->string_to_object (options.secondary_ior.c_str ());
 
       // Get an object reference for the ORBs IORManipultion object!
-      CORBA::Object_var IORM =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, 0);
+      CORBA::Object_var const iorm_object =
+        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, {});
 
-      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length (2);
@@ -97,7 +97,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::ADD_OVERRIDE);
 
-
       for (CORBA::ULong l {};
            l != policy_list.length ();
            ++l)
@@ -111,8 +110,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.primary_ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.primary_ior.c_str ()),
                             1);
         }
 
@@ -139,7 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 CORBA::ULongLong
-run_test (Simple_Server_ptr server)
+run_test (Simple_Server_ptr const server)
 {
   return server->remote_call ();
 }

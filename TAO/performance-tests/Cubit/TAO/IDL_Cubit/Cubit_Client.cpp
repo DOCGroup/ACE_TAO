@@ -13,6 +13,8 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_string.h"
 
+#include <cstring>
+
 #if defined (ACE_ENABLE_TIMEPROBES)
 
   static const char *Cubit_Client_Timeprobe_Description[] =
@@ -186,19 +188,17 @@ Cubit_Client::read_ior (const ACE_TCHAR *filename)
     }
 
   ACE_Read_Buffer ior_buffer (this->f_handle_);
+  ACE_Read_Buffer_Unique_Ptr data (
+    ior_buffer.read (), {ior_buffer.alloc ()});
 
-  char *data = ior_buffer.read ();
-
-  if (data == 0)
+  if (!data)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to allocate memory to read ior: %p\n"),
+                         "Unable to allocate memory to read ior: %m\n"),
                         -1);
     }
 
-  this->cubit_factory_key_ = ACE_OS::strdup (ACE_TEXT_CHAR_TO_TCHAR(data));
-
-  ior_buffer.alloc ()->free (data);
+  this->cubit_factory_key_ = ACE_OS::strdup (ACE_TEXT_CHAR_TO_TCHAR (data.get ()));
 
   return 0;
 }
@@ -209,120 +209,121 @@ int
 Cubit_Client::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("b:t:z:ovdn:f:k:xsq"));
-  int c = 0;
-  int result = 0;
-  u_int test_mask = 0;
+  int c {};
+  int result {};
+  u_int test_mask {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'b':
-        // bytes in octet sequence
-        result = ACE_OS::atoi (get_opts.opt_arg ());
+    {
+      switch (c)
+        {
+        case 'b':
+          // bytes in octet sequence
+          result = ACE_OS::atoi (get_opts.opt_arg ());
 
-        if (result <= 0)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Invalid number of bytes entered: <%s>\n",
-                               get_opts.opt_arg ()),
-                              -1);
-          }
+          if (result <= 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Invalid number of bytes entered: <%s>\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
         else
           {
             this->bytes_in_octet_sequence_ = (u_int) result;
           }
-        break;
-      case 't':
-        test_mask = this->opt_to_mask (get_opts.opt_arg ());
-        if (test_mask == 0)
-        {
-          return -1;
-        }
-        this->enable_test (test_mask);
-        break;
-      case 'z':
-        test_mask = this->opt_to_mask (get_opts.opt_arg ());
-        if (test_mask == 0)
-        {
-          return -1;
-        }
-        this->disable_test (test_mask);
-        break;
-      case 'v':
-        // For backward compatibility
-        test_mask = this->opt_to_mask (ACE_TEXT("void"));
-        if (test_mask == 0)
-        {
-          return -1;
-        }
-        this->enable_test (test_mask);
-        break;
-      case 'o':
-        // For backward compatibility
-        test_mask = this->opt_to_mask (ACE_TEXT("one_way"));
-        if (test_mask == 0)
-        {
-          return -1;
-        }
-        this->enable_test (test_mask);
-        break;
-      case 'd':  // debug flag
-        ++TAO_debug_level;
-        break;
-      case 'n':                 // loop count
-        result = ACE_OS::atoi (get_opts.opt_arg ());
-
-        if (result <= 0)
+          break;
+        case 't':
+          test_mask = this->opt_to_mask (get_opts.opt_arg ());
+          if (test_mask == 0)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Invalid number of iterations entered: <%s>\n",
-                               get_opts.opt_arg ()),
-                              -1);
+            return -1;
           }
+          this->enable_test (test_mask);
+          break;
+        case 'z':
+          test_mask = this->opt_to_mask (get_opts.opt_arg ());
+          if (test_mask == 0)
+          {
+            return -1;
+          }
+          this->disable_test (test_mask);
+          break;
+        case 'v':
+          // For backward compatibility
+          test_mask = this->opt_to_mask (ACE_TEXT("void"));
+          if (test_mask == 0)
+          {
+            return -1;
+          }
+          this->enable_test (test_mask);
+          break;
+        case 'o':
+          // For backward compatibility
+          test_mask = this->opt_to_mask (ACE_TEXT("one_way"));
+          if (test_mask == 0)
+          {
+            return -1;
+          }
+          this->enable_test (test_mask);
+          break;
+        case 'd':  // debug flag
+          ++TAO_debug_level;
+          break;
+        case 'n':                 // loop count
+          result = ACE_OS::atoi (get_opts.opt_arg ());
+
+          if (result <= 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Invalid number of iterations entered: <%s>\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
         else
           {
             this->loop_count_ = (u_int) result;
           }
-        break;
-      case 'f': // read the IOR from the file.
-        result = this->read_ior (get_opts.opt_arg ());
-        if (result < 0)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from <%s> : %p\n",
-                               get_opts.opt_arg (),
-                               ""),
-                              -1);
-          }
-        break;
-      case 'k': // read the cubit IOR from the command-line.
-        this->cubit_factory_key_ =
-          ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'x':
-        ACE_DEBUG ((LM_DEBUG, "We will shutdown the server\n"));
-        this->shutdown_ = 1;
-        break;
-      case 'q':
-        this->quiet_ = 1;
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-b bytes-in-sequence]"
-                           " [-d]"
-                           " [-n loopcount]"
-                           " [-f cubit_factory-obj-ref-key-file]"
-                           " [-k cubit-obj-ref-key]"
-                           " [-x]"
-                           " [-s]"
-                           " [-t test-to-enable]"
-                           " [-z test-to-disable]"
-                           "\n",
-                           this->argv_ [0]),
-                          -1);
-      }
+          break;
+        case 'f': // read the IOR from the file.
+          result = this->read_ior (get_opts.opt_arg ());
+          if (result < 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read ior from <%s> : %p\n",
+                                 get_opts.opt_arg (),
+                                 ""),
+                                -1);
+            }
+          break;
+        case 'k': // read the cubit IOR from the command-line.
+          this->cubit_factory_key_ = ACE_OS::strdup (get_opts.opt_arg ());
+          break;
+        case 'x':
+          ACE_DEBUG ((LM_DEBUG, "We will shutdown the server\n"));
+          this->shutdown_ = 1;
+          break;
+        case 'q':
+          this->quiet_ = 1;
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s"
+                             " [-b bytes-in-sequence]"
+                             " [-d]"
+                             " [-n loopcount]"
+                             " [-f cubit_factory-obj-ref-key-file]"
+                             " [-k cubit-obj-ref-key]"
+                             " [-x]"
+                             " [-s]"
+                             " [-t test-to-enable]"
+                             " [-z test-to-disable]"
+                             "\n",
+                             this->argv_ [0]),
+                            -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -517,7 +518,6 @@ Cubit_Client::cube_short (int i)
         ret_short = cubit_->cube_short (arg_short);
       }
 
-
       ++this->call_count_;
 
       if (TAO_debug_level > 2)
@@ -596,7 +596,6 @@ Cubit_Client::cube_octet (int i)
         ret_octet = this->cubit_->cube_octet (arg_octet);
       }
 
-
       ++this->call_count_;
 
       if (TAO_debug_level > 2)
@@ -641,7 +640,6 @@ Cubit_Client::cube_long (int i)
 
         ret_long = this->cubit_->cube_long (arg_long);
       }
-
 
       ++this->call_count_;
 
@@ -825,9 +823,9 @@ Cubit_Client::cube_octet_sequence (int,
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
       for (int i = 1 ; i < l; ++i)
-      {
-        input[i]=10;
-      }
+  {
+          input[i]=10;
+  }
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
       Cubit::octet_seq_var output;
@@ -1004,9 +1002,9 @@ Cubit_Client::cube_rti_data (int,
 #endif /* ACE_HAS_PURIFY == 1 */
               Cubit::HandleValuePair &hvp = oumh.messagePayload[k];
               hvp.handle = k * k;
-              char const *d1 = "somedata";
-              hvp.data.length (ACE_OS::strlen (d1)+1);
-              ACE_OS::strcpy ((char *) hvp.data.get_buffer (), d1);
+              char const data[] = "somedata";
+              hvp.data.length (sizeof data);
+              std::memcpy (hvp.data.get_buffer (), data, sizeof data);
             }
         }
 

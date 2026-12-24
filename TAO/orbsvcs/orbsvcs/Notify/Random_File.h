@@ -45,7 +45,7 @@ public:
   Random_File &operator= (Random_File &&) = delete;
 
   /// Open a file with default permissions.
-  bool open(ACE_TCHAR const* filename, size_t block_size = 512);
+  bool open (ACE_TCHAR const *filename, size_t const block_size = 512);
 
   /// Accessor for the block size.
   /// @note Signed size_t is used to be compatible with
@@ -64,20 +64,20 @@ public:
   /// The flush after provides the caller with a guarantee that
   /// the data will appear in the file even if the system fails
   /// immediately after this method returns.
-  bool write(size_t const block_number, void* buffer, bool atomic = false);
+  bool write (size_t const block_number, void * const buffer, bool const atomic = false);
 
   /// Read a block from our file.
-  bool read(size_t const block_number, void* buffer);
+  bool read (size_t const block_number, void * const buffer);
 
 private:
   /// Seek to a given block number, used by reads and writes.
   bool seek (size_t const block_number);
 
   /// Synchronize the file to disk, used to implement atomic.
-  bool sync();
+  bool sync () const;
 
 private:
-  size_t block_size_;
+  size_t block_size_ = 512;
   mutable TAO_SYNCH_MUTEX lock_;
 };
 } /* namespace TAO_Notify */

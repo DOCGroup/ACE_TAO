@@ -13,8 +13,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::SSLIOP::Current_Impl::~Current_Impl () = default;
-
 SecurityLevel3::ClientCredentials_ptr
 TAO::SSLIOP::Current_Impl::client_credentials ()
 {
@@ -111,9 +109,9 @@ TAO::SSLIOP::Current_Impl::get_peer_certificate_chain (
       // Get the size of the ASN.1 encoding.
       int const cert_length = ::i2d_X509 (x, nullptr);
       if (cert_length <= 0)
-        {
-          continue;  // @@ What do we do if there is an error?
-        }
+      {
+        continue;  // @@ What do we do if there is an error?
+      }
 
       ::SSLIOP::ASN_1_Cert &certificate = (*cert_chain)[i];
       certificate.length (cert_length);

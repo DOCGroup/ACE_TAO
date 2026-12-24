@@ -14,11 +14,11 @@
 #include "ace/Signal.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
-
 // Default is to have a 2 second timeout.
-static int timeout = 2;
+static int timeout {2};
 
 // This class illustrates how to handle signal-driven I/O using
 // the <ACE_Reactor> framework.  Note that signals may be caught
@@ -232,9 +232,9 @@ int
 STDIN_Handler::handle_timeout (ACE_Time_Value const &tv, void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) timeout occurred at %d sec, %d usec\n",
+              "(%t) timeout occurred at %: sec, %q usec\n",
               tv.sec (),
-              tv.usec ()));
+              static_cast<ACE_INT64> (tv.usec ())));
   return 0;
 }
 
@@ -324,11 +324,9 @@ Message_Handler::svc ()
 {
   for (int i = 0;; ++i)
     {
-      ACE_Message_Block *mb = nullptr;
-
-      ACE_NEW_RETURN (mb,
-                      ACE_Message_Block (1),
-                      0);
+      ACE_Message_Block *message_block {};
+      ACE_NEW_RETURN (message_block, ACE_Message_Block (1), 0);
+      ACE_Message_Block_Unique_Ptr mb {message_block};
 
       mb->msg_priority (i);
       ACE_OS::sleep (1);
@@ -337,7 +335,7 @@ Message_Handler::svc ()
       // notify() hook of our ACE_Reactor_Notification_Strategy,
       // thereby informing the <ACE_Reactor> Singleton to call our
       // <handle_input> method.
-      if (this->putq (mb) == -1)
+      if (this->putq (mb.get ()) == -1)
         {
           if (errno == ESHUTDOWN)
             {
@@ -352,6 +350,7 @@ Message_Handler::svc ()
                                 -1);
             }
         }
+      mb.release ();
     }
 
   ACE_NOTREACHED (return 0);
@@ -374,7 +373,7 @@ Message_Handler::handle_input (ACE_HANDLE)
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) priority = %d\n",
+                  "(%t) priority = %Lu\n",
                   mb->msg_priority ()));
       mb->release ();
     }

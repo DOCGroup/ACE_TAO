@@ -13,8 +13,26 @@
 #include "tao/ORB_Core.h"
 #include "tao/Policy_Set.h"
 #include "tao/Transport_Acceptor.h"
+#include <algorithm>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  bool
+  registry_has_protocol (TAO_Acceptor_Registry const &registry, CORBA::ULong protocol_type)
+  {
+    for (TAO_AcceptorSet::value_type const &acceptor : registry.acceptors ())
+      {
+        if (acceptor->tag () == protocol_type)
+          {
+            return true;
+          }
+      }
+    return false;
+  }
+}
 
 TAO_POA_RT_Policy_Validator::TAO_POA_RT_Policy_Validator (TAO_ORB_Core &orb_core)
   : TAO_Policy_Validator (orb_core),
@@ -79,35 +97,17 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
 
   for (CORBA::ULong j {}; j < protocols.length (); ++j)
     {
-      bool found = false;
       CORBA::ULong const protocol_type = protocols[j].protocol_type;
+      bool found {};
 
-      if (this->thread_pool_)
+      if (this->thread_pool_ != nullptr)
         {
-          TAO_Thread_Lane **lanes =
-            this->thread_pool_->lanes ();
-
-          for (CORBA::ULong i = 0;
-               i != this->thread_pool_->number_of_lanes ();
-               ++i)
-            {
-              TAO_Thread_Lane_Resources &resources =
-                lanes[i]->resources ();
-
-              TAO_Acceptor_Registry &acceptor_registry =
-                resources.acceptor_registry ();
-
-              for (TAO_AcceptorSetIterator a = acceptor_registry.begin ();
-                   a != acceptor_registry.end ();
-                   ++a)
-                {
-                  if ((*a)->tag () == protocol_type)
-                    {
-                      found = true;
-                      break;
-                    }
-                }
-            }
+          TAO_Thread_Lanes const &lanes = this->thread_pool_->lanes ();
+          found = std::any_of (lanes.begin (), lanes.end (),
+                               [protocol_type] (TAO_Thread_Lanes::value_type const &lane)
+                               {
+                                 return registry_has_protocol (lane->resources ().acceptor_registry (), protocol_type);
+                               });
         }
       else
         {
@@ -117,19 +117,9 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
           TAO_Thread_Lane_Resources &resources =
             thread_lane_resources_manager.default_lane_resources ();
 
-          TAO_Acceptor_Registry &acceptor_registry =
-            resources.acceptor_registry ();
+          TAO_Acceptor_Registry const &acceptor_registry = resources.acceptor_registry ();
 
-          for (TAO_AcceptorSetIterator a = acceptor_registry.begin ();
-               a != acceptor_registry.end ();
-               ++a)
-            {
-              if ((*a)->tag () == protocol_type)
-                {
-                  found = true;
-                  break;
-                }
-            }
+          found = registry_has_protocol (acceptor_registry, protocol_type);
         }
 
       if (!found)
@@ -241,13 +231,13 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // Check 3.
       if (rt_priority_model == TAO::Portable_Server::Cached_Policies::SERVER_DECLARED)
         {
-          int match {};
+          bool match {};
           for (CORBA::ULong i {}; i < bands.length (); ++i)
             {
               if (priority <= bands[i].high &&
                   priority >= bands[i].low)
                 {
-                  match = 1;
+                  match = true;
                   break;
                 }
             }
@@ -274,24 +264,21 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // If this POA is using a thread pool with lanes, make sure we
       // have at least one thread lane that corresponds to these
       // each band.
-      TAO_Thread_Lane **lanes =
-        this->thread_pool_->lanes ();
-
       for (CORBA::ULong band {};
            band < bands.length ();
            ++band)
         {
-          int match {};
-          for (CORBA::ULong lane = 0;
-               lane != this->thread_pool_->number_of_lanes () && !match;
-               ++lane)
+          bool match {};
+          for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->thread_pool_->lanes ())
             {
-              CORBA::Short const lane_priority =
-                lanes[lane]->lane_priority ();
+              CORBA::Short const lane_priority = lane->lane_priority ();
 
               if (lane_priority <= bands[band].high &&
                   lane_priority >= bands[band].low)
-                match = 1;
+                {
+                  match = true;
+                  break;
+                }
             }
           if (!match)
             {
@@ -321,20 +308,16 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // If this POA is using a thread pool with lanes, make sure we
       // have at least one thread lane that can provide service for
       // the specified SERVER_DECLARED priority.
-      TAO_Thread_Lane **lanes =
-        this->thread_pool_->lanes ();
-
-      int match {};
-      for (CORBA::ULong lane = 0;
-           lane != this->thread_pool_->number_of_lanes () && !match;
-           ++lane)
+      bool match {};
+      for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->thread_pool_->lanes ())
         {
-          CORBA::Short lane_priority =
-            lanes[lane]->lane_priority ();
+          CORBA::Short const lane_priority = lane->lane_priority ();
 
-          if (lane_priority <= priority &&
-              lane_priority >= priority)
-            match = 1;
+          if (lane_priority == priority)
+            {
+              match = true;
+              break;
+            }
         }
       if (!match)
         {
@@ -418,20 +401,13 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_thread_pool (TAO_Thread
 {
   RTCORBA::ProtocolList protocols;
 
-  if (thread_pool)
+  if (thread_pool != nullptr)
     {
-      TAO_Thread_Lane **lanes =
-        thread_pool->lanes ();
-
-      for (CORBA::ULong i = 0;
-           i != thread_pool->number_of_lanes ();
-           ++i)
+      for (std::unique_ptr<TAO_Thread_Lane> const &lane : thread_pool->lanes ())
         {
-          TAO_Thread_Lane_Resources &resources =
-            lanes[i]->resources ();
+          TAO_Thread_Lane_Resources &resources = lane->resources ();
 
-          TAO_Acceptor_Registry &acceptor_registry =
-            resources.acceptor_registry ();
+          TAO_Acceptor_Registry &acceptor_registry = resources.acceptor_registry ();
 
           TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (protocols,
                                                                                       acceptor_registry,
@@ -469,13 +445,9 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
                                                                             TAO_Acceptor_Registry &acceptor_registry,
                                                                             TAO_ORB_Core &orb_core)
 {
-  TAO_AcceptorSetIterator end = acceptor_registry.end ();
-
-  for (TAO_AcceptorSetIterator acceptor = acceptor_registry.begin ();
-       acceptor != end;
-       ++acceptor)
+  for (std::unique_ptr<TAO_Acceptor> const &acceptor : acceptor_registry.acceptors ())
     {
-      if (*acceptor == nullptr)
+      if (acceptor == nullptr)
         {
           continue;
         }
@@ -489,7 +461,7 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
            i < current_length && !protocol_already_present;
            ++i)
         {
-          if (protocols[i].protocol_type == (*acceptor)->tag ())
+          if (protocols[i].protocol_type == acceptor->tag ())
             {
               protocol_already_present = true;
             }
@@ -502,22 +474,20 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
 
       protocols.length (current_length + 1);
 
-      protocols[current_length].protocol_type =
-        (*acceptor)->tag ();
+      protocols[current_length].protocol_type = acceptor->tag ();
 
       protocols[current_length].orb_protocol_properties =
         RTCORBA::ProtocolProperties::_nil ();
 
       protocols[current_length].transport_protocol_properties =
-        TAO_Protocol_Properties_Factory::create_transport_protocol_property ((*acceptor)->tag (),
+        TAO_Protocol_Properties_Factory::create_transport_protocol_property (acceptor->tag (),
                                                                              &orb_core);
     }
 }
 
 /* static */
 TAO_Thread_Pool *
-TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
-                                                  TAO_Policy_Set &policies)
+TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core, TAO_Policy_Set &policies)
 {
   CORBA::Policy_var const policy = policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
 
@@ -538,15 +508,14 @@ TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
   TAO_RT_ORB * const tao_rt_orb =
     dynamic_cast <TAO_RT_ORB *> (rt_orb.in ());
 
-  if (!tao_rt_orb)
+  if (tao_rt_orb == nullptr)
     {
       throw CORBA::INTERNAL ();
     }
 
   TAO_Thread_Pool_Manager & tp_manager = tao_rt_orb->tp_manager ();
 
-  TAO_Thread_Pool * const thread_pool =
-    tp_manager.get_threadpool (thread_pool_id);
+  TAO_Thread_Pool * const thread_pool = tp_manager.get_threadpool (thread_pool_id);
 
   if (thread_pool == nullptr)
     {

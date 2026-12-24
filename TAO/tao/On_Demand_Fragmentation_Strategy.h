@@ -47,7 +47,8 @@ public:
                 ACE_CDR::ULong pending_length) override;
 
 private:
-  /// Pointer to the underlying transport object.
+private:
+  /// Borrowed pointer to the underlying transport, which must outlive this strategy.
   TAO_Transport * const transport_;
 
   /// Size of GIOP message at which fragmentation will occur.

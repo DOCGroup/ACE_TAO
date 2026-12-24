@@ -19,7 +19,7 @@ class client_i
   : public virtual POA_client
 {
 public:
-  client_i (server_ptr s);
+  explicit client_i (server_ptr s);
   ~client_i () override = default;
   client_i (client_i const &) = delete;
   client_i (client_i &&) = delete;

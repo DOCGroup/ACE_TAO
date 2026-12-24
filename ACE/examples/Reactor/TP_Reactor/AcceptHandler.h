@@ -19,7 +19,7 @@ class AcceptHandler : public ACE_Event_Handler {
         /**
          * The reactor to which the accept handler belongs.
          */
-        ACE_Reactor *mReactor;
+        ACE_Reactor *const mReactor;
 
         /**
          * The socket used for incoming conections.
@@ -30,7 +30,8 @@ class AcceptHandler : public ACE_Event_Handler {
         /**
          * @param reactor The reactor which will use this accept handler.
          */
-        AcceptHandler(ACE_Reactor *reactor = nullptr);
+        explicit AcceptHandler(ACE_Reactor *reactor = nullptr);
+
         /**
          * The destructor exists for tracing purposes.
          */

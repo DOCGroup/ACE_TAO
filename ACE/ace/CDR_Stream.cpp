@@ -1,6 +1,8 @@
 #include "ace/CDR_Stream.h"
+#include "ace/Malloc_Base.h"
 #include "ace/SString.h"
 #include "ace/Truncate.h"
+#include <cstring>
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -19,7 +21,7 @@ ACE_OutputCDR::ACE_OutputCDR (size_t size,
                               size_t memcpy_tradeoff,
                               ACE_CDR::Octet major_version,
                               ACE_CDR::Octet minor_version)
-  :  start_ ((size ? size : (size_t) ACE_CDR::DEFAULT_BUFSIZE) + ACE_CDR::MAX_ALIGNMENT,
+  :  start_ ((size ? size : ACE_CDR::DEFAULT_BUFSIZE) + ACE_CDR::MAX_ALIGNMENT,
              ACE_Message_Block::MB_DATA,
              nullptr,
              nullptr,
@@ -30,17 +32,10 @@ ACE_OutputCDR::ACE_OutputCDR (size_t size,
              ACE_Time_Value::max_time,
              data_block_allocator,
              message_block_allocator),
-#if !defined (ACE_LACKS_CDR_ALIGNMENT)
-     current_alignment_ (0),
-#endif /* ACE_LACKS_CDR_ALIGNMENT */
-     current_is_writable_ (true),
      do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-     good_bit_ (true),
      memcpy_tradeoff_ (memcpy_tradeoff),
      major_version_ (major_version),
-     minor_version_ (minor_version),
-     char_translator_ (nullptr),
-     wchar_translator_ (nullptr)
+     minor_version_ (minor_version)
 
 {
   ACE_CDR::mb_align (std::addressof (this->start_));
@@ -73,17 +68,10 @@ ACE_OutputCDR::ACE_OutputCDR (char *data,
              ACE_Time_Value::max_time,
              data_block_allocator,
              message_block_allocator),
-#if !defined (ACE_LACKS_CDR_ALIGNMENT)
-     current_alignment_ (0),
-#endif /* ACE_LACKS_CDR_ALIGNMENT */
-     current_is_writable_ (true),
      do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-     good_bit_ (true),
      memcpy_tradeoff_ (memcpy_tradeoff),
      major_version_ (major_version),
-     minor_version_ (minor_version),
-     char_translator_ (nullptr),
-     wchar_translator_ (nullptr)
+     minor_version_ (minor_version)
 {
   // We cannot trust the buffer to be properly aligned
   ACE_CDR::mb_align (std::addressof (this->start_));
@@ -105,17 +93,10 @@ ACE_OutputCDR::ACE_OutputCDR (ACE_Data_Block *data_block,
   :  start_ (data_block,
              ACE_Message_Block::DONT_DELETE,
              message_block_allocator),
-#if !defined (ACE_LACKS_CDR_ALIGNMENT)
-     current_alignment_ (0),
-#endif /* ACE_LACKS_CDR_ALIGNMENT */
-     current_is_writable_ (true),
      do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-     good_bit_ (true),
      memcpy_tradeoff_ (memcpy_tradeoff),
      major_version_ (major_version),
-     minor_version_ (minor_version),
-     char_translator_ (nullptr),
-     wchar_translator_ (nullptr)
+     minor_version_ (minor_version)
 {
   // We cannot trust the buffer to be properly aligned
   ACE_CDR::mb_align (std::addressof (this->start_));
@@ -134,17 +115,10 @@ ACE_OutputCDR::ACE_OutputCDR (ACE_Message_Block *data,
                               ACE_CDR::Octet major_version,
                               ACE_CDR::Octet minor_version)
   :  start_ (data->data_block ()->duplicate ()),
-#if !defined (ACE_LACKS_CDR_ALIGNMENT)
-     current_alignment_ (0),
-#endif /* ACE_LACKS_CDR_ALIGNMENT */
-     current_is_writable_ (true),
      do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-     good_bit_ (true),
      memcpy_tradeoff_ (memcpy_tradeoff),
      major_version_ (major_version),
-     minor_version_ (minor_version),
-     char_translator_ (nullptr),
-     wchar_translator_ (nullptr)
+     minor_version_ (minor_version)
 {
   // We cannot trust the buffer to be properly aligned
   ACE_CDR::mb_align (std::addressof (this->start_));
@@ -218,7 +192,7 @@ ACE_OutputCDR::grow_and_adjust (size_t size,
       // Message block initialization may fail while the construction
       // succeds.  Since as a matter of policy, ACE may throw no
       // exceptions, we have to do a separate check like this.
-      if (tmp != nullptr && tmp->size () < newsize)
+      if (tmp->size () < newsize)
         {
           delete tmp;
           errno = ENOMEM;
@@ -378,8 +352,7 @@ ACE_OutputCDR::write_wstring (ACE_CDR::ULong len,
       return (this->good_bit_ = false);
     }
 
-  if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-      && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+  if (this->major_version_ == 1 && this->minor_version_ == 2)
     {
       if (x != nullptr)
         {
@@ -620,7 +593,8 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
       if (ACE_OutputCDR::wchar_maxbytes_ == 2)
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
+            {
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
               sb[i] = static_cast<ACE_CDR::UShort> (x[i]);
 #else
@@ -628,16 +602,17 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
                 {
                   sb[i] = static_cast<ACE_CDR::UShort> (x[i]);
                 }
-            else
-              {
-                ACE_CDR::UShort sx = static_cast<ACE_CDR::UShort> (x[i]);
-                ACE_CDR::swap_2 (reinterpret_cast<char *> (&sx), &buf[i * 2]);
-              }
+              else
+                {
+                  ACE_CDR::UShort sx = static_cast<ACE_CDR::UShort> (x[i]);
+                  ACE_CDR::swap_2 (reinterpret_cast<char *> (&sx), buf + i * 2);
+                }
 #endif /* ACE_ENABLE_SWAP_ON_WRITE */
+            }
         }
       else
         {
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
             {
               buf[i] = static_cast<char> (x[i]);
             }
@@ -753,7 +728,9 @@ ACE_OutputCDR::write_boolean_placeholder ()
 {
   char *buf {};
   if (this->adjust (ACE_CDR::OCTET_SIZE, buf) == 0)
-    *reinterpret_cast<ACE_CDR::Boolean*> (buf) = 0;
+    {
+      *reinterpret_cast<ACE_CDR::Boolean*> (buf) = false;
+    }
   else
     {
       buf = nullptr;
@@ -1150,11 +1127,8 @@ ACE_InputCDR::ACE_InputCDR (char const *buf,
                             ACE_CDR::Octet minor_version)
   : start_ (buf, bufsiz),
     do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-    good_bit_ (true),
     major_version_ (major_version),
-    minor_version_ (minor_version),
-    char_translator_ (nullptr),
-    wchar_translator_ (nullptr)
+    minor_version_ (minor_version)
 {
   this->start_.wr_ptr (bufsiz);
 
@@ -1171,11 +1145,8 @@ ACE_InputCDR::ACE_InputCDR (size_t bufsiz,
                             ACE_CDR::Octet minor_version)
   : start_ (bufsiz),
     do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-    good_bit_ (true),
     major_version_ (major_version),
-    minor_version_ (minor_version),
-    char_translator_ (nullptr),
-    wchar_translator_ (nullptr)
+    minor_version_ (minor_version)
 {
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
   ACE_NEW (this->monitor_,
@@ -1190,11 +1161,8 @@ ACE_InputCDR::ACE_InputCDR (ACE_Message_Block const *data,
                             ACE_CDR::Octet minor_version,
                             ACE_Lock* lock)
   : start_ (0, ACE_Message_Block::MB_DATA, nullptr, nullptr, nullptr, lock),
-    good_bit_ (true),
     major_version_ (major_version),
-    minor_version_ (minor_version),
-    char_translator_ (nullptr),
-    wchar_translator_ (nullptr)
+    minor_version_ (minor_version)
 {
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
   ACE_NEW (this->monitor_,
@@ -1212,11 +1180,8 @@ ACE_InputCDR::ACE_InputCDR (ACE_Data_Block *data,
                             ACE_CDR::Octet minor_version)
   : start_ (data, flag),
     do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-    good_bit_ (true),
     major_version_ (major_version),
-    minor_version_ (minor_version),
-    char_translator_ (nullptr),
-    wchar_translator_ (nullptr)
+    minor_version_ (minor_version)
 {
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
   ACE_NEW (this->monitor_,
@@ -1234,11 +1199,8 @@ ACE_InputCDR::ACE_InputCDR (ACE_Data_Block *data,
                             ACE_CDR::Octet minor_version)
   : start_ (data, flag),
     do_byte_swap_ (byte_order != ACE_CDR_BYTE_ORDER),
-    good_bit_ (true),
     major_version_ (major_version),
-    minor_version_ (minor_version),
-    char_translator_ (nullptr),
-    wchar_translator_ (nullptr)
+    minor_version_ (minor_version)
 {
   // Set the read pointer
   this->start_.rd_ptr (rd_pos);
@@ -1262,7 +1224,6 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs, size_t size, ACE_CDR::Long
   : start_ (rhs.start_,
             ACE_CDR::MAX_ALIGNMENT),
     do_byte_swap_ (rhs.do_byte_swap_),
-    good_bit_ (true),
     major_version_ (rhs.major_version_),
     minor_version_ (rhs.minor_version_),
     char_translator_ (rhs.char_translator_),
@@ -1302,7 +1263,6 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs, size_t size)
   : start_ (rhs.start_,
             ACE_CDR::MAX_ALIGNMENT),
     do_byte_swap_ (rhs.do_byte_swap_),
-    good_bit_ (true),
     major_version_ (rhs.major_version_),
     minor_version_ (rhs.minor_version_),
     char_translator_ (rhs.char_translator_),
@@ -1328,7 +1288,7 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs, size_t size)
       this->start_.rd_ptr (newpos);
       this->start_.wr_ptr (newpos + size);
 
-      ACE_CDR::Octet byte_order = 0;
+      ACE_CDR::Octet byte_order {};
       (void) this->read_octet (byte_order);
       this->do_byte_swap_ = (byte_order != ACE_CDR_BYTE_ORDER);
     }
@@ -1348,7 +1308,6 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs)
   : start_ (rhs.start_,
             ACE_CDR::MAX_ALIGNMENT),
     do_byte_swap_ (rhs.do_byte_swap_),
-    good_bit_ (true),
     major_version_ (rhs.major_version_),
     minor_version_ (rhs.minor_version_),
     char_translator_ (rhs.char_translator_),
@@ -1376,7 +1335,6 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs)
 ACE_InputCDR::ACE_InputCDR (ACE_InputCDR::Transfer_Contents x)
   : start_ (x.rhs_.start_.data_block ()),
     do_byte_swap_ (x.rhs_.do_byte_swap_),
-    good_bit_ (true),
     major_version_ (x.rhs_.major_version_),
     minor_version_ (x.rhs_.minor_version_),
     char_translator_ (x.rhs_.char_translator_),
@@ -1433,7 +1391,6 @@ ACE_InputCDR::ACE_InputCDR (ACE_OutputCDR const & rhs,
             data_block_allocator,
             message_block_allocator),
     do_byte_swap_ (rhs.do_byte_swap_),
-    good_bit_ (true),
     major_version_ (rhs.major_version_),
     minor_version_ (rhs.minor_version_),
     char_translator_ (rhs.char_translator_),
@@ -1601,7 +1558,7 @@ ACE_InputCDR::read_string (ACE_CDR::Char *&x)
       return this->good_bit_;
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1623,7 +1580,7 @@ ACE_InputCDR::read_string (ACE_CDR::Char *&x)
                       0);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-      std::unique_ptr<ACE_CDR::Char[]> safe_data (x);
+      std::unique_ptr<ACE_CDR::Char[], ACE_Array_Deleter<ACE_CDR::Char>> safe_data (x);
 
       if (this->read_char_array (x, len))
         {
@@ -1645,7 +1602,7 @@ ACE_InputCDR::read_string (ACE_CDR::Char *&x)
                       0);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-      ACE_OS::strcpy (const_cast<char *&> (x), "");
+      x[0] = '\0';
       return true;
     }
 
@@ -1659,7 +1616,7 @@ ACE_InputCDR::read_string (ACE_CString &x)
   ACE_CDR::Char * data {};
   if (this->read_string (data))
     {
-      std::unique_ptr<ACE_CDR::Char[]> safe_data (data);
+      std::unique_ptr<ACE_CDR::Char[], ACE_Array_Deleter<ACE_CDR::Char>> const safe_data (data);
       x = data;
       return true;
     }
@@ -1685,7 +1642,7 @@ ACE_InputCDR::read_wstring (ACE_CDR::WChar*& x)
       return (this->good_bit_ = false);
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1697,10 +1654,9 @@ ACE_InputCDR::read_wstring (ACE_CDR::WChar*& x)
   // the memory is allocated.
   if (len > 0 && len <= this->length ())
     {
-      std::unique_ptr<ACE_CDR::WChar[]> safe_data;
+      std::unique_ptr<ACE_CDR::WChar[], ACE_Array_Deleter<ACE_CDR::WChar>> safe_data;
 
-      if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-          && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+      if (this->major_version_ == 1 && this->minor_version_ == 2)
         {
           len /=
             ACE_Utils::truncate_cast<ACE_CDR::ULong> (
@@ -1790,7 +1746,7 @@ ACE_InputCDR::read_string (std::string& x)
       return this->good_bit_;
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1815,10 +1771,10 @@ ACE_InputCDR::read_string (std::string& x)
         }
 #endif
 
-      if (len == 0 || this->read_char_array (&x[0], len-1))
-      {
-        return this->skip_char (); // skip the terminating '\0'
-      }
+      if (this->read_char_array (x.data (), len-1))
+        {
+          return this->skip_char (); // skip the terminating '\0'
+        }
     }
 
   this->good_bit_ = false;
@@ -1844,7 +1800,7 @@ ACE_InputCDR::read_wstring (std::wstring& x)
       return (this->good_bit_ = false);
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1856,8 +1812,7 @@ ACE_InputCDR::read_wstring (std::wstring& x)
   // the memory is allocated.
   if (len > 0 && len <= this->length ())
     {
-      if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-          && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+      if (this->major_version_ == 1 && this->minor_version_ == 2)
         {
           len /=
             ACE_Utils::truncate_cast<ACE_CDR::ULong> (
@@ -1875,7 +1830,7 @@ ACE_InputCDR::read_wstring (std::wstring& x)
             }
 #endif
 
-          if (this->read_wchar_array (&x[0], len))
+          if (this->read_wchar_array (x.data (), len))
             {
               return true;
             }
@@ -1895,7 +1850,7 @@ ACE_InputCDR::read_wstring (std::wstring& x)
             }
 #endif
 
-          if (len == 1 || this->read_wchar_array (&x[0], len-1))
+          if (len == 1 || this->read_wchar_array (x.data (), len-1))
             {
               return this->skip_wchar (); // skip the terminating '\0'
             }
@@ -1981,25 +1936,27 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
       if (ACE_OutputCDR::wchar_maxbytes_ == 2)
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
-          for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
+            {
 #if defined (ACE_DISABLE_SWAP_ON_READ)
-            x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
+              x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
 #else
-            if (!this->do_byte_swap_)
-              {
-                x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
-              }
-            else
-              {
-                ACE_CDR::UShort sx;
-                ACE_CDR::swap_2 (&buf[i * 2], reinterpret_cast<char *> (&sx));
-                x[i] = static_cast<ACE_CDR::WChar> (sx);
-              }
+              if (!this->do_byte_swap_)
+                {
+                  x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
+                }
+              else
+                {
+                  ACE_CDR::UShort sx;
+                  ACE_CDR::swap_2 (buf + i * 2, reinterpret_cast<char *> (&sx));
+                  x[i] = static_cast<ACE_CDR::WChar> (sx);
+                }
 #endif /* ACE_DISABLE_SWAP_ON_READ */
+            }
         }
       else
         {
-          for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
             {
               x[i] = static_cast<ACE_CDR::Octet> (buf[i]);
             }
@@ -2026,7 +1983,7 @@ ACE_InputCDR::read_boolean_array (ACE_CDR::Boolean *x,
   // memory it is possible (though very unlikely) that a boolean has
   // a non-zero value (different from 1).
   // We resort to a simple loop.
-  for (ACE_CDR::ULong i = 0; i != length && this->good_bit_; ++i)
+  for (ACE_CDR::ULong i {}; i != length && this->good_bit_; ++i)
     {
       // Stop when reading a boolean failed
       if (!this->read_boolean (x[i]))
@@ -2156,14 +2113,14 @@ ACE_InputCDR::read_16 (ACE_CDR::LongDouble *x)
 ACE_CDR::Boolean
 ACE_InputCDR::skip_string ()
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
   if (this->read_ulong (len))
     {
       if (static_cast<ACE_CDR::ULong> (~0u) == len)
         {
           // Indirection, next Long in stream is signed offset to actual
           // string location (backwards in same stream from here).
-          ACE_CDR::Long offset = 0;
+          ACE_CDR::Long offset {};
           if (this->read_long (offset))
             {
               return true;
@@ -2182,21 +2139,22 @@ ACE_InputCDR::skip_string ()
 ACE_CDR::Boolean
 ACE_InputCDR::skip_wstring ()
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
   ACE_CDR::Boolean continue_skipping = read_ulong (len);
 
   if (continue_skipping && len != 0)
     {
-      if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-            && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+      if (this->major_version_ == 1 && this->minor_version_ == 2)
         {
-          continue_skipping = this->skip_bytes ((size_t)len);
+          continue_skipping = this->skip_bytes (len);
         }
       else
-        while (continue_skipping && len--)
-          {
-            continue_skipping = this->skip_wchar ();
-          }
+        {
+          while (continue_skipping && len--)
+            {
+              continue_skipping = this->skip_wchar ();
+            }
+        }
     }
   return continue_skipping;
 }
@@ -2411,7 +2369,7 @@ ACE_InputCDR::clone_from (ACE_InputCDR &cdr)
     }
 
   // Now do the copy
-  (void) std::memcpy (this->start_.wr_ptr (), cdr.start_.rd_ptr (), wr_bytes);
+  std::memcpy (this->start_.wr_ptr (), cdr.start_.rd_ptr (), wr_bytes);
 
   // Set the read pointer position to the same point as that was in
   // <incoming> cdr.

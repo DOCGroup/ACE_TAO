@@ -1,14 +1,16 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <string>
+
+constexpr int nthreads = 1;
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
   int iterations {10};
-  int shutdown {};
+  bool shutdown {};
 };
-int nthreads = 1;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
@@ -20,7 +22,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        options.shutdown = 1;
+        options.shutdown = true;
         break;
 
       case 'k':
@@ -48,30 +50,33 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb, Client_Options const &options);
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
+  Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
-  virtual void run_test ();
-  // The actual implementation of the test
+  /// The actual implementation of the test.
+  void run_test ();
 
-  // = The Task_Base methods
+  /// @name ACE_Task_Base methods
+  /// @{
   int svc () override;
+  /// @}
 
 private:
-  CORBA::ORB_var orb_;
-  // The ORB reference
-  Client_Options const options_;
+  /// The ORB reference.
+  CORBA::ORB_var const orb_;
+  std::basic_string<ACE_TCHAR> const ior_;
+  int const iterations_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
@@ -87,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      ACE_Time_Value tv (5, 0);
+      ACE_Time_Value tv (5);
 
       orb->run (tv);
 
@@ -99,7 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (options.shutdown)
         {
-          CORBA::Object_var const object = orb->string_to_object (options.ior);
+          CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
           Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -119,7 +124,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 Worker::Worker (CORBA::ORB_ptr orb, Client_Options const &options)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    ior_ (options.ior),
+    iterations_ (options.iterations)
 {
 }
 
@@ -141,10 +147,9 @@ Worker::svc ()
 void
 Worker::run_test ()
 {
-  for (int j {}; j != this->options_.iterations; ++j)
+  for (int j {}; j != this->iterations_; ++j)
     {
-      CORBA::Object_var const object =
-        this->orb_->string_to_object (this->options_.ior);
+      CORBA::Object_var const object = this->orb_->string_to_object (this->ior_.c_str ());
 
       CORBA::Boolean const is_simple_server = object->_is_a ("IDL:Simple_Server:1.0");
       if (!is_simple_server)
@@ -154,7 +159,7 @@ Worker::run_test ()
         }
     }
 
-  CORBA::Object_var const object = this->orb_->string_to_object (this->options_.ior);
+  CORBA::Object_var const object = this->orb_->string_to_object (this->ior_.c_str ());
 
   Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -162,15 +167,15 @@ Worker::run_test ()
     {
       ACE_ERROR ((LM_ERROR,
                   "Object reference <%s> is nil.\n",
-                  this->options_.ior));
+                  ACE_TEXT_ALWAYS_CHAR (this->ior_.c_str ())));
       return;
     }
 
-  for (int i {}; i != this->options_.iterations; ++i)
+  for (int i {}; i != this->iterations_; ++i)
     {
       CORBA::Boolean const r = server->test_is_a ("IDL:Foo:1.0");
 
-      if (r != 0)
+      if (r)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "(%P|%t) unexpected result = %d\n",

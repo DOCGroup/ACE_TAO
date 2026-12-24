@@ -43,13 +43,12 @@ public:
   TAO_Server_Protocol_Acceptor_Filter &operator= (TAO_Server_Protocol_Acceptor_Filter const &) = delete;
   TAO_Server_Protocol_Acceptor_Filter (TAO_Server_Protocol_Acceptor_Filter &&) = delete;
   TAO_Server_Protocol_Acceptor_Filter &operator= (TAO_Server_Protocol_Acceptor_Filter &&) = delete;
-  TAO_Server_Protocol_Acceptor_Filter (RTCORBA::ProtocolList &protocols);
+  explicit TAO_Server_Protocol_Acceptor_Filter (RTCORBA::ProtocolList &protocols);
 
   /// Populate @a mprofile based on what's in @c protocols_.
   int fill_profile (TAO::ObjectKey const &object_key,
                     TAO_MProfile &mprofile,
-                    TAO_Acceptor **acceptors_begin,
-                    TAO_Acceptor **acceptors_end,
+                    TAO_AcceptorSet const &acceptors,
                     CORBA::Short priority) override;
 
   /// Encodes the endpoints in the profiles into the TAO_TAG_ENDPOINTS

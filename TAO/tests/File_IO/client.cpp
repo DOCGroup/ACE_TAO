@@ -12,22 +12,23 @@
 #include "ace/Thread_Manager.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
+#include <string>
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior_file {ACE_TEXT ("ior")};
-  ACE_TCHAR const *file_name {ACE_TEXT ("big.txt")};
+  ACE_TString ior_file {ACE_TEXT ("ior")};
+  ACE_TString file_name {ACE_TEXT ("big.txt")};
   int thread_count {4};
   int iterations {100};
 };
 
 struct Client_Context
 {
-  ACE_CString const &ior;
-  Client_Options const &options;
+  CORBA::ORB_var orb {};
+  std::string ior;
+  ACE_TString file_name;
+  int iterations {};
 };
-
-static CORBA::ORB_var orb;
 
 static int
 parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
@@ -36,6 +37,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'd':
@@ -66,16 +68,13 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                            argv [0]),
                           -1);
       }
-
-  if (options.ior_file == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Please specify the IOR for the servant"), -1);
+  }
 
   // Indicates successful parsing of command line.
   return 0;
 }
 
-void
+static void
 validate_connection (CORBA::Object_ptr object)
 {
   // Try to validate the connection several times, ignoring transient
@@ -91,22 +90,16 @@ validate_connection (CORBA::Object_ptr object)
         {
           // Ignore...
         }
-      catch (const CORBA::Exception&)
-        {
-          // Rethrow any other exceptions.
-          throw;
-        }
     }
 }
 
 static ACE_THR_FUNC_RETURN
 MTTEST (void *args)
 {
-  Client_Context const &context = *static_cast<Client_Context const *> (args);
-  Client_Options const &options = context.options;
+  Client_Context const &context = *static_cast<Client_Context *> (args);
   try
     {
-      CORBA::Object_var const object = orb->string_to_object (context.ior.c_str ());
+      CORBA::Object_var const object = context.orb->string_to_object (context.ior.c_str ());
 
       validate_connection (object.in ());
 
@@ -114,16 +107,11 @@ MTTEST (void *args)
       File::System_var const file_system = File::System::_narrow (object.in ());
 
       // Create the file filename i.e "test"
-      File::Descriptor_var const fd = file_system->open (ACE_TEXT_ALWAYS_CHAR(options.file_name),
-                                                   O_RDONLY);
+      File::Descriptor_var const fd = file_system->open (ACE_TEXT_ALWAYS_CHAR (context.file_name.c_str ()), O_RDONLY);
 
-      for( int i {}; i < options.iterations; ++i)
+      for (int i {}; i < context.iterations; ++i)
         {
-          //seek to the beginning of the file
-#if 0
-          ACE_DEBUG((LM_DEBUG,"Making request number %d\n",i));
-#endif /*if 0*/
-
+          // Seek to the beginning of the file.
           fd->lseek (0, SEEK_SET);
 
           // Read back the written message
@@ -146,41 +134,40 @@ MTTEST (void *args)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       // Initialize the ORB
-      orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       // Parse the command-line arguments to get the IOR
-      if (parse_args (argc, argv, options) != 0)
-        {
-          return -1;
-        }
+      int const result = parse_args (argc, argv, options);
+      if (result != 0)
+      {
+        return result;
+      }
 
       // Read the file, and get the IOR
-      ACE_HANDLE const input_file = ACE_OS::open (options.ior_file, 0);
+      ACE_HANDLE const input_file = ACE_OS::open (options.ior_file.c_str (), 0);
       if (input_file == ACE_INVALID_HANDLE)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open input file for reading IOR: %s\n",
-                           options.ior_file),
+                           ACE_TEXT ("Cannot open input file for reading IOR: %s\n"),
+                           options.ior_file.c_str ()),
                           -1);
       }
-      ACE_Read_Buffer ior_buffer (input_file);
-      char *data = ior_buffer.read ();
-      if (data == 0)
+      ACE_Read_Buffer ior_buffer (input_file, true);
+      ACE_Read_Buffer_Unique_Ptr data (
+        ior_buffer.read (), {ior_buffer.alloc ()});
+      if (!data)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Unable to read ior\n"),
                           -1);
       }
 
-      ACE_CString ior = data;
-      ior_buffer.alloc ()->free (data);
-      ACE_OS::close (input_file);
+      Client_Context context {orb, data.get (), options.file_name, options.iterations};
 
-      Client_Context context {ior, options};
       ACE_Thread_Manager *const thread_manager = ACE_Thread_Manager::instance ();
       if (thread_manager->spawn_n (options.thread_count, MTTEST, &context, THR_NEW_LWP | THR_DETACHED) == -1)
         {
@@ -190,6 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           thread_manager->wait ();
           return -1;
         }
+
       thread_manager->wait ();
     }
   catch (CORBA::Exception const &ex)

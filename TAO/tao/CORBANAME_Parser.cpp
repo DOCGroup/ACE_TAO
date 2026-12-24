@@ -1,5 +1,4 @@
 #include "tao/CORBANAME_Parser.h"
-#include <cstring>
 
 #if (TAO_HAS_CORBANAME_PARSER == 1)
 
@@ -12,7 +11,7 @@
 
 #include "ace/Log_Msg.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 static const char corbaname_prefix[] = "corbaname:";
 
@@ -66,7 +65,7 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
       // string
       ACE_CString::size_type pos_seperator {};
 
-      ACE_CString const corbaname_str (corbaname, nullptr, 1);
+      ACE_CString const corbaname_str (corbaname, nullptr, true);
 
       pos_seperator = corbaname_str.find ("#", 0);
 

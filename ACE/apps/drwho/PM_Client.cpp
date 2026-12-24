@@ -1,12 +1,10 @@
 #include "Options.h"
-#include <cstdlib>
-#include <cstring>
 #include "PM_Server.h"
 #include "PM_Client.h"
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
-#include "ace/OS_NS_stdlib.h"
+#include <cstdlib>
+#include <cstring>
 
 // This function is used to merge the LOGIN_NAME from server HOST_NAME
 // into the userids kept on the client's side.  Note that we must
@@ -25,7 +23,7 @@ PM_Client::insert_protocol_info (Protocol_Record &protocol_record)
   if (np->get_active_count () < current_node->get_active_count ())
     {
       np->set_active_count (current_node->get_active_count ());
-      prp->is_active_ = 1;
+      prp->is_active_ = true;
     }
 
   if (np->get_inactive_count () < current_node->get_inactive_count())
@@ -53,7 +51,7 @@ PM_Client::process ()
       get_name = &Protocol_Record::get_real;
     }
 
-  int active_friends = 0;
+  int active_friends {};
   int const users = this->Protocol_Manager::get_total_users ();
 
   ACE_DEBUG ((LM_DEBUG,
@@ -71,10 +69,7 @@ PM_Client::process ()
        prp != nullptr;
        prp = this->Protocol_Manager::get_each_friend ())
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "%c%-*s [", (prp->is_active_ != 0 ? '*' : ' '),
-                  this->max_key_length,
-                  (prp->*get_name) ()));
+      ACE_DEBUG ((LM_DEBUG, "%c%-*s [", (prp->is_active_ ? '*' : ' '), this->max_key_length, (prp->*get_name) ()));
 
       for (Drwho_Node *np = prp->get_drwho_list (); ;)
         {

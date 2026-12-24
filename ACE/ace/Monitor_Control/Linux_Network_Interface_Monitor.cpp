@@ -1,10 +1,12 @@
 #include "ace/Monitor_Control/Linux_Network_Interface_Monitor.h"
-#include <memory>
 
 #if defined (ACE_LINUX)
 
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_stdio.h"
+
+#include <cstdio>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -14,9 +16,7 @@ namespace ACE
   {
     Linux_Network_Interface_Monitor::Linux_Network_Interface_Monitor (
       char const *scan_format)
-      : value_ (0UL),
-        start_ (0UL),
-        scan_format_ (scan_format)
+      : scan_format_ (scan_format)
     {
       this->init ();
     }
@@ -25,10 +25,11 @@ namespace ACE
     Linux_Network_Interface_Monitor::update_i ()
     {
       char buf[1024] {};
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const network_stats_file (
-        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"), ACE_TEXT ("r")), &ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> const fp (
+        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"), ACE_TEXT ("r")),
+        ACE_OS::fclose);
 
-      if (!network_stats_file)
+      if (fp == nullptr)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("bytes sent - opening ")
@@ -38,18 +39,16 @@ namespace ACE
 
       /// Ignore the first 2 lines of the file, which are file
       /// and column headers.
-      void* dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
-      ACE_UNUSED_ARG (dummy);
-      dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
-      ACE_UNUSED_ARG (dummy);
+      (void) std::fgets (buf, sizeof (buf), fp.get ());
+      (void) std::fgets (buf, sizeof (buf), fp.get ());
 
       unsigned long iface_value {};
       ACE_UINT32 iface_index {};
       ACE_UINT64 total_value {};
 
-      while (ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ()) != nullptr)
+      while (std::fgets (buf, sizeof (buf), fp.get ()) != nullptr)
         {
-          sscanf (buf, this->scan_format_.c_str (), &iface_value);
+          std::sscanf (buf, this->scan_format_.c_str (), &iface_value);
 
           /// If the monitor runs long enough, the system counters will
           /// wrap around, the statement below is an attempt to correct
@@ -74,19 +73,20 @@ namespace ACE
     void
     Linux_Network_Interface_Monitor::init ()
     {
-      for (unsigned long i = 0UL; i < MAX_INTERFACES; ++i)
+      for (ACE_UINT64 &value : this->value_array_)
         {
-          this->value_array_[i] = 0UL;
+          value = 0UL;
         }
 
       /// Read the file once to get a base value that we can subtract
       /// from subsequent readings to get bytes sent since we started
       /// monitoring.
       char buf[1024] {};
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const network_stats_file (
-        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"), ACE_TEXT ("r")), &ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> const fp (
+        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"), ACE_TEXT ("r")),
+        ACE_OS::fclose);
 
-      if (!network_stats_file)
+      if (fp == nullptr)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("bytes sent - opening ")
@@ -96,20 +96,15 @@ namespace ACE
 
       /// Ignore the first 2 lines of the file, which are file
       /// and column headers.
-      void* dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
-      ACE_UNUSED_ARG (dummy);
-      dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
-      ACE_UNUSED_ARG (dummy);
+      (void) std::fgets (buf, sizeof (buf), fp.get ());
+      (void) std::fgets (buf, sizeof (buf), fp.get ());
 
       unsigned long iface_value {};
-      ACE_UINT32 iface_index = 0UL;
 
-      while (ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ()) != nullptr)
+      while (std::fgets (buf, sizeof (buf), fp.get ()) != nullptr)
         {
-          sscanf (buf, this->scan_format_.c_str (), &iface_value);
+          std::sscanf (buf, this->scan_format_.c_str (), &iface_value);
           this->start_ += iface_value;
-
-          ++iface_index;
         }
     }
   }

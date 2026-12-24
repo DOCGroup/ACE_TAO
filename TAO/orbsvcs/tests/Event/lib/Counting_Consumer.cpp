@@ -80,7 +80,7 @@ EC_Counting_Consumer::push (RtecEventComm::EventSet const & events)
       return;
     }
 
-  this->event_count ++;
+  ++this->event_count;
 #if 0
   if (this->event_count % 10 == 0)
     {

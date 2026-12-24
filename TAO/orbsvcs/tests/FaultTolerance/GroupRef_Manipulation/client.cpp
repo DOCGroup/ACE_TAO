@@ -1,15 +1,17 @@
 #include "ace/Get_Opt.h"
-#include <cstring>
 #include "testC.h"
 // Ensure that the PI library is linked in when building statically
 #include "tao/PI/PI.h"
 #include "orbsvcs/FaultTolerance/FT_Service_Activate.h"
+#include <cstring>
 
-const ACE_TCHAR *ior {};
+struct Client_Options
+{
+  ACE_TString ior {};
+};
 
-
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
@@ -18,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -34,13 +36,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int status = 0;
-
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
+      Client_Options options {};
 
-      if (::parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0 || options.ior.empty ())
       {
         return -1;
       }
@@ -48,35 +49,28 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Start out with the first IOR.  Interaction with the second
       // IOR occurs during the various interceptions executed during
       // this test.
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       ForwardRequestTest::test_var const server = ForwardRequestTest::test::_narrow (object.in ());
 
-      // Before and after the LOCATION_FORWARD_PERM the marshaled
-      // object reference must differ.
+      if (CORBA::is_nil (server.in ()))
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "Object reference is nil\n"), 1);
+      }
 
-      // Create a stringified/marshaled snapshot of Object reference
       CORBA::String_var const marshaled_obj_snapshot1 = orb->object_to_string (server.in ());
 
-      if (CORBA::is_nil (server.in ()))
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil\n",
-                             ior),
-                            1);
-        }
-
       CORBA::ULong number {};
-      for (int i = 1; i <= 25; ++i)
+      for (CORBA::ULong i {1}; i <= 25; ++i)
         {
           ACE_DEBUG ((LM_INFO,
-                      "CLIENT: Issuing request %d.\n",
+                      "CLIENT: Issuing request %u.\n",
                       i));
 
           number += server->number ();
 
           ACE_DEBUG ((LM_INFO,
-                      "CLIENT: Number %d .\n",
+                      "CLIENT: Number %u.\n",
                       number));
         }
 
@@ -111,5 +105,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_INFO,
               "Group_Ref_Manip Test passed.\n"));
 
-  return status;
+  return 0;
 }

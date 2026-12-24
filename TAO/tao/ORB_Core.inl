@@ -201,12 +201,12 @@ TAO_ORB_Core::not_default (char const *orb_id)
 }
 
 ACE_INLINE void
-TAO_ORB_Core::optimize_collocation_objects (CORBA::Boolean opt)
+TAO_ORB_Core::optimize_collocation_objects (bool opt)
 {
   this->opt_for_collocation_ = opt;
 }
 
-ACE_INLINE CORBA::Boolean
+ACE_INLINE bool
 TAO_ORB_Core::optimize_collocation_objects () const
 {
   return this->opt_for_collocation_;
@@ -350,7 +350,7 @@ TAO_ORB_Core::thread_per_connection_timeout (ACE_Time_Value &timeout) const
 ACE_INLINE char const *
 TAO_ORB_Core::orbid () const
 {
-  return this->orbid_;
+  return this->orbid_.c_str ();
 }
 
 ACE_INLINE void

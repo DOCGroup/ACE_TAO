@@ -38,8 +38,7 @@ public:
   TAO_EC_RTCORBA_Factory (TAO_EC_Factory *body,
                           RTCORBA::ThreadpoolLanes const &lanes);
 
-  /// destructor...
-  ~TAO_EC_RTCORBA_Factory () override;
+  ~TAO_EC_RTCORBA_Factory () override = default;
 
   // Decorated methods...
   int init (int argc, ACE_TCHAR* argv[]) override;

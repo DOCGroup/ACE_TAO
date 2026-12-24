@@ -37,7 +37,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Method_Request
 {
 public:
-  ACE_Method_Request (const ACE_Method_Request &) = delete;
+  ACE_Method_Request (ACE_Method_Request const &) = delete;
   ACE_Method_Request &operator= (ACE_Method_Request const &) = delete;
   ACE_Method_Request (ACE_Method_Request &&) = delete;
   ACE_Method_Request &operator= (ACE_Method_Request &&) = delete;

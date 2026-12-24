@@ -11,6 +11,8 @@
 #include <fcntl.h>
 #include <io.h>
 #include <memory.h>
+#include <memory>
+#include <new>
 #include <process.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -20,17 +22,13 @@
 
 #include <Winsock2.h>
 
-// NULL is the documented way to check DLL handles, and this is plain
-// Windows code, not ACE, so we stick to the Microsoft way...
-// FUZZ: disable check_for_NULL
-
 // This is plain Windows code, not ACE. Therefore we disable
 // the check for ACE_OS
 // FUZZ: disable check_for_lack_ACE_OS
 
 // TEST_FUNC is the prototype for the called test's main entrypoint. It's
 // the normal C main.
-typedef int (*TEST_FUNC) (int argc, char *argv[]);
+using TEST_FUNC = int (*) (int argc, char *argv[]);
 
 // Thread entrypoints
 static unsigned int __stdcall test_control (void *param);
@@ -61,11 +59,7 @@ BOOL APIENTRY DllMain( HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 class Test
 {
 public:
-  Test () : dll_handle_ (NULL),
-            thr_handle_ (nullptr),
-            entry_ (nullptr),
-            running_ (false),
-            status_ (-1)
+  Test () : dll_handle_ (nullptr), thr_handle_ (nullptr), entry_ (nullptr), running_ (false), status_ (-1)
     {}
   ~Test ();
 
@@ -138,16 +132,16 @@ Peer::command ()
   // request-reply command lines, so we can make assumptions about a complete
   // line being available to make life easier.
   const int MAX_RECV = 1024;
-  char line[MAX_RECV], *p;
-  p = &line[0];
+  char line[MAX_RECV];
+  char *p = line;
   int count = 0, len = 0;
   while ((count = recv (this->handle_, p, MAX_RECV - len, 0)) > 0)
     {
       p[count] = '\0';
       len += count;
       p += count;
-      char *nl;
-      if ((nl = strchr (line, '\n')) == 0)
+      char *nl = strchr (line, '\n');
+      if (nl == nullptr)
         {
           continue;
         }
@@ -236,8 +230,8 @@ Peer::command ()
           return -1;
         }
       char *secs_s = strtok (nullptr, "\t \n\r");
-      int secs = 0;
-      if (secs_s == 0 || (secs = atoi (secs_s)) <= 0)
+      int const secs = secs_s != nullptr ? atoi (secs_s) : 0;
+      if (secs <= 0)
         {
           this->reply ("Malformed waitforfile command\n");
           return -1;
@@ -404,13 +398,14 @@ Test::start (const char *name)
     }
   char libspec[1024];
   sprintf (libspec, "%s.dll", name);
-  if ((this->dll_handle_ = LoadLibrary (libspec)) == NULL)
+  this->dll_handle_ = LoadLibrary (libspec);
+  if (this->dll_handle_ == nullptr)
     {
       return format_errmsg (GetLastError (), libspec);
     }
 
   this->entry_ = (TEST_FUNC) GetProcAddress (this->dll_handle_, "main");
-  if (this->entry_ == NULL)
+  if (this->entry_ == nullptr)
     {
       msg = format_errmsg (GetLastError (), "main");
       this->cleanup ();
@@ -473,10 +468,10 @@ Test::kill ()
 void
 Test::cleanup ()
 {
-  if (this->dll_handle_ != NULL)
+  if (this->dll_handle_ != nullptr)
     {
       FreeLibrary (this->dll_handle_);
-      this->dll_handle_ = NULL;
+      this->dll_handle_ = nullptr;
     }
   if (this->thr_handle_ != nullptr)
     {
@@ -543,7 +538,7 @@ test_control (void * /* param */)
       SOCKET peer;
       while ((peer = accept (acceptor, nullptr, nullptr)) != INVALID_SOCKET)
         {
-          Peer *p = new Peer (peer);
+          std::unique_ptr<Peer> p (new (std::nothrow) Peer (peer));
           if (p == nullptr)
             {
               perror ("Out of memory");
@@ -551,18 +546,22 @@ test_control (void * /* param */)
               peer = INVALID_SOCKET;
               continue;
             }
-          if (0 == _beginthreadex (0,            // security
-                                   64 * 1024,    // stack size
-                                   peer_svc,     // entrypoint
-                                   (void *)p,    // param
-                                   0,            // creation flags
-                                   0))           // ptr to thread id
+          uintptr_t const thread_handle = _beginthreadex (0,       // security
+                                                     64 * 1024,    // stack size
+                                                     peer_svc,     // entrypoint
+                                                     p.get (),     // param
+                                                     0,            // creation flags
+                                                     0);           // ptr to thread id
+          if (thread_handle == 0)
             {
               perror ("beginthreadex peer");
               closesocket (peer);
-              delete p;
             }
-          p = 0;
+          else
+            {
+              p.release ();
+              ::CloseHandle (reinterpret_cast<HANDLE> (thread_handle));
+            }
           peer = INVALID_SOCKET;
         }
       perror ("accept");
@@ -602,9 +601,9 @@ format_errmsg (unsigned int errcode, const char *prefix)
   static char errmsg[errmsgsize];
 
   sprintf (errmsg, "%s: ", prefix);
-  size_t const len = strlen (errmsg);
+  const size_t len = strlen (errmsg);
   char *next = &errmsg[len];
-  size_t const max_fmt = errmsgsize - len;
+  const size_t max_fmt = errmsgsize - len;
   if (0 != FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM |
                           FORMAT_MESSAGE_IGNORE_INSERTS,
                           0,
@@ -620,7 +619,7 @@ format_errmsg (unsigned int errcode, const char *prefix)
 
   errno = errcode;
   char *msg = _strerror (prefix);
-  sprintf (errmsg, "err %d: %s", errcode, msg);
+  sprintf (errmsg, "err %u: %s", errcode, msg);
   return errmsg;
 }
 

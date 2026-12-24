@@ -14,6 +14,7 @@
 #include "ace/LSOCK_CODgram.h"
 #include "ace/UNIX_Addr.h"
 #include "ace/svc_export.h"
+#include <iterator>
 
 #if !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 

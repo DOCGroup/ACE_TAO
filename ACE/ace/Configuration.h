@@ -29,7 +29,7 @@
 #include "ace/MMAP_Memory_Pool.h"
 #include "ace/Local_Memory_Pool.h"
 #include "ace/Synch_Traits.h"
-
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -101,12 +101,18 @@ public:
   /// Copy constructor, increments the reference count on the key.
   ACE_Configuration_Section_Key (ACE_Configuration_Section_Key const &rhs);
 
+  /// Move constructor, transferring the referenced key.
+  ACE_Configuration_Section_Key (ACE_Configuration_Section_Key &&rhs) noexcept;
+
   /// Destructor, decrements reference count on the referenced key.
   ~ACE_Configuration_Section_Key ();
 
   /// Assignment operator, increments reference count for this object
   /// and decrements it on @a rhs.
   ACE_Configuration_Section_Key &operator= (ACE_Configuration_Section_Key const &rhs);
+
+  /// Move assignment operator, transferring the referenced key.
+  ACE_Configuration_Section_Key &operator= (ACE_Configuration_Section_Key &&rhs) noexcept;
 private:
   ACE_Section_Key_Internal *key_ {};
 };
@@ -374,7 +380,7 @@ protected:
    * valid.  The path separator is allowed, except for the first character,
    * if @a allow_path is true.
    */
-  int validate_name (ACE_TCHAR const* name, int allow_path = 0);
+  int validate_name (ACE_TCHAR const * name, int allow_path = false);
 
   /**
    * Test to see if @a name is valid.  The default value for a key can be
@@ -404,7 +410,7 @@ class ACE_Export ACE_Section_Key_Win32 : public ACE_Section_Key_Internal
 {
 public:
   /// Constructor based on an HKEY
-  ACE_Section_Key_Win32 (HKEY hKey);
+  explicit ACE_Section_Key_Win32 (HKEY hKey);
 
   HKEY hKey_;
 
@@ -508,8 +514,8 @@ protected:
 
 // ACE_Allocator version
 
-using PERSISTENT_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_MMAP_Memory_Pool, ACE_MT_SYNCH::MUTEX>>;
-using HEAP_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_Local_Memory_Pool, ACE_MT_SYNCH::MUTEX>>;
+using PERSISTENT_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_MMAP_Memory_Pool, ACE_SYNCH::MUTEX>>;
+using HEAP_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_Local_Memory_Pool, ACE_SYNCH::MUTEX>>;
 
 /**
  * @class ACE_Configuration_ExtId
@@ -521,15 +527,9 @@ using HEAP_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_Local_Memory_Pool, A
 class ACE_Export ACE_Configuration_ExtId
 {
 public:
-  /// Defeault ctor
   ACE_Configuration_ExtId () = default;
-
-  /// Named constructor
   explicit ACE_Configuration_ExtId (ACE_TCHAR const * name);
-
-  /// Copy ctor
   ACE_Configuration_ExtId (ACE_Configuration_ExtId const & rhs);
-
   ~ACE_Configuration_ExtId () = default;
   ACE_Configuration_ExtId& operator= (ACE_Configuration_ExtId const & rhs);
 
@@ -547,11 +547,15 @@ public:
   /// ACE_Hash_Map_Manager.
   u_long hash  () const;
 
-  // = Data members.
+  /// @name Stored name
+  /// @{
   ACE_TCHAR const * name_ {};
+  /// @}
 
-  // Accessors
+  /// @name Accessors
+  /// @{
   ACE_TCHAR const *name ();
+  /// @}
 };
 
 using SUBSECTION_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, int>;
@@ -579,17 +583,15 @@ public:
   /// Binary constructor, takes ownership of data
   ACE_Configuration_Value_IntId (void* data, size_t length);
 
-  /// Copy ctor
   ACE_Configuration_Value_IntId (ACE_Configuration_Value_IntId const & rhs);
-
   ~ACE_Configuration_Value_IntId () = default;
-
   ACE_Configuration_Value_IntId& operator= (
     ACE_Configuration_Value_IntId const & rhs);
 
   void free (ACE_Allocator *alloc);
 
-  // = Data members.
+  /// @name Stored value
+  /// @{
 
   /**
    * Points to the string value or binary data or IS the integer
@@ -600,7 +602,8 @@ public:
     void *     ptr_;
     u_int      int_;
   }                             data_;
-  size_t                        length_;
+  size_t                        length_ {};
+  /// @}
 };
 
 using VALUE_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, ACE_Configuration_Value_IntId>;
@@ -620,26 +623,22 @@ class ACE_Export ACE_Configuration_Section_IntId
 {
 public:
   ACE_Configuration_Section_IntId ();
-
-  /// Named ctor
   ACE_Configuration_Section_IntId (VALUE_MAP* value_hash_map,
                                    SUBSECTION_MAP* section_hash_map);
-
-  /// Copy ctor
   ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const & rhs);
-
   ~ACE_Configuration_Section_IntId () = default;
-
   ACE_Configuration_Section_IntId& operator= (
     ACE_Configuration_Section_IntId const & rhs);
 
   /// Frees the hash table and all its values
   void free (ACE_Allocator *alloc);
 
-  // = Data Members.
+  /// @name Section maps
+  /// @{
   VALUE_MAP* value_hash_map_ {};
 
   SUBSECTION_MAP* section_hash_map_ {};
+  /// @}
 };
 
 using SECTION_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, ACE_Configuration_Section_IntId>;
@@ -647,6 +646,11 @@ using SECTION_HASH = ACE_Hash_Map_Manager_Ex<ACE_Configuration_ExtId, ACE_Config
 
 /// Deprecated typedef.  Use the SECTION_HASH::ENTRY trait instead.
 using SECTION_ENTRY = SECTION_HASH::ENTRY;
+
+struct ACE_Configuration_Path_Deleter
+{
+  void operator() (ACE_TCHAR* path) const;
+};
 
 /**
  * @class ACE_Configuration_Section_Key_Heap
@@ -661,22 +665,21 @@ class ACE_Export ACE_Configuration_Section_Key_Heap
 {
 public:
   /// Constructor based on the full path of the section
-  ACE_Configuration_Section_Key_Heap (ACE_TCHAR const* path);
+  explicit ACE_Configuration_Section_Key_Heap (ACE_TCHAR const * path);
 
   /// The path itself
-  ACE_TCHAR* path_;
+  std::unique_ptr<ACE_TCHAR, ACE_Configuration_Path_Deleter> path_;
 
   /// The value iterator
-  VALUE_HASH::ITERATOR* value_iter_;
+  std::unique_ptr<VALUE_HASH::ITERATOR> value_iter_ {};
 
   /// The sub section iterator
-  SUBSECTION_HASH::ITERATOR* section_iter_;
+  std::unique_ptr<SUBSECTION_HASH::ITERATOR> section_iter_ {};
 
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Destructor - will delete the iterators
-  ~ACE_Configuration_Section_Key_Heap () override;
+  ~ACE_Configuration_Section_Key_Heap () override = default;
 
   // Not used
   ACE_Configuration_Section_Key_Heap (ACE_Configuration_Section_Key_Heap const & rhs);
@@ -807,7 +810,7 @@ private:
   ACE_Configuration_Heap (ACE_Configuration_Heap const & rhs);
   ACE_Configuration_Heap& operator= (ACE_Configuration_Heap const & rhs);
 
-  ACE_Allocator *allocator_;
+  std::unique_ptr<ACE_Allocator> allocator_ {};
   SECTION_MAP *index_ {};
   size_t default_map_size_ {};
 };

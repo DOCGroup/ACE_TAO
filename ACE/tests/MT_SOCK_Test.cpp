@@ -83,8 +83,9 @@ client (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: Sending data...\n"));
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
-    if (cli_stream.send_n (c, 1) == -1)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
+    {
+      if (cli_stream.send_n (c, 1) == -1)
       {
         // This is, I believe, more of an issue with WinXP-64 _server_
         // side, but we can trap it here since we know we're connecting
@@ -112,6 +113,7 @@ client (void *arg)
         cli_stream.close();
         return ACE_THR_FUNC_RETURN_NULL;
       }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) client: Closing writer...\n")));
@@ -176,7 +178,7 @@ server (void *arg)
   // Add a sleep() to allow the client threads to complete.
   ACE_OS::sleep(def_timeout);
 
-  int num_clients_connected = 0;
+  int num_clients_connected {};
 
   // Performs the iterative server activities.
   for (;;)
@@ -358,7 +360,7 @@ spawn (int num_clients)
             {
             case -1:
               ACE_ERROR ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) %p\n"), "spawn: fork failed"));
+                          ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("spawn: fork failed")));
               i = num_clients;
               // Break out of 'for' loop.
               break;
@@ -388,7 +390,7 @@ spawn (int num_clients)
       ACE_DEBUG((LM_DEBUG, "Spawning server...\n"));
 
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
+          (server,
            &peer_acceptor,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
@@ -400,7 +402,7 @@ spawn (int num_clients)
 
       if (ACE_Thread_Manager::instance ()->spawn_n
           (num_clients,
-           ACE_THR_FUNC (client),
+           client,
            &server_addr,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,

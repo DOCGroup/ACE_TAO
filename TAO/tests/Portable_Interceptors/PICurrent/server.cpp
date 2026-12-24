@@ -1,5 +1,4 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "ace/OS_NS_unistd.h"
 
 #include "test_i.h"
@@ -10,6 +9,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_strings.h"
 
+#include <memory>
+
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 
 extern PortableInterceptor::SlotId slot_id;
@@ -18,7 +19,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   bool error {};
-  for(int i = 1; i < argc; ++i)
+  for (int i = 1; i < argc; ++i)
     {
       if (ACE_OS::strncasecmp (argv[i], ACE_TEXT ("-ORB"), 4) != 0)
         {
@@ -42,12 +43,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
 #endif /* ACE_HAS_THREADS */
               ++i;
               if (i < argc)
-#if defined (ACE_HAS_THREADS)
-                argv[i] = const_cast<ACE_TCHAR*> (ACE_TEXT("static Server_Strategy_Factory \"-ORBConcurrency thread-per-connection\""));
-#else
-                ACE_DEBUG ((LM_DEBUG, "NOTE: Non-threaded build.  "
-                                      "Defaulting to single threaded.\n"));
-#endif /* ACE_HAS_THREADS */
+                {
+  #if defined (ACE_HAS_THREADS)
+                  argv[i] = const_cast<ACE_TCHAR*> (ACE_TEXT("static Server_Strategy_Factory "
+                                                              "\"-ORBConcurrency thread-per-connection\""));
+  #else
+                  ACE_DEBUG ((LM_DEBUG, "NOTE: Non-threaded build.  "
+                                        "Defaulting to single threaded.\n"));
+  #endif /* ACE_HAS_THREADS */
+                }
               else
               {
                 error = true;
@@ -80,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      PortableInterceptor::ORBInitializer_ptr temp_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       ServerORBInitializer,
@@ -147,8 +150,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the IOR to it.
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,

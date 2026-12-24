@@ -2,8 +2,6 @@
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/NotifyExtC.h"
-#include "ace/OS_NS_stdio.h"
-
 #include "Messenger_i.h"
 #include "StructuredEventSupplier_i.h"
 #include "Priorities.h"
@@ -79,17 +77,16 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
-  StructuredEventSupplier_i *servant =
-    new StructuredEventSupplier_i (orb_.in ());
+  PortableServer::Servant_var<StructuredEventSupplier_i> servant = new StructuredEventSupplier_i (orb_.in ());
 
   CORBA::Object_var poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in ());
-  PortableServer::POAManager_var mgr = poa->the_POAManager ();
+  PortableServer::POAManager_var manager = poa->the_POAManager ();
 
-  mgr->activate ();
-  PortableServer::ObjectId_var objectId = poa->activate_object (servant);
+  manager->activate ();
+  PortableServer::ObjectId_var object_id = poa->activate_object (servant.in ());
 
-  CORBA::Object_var supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var supplier_obj = poa->id_to_reference (object_id.in ());
 
   CosNotifyComm::StructuredPushSupplier_var supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
@@ -102,13 +99,10 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
-  ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
-                 user_name, subject, message);
-  //cout << "Message from: " << user_name << endl;
-  //cout << "Subject:      " << subject << endl;
-  //cout << "Message:      " << message << endl;
+  std::cout << "Message from: " << user_name << "\n"
+            << "Subject:      " << subject << "\n"
+            << "Message:      " << message << std::endl;
 
-  // Event Definition
   CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
@@ -126,7 +120,6 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   event.filterable_data[2].name = CORBA::string_dup ("Message:");
   event.filterable_data[2].value <<= message;
 
-  std::cout << "pushing " << std::endl;
   current_->the_priority (HIGH_PRIORITY);
   consumer_proxy_->push_structured_event (event);
 

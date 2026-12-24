@@ -10,15 +10,9 @@ Top_i::shape ()
   return CORBA::string_dup ("a point.");
 }
 
-Left_i::Left_i ()
-{
-  // No-op.
-}
+Left_i::Left_i () = default;
 
-Left_i::~Left_i ()
-{
-  // No-op.
-}
+Left_i::~Left_i () = default;
 
 char *
 Left_i::shape ()
@@ -40,13 +34,6 @@ char *
 Right_i::shape ()
 {
   return CORBA::string_dup ("the right line");
-}
-
-char *
-Right_i::color ()
-{
-  return CORBA::string_dup ("red");
-  //
 }
 
 CORBA::Long

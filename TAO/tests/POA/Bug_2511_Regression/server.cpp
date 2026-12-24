@@ -7,19 +7,17 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
+#include "tao/PortableServer/ServantLocatorC.h"
 #include <cstring>
 #include <memory>
-#include "tao/PortableServer/ServantLocatorC.h"
-#include "tao/CDR.h"
 
-int postCount = 0;
-int errorCount {};
+static int errorCount {};
 
 class test_i :
   public virtual POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa);
+  explicit test_i (PortableServer::POA_ptr poa);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -61,7 +59,7 @@ class Servant_Locator :
   public PortableServer::ServantLocator
 {
 public:
-  Servant_Locator (PortableServer::POA_ptr poa);
+  explicit Servant_Locator (PortableServer::POA_ptr poa);
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
   Servant_Locator &operator= (Servant_Locator const &) = delete;
@@ -123,7 +121,6 @@ Servant_Locator::postinvoke (PortableServer::ObjectId const &oid,
                              PortableServer::ServantLocator::Cookie,
                              PortableServer::Servant)
 {
-  ++postCount;
   CORBA::String_var name =
     PortableServer::ObjectId_to_string (oid);
 
@@ -192,9 +189,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           caught = true;
         }
       if (!caught)
-        {
-          ++errorCount;
-        }
+      {
+        ++errorCount;
+      }
 
       caught = false;
       try
@@ -207,9 +204,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           caught = true;
         }
       if (!caught)
-        {
-          ++errorCount;
-        }
+      {
+        ++errorCount;
+      }
 
       orb->destroy ();
     }

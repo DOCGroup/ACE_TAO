@@ -30,8 +30,7 @@ class TAO_Export TAO_LRU_Connection_Purging_Strategy
   : public TAO_Connection_Purging_Strategy
 {
 public:
-  /// The constructor
-  TAO_LRU_Connection_Purging_Strategy (int cache_maximum);
+  explicit TAO_LRU_Connection_Purging_Strategy (int cache_maximum);
 
   ~TAO_LRU_Connection_Purging_Strategy () override = default;
 

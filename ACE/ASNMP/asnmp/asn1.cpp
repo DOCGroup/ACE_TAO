@@ -43,7 +43,6 @@
 
 #include "asnmp/asn1.h"
 #include "asnmp/snmp.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Global_Macros.h"
 #include <cstring>
 
@@ -91,7 +90,9 @@ u_char * asn1::parse_int(u_char *data,
   }
   *datalength -= (int)asn_length + (bufp - data);
   if (*bufp & 0x80)
-    value = -1; /* integer is negative */
+    {
+      value = -1; /* integer is negative */
+    }
   while(asn_length--)
     {
       value = (value << 8) | *bufp++;
@@ -1000,7 +1001,7 @@ struct snmp_pdu * cmu_snmp::pdu_create( int command)
   struct snmp_pdu *pdu;
 
   ACE_NEW_RETURN(pdu, snmp_pdu, nullptr);
-  ACE_OS::memset((char *)pdu, 0,sizeof(struct snmp_pdu));
+  std::memset (pdu, 0, sizeof (struct snmp_pdu));
   pdu->command = command;
   pdu->errstat = 0;
   pdu->errindex = 0;
@@ -1014,7 +1015,7 @@ struct snmp_pdu * cmu_snmp::pdu_create( int command)
 void cmu_snmp::free_pdu( struct snmp_pdu *pdu)
 {
   ACE_TRACE("cmu_snmp::free_pdu");
-  struct variable_list *vp, *ovp;
+  struct variable_list *vp;
 
   vp = pdu->variables;
   while(vp){
@@ -1028,7 +1029,7 @@ void cmu_snmp::free_pdu( struct snmp_pdu *pdu)
     {
       delete [] vp->val.string;
     }
-    ovp = vp;
+    struct variable_list *ovp = vp;
     // go to the next one
     vp = vp->next_variable;
     // release up vb itself
@@ -1151,7 +1152,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         vars->type = ( u_char) smival->syntax;
         ACE_NEW(vars->val.counter64, counter64);
         vars->val_len = sizeof(struct counter64);
-        std::memcpy (vars->val.counter64, &(smival->value.hNumber), sizeof (SmiCNTR64));
+        std::memcpy (vars->val.counter64, &smival->value.hNumber, sizeof (SmiCNTR64));
       }
       break;
     } // end switch
@@ -1257,7 +1258,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
     data = asn1::build_unsigned_int64(data,
                                     listlength,
                                     var_val_type,
-                                    (struct counter64 *)var_val,
+                                    reinterpret_cast<counter64 *> (var_val),
                                     var_val_len);
     break;
 
@@ -1383,7 +1384,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     cp = asn1::build_objid( packet,
                          &length,
                  (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_OBJECT_ID),
-                         (oid *)pdu->enterprise,
+                         pdu->enterprise,
                          pdu->enterprise_length);
     if (cp == nullptr)
     {
@@ -1595,7 +1596,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
   int       len, four;
   u_char community[256];
   int community_length = 256;
-  struct variable_list *vp = 0;
+  struct variable_list *vp {};
   oid       objid[MAX_NAME_LEN], *op;
 
   // authenticates message and returns length if valid
@@ -1771,9 +1772,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     case SMI_COUNTER64:
       ACE_NEW_RETURN(vp->val.counter64, counter64, -1);
       vp->val_len = sizeof(struct counter64);
-      asn1::parse_unsigned_int64(var_val, &len, &vp->type,
-                               (struct counter64 *)vp->val.counter64,
-                               sizeof(*vp->val.counter64));
+      asn1::parse_unsigned_int64(var_val, &len, &vp->type, vp->val.counter64, sizeof(*vp->val.counter64));
       break;
 
     case ASN_OCTET_STR:

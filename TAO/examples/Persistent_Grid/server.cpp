@@ -17,10 +17,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
-      else
-        {
-          server.run ();
-        }
+      server.run ();
     }
   catch (CORBA::UserException const &userex)
     {

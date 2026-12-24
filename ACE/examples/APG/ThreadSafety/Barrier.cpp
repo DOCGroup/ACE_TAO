@@ -31,7 +31,8 @@ public:
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t: %D) Started\n")));
 
     while (handle_command_requests () > 0)
-      ;
+      {
+      }
 
     shutdown_barrier_.wait ();
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t: %D) Ended\n")));

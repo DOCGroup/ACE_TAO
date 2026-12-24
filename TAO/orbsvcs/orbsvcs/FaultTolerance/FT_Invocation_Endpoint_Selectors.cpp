@@ -11,10 +11,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_FT_Invocation_Endpoint_Selector::TAO_FT_Invocation_Endpoint_Selector ()
-  : TAO_Default_Endpoint_Selector ()
-{
-}
+TAO_FT_Invocation_Endpoint_Selector::TAO_FT_Invocation_Endpoint_Selector () = default;
 
 TAO_FT_Invocation_Endpoint_Selector::~TAO_FT_Invocation_Endpoint_Selector () = default;
 
@@ -23,14 +20,12 @@ TAO_FT_Invocation_Endpoint_Selector::select_endpoint (
     TAO::Profile_Transport_Resolver *r,
     ACE_Time_Value *val)
 {
-  bool retval = this->select_primary (r, val);
-
-  if (retval)
+  if (this->select_primary (r, val))
   {
     return;
   }
 
-  retval = this->select_secondary (r, val);
+  this->select_secondary (r, val);
 
   // If we get here and still haven't found a primary or
   // secondary then we used to throw a TRANSIENT exception here.
@@ -46,7 +41,7 @@ TAO_FT_Invocation_Endpoint_Selector::select_endpoint (
 bool
 TAO_FT_Invocation_Endpoint_Selector::select_primary (
     TAO::Profile_Transport_Resolver *r,
-    ACE_Time_Value *max_wait_time)
+    ACE_Time_Value *max_wait_time) const
 {
   // Set lock, as forward_profiles might be deleted concurrently.
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -108,7 +103,7 @@ TAO_FT_Invocation_Endpoint_Selector::select_primary (
 bool
 TAO_FT_Invocation_Endpoint_Selector::select_secondary (
     TAO::Profile_Transport_Resolver *r,
-    ACE_Time_Value *max_wait_time)
+    ACE_Time_Value *max_wait_time) const
 {
   // Set lock, as forward_profiles might be deleted concurrently.
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
@@ -168,8 +163,8 @@ TAO_FT_Invocation_Endpoint_Selector::select_secondary (
 bool
 TAO_FT_Invocation_Endpoint_Selector::try_connect (
     TAO::Profile_Transport_Resolver *r,
-    TAO_Profile *profile,
-    ACE_Time_Value *max_wait_time)
+    TAO_Profile * const profile,
+    ACE_Time_Value *max_wait_time) const
 {
   r->profile (profile);
 
@@ -203,8 +198,7 @@ TAO_FT_Invocation_Endpoint_Selector::try_connect (
 }
 
 bool
-TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (
-    TAO_Profile *pfile)
+TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (TAO_Profile const * const pfile) const
 {
   if (!pfile)
   {
@@ -215,8 +209,7 @@ TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (
   tagged_component.tag = IOP::TAG_FT_PRIMARY;
 
   // Get the tagged component from the  profile
-  TAO_Tagged_Components &pfile_tagged =
-    pfile->tagged_components ();
+  TAO_Tagged_Components const &pfile_tagged = pfile->tagged_components ();
 
   // Search for the TaggedComponent that we want
   if (pfile_tagged.get_component (tagged_component) != 1)

@@ -22,7 +22,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
       static CORBA::TypeCode_ptr const tcs[] =
       {
@@ -84,14 +84,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::TypeCode::_tc_BadKind
       };
 
-      static int n = sizeof (tcs) / sizeof (tcs[0]);
-
-      for (CORBA::TypeCode_ptr const *i = tcs;
-           i != tcs + n;
-           ++i)
+      for (CORBA::TypeCode_ptr const tc : tcs)
         {
-          CORBA::TypeCode_ptr tc = *i;
-
           CORBA::TCKind const k = tc->kind ();
 
           switch (k)

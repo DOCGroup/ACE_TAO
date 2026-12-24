@@ -20,8 +20,7 @@ class Sender_QoS_Event_Handler : public ACE_Event_Handler
 public:
   Sender_QoS_Event_Handler () = delete;
 
-  Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
-                            ACE_QoS_Session *qos_session);
+  Sender_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos, ACE_QoS_Session *qos_session);
   ~Sender_QoS_Event_Handler () override = default;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler const &) = delete;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler &&) = delete;
@@ -37,7 +36,8 @@ public:
   int handle_qos (ACE_HANDLE fd) override;
 
 private:
-  ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;
+  /// Borrowed socket; the caller keeps it alive for the handler's lifetime.
+  ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos_;
   ACE_QoS_Session *qos_session_ {};
 };
 

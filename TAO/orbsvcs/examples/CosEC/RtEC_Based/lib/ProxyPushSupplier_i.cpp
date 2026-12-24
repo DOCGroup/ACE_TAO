@@ -20,7 +20,8 @@ class TAO_CosEC_PushConsumerWrapper :
   public POA_RtecEventComm::PushConsumer
 {
 public:
-  TAO_CosEC_PushConsumerWrapper (CosEventComm::PushConsumer_ptr consumer);
+  explicit TAO_CosEC_PushConsumerWrapper (CosEventComm::PushConsumer_ptr consumer);
+
   ~TAO_CosEC_PushConsumerWrapper () override = default;
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper const &) = delete;
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper &&) = delete;
@@ -85,8 +86,7 @@ TAO_CosEC_ProxyPushSupplier_i::TAO_CosEC_ProxyPushSupplier_i
   (RtecEventChannelAdmin::ConsumerQOS const &qos,
    RtecEventChannelAdmin::ProxyPushSupplier_ptr pps)
   : qos_ (qos),
-    pps_ (RtecEventChannelAdmin::ProxyPushSupplier::_duplicate (pps)),
-    wrapper_ (0)
+    pps_ (RtecEventChannelAdmin::ProxyPushSupplier::_duplicate (pps))
 {
 }
 
@@ -138,9 +138,9 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   this->wrapper_ = auto_wrapper.release ();
 }
 
-int
-TAO_CosEC_ProxyPushSupplier_i::connected ()
+bool
+TAO_CosEC_ProxyPushSupplier_i::connected () const
 {
-  return this->wrapper_ == 0 ? 0 : 1;
+  return this->wrapper_ != nullptr;
 }
 

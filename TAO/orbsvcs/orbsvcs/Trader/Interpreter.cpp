@@ -1,20 +1,13 @@
 #include "orbsvcs/Trader/Interpreter.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_SYNCH_MUTEX TAO_Interpreter::parserMutex__;
 
-TAO_Interpreter::TAO_Interpreter ()
-  : root_ (nullptr)
-{
-}
+TAO_Interpreter::TAO_Interpreter () = default;
 
-TAO_Interpreter::~TAO_Interpreter ()
-{
-  delete root_;
-}
+TAO_Interpreter::~TAO_Interpreter () = default;
 
 int
 TAO_Interpreter::build_tree (char const *constraints)
@@ -32,22 +25,22 @@ TAO_Interpreter::build_tree (char const *constraints)
 
   if (return_value == 0 && yyval.constraint_ != nullptr)
     {
-      this->root_ = yyval.constraint_;
+      this->root_.reset (yyval.constraint_);
     }
   else
     {
       while (yylex () > 0)
         continue;
-      this->root_ = nullptr;
+      this->root_.reset ();
     }
 
   return return_value;
 }
 
-int
+bool
 TAO_Interpreter::is_empty_string (char const *str)
 {
-  int return_value {};
+  bool return_value {};
 
   if (str != nullptr)
     {
@@ -64,16 +57,16 @@ TAO_Interpreter::is_empty_string (char const *str)
 
       if (str[i] == '\0')
         {
-          return_value = 1;
+          return_value = true;
         }
     }
 
   return return_value;
 }
 
-char* TAO_Lex_String_Input::string_ = nullptr;
-char* TAO_Lex_String_Input::current_ = nullptr;
-char* TAO_Lex_String_Input::end_ = nullptr;
+char* TAO_Lex_String_Input::string_ {};
+char* TAO_Lex_String_Input::current_ {};
+char* TAO_Lex_String_Input::end_ {};
 
 // Routine to have Lex read its input from the constraint string.
 

@@ -21,10 +21,10 @@
 =====================================================================*/
 
 #include "asnmp/ctr64.h"
+#include <cstdio>
 #include <memory>
-#include "ace/OS_NS_stdio.h"
 
-#define MAX32 4294967295u
+static constexpr ACE_UINT64 counter64_base = 1ULL << 32;
 
 SmiUINT32 Counter64::get_syntax()
 {
@@ -38,15 +38,12 @@ Counter64::Counter64 (unsigned long hiparm, unsigned long loparm)
   smival.value.hNumber.lopart = loparm;
 }
 
-//------------------[ constructor with low value only ]------------------
 Counter64::Counter64 (ACE_UINT64 llw)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
-  smival.value.hNumber.hipart = static_cast<unsigned long> (llw >> 32);
-  smival.value.hNumber.lopart = static_cast<unsigned long> (llw) & 0xffffffff;
+  *this = llw;
 }
 
-//------------------[ copy constructor ]---------------------------------
 Counter64::Counter64 (Counter64 const &ctr64)
   : SnmpSyntax (ctr64)
 {
@@ -54,9 +51,6 @@ Counter64::Counter64 (Counter64 const &ctr64)
   smival.value.hNumber.hipart = ctr64.high();
   smival.value.hNumber.lopart = ctr64.low();
 }
-
-//------------------[ destructor ]---------------------------------
-Counter64::~Counter64() = default;
 
 /// Return the high part.
 unsigned long Counter64::high() const
@@ -71,13 +65,13 @@ unsigned long Counter64::low() const
 }
 
 /// Set the high part.
-void Counter64::set_high( const unsigned long h)
+void Counter64::set_high (unsigned long h)
 {
   smival.value.hNumber.hipart = h;
 }
 
 /// Set the low part.
-void Counter64::set_low( const unsigned long l)
+void Counter64::set_low (unsigned long l)
 {
   smival.value.hNumber.lopart = l;
 }
@@ -86,7 +80,7 @@ void Counter64::set_low( const unsigned long l)
 long double Counter64::to_long_double () const
 {
   long double ld = this->high();
-  ld *= MAX32;
+  ld *= counter64_base;
   ld += this->low();
   return ld;
 }
@@ -95,10 +89,11 @@ long double Counter64::to_long_double () const
 /// Conversion semantics differ from the prior version.
 Counter64 &Counter64::assign (long double ld)
 {
-   smival.syntax = sNMP_SYNTAX_CNTR64;
-   unsigned long h = smival.value.hNumber.hipart = static_cast<unsigned long> (ld / MAX32);
-   smival.value.hNumber.lopart = static_cast<unsigned long> (ld - h);
-   return *this;
+  smival.syntax = sNMP_SYNTAX_CNTR64;
+  unsigned long const high_word = static_cast<unsigned long> (ld / counter64_base);
+  smival.value.hNumber.hipart = high_word;
+  smival.value.hNumber.lopart = static_cast<unsigned long> (ld - static_cast<long double> (high_word) * counter64_base);
+  return *this;
 }
 
 SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
@@ -137,11 +132,11 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 }
 
 /// Overloaded assignment.
-Counter64& Counter64::operator=( const ACE_UINT64 rhs)
+Counter64 &Counter64::operator= (ACE_UINT64 rhs)
 {
-   smival.value.hNumber.hipart = static_cast<unsigned long> (rhs >> 32);
-   smival.value.hNumber.lopart = static_cast<unsigned long> (rhs);
-   return *this;
+  smival.value.hNumber.hipart = static_cast<unsigned long> (rhs >> 32);
+  smival.value.hNumber.lopart = static_cast<ACE_UINT32> (rhs);
+  return *this;
 }
 
 /// Overloaded assignment.
@@ -153,9 +148,9 @@ Counter64 &Counter64::operator= (Counter64 const &rhs)
 }
 
 /// Otherwise, behave like an unsigned long integer.
-Counter64::operator ACE_UINT64()
+Counter64::operator ACE_UINT64() const
 {
-  ACE_UINT64 val = smival.value.hNumber.hipart;
+  ACE_UINT64 val = static_cast<ACE_UINT64> (smival.value.hNumber.hipart);
   val = val << 32; // shift right 4 bytes
   val |= smival.value.hNumber.lopart;
   return val;
@@ -164,7 +159,7 @@ Counter64::operator ACE_UINT64()
 /// Create a new instance of this value.
 SnmpSyntax* Counter64::clone() const
 {
-  return ( SnmpSyntax *) new Counter64(*this);
+  return new Counter64(*this);
 }
 
 int Counter64::valid() const
@@ -178,12 +173,12 @@ char const *Counter64::to_string ()
 {
   if ( high() != 0 )
     {
-      ACE_OS::sprintf(output_buffer, "0x%X%08X",
-                      static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
+      std::snprintf (output_buffer, sizeof output_buffer, "0x%X%08X",
+                     static_cast<unsigned int> (high()), static_cast<unsigned int> (low()));
     }
   else
   {
-    ACE_OS::sprintf(output_buffer, "%d", (int) low());
+    std::snprintf (output_buffer, sizeof output_buffer, "%lu", low());
   }
   return output_buffer;
 }

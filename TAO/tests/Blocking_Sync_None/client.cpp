@@ -3,10 +3,12 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_sys_time.h"
+#include "ace/OS_NS_stdlib.h"
+#include <string>
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
   int iterations {1000};
 };
 
@@ -14,10 +16,10 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -43,7 +45,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -53,15 +55,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
 
       Test::Blocking_Sync_None_var const blocking_sync_none = Test::Blocking_Sync_None::_narrow (tmp.in ());
 
       if (CORBA::is_nil (blocking_sync_none.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "ERROR: Nil reference in Blocking_Sync_None reference <%s>\n",
-                             options.ior),
+                             ACE_TEXT ("ERROR: Nil reference in Blocking_Sync_None reference <%s>\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -96,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Test running . . .\n"));
       int blocked_calls {};
-      for (int i = 0; i != options.iterations; ++i)
+      for (int iteration {}; iteration != options.iterations; ++iteration)
         {
           ACE_Time_Value const start = ACE_OS::gettimeofday ();
 

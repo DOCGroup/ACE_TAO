@@ -10,8 +10,6 @@ TAO_Notify_Method_Request_Updates::TAO_Notify_Method_Request_Updates (TAO_Notify
 {
 }
 
-TAO_Notify_Method_Request_Updates::~TAO_Notify_Method_Request_Updates () = default;
-
 int
 TAO_Notify_Method_Request_Updates::execute ()
 {
@@ -23,8 +21,6 @@ TAO_Notify_Method_Request_Updates_No_Copy::TAO_Notify_Method_Request_Updates_No_
   : TAO_Notify_Method_Request_Updates_No_Copy_Base (added, removed, proxy)
 {
 }
-
-TAO_Notify_Method_Request_Updates_No_Copy::~TAO_Notify_Method_Request_Updates_No_Copy () = default;
 
 TAO_Notify_Method_Request_Queueable*
 TAO_Notify_Method_Request_Updates_No_Copy::copy ()

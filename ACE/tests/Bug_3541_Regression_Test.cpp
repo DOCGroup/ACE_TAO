@@ -19,7 +19,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3541_Regression_Test"));
 
-  int ret = 0;
+  int ret {};
 
 #if defined(ACE_WIN32)
   int lastError;
@@ -85,8 +85,8 @@ run_main (int, ACE_TCHAR *[])
     ret = -1;
 
     ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_Semaphore(%s) failed - lock %d lastError %d\n"),
-                semaphoreName, semaphoreLock, lastError));
+                ACE_TEXT ("ACE_Semaphore(%s) failed - lock %@ lastError %d\n"),
+                semaphoreName, reinterpret_cast<void *> (semaphoreLock), lastError));
   }
   else
   {
@@ -96,16 +96,16 @@ run_main (int, ACE_TCHAR *[])
 
     lastError = ACE_OS::last_error();
 
-    ACE_sema_t const &semaphoreLock = semaphore1.lock();
+    ACE_sema_t const &semaphore1Lock = semaphore1.lock();
 
-    if ((semaphoreLock == ACE_INVALID_HANDLE) ||
+    if ((semaphore1Lock == ACE_INVALID_HANDLE) ||
         (lastError != ERROR_ALREADY_EXISTS))
     {
       ret = -1;
 
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("ACE_Semaphore(%s) failed - lock %d lastError %d\n"),
-                  semaphoreName, semaphoreLock, lastError));
+                  ACE_TEXT ("ACE_Semaphore(%s) failed - lock %@ lastError %d\n"),
+                  semaphoreName, reinterpret_cast<void *> (semaphore1Lock), lastError));
     }
   }
 
@@ -126,8 +126,8 @@ run_main (int, ACE_TCHAR *[])
     ret = -1;
 
     ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_Mutex(%s) failed - lock %d lastError %d\n"),
-                mutexName, mutexLock, lastError));
+                ACE_TEXT ("ACE_Mutex(%s) failed - lock %@ lastError %d\n"),
+                mutexName, reinterpret_cast<void *> (mutexLock.proc_mutex_), lastError));
   }
   else
   {
@@ -136,16 +136,16 @@ run_main (int, ACE_TCHAR *[])
 
     lastError = ACE_OS::last_error();
 
-    ACE_mutex_t const &mutexLock = mutex1.lock();
+    ACE_mutex_t const &mutex1Lock = mutex1.lock();
 
-    if ((mutexLock.proc_mutex_ == ACE_INVALID_HANDLE) ||
+    if ((mutex1Lock.proc_mutex_ == ACE_INVALID_HANDLE) ||
         (lastError != ERROR_ALREADY_EXISTS))
     {
       ret = -1;
 
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("ACE_Mutex(%s) failed - lock %d lastError %d\n"),
-                  mutexName, mutexLock, lastError));
+                  ACE_TEXT ("ACE_Mutex(%s) failed - lock %@ lastError %d\n"),
+                  mutexName, reinterpret_cast<void *> (mutex1Lock.proc_mutex_), lastError));
     }
   }
 

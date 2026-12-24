@@ -11,19 +11,11 @@
 //               Test_Var_Struct
 
 Test_Var_Struct::Test_Var_Struct ()
-  : opname_ (CORBA::string_dup ("test_var_struct")),
+  : opname_ ("test_var_struct"),
     inout_ (new Param_Test::Var_Struct),
     out_ (new Param_Test::Var_Struct),
     ret_ (new Param_Test::Var_Struct)
 {
-}
-
-Test_Var_Struct::~Test_Var_Struct ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -75,7 +67,7 @@ Test_Var_Struct::init_parameters (Param_Test_ptr)
   this->in_.seq.length (len);
 
   // now set each individual element
-  for (CORBA::ULong i = 0; i < this->in_.seq.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.seq.length (); ++i)
     {
       // generate some arbitrary string to be filled into the ith location in
       // the sequence
@@ -156,7 +148,7 @@ Test_Var_Struct::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_.seq.length () && flag; ++i)
+  for (CORBA::ULong i {}; i < this->in_.seq.length () && flag; ++i)
         {
           if (std::strcmp (this->in_.seq[i], this->inout_->seq[i]) ||
               std::strcmp (this->in_.seq[i], this->out_->seq[i]) ||

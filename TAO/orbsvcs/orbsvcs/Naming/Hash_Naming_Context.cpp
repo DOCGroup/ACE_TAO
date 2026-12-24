@@ -4,8 +4,8 @@
  */
 
 #include "orbsvcs/Naming/Hash_Naming_Context.h"
-#include <cstring>
 #include "orbsvcs/Naming/nsconf.h"
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

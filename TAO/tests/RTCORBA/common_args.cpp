@@ -1,10 +1,9 @@
 #include "ace/Read_Buffer.h"
-#include <cstdlib>
-#include <cstring>
 #include "ace/Array_Base.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_math.h"
-#include "ace/OS_NS_stdlib.h"
+#include <cstdlib>
+#include <cstring>
 
 using ULong_Array = ACE_Array_Base<CORBA::ULong>;
 
@@ -29,8 +28,8 @@ get_priority_bands (char const *test_type,
 
   ACE_Read_Buffer reader (file, true);
 
-  char *string =
-    reader.read (EOF, ' ', '\0');
+  ACE_Read_Buffer_Unique_Ptr string (
+    reader.read (EOF, ' ', '\0'), {reader.alloc ()});
 
   // Check for empty bands file.
   if (string == nullptr)
@@ -55,7 +54,7 @@ get_priority_bands (char const *test_type,
                 bands_length));
 
   int result = 1;
-  char* working_string = string;
+  char* working_string = string.get ();
   for (CORBA::ULong i = 0; i < bands_length; ++i)
     {
       result = ::sscanf (working_string,
@@ -86,8 +85,6 @@ get_priority_bands (char const *test_type,
                     bands[i].low,
                     bands[i].high));
     }
-
-  reader.alloc ()->free (string);
 
   if (result == 0 || result == EOF)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -130,8 +127,8 @@ get_values (char const *test_type,
 
   ACE_Read_Buffer reader (file, true);
 
-  char *string =
-    reader.read (EOF, ' ', '\0');
+  ACE_Read_Buffer_Unique_Ptr string (
+    reader.read (EOF, ' ', '\0'), {reader.alloc ()});
 
   // Check for empty lanes file.
   if (string == nullptr)
@@ -151,13 +148,13 @@ get_values (char const *test_type,
 
   if (debug)
     ACE_DEBUG ((LM_DEBUG,
-                "\n%s: There are %d %s: ",
+                "\n%s: There are %B %s: ",
                 test_type,
                 length,
                 name));
 
   int result = 1;
-  char* working_string = string;
+  char* working_string = string.get ();
   for (CORBA::ULong i = 0; i < length; ++i)
     {
       // sscanf with "%ul" doesn't seem to work properly on HP-UX.  So,
@@ -165,7 +162,7 @@ get_values (char const *test_type,
       char *endptr {};
       values[i] = std::strtoul (working_string, &endptr, 10);
 
-      if (endptr != working_string && endptr != 0 && *endptr != '\0')
+      if (endptr != working_string && *endptr != '\0')
         {
           result = 0;
           break;
@@ -179,8 +176,6 @@ get_values (char const *test_type,
                     "[%u] ",
                     values[i]));
     }
-
-  reader.alloc ()->free (string);
 
   if (result == 0 || result == EOF)
     ACE_ERROR_RETURN ((LM_ERROR,

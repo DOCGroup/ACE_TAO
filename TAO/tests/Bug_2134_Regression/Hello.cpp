@@ -26,12 +26,11 @@ public:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status {};
-  CORBA::ORB_var orb = CORBA::ORB::_nil ();
 
   try
     {
       // Initialize the ORB
-      orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // create Hello object
       Test::Hello_impl hello_i;
@@ -65,7 +64,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poaManager->activate ();
 
       // try and access the object with its friendly name
-      ACE_CString const full_corbaloc (ior_string.in (), 0, 1);
+      ACE_CString const full_corbaloc (ior_string.in (), nullptr, true);
 
       CORBA::ULong const first_slash = full_corbaloc.find ("/", 0);
 

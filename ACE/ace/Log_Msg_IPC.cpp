@@ -7,7 +7,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Log_Msg_IPC::~ACE_Log_Msg_IPC ()
 {
-  (void) this->close ();
+  static_cast<void> (this->close ());
 }
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Log_Msg_IPC)

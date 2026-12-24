@@ -1,6 +1,8 @@
 #include "ace/Get_Opt.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+#include <cstdio>
+#include <cstdlib>
 #include <memory>
 
 #if TAO_HAS_INTERCEPTORS
@@ -13,100 +15,90 @@
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 
-const ACE_TCHAR *ior_file {};
+struct Server_Options
+{
+  ACE_TString ior_file {};
+};
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_file = get_opts.opt_arg ();
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage:  %s "
-                           "-o IOR\n",
-                           argv[0]),
-                          -1);
-      }
+  {
+      switch (c)
+        {
+        case 'o':
+          options.ior_file = get_opts.opt_arg ();
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Usage: %s -o IOR\n"),
+                             argv[0]),
+                            -1);
+        }
+  }
 
   return 0;
 }
 
-void
-add_ft_prop (CORBA::ORB_ptr o,
-             CORBA::Object_ptr obj1,
-             CORBA::Object_ptr obj2)
+static bool
+write_ior (ACE_TCHAR const *file_name, char const *ior)
 {
-  // Get an object reference for the ORBs IORManipultion object!
-  CORBA::Object_var IORM =
-    o->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                   nullptr);
-
-  TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
-
-  FT::TagFTGroupTaggedComponent ft_tag_component;
-
-  // Property values
-  // Major and Minor revision numbers
-  ft_tag_component.component_version.major = (CORBA::Octet) 1;
-  ft_tag_component.component_version.minor = (CORBA::Octet) 0;
-
-  // Domain id
-  const char *id = "version_testing";
-  ft_tag_component.group_domain_id = id;
-
-  // Object group id
-  ft_tag_component.object_group_id =
-    (CORBA::ULongLong) 10;
-
-  // Version
-  ft_tag_component.object_group_ref_version =
-    (CORBA::ULong) 1;
-
-  // Construct the IOGR Property class
-  TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
-
-  // Set the property for object 1
-  CORBA::Boolean retval = iorm->set_property (&iogr_prop,
-                                              obj1);
-
-  if (retval != 0)
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (file_name, ACE_TEXT ("w")), ACE_OS::fclose);
+  if (!output_file)
     {
-      retval = iorm->set_primary (&iogr_prop,
-                                  obj1,
-                                  obj1);
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR\n")));
+      return false;
     }
 
-
-  // Set the property for object 2
-  // Change the version. That is the point of this test
-  // Version
-  ft_tag_component.object_group_ref_version = (CORBA::ULong) 5;
-
-  retval = iorm->set_property (&iogr_prop,
-                                              obj2);
-
-  if (retval != 0)
+  if (std::fprintf (output_file.get (), "%s", ior) < 0)
     {
-      retval = iorm->set_primary (&iogr_prop,
-                                  obj2,
-                                  obj2);
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot write IOR to output file\n")));
+      return false;
+    }
+
+  return true;
+}
+
+static void
+add_ft_prop (CORBA::ORB_ptr orb, CORBA::Object_ptr obj1, CORBA::Object_ptr obj2)
+{
+  CORBA::Object_var const iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+
+  TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+
+  FT::TagFTGroupTaggedComponent ft_tag_component;
+  ft_tag_component.component_version.major = 1;
+  ft_tag_component.component_version.minor = 0;
+  ft_tag_component.group_domain_id = "version_testing";
+  ft_tag_component.object_group_id = 10;
+  ft_tag_component.object_group_ref_version = 1;
+
+  TAO_FT_IOGR_Property iogr_prop (ft_tag_component);
+
+  if (iorm->set_property (&iogr_prop, obj1))
+    {
+      iorm->set_primary (&iogr_prop, obj1, obj1);
+    }
+
+  ft_tag_component.object_group_ref_version = 5;
+
+  if (iorm->set_property (&iogr_prop, obj2))
+    {
+      iorm->set_primary (&iogr_prop, obj2, obj2);
     }
 }
 
-void test_colocal (ForwardRequestTest::test_ptr server)
+static void test_colocal (ForwardRequestTest::test_ptr server)
 {
   CORBA::ULong number {};
-  for (int i = 1; i <= 25; ++i)
+  for (CORBA::ULong i {1}; i <= 25; ++i)
     {
       ACE_DEBUG ((LM_INFO,
-                  "CLIENT: Issuing colocal request %d.\n",
+                  "CLIENT: Issuing colocal request %u.\n",
                   i));
       CORBA::ULong const retval = server->number ();
       if (retval != 1 && retval != 317)
@@ -121,7 +113,7 @@ void test_colocal (ForwardRequestTest::test_ptr server)
 
       number += retval;
       ACE_DEBUG ((LM_INFO,
-                  "CLIENT: Number %d .\n",
+                  "CLIENT: Number %u.\n",
                   number));
     }
 
@@ -138,16 +130,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      Server_ORBInitializer *temp_initializer = 0;
-      ACE_NEW_RETURN (temp_initializer,
-                      Server_ORBInitializer,
-                      -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      Server_Options options {};
+      Server_ORBInitializer *initializer {};
+      ACE_NEW_RETURN (initializer, Server_ORBInitializer, -1);
+      PortableInterceptor::ORBInitializer_var orb_initializer = initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
+
+      if (parse_args (argc, argv, options) != 0 || options.ior_file.empty ())
+      {
+        return 1;
+      }
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -162,12 +157,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (::parse_args (argc, argv) != 0)
-        return -1;
+      CORBA::PolicyList const policies {};
 
-      CORBA::PolicyList policies;  // Empty policy list.
-
-      // Servant 1
       test_i servant1 (1, orb.in ());
       test_i servant2 (317, orb.in ());
 
@@ -182,20 +173,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj2 = first_poa->servant_to_reference (&servant2);
 
       add_ft_prop (orb.in (),
-                          obj1.in (),
-                          obj2.in ());
+                   obj1.in (),
+                   obj2.in ());
 
       CORBA::String_var const ior = orb->object_to_string (obj1.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "ForwardRequestTest::test servant 1: <%s>\n",
+                  "ForwardRequestTest::test servant 1: <%C>\n",
                   ior.in ()));
 
       poa_manager->activate ();
 
       // Set the forward references in the server request interceptor.
-      PortableInterceptor::ServerRequestInterceptor_var
-        server_interceptor = temp_initializer->server_interceptor ();
+      PortableInterceptor::ServerRequestInterceptor_var const
+        server_interceptor = initializer->server_interceptor ();
 
       ForwardRequestTest::ServerRequestInterceptor_var const interceptor =
         ForwardRequestTest::ServerRequestInterceptor::_narrow (
@@ -212,28 +203,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       interceptor->forward_references (obj1.in (),
                                        obj2.in ());
 
-      // Run co-local test
-        {
-          ForwardRequestTest::test_var server =
-            ForwardRequestTest::test::_narrow (obj1.in ());
-          test_colocal (server.in ());
+      // Exercise the collocated forwarding path before remote requests.
+      ForwardRequestTest::test_var server = ForwardRequestTest::test::_narrow (obj1.in ());
+      test_colocal (server.in ());
 
-          // Reset interceptor for remote tests
-          interceptor->reset ();
-        }
+      interceptor->reset ();
 
-      // Write each IOR to a file.
-
-      // IOR 1
+      if (!write_ior (options.ior_file.c_str (), ior.in ()))
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
-        if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s> for writing " "IOR: %s", ior.in ()), 1);
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        return 1;
       }
 
-      // Run the ORB event loop.
       orb->run ();
 
       root_poa->destroy (true, true);

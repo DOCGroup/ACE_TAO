@@ -7,12 +7,12 @@
  */
 
 #include "Server_Task.h"
-#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "test_i.h"
 
 #include "ace/Manual_Event.h"
 
+#include <memory>
 
 Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
@@ -49,6 +49,7 @@ Server_Task::svc ()
       ACE_NEW_RETURN (server_impl,
                       Bug1495_i (sorb_.in ()),
                       0);
+      // The var owns the servant's initial reference; server_impl is a borrowed pointer.
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl);
@@ -61,9 +62,7 @@ Server_Task::svc ()
 
       if (output_ != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);
-
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (output_, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR ((LM_ERROR,

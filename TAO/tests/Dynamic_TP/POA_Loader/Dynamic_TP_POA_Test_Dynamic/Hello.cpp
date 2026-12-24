@@ -2,7 +2,7 @@
 #include "ace/OS_NS_unistd.h"
 
 Hello::Hello (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb)), sleep_sec_(1)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

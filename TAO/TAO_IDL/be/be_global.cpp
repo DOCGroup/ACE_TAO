@@ -5,7 +5,6 @@
  */
 
 #include "be_global.h"
-#include <iterator>
 #include "be_codegen.h"
 #include "be_generator.h"
 #include "be_module.h"
@@ -33,6 +32,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_ctype.h"
+#include <iterator>
 
 TAO_IDL_BE_Export BE_GlobalData *be_global {};
 

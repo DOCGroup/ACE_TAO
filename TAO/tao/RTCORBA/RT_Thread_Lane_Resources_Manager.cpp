@@ -10,28 +10,18 @@
 #include "tao/LF_Follower.h"
 #include "tao/Leader_Follower.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_RT_Thread_Lane_Resources_Manager::TAO_RT_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core)
   : TAO_Thread_Lane_Resources_Manager (orb_core)
+  , tp_manager_ (std::make_unique<TAO_Thread_Pool_Manager> (orb_core))
+  , default_lane_resources_ (std::make_unique<TAO_Thread_Lane_Resources> (orb_core))
 {
-  // Create the default resources.
-  ACE_NEW (this->default_lane_resources_,
-           TAO_Thread_Lane_Resources (orb_core));
-
-  // Create the thread-pool manager.
-  ACE_NEW (this->tp_manager_,
-           TAO_Thread_Pool_Manager (orb_core));
 }
 
-TAO_RT_Thread_Lane_Resources_Manager::~TAO_RT_Thread_Lane_Resources_Manager ()
-{
-  // Delete the default resources.
-  delete this->default_lane_resources_;
-
-  // Delete the thread-pool manager.
-  delete this->tp_manager_;
-}
+TAO_RT_Thread_Lane_Resources_Manager::~TAO_RT_Thread_Lane_Resources_Manager () = default;
 
 int
 TAO_RT_Thread_Lane_Resources_Manager::open_default_resources ()
@@ -78,14 +68,15 @@ TAO_RT_Thread_Lane_Resources_Manager::close_all_transports ()
   this->default_lane_resources_->close_all_transports ();
 }
 
-int
+bool
 TAO_RT_Thread_Lane_Resources_Manager::is_collocated (TAO_MProfile const &mprofile)
 {
-  int result =
-    this->default_lane_resources_->is_collocated (mprofile);
+  bool const collocated = this->default_lane_resources_->is_collocated (mprofile);
 
-  if (result)
-    return result;
+  if (collocated)
+    {
+      return true;
+    }
 
   return this->tp_manager_->is_collocated (mprofile);
 }
@@ -94,20 +85,21 @@ TAO_Thread_Lane_Resources &
 TAO_RT_Thread_Lane_Resources_Manager::lane_resources ()
 {
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources &tss =
-    *this->orb_core_->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources const &tss = *this->orb_core_->get_tss_resources ();
 
   // Get the lane for this thread.
   TAO_Thread_Lane * const lane = static_cast <TAO_Thread_Lane *> (tss.lane_);
 
   // If we have a valid lane, use that lane's resources.
-  if (lane)
+  if (lane != nullptr)
     {
       return lane->resources ();
     }
   else
-    // Otherwise, return the default resources.
-    return *this->default_lane_resources_;
+    {
+      // Otherwise, return the default resources.
+      return *this->default_lane_resources_;
+    }
 }
 
 TAO_Thread_Lane_Resources &

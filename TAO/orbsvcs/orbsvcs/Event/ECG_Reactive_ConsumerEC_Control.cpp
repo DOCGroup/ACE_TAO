@@ -5,8 +5,8 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/Reactor.h"
-#include <memory>
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -27,8 +27,6 @@ TAO_ECG_Reactive_ConsumerEC_Control::
   this->reactor_ =
     this->orb_->orb_core ()->reactor ();
 }
-
-TAO_ECG_Reactive_ConsumerEC_Control::~TAO_ECG_Reactive_ConsumerEC_Control () = default;
 
 void
 TAO_ECG_Reactive_ConsumerEC_Control::query_eventchannel ()
@@ -169,7 +167,8 @@ TAO_ECG_Reactive_ConsumerEC_Control::event_channel_not_exist (
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "EC_Reactive_ConsumerControl(%P|%t) - "
-                  "channel %x does not exists\n"));
+                  "channel %@ does not exists\n",
+                  gateway));
       gateway->cleanup_consumer_ec ();
 
       gateway->cleanup_consumer_proxies ();

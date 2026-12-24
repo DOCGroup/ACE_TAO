@@ -530,9 +530,9 @@ int
 ACE_NT_Service::report_status (DWORD new_status,
                                DWORD time_hint)
 {
-  int bump_checkpoint = 0;
-  int retval = 0;
-  DWORD save_controls = 0;
+  int bump_checkpoint {};
+  int retval {};
+  DWORD save_controls {};
 
   if (new_status != 0)
     {
@@ -603,10 +603,9 @@ void
 ACE_NT_Service::wait_for_service_state (DWORD desired_state,
                                         ACE_Time_Value *wait_time)
 {
-  DWORD last_state = 0;
-  DWORD last_check_point = 0;
+  DWORD last_state {};
+  DWORD last_check_point {};
   int first_time = 1;
-  int service_ok;
 
   ACE_Time_Value time_out = ACE_OS::gettimeofday ();
   if (wait_time != 0)
@@ -617,8 +616,7 @@ ACE_NT_Service::wait_for_service_state (DWORD desired_state,
   // Poll until the service reaches the desired state.
   for (;;)
     {
-      service_ok = 0 != QueryServiceStatus (this->svc_sc_handle_,
-                                            &this->svc_status_);
+      int service_ok = 0 != QueryServiceStatus (this->svc_sc_handle_, &this->svc_status_);
 
       // If we cannot query the service, we are done.
       if (!service_ok)
@@ -664,7 +662,6 @@ ACE_NT_Service::wait_for_service_state (DWORD desired_state,
               else
                 {
                   // Service control failure, we are done.
-                  service_ok = 0;
                   break;
                 }
             }

@@ -281,7 +281,7 @@ int FT_ReplicaFactory_i::idle (int & result)
 
 int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
 
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
@@ -412,9 +412,9 @@ int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
     this->registered_ = 1;
   }
 
-  int identified = 0; // bool
+  int identified {}; // bool
 
-  if (this->roles_.size() > 0)
+  if (!this->roles_.empty ())
   {
     this->identity_ = ACE_TEXT("Factory");
     if (this->location_.length () != 0)
@@ -513,11 +513,10 @@ int FT_ReplicaFactory_i::fini ()
          location_.c_str ()
          ));
 
-      PortableGroup::Location location(1);
-      location.length(1);
-      location[0].id = CORBA::string_dup(location_.c_str ());
-      this->factory_registry_->unregister_factory_by_location (
-              location);
+      PortableGroup::Location factory_location(1);
+      factory_location.length(1);
+      factory_location[0].id = CORBA::string_dup(location_.c_str ());
+      this->factory_registry_->unregister_factory_by_location (factory_location);
     }
     else
     {
@@ -531,12 +530,10 @@ int FT_ReplicaFactory_i::fini ()
            location_.c_str ()
            ));
 
-        PortableGroup::Location location(1);
-        location.length(1);
-        location[0].id = CORBA::string_dup(location_.c_str ());
-        this->factory_registry_->unregister_factory (
-                roleName,
-                location);
+        PortableGroup::Location factory_location(1);
+        factory_location.length(1);
+        factory_location[0].id = CORBA::string_dup(location_.c_str ());
+        this->factory_registry_->unregister_factory (roleName, factory_location);
       }
     }
   }
@@ -567,9 +564,9 @@ void FT_ReplicaFactory_i::remove_replica(CORBA::ULong id, FT_TestReplica_i * rep
   else
   {
     ACE_ERROR (( LM_ERROR,
-      "Attempt to remove invalid replica %d. Limit %d.\n",
+      "Attempt to remove invalid replica %d. Limit %B.\n",
       static_cast<int> (id),
-      static_cast<int> (this->replicas_.size())
+      this->replicas_.size ()
       ));
   }
 }
@@ -589,10 +586,9 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
   ::TAO::PG_Property_Set decoder (the_criteria);
 
   // boolean, becomes true if a required parameter is missing
-  int missingParameter = 0;
-  const char * missingParameterName {};
+  int missingParameter {};
 
-  CORBA::Long initialValue = 0;
+  CORBA::Long initialValue {};
   if (! ::TAO::find (decoder, criterion_initial_value, initialValue) )
   {
     // not required.  Otherwise:
@@ -613,6 +609,7 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
 
   if (missingParameter)
   {
+    char const *missingParameterName {};
     ACE_ERROR ((LM_ERROR,
       "Throwing 'InvalidCriteria' due to missing %s\n",
       missingParameterName

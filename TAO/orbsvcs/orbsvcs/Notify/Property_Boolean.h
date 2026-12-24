@@ -29,7 +29,7 @@ class TAO_Notify_Serv_Export TAO_Notify_Property_Boolean
 {
 public:
   TAO_Notify_Property_Boolean (char const *name, CORBA::Boolean initial);
-  TAO_Notify_Property_Boolean (char const* name);
+  explicit TAO_Notify_Property_Boolean (char const *name);
 
   /// Assignment from TAO_Notify_Property_Boolean
   TAO_Notify_Property_Boolean& operator= (TAO_Notify_Property_Boolean const& rhs);

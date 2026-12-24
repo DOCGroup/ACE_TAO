@@ -11,14 +11,19 @@
 #include "tao/Strategies/advanced_resource.h"
 #include <memory>
 
+#include <cstdio>
+
+/**
+ * Runs a client worker thread.
+ *
+ * Sets the ClientProtocolPolicy override and thread priority, synchronizes
+ * with the other workers, then repeatedly invokes the server object.
+ */
 class Worker_Thread : public ACE_Task_Base
 {
   //
 public:
-  Worker_Thread (CORBA::ORB_ptr orb,
-                 Test_ptr server,
-                 CORBA::ULong protocol_type,
-                 ACE_Barrier *barrier);
+  Worker_Thread (CORBA::ORB_ptr orb, Test_ptr server, CORBA::ULong protocol_type, int iterations, ACE_Barrier *barrier);
   Worker_Thread (Worker_Thread const &) = delete;
   Worker_Thread (Worker_Thread &&) = delete;
   Worker_Thread &operator= (Worker_Thread const &) = delete;
@@ -26,59 +31,59 @@ public:
 
   /// Runs the worker's invocation loop.
   int svc () override;
-  // Do work.
 
 private:
-  CORBA::ORB_ptr orb_;
-  // ORB.
+  /// Borrowed ORB reference; the owning task outlives this worker.
+  CORBA::ORB_ptr const orb_;
 
-  Test_ptr server_;
-  // The server.
+  /// Borrowed server reference; the owning task outlives this worker.
+  Test_ptr const server_;
 
   /// Protocol identifier for ClientProtocolPolicy.
   CORBA::ULong protocol_type_;
 
-  ACE_Barrier *synchronizer_;
-  // Mechanism for synchronization with other worker threads.
+  /// Number of server invocations to make.
+  int iterations_;
+
+  /// Synchronizes this worker with the other worker threads.
+  ACE_Barrier * const synchronizer_;
 };
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int iterations = 100;
-CORBA::Short priority1 = -1;
-CORBA::Short priority2 = -1;
-CORBA::ULong protocol1 = 1413566210;
-CORBA::ULong protocol2 {};
+struct Client_Options
+{
+  ACE_TCHAR const *ior { ACE_TEXT("file://test.ior") };
+  int iterations { 100 };
+  CORBA::Short priority1 { -1 };
+  CORBA::Short priority2 { -1 };
+  CORBA::ULong protocol1 { 1413566210 };
+  CORBA::ULong protocol2 {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:a:b:e:f:n:"));
-  int c, result;
+  int c {};
+  int result {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'n':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'o':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 'a':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                           "%hd",
-                           &priority1);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%hd", &options.priority1);
         if (result == 0 || result == EOF)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to process <-a> option"),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-a> option"), -1);
           }
         break;
       case 'b':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                           "%hd",
-                           &priority2);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%hd", &options.priority2);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -87,9 +92,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           }
         break;
       case 'e':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                           "%u",
-                           &protocol1);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol1);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -98,14 +101,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
           }
         break;
       case 'f':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                           "%u",
-                           &protocol2);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol2);
         if (result == 0 || result == EOF)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to process <-f> option"),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-f> option"), -1);
           }
         break;
       case '?':
@@ -123,8 +122,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  if (priority1 < 0
-      || priority2 < 0)
+  if (options.priority1 < 0
+      || options.priority2 < 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Valid thread priorities must be specified.\n"
                        "See README for command-line options.\n"),
@@ -142,15 +141,14 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
                          msg),
                         -1);
     }
-  else
-    return 0;
+
+  return 0;
 }
 
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -158,13 +156,16 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
+private:
+  CORBA::ORB_var const orb_;
+  Client_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb,
+            Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -174,8 +175,7 @@ Task::svc ()
   try
     {
       // Priority Mapping Manager.
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("PriorityMappingManager");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("PriorityMappingManager");
       RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
       if (check_for_nil (mapping_manager.in (), "Mapping Manager") == -1)
@@ -183,11 +183,11 @@ Task::svc ()
         return -1;
       }
 
+      // The mapping manager owns this mapping object.
       RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
       // RTCurrent.
-      object =
-        this->orb_->resolve_initial_references ("RTCurrent");
+      object = this->orb_->resolve_initial_references ("RTCurrent");
       RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
       if (check_for_nil (current.in (), "RTCurrent") == -1)
       {
@@ -195,8 +195,7 @@ Task::svc ()
       }
 
       // Obtain Test object reference.
-      object =
-        this->orb_->string_to_object (ior);
+      object = this->orb_->string_to_object (this->options_.ior);
       Test_var const server = Test::_narrow (object.in ());
       if (check_for_nil (server.in (), "Test object") == -1)
       {
@@ -226,23 +225,23 @@ Task::svc ()
 
       // Spawn two worker threads.
       ACE_Barrier thread_barrier (2);
-      int flags  =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Worker 1.
       Worker_Thread worker1 (this->orb_.in (),
                              server.in (),
-                             protocol1,
+                             this->options_.protocol1,
+                             this->options_.iterations,
                              &thread_barrier);
 
       CORBA::Short native_priority1 {};
-      if (pm->to_native (priority1, native_priority1) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot convert corba priority %d to native priority\n",
-                           priority1),
-                          -1);
+      if (pm->to_native (this->options_.priority1, native_priority1) == 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot convert corba priority %d to native priority\n",
+                             this->options_.priority1),
+                            -1);
+        }
 
       if (worker1.activate (flags,
                             1, 0,
@@ -254,15 +253,18 @@ Task::svc ()
       // Worker 2.
       Worker_Thread worker2 (this->orb_.in (),
                              server.in (),
-                             protocol2,
+                             this->options_.protocol2,
+                             this->options_.iterations,
                              &thread_barrier);
 
       CORBA::Short native_priority2 {};
-      if (pm->to_native (priority2, native_priority2) == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot convert corba priority %d to native priority\n",
-                           priority2),
-                          -1);
+      if (pm->to_native (this->options_.priority2, native_priority2) == 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot convert corba priority %d to native priority\n",
+                             this->options_.priority2),
+                            -1);
+        }
 
       if (worker2.activate (flags,
                             1, 0,
@@ -276,13 +278,12 @@ Task::svc ()
 
       // Testing over.  Shut down the server.
       ACE_DEBUG ((LM_DEBUG, "Client threads finished\n"));
-      current->the_priority (priority1);
+      current->the_priority (this->options_.priority1);
       server->shutdown ();
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "Unexpected exception in MT_Client_Protocol_Priority test client:");
+      ex._tao_print_exception ("Unexpected exception in MT_Client_Protocol_Priority test client:");
       return -1;
     }
 
@@ -294,13 +295,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      Client_Options options;
+
       // Initialize the ORB, resolve references and parse arguments.
 
       // ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -316,40 +319,42 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in ());
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      int result =
-        task.activate (flags);
-      if (result == -1)
+      int const activate_result = task.activate (flags);
+      if (activate_result == -1)
         {
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.
-      result =
-        thread_manager.wait ();
-      ACE_ASSERT (result != -1);
+      if (thread_manager.wait () == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Thread_Manager::wait failed\n"),
+                            2);
+        }
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "Unexpected exception in MT_Client_Protocol_Priority test client:");
+      ex._tao_print_exception ("Unexpected exception in MT_Client_Protocol_Priority test client:");
       return -1;
     }
 
@@ -359,10 +364,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 Worker_Thread::Worker_Thread (CORBA::ORB_ptr orb,
                               Test_ptr server,
                               CORBA::ULong protocol_type,
+                              int iterations,
                               ACE_Barrier *thread_barrier)
   : orb_ (orb),
     server_ (server),
     protocol_type_ (protocol_type),
+    iterations_ (iterations),
     synchronizer_ (thread_barrier)
 {
 }
@@ -382,8 +389,7 @@ Worker_Thread::svc ()
       }
 
       // PolicyCurrent.
-      object =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
+      object = this->orb_->resolve_initial_references ("PolicyCurrent");
       CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
       if (check_for_nil (policy_current.in (), "PolicyCurrent")
           == -1)
@@ -391,8 +397,7 @@ Worker_Thread::svc ()
         return 0;
       }
 
-      object =
-        this->orb_->resolve_initial_references ("RTCurrent");
+      object = this->orb_->resolve_initial_references ("RTCurrent");
 
       RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
@@ -419,7 +424,7 @@ Worker_Thread::svc ()
       // Wait for other threads.
       this->synchronizer_->wait ();
 
-      for (int i = 0; i < iterations; ++i)
+      for (int i = 0; i < this->iterations_; ++i)
         {
           // Invoke method.
           this->server_->test_method ();

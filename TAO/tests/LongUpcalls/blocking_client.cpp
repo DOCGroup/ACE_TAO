@@ -1,10 +1,11 @@
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "Controller.h"
 #include <memory>
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
 };
 
 int
@@ -35,22 +36,21 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      if (CORBA::is_nil (object.in ()))
+      if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Unable to initialize the POA.\n"),
                             1);
         }
 
-      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -67,9 +67,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Test::Controller_var const controller = Test::Controller::_narrow (object_act.in ());
 
-      object = orb->string_to_object (options.ior);
+      CORBA::Object_var const manager_object = orb->string_to_object (options.ior.c_str ());
 
-      Test::Manager_var const manager = Test::Manager::_narrow (object.in ());
+      Test::Manager_var const manager = Test::Manager::_narrow (manager_object.in ());
 
       if (CORBA::is_nil (manager.in ()))
         {

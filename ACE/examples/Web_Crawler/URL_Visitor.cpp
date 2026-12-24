@@ -1,5 +1,6 @@
-#include "ace/OS_NS_string.h"
 #include <memory>
+#include <utility>
+#include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
 #include "URL_Visitor.h"
 #include "Command_Processor.h"
@@ -79,9 +80,9 @@ HTTP_Header_Processing_Strategy::execute ()
           ACE_NEW_RETURN (url_status,
                           URL_Status,
                           0);
-          Auto_Destroyer<URL_Status> url_status_ptr (url_status);
+          Destroyable_Unique_Ptr<URL_Status> url_status_ptr (url_status);
           url_status_ptr->status (ACE_OS::atoi (status.c_str ()));
-          this->url_.reply_status (**url_status_ptr);
+          this->url_.reply_status (*url_status_ptr);
           // Invalid url.
           if (url_status_ptr->status () != 200)
           {
@@ -111,20 +112,20 @@ HTML_Body_Validation_Strategy::HTML_Body_Validation_Strategy (URL &url,
 int
 HTML_Body_Validation_Strategy::execute ()
 {
-  char host_name_buf[BUFSIZ + 1] {};
+  char const host_name_buf[BUFSIZ + 1] {};
   ACE_CString host_name (host_name_buf);
-  host_name.set (url_.url_addr ().get_host_name (),1);
+  host_name.set (url_.url_addr ().get_host_name (), true);
 
   // All to facilitate relative paths
-  char temp[BUFSIZ + 1] {};
+  char const temp[BUFSIZ + 1] {};
   ACE_CString prev_location (temp);
 
   prev_location.set (ACE_TEXT_ALWAYS_CHAR (this->url_.url_addr ().get_path_name ()),
                      ACE_OS::strlen (this->url_.url_addr ().get_path_name ()),
-                     1);
+                     true);
   int const index = ACE_Utils::truncate_cast<int> (prev_location.rfind ('/', prev_location.length ()));
   ACE_CString const str = prev_location.substring (0, index + 1);
-  prev_location.set (str.c_str (), 1);
+  prev_location.set (str.c_str (), true);
 
   // Note: prev_location always ends with '/'
   if (prev_location[0] != '/')
@@ -145,20 +146,20 @@ HTML_Body_Validation_Strategy::execute ()
         {
           if (url[0] == '.' && url[1] == '.')
            {
-             url.set (&url[3], 1);
+             url = url.substr (3);
              int const i = ACE_Utils::truncate_cast<int> (prev_location.rfind ('/', prev_location.length () - 1));
              prev_location = prev_location.substring (0, i+1);
            }
           if (url[0] == '.' && url[1] == '/')
           {
-            url.set (&url[2], 1);
+            url = url.substr (2);
           }
 
           url = prev_location + url;
         }
       else
       {
-        url.set (&url[7], 1);
+        url = url.substr (7);
       }
       // Double slash at the end works!e.g www.cs.wustl.edu/~kirthika//
       if (url.find (".html") == url.npos)
@@ -171,20 +172,26 @@ HTML_Body_Validation_Strategy::execute ()
       ACE_NEW_RETURN (url_addr,
                       ACE_URL_Addr,
                       0);
-      Auto_Destroyer<ACE_URL_Addr> url_addr_ptr (url_addr);
+      Destroyable_Unique_Ptr<ACE_URL_Addr> url_addr_ptr (url_addr);
       if (url_addr_ptr->string_to_addr (ACE_TEXT_CHAR_TO_TCHAR (url.c_str ())) == 0)
         {
           HTTP_URL *http_url {};
           ACE_NEW_RETURN (http_url,
-                          HTTP_URL (**url_addr_ptr,
+                          HTTP_URL (*url_addr_ptr,
                                     dynamic_cast<HTTP_URL *> (std::addressof (this->url_))),
                           0);
+          std::unique_ptr<HTTP_URL> http_url_ptr (http_url);
           URL_Command *url_command {};
-          ACE_NEW_RETURN (url_command,
-                          URL_Command (http_url),
-                          0);
+          ACE_NEW_RETURN (url_command, URL_Command (std::move (http_url_ptr)), 0);
+          Destroyable_Unique_Ptr<URL_Command> url_command_ptr (url_command);
 
-          OPTIONS::instance ()->command_processor ()->insert (url_command);
+          if (OPTIONS::instance ()->command_processor ()->insert (url_command) != 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("insert URL command failed\n")),
+                                -1);
+            }
+          url_command_ptr.release ();
         }
     }
   return 0;
@@ -245,25 +252,15 @@ URL_Visitor::~URL_Visitor () = default;
 
 URL_Validation_Visitor::URL_Validation_Visitor ()
 {
-  ACE_NEW (this->caching_connect_strategy_,
-           CACHED_CONNECT_STRATEGY (this->caching_strategy_));
-  ACE_NEW (this->strat_connector_,
-           STRATEGY_CONNECTOR(nullptr,
-                           std::addressof (creation_strategy_),
-                           caching_connect_strategy_,
-                           std::addressof (activation_strategy_)));
-  if (strat_connector_ == nullptr)
-    ACE_ERROR ((LM_ERROR,
-                "%p %s\n"
-                "strategy connector creation failed"));
+  this->caching_connect_strategy_ = std::make_unique<CACHED_CONNECT_STRATEGY> (this->caching_strategy_);
+  this->strat_connector_ =
+    std::make_unique<STRATEGY_CONNECTOR> (nullptr,
+                                          std::addressof (this->creation_strategy_),
+                                          this->caching_connect_strategy_.get (),
+                                          std::addressof (this->activation_strategy_));
 }
 
-URL_Validation_Visitor::~URL_Validation_Visitor ()
-{
-  this->strat_connector_ = nullptr;
-  if (this->caching_connect_strategy_ != nullptr)
-    delete this->caching_connect_strategy_;
-}
+URL_Validation_Visitor::~URL_Validation_Visitor () = default;
 
 URL_Validation_Visitor::URL_CACHE &
 URL_Validation_Visitor::url_cache ()
@@ -303,8 +300,7 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
   // Since this is HTTP 1.1 we'll need to establish a connection
   // only once. Trying for relative paths.
 
-  if (url.stream ().open (this->strat_connector_,
-                          url.url_addr ()) == -1)
+  if (url.stream ().open (this->strat_connector_.get (), url.url_addr ()) == -1)
   {
     return nullptr;
   }
@@ -343,7 +339,6 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
 int
 URL_Validation_Visitor::destroy ()
 {
-  delete this->strat_connector_;
   // Commit suicide.
   delete this;
   return 0;
@@ -355,9 +350,9 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
   int const result = this->in_cache (http_url.url_addr ());
   if (result == 0)
     {
-      Auto_Destroyer <URL_Visitation_Strategy_Factory> vs (this->make_visitation_strategy_factory (http_url));
+      Destroyable_Unique_Ptr <URL_Visitation_Strategy_Factory> vs (this->make_visitation_strategy_factory (http_url));
 
-      if (*vs == nullptr)
+      if (!vs)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",
@@ -365,16 +360,16 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
                             -1);
         }
 
-      Auto_Destroyer <URL_Iterator> ihs (vs->make_header_iterator ());
-      if (*ihs == nullptr)
+      Destroyable_Unique_Ptr <URL_Iterator> ihs (vs->make_header_iterator ());
+      if (!ihs)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",
                              "make_header_iterator"),
                             -1);
         }
-      Auto_Destroyer <URL_Processing_Strategy> phs (vs->make_header_strategy (**ihs));
-      if (*phs == nullptr)
+      Destroyable_Unique_Ptr <URL_Processing_Strategy> phs (vs->make_header_strategy (*ihs));
+      if (!phs)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",
@@ -409,13 +404,13 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
       }
 
       // Get back if the recurse option isnt set.
-      if (OPTIONS::instance ()->recurse () != 1)
+      if (!OPTIONS::instance ()->recurse ())
       {
         return 0;
       }
 
-      Auto_Destroyer <URL_Iterator> is (vs->make_body_iterator ());
-      if (*is == nullptr)
+      Destroyable_Unique_Ptr <URL_Iterator> is (vs->make_body_iterator ());
+      if (!is)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",
@@ -423,8 +418,8 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
                             -1);
         }
 
-      Auto_Destroyer <URL_Processing_Strategy> ps (vs->make_body_strategy (**is));
-      if (*ps == nullptr)
+      Destroyable_Unique_Ptr <URL_Processing_Strategy> ps (vs->make_body_strategy (*is));
+      if (!ps)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",
@@ -499,7 +494,9 @@ URL_Download_Visitation_Strategy_Factory::URL_Download_Visitation_Strategy_Facto
 {
 }
 
-URL_Validation_Visitation_Strategy_Factory::URL_Validation_Visitation_Strategy_Factory (URL *url,
+URL_Validation_Visitation_Strategy_Factory::
+URL_Validation_Visitation_Strategy_Factory (
+  URL *url,
   URL_Validation_Visitor &visitor_context)
   : URL_Visitation_Strategy_Factory (url),
     visitor_context_ (visitor_context)
@@ -540,9 +537,9 @@ URL_Download_Visitor::destroy ()
 int
 URL_Download_Visitor::visit (HTTP_URL &http_url)
 {
-  Auto_Destroyer <URL_Visitation_Strategy_Factory> vs (this->make_visitation_strategy_factory (http_url));
+  Destroyable_Unique_Ptr <URL_Visitation_Strategy_Factory> vs (this->make_visitation_strategy_factory (http_url));
 
-  if (*vs == nullptr)
+  if (!vs)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -550,8 +547,8 @@ URL_Download_Visitor::visit (HTTP_URL &http_url)
                         -1);
     }
 
-  Auto_Destroyer <URL_Iterator> is (vs->make_body_iterator ());
-  if (*is == nullptr)
+  Destroyable_Unique_Ptr <URL_Iterator> is (vs->make_body_iterator ());
+  if (!is)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -559,8 +556,8 @@ URL_Download_Visitor::visit (HTTP_URL &http_url)
                         -1);
     }
 
-  Auto_Destroyer <URL_Processing_Strategy> ps (vs->make_body_strategy (**is));
-  if (*ps == nullptr)
+  Destroyable_Unique_Ptr <URL_Processing_Strategy> ps (vs->make_body_strategy (*is));
+  if (!ps)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

@@ -11,19 +11,11 @@
 //               Test_Nested_Struct
 
 Test_Nested_Struct::Test_Nested_Struct ()
-  : opname_ (CORBA::string_dup ("test_nested_struct")),
+  : opname_ ("test_nested_struct"),
     inout_ (new Param_Test::Nested_Struct),
     out_ (new Param_Test::Nested_Struct),
     ret_ (new Param_Test::Nested_Struct)
 {
-}
-
-Test_Nested_Struct::~Test_Nested_Struct ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -73,7 +65,7 @@ Test_Nested_Struct::init_parameters (Param_Test_ptr)
   // set the length of the sequence
   this->in_.vs.seq.length (len);
   // now set each individual element
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       // generate some arbitrary string to be filled into the ith location in
       // the sequence
@@ -139,7 +131,7 @@ Test_Nested_Struct::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_.vs.seq.length () && flag; ++i)
+  for (CORBA::ULong i {}; i < this->in_.vs.seq.length () && flag; ++i)
         {
           if (std::strcmp (this->in_.vs.seq[i], this->inout_->vs.seq[i]) ||
               std::strcmp (this->in_.vs.seq[i], this->out_->vs.seq[i]) ||
@@ -161,15 +153,15 @@ Test_Nested_Struct::check_validity (CORBA::Request_ptr /*req*/)
 void
 Test_Nested_Struct::print_values ()
 {
-  for (CORBA::ULong i=0; i < this->in_.vs.seq.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.vs.seq.length (); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "\n*=*=*=*=*=*=*=*=*=*=\n"
                   "Element # %d\n"
-                  "in (len = %d): %C\n"
-                  "inout (len = %d): %C\n"
-                  "out (len = %d): %C\n"
-                  "ret (len = %d): %C\n",
+                  "in (len = %u): %C\n"
+                  "inout (len = %u): %C\n"
+                  "out (len = %u): %C\n"
+                  "ret (len = %u): %C\n",
                   i,
                   this->in_.vs.seq.length (),
                   (this->in_.vs.seq.length ()? (char const *)this->in_.vs.seq[i]:"<nul>"),

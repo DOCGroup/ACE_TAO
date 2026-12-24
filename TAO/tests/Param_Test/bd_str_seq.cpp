@@ -11,18 +11,12 @@
 //               Test_Bounded_String_Sequence
 
 Test_Bounded_String_Sequence::Test_Bounded_String_Sequence ()
-  : opname_ (CORBA::string_dup ("test_bounded_strseq")),
+  : opname_ ("test_bounded_strseq"),
     in_ (new Param_Test::Bounded_StrSeq),
     inout_ (new Param_Test::Bounded_StrSeq),
     out_ (new Param_Test::Bounded_StrSeq),
     ret_ (new Param_Test::Bounded_StrSeq)
 {
-}
-
-Test_Bounded_String_Sequence::~Test_Bounded_String_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -73,7 +67,7 @@ Test_Bounded_String_Sequence::init_parameters (Param_Test_ptr)
   this->in_->length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_->length (); ++i)
     {
       this->in_[i] = choiceList[i%3];
       this->inout_[i] = choiceList[(i+1)%3]; // different from in_
@@ -120,7 +114,7 @@ Test_Bounded_String_Sequence::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
+      for (CORBA::ULong i {}; i < this->in_->length () && flag; ++i)
         {
           if (std::strcmp(this->in_[i], this->inout_[i]) ||
               std::strcmp(this->in_[i], this->out_[i]) ||

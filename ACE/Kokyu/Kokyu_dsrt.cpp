@@ -4,6 +4,8 @@
 #include "DSRT_Direct_Dispatcher_Impl_T.h"
 #include "DSRT_CV_Dispatcher_Impl_T.h"
 
+#include <memory>
+
 #if ! defined (__ACE_INLINE__)
 #include "Kokyu_dsrt.inl"
 #endif /* __ACE_INLINE__ */
@@ -14,8 +16,7 @@ template <class DSRT_Scheduler_Traits>
 void
 DSRT_Dispatcher<DSRT_Scheduler_Traits>::implementation (DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>* impl)
 {
-  std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> > tmp_impl (impl);
-  dispatcher_impl_ = std::move(tmp_impl);
+  this->dispatcher_impl_.reset (impl);
 }
 
 template <class DSRT_Scheduler_Traits>
@@ -57,24 +58,21 @@ DSRT_Dispatcher<DSRT_Scheduler_Traits>*
 DSRT_Dispatcher_Factory<DSRT_Scheduler_Traits>::
 create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
 {
-  ACE_UNUSED_ARG ((config_info));
-
-  DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>* tmp;
-  DSRT_Dispatcher<DSRT_Scheduler_Traits>* disp;
+  DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> *raw_impl {};
 
   switch (config_info.impl_type_)
     {
     case DSRT_OS_BASED:
-      ACE_NEW_RETURN (tmp,
+      ACE_NEW_RETURN (raw_impl,
                       DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits> (
                       config_info.sched_policy_,
                       config_info.sched_scope_),
-                      0);
+                      nullptr);
       break;
 
     case DSRT_CV_BASED:
     default:
-      ACE_NEW_RETURN (tmp,
+      ACE_NEW_RETURN (raw_impl,
                       DSRT_CV_Dispatcher_Impl<DSRT_Scheduler_Traits>(
                       config_info.sched_policy_,
                       config_info.sched_scope_),
@@ -82,11 +80,16 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
       break;
     }
 
-  ACE_ASSERT (tmp != 0);
-  ACE_NEW_RETURN (disp, DSRT_Dispatcher<DSRT_Scheduler_Traits>, 0);
-  disp->implementation (tmp);
-  tmp->init (config_info);
-  return disp;
+  std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>> impl (raw_impl);
+  DSRT_Dispatcher<DSRT_Scheduler_Traits> *raw_dispatcher {};
+  ACE_NEW_RETURN (raw_dispatcher, DSRT_Dispatcher<DSRT_Scheduler_Traits>, nullptr);
+  std::unique_ptr<DSRT_Dispatcher<DSRT_Scheduler_Traits>> dispatcher (raw_dispatcher);
+  if (impl->init (config_info) == -1)
+    {
+      return nullptr;
+    }
+  dispatcher->implementation (impl.release ());
+  return dispatcher.release ();
 }
 
 template <class QoSDescriptor_t>
@@ -132,8 +135,9 @@ operator ()(QoSDescriptor const &qos1, QoSDescriptor const &qos2)
 {
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
-              "(%t|%T):qos1.importance = %d, qos2.importance = %d\n",
-              qos1.importance_, qos2.importance_));
+              "(%t|%T):qos1.importance = %q, qos2.importance = %q\n",
+              static_cast<ACE_INT64> (qos1.importance_),
+              static_cast<ACE_INT64> (qos2.importance_)));
 #endif
 
   if (qos1.importance_ > qos2.importance_)

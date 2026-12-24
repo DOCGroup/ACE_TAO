@@ -23,7 +23,7 @@ TAO_Tagged_Profile::extract_object_key (IOP::TaggedProfile &profile)
   // Get the right acceptor for the tag in the TaggedProfile
   TAO_Acceptor *const acceptor = acceptor_registry.get_acceptor (profile.tag);
 
-  if (acceptor)
+  if (acceptor != nullptr)
     {
       // Get the object key
       if (acceptor->object_key (profile, this->object_key_) == -1)

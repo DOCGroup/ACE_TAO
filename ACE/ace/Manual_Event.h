@@ -31,6 +31,10 @@ template <class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Manual_Event_T : public ACE_Event_T<TIME_POLICY>
 {
 public:
+  ACE_Manual_Event_T (ACE_Manual_Event_T const &) = delete;
+  ACE_Manual_Event_T (ACE_Manual_Event_T &&) = delete;
+  ACE_Manual_Event_T &operator= (ACE_Manual_Event_T const &) = delete;
+  ACE_Manual_Event_T &operator= (ACE_Manual_Event_T &&) = delete;
   /// Constructor which will create manual event
   ACE_Manual_Event_T (int initial_state = 0,
                       int type = USYNC_THREAD,

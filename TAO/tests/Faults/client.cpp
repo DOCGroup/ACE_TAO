@@ -6,13 +6,13 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
   int iterations {10};
-  int shutdown {};
-  int suicide {};
-  int self_shutdown {};
-  int abort_server {};
-  int crash_server {};
+  bool shutdown {};
+  bool suicide {};
+  bool self_shutdown {};
+  bool abort_server {};
+  bool crash_server {};
 };
 
 int
@@ -22,47 +22,49 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'a':
-        options.abort_server = 1;
-        break;
+    {
+      switch (c)
+        {
+        case 'a':
+          options.abort_server = true;
+          break;
 
-      case 'c':
-        options.crash_server = 1;
-        break;
+        case 'c':
+          options.crash_server = true;
+          break;
 
-      case 'x':
-        options.shutdown = 1;
-        break;
+        case 'x':
+          options.shutdown = true;
+          break;
 
-      case 's':
-        options.suicide = 1;
-        break;
+        case 's':
+          options.suicide = true;
+          break;
 
-      case 'z':
-        options.self_shutdown = 1;
-        break;
+        case 'z':
+          options.self_shutdown = true;
+          break;
 
-      case 'k':
-        options.ior = get_opts.opt_arg ();
-        break;
+        case 'k':
+          options.ior = get_opts.opt_arg ();
+          break;
 
-      case 'i':
-        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'i':
+          options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-a] [-c] [-x] [-s] [-z] "
-                           "-k <ior> "
-                           "-i <niterations> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "[-a] [-c] [-x] [-s] [-z] "
+                             "-k <ior> "
+                             "-i <niterations> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -70,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
+  Client_Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -95,15 +97,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             options.ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -117,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int i {}; i != options.iterations; ++i)
         {
-          CORBA::Long const r = server->test_method (0, 0, callback.in ());
+          CORBA::Long const r = server->test_method (false, false, callback.in ());
 
           if (r != 0)
             {
@@ -172,7 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::COMM_FAILURE const &x)
     {
       // For other case this is expected.
-      if (options.self_shutdown == 0)
+      if (!options.self_shutdown)
         {
           x._tao_print_exception ("ERROR: Unexpected exception\n");
         }

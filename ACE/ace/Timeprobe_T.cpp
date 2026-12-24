@@ -2,7 +2,6 @@
 #define ACE_TIMEPROBE_T_CPP
 
 #include "ace/config-all.h"
-#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -12,24 +11,20 @@
 
 #include "ace/Timeprobe.h"
 #include "ace/High_Res_Timer.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::ACE_Timeprobe_Ex (u_long size)
-  : timeprobes_ (0),
-    lock_ (),
-    max_size_ (size),
-    current_size_ (0),
-    report_buffer_full_ (0),
-    allocator_ (0)
+  : lock_ (),
+    max_size_ (size)
 {
-  ACE_timeprobe_t *temp;
+  ACE_timeprobe_t *temp {};
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_NEW_MALLOC_ARRAY (temp,
-                        (ACE_timeprobe_t *) this->allocator ()->
-                        malloc (this->max_size_*sizeof(ACE_timeprobe_t)),
+                        static_cast<ACE_timeprobe_t *> (this->allocator ()->malloc (
+                          this->max_size_ * sizeof (ACE_timeprobe_t))),
                         ACE_timeprobe_t,
                         this->max_size_);
   //FUZZ: enable check_for_lack_ACE_OS
@@ -38,20 +33,13 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::ACE_Timeprobe_Ex (u_long size)
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::
-ACE_Timeprobe_Ex (ALLOCATOR *allocator,
-               u_long size)
-  : timeprobes_ (0),
-    lock_ (),
-    max_size_ (size),
-    current_size_ (0),
-    report_buffer_full_ (0),
-    allocator_ (allocator)
+ACE_Timeprobe_Ex (ALLOCATOR *allocator, u_long size) : lock_ (), max_size_ (size), allocator_ (allocator)
 {
   ACE_timeprobe_t *temp {};
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_NEW_MALLOC_ARRAY (temp,
-                        (ACE_timeprobe_t *) this->allocator ()->
-                        malloc (this->max_size_*sizeof(ACE_timeprobe_t)),
+                        static_cast<ACE_timeprobe_t *> (this->allocator ()->malloc (
+                          this->max_size_ * sizeof (ACE_timeprobe_t))),
                         ACE_timeprobe_t,
                         this->max_size_);
   //FUZZ: enable check_for_lack_ACE_OS
@@ -59,21 +47,9 @@ ACE_Timeprobe_Ex (ALLOCATOR *allocator,
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
-ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::ACE_Timeprobe_Ex (ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> const &)
-{
-  //
-  // Stupid MSVC is forcing me to define this; please don't use it.
-  //
-
-  ACELIB_ERROR ((LM_ERROR,
-              ACE_TEXT ("ACE_NOTSUP: %N, line %l\n")));
-  errno = ENOTSUP;
-}
-
-template <class ACE_LOCK, class ALLOCATOR>
 ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::~ACE_Timeprobe_Ex ()
 {
-  ACE_DES_ARRAY_FREE ((ACE_timeprobe_t *) (this->timeprobes_),
+  ACE_DES_ARRAY_FREE (this->timeprobes_,
                       this->max_size_,
                       this->allocator ()->free,
                       ACE_timeprobe_t);
@@ -146,8 +122,8 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::increase_size (u_long size)
       ACE_timeprobe_t *temp {};
       //FUZZ: disable check_for_lack_ACE_OS
       ACE_NEW_MALLOC_ARRAY (temp,
-                            (ACE_timeprobe_t *) this->allocator ()->
-                            malloc (size * sizeof (ACE_timeprobe_t)),
+                            static_cast<ACE_timeprobe_t *> (this->allocator ()->malloc (
+                              size * sizeof (ACE_timeprobe_t))),
                             ACE_timeprobe_t,
                             size);
       //FUZZ: enable check_for_lack_ACE_OS
@@ -159,7 +135,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::increase_size (u_long size)
           // Iterates over the array explicitly calling the destructor for
           // each probe instance, then deallocates the memory
 
-          ACE_DES_ARRAY_FREE ((ACE_timeprobe_t *)(this->timeprobes_),
+          ACE_DES_ARRAY_FREE (this->timeprobes_,
                               this->max_size_,
                               this->allocator ()->free,
                               ACE_timeprobe_t);
@@ -232,7 +208,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::print_times ()
                                           : this->current_size_;
 
   ACELIB_DEBUG ((LM_DEBUG,
-              "\nACE_Timeprobe_Ex; %u timestamps were recorded:\n",
+              "\nACE_Timeprobe_Ex; %Lu timestamps were recorded:\n",
               size));
 
   if (size == 0)
@@ -324,7 +300,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::print_absolute_times ()
                                           : this->current_size_;
 
   ACELIB_DEBUG ((LM_DEBUG,
-              "\nACE_Timeprobe_Ex; %u timestamps were recorded:\n",
+              "\nACE_Timeprobe_Ex; %Lu timestamps were recorded:\n",
               size));
 
   if (size == 0)
@@ -346,11 +322,10 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::print_absolute_times ()
       ACE_High_Res_Timer::hrtime_to_tv (tv, this->timeprobes_ [i].time_);
 
       ACELIB_DEBUG ((LM_DEBUG,
-                  "%-50.50s %8.8x %12.12u\n",
+                  "%-50.50s %8.8x %12.12q\n",
                   this->find_description_i (i),
                   this->timeprobes_ [i].thread_,
-                  tv.sec () * 1000000
-                   + tv.usec ()));
+                  static_cast<ACE_INT64> (tv.sec () * 1000000 + tv.usec ())));
 
       // Modulus increment: loops around at the end.
       i = (i + 1) % this->max_size_;
@@ -368,9 +343,9 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::find_description_i (u_long i)
   else
     {
       EVENT_DESCRIPTIONS::iterator iterator = this->sorted_event_descriptions_.begin ();
-      for (u_long j = 0;
+      for (u_long j {};
            j < this->sorted_event_descriptions_.size () - 1;
-           iterator++, j++)
+           ++iterator, ++j)
         {
           EVENT_DESCRIPTIONS::iterator next_event_descriptions = iterator;
           ++next_event_descriptions;
@@ -389,7 +364,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::sort_event_descriptions_i ()
 {
   size_t const total_elements = this->event_descriptions_.size ();
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < total_elements;
        ++i)
     {

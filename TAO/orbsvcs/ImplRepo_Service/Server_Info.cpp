@@ -1,44 +1,12 @@
 #include "Server_Info.h"
 #include <cstring>
-#include <memory>
 
-Server_Info::Server_Info ()
-{
-  this->clear ();
-}
+Server_Info::Server_Info () = default;
 
-Server_Info::Server_Info (Server_Info const &other)
-{
-  *this = other;
-}
+Server_Info::Server_Info (Server_Info const &) = default;
 
 Server_Info &
-Server_Info::operator= (Server_Info const &other)
-{
-  if (this != std::addressof (other))
-  {
-    server_id = other.server_id;
-    poa_name = other.poa_name;
-    is_jacorb = other.is_jacorb;
-    key_name_ = other.key_name_;
-    activator = other.activator;
-    cmdline = other.cmdline;
-    dir = other.dir;
-    activation_mode_ = other.activation_mode_;
-    start_limit_ = other.start_limit_;
-    start_count_ = other.start_count_;
-    partial_ior = other.partial_ior;
-    ior = other.ior;
-    last_ping = other.last_ping;
-    server = other.server;
-    alt_info_ = other.alt_info_;
-    pid = other.pid;
-    death_notify = other.death_notify;
-    peers = other.peers;
-    env_vars = other.env_vars;
-  }
-  return *this;
-}
+Server_Info::operator= (Server_Info const &) = default;
 
 Server_Info::Server_Info (ACE_CString const& fqname,
                           ACE_CString const& aname,
@@ -50,24 +18,14 @@ Server_Info::Server_Info (ACE_CString const& fqname,
                           ACE_CString const& partial_ior,
                           ACE_CString const& server_ior,
                           ImplementationRepository::ServerObject_ptr svrobj)
-  : server_id ()
-  , poa_name ()
-  , is_jacorb (false)
-  , key_name_ ()
-  , activator (aname)
+  : activator (aname)
   , cmdline (cmdline)
   , env_vars (env)
   , dir (working_dir)
   , activation_mode_ (amode)
-  , start_limit_ (1)
-  , start_count_ (0)
   , partial_ior (partial_ior)
   , ior (server_ior)
   , server (ImplementationRepository::ServerObject::_duplicate (svrobj))
-  , peers ()
-  , alt_info_ ()
-  , pid (0)
-  , death_notify (false)
 {
   this->is_jacorb = parse_id (fqname.c_str(), this->server_id, this->poa_name);
   Server_Info::gen_key (this->server_id, this->poa_name, this->key_name_);
@@ -81,21 +39,7 @@ Server_Info::Server_Info (ACE_CString const& serverId,
   : server_id (serverId)
   , poa_name (pname)
   , is_jacorb (jacorb)
-  , key_name_ ()
-  , activator ("")
-  , cmdline ("")
-  , env_vars ()
-  , dir ("")
-  , activation_mode_ (ImplementationRepository::NORMAL)
-  , start_limit_ (1)
-  , start_count_ (0)
-  , partial_ior ("")
-  , ior ("")
-  , server (ImplementationRepository::ServerObject::_nil())
-  , peers ()
   , alt_info_ (alt)
-  , pid (0)
-  , death_notify (false)
 {
   Server_Info::gen_key (this->server_id, this->poa_name, this->key_name_);
 }
@@ -139,7 +83,7 @@ Server_Info::has_peer (char const *name) const
 bool
 Server_Info::is_server (char const *name) const
 {
-  for (CORBA::ULong i {}; i < peers.length(); i++)
+  for (CORBA::ULong i {}; i < peers.length(); ++i)
     {
       if (std::strcmp (peers[i], name) == 0)
       {
@@ -251,33 +195,21 @@ Server_Info::fqname_to_key (char const *fqname, ACE_CString& key)
 }
 
 void
-Server_Info::setImRInfo (ImplementationRepository::ServerInformation* info) const
+Server_Info::setImRInfo (ImplementationRepository::ServerInformation &info) const
 {
   ACE_CString id;
   Server_Info::gen_id (this, id);
-  info->server = id.c_str();
+  info.server = id.c_str();
   Server_Info const *startup = this->active_info ();
-  info->startup.command_line = startup->cmdline.c_str ();
-  info->startup.environment = startup->env_vars;
-  info->startup.working_directory = startup->dir.c_str ();
-  info->startup.activation = startup->activation_mode_;
-  info->startup.activator = startup->activator.c_str ();
-  info->startup.start_limit =
+  info.startup.command_line = startup->cmdline.c_str ();
+  info.startup.environment = startup->env_vars;
+  info.startup.working_directory = startup->dir.c_str ();
+  info.startup.activation = startup->activation_mode_;
+  info.startup.activator = startup->activator.c_str ();
+  info.startup.start_limit =
     startup->start_count_ >= startup->start_limit_ ? -startup->start_limit_ : startup->start_limit_;
-  info->partial_ior = partial_ior.c_str();
-  info->activeStatus = ImplementationRepository::ACTIVE_MAYBE;
-}
-
-ImplementationRepository::ServerInformation*
-Server_Info::createImRServerInfo () const
-{
-  ImplementationRepository::ServerInformation* info;
-  ACE_NEW_THROW_EX (info,
-                    ImplementationRepository::ServerInformation,
-                    CORBA::NO_MEMORY ());
-  this->setImRInfo (info);
-
-  return info;
+  info.partial_ior = partial_ior.c_str();
+  info.activeStatus = ImplementationRepository::ACTIVE_MAYBE;
 }
 
 void

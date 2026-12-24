@@ -9,6 +9,8 @@
 #ifndef _ICP_H
 #define _ICP_H
 
+#include <cstddef>
+
 extern "C"
 {
   /// Adds a device.

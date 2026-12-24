@@ -102,11 +102,11 @@ namespace Kokyu
       * This will be used to dynamic scheduling of distributable threads for
       * DSRTCORBA. The caller is responsible for freeing the memory.
       *
-      * The argument provides configuration information for the DSRT dispatcher.
+      * @param config_info Configuration information for the DSRT dispatcher.
       *
       * @return pointer to the DSRT dispatcher.
       */
-    static DSRT_Dispatcher<DSRT_Scheduler_Traits>* create_DSRT_dispatcher (DSRT_ConfigInfo const &);
+    static DSRT_Dispatcher<DSRT_Scheduler_Traits>* create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info);
   };
 
   /**

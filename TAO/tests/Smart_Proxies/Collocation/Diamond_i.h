@@ -19,7 +19,6 @@ public:
 
   /// Return the shape of this interface.
   char * shape () override;
-  // Return the shape of this object (interface.)
 };
 
 class Diamond_Export Left_i : public POA_Diamond::Left
@@ -34,11 +33,9 @@ public:
 
   /// Return the shape of this interface.
   char * shape () override;
-  // Return the shape of this object (interface.)
 
   /// Return the color of this interface.
   char * color () override;
-  // Return the color of this object (interface.)
 };
 
 class Diamond_Export Right_i : public POA_Diamond::Right
@@ -53,14 +50,9 @@ public:
 
   /// Return the shape of this interface.
   char * shape () override;
-  // Return the shape of this object (interface.)
-
-  virtual char * color ();
-  // Return the color of this object (interface.)
 
   /// Return the width of the object.
   CORBA::Long width () override;
-  // Return the width of the stuff.
 };
 
 class Diamond_Export Buttom_i : public POA_Diamond::Buttom
@@ -75,15 +67,12 @@ public:
 
   /// Return the shape of this interface.
   char * shape () override;
-  // Return the shape of this object (interface.)
 
   /// Return the color of this interface.
   char * color () override;
-  // Return the color of this object (interface.)
 
   /// Return the width of the object.
   CORBA::Long width () override;
-  // Return the width of the stuff.
 
   /// Return the name of the object.
   char * name () override;

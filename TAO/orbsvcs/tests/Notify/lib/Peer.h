@@ -40,7 +40,7 @@ public:
   void set_poa (PortableServer::POA_ptr poa);
 
   /// Accessor to set/get our name.
-  void set_name (ACE_CString& name);
+  void set_name (ACE_CString const & name);
   ACE_CString const & get_name ();
 
 protected:

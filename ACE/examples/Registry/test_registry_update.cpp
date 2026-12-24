@@ -89,9 +89,10 @@ update_counter (HKEY predefined,
                                            application_context);
 
   if (result != 0)
-    // Failed to find: create a new context
-    result = parent_context.bind_new_context (application_context_name,
-                                              application_context);
+    {
+      // Failed to find: create a new context
+      result = parent_context.bind_new_context (application_context_name, application_context);
+    }
 
   if (result != 0)
     {
@@ -154,12 +155,17 @@ setup_names ()
 
   ACE_Registry::Name_Component component;
 
-  component.id_ = ACE_TEXT ("Software"),         ::application_context_name.insert (component);
-  component.id_ = ACE_TEXT ("AcmeSoft"),         ::application_context_name.insert (component);
-  component.id_ = ACE_TEXT ("AcmeApplication"),  ::application_context_name.insert (component);
-  component.id_ = ACE_TEXT ("1.0"),              ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("Software");
+  ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("AcmeSoft");
+  ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("AcmeApplication");
+  ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("1.0");
+  ::application_context_name.insert (component);
 
-  component.id_ = ACE_TEXT ("Instance Counter"), ::counter_name.insert (component);
+  component.id_ = ACE_TEXT ("Instance Counter");
+  ::counter_name.insert (component);
 }
 #else /* !ACE_WIN32 || ACE_LACKS_WIN32_REGISTRY */
 int

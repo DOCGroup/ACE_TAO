@@ -759,8 +759,6 @@ run_main (int, ACE_TCHAR *[])
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Invariant failure at line %l\n")));
   }
 
-// ======== End Stress Test ===================
-
   ACE_END_TEST;
   return 0;
 }
@@ -781,9 +779,6 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_Test
     order_index_ (order_index)
 {
 }
-
-template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
-ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::~ACE_RB_Tree_Test () = default;
 
 // Run the interface and iteration tests.
 

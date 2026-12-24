@@ -4,29 +4,11 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <typename CHAR_TYPE> ACE_INLINE
-ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T ()
-  : arg_(0),
-    quote_arg_(false)
-{
-  // No-op
-}
-
-template <typename CHAR_TYPE> ACE_INLINE
 ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T (CHAR_TYPE const *arg,
                                                            bool quote_arg)
   : arg_(arg),
     quote_arg_(quote_arg)
-{
-  // No-op
-}
-
-template <typename CHAR_TYPE> ACE_INLINE
-ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T (const ACE_ARGV_Queue_Entry_T<CHAR_TYPE> &entry)
-  : arg_(entry.arg_),
-    quote_arg_(entry.quote_arg_)
-{
-  // No-op
-}
+{}
 
 /// Return the number of args
 template <typename CHAR_TYPE>
@@ -53,7 +35,7 @@ ACE_ARGV_T<CHAR_TYPE>::buf ()
       this->create_buf_from_queue ();
     }
 
-  return (const CHAR_TYPE *) this->buf_;
+  return this->buf_;
 }
 
 /// Return the arguments in an entry-per-argument array
@@ -75,11 +57,11 @@ ACE_ARGV_T<CHAR_TYPE>::argv ()
       // Convert buf_ to argv_
       if (this->string_to_argv () == -1)
         {
-          return (CHAR_TYPE **) 0;
+          return nullptr;
         }
     }
 
-  return (CHAR_TYPE **) this->argv_;
+  return this->argv_;
 }
 
 /// Subscript operator.
@@ -96,7 +78,7 @@ ACE_ARGV_T<CHAR_TYPE>::operator[] (size_t i)
       return nullptr;
     }
 
-  return (const CHAR_TYPE *) this->argv ()[i];
+  return this->argv ()[i];
 }
 
 // Close versioned namespace, if enabled by the user.

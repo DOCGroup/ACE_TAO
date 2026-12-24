@@ -41,7 +41,7 @@ class ACE_Unbounded_Set_Iterator : public
 public:
   using base_type = ACE_Unbounded_Set_Ex_Iterator<T, ACE_Unbounded_Set_Default_Comparator<T>>;
 
-  ACE_Unbounded_Set_Iterator (ACE_Unbounded_Set<T> &s, bool end = false);
+  explicit ACE_Unbounded_Set_Iterator (ACE_Unbounded_Set<T> &s, bool end = false);
 
   ACE_Unbounded_Set_Iterator (base_type const &s);
 };
@@ -57,8 +57,7 @@ class ACE_Unbounded_Set_Const_Iterator : public
 public:
   using base_type = ACE_Unbounded_Set_Ex_Const_Iterator<T, ACE_Unbounded_Set_Default_Comparator<T>>;
 
-  ACE_Unbounded_Set_Const_Iterator (ACE_Unbounded_Set<T> const &s,
-                                    bool end = false);
+  explicit ACE_Unbounded_Set_Const_Iterator (ACE_Unbounded_Set<T> const &s, bool end = false);
 
   ACE_Unbounded_Set_Const_Iterator (base_type const &s);
 };

@@ -61,7 +61,7 @@ namespace Kokyu
     using cond_lock_t = ACE_SYNCH_MUTEX;
     using cond_t = ACE_SYNCH_CONDITION;
 
-    u_int sched_queue_modified_;
+    bool sched_queue_modified_;
     cond_lock_t sched_queue_modified_cond_lock_;
     cond_t sched_queue_modified_cond_;
 

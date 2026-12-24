@@ -19,7 +19,7 @@ class QoS_Util
 {
 public:
   QoS_Util (int argc, ACE_TCHAR *argv[]);
-  ~QoS_Util ();
+  ~QoS_Util () = default;
   QoS_Util (QoS_Util const &) = delete;
   QoS_Util (QoS_Util &&) = delete;
   QoS_Util &operator= (QoS_Util const &) = delete;
@@ -28,36 +28,35 @@ public:
   /// Parse command-line arguments.
   int parse_args ();
 
-  // GET methods.
-  ACE_INET_Addr *mult_session_addr () const;
+  ACE_INET_Addr const &mult_session_addr () const;
 
-  ACE_INET_Addr *dest_addr () const;
+  ACE_INET_Addr const &dest_addr () const;
 
   u_short source_port () const;
 
   ACE_Protocol_ID protocol () const;
 
-  int multicast_flag () const;
+  bool multicast_flag () const;
 
 private:
-  // Command line arguments.
-  int argc_;
-  ACE_TCHAR **argv_;
+  /// Command line arguments.
+  int const argc_;
+  ACE_TCHAR ** const argv_;
 
-  // Multicast session address.
-  ACE_INET_Addr *mult_session_addr_;
+  /// Multicast session address.
+  ACE_INET_Addr mult_session_addr_;
 
-  // Unicast destination address of the receiver.
-  ACE_INET_Addr *dest_addr_;
+  /// Unicast destination address of the receiver.
+  ACE_INET_Addr dest_addr_;
 
   /// Source port for the sender.
   u_short source_port_;
 
-  // Protocol.
-  ACE_Protocol_ID protocol_;
+  /// Protocol.
+  ACE_Protocol_ID protocol_ {IPPROTO_UDP};
 
-  // Multicast Flag.
-  int multicast_flag_;
+  /// Multicast flag.
+  bool multicast_flag_ {};
 };
 
 #endif /* QOS_UTIL_H */

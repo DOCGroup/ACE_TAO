@@ -1,9 +1,10 @@
 #include "Client_Task.h"
 #include "ace/Get_Opt.h"
+#include <string>
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
   bool shutdown_server {};
 };
 
@@ -11,10 +12,10 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -39,7 +40,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -49,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
 
       Test::Receiver_var const receiver = Test::Receiver::_narrow (tmp.in ());
 
@@ -57,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil coordinator reference <%s>\n",
-                             options.ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -72,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                   32768,
                                   ACE_Thread_Manager::instance ());
 
-          if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+          if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
               {
               ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
               }

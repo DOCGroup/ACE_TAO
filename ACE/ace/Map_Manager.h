@@ -17,6 +17,7 @@
 #include "ace/Basic_Types.h"
 #include "ace/Global_Macros.h"
 #include "ace/Default_Constants.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -119,8 +120,8 @@ template <class EXT_ID, class INT_ID, class ACE_LOCK>
 class ACE_Map_Manager
 {
 public:
-  void operator= (const ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> &) = delete;
-  ACE_Map_Manager (const ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> &) = delete;
+  ACE_Map_Manager &operator= (ACE_Map_Manager const &) = delete;
+  ACE_Map_Manager (ACE_Map_Manager const &) = delete;
   friend class ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>;
   friend class ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>;
   friend class ACE_Map_Iterator<EXT_ID, INT_ID, ACE_LOCK>;

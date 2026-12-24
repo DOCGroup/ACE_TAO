@@ -40,7 +40,8 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("p:n:t:i:b:c:"));
 
   while ((c = get_opt ()) != -1)
-    switch (c)
+    {
+      switch (c)
       {
       case 'p':
         this->port_ = ACE_OS::atoi (get_opt.opt_arg ());
@@ -107,6 +108,7 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
         default:
         break;
       }
+    }
 
   // No magic numbers.
   if (this->port_ <= 0)
@@ -125,7 +127,6 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
 
   this->strategy_ = thr_strategy | io_strategy;
 
-  ACE_UNUSED_ARG (prog);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("in HTTP_Server::init, %s port = %d, ")
               ACE_TEXT ("number of threads = %d\n"),
@@ -170,11 +171,11 @@ HTTP_Server::init (int argc, ACE_TCHAR *argv[])
       return this->asynch_thread_pool ();
 
     case (JAWS::JAWS_PER_REQUEST | JAWS::JAWS_SYNCH) :
-      return this->thread_per_request (*factory.get ());
+      return this->thread_per_request (*factory);
 
     case (JAWS::JAWS_POOL | JAWS::JAWS_SYNCH) :
     default:
-      return this->synch_thread_pool (*factory.get ());
+      return this->synch_thread_pool (*factory);
     }
 
   ACE_NOTREACHED (return 0);

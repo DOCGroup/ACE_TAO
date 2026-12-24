@@ -15,6 +15,7 @@ struct Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
   unsigned int msec {50};
+  bool debug {};
 };
 
 int
@@ -27,7 +28,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     switch (c)
       {
       case 'd':
-        TAO_debug_level++;
+        options.debug = true;
         break;
       case 'k':
         options.ior = get_opts.opt_arg ();
@@ -53,18 +54,22 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      if (options.debug)
+      {
+        ++TAO_debug_level;
+      }
+
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       TimeoutObj_var const timeout_var = TimeoutObj::_narrow (object.in ());
 
@@ -103,11 +108,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       AMI_TimeoutObjHandler_var const timeoutHandler_var = AMI_TimeoutObjHandler::_narrow (object_act.in ());
 
       // Instantiate client
-      TimeoutClient client (orb.in (),
-                            timeout_var.in (),
-                            timeoutHandler_var.in (),
-                            &timeoutHandler_i,
-                            options.msec);
+      TimeoutClient client (orb.in (), timeout_var.in (), timeoutHandler_var.in (), timeoutHandler_i, options.msec);
 
       client.activate ();
 

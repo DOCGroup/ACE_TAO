@@ -19,11 +19,7 @@ TAO_UIPMC_Acceptor::TAO_UIPMC_Acceptor (
   bool listen_on_all_ifs,
   char const *listener_interfaces)
   : TAO_Acceptor (IOP::TAG_UIPMC),
-    addrs_ (0),
-    hosts_ (0),
-    endpoint_count_ (0),
     version_ (TAO_DEF_GIOP_MAJOR, TAO_DEF_GIOP_MINOR),
-    orb_core_ (0),
     listen_on_all_ (listen_on_all_ifs),
     listener_interfaces_ (listener_interfaces)
 {
@@ -35,12 +31,11 @@ TAO_UIPMC_Acceptor::~TAO_UIPMC_Acceptor ()
   // strategies.
   this->close ();
 
-  delete [] this->addrs_;
-
-  for (size_t i = 0u; i < this->endpoint_count_; ++i)
-    CORBA::string_free (this->hosts_[i]);
-
-  delete [] this->hosts_;
+  if (this->hosts_ != nullptr)
+    {
+      for (size_t i = 0u; i < this->endpoint_count_; ++i)
+        CORBA::string_free (this->hosts_[i]);
+    }
 }
 
 int
@@ -59,7 +54,7 @@ TAO_UIPMC_Acceptor::create_profile (
   return 0;
 }
 
-int
+bool
 TAO_UIPMC_Acceptor::is_collocated (TAO_Endpoint const *)
 {
   // @@ Not clear how
@@ -67,7 +62,7 @@ TAO_UIPMC_Acceptor::is_collocated (TAO_Endpoint const *)
   // be collocated, but we still need to send the request out on
   // the network to see if there are any other servants in the
   // group.
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int
@@ -143,7 +138,9 @@ TAO_UIPMC_Acceptor::open (
       else
         {
           if (cp_pos[1] == ':')    // Look for a port
-            port_separator_loc = cp_pos + 1;
+            {
+              port_separator_loc = cp_pos + 1;
+            }
           else
             {
               port_separator_loc = nullptr;
@@ -195,20 +192,17 @@ TAO_UIPMC_Acceptor::open (
 
   this->endpoint_count_ = 1;  // Only one hostname to store
 
-  ACE_NEW_RETURN (this->addrs_,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_INET_Addr *addrs {};
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
+  this->addrs_.reset (addrs);
 
-  ACE_NEW_RETURN (this->hosts_,
-                  char *[this->endpoint_count_],
-                  -1);
+  char **hosts {};
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
+  this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
 
-  if (this->hostname (orb_core,
-                      addr,
-                      this->hosts_[0],
-                      specified_hostname) != 0)
+  if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname) != 0)
   {
     return -1;
   }
@@ -398,9 +392,9 @@ int
 TAO_UIPMC_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    {
-      return 0;  // No options to parse.  Not a problem.
-    }
+  {
+    return 0;  // No options to parse.  Not a problem.
+  }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -431,8 +425,8 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
   for (CORBA::ULong j = 0u; j < option_count;)
     {
@@ -462,13 +456,12 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
           if (slot == len - 1
               || slot == ACE_CString::npos)
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("TAO (%P|%t) UIPMC option <%s> is ")
+                               ACE_TEXT ("TAO (%P|%t) UIPMC option <%C> is ")
                                ACE_TEXT ("missing a value.\n"),
                                opt.c_str ()),
                               -1);
 
           ACE_CString const name = opt.substring (0, slot);
-          ACE_CString value = opt.substring (slot + 1);
 
           begin = end + 1;
 
@@ -484,22 +477,21 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("TAO (%P|%t) Invalid UIPMC endpoint format: ")
-                                 ACE_TEXT ("endpoint priorities no longer supported.\n"),
-                                 value.c_str ()),
+                                 ACE_TEXT ("endpoint priorities no longer supported.\n")),
                                 -1);
             }
           else
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("TAO (%P|%t) Invalid UIPMC option: <%s>\n"),
-                                 name.c_str ()),
-                                -1);
+                               ACE_TEXT ("TAO (%P|%t) Invalid UIPMC option: <%C>\n"),
+                               name.c_str ()),
+                              -1);
             }
         }
       else
-        {
-          break;  // No other options.
-        }
+      {
+        break;  // No other options.
+      }
     }
   return 0;
 }

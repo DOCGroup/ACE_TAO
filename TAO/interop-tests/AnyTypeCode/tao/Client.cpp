@@ -43,7 +43,7 @@ ACE_TCHAR const *ior_str = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
@@ -79,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           return -1;
         }
-      CORBA::Object_var const obj = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (ior_str));
+      CORBA::Object_var const obj = orb->string_to_object (ior_str);
       if (CORBA::is_nil (obj.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -95,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%P initialization caught %s.\n"), ex._name()),
@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       str = test->do_union (any);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P Union test 3 returned %s\n"), str.in()));
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%P Union test caught %s.\n"), ex._name()));
@@ -129,24 +129,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // valuetype tests
   try
     {
-      Demo_BaseValueImpl* foo1 = new Demo_BaseValueImpl();
+      Demo::BaseValue_var foo1 = new Demo_BaseValueImpl;
       foo1->str (CORBA::string_dup ("BaseValue 1"));
 
-      Demo_BaseValueImpl* foo2 = new Demo_BaseValueImpl();
+      Demo::BaseValue_var foo2 = new Demo_BaseValueImpl;
       foo2->str (CORBA::string_dup ("BaseValue 2"));
 
-      Demo_NestedValueImpl* bar = new Demo_NestedValueImpl();
-      bar->foo1(foo1);
-      bar->foo2(foo2);
+      Demo::NestedValue_var bar = new Demo_NestedValueImpl;
+      bar->foo1 (foo1.in ());
+      bar->foo2 (foo2.in ());
 
-      any <<= bar;
+      any <<= bar.in ();
 
       str = test->do_value (any);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%P Valuetype test returned %s\n"),
                   str.in()));
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%P Valuetype test caught %s.\n"), ex._name()));
@@ -196,7 +196,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("%P struct test returned %s\n"),
                   str.in()));
     }
-  catch  (CORBA::Exception& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%P struct test caught %s.\n"), ex._name()));

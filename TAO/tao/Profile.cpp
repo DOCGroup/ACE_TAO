@@ -11,7 +11,6 @@
 #include "tao/Endpoint.h"
 
 #include "ace/ACE.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 #include <cstring>
 
@@ -26,16 +25,8 @@ TAO_Profile::TAO_Profile (CORBA::ULong tag,
                           TAO::ObjectKey const &obj_key,
                           TAO_GIOP_Message_Version const &version)
   : version_ (version)
-    , are_policies_parsed_ (false)
-    , addressing_mode_ (0)
-    , tagged_profile_ (nullptr)
-    , ref_object_key_ (nullptr)
-    , tag_ (tag)
-    , orb_core_ (orb_core)
-    , forward_to_ (nullptr)
-    , refcount_ (1)
-    , tagged_profile_lock_ ()
-    , tagged_profile_created_ (false)
+  , tag_ (tag)
+  , orb_core_ (orb_core)
 {
   (void) this->orb_core_->object_key_table ().bind (obj_key,
                                                     this->ref_object_key_);
@@ -45,26 +36,13 @@ TAO_Profile::TAO_Profile (CORBA::ULong tag,
                           TAO_ORB_Core *orb_core,
                           TAO_GIOP_Message_Version const &version)
   : version_ (version)
-    , are_policies_parsed_ (false)
-    , addressing_mode_ (0)
-    , tagged_profile_ (nullptr)
-    , ref_object_key_ (nullptr)
-    , tag_ (tag)
-    , orb_core_ (orb_core)
-    , forward_to_ (nullptr)
-    , refcount_ (1)
-    , tagged_profile_lock_ ()
-    , tagged_profile_created_ (false)
+  , tag_ (tag)
+  , orb_core_ (orb_core)
 {
 }
 
 TAO_Profile::~TAO_Profile ()
 {
-  if (this->tagged_profile_)
-    {
-      delete this->tagged_profile_;
-    }
-
   this->orb_core_->object_key_table ().unbind (this->ref_object_key_);
 }
 
@@ -94,7 +72,7 @@ TAO_Profile::_key () const
 {
   TAO::ObjectKey *key {};
 
-  if (this->ref_object_key_)
+  if (this->ref_object_key_ != nullptr)
     {
       ACE_NEW_RETURN (key,
                       TAO::ObjectKey (this->ref_object_key_->object_key ()),
@@ -121,7 +99,7 @@ TAO_Profile::encode (TAO_OutputCDR &stream) const
 
 #if defined (TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS)
   // Support limited oref ACE_OS::strcmp
-  (void) std::memset (encap.current()->wr_ptr (), 0, encap.current()->space ());
+  std::memset (encap.current ()->wr_ptr (), 0, encap.current ()->space ());
 #endif /* TAO_ZERO_TAO_OUTPUTCDR_ALLOCATED_BUFFERS */
 
   // Create the profile body
@@ -211,7 +189,7 @@ TAO_Profile::decode (TAO_InputCDR &cdr)
       // If there is extra data in the profile we are supposed to
       // ignore it, but print a warning just in case...
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%d bytes out of %d left after profile data\n"),
+                  ACE_TEXT ("%B bytes out of %B left after profile data\n"),
                   cdr.length (),
                   encap_len));
     }
@@ -231,20 +209,17 @@ TAO_Profile::create_tagged_profile ()
 {
   if (this->tagged_profile_created_)
   {
-    return this->tagged_profile_;
+    return this->tagged_profile_.get ();
   }
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->tagged_profile_lock_,
-                    this->tagged_profile_);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->tagged_profile_lock_, this->tagged_profile_.get ());
 
   // .. DCL
   if (!this->tagged_profile_created_)
     {
-      ACE_NEW_RETURN (this->tagged_profile_,
-                      IOP::TaggedProfile,
-                      nullptr);
+      IOP::TaggedProfile *tagged_profile {};
+      ACE_NEW_RETURN (tagged_profile, IOP::TaggedProfile, nullptr);
+      this->tagged_profile_.reset (tagged_profile);
 
       // As we have not created we will now create the TaggedProfile
       this->tagged_profile_->tag = this->tag_;
@@ -286,7 +261,7 @@ TAO_Profile::create_tagged_profile ()
       this->tagged_profile_created_ = true;
     }
 
-  return this->tagged_profile_;
+  return this->tagged_profile_.get ();
 }
 
 void
@@ -331,7 +306,6 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
 
   Messaging::PolicyValueSeq policy_value_seq;
 
-  size_t length = 0;
   CORBA::Octet *buf {};
 
   // This loop iterates through CORBA::PolicyList to convert
@@ -355,7 +329,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
         return;
       }
 
-      length = out_CDR.total_length ();
+      size_t const length = out_CDR.total_length ();
       policy_value_seq[i].pvalue.length (static_cast <CORBA::ULong>(length));
 
       buf = policy_value_seq[i].pvalue.get_buffer ();
@@ -388,7 +362,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
     return;
   }
 
-  length = out_cdr.total_length ();
+  size_t const length = out_cdr.total_length ();
 
   tagged_component.component_data.length (static_cast <CORBA::ULong>(length));
   buf = tagged_component.component_data.get_buffer ();
@@ -624,13 +598,9 @@ TAO_Profile::addressing_mode (CORBA::Short addr)
 void
 TAO_Profile::parse_string (char const *ior)
 {
-  if (!ior || !*ior)
+  if (ior == nullptr || *ior == '\0')
     {
-      throw ::CORBA::INV_OBJREF (
-                   CORBA::SystemException::_tao_minor_code (
-                     0,
-                     EINVAL),
-                   CORBA::COMPLETED_NO);
+      throw ::CORBA::INV_OBJREF (CORBA::SystemException::_tao_minor_code (0, EINVAL), CORBA::COMPLETED_NO);
     }
 
   // Remove the "N.n@" version prefix, if it exists, and verify the
@@ -672,7 +642,7 @@ CORBA::Boolean
 TAO_Profile::is_equivalent (TAO_Profile const *other)
 {
   CORBA::Boolean result {};
-  if (other)
+  if (other != nullptr)
     {
       TAO_Service_Callbacks::Profile_Equivalence const callback
         = this->is_equivalent_hook (other);
@@ -852,7 +822,7 @@ TAO_Unknown_Profile::do_is_equivalent (TAO_Profile const *other_profile)
   TAO_Unknown_Profile const *op =
     dynamic_cast <TAO_Unknown_Profile const *> (other_profile);
 
-  return (CORBA::Boolean) (op == nullptr ? 0 : this->body_ == op->body_);
+  return op != nullptr && this->body_ == op->body_;
 }
 
 TAO_Service_Callbacks::Profile_Equivalence

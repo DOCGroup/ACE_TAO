@@ -28,7 +28,7 @@
 class UDP_i: public POA_UDP
 {
 public:
-  UDP_i (CORBA::ORB_ptr o);
+  explicit UDP_i (CORBA::ORB_ptr o);
   ~UDP_i () override = default;
   UDP_i (UDP_i const &) = delete;
   UDP_i (UDP_i &&) = delete;
@@ -44,7 +44,7 @@ public:
 
 private:
   /// ORB pointer.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 
   ACE_Hash_Map_Manager_Ex < CORBA::String_var,
                             CORBA::Long,

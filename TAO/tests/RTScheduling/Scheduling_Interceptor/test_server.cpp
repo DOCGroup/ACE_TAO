@@ -12,7 +12,7 @@ class test_impl : public POA_test
 public:
   test_impl (CORBA::ORB_ptr orb,
              RTScheduling::Current_ptr current)
-    : orb_ (orb),
+    : orb_ (CORBA::ORB::_duplicate (orb)),
     current_ (RTScheduling::Current::_duplicate (current))
   {
   }
@@ -46,12 +46,12 @@ public:
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override
   {
-    orb_->shutdown ();
+    this->orb_->shutdown ();
   }
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  CORBA::ORB_ptr orb_;
+  CORBA::ORB_var orb_;
   RTScheduling::Current_var current_;
 };
 
@@ -87,7 +87,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc,
                          argv);
 
-      parse_args (argc, argv);
+      if (parse_args (argc, argv) == -1)
+        {
+          return -1;
+        }
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
@@ -109,6 +112,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       test_impl (orb.in (),
                       current.in ()),
                       -1);
+      // The servant var owns this reference; test_i is borrowed by the POA calls below.
       PortableServer::ServantBase_var safe (test_i);
 
       PortableServer::ObjectId_var id;
@@ -130,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "IOR = %s\n",
+                  "IOR = %C\n",
                   ior.in ()));
 
       CORBA::Object_var manager_obj = orb->resolve_initial_references ("RTSchedulerManager");
@@ -143,7 +147,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Print ior to the file.
       if (filename != nullptr)
         {
-          FILE * const output_file = ACE_OS::fopen (filename, "w");
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file {
+            ACE_OS::fopen (filename, "w"), ACE_OS::fclose};
           if (output_file == nullptr)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -151,8 +156,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                  filename),
                                 -1);
             }
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       orb->run ();

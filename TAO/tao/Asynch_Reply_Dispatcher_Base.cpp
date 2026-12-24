@@ -4,10 +4,11 @@
 #include "tao/debug.h"
 #include "tao/Transport.h"
 
-#include <memory>
 #if !defined (__ACE_INLINE__)
 #include "tao/Asynch_Reply_Dispatcher_Base.inl"
 #endif /* __ACE_INLINE__ */
+
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -28,34 +29,17 @@ TAO_Asynch_Reply_Dispatcher_Base::TAO_Asynch_Reply_Dispatcher_Base (
                 TAO_DEF_GIOP_MAJOR,
                 TAO_DEF_GIOP_MINOR,
                 orb_core)
-  , transport_ (nullptr)
-  , lock_ (nullptr)
-  , is_reply_dispatched_ (false)
+  , lock_ (orb_core->resource_factory ()->create_cached_connection_lock ())
 {
-  // @@ NOTE: Need a separate option for this..
-  this->lock_ =
-    orb_core->resource_factory ()->create_cached_connection_lock ();
 }
 
-TAO_Asynch_Reply_Dispatcher_Base::~TAO_Asynch_Reply_Dispatcher_Base ()
-{
-  // Release the transport that we own
-  if (this->transport_ != nullptr)
-    this->transport_->remove_reference ();
-
-  if (this->lock_ != nullptr)
-    delete this->lock_;
-}
+TAO_Asynch_Reply_Dispatcher_Base::~TAO_Asynch_Reply_Dispatcher_Base () = default;
 
 void
 TAO_Asynch_Reply_Dispatcher_Base::transport (TAO_Transport *t)
 {
-  if (this->transport_ != nullptr)
-    this->transport_->remove_reference ();
-
-  this->transport_ = t;
-
-  this->transport_->add_reference ();
+  t->add_reference ();
+  this->transport_.reset (t);
 }
 
 bool
@@ -67,10 +51,7 @@ TAO_Asynch_Reply_Dispatcher_Base::try_dispatch_reply ()
     }
   else
     {
-      ACE_GUARD_RETURN (ACE_Lock,
-                        mutex,
-                        *this->lock_,
-                        false);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, mutex, *this->lock_, false);
 
       if (!this->is_reply_dispatched_)
         {

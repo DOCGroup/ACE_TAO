@@ -8,7 +8,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Client_ORBInitializer *initializer2 {};
 
   ACE_NEW_RETURN (initializer2,
-                  Client_ORBInitializer (0),
+                  Client_ORBInitializer ({}),
                   -1);  // No exceptions yet!
 
   ACE_NEW_RETURN (initializer1,

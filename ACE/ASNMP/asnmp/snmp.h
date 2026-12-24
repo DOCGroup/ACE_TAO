@@ -67,8 +67,9 @@ class ASNMP_Export Snmp : public transaction_result
   Pdu *pdu_ {};
   unsigned hold_req_id_ {};
 public:
-  Snmp(unsigned short port = INADDR_ANY);
+  explicit Snmp (unsigned short port = INADDR_ANY);
   ~Snmp () override;
+  Snmp (Snmp const &) = delete;
   Snmp (Snmp &&) = delete;
   Snmp &operator= (Snmp const &) = delete;
   Snmp &operator= (Snmp &&) = delete;
@@ -115,13 +116,11 @@ protected:
   int run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb);
   int validate_args (Pdu const &pdu, UdpTarget const &target) const;
 
-  Snmp(const Snmp&);
-
   /// io object
   ACE_SOCK_Dgram iv_snmp_session_;
 
   /// status of construction
-  int construct_status_;
+  int construct_status_ {SNMP_CLASS_ERROR};
 
   /// result code from last transaction
   int last_transaction_status_ {};

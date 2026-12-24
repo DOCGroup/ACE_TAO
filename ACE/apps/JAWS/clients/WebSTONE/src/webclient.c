@@ -146,7 +146,6 @@ childhandler(void)
 
 int resolve_addrs(char *host, char *protocol, struct hostent *host_phe, struct protoent *proto_ppe, unsigned long *addr,
   short *type) {
-struct hostent *phe;
 struct protoent *ppe;
 
     /* if IP address given, convert to internal form */
@@ -158,7 +157,7 @@ struct protoent *ppe;
     }
     } else {
   /* look up by name */
-  phe = gethostbyname(host);
+  struct hostent *phe = gethostbyname(host);
   if (phe == 0)
   {
       D_PRINTF( "Gethostbyname failed: %s", neterrstr() );
@@ -421,11 +420,9 @@ static int
 makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stats_t *timestat, THREAD SOCKET mastersock, THREAD page_stats_t *page_stats)
 {
     int cnt;
-    int returnval;
+    int returnval = -1;
     page_stats_t page_stats_tmp;
     char server[MAXHOSTNAMELEN];
-
-    NETPORT loc_portnum;
 
     D_PRINTF( "Starting makeload(maxcount %d, pageval %d)\n",
   maxcount, pageval );
@@ -437,6 +434,8 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
 
     for (cnt = 0; cnt < maxcount; ++cnt)
     {
+        NETPORT loc_portnum;
+
   D_PRINTF( "Loop count %d in makeload()\n", cnt );
   if (pageval == -1)
   {
@@ -544,7 +543,7 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
 
   rqstat_sum(ps_rs, pst_rs);
 
-  page_stats[pageval].totalpages++;
+  ++page_stats[pageval].totalpages;
 
   if (page_stats[pageval].page_size == 0)
   {
@@ -585,18 +584,16 @@ char  connectstr[MAXHOSTNAMELEN+10];
 void
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-    int   file_count=0;
     int   getoptch;
     int   currarg;
     extern char *optarg;
     extern int  optind;
     int   i, j;
     char  *tempch;
-    int   err;
-
 #define SLEEP_USEC  100
 #ifdef WIN32
     WSADATA   WSAData;
+    int       err;
 #else
 
     struct timeval sleeptime;
@@ -733,11 +730,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
        /*
         * GET THE URLS TO RETRIEVE.
         */
-       if (numfiles == MAXNUMOFFILES) {
-     returnerr("Maximum of %d files on the command line.\n");
+       if (numfiles == MAXNUMOFFILES)
+       {
+     returnerr("Maximum of %d files on the command line.\n",
+               MAXNUMOFFILES);
      usage(argv[0]);
        }
-       sscanf(argv[currarg],"%s",filelist[numfiles]);
+       if (strlen(argv[currarg]) >= sizeof(filelist[0]))
+       {
+     returnerr("URL resource exceeds maximum length of %lu characters.\n",
+               (unsigned long)(sizeof(filelist[0]) - 1));
+     usage(argv[0]);
+       }
+       strcpy(filelist[numfiles], argv[currarg]);
        ++numfiles;
        ++currarg;
     }
@@ -814,6 +819,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       /* take a guess at the number of URLs in the file */
       D_PRINTF( "About to parse filelist %s\n", uil_filelist );
       number_of_pages = count_file_list(uil_filelist);
+      if (number_of_pages <= 0)
+      {
+          errexit("No URL resources found in filelist %s\n", uil_filelist);
+      }
       numfiles = 1;
 
       /* IF WE HAVE A FILELIST, PARSE IT */
@@ -992,6 +1001,10 @@ void ClientThread(void *dummy)
   sprintf(file_name, "%s%d", LOG_FILE, (int)getpid());
   returnerr("Log file is %s\n", file_name);
   logfile = fopen(file_name, "w+");
+  if (logfile == 0)
+    {
+      errexit("Can't open log file\n");
+    }
     }
 
     /* Initialize random number generator */
@@ -1040,22 +1053,6 @@ void ClientThread(void *dummy)
     WaitForSingleObject(hSemaphore, INFINITE);
     ReleaseSemaphore(hSemaphore, 1, 0);
 #endif /* WIN32 */
-    if (testtime != 0)
-    {
-       /*
-        * IF RUNNING A TIMED TEST, WE WILL LOOP
-  * UNTIL THE ALARM GOES OFF.
-        * WE'LL ALSO NEED TO SET THE SIGNAL HANDLER
-        */
-#ifndef WIN32
-      /*signal(SIGALRM, alarmhandler);*/
-       /*
-        * SEND SIGALRM IN testtime SECONDS
-        */
-      /*alarm(testtime);*/
-#endif /* WIN32 */
-    }
-
     /*
      * AND THEY'RE OFF...
      */
@@ -1104,7 +1101,10 @@ void ClientThread(void *dummy)
         ran_number -= load_file_list[page_index].load_num;
       }
 
-    if (page_index >= number_of_pages) { page_index--; }
+    if (page_index >= number_of_pages)
+      {
+        --page_index;
+      }
 
     D_PRINTF( "Final page index %d\n", page_index );
     filecnt = makeload(load_file_list[page_index].num_of_files,
@@ -1169,8 +1169,8 @@ void ClientThread(void *dummy)
            " afterheader \t%d.%d\n"
            " afterbody \t%d.%d\n"
            " exittime \t%d.%d\n"
-           " total bytes \t%d\n"
-           " body bytes\t%d\n",
+           " total bytes \t%lu\n"
+           " body bytes\t%lu\n",
     timerarray[loop].entertime.tv_sec,
     timerarray[loop].entertime.tv_usec,
     timerarray[loop].beforeconnect.tv_sec,
@@ -1222,11 +1222,10 @@ void ClientThread(void *dummy)
   if (uil_filelist_f)
     /* write pagestats */
     {
-      char *page_stats_as_text;
       for (i = 0; i < number_of_pages; ++i)
         {
+    char *page_stats_as_text = page_stats_to_text(&page_stats[i]);
     D_PRINTF( "On page_stats[%d]\n", i );
-    page_stats_as_text = page_stats_to_text(&page_stats[i]);
     returnval = strlen(page_stats_as_text);
     D_PRINTF( "page_stats_to_text[%d] returned %d\n",
       i, returnval );
@@ -1264,7 +1263,7 @@ void ClientThread(void *dummy)
     &(runningtime));
   printf("Total time of test (sec) %d.%d\n", runningtime.tv_sec,
     runningtime.tv_usec);
-  printf("Files retrieved per iteration: %d\n",numfiles);  /* 'per iteration' */
+  printf("Files retrieved per iteration: %ld\n",numfiles);  /* 'per iteration' */
   printf("----------------------------------\n");
   printf("Totals:\n\n");
   rqstat_print(&(timestat.rs));
@@ -1284,10 +1283,10 @@ void ClientThread(void *dummy)
     {
         printf ("===============================================================================\n");
         printf ("Page # %d\n\n", loop);
-        printf ("Total number of times page was hit %d\n",
+        printf ("Total number of times page was hit %lu\n",
           page_stats[loop].totalpages);
         rqstat_print(&(page_stats[loop].rs));
-        printf ("Page size %d \n", page_stats[loop].page_size);
+        printf ("Page size %u \n", page_stats[loop].page_size);
         printf ("===============================================================================\n\n");
     } /* END if timestat */
       } /* END for loop */

@@ -118,8 +118,8 @@ ACE_DLL_Strategy<SVC_HANDLER>::make_svc_handler (SVC_HANDLER *&sh)
   ACE_SHLIB_HANDLE handle = ACE_OS::dlopen (this->dll_name_);
 
   // Extract the factory function.
-  SVC_HANDLER *(*factory)(void) =
-    (SVC_HANDLER *(*)(void)) ACE_OS::dlsym (handle, this->factory_function_);
+  using Factory_Function = SVC_HANDLER *(*)();
+  Factory_Function const factory = reinterpret_cast<Factory_Function> (ACE_OS::dlsym (handle, this->factory_function_));
 
   // Call the factory function to obtain the new SVC_Handler (should
   // use RTTI here when it becomes available...)
@@ -174,11 +174,11 @@ ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_ha
 {
   ACE_TRACE ("ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   // See if we should enable non-blocking I/O on the <svc_handler>'s
   // peer.
-  if (ACE_BIT_ENABLED (this->flags_, ACE_NONBLOCK) != 0)
+  if (ACE_BIT_ENABLED (this->flags_, ACE_NONBLOCK))
     {
       if (svc_handler->peer ().enable (ACE_NONBLOCK) == -1)
         {
@@ -197,9 +197,11 @@ ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_ha
     }
 
   if (result == -1)
-    // The connection was already made; so this close is a "normal" close
-    // operation.
-    svc_handler->close (NORMAL_CLOSE_OPERATION);
+    {
+      // The connection was already made; so this close is a "normal" close
+      // operation.
+      svc_handler->close (NORMAL_CLOSE_OPERATION);
+    }
 
   return result;
 }
@@ -231,7 +233,7 @@ ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handl
 {
   ACE_TRACE ("ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   if (this->reactor_ == nullptr)
     {
@@ -268,9 +270,11 @@ ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handl
     }
 
   if (result == -1)
-    // The connection was already made; so this close is a "normal" close
-    // operation.
-    svc_handler->close (NORMAL_CLOSE_OPERATION);
+    {
+      // The connection was already made; so this close is a "normal" close
+      // operation.
+      svc_handler->close (NORMAL_CLOSE_OPERATION);
+    }
 
   return result;
 }
@@ -482,9 +486,11 @@ ACE_Process_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handle
       // Close down the SOCK_Acceptor's handle since we don't need to
       // keep it open.
       if (this->acceptor_ != nullptr)
-        // Ignore the return value here...
-        (void) this->reactor_->remove_handler (this->acceptor_,
-                                               ACE_Event_Handler::ACCEPT_MASK);
+        {
+          // Ignore the return value here...
+          (void) this->reactor_->remove_handler (this->acceptor_,
+                                                 ACE_Event_Handler::ACCEPT_MASK);
+        }
 
       // Call up to our ancestor in the inheritance to do the
       // SVC_HANDLER initialization.
@@ -505,27 +511,24 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::ACE_Cache
  ACE_Recycling_Strategy<SVC_HANDLER> *rec_s,
  MUTEX *lock,
  bool delete_lock)
-  : lock_ (lock),
-    delete_lock_ (delete_lock),
+  : lock_ (lock, strategy_deleter {delete_lock}),
     reverse_lock_ {},
     creation_strategy_ {},
-    delete_creation_strategy_ (false),
     concurrency_strategy_ {},
-    delete_concurrency_strategy_ (false),
-    recycling_strategy_ {},
-    delete_recycling_strategy_ (false)
+    recycling_strategy_ {}
 {
   // Create a new lock if necessary.
   if (this->lock_ == nullptr)
     {
-      ACE_NEW (this->lock_,
-               MUTEX);
-
-      this->delete_lock_ = true;
+      MUTEX *lock {};
+      ACE_NEW (lock, MUTEX);
+      this->lock_.get_deleter ().owned = true;
+      this->lock_.reset (lock);
     }
 
-  ACE_NEW (this->reverse_lock_,
-           REVERSE_MUTEX (*this->lock_));
+  REVERSE_MUTEX *reverse_lock {};
+  ACE_NEW (reverse_lock, REVERSE_MUTEX (*this->lock_));
+  this->reverse_lock_.reset (reverse_lock);
 
   if (this->open (cre_s,
                   con_s,
@@ -540,25 +543,12 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::ACE_Cache
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX>
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::~ACE_Cached_Connect_Strategy ()
 {
-  if (this->delete_lock_)
-    delete this->lock_;
+  this->lock_.reset ();
+  this->reverse_lock_.reset ();
 
-  delete this->reverse_lock_;
-
-  if (this->delete_creation_strategy_)
-    delete this->creation_strategy_;
-  this->delete_creation_strategy_ = false;
-  this->creation_strategy_ = 0;
-
-  if (this->delete_concurrency_strategy_)
-    delete this->concurrency_strategy_;
-  this->delete_concurrency_strategy_ = false;
-  this->concurrency_strategy_ = 0;
-
-  if (this->delete_recycling_strategy_)
-    delete this->recycling_strategy_;
-  this->delete_recycling_strategy_ = false;
-  this->recycling_strategy_ = 0;
+  this->creation_strategy_.reset ();
+  this->concurrency_strategy_.reset ();
+  this->recycling_strategy_.reset ();
 
   // Close down all cached service handlers.
   CONNECTION_MAP_ENTRY *entry {};
@@ -579,63 +569,50 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::open
 {
   // Initialize the creation strategy.
 
-  // First we decide if we need to clean up.
-  if (this->creation_strategy_ != 0 &&
-      this->delete_creation_strategy_ &&
-      cre_s != 0)
+  if (cre_s != nullptr && this->creation_strategy_.get () != cre_s)
     {
-      delete this->creation_strategy_;
-      this->creation_strategy_ = 0;
-      this->delete_creation_strategy_ = false;
+      this->creation_strategy_.reset ();
+      this->creation_strategy_.get_deleter ().owned = false;
+      this->creation_strategy_.reset (cre_s);
     }
-
-  if (cre_s != 0)
-    this->creation_strategy_ = cre_s;
-  else if (this->creation_strategy_ == nullptr)
+  else if (cre_s == nullptr && this->creation_strategy_ == nullptr)
     {
-      ACE_NEW_RETURN (this->creation_strategy_,
-                      CREATION_STRATEGY, -1);
-      this->delete_creation_strategy_ = true;
+      CREATION_STRATEGY *strategy {};
+      ACE_NEW_RETURN (strategy, CREATION_STRATEGY, -1);
+      this->creation_strategy_.get_deleter ().owned = true;
+      this->creation_strategy_.reset (strategy);
     }
 
   // Initialize the concurrency strategy.
 
-  if (this->concurrency_strategy_ != 0 &&
-      this->delete_concurrency_strategy_ &&
-      con_s != 0)
+  if (con_s != nullptr && this->concurrency_strategy_.get () != con_s)
     {
-      delete this->concurrency_strategy_;
-      this->concurrency_strategy_ = 0;
-      this->delete_concurrency_strategy_ = false;
+      this->concurrency_strategy_.reset ();
+      this->concurrency_strategy_.get_deleter ().owned = false;
+      this->concurrency_strategy_.reset (con_s);
     }
-
-  if (con_s != 0)
-    this->concurrency_strategy_ = con_s;
-  else if (this->concurrency_strategy_ == nullptr)
+  else if (con_s == nullptr && this->concurrency_strategy_ == nullptr)
     {
-      ACE_NEW_RETURN (this->concurrency_strategy_,
-                      CONCURRENCY_STRATEGY, -1);
-      this->delete_concurrency_strategy_ = true;
+      CONCURRENCY_STRATEGY *strategy {};
+      ACE_NEW_RETURN (strategy, CONCURRENCY_STRATEGY, -1);
+      this->concurrency_strategy_.get_deleter ().owned = true;
+      this->concurrency_strategy_.reset (strategy);
     }
 
   // Initialize the recycling strategy.
 
-  if (this->recycling_strategy_ != 0 &&
-      this->delete_recycling_strategy_ &&
-      rec_s != 0)
+  if (rec_s != nullptr && this->recycling_strategy_.get () != rec_s)
     {
-      delete this->recycling_strategy_;
-      this->recycling_strategy_ = 0;
-      this->delete_recycling_strategy_ = false;
+      this->recycling_strategy_.reset ();
+      this->recycling_strategy_.get_deleter ().owned = false;
+      this->recycling_strategy_.reset (rec_s);
     }
-
-  if (rec_s != 0)
-    this->recycling_strategy_ = rec_s;
-  else if (this->recycling_strategy_ == nullptr)
+  else if (rec_s == nullptr && this->recycling_strategy_ == nullptr)
     {
-      ACE_NEW_RETURN (this->recycling_strategy_,
-                      RECYCLING_STRATEGY, -1);
-      this->delete_recycling_strategy_ = true;
+      RECYCLING_STRATEGY *strategy {};
+      ACE_NEW_RETURN (strategy, RECYCLING_STRATEGY, -1);
+      this->recycling_strategy_.get_deleter ().owned = true;
+      this->recycling_strategy_.reset (strategy);
     }
 
   return 0;
@@ -695,7 +672,8 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::check_hin
   found = 0;
 
   // Get the recycling act for the svc_handler
-  CONNECTION_MAP_ENTRY *possible_entry = (CONNECTION_MAP_ENTRY *) sh->recycling_act ();
+  CONNECTION_MAP_ENTRY * const possible_entry =
+    static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (sh->recycling_act ()));
 
   // Check to see if the hint svc_handler has been closed down
   if (possible_entry->ext_id_.recycle_state () == ACE_RECYCLABLE_CLOSED)
@@ -862,7 +840,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::new_conne
   // Yow, Reverse Guard!  Let go of the lock for the duration of the
   // actual connect.  This will allow other threads to hack on the
   // connection cache while this thread creates the new connection.
-  ACE_GUARD_RETURN (REVERSE_MUTEX, ace_mon, *this->reverse_lock_, -1);
+  ACE_GUARD_RETURN_CONST (REVERSE_MUTEX, ace_mon, *this->reverse_lock_, -1);
 
   return this->CONNECT_STRATEGY::connect_svc_handler (sh,
                                                       remote_addr,
@@ -883,7 +861,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
  int flags,
  int perms)
 {
-  int found = 0;
+  int found {};
 
   // This artificial scope is required since we need to let go of the
   // lock *before* registering the newly created handler with the
@@ -892,7 +870,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
     // Synchronization is required here as the setting of the
     // recyclable state must be done atomically with the finding and
     // binding of the service handler in the cache.
-    ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
     int result = this->connect_svc_handler_i (sh,
                                               remote_addr,
@@ -926,7 +904,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
           // Synchronization is required here as the setting of the
           // handler to zero must be done atomically with the users of
           // the cache.
-          ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+          ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
           // Reset handler.
           sh = nullptr;
@@ -949,7 +927,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
  int flags,
  int perms)
 {
-  int found = 0;
+  int found {};
 
   // This artificial scope is required since we need to let go of the
   // lock *before* registering the newly created handler with the
@@ -958,7 +936,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
     // Synchronization is required here as the setting of the
     // recyclable state must be done atomically with the finding and
     // binding of the service handler in the cache.
-    ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
     int result = this->connect_svc_handler_i (sh,
                                               remote_addr,
@@ -994,7 +972,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
           // Synchronization is required here as the setting of the
           // handler to zero must be done atomically with the users of
           // the cache.
-          ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+          ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
           // Reset handler.
           sh = nullptr;
@@ -1056,7 +1034,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
         }
     }
 
-  if (entry)
+  if (entry != nullptr)
     {
       // For all successful cases: mark the <svc_handler> in the cache
       // as being <in_use>.  Therefore recyclable is BUSY.
@@ -1075,7 +1053,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cache (vo
   // Synchronization is required here as the setting of the recyclable
   // state must be done atomically with respect to other threads that
   // are querying the cache.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->cache_i (recycling_act);
 }
@@ -1084,7 +1062,7 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> int
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cache_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as not being <in_use>.
   // Therefore recyclable is IDLE.
@@ -1100,7 +1078,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_s
   // Synchronization is required here as the setting of the recyclable
   // state must be done atomically with respect to other threads that
   // are querying the cache.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->recycle_state_i (recycling_act,
                                 new_state);
@@ -1111,7 +1089,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_s
                                                                                         ACE_Recyclable_State new_state)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as not being <in_use>.
   // Therefore recyclable is IDLE.
@@ -1123,11 +1101,8 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_s
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Recyclable_State
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_state (void const *recycling_act) const
 {
-  // Const cast.
-  SELF *fake_this = const_cast<SELF *> (this);
-
   // Synchronization is required here.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *fake_this->lock_, ACE_RECYCLABLE_UNKNOWN);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, ACE_RECYCLABLE_UNKNOWN);
 
   return this->recycle_state_i (recycling_act);
 }
@@ -1136,10 +1111,8 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Recyclable_St
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_state_i (void const *recycling_act) const
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY const * const entry = static_cast<CONNECTION_MAP_ENTRY const *> (recycling_act);
 
-  // Mark the <svc_handler> in the cache as not being <in_use>.
-  // Therefore recyclable is IDLE.
   return entry->ext_id_.recycle_state ();
 }
 
@@ -1148,7 +1121,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::purge (vo
 {
   // Excluded other threads from changing cache while we take this
   // entry out.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->purge_i (recycling_act);
 }
@@ -1157,7 +1130,7 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> int
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::purge_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   return this->connection_map_.unbind (entry);
 }
@@ -1167,7 +1140,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::mark_as_c
 {
   // Excluded other threads from changing cache while we take this
   // entry out.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->mark_as_closed_i (recycling_act);
 }
@@ -1176,7 +1149,7 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> int
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::mark_as_closed_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as CLOSED.
   entry->ext_id_.recycle_state (ACE_RECYCLABLE_CLOSED);
@@ -1190,7 +1163,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cleanup_h
 {
   // Excluded other threads from changing cache while we take this
   // entry out.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->cleanup_hint_i (recycling_act,
                                act_holder);
@@ -1208,7 +1181,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cleanup_h
     }
 
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Decrement the refcount on the <svc_handler>.
   int refcount = entry->ext_id_.decrement ();
@@ -1229,19 +1202,19 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cleanup_h
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Creation_Strategy<SVC_HANDLER> *
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::creation_strategy () const
 {
-  return this->creation_strategy_;
+  return this->creation_strategy_.get ();
 }
 
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Recycling_Strategy<SVC_HANDLER> *
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycling_strategy () const
 {
-  return this->recycling_strategy_;
+  return this->recycling_strategy_.get ();
 }
 
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Concurrency_Strategy<SVC_HANDLER> *
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::concurrency_strategy () const
 {
-  return this->concurrency_strategy_;
+  return this->concurrency_strategy_.get ();
 }
 
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> int

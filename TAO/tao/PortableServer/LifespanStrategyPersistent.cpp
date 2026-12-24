@@ -115,10 +115,7 @@ namespace TAO
         }
     }
 
-    LifespanStrategyPersistent::LifespanStrategyPersistent () :
-      use_imr_ (true)
-    {
-    }
+    LifespanStrategyPersistent::LifespanStrategyPersistent () = default;
 
     void
     LifespanStrategyPersistent::check_state ()

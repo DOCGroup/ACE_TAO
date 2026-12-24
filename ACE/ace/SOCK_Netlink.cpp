@@ -89,7 +89,7 @@ ACE_SOCK_Netlink::recv (iovec iov[],
   ACE_TRACE ("ACE_SOCK_Netlink::recv");
   msghdr recv_msg;
 
-  recv_msg.msg_iov = (iovec *) iov;
+  recv_msg.msg_iov = iov;
   recv_msg.msg_iovlen = n;
   recv_msg.msg_name = addr.get_addr ();
   recv_msg.msg_namelen = addr.get_size ();
@@ -105,7 +105,7 @@ ACE_SOCK_Netlink::recv (iovec iov[],
   }
 
   addr.set_size (recv_msg.msg_namelen);
-  addr.set_type ((reinterpret_cast<sockaddr_in *> (addr.get_addr()))->sin_family);
+  addr.set_type (reinterpret_cast<sockaddr_in *> (addr.get_addr ())->sin_family);
 
   return status;
 }

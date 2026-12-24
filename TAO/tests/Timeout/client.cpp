@@ -3,10 +3,13 @@
 #include "tao/Messaging/Messaging.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
+#include <array>
+#include <cstddef>
+#include <string>
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-int min_timeout {};
-int max_timeout = 20;
+static std::basic_string<ACE_TCHAR> ior = ACE_TEXT ("file://test.ior");
+static int min_timeout {};
+static int max_timeout {20};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -44,24 +47,26 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-enum TO_TYPE {none = 0, orb1 = 1, thread1 = 2, object1 = 3};
-char const *to_type_names[4] ={"none", "orb", "thread", "object"};
+enum class TO_TYPE { none, orb, thread, object, count };
+constexpr size_t to_type_count = static_cast<size_t> (TO_TYPE::count);
+constexpr char const * to_type_names[to_type_count] = {"none", "orb", "thread", "object"};
 
-static int timeout_count[4] = {0, 0, 0, 0};
-static int in_time_count[4] = {0, 0, 0, 0};
+static std::array<int, to_type_count> timeout_count {};
+static std::array<int, to_type_count> in_time_count {};
 
 void
 send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb, Simple_Server_ptr server, CORBA::Long t)
 {
+  size_t const index = static_cast<size_t> (ctype);
   try
     {
       server->echo (0, t);
 
-      in_time_count[ctype]++;
+      ++in_time_count[index];
     }
   catch (CORBA::TIMEOUT const &)
     {
-      timeout_count[ctype]++;
+      ++timeout_count[index];
 
       // Trap this exception and continue...
       ACE_DEBUG ((LM_DEBUG,
@@ -89,8 +94,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var object = orb->string_to_object (ior.c_str ());
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -98,7 +102,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             ior.c_str ()),
                             1);
         }
 
@@ -155,9 +159,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policy_current->set_policy_overrides (policy_list,
                                                 CORBA::SET_OVERRIDE);
 
-          send_echo (none, orb.in (), server.in (), t);
-
-
+          send_echo (TO_TYPE::none, orb.in (), server.in (), t);
 
           ACE_DEBUG ((LM_DEBUG,
                       "client(%P) Set the ORB policies\n"));
@@ -170,7 +172,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policy_manager->set_policy_overrides (policy_list,
                                                 CORBA::SET_OVERRIDE);
 
-          send_echo (orb1, orb.in (), server.in (), t);
+          send_echo (TO_TYPE::orb, orb.in (), server.in (), t);
 
           policy_list[0]->destroy ();
 
@@ -185,17 +187,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policy_current->set_policy_overrides (policy_list,
                                                 CORBA::SET_OVERRIDE);
 
-          send_echo (thread1, orb.in (), server.in (), t);
+          send_echo (TO_TYPE::thread, orb.in (), server.in (), t);
 
           policy_list[0]->destroy ();
 
           ACE_DEBUG ((LM_DEBUG,
                       "client(%P) Use the object policies\n"));
-          send_echo (object1, orb.in (), timeout_server.in (), t);
+          send_echo (TO_TYPE::object, orb.in (), timeout_server.in (), t);
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  "\n\n\nclient(%P) Test completed, "
+                  "\n\nclient(%P) Test completed, "
                   "resynch with server\n"));
       policy_list.length (0);
       policy_manager->set_policy_overrides (policy_list,
@@ -203,19 +205,20 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::SET_OVERRIDE);
 
-      send_echo (none, orb.in (), server.in (), 0);
+      send_echo (TO_TYPE::none, orb.in (), server.in (), 0);
 
       server->shutdown ();
 
       int timeout_count_total {};
       int in_time_count_total {};
-      for (int i = 0; i < 4; i++) {
-        timeout_count_total += timeout_count[i];
-        in_time_count_total += in_time_count[i];
-        ACE_DEBUG ((LM_DEBUG, "in_time_count[%C]= %d timeout_count[%C]= %d\n",
-                    to_type_names[i], in_time_count[i],
-                    to_type_names[i], timeout_count[i]));
-      }
+      for (size_t i {}; i < to_type_count; ++i)
+        {
+          timeout_count_total += timeout_count[i];
+          in_time_count_total += in_time_count[i];
+          ACE_DEBUG ((LM_DEBUG, "in_time_count[%C]= %d timeout_count[%C]= %d\n",
+                      to_type_names[i], in_time_count[i],
+                      to_type_names[i], timeout_count[i]));
+        }
 
       if (timeout_count_total == 0)
         {

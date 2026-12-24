@@ -19,6 +19,7 @@
 #include "orbsvcs/Notify/Object.h"
 #include "orbsvcs/Notify/EventChannelFactory.h"
 #include "orbsvcs/Notify/FilterFactory.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -143,10 +144,12 @@ protected:
 
   ::CosNotifyFilter::FilterFactory_ptr default_filter_factory () override;
 
-  ::CosNotifyChannelAdmin::ConsumerAdmin_ptr new_for_consumers (CosNotifyChannelAdmin::InterFilterGroupOperator op,
+  ::CosNotifyChannelAdmin::ConsumerAdmin_ptr new_for_consumers (
+    CosNotifyChannelAdmin::InterFilterGroupOperator op,
     CosNotifyChannelAdmin::AdminID_out id) override;
 
-  ::CosNotifyChannelAdmin::SupplierAdmin_ptr new_for_suppliers (CosNotifyChannelAdmin::InterFilterGroupOperator op,
+  ::CosNotifyChannelAdmin::SupplierAdmin_ptr new_for_suppliers (
+    CosNotifyChannelAdmin::InterFilterGroupOperator op,
     CosNotifyChannelAdmin::AdminID_out id) override;
 
   ::CosNotifyChannelAdmin::AdminIDSeq * get_all_consumeradmins () override;

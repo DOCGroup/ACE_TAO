@@ -1,4 +1,6 @@
+#include <cstdio>
 #include "ftp.h"
+#include "ace/OS_NS_sys_socket.h"
 #include <memory>
 
 int
@@ -8,19 +10,11 @@ FTP_Client_Callback::handle_end_stream ()
   return 0;
 }
 
-FTP_Client_StreamEndPoint::FTP_Client_StreamEndPoint ()
-  : callback_ (nullptr)
-{
-}
-
 void
 FTP_Client_Callback::get_timeout (ACE_Time_Value *&tv,
                                   void *&)
 {
-  ACE_Time_Value *timeout;
-  ACE_NEW (timeout,
-           ACE_Time_Value(2));
-  tv = timeout;
+  tv = std::addressof (this->timeout_);
 }
 
 int
@@ -29,26 +23,26 @@ FTP_Client_Callback::handle_timeout (void *)
   ACE_Message_Block mb (BUFSIZ);
   ACE_DEBUG ((LM_DEBUG,"FTP_Client_Callback::get_frame\n"));
   char *buf = mb.rd_ptr ();
-  //cerr << "message block size" << mb.size () << endl;
-  int n = ACE_OS::fread(buf,1,mb.size (),CLIENT::instance ()->file ());
-  if (n < 0)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread end of file\n"),-1);
-    }
+  FILE * const input_file = CLIENT::instance ()->file ();
+  size_t const n = std::fread (buf, 1, mb.size (), input_file);
   if (n == 0)
     {
-      if (feof (CLIENT::instance ()->file ()))
+      if (std::ferror (input_file))
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
+      }
+
+      if (std::feof (input_file))
         {
           // wait for sometime for the data to be flushed to the other side.
-          this->count_++;
-          if (this->count_ == 2)
+          if (++this->count_ == 2)
             {
               try
                 {
                   ACE_DEBUG ((LM_DEBUG,"handle_timeout:End of file\n"));
                   AVStreams::flowSpec stop_spec (1);
                   //ACE_DECLARE_NEW_CORBA_ENV;
-                  CLIENT::instance ()->streamctrl ()->stop (stop_spec);
+                  CLIENT::instance ()->streamctrl ().stop (stop_spec);
 //                    CLIENT::instance ()->streamctrl ()->destroy (stop_spec);
                   TAO_AV_CORE::instance ()->orb ()->shutdown (false);
                   return 0;
@@ -65,11 +59,13 @@ FTP_Client_Callback::handle_timeout (void *)
             return 0;
           }
         }
-      else
-        ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
+      return 0;
     }
-  //cerr << "read bytes = " << n << endl;
   mb.wr_ptr (n);
+  if (this->protocol_object_ == nullptr)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,"No protocol object is configured\n"),-1);
+  }
   int const result = this->protocol_object_->send_frame (std::addressof (mb));
   if (result < 0)
   {
@@ -83,27 +79,34 @@ int
 FTP_Client_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
-  ACE_NEW_RETURN (this->callback_,
-                  FTP_Client_Callback,
-                  -1);
-  callback = this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
 int
-FTP_Client_StreamEndPoint::set_protocol_object (char const *flowname,
-                                                TAO_AV_Protocol_Object *object)
+FTP_Client_StreamEndPoint::set_protocol_object (char const *, TAO_AV_Protocol_Object *object)
 {
-  this->callback_->set_protocol_object (object);
-  ACE_CString flow_string (flowname);
+  this->callback_.set_protocol_object (object);
   return 0;
 }
 
+void
+FTP_Client_StreamEndPoint::set_flow_handler (char const *flowname, TAO_AV_Flow_Handler *handler)
+{
+  TAO_Base_StreamEndPoint::set_flow_handler (flowname, handler);
 
-Endpoint_Reactive_Strategy::Endpoint_Reactive_Strategy (CORBA::ORB_ptr orb,
-                                                        PortableServer::POA_ptr poa,
-                                                        Client *client)
-  : client_ (client)
+  char const multicast_loop = 1;
+  if (ACE_OS::setsockopt (handler->event_handler ()->get_handle (),
+                          IPPROTO_IP,
+                          IP_MULTICAST_LOOP,
+                          std::addressof (multicast_loop),
+                          sizeof (multicast_loop)) != 0)
+  {
+    ACE_ERROR ((LM_ERROR, "Unable to enable multicast loopback: %m\n"));
+  }
+}
+
+Endpoint_Reactive_Strategy::Endpoint_Reactive_Strategy (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
 {
   this->init (orb, poa);
 }
@@ -124,23 +127,22 @@ Client::parse_args (int argc,
 {
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:a:p:s"));
 
-  this->use_sfp_ = 0;
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)
         {
         case 'f':
-          this->filename_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()));
+          this->options_.filename = opts.opt_arg ();
           break;
         case 'a':
-          this->address_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()));
+          this->options_.address = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'p':
-          this->protocol_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()));
+          this->options_.protocol = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 's':
-          this->use_sfp_ = 1;
+          this->options_.use_sfp = true;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG, "Unknown option\n"));
@@ -153,27 +155,18 @@ Client::parse_args (int argc,
 FILE *
 Client::file ()
 {
-  return this->fp_;
+  return this->fp_.get ();
 }
 
-char*
-Client::flowname ()
-{
-  return this->flowname_;
-}
-
-TAO_StreamCtrl*
+TAO_StreamCtrl &
 Client::streamctrl ()
 {
-  return &this->streamctrl_;
+  return this->streamctrl_;
 }
 
 Client::Client ()
-  :endpoint_strategy_ (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa (),this),
-   client_mmdevice_ (std::addressof (endpoint_strategy_)),
-   address_ (ACE_OS::strdup ("224.9.9.2:12345")),
-   fp_ (nullptr),
-   protocol_ (ACE_OS::strdup ("UDP"))
+  : endpoint_strategy_ (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ()),
+    client_mmdevice_ (std::addressof (endpoint_strategy_))
 {
 }
 
@@ -216,11 +209,10 @@ Client::init (int argc, ACE_TCHAR *argv[])
 
   mgr->activate ();
 
-  this->argc_ = argc;
-  this->argv_ = argv;
-
-  // Increase the debug_level so that we can see the output
-  this->parse_args (this->argc_, this->argv_);
+  if (this->parse_args (argc, argv) != 0)
+  {
+    return -1;
+  }
 
   if (this->my_naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
     {
@@ -230,15 +222,14 @@ Client::init (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  this->fp_ = ACE_OS::fopen (this->filename_,"r");
-  if (this->fp_ != 0)
+  this->fp_.reset (ACE_OS::fopen (this->options_.filename.c_str (), "rb"));
+  if (this->fp_)
     {
       ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
     }
   else
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "ERROR: file %C could not be opened\n",
-                                   this->filename_), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "ERROR: input file could not be opened\n"), -1);
     }
 
   return 0;
@@ -249,26 +240,17 @@ Client::run ()
 {
   try
     {
-      char flow_protocol_str [BUFSIZ];
-      if (this->use_sfp_)
-        ACE_OS::strcpy (flow_protocol_str,"sfp:1.0");
-      else
-        ACE_OS::strcpy (flow_protocol_str,"");
+      char const * const flow_protocol = this->options_.use_sfp ? "sfp:1.0" : "";
       AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
       AVStreams::flowSpec flow_spec (1);
 
-      ACE_INET_Addr addr (this->address_);
-      ACE_NEW_RETURN (this->flowname_,
-                      char [BUFSIZ],
-                      0);
-      ACE_OS::sprintf (this->flowname_,
-                       "Data_%s",
-                       this->protocol_);
-      TAO_Forward_FlowSpec_Entry entry (this->flowname_,
+      ACE_INET_Addr addr (this->options_.address.c_str ());
+      std::string const flowname = "Data_" + this->options_.protocol;
+      TAO_Forward_FlowSpec_Entry entry (flowname.c_str (),
                                         "IN",
                                         "USER_DEFINED",
-                                        flow_protocol_str,
-                                        this->protocol_,
+                                        flow_protocol,
+                                        this->options_.protocol.c_str (),
                                         &addr);
       flow_spec.length (1);
       flow_spec [0] = entry.entry_to_string ();
@@ -309,10 +291,8 @@ Client::run ()
       }
       AVStreams::flowSpec start_spec (1);
       start_spec.length (1);
-      start_spec [0] = CORBA::string_dup (this->flowname_);
+      start_spec [0] = CORBA::string_dup (flowname.c_str ());
       this->streamctrl_.start (start_spec);
-      // Schedule a timer for the for the flow handler.
-      //TAO_AV_CORE::instance ()->run ();
       ACE_Time_Value tv (10000,0);
 
       TAO_AV_CORE::instance ()->orb ()->run (tv);
@@ -345,8 +325,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
 
-      int result = 0;
-      result = CLIENT::instance ()->init (argc, argv);
+      int result = CLIENT::instance ()->init (argc, argv);
       if (result < 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR,"client::init failed\n"),1);

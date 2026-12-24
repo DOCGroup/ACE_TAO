@@ -92,9 +92,7 @@ TAO_Object_Adapter::bind_transient_poa (TAO_Root_POA *poa,
 
   if (result == 0)
     {
-      ACE_NEW_RETURN (system_name,
-                      poa_name (std::move(name)),
-                      -1);
+      ACE_NEW_RETURN (system_name, poa_name (name), -1);
     }
 
   return result;
@@ -124,7 +122,7 @@ TAO_Object_Adapter::unbind_persistent_poa (poa_name const &folded_name,
 ACE_INLINE TAO_Root_POA *
 TAO_Object_Adapter::root_poa () const
 {
-  return this->root_;
+  return this->root_.get ();
 }
 
 ACE_INLINE TAO_ORB_Core &

@@ -7,6 +7,8 @@
 
 #include "tao/Strategies/advanced_resource.h"
 
+#include <cstdio>
+
 struct Client_Options
 {
   ACE_TCHAR const *server_policy_ior {ACE_TEXT("file://test1.ior")};
@@ -18,7 +20,8 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:c:p:"));
-  int c, result;
+  int c {};
+  int result {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -30,9 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         options.default_policy_ior = get_opts.opt_arg ();
         break;
       case 'p':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                           "%u",
-                           &options.protocol_type);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -94,7 +95,6 @@ exception_test (Test_ptr server,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       // Initialize the ORB, resolve references and parse arguments.
@@ -104,6 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
+      Client_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;

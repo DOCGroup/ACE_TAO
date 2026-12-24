@@ -10,6 +10,8 @@
 
 #include "tao/Codeset/Codeset_Translator_Factory.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -37,7 +39,7 @@ public:
   TAO_Codeset_Translator_Factory_T (TAO_Codeset_Translator_Factory_T &&) = delete;
   TAO_Codeset_Translator_Factory_T &operator= (TAO_Codeset_Translator_Factory_T &&) = delete;
   TAO_Codeset_Translator_Factory_T () = default;
-  ~TAO_Codeset_Translator_Factory_T () override;
+  ~TAO_Codeset_Translator_Factory_T () override = default;
 
   /// initialize the factory service object. Instantiates the translator.
   int init (int argc, ACE_TCHAR* argv[]) override;
@@ -59,7 +61,7 @@ public:
   void assign (TAO_OutputCDR *) const override;
 
 private:
-  NCS_TO_TCS *translator_ {};
+  std::unique_ptr<NCS_TO_TCS> translator_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

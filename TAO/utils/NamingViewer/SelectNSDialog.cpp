@@ -23,7 +23,7 @@ CSelectNSDialog::CSelectNSDialog(CWnd* pParent /*=NULL*/)
   //{{AFX_DATA_INIT(CSelectNSDialog)
     // NOTE: the ClassWizard will add member initialization here
   //}}AFX_DATA_INIT
-  m_pConfig = 0;
+  m_pConfig = nullptr;
 }
 
 void CSelectNSDialog::DoDataExchange(CDataExchange* pDX)
@@ -54,7 +54,7 @@ void CSelectNSDialog::OnOK()
     AfxMessageBox(ACE_TEXT ("You must select a server or cancel"));
     return;
   }
-  char* pIOR = (char*)m_Servers.GetItemData(index);
+  ACE_TCHAR *pIOR = reinterpret_cast<ACE_TCHAR *> (m_Servers.GetItemData (index));
   m_IOR = pIOR;
   m_Servers.GetText(index, m_Name);
   CDialog::OnOK();
@@ -74,7 +74,7 @@ void CSelectNSDialog::OnAdd()
   int pos = m_Servers.AddString(Dialog.m_Name);
   ACE_TCHAR* pIOR = new ACE_TCHAR[Value.length() + 1];
   ACE_OS::strcpy(pIOR, Value.c_str());
-  m_Servers.SetItemData(pos, (DWORD)pIOR);
+  m_Servers.SetItemData (pos, reinterpret_cast<DWORD_PTR> (pIOR));
 }
 
 void CSelectNSDialog::OnRemove()
@@ -85,7 +85,7 @@ void CSelectNSDialog::OnRemove()
   {
     return;
   }
-  delete (char*)m_Servers.GetItemData(index);
+  delete[] reinterpret_cast<ACE_TCHAR *> (m_Servers.GetItemData (index));
   CString Name;
   m_Servers.GetText(index, Name);
   ACE_Configuration_Section_Key Section = m_pConfig->root_section();
@@ -101,7 +101,7 @@ BOOL CSelectNSDialog::OnInitDialog()
   HKEY hKey = ACE_Configuration_Win32Registry::resolve_key(HKEY_LOCAL_MACHINE, ACE_TEXT("Software\\TAO\\NamingViewer\\Servers"));
   m_pConfig = new ACE_Configuration_Win32Registry(hKey);
   ACE_Configuration_Section_Key Section = m_pConfig->root_section();
-  int index = 0;
+  int index {};
   ACE_TString name;
   ACE_Configuration::VALUETYPE type;
   while(m_pConfig->enumerate_values(Section, index, name, type) == 0)
@@ -112,7 +112,7 @@ BOOL CSelectNSDialog::OnInitDialog()
       int pos = m_Servers.AddString(name.c_str());
       ACE_TCHAR* pIOR = new ACE_TCHAR[value.length() + 1];
       ACE_OS::strcpy(pIOR, value.c_str());
-      m_Servers.SetItemData(pos, (DWORD)pIOR);
+      m_Servers.SetItemData (pos, reinterpret_cast<DWORD_PTR> (pIOR));
     }
     ++index;
   }
@@ -129,6 +129,6 @@ void CSelectNSDialog::OnDestroy()
   int const count = m_Servers.GetCount();
   for(int i=0; i < count; ++i)
   {
-    delete (char*)m_Servers.GetItemData(i);
+    delete[] reinterpret_cast<ACE_TCHAR *> (m_Servers.GetItemData (i));
   }
 }

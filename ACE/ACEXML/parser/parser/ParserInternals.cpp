@@ -48,7 +48,8 @@ ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
       return ACEXML_ParserInt::base_char_table_[c];
     }
   else if (c < 0x0905)
-    return ((c >= 0x0100 && c <= 0x0131) ||
+    {
+      return ((c <= 0x0131) ||
             (c >= 0x0134 && c <= 0x013E) ||
             (c >= 0x0141 && c <= 0x0148) ||
             (c >= 0x014A && c <= 0x017E) ||
@@ -92,8 +93,10 @@ ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
             (c >= 0x06D0 && c <= 0x06D3) ||
             (c == 0x06D5) ||
             (c >= 0x06E5 && c <= 0x06E6));
+    }
   else if (c < 0x10A0)
-    return ((c >= 0x0905 && c <= 0x0939) ||
+    {
+      return ((c <= 0x0939) ||
             (c == 0x093D) ||
             (c >= 0x0958 && c <= 0x0961) ||
             (c >= 0x0985 && c <= 0x098C) ||
@@ -180,8 +183,10 @@ ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
             (c >= 0x0EC0 && c <= 0x0EC4) ||
             (c >= 0x0F40 && c <= 0x0F47) ||
             (c >= 0x0F49 && c <= 0x0F69));
+    }
   else
-    return ((c >= 0x10A0 && c <= 0x10C5) ||
+    {
+      return ((c <= 0x10C5) ||
             (c >= 0x10D0 && c <= 0x10F6) ||
             (c == 0x1100) ||
             (c >= 0x1102 && c <= 0x1103) ||
@@ -240,6 +245,7 @@ ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
             (c >= 0x30A1 && c <= 0x30FA) ||
             (c >= 0x3105 && c <= 0x312C) ||
             (c >= 0xAC00 && c <= 0xD7A3));
+    }
 };
 
 bool
@@ -256,24 +262,25 @@ ACEXML_ParserInt::isCombiningchar_i (ACEXML_Char const c)
   if (c < 0x0901)
     {
       return ((c >= 0x0300 && c <= 0x0345) ||
-              (c >= 0x0360 && c <= 0x0361) ||
-              (c >= 0x0483 && c <= 0x0486) ||
-              (c >= 0x0591 && c <= 0x05A1) ||
-              (c >= 0x05A3 && c <= 0x05B9) ||
-              (c >= 0x05BB && c <= 0x05BD) ||
-              (c == 0x05BF) ||
-              (c >= 0x05C1 && c <= 0x05C2) ||
-              (c == 0x05C4) ||
-              (c >= 0x064B && c <= 0x0652) ||
-              (c == 0x0670) ||
-              (c >= 0x06D6 && c <= 0x06DC) ||
-              (c >= 0x06DD && c <= 0x06DF) ||
-              (c >= 0x06E0 && c <= 0x06E4) ||
-              (c >= 0x06E7 && c <= 0x06E8) ||
-              (c >= 0x06EA && c <= 0x06ED));
+            (c >= 0x0360 && c <= 0x0361) ||
+            (c >= 0x0483 && c <= 0x0486) ||
+            (c >= 0x0591 && c <= 0x05A1) ||
+            (c >= 0x05A3 && c <= 0x05B9) ||
+            (c >= 0x05BB && c <= 0x05BD) ||
+            (c == 0x05BF) ||
+            (c >= 0x05C1 && c <= 0x05C2) ||
+            (c == 0x05C4) ||
+            (c >= 0x064B && c <= 0x0652) ||
+            (c == 0x0670) ||
+            (c >= 0x06D6 && c <= 0x06DC) ||
+            (c >= 0x06DD && c <= 0x06DF) ||
+            (c >= 0x06E0 && c <= 0x06E4) ||
+            (c >= 0x06E7 && c <= 0x06E8) ||
+            (c >= 0x06EA && c <= 0x06ED));
     }
   else
-    return ((c >= 0x0901 && c <= 0x0903) ||
+    {
+      return ((c <= 0x0903) ||
             (c == 0x093C) ||
             (c >= 0x093E && c <= 0x094C) ||
             (c == 0x094D) ||
@@ -352,6 +359,7 @@ ACEXML_ParserInt::isCombiningchar_i (ACEXML_Char const c)
             (c >= 0x302A && c <= 0x302F) ||
             (c == 0x3099) ||
             (c == 0x309A));
+    }
 }
 
 bool
@@ -364,19 +372,19 @@ ACEXML_ParserInt::isDigit_i (ACEXML_Char const c)
   else
     {
       return ((c >= 0x0660 && c <= 0x0669) ||
-              (c >= 0x06F0 && c <= 0x06F9) ||
-              (c >= 0x0966 && c <= 0x096F) ||
-              (c >= 0x09E6 && c <= 0x09EF) ||
-              (c >= 0x0A66 && c <= 0x0A6F) ||
-              (c >= 0x0AE6 && c <= 0x0AEF) ||
-              (c >= 0x0B66 && c <= 0x0B6F) ||
-              (c >= 0x0BE7 && c <= 0x0BEF) ||
-              (c >= 0x0C66 && c <= 0x0C6F) ||
-              (c >= 0x0CE6 && c <= 0x0CEF) ||
-              (c >= 0x0D66 && c <= 0x0D6F) ||
-              (c >= 0x0E50 && c <= 0x0E59) ||
-              (c >= 0x0ED0 && c <= 0x0ED9) ||
-              (c >= 0x0F20 && c <= 0x0F29));
+            (c >= 0x06F0 && c <= 0x06F9) ||
+            (c >= 0x0966 && c <= 0x096F) ||
+            (c >= 0x09E6 && c <= 0x09EF) ||
+            (c >= 0x0A66 && c <= 0x0A6F) ||
+            (c >= 0x0AE6 && c <= 0x0AEF) ||
+            (c >= 0x0B66 && c <= 0x0B6F) ||
+            (c >= 0x0BE7 && c <= 0x0BEF) ||
+            (c >= 0x0C66 && c <= 0x0C6F) ||
+            (c >= 0x0CE6 && c <= 0x0CEF) ||
+            (c >= 0x0D66 && c <= 0x0D6F) ||
+            (c >= 0x0E50 && c <= 0x0E59) ||
+            (c >= 0x0ED0 && c <= 0x0ED9) ||
+            (c >= 0x0F20 && c <= 0x0F29));
     }
 }
 

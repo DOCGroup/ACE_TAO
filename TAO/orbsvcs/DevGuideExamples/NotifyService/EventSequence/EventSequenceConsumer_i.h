@@ -6,7 +6,7 @@
 class EventSequenceConsumer_i : public POA_CosNotifyComm::SequencePushConsumer
 {
 public:
-  EventSequenceConsumer_i(CORBA::ORB_ptr orb);
+  explicit EventSequenceConsumer_i (CORBA::ORB_ptr orb);
 
   EventSequenceConsumer_i (EventSequenceConsumer_i const &) = delete;
   EventSequenceConsumer_i (EventSequenceConsumer_i &&) = delete;
@@ -20,7 +20,7 @@ public:
   void disconnect_sequence_push_consumer () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #endif

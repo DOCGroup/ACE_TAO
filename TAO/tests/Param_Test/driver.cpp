@@ -5,11 +5,12 @@
  */
 
 #include "client.h"
-#include <cstring>
 #include "driver.h"
 #include "results.h"
 #include "tests.h"
 #include "ace/Get_Opt.h"
+
+#include <cstring>
 
 // This function runs the test (main program)
 int

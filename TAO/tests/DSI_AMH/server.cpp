@@ -1,10 +1,11 @@
 #include "Roundtrip.h"
-#include <memory>
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
+#include <memory>
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_file {ACE_TEXT ("test.ior")};
 };
 
 int
@@ -23,24 +24,20 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("usage: %s -o <iorfile>\n"),
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
+  Server_Options options;
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -60,6 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
+      // The POA activation API uses this borrowed pointer; owner_transfer owns the servant.
       Roundtrip *roundtrip_impl {};
       ACE_NEW_RETURN (roundtrip_impl,
                       Roundtrip (orb.in ()),
@@ -72,12 +70,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (roundtrip.in ());
 
-      // If the ior_output_file exists, output the ior to it
+      // Write the IOR to the configured file.
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((
+                LM_ERROR,
+                ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                options.ior_output_file.c_str ()),
+                1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 

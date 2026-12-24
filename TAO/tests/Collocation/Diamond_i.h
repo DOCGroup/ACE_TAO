@@ -10,84 +10,72 @@
 class Diamond_Export Top_i : public POA_Diamond::Top
 {
 public:
-  Top_i ();
-  ~Top_i () override;
   Top_i (Top_i const &) = delete;
   Top_i (Top_i &&) = delete;
   Top_i &operator= (Top_i const &) = delete;
   Top_i &operator= (Top_i &&) = delete;
+  Top_i () = default;
+  ~Top_i () override = default;
 
   /// Returns the shape of this object.
   char * shape () override;
-  // Return the shape of this object (interface.)
 };
 
 class Diamond_Export Left_i : public POA_Diamond::Left
 {
 public:
-  Left_i ();
-  ~Left_i () override;
   Left_i (Left_i const &) = delete;
   Left_i (Left_i &&) = delete;
   Left_i &operator= (Left_i const &) = delete;
   Left_i &operator= (Left_i &&) = delete;
+  Left_i () = default;
+  ~Left_i () override = default;
 
   /// Returns the shape of this object.
   char * shape () override;
-  // Return the shape of this object (interface.)
 
   /// Returns the color of this object.
   char * color () override;
-  // Return the color of this object (interface.)
 };
 
 class Diamond_Export Right_i : public POA_Diamond::Right
 {
 public:
-  Right_i ();
-  ~Right_i () override;
   Right_i (Right_i const &) = delete;
   Right_i (Right_i &&) = delete;
   Right_i &operator= (Right_i const &) = delete;
   Right_i &operator= (Right_i &&) = delete;
+  Right_i () = default;
+  ~Right_i () override = default;
 
   /// Returns the shape of this object.
   char * shape () override;
-  // Return the shape of this object (interface.)
-
-  virtual char * color ();
-  // Return the color of this object (interface.)
 
   /// Returns the width of the object.
   CORBA::Long width () override;
-  // Return the width of the stuff.
 };
 
 class Diamond_Export Buttom_i : public POA_Diamond::Buttom
 {
 public:
-  Buttom_i ();
-  ~Buttom_i () override;
   Buttom_i (Buttom_i const &) = delete;
   Buttom_i (Buttom_i &&) = delete;
   Buttom_i &operator= (Buttom_i const &) = delete;
   Buttom_i &operator= (Buttom_i &&) = delete;
+  Buttom_i () = default;
+  ~Buttom_i () override = default;
 
   /// Returns the shape of this object.
   char * shape () override;
-  // Return the shape of this object (interface.)
 
   /// Returns the color of this object.
   char * color () override;
-  // Return the color of this object (interface.)
 
   /// Returns the width of the object.
   CORBA::Long width () override;
-  // Return the width of the stuff.
 
   /// Returns the name of the object.
   char * name () override;
-  // Return the name of the object.
 };
 
 #endif /* TAO_DIAMOND_I_H */

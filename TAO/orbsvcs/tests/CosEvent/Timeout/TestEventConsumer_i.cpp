@@ -1,15 +1,18 @@
 #include "TestEventConsumer_i.h"
-#include <cstring>
 
 #include "ace/Log_Msg.h"
+#include <cstring>
 
 TestEventConsumer_i::TestEventConsumer_i (CORBA::ORB_ptr orb, bool hang)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     hang_ (hang),
-    count_ (0),
     orbtask_ (orb),
-    cond_ (this->mtx_),
-    shutdown_ (false)
+    cond_ (this->mtx_)
+{
+}
+
+TestEventConsumer_i::ORB_task::ORB_task (CORBA::ORB_ptr orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -45,21 +48,28 @@ TestEventConsumer_i::push (CORBA::Any const &data)
   if (data >>= eventData)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): Received ")
-                            ACE_TEXT ("event containing %d bytes.\n"),
-                                      std::strlen (eventData)));
-      if (this->hang_ && ++this->count_ == 10)
+                            ACE_TEXT ("event containing %B bytes.\n"),
+                            std::strlen (eventData)));
+      if (this->hang_)
         {
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): ")
-                                ACE_TEXT ("Simulating hung consumer\n")));
+          bool wait_for_shutdown {};
           {
             ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->mtx_);
-            while (!this->shutdown_)
+            wait_for_shutdown = ++this->count_ == 10;
+            if (wait_for_shutdown)
+            {
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): ")
+                                    ACE_TEXT ("Simulating hung consumer\n")));
+            }
+            while (wait_for_shutdown && !this->shutdown_)
             {
               this->cond_.wait ();
             }
           }
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push Done\n")
-                      ));
+          if (wait_for_shutdown)
+          {
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push Done\n")));
+          }
         }
     }
 }
@@ -70,6 +80,9 @@ TestEventConsumer_i::disconnect_push_consumer ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("TestEventConsumer_i::disconnect_push_consumer()\n")));
   this->orb_->shutdown ();
-  this->shutdown_ = true;
-  this->cond_.signal ();
+  {
+    ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->mtx_);
+    this->shutdown_ = true;
+    this->cond_.signal ();
+  }
 }

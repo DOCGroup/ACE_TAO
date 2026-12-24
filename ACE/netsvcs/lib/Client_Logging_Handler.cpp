@@ -9,10 +9,10 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/CDR_Stream.h"
-#include <memory>
 #include "ace/SString.h"
 #include "ace/INET_Addr.h"
 #include "Client_Logging_Handler.h"
+#include <memory>
 
 ACE_Client_Logging_Handler::ACE_Client_Logging_Handler (ACE_HANDLE output_handle)
   : logging_output_ (output_handle)
@@ -103,10 +103,12 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 #endif /* 0 */
 
   if (handle == this->logging_output_)
-    // We're getting a message from the logging server!
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Received data from server!\n")),
-                      -1);
+    {
+      // We're getting a message from the logging server!
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Received data from server!\n")),
+                        -1);
+    }
   ACE_Log_Record log_record;
 
   // We need to use the old two-read trick here since TCP sockets
@@ -119,7 +121,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
                   ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE),
                   -1);
 
-  std::unique_ptr <ACE_Message_Block> header (header_p);
+  ACE_Message_Block_Unique_Ptr header {header_p};
 
   // Align the Message Block for a CDR stream
   ACE_CDR::mb_align (header.get ());
@@ -210,7 +212,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
 
   // Extract the byte-order and use helper methods to disambiguate
   // octet, booleans, and chars.
-  ACE_CDR::Boolean byte_order;
+  ACE_CDR::Boolean byte_order {};
   if (!(header_cdr >> ACE_InputCDR::to_boolean (byte_order)))
     {
       ACE_ERROR ((LM_ERROR,
@@ -222,7 +224,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
   header_cdr.reset_byte_order (byte_order);
 
   // Extract the length
-  ACE_CDR::ULong length;
+  ACE_CDR::ULong length {};
   if (!(header_cdr >> length))
     {
       ACE_ERROR ((LM_ERROR,
@@ -233,7 +235,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
   ACE_NEW_RETURN (payload_p,
                   ACE_Message_Block (length),
                   -1);
-  std::unique_ptr <ACE_Message_Block> payload (payload_p);
+  ACE_Message_Block_Unique_Ptr payload {payload_p};
 
   // Ensure there's sufficient room for log record payload.
   ACE_CDR::grow (payload.get (), 8 + ACE_CDR::MAX_ALIGNMENT + length);
@@ -260,7 +262,7 @@ ACE_Client_Logging_Handler::handle_input (ACE_HANDLE handle)
            | ACE_Event_Handler::EXCEPT_MASK
            | ACE_Event_Handler::DONT_CALL) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%n: result %d, length %d %p\n"),
+                           ACE_TEXT ("%n: result %b, length %d %p\n"),
                            result,
                            payload_msg.len,
                            ACE_TEXT ("remove_handler")),
@@ -425,13 +427,15 @@ ACE_Client_Logging_Handler::send (ACE_Log_Record &log_record)
                       "Something about the sendv_n() failed, so switch to stderr\n"));
 
           if (ACE_Log_Msg::instance ()->msg_ostream () == nullptr)
-            // Switch over to logging to stderr for now.  At some
-            // point, we'll improve the implementation to queue up the
-            // message, try to reestablish a connection, and then send
-            // the queued data once we've reconnect to the logging
-            // server.  If you'd like to implement this functionality
-            // and contribute it back to ACE that would be great!
-            this->logging_output_ = ACE_STDERR;
+            {
+              // Switch over to logging to stderr for now.  At some
+              // point, we'll improve the implementation to queue up the
+              // message, try to reestablish a connection, and then send
+              // the queued data once we've reconnect to the logging
+              // server.  If you'd like to implement this functionality
+              // and contribute it back to ACE that would be great!
+              this->logging_output_ = ACE_STDERR;
+            }
         }
       else
         {
@@ -459,7 +463,6 @@ protected:
   /// @{
   /// Called when service is linked.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Called when service is linked.
 
   /// Called when service is unlinked.
   int fini () override;
@@ -470,7 +473,6 @@ protected:
   /// Factory that always returns the handler_.
   int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
 
-  // = Scheduling hooks.
   int suspend () override;
   int resume () override;
   /// @}
@@ -540,13 +542,17 @@ ACE_Client_Logging_Acceptor::info (ACE_TCHAR **strp, size_t length) const
                    this->server_addr_.get_port_number (), "tcp",
                    "# client logging daemon\n");
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
   {
-    ACE_OS::strncpy (*strp, buf, length);
+    ACE_OS::strsncpy (*strp, buf, length);
   }
   return ACE_OS::strlen (buf);
 }
@@ -641,9 +647,11 @@ ACE_Client_Logging_Acceptor::init (int argc, ACE_TCHAR *argv[])
                   ACE_ERRNO_GET));
 
       if (ACE_Log_Msg::instance ()->msg_ostream () == nullptr)
-        // If we can't connect to the server then we'll send the logging
-        // messages to stderr.
-        stream.set_handle (ACE_STDERR);
+        {
+          // If we can't connect to the server then we'll send the logging
+          // messages to stderr.
+          stream.set_handle (ACE_STDERR);
+        }
     }
   else
     {

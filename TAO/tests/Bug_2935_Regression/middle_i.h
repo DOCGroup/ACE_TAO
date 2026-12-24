@@ -28,8 +28,6 @@ public:
   Middle_i (Middle_i &&) = delete;
   Middle_i &operator= (Middle_i &&) = delete;
 
-  bool parse_args (int argc, ACE_TCHAR *argv[]);
-
   //////////////////////////////////////
   /// Implement the ThreeTier interface
   void tick () override;
@@ -39,7 +37,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
-  ThreeTier_var target_;
+  CORBA::ORB_var const orb_;
+  ThreeTier_var const target_;
 };
 #endif /* MIDDLE_I_H */

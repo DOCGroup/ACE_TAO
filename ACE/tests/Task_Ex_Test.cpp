@@ -48,7 +48,7 @@ int Consumer::open (void*)
   {
     ACE_ERROR_RETURN((LM_ERROR,
                       ACE_TEXT("Consumer::open Error spanwing thread %p\n"),
-                      "err="),
+                      ACE_TEXT ("err=")),
                      -1);
   }
   return 0;
@@ -85,7 +85,7 @@ ACE_THR_FUNC_RETURN producer (void *arg)
   {
     ACE_ERROR((LM_ERROR,
                ACE_TEXT("producer Error casting to consumer\n")));
-    return (ACE_THR_FUNC_RETURN)-1;
+    return ACE_THR_FUNC_RETURN_ERROR;
   }
   for (int i=0;i!=NUMBER_OF_MSGS;++i)
   {
@@ -95,15 +95,15 @@ ACE_THR_FUNC_RETURN producer (void *arg)
     {
       ACE_ERROR((LM_ERROR,
                  ACE_TEXT("producer Error allocating data %p\n"),
-                 "err="));
-      return (ACE_THR_FUNC_RETURN)-1;
+                 ACE_TEXT ("err=")));
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
     if(c->putq (pMsg)==-1)
     {
       ACE_ERROR((LM_ERROR,
                  ACE_TEXT("producer Error putq data %p\n"),
-                 "err="));
-      return (ACE_THR_FUNC_RETURN)-1;
+                 ACE_TEXT ("err=")));
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
   }
   return ACE_THR_FUNC_RETURN_NULL;
@@ -125,14 +125,12 @@ run_main (int, ACE_TCHAR *[])
                          ACE_TEXT ("main Error opening consumer\n")), -1);
     }
 
-  int const result=ACE_Thread_Manager::instance()->spawn_n (PRODUCER_THREADS_NO,
-                                                            ACE_THR_FUNC(producer),
-                                                            static_cast<void*> (&c));
+  int const result=ACE_Thread_Manager::instance()->spawn_n (PRODUCER_THREADS_NO, producer, &c);
   if (result==-1)
   {
     ACE_ERROR_RETURN((LM_ERROR,
                       ACE_TEXT ("main Error spawning threads %p\n"),
-                      "err="),-1);
+                      ACE_TEXT ("err=")),-1);
   }
 
   // wait all threads
@@ -141,7 +139,7 @@ run_main (int, ACE_TCHAR *[])
   {
     ACE_ERROR((LM_ERROR,
                ACE_TEXT("main Error Thread_Manager->wait %p\n"),
-               "err="));
+               ACE_TEXT ("err=")));
     return -1;
   }
 #else

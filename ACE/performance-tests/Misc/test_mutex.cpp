@@ -48,6 +48,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Profile_Timer.h"
 #include "ace/OS_main.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_Thread.h"
 #include <memory>
 
@@ -101,6 +102,14 @@ public:
   virtual ~Mutex_Base () = default;
   virtual int acquire () = 0;
   virtual int release () = 0;
+
+  Mutex_Base (Mutex_Base const &) = delete;
+  Mutex_Base &operator= (Mutex_Base const &) = delete;
+  Mutex_Base (Mutex_Base &&) = delete;
+  Mutex_Base &operator= (Mutex_Base &&) = delete;
+
+protected:
+  Mutex_Base () = default;
 };
 
 // Subclass for threaded mutex, defines virtual functions.
@@ -144,14 +153,18 @@ Thread_Mutex_Derived::release ()
 
 static Thread_Mutex thread_mutex;
 static Thread_Mutex_Derived thread_mutex_derived;
-static Mutex_Base *mutex_base = std::addressof (thread_mutex_derived);
+// Non-owning base-class view of the static derived mutex.
+static Mutex_Base *const mutex_base {std::addressof (thread_mutex_derived)};
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Profile_Timer timer;
-  int const iterations = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_ITERATIONS;
-  int i;
+  int const iterations {argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_ITERATIONS};
+  if (iterations <= 0)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "Iterations must be greater than 0\n"), 1);
+  }
 
   ACE_DEBUG ((LM_DEBUG, "iterations = %d\n", iterations));
 
@@ -160,7 +173,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Test the thread mutex (which doesn't use inheritance or dynamic
   // binding).
 
-  for (i = 0; i < iterations; i++)
+  for (int i {}; i < iterations; ++i)
     {
       thread_mutex.acquire ();
       thread_mutex.release ();
@@ -177,7 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               et.real_time, et.user_time, et.system_time));
 
   ACE_DEBUG ((LM_DEBUG, "time per call = %f usecs\n",
-             (et.real_time / double (iterations)) * 1000000));
+             (et.real_time / static_cast<double> (iterations)) * 1000000));
 
   // Test the thread mutex derived (which does use inheritance or
   // dynamic binding).  Note that we call this via an instance of the
@@ -186,7 +199,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   timer.start ();
 
-  for (i = 0; i < iterations; i++)
+  for (int i {}; i < iterations; ++i)
     {
       thread_mutex_derived.acquire ();
       thread_mutex_derived.release ();
@@ -201,7 +214,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              et.real_time, et.user_time, et.system_time));
 
   ACE_DEBUG ((LM_DEBUG, "time per call = %f usecs\n",
-             (et.real_time / double (iterations)) * 1000000));
+             (et.real_time / static_cast<double> (iterations)) * 1000000));
 
   // Test the thread mutex derived (which does use inheritance or
   // dynamic binding).  Note that we call this via a pointer to the
@@ -211,7 +224,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   timer.start ();
 
-  for (i = 0; i < iterations; i++)
+  for (int i {}; i < iterations; ++i)
     {
       mutex_base->acquire ();
       mutex_base->release ();
@@ -226,7 +239,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              et.real_time, et.user_time, et.system_time));
 
   ACE_DEBUG ((LM_DEBUG, "time per call = %f usecs\n",
-             (et.real_time / double (iterations)) * 1000000));
+             (et.real_time / static_cast<double> (iterations)) * 1000000));
   return 0;
 }
 #else

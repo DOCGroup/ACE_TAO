@@ -4,6 +4,8 @@
 #include "tao/ORB_Constants.h"
 #include "tao/CORBA_methods.h"
 
+#include <utility>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 char *
@@ -54,9 +56,11 @@ int
 TAO::ORT_Adapter_Impl::set_obj_ref_factory (
   PortableInterceptor::ObjectReferenceFactory *cf)
 {
-  this->ort_factory_ = cf;
-
-  CORBA::add_ref (this->ort_factory_.in ());
+  if (this->ort_factory_.in () != cf)
+    {
+      CORBA::add_ref (cf);
+      this->ort_factory_ = cf;
+    }
 
   return 0;
 }
@@ -79,11 +83,12 @@ TAO::ORT_Adapter_Impl::activate (
   // when the POA creates and actives an ORT_Adapter it will lock
   // itself. Create an ObjectReferenceTemplate for this POA.
 
+  PortableInterceptor::AdapterName_var name (adapter_name);
   ObjectReferenceTemplate * t {};
   ACE_NEW_THROW_EX (t,
                     ObjectReferenceTemplate (server_id,
                                              orb_id,
-                                             adapter_name,
+                                             std::move (name.inout ()),
                                              poa),
                     CORBA::NO_MEMORY ());
 

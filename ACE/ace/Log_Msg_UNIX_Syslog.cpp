@@ -24,7 +24,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Log_Msg_UNIX_Syslog::~ACE_Log_Msg_UNIX_Syslog ()
 {
-  (void) this->close ();
+  static_cast<void> (this->close ());
 }
 
 int
@@ -61,7 +61,7 @@ ACE_Log_Msg_UNIX_Syslog::open (ACE_TCHAR const * logger_key)
   // desired level of information.
 
 #if !defined (ACE_LACKS_SETLOGMASK)
-  (void) setlogmask (LOG_UPTO (LOG_DEBUG));
+  static_cast<void> (setlogmask (LOG_UPTO (LOG_DEBUG)));
 #endif /* ACE_LACKS_SETLOGMASK */
 
   return 0;
@@ -175,7 +175,7 @@ ACE_Log_Msg_UNIX_Syslog::convert_log_priority (ACE_UINT32 lm_priority)
 int
 ACE_Log_Msg_UNIX_Syslog::convert_log_mask (int lm_mask)
 {
-  int syslog_mask = 0;
+  int syslog_mask {};
 
   if (ACE_BIT_ENABLED (lm_mask, LM_TRACE)
       || ACE_BIT_ENABLED (lm_mask, LM_DEBUG))

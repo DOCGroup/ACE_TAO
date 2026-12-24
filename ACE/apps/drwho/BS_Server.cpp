@@ -1,9 +1,8 @@
 #include "BS_Server.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
-#include "ace/OS_NS_stdlib.h"
 #include "ace/OS_Memory.h"
 #include "ace/os_include/os_netdb.h"
+#include <cstdlib>
+#include <cstring>
 #include <memory>
 
 // This constructor takes a message of sorted login names and loads up
@@ -16,15 +15,17 @@ BS_Server::BS_Server (char const *packet)
 {
   char const *buf_ptr = packet + MAXUSERIDNAMELEN;
 
-  this->count_ = ACE_OS::atoi (packet);
-  this->buffer_ = buf_ptr;
+  this->count_ = std::atoi (packet);
 
-  ACE_NEW (this->protocol_record_,
-           Protocol_Record[this->count_]);
-  ACE_NEW (this->sorted_record_,
-           Protocol_Record *[this->count_]);
+  Protocol_Record *protocol_records {};
+  ACE_NEW (protocol_records, Protocol_Record[this->count_]);
+  this->protocol_record_.reset (protocol_records);
 
-  for (int i = 0; i < this->count_; ++i)
+  Protocol_Record **sorted_records {};
+  ACE_NEW (sorted_records, Protocol_Record *[this->count_]);
+  this->sorted_record_.reset (sorted_records);
+
+  for (int i {}; i < this->count_; ++i)
     {
       Protocol_Record * const rec_ptr = std::addressof (this->protocol_record_[i]);
 
@@ -34,7 +35,8 @@ BS_Server::BS_Server (char const *packet)
       // Skip forward to the start of the next login name.
 
       while (*buf_ptr++ != '\0')
-        continue;
+        {
+        }
     }
 }
 
@@ -55,15 +57,17 @@ Protocol_Record *
 BS_Server::insert (char const *key_name, int max_len)
 {
   static char last_lookup[MAXHOSTNAMELEN];
-  static int mid = 0;
-  static int result = 0;
-  Protocol_Record **buffer = this->sorted_record_;
+  static int mid {};
+  static bool result = false;
+  Protocol_Record **buffer = this->sorted_record_.get ();
 
   // First check the cache...
   if (std::strncmp (last_lookup, key_name, max_len) == 0)
     {
-      if (result == 0)
-        return 0;
+      if (!result)
+      {
+        return nullptr;
+      }
     }
   else
     {
@@ -71,8 +75,8 @@ BS_Server::insert (char const *key_name, int max_len)
       std::strncpy (last_lookup, key_name, max_len);
 
       int hi = this->count_ - 1;
-      int lo = 0;
-      int cmp = 0;
+      int lo {};
+      int cmp {};
 
       while (lo < hi)
         {
@@ -93,14 +97,14 @@ BS_Server::insert (char const *key_name, int max_len)
       if (!(cmp == 0
             || std::strncmp (key_name, buffer[--mid]->get_login (), max_len) == 0))
         {
-          result = 0;
+          result = false;
           return nullptr;
         }
     }
 
   // If we get here we've located a friend.
 
-  result = 1;
+  result = true;
   return buffer[mid];
 }
 

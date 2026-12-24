@@ -1,8 +1,8 @@
 #include "FP_Scheduler.h"
+#include "examples/RTScheduling/Guid_Utils.h"
 #include "tao/RTScheduling/Request_Interceptor.h"
 #include "test.h"
 #include <atomic>
-#include <cstring>
 
 std::atomic<long> server_guid_counter;
 
@@ -139,12 +139,12 @@ Fixed_Priority_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_p
               ACE_DEFAULT_THREAD_PRIORITY));
 
   RTScheduling::Current::IdType_var guid = this->current_->id ();
-  IOP::ServiceContext* srv_con = new IOP::ServiceContext;
-  srv_con->context_id = Client_Interceptor::SchedulingInfo;
-  srv_con->context_data.length (sizeof (size_t));
-  std::memcpy (srv_con->context_data.get_buffer (), guid->get_buffer (), sizeof (size_t));
-  request_info->add_request_service_context (*srv_con,
-                                             0);
+  rtscheduling_guid_value (guid.in ());
+  IOP::ServiceContext srv_con;
+  srv_con.context_id = Client_Interceptor::SchedulingInfo;
+  srv_con.context_data.length (sizeof (size_t));
+  std::memcpy (srv_con.context_data.get_buffer (), guid->get_buffer (), sizeof (size_t));
+  request_info->add_request_service_context (srv_con, false);
 }
 
 void
@@ -159,12 +159,11 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
 
   if (serv_cxt != 0)
     {
-      size_t gu_id {};
-      if (serv_cxt->context_data.length () != sizeof (gu_id))
+      if (serv_cxt->context_data.length () != sizeof (size_t))
         {
           throw CORBA::MARSHAL ();
         }
-      std::memcpy (&gu_id, serv_cxt->context_data.get_buffer (), sizeof (gu_id));
+      size_t const gu_id = rtscheduling_guid_value (serv_cxt->context_data);
 
       ACE_TCHAR msg [BUFSIZ];
       ACE_OS::sprintf (msg,
@@ -174,24 +173,23 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
 
       DT_TEST::instance ()->dt_creator ()->log_msg (ACE_TEXT_ALWAYS_CHAR(msg));
 
-      RTScheduling::Current::IdType* guid = 0;
-      ACE_NEW (guid,
-               RTScheduling::Current::IdType);
-
+      RTScheduling::Current::IdType *guid_ptr {};
+      ACE_NEW_THROW_EX (guid_ptr, RTScheduling::Current::IdType, CORBA::NO_MEMORY ());
+      RTScheduling::Current::IdType_var guid = guid_ptr;
 
       // Generate GUID.
       guid->length (sizeof(size_t));
 
-      std::memcpy (guid->get_buffer (), &gu_id, sizeof(size_t));
+      std::memcpy (guid->get_buffer (), &gu_id, sizeof (gu_id));
 
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Receive request The Guid is %d\n",
+                      "Receive request The Guid is %B\n",
                       gu_id));
         }
 
-      guid_out.ptr () = guid;
+      guid_out = guid._retn ();
     }
 }
 

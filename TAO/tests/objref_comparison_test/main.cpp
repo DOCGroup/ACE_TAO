@@ -1,6 +1,6 @@
-#include "ace/Functor.h"
 #include "ace/Task.h"
 #include "fooS.h"
+#include <cstring>
 
 /*
   This isn't too complicated, but it is a little convoluted.  So, here's the
@@ -23,33 +23,34 @@
 class Foo_Impl : public virtual POA_foo
 {
 public:
+  Foo_Impl () = default;
+  Foo_Impl (Foo_Impl const &) = delete;
+  Foo_Impl (Foo_Impl &&) = delete;
+  Foo_Impl &operator= (Foo_Impl const &) = delete;
+  Foo_Impl &operator= (Foo_Impl &&) = delete;
+
   CORBA::Boolean match_references () override;
 
   CORBA::String_var ior_from_main_ {};
-  ACE_Equal_To<const char*> equal_func;
-  ACE_Hash<const char*> hash_func;
 };
 
 CORBA::Boolean
 Foo_Impl::match_references ()
 {
-  CORBA::Object_var const o = _this ();
-  CORBA::ORB_var const orb = o->_get_orb ();
-  CORBA::String_var const ior_from_upcall = orb->object_to_string (o.in());
+  CORBA::Object_var const o (_this ());
+  CORBA::ORB_var const orb (o->_get_orb ());
+  CORBA::String_var const ior_from_upcall (orb->object_to_string (o.in ()));
 
-  CORBA::Boolean r1 = equal_func (this->ior_from_main_.in(), ior_from_upcall.in());
-
-  return r1;
+  return std::strcmp (this->ior_from_main_.in (), ior_from_upcall.in ()) == 0;
 }
 
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (CORBA::ORB_ptr orb)
+  explicit Server_Task (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-  virtual ~Server_Task ();
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task & operator= (Server_Task const &) = delete;
@@ -59,8 +60,6 @@ public:
 private:
   CORBA::ORB_var orb_;
 };
-
-Server_Task::~Server_Task() { }
 
 int
 Server_Task::svc ()
@@ -77,25 +76,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       s_orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var o = s_orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const rootpoa = PortableServer::POA::_narrow (o.in());
+      CORBA::Object_var o (s_orb->resolve_initial_references ("RootPOA"));
+      PortableServer::POA_var const rootpoa (PortableServer::POA::_narrow (o.in ()));
       if (CORBA::is_nil (rootpoa.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t): failed to get root poa\n"), 1);
       }
 
-      PortableServer::POAManager_var const poamgr = rootpoa->the_POAManager();
+      PortableServer::POAManager_var const poamgr (rootpoa->the_POAManager ());
 
       Foo_Impl *foo {};
       ACE_NEW_RETURN (foo, Foo_Impl, 1);
       PortableServer::ServantBase_var owner_transfer (foo);
-      PortableServer::ObjectId_var const id = rootpoa->activate_object (foo);
+      PortableServer::ObjectId_var const id (rootpoa->activate_object (foo));
       o = rootpoa->id_to_reference (id.in ());
 
       Foo_Impl *foo2 {};
       ACE_NEW_RETURN (foo2, Foo_Impl, 1);
       PortableServer::ServantBase_var foo_owner (foo2);
-      foo_var const f2 = foo2->_this (); // implicit activation
+      foo_var const f2 (foo2->_this ()); // implicit activation
 
       poamgr->activate ();
 
@@ -105,9 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Server_Task server (s_orb.in ());
       server.activate (1); // activate one thread running the task
 
-      foo_var const f = foo::_narrow (o.in());  // ignore the possibility that
-                                          // it's not a 'foo' since we
-                                          // created it above
+      foo_var const f (foo::_narrow (o.in ()));
 
       constexpr int iterations {10};
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: next %d iterations should match\n",
@@ -128,9 +125,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: iteration %d, match = %d\n",
                       i, b));
         }
+
+      s_orb->shutdown (true);
+      server.wait ();
     }
   catch (...)
     {
+      ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t): unexpected exception\n"), 1);
     }
 
   return 0;

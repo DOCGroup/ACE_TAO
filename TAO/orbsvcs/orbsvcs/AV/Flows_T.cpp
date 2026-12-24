@@ -30,10 +30,7 @@ TAO_FDev<T_Producer, T_Consumer>::TAO_FDev (char const *flowname)
 }
 
 template <class T_Producer, class T_Consumer>
-TAO_FDev<T_Producer, T_Consumer>::~TAO_FDev ()
-{
-  //no-op
-}
+TAO_FDev<T_Producer, T_Consumer>::~TAO_FDev () = default;
 
 template <class T_Producer, class T_Consumer>
 char const *
@@ -193,10 +190,12 @@ TAO_FDev<T_Producer, T_Consumer>::destroy (AVStreams::FlowEndPoint_ptr /* the_ep
     }
   int result = TAO_AV_Core::deactivate_servant (this);
   if (result < 0)
-    if (TAO_debug_level > 0)
-      {
-        ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::destroy failed\n"));
-      }
+    {
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::destroy failed\n"));
+        }
+    }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -3,6 +3,7 @@
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_time.h"
+#include <cstring>
 #include <ctime>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -59,8 +60,7 @@ ACE_OS::ctime (const time_t *t)
   return ::_wctime (t);
 #else
 #  if defined (ACE_USES_WCHAR)   /* Not Win32, else it would do the above */
-  char *narrow_time;
-  ACE_OSCALL (::ctime (t), char *, narrow_time);
+  char const *const narrow_time = ::ctime (t);
   if (narrow_time == nullptr)
     {
       return nullptr;
@@ -241,10 +241,11 @@ ACE_OS::gmtime_r (const time_t *t, struct tm *res)
   ACE_UNUSED_ARG (res);
   ACE_NOTSUP_RETURN (0);
 #else
-  struct tm *result;
-  ACE_OSCALL (::gmtime (t), struct tm *, result) ;
-  if (result != 0)
-    *res = *result;
+  struct tm const *const result = ::gmtime (t);
+  if (result != nullptr)
+    {
+      *res = *result;
+    }
   return res;
 #endif /* ACE_HAS_REENTRANT_FUNCTIONS */
 }
@@ -306,7 +307,7 @@ ACE_OS::strftime (char *s, size_t maxsize, char const *format,
 ACE_INLINE char *
 ACE_OS::strptime (char const *buf, char const *format, struct tm *tm)
 {
-  ACE_OS::memset (tm, 0, sizeof (struct tm));
+  std::memset (tm, 0, sizeof (struct tm));
 #if defined (ACE_LACKS_STRPTIME)
   return ACE_OS::strptime_emulation (buf, format, tm);
 #else

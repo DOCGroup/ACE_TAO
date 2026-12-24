@@ -1,21 +1,19 @@
 #include "receiver.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+#include <cstdio>
 #include <memory>
 
+// Borrowed from the receiver's unique_ptr for the lifetime of the ORB loop.
 static FILE *output_file {};
-// File handle of the file into which received data is written.
 
-static const ACE_TCHAR *output_file_name = ACE_TEXT ("output");
-// File name of the file into which received data is written.
+struct Receiver_Options
+{
+  ACE_TString output_file_name {ACE_TEXT ("output")};
+  ACE_TString stats_file_name {ACE_TEXT ("Stats.dat")};
+};
 
-static const ACE_TCHAR *stats_file_name = ACE_TEXT ("Stats.dat");
-
-int stats [1000010];
-long stats_index = 0;
-
-int start = 1;
-ACE_Time_Value start_time;
+static Receiver_Options receiver_options {};
 
 int
 Receiver_StreamEndPoint::get_callback (char const *,
@@ -40,66 +38,73 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
               "Receiver_Callback::receive_frame for frame %d\n",
               this->frame_count_++));
 
-  if (start)
+  if (this->first_sample_)
     {
-      start_time = ACE_OS::gettimeofday ();
-      start = 0;
+      this->previous_sample_time_ = ACE_OS::gettimeofday ();
+      this->first_sample_ = false;
     }
   else
     {
-      ACE_Time_Value const elapsed_time = ACE_OS::gettimeofday () - start_time;
-      stats [stats_index++] = elapsed_time.msec ();
-      start_time = ACE_OS::gettimeofday ();
+      ACE_Time_Value const elapsed_time = ACE_OS::gettimeofday () - this->previous_sample_time_;
+      if (this->samples_count_ == this->samples_.size ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Receiver statistics capacity exceeded\n"),
+                            -1);
+        }
+      this->samples_ [this->samples_count_++] = elapsed_time.msec ();
+      this->previous_sample_time_ = ACE_OS::gettimeofday ();
     }
 
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), frame->length (), 1, output_file);
+      size_t const result = ACE_OS::fwrite (frame->rd_ptr (), 1, frame->length (), output_file);
 
+      if (result != frame->length ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Receiver_Callback::fwrite failed\n"),
+                            -1);
+        }
 
-      if (result == frame->length ())
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Receiver_Callback::fwrite failed\n"),
-                          -1);
-
+      this->bytes_received_ += result;
       frame = frame->cont ();
     }
 
   return 0;
 }
 
-void
-Receiver_Callback::dump_samples (const char* file)
+int
+Receiver_Callback::dump_samples (ACE_TCHAR const *file)
 {
   ACE_DEBUG ((LM_DEBUG,
               "Dumping Stats.....\n"));
 
-  {
-    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const stats_file (ACE_OS::fopen (file, "wb"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> stats_file (ACE_OS::fopen (file, ACE_TEXT ("wb")), ACE_OS::fclose);
 
-    if (!stats_file)
-      {
-        ACE_ERROR ((LM_ERROR, "Stats.dat cannot be opened\n"));
-      }
+  if (!stats_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Stats file cannot be opened\n")),
+                        -1);
+    }
 
-    int i;
-    for (i = 0; i < stats_index; i++)
-      {
-        stats_.sample ((ACE_UINT64)stats [i]);
-      }
+  for (size_t i {}; i < this->samples_count_; ++i)
+    {
+      this->stats_.sample (static_cast<ACE_UINT64> (this->samples_ [i]));
+    }
 
-    stats_.dump_results (ACE_TEXT("Inter Frame Arrival Time Statistics "), stats_file.get (), 1);
-    //  ACE_High_Res_Timer::global_scale_factor ());
+  this->stats_.dump_results (ACE_TEXT ("Inter Frame Arrival Time Statistics "), stats_file.get (), 1);
 
-    for (i = 0; i < stats_index; i++)
-      {
-        ACE_OS::fprintf (stats_file.get (), "%d\n",stats [i]);
-      }
-  }
+  for (size_t i {}; i < this->samples_count_; ++i)
+    {
+      std::fprintf (stats_file.get (), "%d\n", this->samples_ [i]);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "Done\n"));
+  return 0;
 }
 
 int
@@ -108,8 +113,20 @@ Receiver_Callback::handle_destroy ()
   // Called when the distributer requests the stream to be shutdown.
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::end_stream\n"));
+  if (ACE_OS::fflush (output_file) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Receiver_Callback::fflush failed\n"),
+                        -1);
+    }
+  ACE_DEBUG ((LM_DEBUG,
+              "Receiver_Callback received %B bytes\n",
+              this->bytes_received_));
 
-  dump_samples (ACE_TEXT_ALWAYS_CHAR (stats_file_name));
+  if (this->dump_samples (receiver_options.stats_file_name.c_str ()) != 0)
+  {
+    return -1;
+  }
 
   try
     {
@@ -122,10 +139,6 @@ Receiver_Callback::handle_destroy ()
     }
 
   return 0;
-}
-
-Receiver::~Receiver ()
-{
 }
 
 int
@@ -190,15 +203,13 @@ parse_args (int argc,
       switch (c)
         {
         case 'f':
-          output_file_name = opts.opt_arg ();
+          receiver_options.output_file_name = opts.opt_arg ();
           break;
         case 's':
-          stats_file_name = opts.opt_arg ();
+          receiver_options.stats_file_name = opts.opt_arg ();
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Usage: receiver -f filename"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: receiver -f filename"), -1);
         }
     }
 
@@ -230,9 +241,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       root_poa.in ());
 
-      int result =
-        parse_args (argc,
-                    argv);
+      int result {};
+      result = parse_args (argc, argv);
 
       if (result == -1)
       {
@@ -240,22 +250,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Make sure we have a valid <output_file>
-      output_file = ACE_OS::fopen (output_file_name,
-                                   "w");
-      if (output_file == nullptr)
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Cannot open output file %s\n",
-                           output_file_name),
-                          -1);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file_owner (
+        ACE_OS::fopen (receiver_options.output_file_name.c_str (), ACE_TEXT ("wb")),
+        ACE_OS::fclose);
+      output_file = output_file_owner.get ();
+      if (!output_file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open output file %s\n"),
+                             receiver_options.output_file_name.c_str ()),
+                            -1);
+        }
 
-      else
-        ACE_DEBUG ((LM_DEBUG,
-                    "File Opened Successfully\n"));
+      ACE_DEBUG ((LM_DEBUG,
+                  "File Opened Successfully\n"));
 
       Receiver receiver;
-      result =
-        receiver.init (argc,
-                       argv);
+      result = receiver.init (argc, argv);
 
       if (result != 0)
       {
@@ -274,8 +285,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
-
-  ACE_OS::fclose (output_file);
 
   return 0;
 }

@@ -13,7 +13,6 @@
 
 #include "tao/SmartProxies/smartproxies_export.h"
 #include "tao/Object.h"
-#include "tao/TAO_Singleton.h"
 #include "tao/LocalObject.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -42,7 +41,7 @@ public:
 protected:
   TAO_Smart_Proxy_Base () = default;
 
-  TAO_Smart_Proxy_Base (CORBA::Object_ptr proxy);
+  explicit TAO_Smart_Proxy_Base (CORBA::Object_ptr proxy);
 
   /// The proxy to which remote/collocated calls are made.
   CORBA::Object_var base_proxy_;

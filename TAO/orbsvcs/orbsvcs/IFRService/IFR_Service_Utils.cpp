@@ -239,11 +239,11 @@ TAO_IFR_Server::open_config ()
         {
           char const *const filename = OPTIONS::instance ()->persistent_file ();
 
-          if (heap_guard->open (filename))
+          if (heap_guard->open (ACE_TEXT_CHAR_TO_TCHAR (filename)))
             {
               ORBSVCS_ERROR_RETURN ((
                   LM_ERROR,
-                  ACE_TEXT ("Error:: Opening persistent heap file '%s'\n"),
+                  ACE_TEXT ("Error:: Opening persistent heap file '%C'\n"),
                   filename
                 ),
                 -1
@@ -342,11 +342,11 @@ TAO_IFR_Server::create_repository ()
 
   // Write our IOR to a file.
 
-  FILE *output_file_ =
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file {
     ACE_OS::fopen (OPTIONS::instance ()->ior_output_file (),
-                   ACE_TEXT ("w"));
+                   ACE_TEXT ("w")), ACE_OS::fclose};
 
-  if (output_file_ == nullptr)
+  if (output_file == nullptr)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("TAO_IFR_Server::create_repository - ")
@@ -355,11 +355,9 @@ TAO_IFR_Server::create_repository ()
                         -1);
     }
 
-  ACE_OS::fprintf (output_file_,
+  ACE_OS::fprintf (output_file.get (),
                    "%s\n",
                    this->ifr_ior_.in ());
-
-  ACE_OS::fclose (output_file_);
 
   return 0;
 }
@@ -477,9 +475,7 @@ ACE_TCHAR *
 TAO_IFR_Service_Utils::int_to_string (CORBA::ULong number)
 {
   static ACE_TCHAR hex_string[9];
-  ACE_OS::sprintf (hex_string,
-                   "%8.8X",
-                   number);
+  ACE_OS::sprintf (hex_string, ACE_TEXT ("%8.8X"), number);
   hex_string[8] = '\0';
   return hex_string;
 }
@@ -577,14 +573,10 @@ TAO_IFR_Service_Utils::id_exists (char const *id,
   // The repo id must not already exist.
   ACE_TString holder;
 
-  if (repo->config ()->get_string_value (repo->repo_ids_key (),
-                                         id,
-                                         holder)
-       == 0)
+  if (repo->config ()->get_string_value (repo->repo_ids_key (), ACE_TEXT_CHAR_TO_TCHAR (id), holder) == 0)
     {
       throw
-        CORBA::BAD_PARAM (CORBA::OMGVMCID | 2,
-                          CORBA::COMPLETED_NO);
+        CORBA::BAD_PARAM (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
     }
 }
 
@@ -595,41 +587,30 @@ TAO_IFR_Service_Utils::name_exists (
     TAO_Repository_i *repo,
     CORBA::DefinitionKind kind)
 {
-  int status = 0;
+  int status {};
   ACE_TString section_name;
-  u_int count = 0;
-  char *stringified {};
+  u_int count {};
+  ACE_TCHAR *stringified {};
 
   // Check the members defined elsewhere, if any.
   ACE_Configuration_Section_Key refs_key;
-  status =
-    repo->config ()->open_section (key,
-                                   "refs",
-                                   0,
-                                   refs_key);
+  status = repo->config ()->open_section (key, ACE_TEXT ("refs"), false, refs_key);
 
   if (status == 0)
     {
-      repo->config ()->get_integer_value (refs_key,
-                                          "count",
-                                          count);
+      repo->config ()->get_integer_value (refs_key, ACE_TEXT ("count"), count);
 
       for (CORBA::ULong i {}; i < count; ++i)
         {
           ACE_Configuration_Section_Key member_key;
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
 
-          repo->config ()->open_section (refs_key,
-                                         stringified,
-                                         false,
-                                         member_key);
+          repo->config ()->open_section (refs_key, stringified, false, member_key);
 
           ACE_TString member_name;
-          repo->config ()->get_string_value (member_key,
-                                             "name",
-                                             member_name);
+          repo->config ()->get_string_value (member_key, ACE_TEXT ("name"), member_name);
 
-          if ((*checker) (member_name.fast_rep ()) != 0)
+          if ((*checker) (ACE_TEXT_ALWAYS_CHAR (member_name.fast_rep ())) != 0)
             {
               throw
                 CORBA::BAD_PARAM (CORBA::OMGVMCID | 3,
@@ -640,16 +621,10 @@ TAO_IFR_Service_Utils::name_exists (
 
   // Check the members defined in this scope, if any.
   ACE_Configuration_Section_Key defns_key;
-  status =
-    repo->config ()->open_section (key,
-                                   "defns",
-                                   0,
-                                   defns_key);
+  status = repo->config ()->open_section (key, ACE_TEXT ("defns"), false, defns_key);
   if (status == 0)
     {
-      repo->config ()->get_integer_value (defns_key,
-                                          "count",
-                                          count);
+      repo->config ()->get_integer_value (defns_key, ACE_TEXT ("count"), count);
 
       for (CORBA::ULong i {}; i < count; ++i)
         {
@@ -662,15 +637,11 @@ TAO_IFR_Service_Utils::name_exists (
                                          defn_key);
 
           ACE_TString defn_name;
-          repo->config ()->get_string_value (defn_key,
-                                             "name",
-                                             defn_name);
+          repo->config ()->get_string_value (defn_key, ACE_TEXT ("name"), defn_name);
 
-          if ((*checker) (defn_name.fast_rep ()) != 0)
+          if ((*checker) (ACE_TEXT_ALWAYS_CHAR (defn_name.fast_rep ())) != 0)
             {
-              throw CORBA::BAD_PARAM (
-                CORBA::OMGVMCID | 3,
-                CORBA::COMPLETED_NO);
+              throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 3, CORBA::COMPLETED_NO);
             }
         }
     }
@@ -686,23 +657,14 @@ TAO_IFR_Service_Utils::name_exists (
 
   if (kind == CORBA::dk_Interface)
     {
-      TAO_IFR_Service_Utils::check_subsection (checker,
-                                               "ops",
-                                               repo->config (),
-                                               key);
+      TAO_IFR_Service_Utils::check_subsection (checker, "ops", repo->config (), key);
     }
 
   if (kind == CORBA::dk_Component)
     {
-      TAO_IFR_Service_Utils::check_subsection (checker,
-                                               "provides",
-                                               repo->config (),
-                                               key);
+      TAO_IFR_Service_Utils::check_subsection (checker, "provides", repo->config (), key);
 
-      TAO_IFR_Service_Utils::check_subsection (checker,
-                                               "uses",
-                                               repo->config (),
-                                               key);
+      TAO_IFR_Service_Utils::check_subsection (checker, "uses", repo->config (), key);
 
       TAO_IFR_Service_Utils::check_subsection (checker,
                                                "emits",
@@ -729,25 +691,19 @@ TAO_IFR_Service_Utils::check_subsection (
     ACE_Configuration_Section_Key &key)
 {
   ACE_Configuration_Section_Key sub_key;
-  int status =
-    config->open_section (key,
-                          sub_section,
-                          0,
-                          sub_key);
+  int status = config->open_section (key, ACE_TEXT_CHAR_TO_TCHAR (sub_section), false, sub_key);
 
   if (status != 0)
     {
       return;
     }
 
-  CORBA::ULong count = 0;
-  config->get_integer_value (sub_key,
-                             "count",
-                             count);
+  CORBA::ULong count {};
+  config->get_integer_value (sub_key, ACE_TEXT ("count"), count);
 
   ACE_Configuration_Section_Key entry_key;
   ACE_TString entry_name;
-  char *stringified {};
+  ACE_TCHAR *stringified {};
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
@@ -756,11 +712,9 @@ TAO_IFR_Service_Utils::check_subsection (
                             stringified,
                             false,
                             entry_key);
-      config->get_string_value (entry_key,
-                                "name",
-                                entry_name);
+      config->get_string_value (entry_key, ACE_TEXT ("name"), entry_name);
 
-      if ((*checker) (entry_name.fast_rep ()) != 0)
+      if ((*checker) (ACE_TEXT_ALWAYS_CHAR (entry_name.fast_rep ())) != 0)
         {
           throw CORBA::BAD_PARAM (3, CORBA::COMPLETED_NO);
           return;
@@ -777,8 +731,7 @@ TAO_IFR_Service_Utils::valid_creation (
     ACE_Configuration_Section_Key &key,
     TAO_Repository_i *repo)
 {
-  TAO_IFR_Service_Utils::valid_container (container_kind,
-                                          contained_kind);
+  TAO_IFR_Service_Utils::valid_container (container_kind, contained_kind);
 
   /// IDL modules can be reopened, and thus pre-exist.
   if (contained_kind == CORBA::dk_Module)
@@ -786,11 +739,7 @@ TAO_IFR_Service_Utils::valid_creation (
       return;
     }
 
-  TAO_IFR_Service_Utils::pre_exist (id,
-                                    checker,
-                                    key,
-                                    repo,
-                                    container_kind);
+  TAO_IFR_Service_Utils::pre_exist (id, checker, key, repo, container_kind);
 }
 
 ACE_TString
@@ -821,99 +770,69 @@ TAO_IFR_Service_Utils::create_common (
 
   // Create new section, or open if it already exists.
   ACE_Configuration_Section_Key sub_key;
-  config->open_section (container_key,
-                        sub_section_name,
-                        1,
-                        sub_key);
+  config->open_section (container_key, ACE_TEXT_CHAR_TO_TCHAR (sub_section_name), true, sub_key);
 
-  u_int defn_count = 0;
+  u_int defn_count {};
 
   // If we have a count, it gets set, if not, it stays 0.
-  config->get_integer_value (sub_key,
-                             "count",
-                             defn_count);
+  config->get_integer_value (sub_key, ACE_TEXT ("count"), defn_count);
 
-  char *section_name =
-    TAO_IFR_Service_Utils::int_to_string (defn_count);
+  ACE_TCHAR const *section_name = TAO_IFR_Service_Utils::int_to_string (defn_count);
   config->open_section (sub_key,
                         section_name,
                         true,
                         new_key);
 
   // Increment the count.
-  config->set_integer_value (sub_key,
-                             "count",
-                             defn_count + 1);
+  config->set_integer_value (sub_key, ACE_TEXT ("count"), defn_count + 1);
 
-  config->get_integer_value (sub_key,
-                             "count",
-                             defn_count);
+  config->get_integer_value (sub_key, ACE_TEXT ("count"), defn_count);
 
   // Set the name attribute.
-  config->set_string_value (new_key,
-                            "name",
-                            name);
+  config->set_string_value (new_key, ACE_TEXT ("name"), ACE_TEXT_CHAR_TO_TCHAR (name));
 
   // Set the id attribute.
-  config->set_string_value (new_key,
-                            "id",
-                            id);
+  config->set_string_value (new_key, ACE_TEXT ("id"), ACE_TEXT_CHAR_TO_TCHAR (id));
 
   // Set the version attribute.
-  config->set_string_value (new_key,
-                            "version",
-                            version);
+  config->set_string_value (new_key, ACE_TEXT ("version"), ACE_TEXT_CHAR_TO_TCHAR (version));
 
   // Set the definition kind.
-  config->set_integer_value (new_key,
-                             "def_kind",
-                             contained_kind);
+  config->set_integer_value (new_key, ACE_TEXT ("def_kind"), contained_kind);
 
   // Get the container's absolute name, append the new name,
   // and set it in the new section.
   ACE_TString absolute_name;
-  config->get_string_value (container_key,
-                            "absolute_name",
-                            absolute_name);
+  config->get_string_value (container_key, ACE_TEXT ("absolute_name"), absolute_name);
 
-  absolute_name += "::";
-  absolute_name += name;
+  absolute_name += ACE_TEXT ("::");
+  absolute_name += ACE_TEXT_CHAR_TO_TCHAR (name);
 
-  config->set_string_value (new_key,
-                            "absolute_name",
-                            absolute_name);
+  config->set_string_value (new_key, ACE_TEXT ("absolute_name"), absolute_name);
 
   // Get the container's path.
   ACE_TString container_id;
-  config->get_string_value (container_key,
-                            "id",
-                            container_id);
+  config->get_string_value (container_key, ACE_TEXT ("id"), container_id);
 
-  config->set_string_value (new_key,
-                            "container_id",
-                            container_id);
+  config->set_string_value (new_key, ACE_TEXT ("container_id"), container_id);
 
-  if (container_id == "") // This Container is the Repository.
+  if (container_id == ACE_TEXT ("")) // This Container is the Repository.
     {
-      path = "";
+      path = ACE_TEXT ("");
     }
   else
     {
-      config->get_string_value (repo->repo_ids_key (),
-                                container_id.c_str (),
-                                path);
+      config->get_string_value (repo->repo_ids_key (), container_id.c_str (), path);
 
-      path += '\\';
+      path += ACE_TEXT ('\\');
     }
 
-  path += sub_section_name;
-  path += '\\';
+  path += ACE_TEXT_CHAR_TO_TCHAR (sub_section_name);
+  path += ACE_TEXT ('\\');
   path += section_name;
 
   // Store our path under our global repo id for fast lookup.
-  config->set_string_value (repo->repo_ids_key (),
-                            id,
-                            path);
+  config->set_string_value (repo->repo_ids_key (), ACE_TEXT_CHAR_TO_TCHAR (id), path);
 
   return path;
 }
@@ -935,48 +854,32 @@ TAO_IFR_Service_Utils::set_exceptions (
   // Create new subsection because we are either creating a new entry
   // or are calling from a mutator which has already removed the old one.
   ACE_Configuration_Section_Key excepts_key;
-  config->open_section (key,
-                        sub_section,
-                        1,
-                        excepts_key);
+  config->open_section (key, ACE_TEXT_CHAR_TO_TCHAR (sub_section), true, excepts_key);
 
-  config->set_integer_value (excepts_key,
-                             "count",
-                             length);
+  config->set_integer_value (excepts_key, ACE_TEXT ("count"), length);
 
   char *type_path {};
 
   for (CORBA::ULong i {}; i < length; ++i)
     {
-      type_path =
-        TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);
+      type_path = TAO_IFR_Service_Utils::reference_to_path (exceptions[i]);
 
-      char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      config->set_string_value (excepts_key,
-                                stringified,
-                                type_path);
+      ACE_TCHAR const *stringified = TAO_IFR_Service_Utils::int_to_string (i);
+      config->set_string_value (excepts_key, stringified, ACE_TEXT_CHAR_TO_TCHAR (type_path));
     }
 }
 
 CORBA::TypeCode_ptr
-TAO_IFR_Service_Utils::gen_valuetype_tc_r (
-      ACE_Configuration_Section_Key &key,
-      TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::gen_valuetype_tc_r (ACE_Configuration_Section_Key &key, TAO_Repository_i *repo)
 {
   ACE_TString name;
-  repo->config ()->get_string_value (key,
-                                     "name",
-                                     name);
+  repo->config ()->get_string_value (key, ACE_TEXT ("name"), name);
   ACE_TString id;
-  repo->config ()->get_string_value (key,
-                                     "id",
-                                     id);
+  repo->config ()->get_string_value (key, ACE_TEXT ("id"), id);
   CORBA::ValueModifier tm = CORBA::VM_NONE;
-  CORBA::ULong is_it = 0;
+  CORBA::ULong is_it {};
 
-  repo->config ()->get_integer_value (key,
-                                      "is_abstract",
-                                      is_it);
+  repo->config ()->get_integer_value (key, ACE_TEXT ("is_abstract"), is_it);
 
   if (is_it)
     {
@@ -984,9 +887,7 @@ TAO_IFR_Service_Utils::gen_valuetype_tc_r (
     }
    else
     {
-      repo->config ()->get_integer_value (key,
-                                          "is_custom",
-                                          is_it);
+      repo->config ()->get_integer_value (key, ACE_TEXT ("is_custom"), is_it);
 
       if (is_it)
         {
@@ -994,9 +895,7 @@ TAO_IFR_Service_Utils::gen_valuetype_tc_r (
         }
       else
         {
-          repo->config ()->get_integer_value (key,
-                                              "is_truncatable",
-                                              is_it);
+          repo->config ()->get_integer_value (key, ACE_TEXT ("is_truncatable"), is_it);
 
           if (is_it)
             {
@@ -1006,19 +905,13 @@ TAO_IFR_Service_Utils::gen_valuetype_tc_r (
     }
 
   ACE_TString base_path;
-  int status =
-    repo->config ()->get_string_value (key,
-                                       "base_value",
-                                       base_path);
+  int status = repo->config ()->get_string_value (key, ACE_TEXT ("base_value"), base_path);
   CORBA::TypeCode_var base_tc = CORBA::TypeCode::_nil ();
 
   if (status == 0)
     {
       ACE_Configuration_Section_Key base_key;
-      repo->config ()->expand_path (repo->root_key (),
-                                    base_path,
-                                    base_key,
-                                    false);
+      repo->config ()->expand_path (repo->root_key (), base_path, base_key, false);
       base_tc =
         TAO_IFR_Service_Utils::gen_valuetype_tc_r (base_key,
                                                    repo);
@@ -1026,13 +919,11 @@ TAO_IFR_Service_Utils::gen_valuetype_tc_r (
 
   CORBA::ValueMemberSeq vm_seq;
   vm_seq.length (0);
-  TAO_IFR_Service_Utils::fill_valuemember_seq (vm_seq,
-                                               key,
-                                               repo);
+  TAO_IFR_Service_Utils::fill_valuemember_seq (vm_seq, key, repo);
 
   return
-    repo->tc_factory ()->create_value_tc (id.c_str (),
-                                          name.c_str (),
+    repo->tc_factory ()->create_value_tc (ACE_TEXT_ALWAYS_CHAR (id.c_str ()),
+                                          ACE_TEXT_ALWAYS_CHAR (name.c_str ()),
                                           tm,
                                           base_tc.in (),
                                           vm_seq);
@@ -1045,11 +936,7 @@ TAO_IFR_Service_Utils::fill_valuemember_seq (
     TAO_Repository_i *repo)
 {
   ACE_Configuration_Section_Key members_key;
-  int status =
-    repo->config ()->open_section (key,
-                                   "members",
-                                   0,
-                                   members_key);
+  int status = repo->config ()->open_section (key, ACE_TEXT ("members"), false, members_key);
 
   if (status != 0)
     {
@@ -1057,50 +944,31 @@ TAO_IFR_Service_Utils::fill_valuemember_seq (
       return;
     }
 
-  CORBA::ULong count = 0;
-  repo->config ()->get_integer_value (members_key,
-                                      "count",
-                                      count);
+  CORBA::ULong count {};
+  repo->config ()->get_integer_value (members_key, ACE_TEXT ("count"), count);
   vm_seq.length (count);
-  char *stringified {};
+  ACE_TCHAR const *stringified {};
   ACE_Configuration_Section_Key member_key, type_key;
   ACE_TString holder;
-  CORBA::ULong access = 0;
+  CORBA::ULong access {};
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      repo->config ()->open_section (members_key,
-                                     stringified,
-                                     false,
-                                     member_key);
-      repo->config ()->get_string_value (member_key,
-                                         "name",
-                                         holder);
-      vm_seq[i].name = holder.fast_rep ();
-      repo->config ()->get_string_value (member_key,
-                                         "id",
-                                         holder);
-      vm_seq[i].id = holder.fast_rep ();
-      repo->config ()->get_string_value (key,
-                                         "id",
-                                         holder);
-      vm_seq[i].defined_in = holder.fast_rep ();
-      repo->config ()->get_string_value (member_key,
-                                         "version",
-                                         holder);
-      vm_seq[i].version = holder.fast_rep ();
-      repo->config ()->get_string_value (member_key,
-                                         "type_path",
-                                         holder);
-      TAO_IDLType_i *impl =
-        TAO_IFR_Service_Utils::path_to_idltype (holder,
-                                                repo);
+      repo->config ()->open_section (members_key, stringified, false, member_key);
+      repo->config ()->get_string_value (member_key, ACE_TEXT ("name"), holder);
+      vm_seq[i].name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
+      repo->config ()->get_string_value (member_key, ACE_TEXT ("id"), holder);
+      vm_seq[i].id = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
+      repo->config ()->get_string_value (key, ACE_TEXT ("id"), holder);
+      vm_seq[i].defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
+      repo->config ()->get_string_value (member_key, ACE_TEXT ("version"), holder);
+      vm_seq[i].version = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
+      repo->config ()->get_string_value (member_key, ACE_TEXT ("type_path"), holder);
+      TAO_IDLType_i *impl = TAO_IFR_Service_Utils::path_to_idltype (holder, repo);
       vm_seq[i].type = impl->type_i ();
 
-      repo->config ()->get_integer_value (member_key,
-                                          "access",
-                                          access);
+      repo->config ()->get_integer_value (member_key, ACE_TEXT ("access"), access);
       vm_seq[i].access = static_cast<CORBA::Visibility> (access);
     }
 }
@@ -1120,8 +988,7 @@ TAO_IFR_Service_Utils::reference_to_path (CORBA::IRObject_ptr obj)
   PortableServer::ObjectId object_id;
   TAO::ObjectKey object_key =
     obj->_stubobj ()->profile_in_use ()->object_key ();
-  int status = TAO_Root_POA::parse_ir_object_key (object_key,
-                                                  object_id);
+  int status = TAO_Root_POA::parse_ir_object_key (object_key, object_id);
   if (status != 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
@@ -1133,50 +1000,40 @@ TAO_IFR_Service_Utils::reference_to_path (CORBA::IRObject_ptr obj)
 }
 
 CORBA::DefinitionKind
-TAO_IFR_Service_Utils::path_to_def_kind (ACE_TString &path,
-                                         TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::path_to_def_kind (ACE_TString &path, TAO_Repository_i *repo)
 {
-  int status =
-    repo->config ()->expand_path (repo->root_key (),
-                                  path,
-                                  TAO_IFR_Service_Utils::tmp_key_,
-                                  false);
+  int status = repo->config ()->expand_path (repo->root_key (), path, TAO_IFR_Service_Utils::tmp_key_, false);
 
   if (status != 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "path_to_def_kind - bad path: '%s'\n",
+                  ACE_TEXT ("path_to_def_kind - bad path: '%s'\n"),
                   path.c_str ()));
       return CORBA::dk_none;
     }
 
-  u_int kind = 0;
-  repo->config ()->get_integer_value (TAO_IFR_Service_Utils::tmp_key_,
-                                      "def_kind",
-                                      kind);
+  u_int kind {};
+  repo->config ()->get_integer_value (TAO_IFR_Service_Utils::tmp_key_, ACE_TEXT ("def_kind"), kind);
   return static_cast<CORBA::DefinitionKind> (kind);
 }
 
 CORBA::DefinitionKind
-TAO_IFR_Service_Utils::reference_to_def_kind (CORBA::IRObject_ptr obj,
-                                              TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::reference_to_def_kind (CORBA::IRObject_ptr obj, TAO_Repository_i *repo)
 {
-  ACE_TString path (TAO_IFR_Service_Utils::reference_to_path (obj));
+  ACE_TString path (ACE_TEXT_CHAR_TO_TCHAR (TAO_IFR_Service_Utils::reference_to_path (obj)));
   return TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
 }
 
 TAO_IDLType_i *
-TAO_IFR_Service_Utils::path_to_idltype (ACE_TString &path,
-                                        TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::path_to_idltype (ACE_TString &path, TAO_Repository_i *repo)
 {
-  CORBA::DefinitionKind def_kind =
-    TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
+  CORBA::DefinitionKind def_kind = TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
   TAO_IDLType_i *retval = repo->select_idltype (def_kind);
 
   if (retval == nullptr)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "path_to_idltype - not an IDLType: '%s'\n",
+                  ACE_TEXT ("path_to_idltype - not an IDLType: '%s'\n"),
                   path.c_str ()));
       return nullptr;
     }
@@ -1186,17 +1043,15 @@ TAO_IFR_Service_Utils::path_to_idltype (ACE_TString &path,
 }
 
 TAO_Contained_i *
-TAO_IFR_Service_Utils::path_to_contained (ACE_TString &path,
-                                          TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::path_to_contained (ACE_TString &path, TAO_Repository_i *repo)
 {
-  CORBA::DefinitionKind def_kind =
-    TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
+  CORBA::DefinitionKind def_kind = TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
   TAO_Contained_i *retval = repo->select_contained (def_kind);
 
   if (retval == nullptr)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "path_to_contained - not a contained type: '%s'\n",
+                  ACE_TEXT ("path_to_contained - not a contained type: '%s'\n"),
                   path.c_str ()));
       return nullptr;
     }
@@ -1206,11 +1061,9 @@ TAO_IFR_Service_Utils::path_to_contained (ACE_TString &path,
 }
 
 TAO_Container_i *
-TAO_IFR_Service_Utils::path_to_container (ACE_TString &path,
-                                          TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::path_to_container (ACE_TString &path, TAO_Repository_i *repo)
 {
-  CORBA::DefinitionKind def_kind =
-    TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
+  CORBA::DefinitionKind def_kind = TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
   TAO_Container_i *retval = repo->select_container (def_kind);
 
   if (retval != nullptr)
@@ -1222,23 +1075,17 @@ TAO_IFR_Service_Utils::path_to_container (ACE_TString &path,
 }
 
 CORBA::Object_ptr
-TAO_IFR_Service_Utils::path_to_ir_object (ACE_TString &path,
-                                          TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::path_to_ir_object (ACE_TString &path, TAO_Repository_i *repo)
 {
-  CORBA::DefinitionKind def_kind =
-    TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
+  CORBA::DefinitionKind def_kind = TAO_IFR_Service_Utils::path_to_def_kind (path, repo);
 
-  return TAO_IFR_Service_Utils::create_objref (def_kind,
-                                               path.c_str (),
-                                               repo);
+  return TAO_IFR_Service_Utils::create_objref (def_kind, ACE_TEXT_ALWAYS_CHAR (path.c_str ()), repo);
 }
 
 CORBA::Object_ptr
-TAO_IFR_Service_Utils::create_objref (CORBA::DefinitionKind def_kind,
-                                      char const *obj_id,
-                                      TAO_Repository_i *repo)
+TAO_IFR_Service_Utils::create_objref (CORBA::DefinitionKind def_kind, char const *obj_id, TAO_Repository_i *repo)
 {
-  ACE_TString repo_id ("IDL:omg.org/");
+  std::string repo_id ("IDL:omg.org/");
 
   switch (def_kind)
   {
@@ -1347,13 +1194,11 @@ TAO_IFR_Service_Utils::create_objref (CORBA::DefinitionKind def_kind,
 
   repo_id += "1.0";
 
-  PortableServer::ObjectId_var oid =
-    PortableServer::string_to_ObjectId (obj_id);
+  PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (obj_id);
 
   PortableServer::POA_ptr poa = repo->select_poa (def_kind);
 
-  return poa->create_reference_with_id (oid.in (),
-                                        repo_id.c_str ());
+  return poa->create_reference_with_id (oid.in (), repo_id.c_str ());
 }
 
 char *

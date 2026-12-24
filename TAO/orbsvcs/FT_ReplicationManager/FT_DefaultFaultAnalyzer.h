@@ -34,10 +34,7 @@ namespace TAO
     : public ::TAO::FT_FaultAnalyzer
   {
   public:
-    /**
-    * Default constructor.
-    */
-    FT_DefaultFaultAnalyzer ();
+    FT_DefaultFaultAnalyzer () = default;
     ~FT_DefaultFaultAnalyzer () override;
 
   public:

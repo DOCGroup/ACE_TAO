@@ -1,7 +1,7 @@
 #include "orbsvcs/Event/EC_Reactive_Timeout_Generator.h"
 #include "ace/Reactor.h"
-#include <memory>
 
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_Reactive_Timeout_Generator::
@@ -9,8 +9,6 @@ TAO_EC_Reactive_Timeout_Generator::
  : reactor_ (reactor)
 {
 }
-
-TAO_EC_Reactive_Timeout_Generator::~TAO_EC_Reactive_Timeout_Generator () = default;
 
 void
 TAO_EC_Reactive_Timeout_Generator::activate ()

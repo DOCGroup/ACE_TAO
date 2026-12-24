@@ -1,14 +1,13 @@
 #include "ServantLocator.h"
-#include <cstring>
 #include "test_i.h"
+
+#include <cstring>
 
 extern CORBA::Boolean receive_request_service_contexts_called;
 extern CORBA::Boolean ending_interception_point_called;
 
 ServantLocator::ServantLocator (CORBA::ORB_ptr orb)
-  : error_status_ (false),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    servant_ ()
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -21,7 +20,7 @@ ServantLocator::preinvoke (
 {
   if (std::strcmp (operation, "shutdown") != 0)
     {
-      if (receive_request_service_contexts_called == 0)
+      if (!receive_request_service_contexts_called)
         {
           error_status_ = true;
           ACE_ERROR ((LM_ERROR,
@@ -59,7 +58,7 @@ ServantLocator::postinvoke (
   if (std::strcmp (operation, "shutdown") != 0)
     {
       // Ending interception points should be called after postinvoke().
-      if (::ending_interception_point_called != 0)
+      if (::ending_interception_point_called)
         {
           error_status_ = true;
           ACE_ERROR ((LM_ERROR,

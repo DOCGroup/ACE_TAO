@@ -5,6 +5,7 @@
 #include "ace/SString.h"
 #include "ace/CORBA_macros.h"
 #include "tao/Environment.h"
+#include <atomic>
 
 class FooServantList;
 
@@ -31,16 +32,17 @@ class Foo_i : public virtual POA_Foo
     void done () override;
 
   private:
-    CORBA::Long value_;
+    std::atomic<CORBA::Long> value_ {};
 
-    unsigned count_op1_;
-    unsigned count_op2_;
-    unsigned count_op3_;
-    unsigned count_op4_;
-    unsigned count_op5_;
+    std::atomic<unsigned> count_op1_ {};
+    std::atomic<unsigned> count_op2_ {};
+    std::atomic<unsigned> count_op3_ {};
+    std::atomic<unsigned> count_op4_ {};
+    std::atomic<unsigned> count_op5_ {};
 
-    ACE_TString     servant_name_;
-    FooServantList* mgr_;
+    ACE_TString const servant_name_;
+    /// Non-owning back-pointer; FooServantList owns this servant and outlives it.
+    FooServantList *const mgr_;
 };
 
 #endif

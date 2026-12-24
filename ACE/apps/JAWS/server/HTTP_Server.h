@@ -46,6 +46,11 @@ using HTTP_Acceptor = HTTP_SOCK_Acceptor;
 class ACE_Svc_Export HTTP_Server : public ACE_Service_Object
 {
 public:
+  HTTP_Server () = default;
+  HTTP_Server (HTTP_Server const &) = delete;
+  HTTP_Server (HTTP_Server &&) = delete;
+  HTTP_Server &operator= (HTTP_Server const &) = delete;
+  HTTP_Server &operator= (HTTP_Server &&) = delete;
   /// Initialization
   int init (int argc, ACE_TCHAR *argv[]) override;
 
@@ -63,14 +68,13 @@ protected:
   virtual int synch_thread_pool (HTTP_Handler_Factory &factory);
 
 private:
-  // James, comment these data members.
   void parse_args (int argc, ACE_TCHAR **argv);
   int port_ {};
   int threads_ {};
   int strategy_ {};
   int backlog_ {};
   int throttle_ {};
-  bool caching_;
+  bool caching_ {true};
   ACE_Thread_Manager tm_;
   HTTP_Acceptor acceptor_;
 };

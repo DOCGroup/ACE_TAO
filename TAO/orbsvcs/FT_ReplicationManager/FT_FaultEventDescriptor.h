@@ -29,7 +29,7 @@ namespace TAO
     FT_FaultEventDescriptor ();
 
     /// Debugging support.
-    void dump ();
+    void dump () const;
 
     /////////////////
     /// Data members.

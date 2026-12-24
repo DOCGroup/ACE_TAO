@@ -39,6 +39,9 @@ public:
   explicit TAO_DynValue_i (CORBA::Boolean allow_truncation = true);
   ~TAO_DynValue_i () override = default;
 
+  /// These are not implemented!
+  /// Use copy() or assign() instead of these.
+
   /// Initialize using an Any.
   void init (CORBA::Any const& any);
 

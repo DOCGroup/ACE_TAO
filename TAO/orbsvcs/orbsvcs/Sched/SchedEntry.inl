@@ -74,9 +74,9 @@ Task_Entry::dfs_status (Task_Entry::DFS_Status ds)
 /// Sets a flag indicating whether the node is a thread delineator.
 
 ACE_INLINE void
-Task_Entry::is_thread_delineator (bool i)
+Task_Entry::is_thread_delineator (bool value)
 {
-  is_thread_delineator_ = i;
+  is_thread_delineator_ = value;
 }
 
 /// Gets the flag indicating whether the node is a thread delineator.
@@ -90,9 +90,9 @@ Task_Entry::is_thread_delineator () const
 /// Sets a flag indicating whether the node has unresolved remote dependencies.
 
 ACE_INLINE void
-Task_Entry::has_unresolved_remote_dependencies (bool i)
+Task_Entry::has_unresolved_remote_dependencies (bool value)
 {
-  has_unresolved_remote_dependencies_ = i;
+  has_unresolved_remote_dependencies_ = value;
 }
 
 /// Gets the flag indicating whether the node has unresolved remote dependencies.
@@ -106,9 +106,9 @@ Task_Entry::has_unresolved_remote_dependencies () const
 /// Sets a flag indicating whether the node has unresolved local dependencies.
 
 ACE_INLINE void
-Task_Entry::has_unresolved_local_dependencies (bool i)
+Task_Entry::has_unresolved_local_dependencies (bool value)
 {
-  has_unresolved_local_dependencies_ = i;
+  has_unresolved_local_dependencies_ = value;
 }
 
 /// Gets a flag indicating whether the node has unresolved local dependencies.
@@ -269,14 +269,7 @@ Dispatch_Entry::original_dispatch ()
   return original_dispatch_;
 }
 
-
-///////////////////////////////
-// Class Dispatch_Entry_Link //
-///////////////////////////////
-
-ACE_INLINE
-Dispatch_Entry_Link::~Dispatch_Entry_Link () = default;
-
+/// Compares dispatch entries.
 ACE_INLINE bool
 Dispatch_Entry_Link::operator < (Dispatch_Entry_Link const &d) const
 {
@@ -364,7 +357,7 @@ TimeLine_Entry::prev (TimeLine_Entry *t)
 ACE_INLINE bool
 TimeLine_Entry::operator < (TimeLine_Entry const &t) const
 {
-  return (start_ < t.start_) ? true : false;
+  return start_ < t.start_;
 }
 
 /// Constructs a link for a time line entry.

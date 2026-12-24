@@ -1,13 +1,12 @@
 #include "tao/Service_Context.h"
 #include "tao/CDR.h"
 
-#include <memory>
-#include <cstring>
 #if !defined (__ACE_INLINE__)
 # include "tao/Service_Context.inl"
 #endif /* ! __ACE_INLINE__ */
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -126,8 +125,8 @@ TAO_Service_Context::add_context_i (IOP::ServiceContext &context)
   this->service_context_[l].context_id = context.context_id;
   CORBA::ULong const max = context.context_data.maximum ();
   CORBA::ULong const len = context.context_data.length ();
-  CORBA::Octet* const buf = context.context_data.get_buffer (1);
-  this->service_context_[l].context_data.replace (max, len, buf, 1);
+  CORBA::Octet * const buf = context.context_data.get_buffer (true);
+  this->service_context_[l].context_data.replace (max, len, buf, true);
 }
 
 void

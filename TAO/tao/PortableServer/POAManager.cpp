@@ -207,8 +207,7 @@ TAO_POA_Manager::hold_requests_i (CORBA::Boolean wait_for_completion)
            iterator != this->poa_collection_.end ();
            ++iterator)
         {
-          TAO_Root_POA *poa = *iterator;
-          poa->wait_for_completions (wait_for_completion);
+          (*iterator)->wait_for_completions (wait_for_completion);
         }
     }
 
@@ -259,8 +258,7 @@ TAO_POA_Manager::discard_requests_i (CORBA::Boolean wait_for_completion)
            iterator != this->poa_collection_.end ();
            ++iterator)
         {
-          TAO_Root_POA *poa = *iterator;
-          poa->wait_for_completions (wait_for_completion);
+          (*iterator)->wait_for_completions (wait_for_completion);
         }
     }
 
@@ -281,12 +279,9 @@ TAO_POA_Manager::remove_poa (TAO_Root_POA *poa)
   // move back in.
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
-  if (result == 0)
+  if (result == 0 && this->poa_collection_.is_empty ())
     {
-      if (this->poa_collection_.is_empty ())
-        {
-          this->poa_manager_factory_.remove_poamanager (this);
-        }
+      this->poa_manager_factory_.remove_poamanager (this);
     }
 #endif
   return result;

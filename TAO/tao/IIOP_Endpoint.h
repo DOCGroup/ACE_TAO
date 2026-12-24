@@ -22,7 +22,7 @@
 #include "tao/Endpoint.h"
 
 #include "ace/INET_Addr.h"
-#include "ace/Vector_T.h"
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -131,8 +131,8 @@ public:
   /// the list of all local ip interfaces, for any directive where wild_remote
   /// matches the host from our endpoint.
   static void find_preferred_interfaces (ACE_CString const &host,
-                                         ACE_CString const& csvPreferred,
-                                         ACE_Vector<ACE_CString>& preferred);
+                                         ACE_CString const &csv_preferred,
+                                         std::vector<ACE_CString> &preferred);
 
 private:
   TAO_IIOP_Endpoint *next_filtered_i (TAO_IIOP_Endpoint *root,
@@ -149,9 +149,7 @@ private:
 
   /// Generate preferred interfaces from the options passed in by the
   /// user.
-  CORBA::ULong preferred_interfaces (char const *csvPreferred,
-                                     bool enforce,
-                                     TAO_IIOP_Profile &profile);
+  CORBA::ULong preferred_interfaces (char const *csv_preferred, bool enforce, TAO_IIOP_Profile &profile);
 
   /// Chain a new duplicate of ourself with the specified
   /// local preferred interface.
@@ -171,8 +169,8 @@ private:
   /// String representing the host name.
   CORBA::String_var host_ {};
 
-  /// TCP port number.
-  CORBA::UShort port_;
+  /// TCP port number (683 is the IANA-assigned default).
+  CORBA::UShort port_ {683};
 
 #if defined (ACE_HAS_IPV6)
   /// Does the host string represent an IPv6 decimal address.
@@ -180,7 +178,7 @@ private:
 #endif /* ACE_HAS_IPV6 */
 
   /// Is this endpoint created encodable as part of the IOR?
-  bool is_encodable_;
+  bool is_encodable_ {true};
 
   /// Flag to indicate if the address has been resolved and set.
   mutable bool object_addr_set_ {};

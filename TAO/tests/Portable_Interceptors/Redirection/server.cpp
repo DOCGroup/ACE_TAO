@@ -1,15 +1,17 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "test_i.h"
 #include "Server_ORBInitializer.h"
 #include "Server_Request_Interceptor.h"
 #include "tao/ORBInitializer_Registry.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
 #include "CrashPoint.h"
+#include <memory>
 
 struct Options
 {
-  ACE_TCHAR const *ior_file {};
+  ACE_TString ior_file { ACE_TEXT ("test.ior") };
+  short crash_point {};
   int number {};
 };
 
@@ -26,17 +28,14 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         options.ior_file = get_opts.opt_arg ();
         break;
       case 'c':
-        crash_point = ACE_OS::atoi (get_opts.opt_arg ());
+        options.crash_point = static_cast<short> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
       case 'n':
         options.number = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage:  %s "
-                           "-o <IOR> "
-                           "-c <CrashPoint> "
-                           "-n <server number>\n",
+                           ACE_TEXT ("Usage: %s -o <IOR> -c <CrashPoint> -n <server number>\n"),
                            argv[0]),
                           -1);
       }
@@ -47,7 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
+  Options options;
   try
     {
 #if TAO_HAS_INTERCEPTORS == 1
@@ -70,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to initialize the POA.\n"),
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
                             1);
         }
 
@@ -85,8 +84,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
+      crash_point = options.crash_point;
+
       test_i *test_impl {};
       ACE_NEW_RETURN (test_impl, test_i (options.number, orb.in ()), 1);
+      // The servant var assumes ownership of the ACE_NEW allocation.
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
       PortableServer::ObjectId_var id =
@@ -101,10 +103,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (test.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s> for writing " "IOR: %s", ior.in ()), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file <%s> for writing IOR: %C"),
+                               options.ior_file.c_str (),
+                               ior.in ()),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
@@ -117,7 +125,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
 
-      ACE_DEBUG ((LM_DEBUG, "Event loop finished.\n"));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Event loop finished.\n")));
     }
   catch (CORBA::Exception const &ex)
     {

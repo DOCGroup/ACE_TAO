@@ -11,7 +11,6 @@
 // It is also manifested by the result() call in the same way.
 
 #include "TestS.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/IOStream.h"
 #include "tao/PI/PI.h"
@@ -19,12 +18,12 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/LocalObject.h"
+
+#include <cstring>
 #include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
@@ -49,8 +48,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-CORBA::ORB_ptr orb;
-
 // The test case code for the server always sends back to the client:
 // b(out)= a(in) *2
 // c(inout)= c(inout) + 1
@@ -62,7 +59,10 @@ CORBA::ORB_ptr orb;
 class FooImpl : public POA_Test::Foo
 {
 public:
-  FooImpl() = default;
+  explicit FooImpl (CORBA::ORB_ptr orb)
+    : orb_ (orb)
+  {
+  }
   ~FooImpl () override = default;
   FooImpl (FooImpl const &) = delete;
   FooImpl (FooImpl &&) = delete;
@@ -92,7 +92,7 @@ public:
   char *TestString(char const * a, CORBA::String_out b, char *& c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestString\n"));
-    if (0 == a)
+    if (a == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -107,7 +107,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect input value of parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (0 == c)
+    if (c == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -166,7 +166,7 @@ public:
   Test::MyVarStruct *TestVarStruct(Test::MyVarStruct const & a, Test::MyVarStruct_out b, Test::MyVarStruct & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarStruct\n"));
-    if (0 == a.val.in())
+    if (a.val.in() == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -181,7 +181,7 @@ public:
       ACE_DEBUG( (LM_INFO, "* Incorrect input value of parameter a\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
     }
-    if (0 == c.val.in())
+    if (c.val.in() == nullptr)
     {
       ACE_DEBUG( (LM_INFO, "* Incorrect nullptr string given for parameter c\n"));
       throw CORBA::BAD_PARAM(0, CORBA::COMPLETED_NO);
@@ -476,14 +476,15 @@ public:
     return CORBA::Object::_duplicate (c);
   }
 
-  //-----------------------------------------------------------
-
-  void ShutdownServer(
- ) override
+  void ShutdownServer () override
   {
     ACE_DEBUG( (LM_INFO, ". in ShutdownServer\n") );
-    orb->shutdown(0);
+    this->orb_->shutdown (false);
   }
+
+private:
+  // The ORB outlives this servant and owns its lifetime.
+  CORBA::ORB_ptr const orb_;
 };
 
 // Here is our Regression test class that actually tests the problem with
@@ -492,9 +493,15 @@ public:
 class AnInterceptor : public PortableInterceptor::ServerRequestInterceptor
 {
 public:
+  AnInterceptor () = default;
+  AnInterceptor (AnInterceptor const &) = delete;
+  AnInterceptor (AnInterceptor &&) = delete;
+  AnInterceptor & operator= (AnInterceptor const &) = delete;
+  AnInterceptor & operator= (AnInterceptor &&) = delete;
+
   char *name () override
   {
-    return const_cast<char *>("");
+    return CORBA::string_dup ("");
   }
 
   void destroy () override
@@ -562,19 +569,22 @@ public:
     else if (arg >>= fU)
     {
       ACE_DEBUG( (LM_INFO, "MyNonVarUnion (") );
-      if (fU) switch (fU->_d())
-      {
-      case 1:
-        ACE_DEBUG( (LM_INFO, "Long %d", fU->valLong()) );
-        break;
+      if (fU)
+        {
+          switch (fU->_d())
+        {
+        case 1:
+          ACE_DEBUG( (LM_INFO, "Long %d", fU->valLong()) );
+          break;
 
         case 2:
           ACE_DEBUG( (LM_INFO, "Short %d", fU->valShort()) );
           break;
 
-      default:
-        ACE_DEBUG( (LM_INFO, "*Unknown*") );
-      }
+        default:
+          ACE_DEBUG( (LM_INFO, "*Unknown*") );
+        }
+        }
       else
       {
         ACE_DEBUG( (LM_INFO, "*Null*") );
@@ -583,19 +593,22 @@ public:
     else if (arg >>= vU)
     {
       ACE_DEBUG( (LM_INFO, "MyVarUnion (") );
-      if (vU) switch (vU->_d())
-      {
-      case 1:
-        ACE_DEBUG( (LM_INFO, "Long %d", vU->valLong()) );
-        break;
+      if (vU)
+        {
+          switch (vU->_d())
+        {
+        case 1:
+          ACE_DEBUG( (LM_INFO, "Long %d", vU->valLong()) );
+          break;
 
         case 2:
           ACE_DEBUG( (LM_INFO, "String %C", vU->valString()));
           break;
 
-      default:
-        ACE_DEBUG( (LM_INFO, "*Unknown*") );
-      }
+        default:
+          ACE_DEBUG( (LM_INFO, "*Unknown*") );
+        }
+        }
       else
       {
         ACE_DEBUG( (LM_INFO, "*Null*") );
@@ -644,7 +657,7 @@ public:
     else if (arg >>= arr)
     {
       ACE_DEBUG( (LM_INFO, "MyArray (") );
-      for (CORBA::ULong a_idx = 0; a_idx < 2; ++a_idx)
+      for (CORBA::ULong a_idx {}; a_idx < 2; ++a_idx)
         {
           CORBA::ULong const length = arr[a_idx].length ();
           ACE_DEBUG( (LM_INFO, "[%u].length () == %u  ", a_idx, length));
@@ -730,9 +743,8 @@ class Initialiser
   , public virtual CORBA::LocalObject
 {
 public:
-  Initialiser( AnInterceptor* interceptor )
+  explicit Initialiser (AnInterceptor * interceptor) : interceptor_ (interceptor)
   {
-    this->interceptor_= interceptor;
   }
   Initialiser (Initialiser const &) = delete;
   Initialiser (Initialiser &&) = delete;
@@ -749,24 +761,25 @@ public:
    }
 
 private:
-  AnInterceptor *interceptor_;
+  // Non-owning; the stack interceptor outlives the ORB initializer.
+  AnInterceptor *const interceptor_;
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
   try
   {
     ACE_DEBUG( (LM_INFO, "Server start\n") );
     AnInterceptor
       interceptor;
-    PortableInterceptor::ORBInitializer_ptr
-      initialiser_p;
+    PortableInterceptor::ORBInitializer_ptr initialiser_p {};
     ACE_NEW_RETURN( initialiser_p, Initialiser( &interceptor ), -1 );
     PortableInterceptor::ORBInitializer_var
       initialiser= initialiser_p;
     PortableInterceptor::register_orb_initializer( initialiser.in() );
 
-    orb= CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
     CORBA::Object_var
       Object = orb->resolve_initial_references( "RootPOA" );
     PortableServer::POA_var rootPOA=
@@ -774,22 +787,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POAManager_var
       rootPOAMgr = rootPOA->the_POAManager( );
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, ior_output_file) != 0)
     {
       return 1;
     }
 
-    FooImpl
-      phooey;
+    FooImpl phooey (orb.in ());
     PortableServer::ObjectId_var
       phooeyId= rootPOA->activate_object( std::addressof (phooey) );
     CORBA::Object_var
       phooeyObj= rootPOA->id_to_reference( phooeyId.in() );
     CORBA::String_var
       stringifiedObj= orb->object_to_string( phooeyObj.in() );
-    ofstream file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
-    file << stringifiedObj;
-    file.close();
+    {
+      ofstream file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
+      file << stringifiedObj;
+    }
 
     rootPOAMgr->activate( );
 

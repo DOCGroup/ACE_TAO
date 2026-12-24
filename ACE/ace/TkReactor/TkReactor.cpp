@@ -2,18 +2,14 @@
 
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Connector.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE (ACE_TkReactor)
 
 // Must be called with lock held
-ACE_TkReactor::ACE_TkReactor (size_t size,
-                              bool restart,
-                              ACE_Sig_Handler *h)
-  : ACE_Select_Reactor (size, restart, h),
-    ids_ (0),
-    timeout_ (0)
+ACE_TkReactor::ACE_TkReactor (size_t size, bool restart, ACE_Sig_Handler *h) : ACE_Select_Reactor (size, restart, h)
 {
   // When the ACE_Select_Reactor is constructed it creates the notify
   // pipe and registers it with the register_handler_i() method. The
@@ -28,19 +24,27 @@ ACE_TkReactor::ACE_TkReactor (size_t size,
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   this->notify_handler_->close ();
-  this->notify_handler_->open (this, 0);
+  this->notify_handler_->open (this, nullptr, false);
 #endif /* ACE_MT_SAFE */
 }
 
+ACE_TkReactorID::~ACE_TkReactorID () = default;
+
 ACE_TkReactor::~ACE_TkReactor ()
 {
-  // Delete the remaining items in the linked list.
-
-  while (this->ids_)
+  if (this->timeout_ != nullptr)
     {
-      ACE_TkReactorID *TkID = this->ids_->next_;
+      ::Tk_DeleteTimerHandler (this->timeout_);
+      this->timeout_ = nullptr;
+    }
+
+  // Delete the remaining items in the linked list.
+  while (this->ids_ != nullptr)
+    {
+      ::Tk_DeleteFileHandler (this->ids_->handle_);
+      ACE_TkReactorID *const next = this->ids_->next_;
       delete this->ids_;
-      this->ids_ = TkID;
+      this->ids_ = next;
     }
 }
 
@@ -53,26 +57,25 @@ ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 {
   ACE_TRACE ("ACE_TkReactor::wait_for_multiple_events");
   int nfound {};
+  int width {};
 
   do
     {
       max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
 
-      int width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
       handle_set.wr_mask_ = this->wait_set_.wr_mask_;
       handle_set.ex_mask_ = this->wait_set_.ex_mask_;
-      nfound = TkWaitForMultipleEvents (width,
-                                        handle_set,
-                                        max_wait_time);
+      width = handle_set.select_width ();
+      nfound = TkWaitForMultipleEvents (width, handle_set, max_wait_time);
     } while (nfound == -1 && this->handle_error () > 0);
 
   if (nfound > 0)
     {
 #if !defined (ACE_WIN32)
-      handle_set.rd_mask_.sync (this->wait_set_.select_width ());
-      handle_set.wr_mask_.sync (this->wait_set_.select_width ());
-      handle_set.ex_mask_.sync (this->wait_set_.select_width ());
+      handle_set.rd_mask_.sync (width);
+      handle_set.wr_mask_.sync (width);
+      handle_set.ex_mask_.sync (width);
 #endif /* ACE_WIN32 */
     }
   return nfound; // Timed out or input available
@@ -106,34 +109,48 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   ACE_TkReactor *const self = callback->reactor_;
   ACE_HANDLE const handle = callback->handle_;
 
+  ACE_Time_Value const zero (ACE_Time_Value::zero);
+
   ACE_Select_Reactor_Handle_Set wait_set;
 
   // Deal with one file event.
 
   // - read which kind of event
-  if (self->wait_set_.rd_mask_.is_set (handle))
-    wait_set.rd_mask_.set_bit (handle);
-  if (self->wait_set_.wr_mask_.is_set (handle))
-    wait_set.wr_mask_.set_bit (handle);
-  if (self->wait_set_.ex_mask_.is_set (handle))
-    wait_set.ex_mask_.set_bit (handle);
+  if (self->wait_set_.rd_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.rd_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.wr_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.wr_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.ex_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.ex_mask_.set_bit_checked (handle);
+    }
 
   int const result = ACE_OS::select (wait_set.select_width (),
                                      wait_set.rd_mask_,
                                      wait_set.wr_mask_,
-                                     wait_set.ex_mask_, &ACE_Time_Value::zero);
+                                     wait_set.ex_mask_, &zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
   // - Use only that one file event (removes events for other files).
   if (result > 0)
     {
-      if (wait_set.rd_mask_.is_set (handle))
-        dispatch_set.rd_mask_.set_bit (handle);
-      if (wait_set.wr_mask_.is_set (handle))
-        dispatch_set.wr_mask_.set_bit (handle);
-      if (wait_set.ex_mask_.is_set (handle))
-        dispatch_set.ex_mask_.set_bit (handle);
+      if (wait_set.rd_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.rd_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.wr_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.wr_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.ex_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.ex_mask_.set_bit_checked (handle);
+        }
 
       self->dispatch (1, dispatch_set);
     }
@@ -162,16 +179,12 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
   // Wait for something to happen.
   ::Tcl_DoOneEvent (0);
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
+  // Use the width of the snapshot passed to select().
+  width = wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
-  return ACE_OS::select (width,
-                         wait_set.rd_mask_,
-                         wait_set.wr_mask_,
-                         wait_set.ex_mask_,
-                         &ACE_Time_Value::zero);
+  return ACE_OS::select (width, wait_set.rd_mask_, wait_set.wr_mask_, wait_set.ex_mask_, &ACE_Time_Value::zero);
 }
 
 int
@@ -189,7 +202,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
 
   int condition {};
 
-#if !defined ACE_WIN32
+#if !defined (ACE_WIN32)
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
     {
       ACE_SET_BITS (condition, TK_READABLE);
@@ -237,64 +250,56 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
 
   if (condition != 0)
     {
-      ACE_TkReactorID *TkID = this->ids_;
+      ACE_TkReactorID *tk_id = this->ids_;
 
-      while(TkID)
+      while (tk_id != nullptr)
         {
-          if (TkID->handle_ == handle)
+          if (tk_id->handle_ == handle)
             {
-              ::Tk_DeleteFileHandler (TkID->handle_);
+              ::Tk_DeleteFileHandler (tk_id->handle_);
 
               ACE_TkReactor_Input_Callback *callback {};
-              ACE_NEW_RETURN (callback,
-                              ACE_TkReactor_Input_Callback,
-                              -1);
-              callback->reactor_ = this;
-              callback->handle_ = handle;
+              ACE_NEW_RETURN (callback, ACE_TkReactor_Input_Callback, -1);
+              tk_id->callback_.reset (callback);
+              tk_id->callback_->reactor_ = this;
+              tk_id->callback_->handle_ = handle;
               ::Tk_CreateFileHandler (static_cast<int> (handle),
                                       condition,
                                       InputCallbackProc,
-                                      (ClientData) callback);
+                                      tk_id->callback_.get ());
               return 0;
             }
-          else
-            TkID = TkID->next_;
+          tk_id = tk_id->next_;
         }
 
-      ACE_NEW_RETURN (TkID,
-                      ACE_TkReactorID,
-                      -1);
-      TkID->next_ = this->ids_;
-      TkID->handle_ = handle;
+      ACE_TkReactorID *new_tk_id {};
+      ACE_NEW_RETURN (new_tk_id, ACE_TkReactorID, -1);
+      std::unique_ptr<ACE_TkReactorID> tk_id_owner (new_tk_id);
+      tk_id_owner->next_ = this->ids_;
+      tk_id_owner->handle_ = handle;
       ACE_TkReactor_Input_Callback *callback {};
-      ACE_NEW_RETURN (callback,
-                      ACE_TkReactor_Input_Callback,
-                      -1);
-      callback->reactor_ = this;
-      callback->handle_ = handle;
+      ACE_NEW_RETURN (callback, ACE_TkReactor_Input_Callback, -1);
+      tk_id_owner->callback_.reset (callback);
+      tk_id_owner->callback_->reactor_ = this;
+      tk_id_owner->callback_->handle_ = handle;
 
       ::Tk_CreateFileHandler (static_cast<int> (handle),
                               condition,
                               InputCallbackProc,
-                              (ClientData) callback);
-      this->ids_ = TkID;
+                              tk_id_owner->callback_.get ());
+      this->ids_ = tk_id_owner.release ();
     }
   return 0;
 }
 
 int
-ACE_TkReactor::register_handler_i (ACE_Handle_Set const &handles,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+ACE_TkReactor::register_handler_i (ACE_Handle_Set const &handles, ACE_Event_Handler *handler, ACE_Reactor_Mask mask)
 {
-  return ACE_Select_Reactor::register_handler_i (handles,
-                                                 handler,
-                                                 mask);
+  return ACE_Select_Reactor::register_handler_i (handles, handler, mask);
 }
 
 int
-ACE_TkReactor::remove_handler_i (ACE_HANDLE handle,
-                                 ACE_Reactor_Mask mask)
+ACE_TkReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_TkReactor::remove_handler_i");
 
@@ -315,44 +320,39 @@ ACE_TkReactor::remove_TkFileHandler (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_TkReactor::remove_TkFileHandler");
 
-  ACE_TkReactorID *TkID = this->ids_;
+  ACE_TkReactorID *tk_id = this->ids_;
 
-  if (TkID)
+  if (tk_id != nullptr)
     {
-      if (TkID->handle_ == handle)
+      if (tk_id->handle_ == handle)
         {
-          ::Tk_DeleteFileHandler (TkID->handle_);
-          this->ids_ = TkID->next_;
-          delete TkID;
+          ::Tk_DeleteFileHandler (tk_id->handle_);
+          this->ids_ = tk_id->next_;
+          delete tk_id;
           return;
         }
 
-      ACE_TkReactorID *NextID = TkID->next_;
+      ACE_TkReactorID *next_id = tk_id->next_;
 
-      while (NextID)
+      while (next_id != nullptr)
         {
-          if (NextID->handle_ == handle)
+          if (next_id->handle_ == handle)
             {
-              ::Tk_DeleteFileHandler (NextID->handle_);
-              TkID->next_ = NextID->next_;
-              delete NextID;
+              ::Tk_DeleteFileHandler (next_id->handle_);
+              tk_id->next_ = next_id->next_;
+              delete next_id;
               return;
             }
-          else
-            {
-              TkID = NextID;
-              NextID = NextID->next_;
-            }
+          tk_id = next_id;
+          next_id = next_id->next_;
         }
     }
 }
 
 int
-ACE_TkReactor::remove_handler_i (ACE_Handle_Set const &handles,
-                                 ACE_Reactor_Mask mask)
+ACE_TkReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mask mask)
 {
-  return ACE_Select_Reactor::remove_handler_i (handles,
-                                               mask);
+  return ACE_Select_Reactor::remove_handler_i (handles, mask);
 }
 
 /// These functions ensure that there is a Tk timeout for the first
@@ -361,19 +361,18 @@ ACE_TkReactor::remove_handler_i (ACE_Handle_Set const &handles,
 void
 ACE_TkReactor::reset_timeout ()
 {
-  if (this->timeout_)
+  if (this->timeout_ != nullptr)
     {
       ::Tk_DeleteTimerHandler (this->timeout_);
     }
-  timeout_ = 0;
+  this->timeout_ = nullptr;
 
-  ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
+  ACE_Time_Value const *max_wait_time = this->timer_queue_->calculate_timeout (0);
 
-  if (max_wait_time)
-    timeout_ = ::Tk_CreateTimerHandler (max_wait_time->msec (),
-                                        TimerCallbackProc,
-                                        (ClientData) this);
+  if (max_wait_time != nullptr)
+    {
+      this->timeout_ = ::Tk_CreateTimerHandler (max_wait_time->msec (), TimerCallbackProc, this);
+    }
 }
 
 int
@@ -390,11 +389,8 @@ ACE_TkReactor::reset_timer_interval
     {
       return -1;
     }
-  else
-    {
-      this->reset_timeout ();
-      return result;
-    }
+  this->reset_timeout ();
+  return result;
 }
 
 long
@@ -411,16 +407,12 @@ ACE_TkReactor::schedule_timer (ACE_Event_Handler *event_handler,
     {
       return -1;
     }
-  else
-    {
-      this->reset_timeout ();
-      return result;
-    }
+  this->reset_timeout ();
+  return result;
 }
 
 int
-ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_TkReactor::cancel_timer");
 
@@ -429,31 +421,21 @@ ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
     {
       return -1;
     }
-  else
-    {
-      this->reset_timeout ();
-      return 0;
-    }
+  this->reset_timeout ();
+  return 0;
 }
 
 int
-ACE_TkReactor::cancel_timer (long timer_id,
-                             void const **arg,
-                             int dont_call_handle_close)
+ACE_TkReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_TkReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (timer_id,
-                                        arg,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (timer_id, arg, dont_call_handle_close) == -1)
     {
       return -1;
     }
-  else
-    {
-      this->reset_timeout ();
-      return 0;
-    }
+  this->reset_timeout ();
+  return 0;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

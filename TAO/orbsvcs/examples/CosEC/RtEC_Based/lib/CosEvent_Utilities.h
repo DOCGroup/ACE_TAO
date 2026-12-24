@@ -63,7 +63,6 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   void destroy () override;
 
  protected:
-  // = RtEC creation, activation and deactivation methods.
   /// Create a local rtec.
   virtual POA_RtecEventChannelAdmin::EventChannel_ptr create_rtec ();
 

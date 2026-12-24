@@ -13,10 +13,7 @@ namespace Test
     /* no-op */
   }
 
-  Server_ORBInitializer::~Server_ORBInitializer ()
-  {
-    /* no-op */
-  }
+  Server_ORBInitializer::~Server_ORBInitializer () = default;
 
   void
   Server_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo *)

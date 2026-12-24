@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/SString.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
@@ -7,6 +6,8 @@
 #include "orbsvcs/FtRtEvent/EventChannel/Request_Context_Repository.h"
 #include "../Utils/Safe_InputCDR.h"
 #include "../Utils/Log.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -33,15 +34,14 @@ CachedRequestTable::update (ACE_CString const &client_id,
   return -1;
 }
 
-
-CORBA::Any
-CachedRequestTable::get_result (ACE_CString const &client_id)
+void
+CachedRequestTable::get_result (ACE_CString const &client_id, CORBA::Any& result)
 {
   TableImpl::ENTRY *entry {};
-  if (table_.find(client_id, entry)) {
-    return entry->int_id_.result;
+  if (table_.find (client_id, entry) == 0)
+  {
+    result = entry->int_id_.result;
   }
-  return CORBA::Any();
 }
 
 void
@@ -87,15 +87,14 @@ retrieve_ft_request_context(
 
   CORBA::Boolean byte_order;
 
-  if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
   {
     throw CORBA::BAD_PARAM ();
   }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
-
-  if ((cdr >> ft_request_service_context) == 0)
+  if (!(cdr >> ft_request_service_context))
   {
     throw CORBA::BAD_PARAM ();
   }
@@ -122,7 +121,7 @@ get_transaction_depth_context(
 
   CORBA::Boolean byte_order;
 
-  if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
   {
     throw CORBA::BAD_PARAM ();
   }
@@ -130,7 +129,7 @@ get_transaction_depth_context(
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   FTRT::TransactionDepth result;
-  if ((cdr >> result) == 0)
+  if (!(cdr >> result))
   {
     throw CORBA::BAD_PARAM ();
   }
@@ -153,14 +152,14 @@ get_sequence_number_context(
 
   CORBA::Boolean byte_order;
 
-  if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
   {
     throw CORBA::BAD_PARAM ();
   }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
-  if ((cdr >> result) == 0)
+  if (!(cdr >> result))
   {
     throw CORBA::BAD_PARAM ();
   }
@@ -222,8 +221,7 @@ FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestIn
 
     CORBA::Any cached_result;
     if (!is_new_request)  {
-      cached_result =
-        request_table_.get_result(ft_request_service_context.client_id.in());
+      request_table_.get_result (ft_request_service_context.client_id.in (), cached_result);
     }
 
     Request_Context_Repository().set_cached_result(ri, cached_result);

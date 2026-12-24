@@ -1,6 +1,5 @@
 #include "Constants.h"
-#include <cstring>
-#include <memory>
+#include "Heartbeat_Payload.h"
 
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/Event/EC_Lifetime_Utils_T.h"
@@ -18,9 +17,14 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
 
+#include <array>
+#include <cstddef>
+#include <cstring>
+#include <memory>
+
 // Indicates whether this application is responsible for destroying
 // the Event Channel it's using upon exit.
-int destroy_ec_flag {};
+bool destroy_ec_flag {};
 
 /**
  * @class Heartbeat_Application
@@ -87,7 +91,7 @@ private:
   class Timeout_Handler : public ACE_Event_Handler
   {
   public:
-    Timeout_Handler (Heartbeat_Application *recv);
+    explicit Timeout_Handler (Heartbeat_Application *recv);
     Timeout_Handler (Timeout_Handler const &) = delete;
     Timeout_Handler (Timeout_Handler &&) = delete;
     Timeout_Handler &operator= (Timeout_Handler const &) = delete;
@@ -118,7 +122,7 @@ private:
   /// @}
 
   /// Flag indicating whether this object has been fully initialized.
-  int initialized_;
+  bool initialized_ {};
 
   /// Helper object for receiving timeouts from Reactor.
   Timeout_Handler timeout_handler_;
@@ -127,18 +131,18 @@ private:
   size_t n_timeouts_ {};
 
   /// Info we keep on each HEARTBEAT source.
-  typedef struct {
+  struct HEARTBEAT_SOURCE_ENTRY {
     pid_t pid {};
-    char hostname [MAXHOSTNAMELEN];
-    int total;
-  } HEARTBEAT_SOURCE_ENTRY;
+    std::array<char, MAXHOSTNAMELEN + 1> hostname {};
+    size_t total {};
+  };
 
   /// Stores info on all heartbeats we received so far.
   ACE_Array_Base<HEARTBEAT_SOURCE_ENTRY> heartbeats_;
 
   /// Our identity: pid followed by hostname.  We include this info into each
   /// heartbeat we send.
-  char hostname_and_pid_ [MAXHOSTNAMELEN+11];
+  std::array<char, MAXHOSTNAMELEN + 11> hostname_and_pid_ {};
 
   /// ORB and EC pointers - to allow cleanup down the road.
   CORBA::ORB_var orb_;
@@ -170,14 +174,7 @@ handle_timeout (ACE_Time_Value const &tv, void const *act)
 }
 
 Heartbeat_Application::Heartbeat_Application ()
-  : initialized_ (0)
-  , timeout_handler_ (this)
-  , n_timeouts_ (0)
-  , orb_ ()
-  , ec_ ()
-  , consumer_ ()
-  , supplier_proxy_disconnect_ ()
-  , consumer_proxy_disconnect_ ()
+  : timeout_handler_ (this)
 {
 }
 
@@ -219,11 +216,9 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
 
   // Get hostname & process id, i.e., identity of this application.
   pid_t const pid = ACE_OS::getpid ();
-  std::memcpy (this->hostname_and_pid_, &pid, sizeof (pid));
+  std::memcpy (this->hostname_and_pid_.data (), &pid, sizeof (pid));
 
-  if (gethostname (this->hostname_and_pid_ + sizeof (pid),
-                   MAXHOSTNAMELEN)
-      != 0)
+  if (gethostname (this->hostname_and_pid_.data () + sizeof (pid), MAXHOSTNAMELEN) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   "Heartbeat_Application::init - "
@@ -254,7 +249,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
       throw CORBA::INTERNAL ();
     }
 
-  this->initialized_ = 1;
+  this->initialized_ = true;
 }
 
 int
@@ -352,8 +347,9 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const &, void const *)
 {
   try
     {
-      if (this->n_timeouts_++ < HEARTBEATS_TO_SEND)
+      if (this->n_timeouts_ < HEARTBEATS_TO_SEND)
         {
+          ++this->n_timeouts_;
           RtecEventComm::EventSet events (1);
           events.length (1);
           // Events travelling through gateways must have a ttl count of at
@@ -366,8 +362,8 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const &, void const *)
           // the event.
           events[0].data.payload.replace (MAXHOSTNAMELEN + 11,
                                           MAXHOSTNAMELEN + 11,
-                                          reinterpret_cast<u_char *> (this->hostname_and_pid_),
-                                          0);
+                                          reinterpret_cast<u_char *> (this->hostname_and_pid_.data ()),
+                                          false);
 
           this->consumer_->push (events);
         }
@@ -392,9 +388,14 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
   for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       // Figure out heartbeat source.
-      const u_char * buffer = events[i].data.payload.get_buffer ();
-      pid_t pid = *((pid_t*) buffer);
-      char * host = (char*) buffer + sizeof (pid);
+      pid_t pid {};
+      char const *host {};
+      size_t host_length {};
+      if (!Heartbeat_Payload::decode (events[i].data.payload, pid, host, host_length))
+        {
+          ACE_ERROR ((LM_ERROR, "Heartbeat payload is invalid\n"));
+          continue;
+        }
 
       // Update heartbeat database.
       bool found {};
@@ -402,10 +403,10 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
       for (size_t j {}; j < size; ++j)
         {
           if (this->heartbeats_[j].pid == pid
-              && std::strcmp (this->heartbeats_[j].hostname, host)
+              && std::strcmp (this->heartbeats_[j].hostname.data (), host)
               == 0)
             {
-              this->heartbeats_[j].total++;
+              ++this->heartbeats_[j].total;
               found = true;
               break;
             }
@@ -424,7 +425,7 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
 
           this->heartbeats_[size].pid = pid;
           this->heartbeats_[size].total = 1;
-          std::memcpy (this->heartbeats_[size].hostname, host, ACE_OS::strlen (host) + 1);
+          std::memcpy (this->heartbeats_[size].hostname.data (), host, host_length + 1);
         }
     }
 }
@@ -461,7 +462,7 @@ Heartbeat_Application::shutdown ()
     return;
   }
 
-  this->initialized_ = 0;
+  this->initialized_ = false;
 
   // Deregister from Reactor.
   this->stop_timeouts ();
@@ -481,8 +482,8 @@ Heartbeat_Application::shutdown ()
 
   // Print out heartbeats report.
   pid_t const pid = ACE_OS::getpid ();
-  char hostname[MAXHOSTNAMELEN + 1];
-  if (gethostname (hostname, MAXHOSTNAMELEN) != 0)
+  std::array<char, MAXHOSTNAMELEN + 1> hostname {};
+  if (gethostname (hostname.data (), MAXHOSTNAMELEN) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   "Heartbeat_Application::shutdown - "
@@ -491,12 +492,12 @@ Heartbeat_Application::shutdown ()
     }
   ACE_DEBUG ((LM_DEBUG,
               "%d@%s Received following heartbeats:\n",
-              pid, hostname));
+              pid, hostname.data ()));
   for (size_t i {}; i < this->heartbeats_.size (); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Host %s, pid %d - total of %u\n",
-                  this->heartbeats_[i].hostname,
+                  "Host %s, pid %d - total of %B\n",
+                  this->heartbeats_[i].hostname.data (),
                   this->heartbeats_[i].pid,
                   this->heartbeats_[i].total));
     }
@@ -541,7 +542,7 @@ parse_args (int argc, ACE_TCHAR ** argv)
       switch (opt)
         {
         case 'd':
-          destroy_ec_flag = 1;
+          destroy_ec_flag = true;
           break;
 
         case '?':

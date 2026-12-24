@@ -7,7 +7,7 @@
 class ServerInitializer :
 public virtual PortableInterceptor::ORBInitializer
 {
- public:
+public:
   ServerInitializer () = default;
   ServerInitializer (ServerInitializer const &) = delete;
   ServerInitializer (ServerInitializer &&) = delete;
@@ -17,9 +17,6 @@ public virtual PortableInterceptor::ORBInitializer
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-
- private:
-  int interceptor_type_;
 };
 
 #endif

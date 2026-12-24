@@ -3,12 +3,12 @@
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "TestS.h"
-#include <memory>
 
 #include "tao/corba.h"
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
 #include "ace/Reactor.h"
+#include <memory>
 
 /**
  * @class Simple_C
@@ -19,19 +19,20 @@ class Simple_C
   : public virtual POA_Baz::AMH_C
 {
 public:
-  Simple_C (CORBA::ORB_ptr orb);
+  explicit Simple_C (CORBA::ORB_ptr orb);
   Simple_C (Simple_C const &) = delete;
   Simple_C &operator= (Simple_C const &) = delete;
   Simple_C (Simple_C &&) = delete;
   Simple_C &operator= (Simple_C &&) = delete;
 
+  // The AMH response handler pointers are borrowed from TAO for each upcall.
   void op1 (Foo::Bar::AMH_AResponseHandler_ptr _tao_rh) override;
   void op2 (Foo::Bar::AMH_AResponseHandler_ptr _tao_rh) override;
   void op3 (Foo::Bar::AMH_BResponseHandler_ptr _tao_rh) override;
   void op4 (Baz::AMH_CResponseHandler_ptr _tao_rh) override;
   void shutdown (Baz::AMH_CResponseHandler_ptr _tao_rh) override;
 protected:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 /*** Servant Definition ***/
@@ -136,8 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);

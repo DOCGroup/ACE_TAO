@@ -28,6 +28,10 @@ public:
   TAO_Notify_RT_Builder ();
   ~TAO_Notify_RT_Builder () override;
 
+  TAO_Notify_RT_Builder (TAO_Notify_RT_Builder const &) = delete;
+  TAO_Notify_RT_Builder (TAO_Notify_RT_Builder &&) = delete;
+  TAO_Notify_RT_Builder &operator= (TAO_Notify_RT_Builder const &) = delete;
+  TAO_Notify_RT_Builder &operator= (TAO_Notify_RT_Builder &&) = delete;
   /// Apply Thread Pools.
   void apply_thread_pool_concurrency (TAO_Notify_Object& object, NotifyExt::ThreadPoolParams const &tp_params) override;
 

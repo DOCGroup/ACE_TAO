@@ -1,5 +1,4 @@
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannelFactory.h"
-#include <cstring>
 #include "orbsvcs/Notify/MonitorControlExt/NotifyMonitoringExtC.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 #include "orbsvcs/Notify/MonitorControl/Dynamic_Statistic.h"
@@ -7,6 +6,9 @@
 #include "orbsvcs/Notify/Builder.h"
 
 #include "ace/Monitor_Point_Registry.h"
+
+#include <cstring>
+#include <string>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -237,9 +239,8 @@ TAO_MonitorEventChannelFactory::create_channel (
 
   // Construct the name using the new id
   ACE_CString sname (this->name_ + "/");
-  char name[64];
-  ACE_OS::sprintf(name, "%d", id);
-  sname += name;
+  std::string const id_name = std::to_string (id);
+  sname += id_name.c_str ();
 
   ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, nullptr);
 
@@ -407,8 +408,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
 TAO_MonitorEventChannelFactory::Unbinder::Unbinder (TAO_MonitorEventChannelFactory::Map& map, ACE_CString const &name)
   : map_ (map),
-     name_ (name),
-     released_ (false)
+     name_ (name)
 {
 }
 

@@ -24,8 +24,6 @@ namespace TAO
     {
     }
 
-    Current_Impl::~Current_Impl () = default;
-
     /// Obtains the current transport. Throws a NoContext exception
     /// if, there was no "current" transport selected on the current
     /// thread.
@@ -48,18 +46,17 @@ namespace TAO
     TAO::Transport::Stats const *
     Current_Impl::transport_stats () const
     {
-      static const TAO::Transport::Stats dummy;
-
       TAO_Transport const * const t = this->transport ();
 
-      return (t == nullptr || t->stats () == nullptr) ? std::addressof (dummy_transport_stats) : t->stats ();
+      TAO::Transport::Stats const * const stats = t == nullptr ? nullptr : t->stats ();
+      return stats == nullptr ? std::addressof (dummy_transport_stats) : stats;
     }
 
     CORBA::Long Current_Impl::id ()
     {
       TAO_Transport const * const t = this->transport ();
 
-      return (t == nullptr) ? 0 : static_cast<CORBA::Long> (t->id ());
+      return t == nullptr ? CORBA::Long {} : static_cast<CORBA::Long> (t->id ());
     }
 
     CounterT Current_Impl::bytes_sent ()

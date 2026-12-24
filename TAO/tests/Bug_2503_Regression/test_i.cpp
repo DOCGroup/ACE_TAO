@@ -2,8 +2,8 @@
 
 test_i::
 test_i (CORBA::ORB_ptr orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
- this->orb_ = CORBA::ORB::_duplicate (orb);
 }
 
 void test_i::
@@ -12,10 +12,10 @@ the_operation (CORBA::Long &x)
   x = 42;
 }
 
-char *
-test_i::
-create_and_activate_server () const
+CORBA::String_var
+test_i::create_and_activate_server () const
 {
+  // Servant_var owns the newly allocated servant reference.
   PortableServer::Servant_var<test_i> const impl (new test_i (this->orb_.in ()));
 
   CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
@@ -28,7 +28,7 @@ create_and_activate_server () const
 
   Test_var const ref = Test::_narrow (object.in ());
 
-  return this->orb_->object_to_string (ref.in ());
+  return CORBA::String_var (this->orb_->object_to_string (ref.in ()));
 }
 
 void

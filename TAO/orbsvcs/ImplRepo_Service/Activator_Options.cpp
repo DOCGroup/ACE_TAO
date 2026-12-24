@@ -9,6 +9,9 @@
 #include "orbsvcs/Log_Macros.h"
 
 #if defined (ACE_WIN32)
+#include "ImR_Registry_Options.h"
+
+static constexpr ACE_TCHAR max_env_vars_key[] = ACE_TEXT ("MaxEnvVars");
 static const HKEY SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
 // This string must agree with the one used in Activator_NT_Service.h
 static ACE_TCHAR const *SERVICE_REG_PATH =
@@ -16,20 +19,9 @@ static ACE_TCHAR const *SERVICE_REG_PATH =
 #endif /* ACE_WIN32 */
 
 Activator_Options::Activator_Options ()
-: debug_ (0)
-, service_ (false)
-, notify_imr_ (false)
-, induce_delay_ (0)
-, service_command_(SC_NONE)
-, env_buf_len_ (Activator_Options::ENVIRONMENT_BUFFER)
-, max_env_vars_ (Activator_Options::ENVIRONMENT_MAX_VARS)
-, detach_child_ (
-#if defined IMR_DETACH_CHILD_DEF
-                 true
-#else
-                 false
+#if defined (IMR_DETACH_CHILD_DEF)
+  : detach_child_ (true)
 #endif
-                 )
 {
 }
 
@@ -213,7 +205,8 @@ Activator_Options::init (int argc, ACE_TCHAR *argv[])
 
   for (int i {}; i < argc; ++i)
     {
-      this->cmdline_ += ACE_CString (ACE_TEXT_ALWAYS_CHAR(argv[i])) + ACE_CString (" ");
+      this->cmdline_ += ACE_TEXT_ALWAYS_CHAR (argv[i]);
+      this->cmdline_ += ' ';
     }
 
   return 0;
@@ -249,7 +242,7 @@ int
 Activator_Options::save_registry_options()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
   LONG err = ACE_TEXT_RegCreateKeyEx (SERVICE_REG_ROOT,
                              SERVICE_REG_PATH,
@@ -265,20 +258,18 @@ Activator_Options::save_registry_options()
     {
       return -1;
     }
-  err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT("ORBInitOptions"), 0, REG_SZ,
-    (LPBYTE) this->cmdline_.c_str (), (DWORD) this->cmdline_.length () + 1);
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("ORBInitOptions"),
+                                          ACE_TEXT_CHAR_TO_TCHAR (this->cmdline_.c_str ()));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
-  err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT("IORFile"), 0, REG_SZ,
-    (LPBYTE) this->ior_output_file_.c_str (), (DWORD) this->ior_output_file_.length () + 1);
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("IORFile"), this->ior_output_file_.c_str ());
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT("DebugLevel"), 0, REG_DWORD,
     (LPBYTE) &this->debug_ , sizeof (this->debug_));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
-  err = ACE_TEXT_RegSetValueEx( key, ACE_TEXT("Name"), 0, REG_SZ,
-    (LPBYTE) this->name_.c_str (), (DWORD) this->name_.length () + 1);
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("Name"), ACE_TEXT_CHAR_TO_TCHAR (this->name_.c_str ()));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   DWORD tmpint = this->notify_imr_;
@@ -292,8 +283,7 @@ Activator_Options::save_registry_options()
   ACE_ASSERT(err == ERROR_SUCCESS);
 
   tmpint = this->max_env_vars_;
-  err = ACE_TEXT_RegSetValueEx(key, ACE_TEXT("MaxEnvVars"), 0, REG_DWORD,
-    (LPBYTE) &tmpint , sizeof(tmpint));
+  err = ACE_TEXT_RegSetValueEx(key, max_env_vars_key, 0, REG_DWORD, (LPBYTE) &tmpint , sizeof(tmpint));
    ACE_ASSERT(err == ERROR_SUCCESS);
 
   err = ::RegCloseKey (key);
@@ -306,82 +296,64 @@ int
 Activator_Options::load_registry_options ()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
-  LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT,
-                             SERVICE_REG_PATH,
-                             0,
-                             KEY_READ,
-                             &key
-                             );
+  LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT, SERVICE_REG_PATH, 0, KEY_READ, &key );
   if (err != ERROR_SUCCESS)
     {
       // If there aren't any saved parameters, then that's ok.
       return 0;
     }
-  ACE_TCHAR tmpstr[4096];
-  DWORD sz = sizeof (tmpstr);
-  DWORD type = 0;
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("ORBInitOptions"), 0, &type,
-    (LPBYTE) tmpstr, &sz);
-  if (err == ERROR_SUCCESS)
+  std::vector<ACE_TCHAR> buffer;
+  if (ImR_Registry_Options::get_string (key, ACE_TEXT ("ORBInitOptions"), buffer))
     {
-      ACE_ASSERT (type == REG_SZ);
-      tmpstr[sz - 1] = '\0';
-      this->cmdline_ = ACE_TEXT_ALWAYS_CHAR(tmpstr);
+      this->cmdline_ = ACE_TEXT_ALWAYS_CHAR (buffer.data ());
     }
 
-  sz = sizeof(tmpstr);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("IORFile"), 0, &type,
-    (LPBYTE) tmpstr, &sz);
-  if (err == ERROR_SUCCESS)
+  if (ImR_Registry_Options::get_string (key, ACE_TEXT ("IORFile"), buffer))
     {
-      ACE_ASSERT (type == REG_SZ);
-      tmpstr[sz - 1] = '\0';
-      this->ior_output_file_ = tmpstr;
+      this->ior_output_file_ = buffer.data ();
     }
 
-  sz = sizeof(debug_);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("DebugLevel"), 0, &type,
-    (LPBYTE) &this->debug_ , &sz);
+  DWORD type {};
+  DWORD sz = sizeof (this->debug_);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("DebugLevel"), 0, &type, (LPBYTE) &this->debug_ , &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
     }
 
-  sz = sizeof(tmpstr);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("Name"), 0, &type,
-    (LPBYTE) tmpstr, &sz);
-  if (err == ERROR_SUCCESS)
+  if (ImR_Registry_Options::get_string (key, ACE_TEXT ("Name"), buffer))
     {
-      ACE_ASSERT (type == REG_SZ);
-      tmpstr[sz - 1] = '\0';
-      this->name_ = ACE_TEXT_ALWAYS_CHAR(tmpstr);
+      this->name_ = ACE_TEXT_ALWAYS_CHAR (buffer.data ());
     }
 
   DWORD tmpint {};
   sz = sizeof (tmpint);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("NotifyImR"), 0, &type,
-    reinterpret_cast<LPBYTE> (&tmpint), &sz);
-  if (err == ERROR_SUCCESS)
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("NotifyImR"), 0, &type, reinterpret_cast<LPBYTE> (&tmpint), &sz);
+  if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmpint))
     {
-      ACE_ASSERT (type == REG_DWORD);
+      this->notify_imr_ = tmpint != 0;
     }
-  this->notify_imr_ = tmpint != 0;
 
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("EnvBufLen"), 0, &type,
-    reinterpret_cast<LPBYTE> (&tmpint), &sz);
-  if (err == ERROR_SUCCESS) {
-    ACE_ASSERT(type == REG_DWORD);
-  }
-  this->env_buf_len_ = tmpint;
+  sz = sizeof (tmpint);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("EnvBufLen"), 0, &type, reinterpret_cast<LPBYTE> (&tmpint), &sz);
+  if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmpint))
+    {
+      this->env_buf_len_ = tmpint;
+    }
 
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("MaxEnvArgs"), 0, &type,
-    reinterpret_cast<LPBYTE> (&tmpint), &sz);
-  if (err == ERROR_SUCCESS) {
-    ACE_ASSERT(type == REG_DWORD);
-  }
-  this->max_env_vars_ = tmpint;
+  sz = sizeof (tmpint);
+  err = ACE_TEXT_RegQueryValueEx (key, max_env_vars_key, 0, &type, reinterpret_cast<LPBYTE> (&tmpint), &sz);
+  if (err == ERROR_FILE_NOT_FOUND)
+    {
+      sz = sizeof (tmpint);
+      err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("MaxEnvArgs"), 0, &type, reinterpret_cast<LPBYTE> (&tmpint), &sz);
+    }
+  if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmpint))
+    {
+      this->max_env_vars_ = tmpint;
+    }
 
   err = ::RegCloseKey (key);
   ACE_ASSERT(err == ERROR_SUCCESS);

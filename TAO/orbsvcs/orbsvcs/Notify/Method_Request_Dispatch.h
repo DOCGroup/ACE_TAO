@@ -105,7 +105,7 @@ public:
     TAO_Notify::Delivery_Request_Ptr const & request,
     TAO_Notify_ProxySupplier* proxy_supplier,
     bool filtering);
-  ~TAO_Notify_Method_Request_Dispatch_Queueable () override;
+  ~TAO_Notify_Method_Request_Dispatch_Queueable () override = default;
 
   /// Execute the Request
   int execute () override;
@@ -130,7 +130,7 @@ public:
     TAO_Notify_Method_Request_Event const & request,
     TAO_Notify_ProxySupplier* proxy_supplier,
     bool filtering);
-  ~TAO_Notify_Method_Request_Dispatch_No_Copy () override;
+  ~TAO_Notify_Method_Request_Dispatch_No_Copy () override = default;
 
   /// Execute the Request
   int execute () override;

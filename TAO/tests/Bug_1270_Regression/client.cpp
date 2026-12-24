@@ -16,7 +16,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options);
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -56,6 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       policies[0]->destroy ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;

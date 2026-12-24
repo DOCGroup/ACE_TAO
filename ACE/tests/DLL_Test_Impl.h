@@ -6,6 +6,7 @@
 #ifndef ACE_TESTS_DLL_TEST_IMPL_H
 #define ACE_TESTS_DLL_TEST_IMPL_H
 
+#include <new>
 #include "DLL_Test.h"
 #include "ace/OS_Memory.h"
 
@@ -44,7 +45,7 @@ public:
   void *operator new (size_t bytes);
 
   /// Overloaded new operator, nothrow_t variant.
-  void *operator new (size_t bytes, std::nothrow_t const &nt);
+  void *operator new (size_t bytes, std::nothrow_t const &nt) noexcept;
   void operator delete (void *p, std::nothrow_t const &) noexcept;
 
   void operator delete (void *ptr);

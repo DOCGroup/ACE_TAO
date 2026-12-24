@@ -10,6 +10,8 @@
 
 #include "tao/CSD_Framework/CSD_FW_Export.h"
 #include "tao/CSD_Framework/CSD_FrameworkC.h"
+#include <memory>
+#include <string>
 #include "ace/Service_Object.h"
 #include "ace/Service_Config.h"
 #include "ace/Synch.h"
@@ -41,32 +43,29 @@ public:
   int init (int argc, ACE_TCHAR ** argv) override;
 
   /// Factory method used to create a CSD_Strategy object.
-  CSD_Framework::Strategy_ptr find (ACE_CString const &poa_name);
+  CSD_Framework::Strategy_ptr find (std::string const &poa_name);
 
-  int add_strategy (ACE_CString const &poa_name,
-                    CSD_Framework::Strategy_ptr strategy);
+  int add_strategy (std::string const &poa_name, CSD_Framework::Strategy_ptr strategy);
 
 private:
-  struct Strategy_Node {
-    Strategy_Node(ACE_CString const &poa_name,
-                  CSD_Framework::Strategy_ptr strategy);
+  struct Strategy_Node
+  {
+    Strategy_Node (std::string const &poa_name, CSD_Framework::Strategy_ptr strategy);
     ~Strategy_Node ();
-    void add_node (Strategy_Node *);
-    Strategy_Node *find(ACE_CString const &name);
 
-  public:
     Strategy_Node (Strategy_Node const &) = delete;
     Strategy_Node &operator= (Strategy_Node const &) = delete;
     Strategy_Node (Strategy_Node &&) = delete;
     Strategy_Node &operator= (Strategy_Node &&) = delete;
 
-  public:
-    ACE_CString poa_name_;
+    std::string poa_name_;
     CSD_Framework::Strategy_var strategy_;
-    Strategy_Node *next_ {};
+    /// The node owns the remainder of the linked list.
+    std::unique_ptr<Strategy_Node> next_ {};
   };
 
-  Strategy_Node *strategy_list_head_ {};
+  /// The repository owns the linked list beginning at this node.
+  std::unique_ptr<Strategy_Node> strategy_list_head_ {};
 };
 
 ACE_STATIC_SVC_DECLARE_EXPORT (TAO_CSD_FW, TAO_CSD_Strategy_Repository)

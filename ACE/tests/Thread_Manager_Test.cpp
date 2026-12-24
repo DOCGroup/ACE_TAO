@@ -20,6 +20,26 @@
 #if defined (ACE_HAS_THREADS)
 #include "ace/Barrier.h"
 
+#if !defined (ACE_LACKS_PTHREAD_JOIN)
+static ACE_THR_FUNC_RETURN
+return_thread_error (void *)
+{
+  return ACE_THR_FUNC_RETURN_ERROR;
+}
+
+static void
+test_thread_error_status ()
+{
+  ACE_Thread_Manager manager;
+  ACE_thread_t thread_id {};
+  ACE_TEST_ASSERT (manager.spawn (return_thread_error, nullptr, THR_JOINABLE, &thread_id) != -1);
+  ACE_THR_FUNC_RETURN exit_status {ACE_THR_FUNC_RETURN_NULL};
+  ACE_TEST_ASSERT (manager.join (thread_id, &exit_status) == 0);
+  ACE_TEST_ASSERT (exit_status == ACE_THR_FUNC_RETURN_ERROR);
+  ACE_TEST_ASSERT (exit_status != ACE_THR_FUNC_RETURN_NULL);
+}
+#endif /* !ACE_LACKS_PTHREAD_JOIN */
+
 // Each thread keeps track of whether it has been signalled by using a
 // global array.  It must be dynamically allocated to allow sizing at
 // runtime, based on the number of threads.
@@ -38,8 +58,10 @@ been_signalled (const ACE_thread_t t_id,
   for (u_int i = 0; i < n_threads; ++i)
     {
       if (ACE_OS::thr_equal (signalled[i], t_id))
-        // Already signalled.
-        return 1;
+        {
+          // Already signalled.
+          return 1;
+        }
 
       if (update  &&
           unused_slot == n_threads  &&
@@ -51,8 +73,10 @@ been_signalled (const ACE_thread_t t_id,
     }
 
   if (update  &&  unused_slot < n_threads)
-    // Update the array using the first unused_slot.
-    signalled[unused_slot] = t_id;
+    {
+      // Update the array using the first unused_slot.
+      signalled[unused_slot] = t_id;
+    }
 
   return 0;
 }
@@ -166,8 +190,8 @@ int
 ThrMgr_Task::svc ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Task 0x%x, thread %t waiting to be cancelled\n"),
-              this));
+              ACE_TEXT ("Task %@, thread %t waiting to be cancelled\n"),
+              static_cast<void *> (this)));
   ACE_thread_t const me = ACE_Thread::self ();
   for (int i = 0; i < 30 && !this->thr_mgr ()->testcancel (me); ++i)
     {
@@ -177,14 +201,14 @@ ThrMgr_Task::svc ()
   if (this->thr_mgr ()->testcancel (me))
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Task 0x%x, thread %t cancelled; exiting\n"),
-                  this));
+                  ACE_TEXT ("Task %@, thread %t cancelled; exiting\n"),
+                  static_cast<void *> (this)));
     }
   else
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Task 0x%x, thread %t was not cancelled\n"),
-                  this));
+                  ACE_TEXT ("Task %@, thread %t was not cancelled\n"),
+                  static_cast<void *> (this)));
       ++ThrMgr_Task::errors;
     }
   return 0;
@@ -194,10 +218,11 @@ ThrMgr_Task::svc ()
 static int
 test_task_record_keeping (ACE_Thread_Manager *mgr)
 {
-  int status = 0;
+  int status {};
 
   ThrMgr_Task t1 (mgr), t2 (mgr);
-  int t1_grp (20), t2_grp (30);
+  int const t1_grp (20);
+  int const t2_grp (30);
 
   // Start two tasks, with multiple threads per task. Make sure that
   // task_all_list() works.
@@ -262,10 +287,13 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Thread_Manager_Test"));
-  int status = 0;
+  int status {};
 
 #if defined (ACE_HAS_THREADS)
   int n_iterations = DEFAULT_ITERATIONS;
+#if !defined (ACE_LACKS_PTHREAD_JOIN)
+  test_thread_error_status ();
+#endif /* !ACE_LACKS_PTHREAD_JOIN */
 
   u_int i;
 
@@ -310,11 +338,13 @@ run_main (int, ACE_TCHAR *[])
       if (i < n_threads - 1)
         {
           ACE_NEW_RETURN (thread_name[i], char[32], -1);
-          ACE_OS::snprintf (thread_name[i], 32, ACE_TEXT ("thread%u"), i);
+          ACE_OS::snprintf (thread_name[i], 32, ACE_TEXT ("thread%d"), i);
         }
       else
-        // Pass an ACE_thread_t pointer of 0 for the last thread name.
-        thread_name[n_threads - 1] = 0;
+        {
+          // Pass an ACE_thread_t pointer of 0 for the last thread name.
+          thread_name[n_threads - 1] = 0;
+        }
 
       stack_size[i] = 40000;
     }
@@ -432,8 +462,8 @@ run_main (int, ACE_TCHAR *[])
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                                 max_wait.msec ()));
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
+                      max_wait.msec ()));
         }
       else
         {

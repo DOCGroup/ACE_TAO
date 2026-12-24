@@ -4,12 +4,11 @@
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_stat.h"
+#include "ace/OS_NS_string.h"
 
 #include <mqx.h>
 #include <fio.h>
 #include <mfs.h>
-
-#include <string.h>
 
 #ifndef FOPEN_MAX
 #  error "FOPEN_MAX, the max number of open files, must be defined"
@@ -23,15 +22,11 @@
 MQX_Filesystem MQX_Filesystem::instance_;
 
 MQX_Filesystem::MQX_Filesystem ()
-  : current_fs_ (0)
-  , current_fs_name_len_ (0)
-  , max_fd_ (255)
+  : max_fd_ (255)
   , last_fd_ (-1)
 {
-  current_fs_name_[0] = '\0';
-
   // Initialize files_
-  for (unsigned i = 0; i < FOPEN_MAX; ++i)
+  for (unsigned i {}; i < FOPEN_MAX; ++i)
     {
       files_[i].fd = -1;
       files_[i].mqx_file = 0;
@@ -73,7 +68,7 @@ MQX_Filesystem::reset_state ()
   update_fs (_io_get_first_valid_fs ());
   if (current_fs_ != 0)
     {
-      chdir ("\\");
+      ACE_OS::chdir ("\\");
     }
   return current_fs_ == 0;
 }
@@ -93,7 +88,7 @@ MQX_Filesystem::update_fs (MQX_FILE_PTR fs)
     }
   else
     {
-      current_fs_name_len_ = strlen (current_fs_name_);
+      current_fs_name_len_ = ACE_OS::strlen (current_fs_name_);
     }
 
   if (invalid)
@@ -263,13 +258,13 @@ MQX_Filesystem::getcwd (char *buf, size_t size)
       errno = ACE_OS::mqx_error_to_errno (mqx_error);
       return nullptr;
     }
-  if ((current_fs_name_len_ + strlen (curdirtmp) + 1) > size)
+  if ((current_fs_name_len_ + ACE_OS::strlen (curdirtmp) + 1) > size)
     {
       errno = ERANGE;
       return nullptr;
     }
-  strcpy (buf, current_fs_name_);
-  strcat (buf, curdirtmp);
+  ACE_OS::strcpy (buf, current_fs_name_);
+  ACE_OS::strcat (buf, curdirtmp);
   return buf;
 }
 
@@ -434,10 +429,10 @@ MQX_Filesystem::rename (char const *oldpath, char const *newpath)
 
   MFS_RENAME_PARAM mfs_rename;
   char oldtmp[FS_FILENAME_SIZE];
-  strcpy (oldtmp, oldpath + old_fs_name_len);
+  ACE_OS::strcpy (oldtmp, oldpath + old_fs_name_len);
   mfs_rename.OLD_PATHNAME = oldtmp;
   char newtmp[FS_FILENAME_SIZE];
-  strcpy (newtmp, newpath + new_fs_name_len);
+  ACE_OS::strcpy (newtmp, newpath + new_fs_name_len);
   mfs_rename.NEW_PATHNAME = newtmp;
 
   int mqx_error = _io_ioctl (fs, IO_IOCTL_RENAME_FILE, (uint32_t*) &mfs_rename);
@@ -452,9 +447,12 @@ MQX_Filesystem::rename (char const *oldpath, char const *newpath)
 MQX_Filesystem::File *
 MQX_Filesystem::get_file (int fd)
 {
-  for (int i = 0; i < FOPEN_MAX; ++i)
+  for (int i {}; i < FOPEN_MAX; ++i)
     {
-      if (files_[i].fd == fd) return &files_[i];
+      if (files_[i].fd == fd)
+        {
+          return files_ + i;
+        }
     }
   errno = EBADF;
   return nullptr;
@@ -518,8 +516,8 @@ MQX_Filesystem::stat (char const * path, ACE_stat *statbuf)
   MFS_SEARCH_PARAM search;
   search.ATTRIBUTE = MFS_SEARCH_ANY;
   char tmppath[ACE_MQX_ABS_PATH_SIZE];
-  strcpy (&tmppath[0], path);
-  search.WILDCARD = &tmppath[fs_name_len];
+  ACE_OS::strcpy (tmppath, path);
+  search.WILDCARD = tmppath + fs_name_len;
   MFS_SEARCH_DATA search_results;
   search.SEARCH_DATA_PTR = &search_results;
   int mqx_error = _io_ioctl (fs, IO_IOCTL_FIND_FIRST_FILE, (uint32_t *) &search);
@@ -561,7 +559,7 @@ MQX_Filesystem::fstat (int fd, ACE_stat *statbuf)
       return 0;
     }
 
-  int attributes = 0;
+  int attributes {};
   int mqx_error = _io_ioctl (file->mqx_file, IO_IOCTL_GET_FILE_ATTR, (uint32_t *) &attributes);
   if (mqx_error != MQX_OK)
     {

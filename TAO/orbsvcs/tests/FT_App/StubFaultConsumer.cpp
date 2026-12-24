@@ -1,7 +1,7 @@
 #include "StubFaultConsumer.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "orbsvcs/PortableGroup/PG_Properties_Encoder.h"
+#include <cstring>
 
 StubFaultConsumer::StubFaultConsumer ()
   : quit_(0)
@@ -28,7 +28,7 @@ size_t StubFaultConsumer::notifications () const
 
 int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  int optionError = 0;
+  int optionError {};
 #ifndef NO_ARGS_FOR_NOW
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);
@@ -113,14 +113,14 @@ int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 
   if(! optionError)
   {
-    if (0 == this->replicaIorBuffer_)
+    if (this->replicaIorBuffer_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-r option is required.\n"
         ));
       optionError = -1;
     }
-    if (0 == this->iorDetectorFile_)
+    if (this->iorDetectorFile_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-d option is required.\n"
@@ -151,7 +151,7 @@ int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 int StubFaultConsumer::init (CORBA::ORB_ptr orb,
     ::FT::FaultNotifier_var & notifier)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
   this->notifier_ = notifier;
   this->identity_ = "StubFaultConsumer";

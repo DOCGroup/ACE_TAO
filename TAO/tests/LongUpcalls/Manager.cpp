@@ -2,7 +2,7 @@
 #include "ace/OS_NS_unistd.h"
 
 static void
-validate_connection (Test::Controller_ptr controller)
+validate_connection (Test::Controller_ptr const controller)
 {
   try
     {

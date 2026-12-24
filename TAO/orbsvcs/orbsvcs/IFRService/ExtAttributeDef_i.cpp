@@ -132,10 +132,8 @@ TAO_ExtAttributeDef_i::fill_description (CORBA::ExtAttributeDescription &desc)
   desc.id = this->id_i ();
 
   ACE_TString holder;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "container_id",
-                                            holder);
-  desc.defined_in = holder.fast_rep ();
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("container_id"), holder);
+  desc.defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 
   desc.id = this->id_i ();
 
@@ -157,8 +155,8 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
   ACE_Configuration_Section_Key excepts_key;
   int status =
     this->repo_->config ()->open_section (this->section_key_,
-                                          sub_section,
-                                          0,
+                                          ACE_TEXT_CHAR_TO_TCHAR (sub_section),
+                                          false,
                                           excepts_key);
 
   if (status != 0)
@@ -167,76 +165,53 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
       return;
     }
 
-  CORBA::ULong count = 0;
-  this->repo_->config ()->get_integer_value (excepts_key,
-                                             "count",
-                                             count);
+  CORBA::ULong count {};
+  this->repo_->config ()->get_integer_value (excepts_key, ACE_TEXT ("count"), count);
   exceptions.length (count);
   ACE_TString holder;
   ACE_Configuration_Section_Key except_key;
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
-      char * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
+      ACE_TCHAR * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->get_string_value (excepts_key,
                                                 stringified,
                                                 holder);
-      this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           holder,
-                                           except_key,
-                                           false);
-      this->repo_->config ()->get_string_value (except_key,
-                                                "name",
-                                                holder);
-      exceptions[i].name = holder.fast_rep ();
-      this->repo_->config ()->get_string_value (except_key,
-                                                "id",
-                                                holder);
-      exceptions[i].id = holder.fast_rep ();
+      this->repo_->config ()->expand_path (this->repo_->root_key (), holder, except_key, false);
+      this->repo_->config ()->get_string_value (except_key, ACE_TEXT ("name"), holder);
+      exceptions[i].name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
+      this->repo_->config ()->get_string_value (except_key, ACE_TEXT ("id"), holder);
+      exceptions[i].id = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 
       TAO_ExceptionDef_i impl (this->repo_);
       impl.section_key (except_key);
       exceptions[i].type = impl.type_i ();
 
-      this->repo_->config ()->get_string_value (except_key,
-                                                "container_id",
-                                                holder);
-      exceptions[i].defined_in = holder.fast_rep ();
-      this->repo_->config ()->get_string_value (except_key,
-                                                "version",
-                                                holder);
-      exceptions[i].version = holder.fast_rep ();
+      this->repo_->config ()->get_string_value (except_key, ACE_TEXT ("container_id"), holder);
+      exceptions[i].defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
+      this->repo_->config ()->get_string_value (except_key, ACE_TEXT ("version"), holder);
+      exceptions[i].version = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
     }
 }
 
 void
-TAO_ExtAttributeDef_i::exceptions (char const *sub_section,
-                                   CORBA::ExcDescriptionSeq const &exceptions)
+TAO_ExtAttributeDef_i::exceptions (char const *sub_section, CORBA::ExcDescriptionSeq const &exceptions)
 {
-  this->repo_->config ()->remove_section (this->section_key_,
-                                          sub_section,
-                                          0);
+  this->repo_->config ()->remove_section (this->section_key_, ACE_TEXT_CHAR_TO_TCHAR (sub_section), false);
   ACE_Configuration_Section_Key new_key;
-  this->repo_->config ()->open_section (this->section_key_,
-                                        sub_section,
-                                        1,
-                                        new_key);
+  this->repo_->config ()->open_section (this->section_key_, ACE_TEXT_CHAR_TO_TCHAR (sub_section), true, new_key);
   CORBA::ULong count = exceptions.length ();
-  this->repo_->config ()->set_integer_value (new_key,
-                                             "count",
-                                             count);
-  char *stringified {};
+  this->repo_->config ()->set_integer_value (new_key, ACE_TEXT ("count"), count);
+  ACE_TCHAR *stringified {};
   ACE_TString path;
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
       this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                                exceptions[i].id.in (),
+                                                ACE_TEXT_CHAR_TO_TCHAR (exceptions[i].id.in ()),
                                                 path);
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->set_string_value (new_key,
-                                                stringified,
-                                                path);
+      this->repo_->config ()->set_string_value (new_key, stringified, path);
     }
 }
 

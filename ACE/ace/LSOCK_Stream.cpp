@@ -22,7 +22,7 @@ ACE_LSOCK_Stream::get_local_addr (ACE_Addr &addr) const
 
   // Perform the downcast since <addr> had better be an
   // <ACE_UNIX_Addr>.
-  ACE_UNIX_Addr *rhs_unix_addr = dynamic_cast<ACE_UNIX_Addr *> (&addr);
+  ACE_UNIX_Addr * const rhs_unix_addr = dynamic_cast<ACE_UNIX_Addr *> (&addr);
   ACE_UNIX_Addr lhs_unix_addr;
 
   if (rhs_unix_addr == nullptr)
@@ -73,10 +73,10 @@ ACE_LSOCK_Stream::send_msg (const iovec iov[],
   msghdr send_msg;
 #if !defined (ACE_LACKS_SENDMSG) && defined (ACE_HAS_4_4BSD_SENDMSG_RECVMSG)
   char cmsgbuf[ACE_BSD_CONTROL_MSG_LEN];
-  cmsghdr *cmsgptr = (cmsghdr *) cmsgbuf;
+  cmsghdr * const cmsgptr = reinterpret_cast<cmsghdr *> (cmsgbuf);
 #endif /* ACE_HAS_4_4BSD_SENDMSG_RECVMSG */
 
-  send_msg.msg_iov = const_cast <iovec *> (iov);
+  send_msg.msg_iov = const_cast<iovec *> (iov);
   send_msg.msg_iovlen = n;
   send_msg.msg_name = nullptr;
   send_msg.msg_namelen = 0;
@@ -90,16 +90,15 @@ ACE_LSOCK_Stream::send_msg (const iovec iov[],
   cmsgptr->cmsg_len = sizeof cmsgbuf;
   send_msg.msg_control = cmsgbuf;
   send_msg.msg_controllen = sizeof cmsgbuf;
-  *(ACE_HANDLE *) CMSG_DATA (cmsgptr) = handle;
-  send_msg.msg_flags = 0 ;
+  *reinterpret_cast<ACE_HANDLE *> (CMSG_DATA (cmsgptr)) = handle;
+  send_msg.msg_flags = 0;
 # else
-  send_msg.msg_accrights    = (char *) &handle;
+  send_msg.msg_accrights = reinterpret_cast<char *> (&handle);
   send_msg.msg_accrightslen = sizeof handle;
 # endif /* ACE_HAS_4_4BSD_SENDMSG_RECVMSG */
 #endif /* ACE_LACKS_SENDMSG */
 
-  return ACE_OS::sendmsg (this->ACE_SOCK_Stream::get_handle (),
-                          &send_msg, 0);
+  return ACE_OS::sendmsg (this->ACE_SOCK_Stream::get_handle (), &send_msg, 0);
 }
 
 // Read a readv-style vector of buffers, along with an open I/O
@@ -114,10 +113,10 @@ ACE_LSOCK_Stream::recv_msg (iovec iov[],
   msghdr recv_msg;
 #if !defined (ACE_LACKS_SENDMSG) && defined (ACE_HAS_4_4BSD_SENDMSG_RECVMSG)
   char cmsgbuf[ACE_BSD_CONTROL_MSG_LEN];
-  cmsghdr *cmsgptr = (cmsghdr *) cmsgbuf;
+  cmsghdr * const cmsgptr = reinterpret_cast<cmsghdr *> (cmsgbuf);
 #endif /* ACE_HAS_4_4BSD_SENDMSG_RECVMSG */
 
-  recv_msg.msg_iov = (iovec *) iov;
+  recv_msg.msg_iov = iov;
   recv_msg.msg_iovlen = n;
   recv_msg.msg_name = nullptr;
   recv_msg.msg_namelen = 0;
@@ -128,16 +127,15 @@ ACE_LSOCK_Stream::recv_msg (iovec iov[],
   recv_msg.msg_control = cmsgbuf;
   recv_msg.msg_controllen = sizeof cmsgbuf;
   ssize_t const result = ACE_OS::recvmsg (this->ACE_SOCK_Stream::get_handle (), &recv_msg, 0);
-  handle = *(ACE_HANDLE*) CMSG_DATA (cmsgptr) ;
+  handle = *reinterpret_cast<ACE_HANDLE const *> (CMSG_DATA (cmsgptr));
   return result;
 #else
-  recv_msg.msg_accrights = (char *) &handle;
+  recv_msg.msg_accrights = reinterpret_cast<char *> (&handle);
   recv_msg.msg_accrightslen = sizeof handle;
 #endif /* ACE_HAS_4_4BSD_SENDMSG_RECVMSG */ /* ACE_LACKS_SENDMSG */
 
 #if defined ACE_LACKS_SENDMSG || !defined ACE_HAS_4_4BSD_SENDMSG_RECVMSG
-  return ACE_OS::recvmsg (this->ACE_SOCK_Stream::get_handle (),
-                          &recv_msg, 0);
+  return ACE_OS::recvmsg (this->ACE_SOCK_Stream::get_handle (), &recv_msg, 0);
 #endif
 }
 #endif /* ACE_HAS_MSG */

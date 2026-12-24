@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <memory>
 #include "Signal_Handler.h"
 #include "orbsvcs/LoadBalancing/LB_LoadManager.h"
 #include "tao/ORB_Core.h"
@@ -9,13 +8,27 @@
 
 #include "tao/IORTable/IORTable.h"
 
+#include <memory>
+#include <string>
+
 #if defined (ACE_LINUX) && defined (ACE_HAS_THREADS)
 # include "ace/Signal.h"
 #endif /* ACE_LINUX && ACE_HAS_THREADS */
 
-static ACE_TCHAR const *lm_ior_file = ACE_TEXT("lm.ior");
-static int ping_timeout_milliseconds = 2000;
-static int ping_interval_seconds {};
+enum class Default_Strategy
+{
+  round_robin,
+  random,
+  least_loaded
+};
+
+struct LoadManager_Options
+{
+  std::basic_string<ACE_TCHAR> ior_file {ACE_TEXT ("lm.ior")};
+  int ping_timeout_milliseconds {2000};
+  int ping_interval_seconds {};
+  Default_Strategy default_strategy {Default_Strategy::random};
+};
 
 void
 usage (ACE_TCHAR const * cmd)
@@ -35,7 +48,7 @@ usage (ACE_TCHAR const * cmd)
 }
 
 void
-parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
+parse_args (int argc, ACE_TCHAR * argv[], LoadManager_Options & options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:i:t:h"));
 
@@ -46,24 +59,24 @@ parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
       switch (c)
         {
         case 'o':
-          ::lm_ior_file = get_opts.opt_arg ();
+          options.ior_file = get_opts.opt_arg ();
           break;
 
         case 's':
           if (ACE_OS::strcasecmp (get_opts.opt_arg (),
                                   ACE_TEXT("RoundRobin")) == 0)
             {
-              default_strategy = 0;
+              options.default_strategy = Default_Strategy::round_robin;
             }
           else if (ACE_OS::strcasecmp (get_opts.opt_arg (),
                                        ACE_TEXT("Random")) == 0)
             {
-              default_strategy = 1;
+              options.default_strategy = Default_Strategy::random;
             }
           else if (ACE_OS::strcasecmp (get_opts.opt_arg (),
                                        ACE_TEXT("LeastLoaded")) == 0)
             {
-              default_strategy = 2;
+              options.default_strategy = Default_Strategy::least_loaded;
             }
           else
             {
@@ -72,10 +85,10 @@ parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
             }
           break;
         case 'i':
-          ::ping_interval_seconds = ACE_OS::atoi (get_opts.opt_arg ());
+          options.ping_interval_seconds = ACE_OS::atoi (get_opts.opt_arg ());
           break;
         case 't':
-          ::ping_timeout_milliseconds = ACE_OS::atoi (get_opts.opt_arg ());
+          options.ping_timeout_milliseconds = ACE_OS::atoi (get_opts.opt_arg ());
           break;
 
         case 'h':
@@ -123,6 +136,7 @@ TAO_LB_run_load_manager (void * orb_arg)
 int
 ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
+  LoadManager_Options options {};
   try
     {
       // The usual server side boilerplate code.
@@ -137,21 +151,15 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       poa_manager->activate ();
 
-      // "built-in" strategies are the following:
-      //   0 = RoundRobin
-      //   1 = Random
-      //   2 = LeastLoaded
-      int default_strategy = 1;
-
       // Check the non-ORB arguments.
       ::parse_args (argc,
                     argv,
-                    default_strategy);
+                    options);
 
       TAO_LB_LoadManager * lm {};
       ACE_NEW_THROW_EX (lm,
-        TAO_LB_LoadManager(::ping_timeout_milliseconds,
-                           ::ping_interval_seconds),
+        TAO_LB_LoadManager (options.ping_timeout_milliseconds,
+                            options.ping_interval_seconds),
                           CORBA::NO_MEMORY (
                           CORBA::SystemException::_tao_minor_code (
                             TAO::VMCID,
@@ -173,15 +181,15 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       CosLoadBalancing::StrategyInfo strategy_info;
 
-      switch (default_strategy)
+      switch (options.default_strategy)
         {
-        case 0:
+        case Default_Strategy::round_robin:
           strategy_info.name = CORBA::string_dup ("RoundRobin");
           break;
-        case 1:
+        case Default_Strategy::random:
           strategy_info.name = CORBA::string_dup ("Random");
           break;
-        case 2:
+        case Default_Strategy::least_loaded:
           strategy_info.name = CORBA::string_dup ("LeastLoaded");
           break;
         default:
@@ -209,13 +217,24 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       table->bind ("LoadManager", str.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-          ACE_OS::fopen (lm_ior_file, "w"), &ACE_OS::fclose);
-        if (!ior_file)
+        std::unique_ptr<FILE, int (*) (FILE *)> lm_ior (
+          ACE_OS::fopen (options.ior_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!lm_ior)
           {
-            ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), -1);
+            ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                   ACE_TEXT ("Unable to open IOR output file: %s\n"),
+                                   options.ior_file.c_str ()),
+                                  -1);
           }
-        ACE_OS::fprintf (ior_file.get (), "%s", str.in ());
+        int const write_result = ACE_OS::fprintf (lm_ior.get (), "%s", str.in ());
+        int const close_result = ACE_OS::fclose (lm_ior.release ());
+        if (write_result < 0 || close_result != 0)
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                   ACE_TEXT ("Unable to write IOR output file: %s\n"),
+                                   options.ior_file.c_str ()),
+                                  -1);
+          }
       }
 
 #if defined (ACE_LINUX) && defined (ACE_HAS_THREADS)

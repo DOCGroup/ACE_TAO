@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/LoadBalancing/LB_LoadMinimum.h"
 #include "ace/OS_NS_sys_time.h"
 #include "orbsvcs/LoadBalancing/LB_LoadMap.h"
@@ -11,7 +10,8 @@
 #include "tao/ORB_Constants.h"
 
 #include "ace/Null_Mutex.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
+#include <new>
 
 #if !defined (__ACE_INLINE__)
 #include "orbsvcs/LoadBalancing/LB_LoadMinimum.inl"
@@ -30,19 +30,24 @@ TAO_LB_LoadMinimum::TAO_LB_LoadMinimum (PortableServer::POA_ptr poa)
   // and lock are only needed if dampening is enabled, i.e. non-zero.
   if (!ACE::is_equal (this->dampening_, 0.0f))
     {
-      ACE_NEW (this->load_map_, TAO_LB_LoadMap (TAO_PG_MAX_LOCATIONS));
+      this->load_map_.reset (new (std::nothrow) TAO_LB_LoadMap (TAO_PG_MAX_LOCATIONS));
+      if (!this->load_map_)
+        {
+          errno = ENOMEM;
+          return;
+        }
 
-      ACE_NEW (this->lock_, TAO_SYNCH_MUTEX);
+      this->lock_.reset (new (std::nothrow) TAO_SYNCH_MUTEX);
+      if (!this->lock_)
+        {
+          this->load_map_.reset ();
+          errno = ENOMEM;
+          return;
+        }
     }
 
   // Initialize the random load balancing strategy.
   TAO_LB_Random::init ();
-}
-
-TAO_LB_LoadMinimum::~TAO_LB_LoadMinimum ()
-{
-  delete this->load_map_;
-  delete this->lock_;
 }
 
 char *
@@ -108,9 +113,9 @@ TAO_LB_LoadMinimum::push_loads (
           CosLoadBalancing::Load & previous_load = entry->int_id_;
 
           if (previous_load.id != new_load.id)
-            {
-              throw CORBA::BAD_PARAM ();  // Somebody switched
-            }
+          {
+            throw CORBA::BAD_PARAM ();  // Somebody switched
+          }
                                               // LoadIds on us!
 
           previous_load.value =
@@ -233,9 +238,9 @@ TAO_LB_LoadMinimum::analyze_loads (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
     if (CORBA::is_nil (load_manager))
-      {
-        throw CORBA::BAD_PARAM ();
-      }
+    {
+      throw CORBA::BAD_PARAM ();
+    }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);

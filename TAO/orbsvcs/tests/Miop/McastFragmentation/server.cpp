@@ -197,11 +197,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  if (Number_of_Problems.value ())
+  u_long const problem_count = Number_of_Problems.load ();
+  if (problem_count)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nServer finished with *Possibly* %u PROBLEMS.\n"),
-                  Number_of_Problems.value ()));
+                  ACE_TEXT ("\nServer finished with *Possibly* %Lu PROBLEMS.\n"),
+                  problem_count));
       return 1;
     }
 

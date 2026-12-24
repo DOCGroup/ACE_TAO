@@ -23,18 +23,17 @@ namespace TAO
     template <typename Impl>
     TAO::Transport::Current_ptr
     Current_ORBInitializer<Impl>::make_current_instance (TAO_ORB_Core *core, size_t tss_slot_id)
-      {
-        // Create the Current
-        Current_ptr tmp {};
-        ACE_NEW_THROW_EX (tmp,
-                          Impl (core, tss_slot_id),
-                          CORBA::NO_MEMORY
-                            (CORBA::SystemException::_tao_minor_code (TAO::VMCID,
-                                                                      ENOMEM),
-                             CORBA::COMPLETED_NO));
+    {
+      Current_ptr tmp {};
+      ACE_NEW_THROW_EX (tmp,
+                        Impl (core, tss_slot_id),
+                        CORBA::NO_MEMORY
+                          (CORBA::SystemException::_tao_minor_code (TAO::VMCID,
+                                                                    ENOMEM),
+                           CORBA::COMPLETED_NO));
 
-        return tmp;
-      }
+      return tmp;
+    }
   }
 }
 

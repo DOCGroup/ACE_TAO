@@ -3,6 +3,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/ARGV.h"
 #include "ace/OS_NS_strings.h"
+#include <memory>
 
 void replace (ACE_TCHAR **a, ACE_TCHAR **b)
 {
@@ -28,7 +29,7 @@ Server::Server (int, ACE_TCHAR *argv[])
 
     ACE_TCHAR **my_argv = args_1.argv ();
     int my_argc = args_1.argc ();
-    int count = 0;
+    int count {};
     for (count = my_argc-1; count > -1; --count) {
       if (ACE_OS::strcasecmp (ACE_TEXT("-ORBEndpoint"), my_argv[count]) == 0) {
         break;
@@ -80,7 +81,7 @@ Server::Server (int, ACE_TCHAR *argv[])
       PortableServer::POA::_narrow (obj.in ());
     PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
-    test_i_.reset (new Test_i (orb_.in()));
+    test_i_ = std::make_unique<Test_i> (orb_.in ());
     PortableServer::ObjectId_var oid =
       root_poa->activate_object (test_i_.get());
     obj = root_poa->id_to_reference (oid.in());
@@ -112,8 +113,8 @@ Server::Server (int, ACE_TCHAR *argv[])
 
     management_poa_manager->activate ();
   }
-  catch( CORBA::Exception& ex) {
-    ACE_ERROR ((LM_ERROR, "(%P|%t) Server> Caught CORBA::Exception %s"
+  catch (CORBA::Exception const &ex) {
+    ACE_ERROR ((LM_ERROR, "(%P|%t) Server> Caught CORBA::Exception %C"
                 , ex._info().c_str()));
     return;
   }
@@ -156,8 +157,8 @@ Server::run (bool management)
       orb_->run ();
     }
   }
-  catch( CORBA::Exception& ex) {
-    ACE_ERROR ((LM_ERROR, "(%P|%t) Server::run> Caught CORBA::Exception %s in worker ORB\n"
+  catch (CORBA::Exception const &ex) {
+    ACE_ERROR ((LM_ERROR, "(%P|%t) Server::run> Caught CORBA::Exception %C in worker ORB\n"
                 , ex._info().c_str()));
     status = false;
   }
@@ -167,8 +168,8 @@ Server::run (bool management)
       management_orb_->run();
     }
   }
-  catch( CORBA::Exception& ex) {
-    ACE_ERROR ((LM_ERROR, "(%P|%t) Server::run> Caught CORBA::Exception %s in management ORB\n"
+  catch (CORBA::Exception const &ex) {
+    ACE_ERROR ((LM_ERROR, "(%P|%t) Server::run> Caught CORBA::Exception %C in management ORB\n"
                 , ex._info().c_str()));
     status = false;
   }
@@ -189,7 +190,7 @@ Server::shutdown ()
     management_orb_->shutdown (true);
       ACE_OS::sleep (1); // Let management thread clear out
     }
-    test_i_.reset ((Test_i*)0);
+    test_i_.reset ();
 
     if (!CORBA::is_nil (orb_.in())) {
     orb_->destroy ();
@@ -200,8 +201,8 @@ Server::shutdown ()
     }
     management_orb_ = CORBA::ORB::_nil();
   }
-  catch( CORBA::Exception& ex) {
-    ACE_ERROR ((LM_ERROR, "(%P|%t) Server::run> Caught CORBA::Exception %s"
+  catch (CORBA::Exception const &ex) {
+    ACE_ERROR ((LM_ERROR, "(%P|%t) Server::run> Caught CORBA::Exception %C"
                 , ex._info().c_str()));
   }
 

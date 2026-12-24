@@ -1,4 +1,12 @@
 #include "ace/OS_NS_errno.h"
+#include <cstring>
+#if !defined (ACE_HAS_WINSOCK2) || (ACE_HAS_WINSOCK2 == 0)
+# if !defined (ACE_HAS_MSG) || defined (ACE_LACKS_SENDMSG)
+#  include <limits>
+#  include <memory>
+#  include <new>
+# endif
+#endif
 #include "ace/OS_NS_macros.h"
 #include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_stdio.h"
@@ -7,19 +15,14 @@
 #include "ace/Global_Macros.h"
 #include "ace/os_include/netinet/os_in.h"
 
-#if defined (ACE_GETNAME_RETURNS_RANDOM_SIN_ZERO) \
-         && (ACE_GETNAME_RETURNS_RANDOM_SIN_ZERO == 1)
-#include "ace/OS_NS_string.h"
-#endif
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_VOIDPTR_SOCKOPT)
-typedef void *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = void *;
 #elif defined (ACE_HAS_CHARPTR_SOCKOPT)
-typedef char *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = char *;
 #else
-typedef char const *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = char const *;
 #endif /* ACE_HAS_VOIDPTR_SOCKOPT */
 
 ACE_INLINE ACE_HANDLE
@@ -218,9 +221,8 @@ ACE_OS::getpeername (ACE_HANDLE handle, struct sockaddr *addr,
   // consistent value, e.g. zero.
   if (result != -1 && addr->sa_family == AF_INET)
     {
-      ACE_OS::memset (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero,
-                      0,
-                      sizeof (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero));
+      sockaddr_in * const inet_addr = reinterpret_cast<sockaddr_in *> (addr);
+      std::memset (inet_addr->sin_zero, 0, sizeof inet_addr->sin_zero);
     }
 
   return result;
@@ -264,9 +266,8 @@ ACE_OS::getsockname (ACE_HANDLE handle,
   // consistent value, e.g. zero.
   if (result != -1 && addr->sa_family == AF_INET)
     {
-      ACE_OS::memset (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero,
-                      0,
-                      sizeof (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero));
+      sockaddr_in * const inet_addr = reinterpret_cast<sockaddr_in *> (addr);
+      std::memset (inet_addr->sin_zero, 0, sizeof inet_addr->sin_zero);
     }
 
   return result;
@@ -436,20 +437,21 @@ ACE_OS::recvfrom (ACE_HANDLE handle,
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   DWORD bytes_recvd {};
-  DWORD the_flags = flags;
+  DWORD the_flags = static_cast<DWORD> (flags);
   int const result = ::WSARecvFrom (reinterpret_cast<SOCKET> (handle),
-                              reinterpret_cast<WSABUF *> (buffers),
-                              buffer_count,
-                              &bytes_recvd,
-                              &the_flags,
-                              addr,
-                              addrlen,
-                              overlapped,
-                              func);
-  if (result != 0) {
-    ACE_OS::set_errno_to_wsa_last_error ();
-  }
-  flags = the_flags;
+                                    reinterpret_cast<WSABUF *> (buffers),
+                                    static_cast<DWORD> (buffer_count),
+                                    &bytes_recvd,
+                                    &the_flags,
+                                    addr,
+                                    addrlen,
+                                    overlapped,
+                                    func);
+  if (result != 0)
+    {
+      ACE_OS::set_errno_to_wsa_last_error ();
+    }
+  flags = static_cast<int> (the_flags);
   number_of_bytes_recvd = static_cast<size_t> (bytes_recvd);
   return result;
 #else
@@ -472,7 +474,7 @@ ACE_OS::recvmsg (ACE_HANDLE handle, struct msghdr *msg, int flags)
   ACE_OS_TRACE ("ACE_OS::recvmsg");
 #if !defined (ACE_LACKS_RECVMSG)
 # if (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
-  DWORD bytes_received = 0;
+  DWORD bytes_received {};
   int const result = msg->msg_control
     ? recvmsg_win32_i (handle, msg, flags, bytes_received)
     : ::WSARecvFrom ((SOCKET) handle,
@@ -513,14 +515,14 @@ ACE_OS::recvv (ACE_HANDLE handle,
 {
 #if defined (ACE_HAS_WINSOCK2)
 
-  DWORD bytes_received = 0;
+  DWORD bytes_received {};
   int result = 1;
 
   // Winsock 2 has WSARecv and can do this directly, but Winsock 1 needs
   // to do the recvs piece-by-piece.
 
 # if (ACE_HAS_WINSOCK2 != 0)
-  DWORD flags = 0;
+  DWORD flags {};
   result = ::WSARecv ((SOCKET) handle,
                       (WSABUF *) buffers,
                       n,
@@ -531,7 +533,7 @@ ACE_OS::recvv (ACE_HANDLE handle,
 # else
   // Step through the buffers requested by caller; for each one, cycle
   // through reads until it's filled or an error occurs.
-  for (int i = 0; i < n && result > 0; ++i)
+  for (int i {}; i < n && result > 0; ++i)
     {
       char *chunkp = buffers[i].iov_base;     // Point to part of chunk being read
       int chunklen = buffers[i].iov_len;    // Track how much to read to chunk
@@ -595,7 +597,7 @@ ACE_OS::send (ACE_HANDLE handle, char const *buf, size_t len, int flags)
           return -1;
         }
 
-      ACE_SOCKCALL_RETURN(send_partial_i(handle, buf, len, flags), ssize_t, -1);
+      return send_partial_i (handle, buf, len, flags);
     }
   else
     {
@@ -637,7 +639,7 @@ ACE_OS::sendmsg (ACE_HANDLE handle,
   ACE_OS_TRACE ("ACE_OS::sendmsg");
 #if !defined (ACE_LACKS_SENDMSG)
 # if (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
-  DWORD bytes_sent = 0;
+  DWORD bytes_sent {};
   int const result = msg->msg_control
     ? sendmsg_win32_i (handle, msg, flags, bytes_sent)
     : ::WSASendTo ((SOCKET) handle,
@@ -701,13 +703,8 @@ ACE_OS::sendto (ACE_HANDLE handle,
                                  addrlen),
                        ssize_t, -1);
 #elif defined (ACE_WIN32)
-  ACE_SOCKCALL_RETURN (::sendto (reinterpret_cast<ACE_SOCKET> (handle),
-                                 buf,
-                                 static_cast<int> (len),
-                                 flags,
-                                 const_cast<struct sockaddr *> (addr),
-                                 addrlen),
-                       ssize_t, -1);
+  ACE_SOCKCALL_RETURN (::sendto (reinterpret_cast<ACE_SOCKET> (handle), buf, static_cast<int> (len),
+                                 flags, addr, addrlen), ssize_t, -1);
 #elif defined (ACE_MQX)
   ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
                                  (void*)buf,
@@ -717,13 +714,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
                                  addrlen),
                        ssize_t, -1);
 #else
-  ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
-                                 buf,
-                                 len,
-                                 flags,
-                                 const_cast<struct sockaddr *> (addr),
-                                 static_cast<socklen_t> (addrlen)),
-                       ssize_t, -1);
+  ACE_SOCKCALL_RETURN (::sendto (handle, buf, len, flags, addr, static_cast<socklen_t> (addrlen)), ssize_t, -1);
 #endif /* ACE_LACKS_SENDTO */
 }
 
@@ -740,7 +731,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
 {
   ACE_OS_TRACE ("ACE_OS::sendto");
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  DWORD bytes_sent = 0;
+  DWORD bytes_sent {};
   int result = ::WSASendTo ((SOCKET) handle,
                             (WSABUF*) buffers,
                             buffer_count,
@@ -761,23 +752,70 @@ ACE_OS::sendto (ACE_HANDLE handle,
 
   number_of_bytes_sent = 0;
 
-  ssize_t result = 0;
-
-  for (int i = 0; i < buffer_count; ++i)
+  if (buffer_count < 0 || (buffer_count > 0 && buffers == nullptr))
     {
-       result = ACE_OS::sendto (handle,
-                                reinterpret_cast<char *> (
-                                                 buffers[i].iov_base),
-                                buffers[i].iov_len,
-                                flags,
-                                addr,
-                                addrlen);
-       if (result == -1)
-         break;
-       number_of_bytes_sent += static_cast<size_t> (result);
+      errno = EINVAL;
+      return -1;
     }
 
-  return result;
+# if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_SENDMSG)
+  msghdr msg {};
+  msg.msg_name = reinterpret_cast<decltype (msg.msg_name)> (const_cast<sockaddr *> (addr));
+  msg.msg_namelen = addrlen;
+  msg.msg_iov = const_cast<iovec *> (buffers);
+  msg.msg_iovlen = buffer_count;
+  ssize_t const result = ACE_OS::sendmsg (handle, &msg, flags);
+# else
+  // A socket without sendmsg still needs one sendto for the whole datagram.
+  size_t length {};
+  for (int i {}; i < buffer_count; ++i)
+    {
+      size_t const part = buffers[i].iov_len;
+      if (part > static_cast<size_t> ((std::numeric_limits<ssize_t>::max) ()) - length)
+        {
+          errno = EMSGSIZE;
+          return -1;
+        }
+      if (part != 0 && buffers[i].iov_base == nullptr)
+        {
+          errno = EFAULT;
+          return -1;
+        }
+      length += part;
+    }
+  char const *data = "";
+  std::unique_ptr<char[]> joined;
+  if (buffer_count == 1 && length != 0)
+    {
+      data = static_cast<char const *> (buffers[0].iov_base);
+    }
+  else if (length != 0)
+    {
+      joined.reset (new (std::nothrow) char[length]);
+      if (!joined)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
+      char *next = joined.get ();
+      for (int i {}; i < buffer_count; ++i)
+        {
+          if (buffers[i].iov_len != 0)
+            {
+              std::memcpy (next, buffers[i].iov_base, buffers[i].iov_len);
+              next += buffers[i].iov_len;
+            }
+        }
+      data = joined.get ();
+    }
+  ssize_t const result = ACE_OS::sendto (handle, data, length, flags, addr, addrlen);
+# endif
+  if (result == -1)
+    {
+      return -1;
+    }
+  number_of_bytes_sent = static_cast<size_t> (result);
+  return 0;
 #endif /* defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) */
 }
 
@@ -787,8 +825,8 @@ ACE_OS::sendv (ACE_HANDLE handle,
                int n)
 {
 #if defined (ACE_HAS_WINSOCK2)
-  DWORD bytes_sent = 0;
-  ssize_t result = 0;
+  DWORD bytes_sent {};
+  ssize_t result {};
 
   // Winsock 2 has WSASend and can do this directly, but Winsock 1
   // needs to do the sends one-by-one.
@@ -808,16 +846,10 @@ ACE_OS::sendv (ACE_HANDLE handle,
         {
           return -1;
         }
-      result = sendv_partial_i(handle, buffers, n);
-      if (result == SOCKET_ERROR)
-        {
-          ACE_OS::set_errno_to_wsa_last_error ();
-          return -1;
-        }
-      bytes_sent = static_cast<DWORD>(result);
+      return sendv_partial_i (handle, buffers, n);
     }
 # else
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       result = ::send ((SOCKET) handle,
                        buffers[i].iov_base,
@@ -858,8 +890,8 @@ ACE_OS::sendv (ACE_HANDLE handle,
   return (ssize_t) bytes_sent;
 
 #elif defined (ACE_MQX)
-  ssize_t bytes_sent = 0;
-  for (int i = 0; i < n; ++i)
+  ssize_t bytes_sent {};
+  for (int i {}; i < n; ++i)
     {
       ssize_t result = ACE_OS::send (handle, buffers[i].iov_base,
                                      buffers[i].iov_len, 0);
@@ -900,9 +932,9 @@ ACE_OS::sendv (ACE_HANDLE handle,
   // Platform limits the maximum socket message size.  Pare down the
   // iovec, if necessary, to obey the limit.
   iovec local_iov[ACE_IOV_MAX];
-  long total = 0;
-  long new_total = 0;
-  for (int i = 0; i < n; ++i)
+  long total {};
+  long new_total {};
+  for (int i {}; i < n; ++i)
     {
       local_iov[i].iov_base = buffers[i].iov_base;
       local_iov[i].iov_len  = buffers[i].iov_len;
@@ -952,7 +984,9 @@ ACE_OS::setsockopt (ACE_HANDLE handle,
 #else
   if (result == -1)
 #endif /* WSAEOPNOTSUPP */
-    errno = ENOTSUP;
+    {
+      errno = ENOTSUP;
+    }
   return result;
 #endif
 }

@@ -5,6 +5,8 @@
 
 #include "ace/Synch_Traits.h"
 
+#include <memory>
+
 class DC_Singleton
 {
 public:
@@ -18,7 +20,7 @@ public:
 
 private:
   static ACE_SYNCH_MUTEX lock_;
-  static DC_Singleton *instance_;
+  static std::unique_ptr<DC_Singleton> instance_;
 };
 
 #endif /* __TEST_SINGLETON_H */

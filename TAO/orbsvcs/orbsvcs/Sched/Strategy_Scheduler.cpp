@@ -5,21 +5,11 @@
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Sched/Strategy_Scheduler.h"
+#include <algorithm>
+#include <new>
 #include "ace/Sched_Params.h"
 
-//////////////////////////////////////////////
-// Helper function type definition for sort //
-//////////////////////////////////////////////
-
-// This is awkward, but it makes MSVC++ happy.
-extern "C"
-{
-using COMP_FUNC = int (*) (void const*, void const*);
-}
-
-///////////////////////////////////////////////////
-// class ACE_Strategy_Scheduler member functions //
-///////////////////////////////////////////////////
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -28,8 +18,6 @@ ACE_Strategy_Scheduler::ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy
     strategy_ (strategy)
 {
 }
-
-ACE_Strategy_Scheduler::~ACE_Strategy_Scheduler () = default;
 
 /// Sets up the schedule in the order generated
 /// by the strategy's comparison operators.
@@ -56,8 +44,6 @@ ACE_Strategy_Scheduler::assign_priorities (
   // Start with happy status.
   ACE_DynScheduler::status_t status = SUCCEEDED;
 
-  RtecScheduler::Scheduling_Anomaly *anomaly = nullptr;
-
   // Start with the highest OS priority in the given range and work downward:
   // if we run out of values to assign, return an error.
   int current_OS_priority = maximum_priority_;
@@ -72,7 +58,9 @@ ACE_Strategy_Scheduler::assign_priorities (
 
   // Store the dispatch configuration for the highest priority level.
   Config_Info *config_ptr {};
+  std::unique_ptr<Config_Info> config_owner;
   ACE_NEW_RETURN (config_ptr, Config_Info, ST_VIRTUAL_MEMORY_EXHAUSTED);
+  config_owner.reset (config_ptr);
   config_ptr->preemption_priority = current_scheduler_priority;
   config_ptr->thread_priority = current_OS_priority;
   config_ptr->dispatching_type = strategy_.dispatch_type (*(dispatches[0]));
@@ -80,6 +68,8 @@ ACE_Strategy_Scheduler::assign_priorities (
   {
     return ST_VIRTUAL_MEMORY_EXHAUSTED;
   }
+  // The ACE set owns the pointer once insertion succeeds.
+  config_owner.release ();
 
   // Traverse ordered dispatch entry array, assigning priority
   // (array is sorted from highest to lowest priority).
@@ -114,16 +104,14 @@ ACE_Strategy_Scheduler::assign_priorities (
                    : status;
 
           // Log the anomaly.
-          anomaly =
-            create_anomaly (ST_INSUFFICIENT_THREAD_PRIORITY_LEVELS);
-          if (anomaly)
-            {
-              anomaly_set.insert (anomaly);
-            }
-          else
+          std::unique_ptr<RtecScheduler::Scheduling_Anomaly> anomaly_owner {
+            create_anomaly (ST_INSUFFICIENT_THREAD_PRIORITY_LEVELS)};
+          if (anomaly_owner == nullptr
+              || anomaly_set.insert (anomaly_owner.get ()) < 0)
             {
               return ST_VIRTUAL_MEMORY_EXHAUSTED;
             }
+          anomaly_owner.release ();
         }
         else
         {
@@ -136,6 +124,7 @@ ACE_Strategy_Scheduler::assign_priorities (
 
         // Store the dispatch configuration for the new priority level.
         ACE_NEW_RETURN(config_ptr, Config_Info, ST_VIRTUAL_MEMORY_EXHAUSTED);
+        config_owner.reset (config_ptr);
         config_ptr->preemption_priority = current_scheduler_priority;
         config_ptr->thread_priority = current_OS_priority;
         config_ptr->dispatching_type = strategy_.dispatch_type (*(dispatches[i]));
@@ -143,6 +132,8 @@ ACE_Strategy_Scheduler::assign_priorities (
         {
           return ST_VIRTUAL_MEMORY_EXHAUSTED;
         }
+        // The ACE set owns the pointer once insertion succeeds.
+        config_owner.release ();
 
                 break;
                 }
@@ -155,23 +146,21 @@ ACE_Strategy_Scheduler::assign_priorities (
         ORBSVCS_ERROR ((
           LM_ERROR,
           "Priority assignment failure: tasks"
-          " \"%s\" and \"%s\" are out of order.\n",
+          " \"%C\" and \"%C\" are out of order.\n",
           dispatches [i-1]->task_entry ().rt_info ()->entry_point.in (),
           dispatches [i]->task_entry ().rt_info ()->entry_point.in ()));
 
           status = ACE_DynScheduler::ST_INVALID_PRIORITY_ORDERING;
 
           // Log the anomaly.
-          anomaly =
-            create_anomaly (ST_INVALID_PRIORITY_ORDERING);
-          if (anomaly)
-            {
-              anomaly_set.insert (anomaly);
-            }
-          else
+          std::unique_ptr<RtecScheduler::Scheduling_Anomaly> anomaly_owner {
+            create_anomaly (ST_INVALID_PRIORITY_ORDERING)};
+          if (anomaly_owner == nullptr
+              || anomaly_set.insert (anomaly_owner.get ()) < 0)
             {
               return ST_VIRTUAL_MEMORY_EXHAUSTED;
             }
+          anomaly_owner.release ();
     }
 
     // Set OS priority of the current dispatch entry.
@@ -193,22 +182,21 @@ ACE_Strategy_Scheduler::assign_subpriorities (
   u_int count,
   ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set)
 {
-  ACE_DynScheduler::status_t status = ACE_DynScheduler::SUCCEEDED;
-  RtecScheduler::Scheduling_Anomaly *anomaly = nullptr;
+  ACE_DynScheduler::status_t status { ACE_DynScheduler::SUCCEEDED };
 
   // Start subpriority levels and element counts at 1, set level values in
   // the first entry, increment the static subpriority level.
   Sub_Priority dynamic_subpriority_level {};
   Sub_Priority static_subpriority_level {};
-  u_int dynamic_subpriority_elements = 1;
-  u_int static_subpriority_elements = 1;
+  u_int dynamic_subpriority_elements { 1 };
+  u_int static_subpriority_elements { 1 };
   dispatches [0]->dynamic_subpriority (dynamic_subpriority_level);
   dispatches [0]->static_subpriority (static_subpriority_level);
 
   // Advance the static subpriority level.
   ++static_subpriority_level;
 
-  u_int i,j;
+  u_int i {}, j {};
   // Traverse ordered dispatch entry array, assigning priority
   // (array is sorted from highest to lowest priority).
   for (i = 1; i < count; ++i)
@@ -294,23 +282,21 @@ ACE_Strategy_Scheduler::assign_subpriorities (
                 ORBSVCS_ERROR ((
                   LM_ERROR,
                   "Static subpriority assignment failure: tasks"
-                  " \"%s\" and \"%s\" are out of order.\n",
+                  " \"%C\" and \"%C\" are out of order.\n",
                   dispatches [i-1]->task_entry ().rt_info ()->entry_point.in (),
                   dispatches [i]->task_entry ().rt_info ()->entry_point.in ()));
 
                   status = ST_INVALID_PRIORITY_ORDERING;
 
                   // Log the anomaly.
-                  anomaly =
-                    create_anomaly (ST_INVALID_PRIORITY_ORDERING);
-                  if (anomaly)
-                    {
-                      anomaly_set.insert (anomaly);
-                    }
-                  else
+                  std::unique_ptr<RtecScheduler::Scheduling_Anomaly> anomaly_owner {
+                    create_anomaly (ST_INVALID_PRIORITY_ORDERING)};
+                  if (anomaly_owner == nullptr
+                      || anomaly_set.insert (anomaly_owner.get ()) < 0)
                     {
                       return ST_VIRTUAL_MEMORY_EXHAUSTED;
                     }
+                  anomaly_owner.release ();
             }
             break;
           }
@@ -320,23 +306,21 @@ ACE_Strategy_Scheduler::assign_subpriorities (
             ORBSVCS_ERROR ((
               LM_ERROR,
               "Dynamic subpriority assignment failure: tasks"
-              " \"%s\" and \"%s\" are out of order.\n",
+              " \"%C\" and \"%C\" are out of order.\n",
               dispatches [i-1]->task_entry ().rt_info ()->entry_point.in (),
               dispatches [i]->task_entry ().rt_info ()->entry_point.in ()));
 
               status = ACE_DynScheduler::ST_INVALID_PRIORITY_ORDERING;
 
               // Log the anomaly.
-              anomaly =
-                create_anomaly (ST_INVALID_PRIORITY_ORDERING);
-              if (anomaly)
-                {
-                  anomaly_set.insert (anomaly);
-                }
-              else
+              std::unique_ptr<RtecScheduler::Scheduling_Anomaly> anomaly_owner {
+                create_anomaly (ST_INVALID_PRIORITY_ORDERING)};
+              if (anomaly_owner == nullptr
+                  || anomaly_set.insert (anomaly_owner.get ()) < 0)
                 {
                   return ST_VIRTUAL_MEMORY_EXHAUSTED;
                 }
+              anomaly_owner.release ();
         }
 
         dispatches [i]->dynamic_subpriority (dynamic_subpriority_level);
@@ -349,23 +333,21 @@ ACE_Strategy_Scheduler::assign_subpriorities (
         ORBSVCS_ERROR ((
           LM_ERROR,
           "Priority assignment failure: tasks"
-          " \"%s\" and \"%s\" are out of order.\n",
+          " \"%C\" and \"%C\" are out of order.\n",
           dispatches [i-1]->task_entry ().rt_info ()->entry_point.in (),
           dispatches [i]->task_entry ().rt_info ()->entry_point.in ()));
 
         status = ACE_DynScheduler::ST_INVALID_PRIORITY_ORDERING;
 
         // Log the anomaly.
-        anomaly =
-          create_anomaly (ST_INVALID_PRIORITY_ORDERING);
-        if (anomaly)
-          {
-            anomaly_set.insert (anomaly);
-          }
-        else
+        std::unique_ptr<RtecScheduler::Scheduling_Anomaly> anomaly_owner {
+          create_anomaly (ST_INVALID_PRIORITY_ORDERING)};
+        if (anomaly_owner == nullptr
+            || anomaly_set.insert (anomaly_owner.get ()) < 0)
           {
             return ST_VIRTUAL_MEMORY_EXHAUSTED;
           }
+        anomaly_owner.release ();
     }
   }
 
@@ -413,13 +395,12 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
   Time last_stop = dispatch_entry.arrival ();
 
   TimeLine_Entry *last_entry {};
-  TimeLine_Entry *current_entry = nullptr;
   ACE_Ordered_MultiSet_Iterator <TimeLine_Entry_Link> iter (*timeline_);
   for (iter.first (); (remaining_time > 0U) && (iter.done () == 0);
        iter.advance ())
   {
     TimeLine_Entry_Link *link;
-    if ((iter.next (link) == 0) || (! link))
+    if (iter.next (link) == 0 || link == nullptr)
     {
       return ST_BAD_INTERNAL_POINTER;
     }
@@ -458,7 +439,7 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
       while (iter.done () == 0)
       {
         // Point to the current link.
-        if ((iter.next (link) == 0) || (! link))
+        if (iter.next (link) == 0 || link == nullptr)
         {
           return ST_BAD_INTERNAL_POINTER;
         }
@@ -499,8 +480,9 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
     // If there's room, schedule a new timeline entry for the dispatch.
     if (link->entry ().start() > last_stop)
     {
+      TimeLine_Entry *current_entry_raw {};
       ACE_NEW_RETURN (
-        current_entry,
+        current_entry_raw,
         TimeLine_Entry (
           dispatch_entry,
           last_stop,
@@ -510,15 +492,20 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
           dispatch_entry.deadline (),
           (TimeLine_Entry *) 0, last_entry),
         ST_VIRTUAL_MEMORY_EXHAUSTED);
+      std::unique_ptr<TimeLine_Entry> current_entry (current_entry_raw);
+
+      if (timeline_->insert (TimeLine_Entry_Link (*current_entry)) != 0)
+      {
+        return ST_VIRTUAL_MEMORY_EXHAUSTED;
+      }
 
       // Patch up the pointers within the list of entries for this dispatch.
-      if (last_entry)
+      if (last_entry != nullptr)
       {
-        last_entry->next (current_entry);
+        last_entry->next (current_entry.get ());
       }
-      last_entry = current_entry;
-
-      timeline_->insert(TimeLine_Entry_Link(*current_entry));
+      // The scheduler timeline now owns this entry until reset or rescheduling.
+      last_entry = current_entry.release ();
 
       // Update the remaining time and last stop values.
       remaining_time -= ((remaining_time < (link->entry ().start() - last_stop))
@@ -536,8 +523,9 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
   // reached the end of the list, insert what's left.
   if (remaining_time > 0U)
   {
+    TimeLine_Entry *current_entry_raw {};
     ACE_NEW_RETURN (
-      current_entry,
+      current_entry_raw,
       TimeLine_Entry (
         dispatch_entry,
         last_stop,
@@ -546,14 +534,20 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
         dispatch_entry.deadline (),
         0, last_entry),
       ST_VIRTUAL_MEMORY_EXHAUSTED);
+    std::unique_ptr<TimeLine_Entry> current_entry (current_entry_raw);
 
-    // Patch up the pointers within the list of entries for this dispatch.
-    if (last_entry)
+    if (timeline_->insert (TimeLine_Entry_Link (*current_entry)) != 0)
     {
-      last_entry->next (current_entry);
+      return ST_VIRTUAL_MEMORY_EXHAUSTED;
     }
 
-    timeline_->insert(TimeLine_Entry_Link(*current_entry));
+    // Patch up the pointers within the list of entries for this dispatch.
+    if (last_entry != nullptr)
+    {
+      last_entry->next (current_entry.get ());
+    }
+    // The scheduler timeline now owns this entry until reset or rescheduling.
+    current_entry.release ();
   }
 
   return status;
@@ -580,8 +574,6 @@ ACE_Scheduler_Strategy::ACE_Scheduler_Strategy (
   : minimum_critical_priority_ (minimum_critical_priority)
 {
 }
-
-ACE_Scheduler_Strategy::~ACE_Scheduler_Strategy () = default;
 
 /// Compares two dispatch entries using the specific priority, dynamic
 /// subpriority, and static subpriority method definitions provided by
@@ -661,23 +653,14 @@ ACE_Scheduler_Strategy::minimum_critical_priority ()
   return 0;
 }
 
+ACE_MUF_Scheduler_Strategy *ACE_MUF_Scheduler_Strategy::instance_ {};
 
-/////////////////////////////////////////////////////////////////////////
-// class ACE_MUF_Scheduler_Strategy static data member initializations //
-/////////////////////////////////////////////////////////////////////////
-
-ACE_MUF_Scheduler_Strategy *ACE_MUF_Scheduler_Strategy::instance_ = nullptr;
-
-///////////////////////////////////////////////////////
-// class ACE_MUF_Scheduler_Strategy member functions //
-///////////////////////////////////////////////////////
-
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_MUF_Scheduler_Strategy *
 ACE_MUF_Scheduler_Strategy::instance ()
 {
-  if (nullptr == ACE_MUF_Scheduler_Strategy::instance_)
+  if (ACE_MUF_Scheduler_Strategy::instance_ == nullptr)
   {
     ACE_NEW_RETURN (ACE_MUF_Scheduler_Strategy::instance_,
                     ACE_MUF_Scheduler_Strategy, nullptr);
@@ -716,10 +699,10 @@ ACE_MUF_Scheduler_Strategy::priority_comp (Dispatch_Entry const &first_entry,
 void
 ACE_MUF_Scheduler_Strategy::sort (Dispatch_Entry **dispatch_entries, u_int size)
 {
-  ACE_OS::qsort ((void *) dispatch_entries,
-                 size,
-                 sizeof (Dispatch_Entry *),
-                 (COMP_FUNC) ACE_MUF_Scheduler_Strategy::sort_function);
+  std::sort (dispatch_entries, dispatch_entries + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+             {
+               return this->sort_comp (*first, *second) < 0;
+             });
 }
 
 ACE_MUF_Scheduler_Strategy::ACE_MUF_Scheduler_Strategy (
@@ -727,8 +710,6 @@ ACE_MUF_Scheduler_Strategy::ACE_MUF_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (minimum_critical_priority)
 {
 }
-
-ACE_MUF_Scheduler_Strategy::~ACE_MUF_Scheduler_Strategy () = default;
 
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time: if the operation has non-negative laxity, then the
@@ -779,19 +760,7 @@ ACE_MUF_Scheduler_Strategy::dynamic_subpriority_comp
   }
 }
 
-
-// = Comparison function to pass to qsort.
-
-int
-ACE_MUF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
-{
-  return ACE_MUF_Scheduler_Strategy::instance ()->
-           sort_comp (** static_cast<Dispatch_Entry **> (arg1),
-                      ** static_cast<Dispatch_Entry **> (arg2));
-}
-
-
-// = Returns the minimum critical priority number.
+/// Returns the minimum critical priority number.
 
 ACE_DynScheduler::Preemption_Priority
 ACE_MUF_Scheduler_Strategy::minimum_critical_priority ()
@@ -807,24 +776,14 @@ ACE_MUF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
   return RtecScheduler::LAXITY_DISPATCHING;
 }
 
+ACE_RMS_Scheduler_Strategy *ACE_RMS_Scheduler_Strategy::instance_ {};
 
-
-/////////////////////////////////////////////////////////////////////////
-// class ACE_RMS_Scheduler_Strategy static data member initializations //
-/////////////////////////////////////////////////////////////////////////
-
-ACE_RMS_Scheduler_Strategy *ACE_RMS_Scheduler_Strategy::instance_ = nullptr;
-
-///////////////////////////////////////////////////////
-// class ACE_RMS_Scheduler_Strategy member functions //
-///////////////////////////////////////////////////////
-
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_RMS_Scheduler_Strategy *
 ACE_RMS_Scheduler_Strategy::instance ()
 {
-  if (nullptr == ACE_RMS_Scheduler_Strategy::instance_)
+  if (ACE_RMS_Scheduler_Strategy::instance_ == nullptr)
   {
     ACE_NEW_RETURN (ACE_RMS_Scheduler_Strategy::instance_,
                     ACE_RMS_Scheduler_Strategy, nullptr);
@@ -864,10 +823,10 @@ void
 ACE_RMS_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  ACE_OS::qsort ((void *) dispatch_entries_,
-                 size,
-                 sizeof (Dispatch_Entry *),
-                 (COMP_FUNC) ACE_RMS_Scheduler_Strategy::sort_function);
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+             {
+               return this->sort_comp (*first, *second) < 0;
+             });
 }
 
 ACE_RMS_Scheduler_Strategy::ACE_RMS_Scheduler_Strategy (
@@ -875,8 +834,6 @@ ACE_RMS_Scheduler_Strategy::ACE_RMS_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (minimum_critical_priority)
 {
 }
-
-ACE_RMS_Scheduler_Strategy::~ACE_RMS_Scheduler_Strategy () = default;
 
 /// All entries have the same dynamic subpriority value.
 
@@ -899,19 +856,7 @@ ACE_RMS_Scheduler_Strategy::dynamic_subpriority_comp
   return 0;
 }
 
-
-// Comparison function to pass to qsort.
-
-int
-ACE_RMS_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
-{
-  return ACE_RMS_Scheduler_Strategy::instance ()->
-           sort_comp (** static_cast<Dispatch_Entry **> (arg1),
-                      ** static_cast<Dispatch_Entry **> (arg2));
-}
-
-
-// = Returns minimum critical priority number.
+/// Returns minimum critical priority number.
 
 ACE_DynScheduler::Preemption_Priority
 ACE_RMS_Scheduler_Strategy::minimum_critical_priority ()
@@ -927,26 +872,16 @@ ACE_RMS_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
   return RtecScheduler::STATIC_DISPATCHING;
 }
 
+ACE_MLF_Scheduler_Strategy *ACE_MLF_Scheduler_Strategy::instance_ {};
 
-/////////////////////////////////////////////////////////////////////////
-// class ACE_MLF_Scheduler_Strategy static data member initializations //
-/////////////////////////////////////////////////////////////////////////
-
-ACE_MLF_Scheduler_Strategy *ACE_MLF_Scheduler_Strategy::instance_ = nullptr;
-
-///////////////////////////////////////////////////////
-// class ACE_MLF_Scheduler_Strategy member functions //
-///////////////////////////////////////////////////////
-
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_MLF_Scheduler_Strategy *
 ACE_MLF_Scheduler_Strategy::instance ()
 {
-  if (nullptr == ACE_MLF_Scheduler_Strategy::instance_)
+  if (ACE_MLF_Scheduler_Strategy::instance_ == nullptr)
   {
-    ACE_NEW_RETURN (ACE_MLF_Scheduler_Strategy::instance_,
-                    ACE_MLF_Scheduler_Strategy, nullptr);
+    ACE_NEW_RETURN (ACE_MLF_Scheduler_Strategy::instance_, ACE_MLF_Scheduler_Strategy, nullptr);
   }
 
   return ACE_MLF_Scheduler_Strategy::instance_;
@@ -968,10 +903,10 @@ void
 ACE_MLF_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  ACE_OS::qsort ((void *) dispatch_entries_,
-                 size,
-                 sizeof (Dispatch_Entry *),
-                 (COMP_FUNC) ACE_MLF_Scheduler_Strategy::sort_function);
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+             {
+               return this->sort_comp (*first, *second) < 0;
+             });
 }
 
 ACE_MLF_Scheduler_Strategy::ACE_MLF_Scheduler_Strategy (
@@ -979,8 +914,6 @@ ACE_MLF_Scheduler_Strategy::ACE_MLF_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (0)
 {
 }
-
-ACE_MLF_Scheduler_Strategy::~ACE_MLF_Scheduler_Strategy () = default;
 
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time relative to its arrival.
@@ -1028,19 +961,7 @@ ACE_MLF_Scheduler_Strategy::dynamic_subpriority_comp
   }
 }
 
-
-// = Comparison function to pass to qsort.
-
-int
-ACE_MLF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
-{
-  return ACE_MLF_Scheduler_Strategy::instance ()->
-           sort_comp (** static_cast<Dispatch_Entry **> (arg1),
-                      ** static_cast<Dispatch_Entry **> (arg2));
-}
-
-
-// = Provides the dispatching queue type for the given dispatch entry.
+/// Provides the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
 ACE_MLF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
@@ -1048,26 +969,16 @@ ACE_MLF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
   return RtecScheduler::LAXITY_DISPATCHING;
 }
 
+ACE_EDF_Scheduler_Strategy *ACE_EDF_Scheduler_Strategy::instance_ {};
 
-/////////////////////////////////////////////////////////////////////////
-// class ACE_EDF_Scheduler_Strategy static data member initializations //
-/////////////////////////////////////////////////////////////////////////
-
-ACE_EDF_Scheduler_Strategy *ACE_EDF_Scheduler_Strategy::instance_ = nullptr;
-
-///////////////////////////////////////////////////////
-// class ACE_EDF_Scheduler_Strategy member functions //
-///////////////////////////////////////////////////////
-
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_EDF_Scheduler_Strategy *
 ACE_EDF_Scheduler_Strategy::instance ()
 {
-  if (nullptr == ACE_EDF_Scheduler_Strategy::instance_)
+  if (ACE_EDF_Scheduler_Strategy::instance_ == nullptr)
   {
-    ACE_NEW_RETURN (ACE_EDF_Scheduler_Strategy::instance_,
-                    ACE_EDF_Scheduler_Strategy, nullptr);
+    ACE_NEW_RETURN (ACE_EDF_Scheduler_Strategy::instance_, ACE_EDF_Scheduler_Strategy, nullptr);
   }
 
   return ACE_EDF_Scheduler_Strategy::instance_;
@@ -1089,10 +1000,10 @@ void
 ACE_EDF_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  ACE_OS::qsort ((void *) dispatch_entries_,
-                 size,
-                 sizeof (Dispatch_Entry *),
-                 (COMP_FUNC) ACE_EDF_Scheduler_Strategy::sort_function);
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+             {
+               return this->sort_comp (*first, *second) < 0;
+             });
 }
 
 ACE_EDF_Scheduler_Strategy::ACE_EDF_Scheduler_Strategy (
@@ -1100,8 +1011,6 @@ ACE_EDF_Scheduler_Strategy::ACE_EDF_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (0)
 {
 }
-
-ACE_EDF_Scheduler_Strategy::~ACE_EDF_Scheduler_Strategy () = default;
 
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time relative to its arrival.
@@ -1143,18 +1052,7 @@ ACE_EDF_Scheduler_Strategy::dynamic_subpriority_comp
   }
 }
 
-
-// = Comparison function to pass to qsort.
-
-int
-ACE_EDF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
-{
-  return ACE_EDF_Scheduler_Strategy::instance ()->
-           sort_comp (** static_cast<Dispatch_Entry **> (arg1),
-                      ** static_cast<Dispatch_Entry **> (arg2));
-}
-
-// = Provides the dispatching queue type for the given dispatch entry.
+/// Provides the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
 ACE_EDF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
@@ -1162,25 +1060,15 @@ ACE_EDF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
   return RtecScheduler::DEADLINE_DISPATCHING;
 }
 
-
-//////////////////////////////////////////////
-// class ACE_Criticality_Scheduler_Strategy //
-//   static data member initializations     //
-//////////////////////////////////////////////
-
 ACE_Criticality_Scheduler_Strategy *
-ACE_Criticality_Scheduler_Strategy::instance_ = nullptr;
-
-///////////////////////////////////////////////////////////////
-// class ACE_Criticality_Scheduler_Strategy member functions //
-///////////////////////////////////////////////////////////////
+ACE_Criticality_Scheduler_Strategy::instance_ {};
 
 /// Returns an instance of the strategy.
 
 ACE_Criticality_Scheduler_Strategy *
 ACE_Criticality_Scheduler_Strategy::instance ()
 {
-  if (nullptr == ACE_Criticality_Scheduler_Strategy::instance_)
+  if (ACE_Criticality_Scheduler_Strategy::instance_ == nullptr)
   {
     ACE_NEW_RETURN (ACE_Criticality_Scheduler_Strategy::instance_,
                     ACE_Criticality_Scheduler_Strategy, nullptr);
@@ -1221,10 +1109,10 @@ void
 ACE_Criticality_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  ACE_OS::qsort ((void *) dispatch_entries_,
-                 size,
-                 sizeof (Dispatch_Entry *),
-                 (COMP_FUNC) ACE_Criticality_Scheduler_Strategy::sort_function);
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+             {
+               return this->sort_comp (*first, *second) < 0;
+             });
 }
 
 ACE_Criticality_Scheduler_Strategy::ACE_Criticality_Scheduler_Strategy (
@@ -1232,8 +1120,6 @@ ACE_Criticality_Scheduler_Strategy::ACE_Criticality_Scheduler_Strategy (
   :ACE_Scheduler_Strategy (minimum_critical_priority)
 {
 }
-
-ACE_Criticality_Scheduler_Strategy::~ACE_Criticality_Scheduler_Strategy () = default;
 
 /// All entries have the same dynamic subpriority value.
 
@@ -1256,19 +1142,7 @@ ACE_Criticality_Scheduler_Strategy::dynamic_subpriority_comp
   return 0;
 }
 
-
-// = Comparison function to pass to qsort.
-
-int
-ACE_Criticality_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
-{
-  return ACE_Criticality_Scheduler_Strategy::instance ()->
-           sort_comp (** static_cast<Dispatch_Entry **> (arg1),
-                      ** static_cast<Dispatch_Entry **> (arg2));
-}
-
-
-// = Returns minimum critical priority number.
+/// Returns minimum critical priority number.
 
 ACE_DynScheduler::Preemption_Priority
 ACE_Criticality_Scheduler_Strategy::minimum_critical_priority ()

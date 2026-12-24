@@ -10,12 +10,6 @@
 #include "tao/ORB_Core.h"
 #include "ace/Reactor.h"
 
-Object_A_i::Object_A_i ()
-  : finish_two_way_call_ (false)
-{
-}
-
-
 void
 Object_A_i::foo (Initiator_ptr theInitiator_ptr)
 {

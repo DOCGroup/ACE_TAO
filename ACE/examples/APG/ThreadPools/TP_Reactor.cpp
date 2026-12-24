@@ -15,6 +15,9 @@
 #include "ace/Thread_Manager.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Truncate.h"
+#include <array>
+#include <chrono>
+#include <thread>
 #include <memory>
 
 #include "Request_Handler.h"
@@ -22,29 +25,27 @@
 // Accepting end point.  This is actually "localhost:10010", but some
 // platform couldn't resolve the name so we use the IP address
 // directly here.
-static ACE_TCHAR const *rendezvous = ACE_TEXT ("127.0.0.1:10010");
+ACE_TCHAR const *const rendezvous = ACE_TEXT ("127.0.0.1:10010");
 
 // Total number of server threads.
-static size_t svr_thrno = 5;
+constexpr size_t svr_thrno = 5;
 
 // Total number of client threads.
-static size_t cli_runs = 2;
+constexpr size_t cli_runs = 2;
 
 // Total connection attempts of a client thread.
-static size_t cli_conn_no = 2;
+constexpr size_t cli_conn_no = 2;
 
 // Total requests a client thread sends.
-static size_t cli_req_no = 5;
+constexpr size_t cli_req_no = 5;
 
 // Delay before a thread sending the next request (in msec.)
-static int req_delay = 50;
-
+constexpr int req_delay = 50;
 
 using ACCEPTOR = ACE_Strategy_Acceptor<Request_Handler, ACE_SOCK_ACCEPTOR>;
 
 Request_Handler::Request_Handler (ACE_Thread_Manager *thr_mgr)
-    : ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_MT_SYNCH> (thr_mgr),
-    nr_msgs_rcvd_(0)
+    : ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_MT_SYNCH> (thr_mgr)
 {
   this->reactor (ACE_Reactor::instance ());
 }
@@ -52,12 +53,14 @@ Request_Handler::Request_Handler (ACE_Thread_Manager *thr_mgr)
 int
 Request_Handler::handle_input (ACE_HANDLE fd)
 {
-  ACE_TCHAR buffer[BUFSIZ];
+  std::array<ACE_TCHAR, BUFSIZ> buffer {};
   ACE_TCHAR len {};
-  ssize_t const result = this->peer ().recv (&len, sizeof (ACE_TCHAR));
+  ssize_t const result = this->peer ().recv_n (&len, sizeof (ACE_TCHAR));
 
-  if (result > 0
-      && this->peer ().recv_n (buffer, len * sizeof (ACE_TCHAR))
+  if (result == static_cast<ssize_t> (sizeof (ACE_TCHAR))
+      && len > 0
+      && static_cast<size_t> (len) < buffer.size ()
+      && this->peer ().recv_n (buffer.data (), len * sizeof (ACE_TCHAR))
       == static_cast<ssize_t> (len * sizeof (ACE_TCHAR)))
     {
       ++this->nr_msgs_rcvd_;
@@ -65,8 +68,8 @@ Request_Handler::handle_input (ACE_HANDLE fd)
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) svr input; fd: %H; input: %s\n"),
                   fd,
-                  buffer));
-      if (ACE_OS::strcmp (buffer, ACE_TEXT ("shutdown")) == 0)
+                  buffer.data ()));
+      if (ACE_OS::strcmp (buffer.data (), ACE_TEXT ("shutdown")) == 0)
       {
         ACE_Reactor::instance ()->end_reactor_event_loop ();
       }
@@ -98,6 +101,7 @@ Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
                   this->nr_msgs_rcvd_));
     }
 
+  // The acceptor's service-handler lifecycle owns this and calls handle_close once.
   this->destroy ();
   return 0;
 }
@@ -115,6 +119,12 @@ reactor_event_hook (ACE_Reactor *)
 class ServerTP : public ACE_Task_Base
 {
 public:
+  ServerTP () = default;
+  ServerTP (ServerTP const &) = delete;
+  ServerTP (ServerTP &&) = delete;
+  ServerTP &operator= (ServerTP const &) = delete;
+  ServerTP &operator= (ServerTP &&) = delete;
+
   int svc () override
   {
     ACE_DEBUG ((LM_DEBUG,
@@ -149,33 +159,33 @@ class Client : public ACE_Task_Base
     Client &operator= (Client const &) = delete;
     Client &operator= (Client &&) = delete;
 
-    int svc () override
-    {
-      ACE_OS::sleep (3);
-      ACE_TCHAR const *const msg = ACE_TEXT ("Message from Connection worker");
+  int svc () override
+  {
+    std::this_thread::sleep_for (std::chrono::seconds (3));
+    ACE_TCHAR const *const msg = ACE_TEXT ("Message from Connection worker");
 
-      ACE_TCHAR buf [BUFSIZ];
-      buf[0] =
-        ACE_Utils::truncate_cast<ACE_TCHAR> (ACE_OS::strlen (msg) + 1);
-      ACE_OS::strcpy (&buf[1], msg);
+    std::array<ACE_TCHAR, BUFSIZ> buf {};
+    buf[0] = ACE_Utils::truncate_cast<ACE_TCHAR> (ACE_OS::strlen (msg) + 1);
+    ACE_OS::strcpy (&buf[1], msg);
 
-      for (size_t i = 0; i < cli_runs; ++i)
-        send_work_to_server(buf);
+    for (size_t i = 0; i < cli_runs; ++i)
+      {
+        this->send_work_to_server (buf.data ());
+      }
 
-      shut_down();
+    this->shut_down ();
 
     return 0;
   }
 
-  private:
-    void send_work_to_server(ACE_TCHAR* arg)
-    {
+private:
+  void send_work_to_server (ACE_TCHAR const *arg)
+  {
       ACE_SOCK_Stream stream;
       ACE_SOCK_Connector connect;
-      ACE_Time_Value delay (0, req_delay);
-      size_t const len = * reinterpret_cast<ACE_TCHAR *> (arg);
+      size_t const len = static_cast<size_t> (arg[0]);
 
-      for (size_t i = 0 ; i < cli_conn_no; ++i)
+      for (size_t i = 0; i < cli_conn_no; ++i)
         {
           if (connect.connect (stream, addr_) < 0)
             {
@@ -188,7 +198,7 @@ class Client : public ACE_Task_Base
           for (size_t j = 0; j < cli_req_no; ++j)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Sending work to server on handle %H, req %d\n"),
+                          ACE_TEXT ("Sending work to server on handle %H, req %B\n"),
                           stream.get_handle (),
                           j + 1));
               if (stream.send_n (arg,
@@ -199,7 +209,7 @@ class Client : public ACE_Task_Base
                               ACE_TEXT ("send_n")));
                   continue;
                 }
-              ACE_OS::sleep (delay);
+              std::this_thread::sleep_for (std::chrono::milliseconds (req_delay));
             }
 
           stream.close ();
@@ -256,7 +266,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Spawning %d server threads...\n"),
+              ACE_TEXT ("(%t) Spawning %B server threads...\n"),
               svr_thrno));
 
   ServerTP serverTP;

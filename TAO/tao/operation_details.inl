@@ -2,29 +2,20 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
 TAO_Operation_Details::TAO_Operation_Details (char const *name,
-                                              const CORBA::ULong len,
+                                              CORBA::ULong len,
                                               TAO::Argument **args,
-                                              const CORBA::ULong num,
-                                              const CORBA::Boolean has_in_args,
+                                              CORBA::ULong num,
+                                              CORBA::Boolean has_in_args,
                                               TAO::Exception_Data const *data,
-                                              const CORBA::ULong count)
+                                              CORBA::ULong count)
   : opname_ (name)
     , opname_len_ (len)
-    , request_id_ (0)
-    , response_flags_ (0)
-    , addressing_mode_ (TAO_Target_Specification::Key_Addr)
     , args_ (args)
     , num_args_ (num)
     , has_in_args_ (has_in_args)
     , ex_data_ (data)
     , ex_count_ (count)
-    , use_stub_args_ (args ? true : false)
-#if TAO_HAS_INTERCEPTORS == 1
-    , ft_expiration_time_ (0)
-    , ft_retention_id_ (0)
-#endif /*TAO_HAS_INTERCEPTORS == 1*/
-    , cac_ (0)
-    , reply_dispatcher_ (0)
+    , use_stub_args_ (args != nullptr)
 {
 }
 

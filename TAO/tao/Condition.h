@@ -17,6 +17,8 @@
 #include "ace/Condition_T.h"
 #include "ace/Global_Macros.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Time_Value;
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -36,17 +38,17 @@ template <class MUTEX>
 class TAO_Condition
 {
 public:
-  TAO_Condition (TAO_Condition const &) = delete;
-  TAO_Condition (TAO_Condition &&) = delete;
-  TAO_Condition &operator= (TAO_Condition const &) = delete;
-  TAO_Condition &operator= (TAO_Condition &&) = delete;
+  TAO_Condition (TAO_Condition<MUTEX> &&) = delete;
+  TAO_Condition &operator= (TAO_Condition<MUTEX> &&) = delete;
+  TAO_Condition (TAO_Condition<MUTEX> const &) = delete;
+  TAO_Condition &operator= (TAO_Condition<MUTEX> const &) = delete;
   using LOCK = MUTEX;
 
   /// @name Initialization and termination
   /// @{
 
   /// Initialize the condition variable.
-  TAO_Condition (MUTEX &m);
+  explicit TAO_Condition (MUTEX &m);
 
   /// A default constructor. Since no lock is provided by the user,
   /// one will be created internally.
@@ -100,14 +102,14 @@ public:
   /// @}
 
 private:
-  /// Reference to mutex lock.
+  /// Internally owned mutex, empty when an external mutex is used.
+  std::unique_ptr<MUTEX> owned_mutex_ {};
+
+  /// Mutex used by the condition variable.
   MUTEX *mutex_ {};
 
-  /// A flag to indicate whether the lock needs to be deleted.
-  bool delete_lock_;
-
   /// Condition variable.
-  TAO_SYNCH_CONDITION *cond_;
+  std::unique_ptr<TAO_SYNCH_CONDITION> cond_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

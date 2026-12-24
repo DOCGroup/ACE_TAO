@@ -1,12 +1,13 @@
 #include "pch.h"
 #pragma hdrstop
+
+#include <memory>
 #include "ChatClientWnd.h"
 #pragma package(smart_init)
 #pragma resource "*.dfm"
 TChatClientWindow *ChatClientWindow;
 __fastcall TChatClientWindow::TChatClientWindow (TComponent* Owner)
-   : TForm (Owner),
-     orb_thread_ (0)
+   : TForm (Owner)
 {
   try
     {
@@ -33,7 +34,7 @@ __fastcall TChatClientWindow::TChatClientWindow (TComponent* Owner)
       mgr->activate ();
 
       // Run the orb in a separate thread
-      orb_thread_.reset (new TORBThread (orb_));
+      orb_thread_ = std::make_unique<TORBThread> (orb_);
 
       // set the orb in the receiver_i_ object.
       receiver_i_.orb (orb_);
@@ -65,20 +66,19 @@ __fastcall TChatClientWindow::TChatClientWindow (TComponent* Owner)
 }
 void __fastcall TChatClientWindow::ReadIOR (String filename)
 {
-  std::unique_ptr<TStringList> ior (new TStringList);
+  std::unique_ptr<TStringList> ior = std::make_unique<TStringList> ();
   ior->LoadFromFile (filename);
   ior_ = ior->Text;
 }
 void __fastcall TChatClientWindow::WMMessageReceived (TMessage& Message)
 {
-  String* str = reinterpret_cast<String *> (Message.WParam);
+  std::unique_ptr<String> str (reinterpret_cast<String *> (Message.WParam));
   for (int i = 1; i <= str->Length (); ++i)
     if (ACE_OS::ace_isspace ((*str)[i]))
       {
         (*str)[i] = ' ';
       }
   OutputMemo->Lines->Append (str->Trim ());
-  delete str;
 }
 void __fastcall TChatClientWindow::FormClose (TObject *, TCloseAction&)
 {

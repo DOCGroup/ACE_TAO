@@ -26,6 +26,11 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Adapter_Factory : public ACE_Service_Object
 {
 public:
+  TAO_Adapter_Factory (TAO_Adapter_Factory const &) = delete;
+  TAO_Adapter_Factory &operator= (TAO_Adapter_Factory const &) = delete;
+  TAO_Adapter_Factory (TAO_Adapter_Factory &&) = delete;
+  TAO_Adapter_Factory &operator= (TAO_Adapter_Factory &&) = delete;
+  TAO_Adapter_Factory () = default;
   ~TAO_Adapter_Factory () override;
 
   /// Create a new adapter

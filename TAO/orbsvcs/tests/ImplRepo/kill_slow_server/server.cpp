@@ -64,14 +64,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
   ORB_Runner *runner = new ORB_Runner (orb);
-  int poa_delay = 10;
-
   try
     {
+      int poa_delay = 10;
       ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:?"));
       int c;
 
       while ((c = get_opts ()) != -1)
+      {
         switch (c)
           {
           case 'p':
@@ -86,6 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             return 1;
             break;
           }
+      }
 
       //      ACE_OS::sleep (poa_delay);
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");

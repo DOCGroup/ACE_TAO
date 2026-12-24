@@ -26,7 +26,7 @@ supplier (void *)
 
   ACE_UPIPE_Addr c_addr (ACE_TEXT("pattern"));
 
-  std::unique_ptr<char[]> mybuf (new char[size]);
+  std::unique_ptr<char[]> mybuf = std::make_unique<char[]> (size);
 
   for (int i = 0; i < size; ++i)
     {
@@ -109,9 +109,7 @@ consumer (void *)
               "(%t) consumer spawning the supplier thread\n"));
 
   // Spawn the supplier thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (supplier),
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (supplier, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -136,17 +134,19 @@ consumer (void *)
 
   int received_messages = 0;
 
-  for (ACE_Message_Block *mb = nullptr;
+  for (ACE_Message_Block *mb {};
        c_stream.recv (mb) != -1 && mb->size () != 0;
        mb->release ())
-    ++received_messages;
+    {
+      ++received_messages;
+    }
 
   ACE_OS::time (&currsec);
   time_t secs = (time_t) currsec - start;
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Transferred %d blocks of size %d\n"
-              "The program ran %d seconds\n",
+              "The program ran %: seconds\n",
               received_messages, size, secs));
   c_stream.close ();
   return ACE_THR_FUNC_RETURN_NULL;
@@ -159,9 +159,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : 16;
 
   // Spawn the two threads.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (consumer),
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (consumer, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

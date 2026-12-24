@@ -2,36 +2,15 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
-#include "ace/Event_Handler.h"
 
 #include "tao/Strategies/advanced_resource.h"
-#include <memory>
 
-// Create a singleton instance of the Sender.
+#include <memory>
 
 // An Unmanaged_Singleton is used to avoid static object destruction
 // order related problems since the underlying singleton object
 // contains references to static TypeCodes.
 using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
-
-int g_shutdown = 0;
-/// Flag set when a signal is raised.
-
-Signal_Handler::Signal_Handler () = default;
-
-int
-Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
-{
-  if (signum == SIGINT)
-    {
-      if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "In the signal handler\n"));
-
-      g_shutdown = 1;
-    }
-  return 0;
-}
 
 ACE_CString &
 Sender_Callback::flowname ()
@@ -116,18 +95,7 @@ Sender_StreamEndPoint::handle_preconnect (AVStreams::flowSpec &flowspec)
           connection_manager.destroy (flowname);
         }
     }
-  return 1;
-}
-
-Sender::Sender ()
-  : sender_mmdevice_ (0),
-    frame_count_ (0),
-    filename_ ("input"),
-    input_file_ (0),
-    frame_rate_ (5),
-    mb_ (BUFSIZ),
-    sender_name_ ("sender")
-{
+  return true;
 }
 
 Sender::~Sender ()
@@ -147,8 +115,8 @@ Sender::shut_down ()
       AVStreams::MMDevice_var mmdevice =
         this->sender_mmdevice_->_this ();
 
-      SENDER::instance ()->connection_manager ().unbind_sender (this->sender_name_,
-                                                                mmdevice.in ());
+      ACE_CString const sender_name (this->options_.sender_name.c_str ());
+      SENDER::instance ()->connection_manager ().unbind_sender (sender_name, mmdevice.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -169,13 +137,13 @@ Sender::parse_args (int argc,
       switch (c)
         {
         case 'f':
-          this->filename_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.filename = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'r':
-          this->frame_rate_ = ACE_OS::atoi (opts.opt_arg ());
+          this->options_.frame_rate = ACE_OS::atoi (opts.opt_arg ());
           break;
         case 's':
-          this->sender_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.sender_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'd':
           ++TAO_debug_level;
@@ -218,29 +186,16 @@ Sender::init (int argc,
     return result;
   }
 
-  /*
-  ACE_Reactor *reactor =
-    TAO_AV_CORE::instance ()->reactor ();
+  // Open file to read.
+  this->input_file_.reset (std::fopen (this->options_.filename.c_str (), "rb"));
 
-
-  if (reactor->register_handler (SIGINT,
-                                 &this->signal_handler_) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error in handler register\n"),
-                      -1);
-  /// Register the signal handler for clean termination of the process.
-  */
-
-  /// Open file to read.
-  this->input_file_ =
-    ACE_OS::fopen (this->filename_.c_str (),
-                   "r");
-
-  if (this->input_file_ == 0)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Cannot open input file %C\n",
-                       this->filename_.c_str ()),
-                      -1);
+  if (!this->input_file_)
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Cannot open input file %C\n",
+                         this->options_.filename.c_str ()),
+                        -1);
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -259,10 +214,10 @@ Sender::init (int argc,
   AVStreams::MMDevice_var mmdevice =
     this->sender_mmdevice_->_this ();
 
-  /// Register the object reference with the Naming Service and bind to
-  /// the receivers
-  this->connection_manager_.bind_to_receivers (this->sender_name_,
-                                               mmdevice.in ());
+  // Register the object reference with the Naming Service and bind to
+  // the receivers
+  ACE_CString const sender_name (this->options_.sender_name.c_str ());
+  this->connection_manager_.bind_to_receivers (sender_name, mmdevice.in ());
 
   // Connect to the receivers
   this->connection_manager_.connect_to_receivers ();
@@ -277,15 +232,15 @@ Sender::pace_data ()
   // The time that should lapse between two consecutive frames sent.
   ACE_Time_Value inter_frame_time;
 
-  /// The time between two consecutive frames.
-  inter_frame_time.set (1.0 / this->frame_rate_);
+  // The time between two consecutive frames.
+  inter_frame_time.set (1.0 / this->options_.frame_rate);
 
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Frame Rate = %d / second\n"
-                  "Inter Frame Time = %d (msec)\n",
-                  this->frame_rate_,
+                  "Inter Frame Time = %Lu (msec)\n",
+                  this->options_.frame_rate,
                   inter_frame_time.msec ()));
     }
 
@@ -294,31 +249,13 @@ Sender::pace_data ()
       // The time taken for sending a frame and preparing for the next frame
       ACE_High_Res_Timer elapsed_timer;
 
-      /// Continue to send data till the file is read to the end.
-      while (1)
+      // Continue to send data till the file is read to the end.
+      while (true)
         {
-          if (g_shutdown == 1)
-            {
-              ACE_DEBUG ((LM_DEBUG,
-                          "Shut Down called\n"));
+          // Read from the file into a message block.
+          size_t const bytes_read = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
-              this->shut_down ();
-
-              break;
-            }
-
-          /// Read from the file into a message block.
-          int n = ACE_OS::fread (this->mb_.wr_ptr (),
-                                 1,
-                                 this->mb_.size (),
-                                 this->input_file_);
-
-          if (n < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Sender::pace_data fread failed\n"),
-                              -1);
-
-          if (n == 0)
+          if (bytes_read == 0)
             {
               // At end of file break the loop and end the sender.
               if (TAO_debug_level > 0)
@@ -331,7 +268,7 @@ Sender::pace_data ()
               break;
             }
 
-          this->mb_.wr_ptr (n);
+          this->mb_.wr_ptr (bytes_read);
 
           if (this->frame_count_ > 1)
             {
@@ -349,7 +286,7 @@ Sender::pace_data ()
               if (TAO_debug_level > 0)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "Elapsed Time = %d\n",
+                              "Elapsed Time = %Lu\n",
                               elapsed_time.msec ()));
                 }
 
@@ -364,7 +301,7 @@ Sender::pace_data ()
                   if (TAO_debug_level > 0)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "Wait Time = %d\n",
+                                  "Wait Time = %Lu\n",
                                   wait_time.msec ()));
                     }
 
@@ -397,7 +334,7 @@ Sender::pace_data ()
             }
 
           ACE_DEBUG ((LM_DEBUG,
-                      "Sender::pace_data frame %d was sent successfully\n",
+                      "Sender::pace_data frame %B was sent successfully\n",
                       ++this->frame_count_));
 
           // Reset the message block.
@@ -442,10 +379,8 @@ ACE_TMAIN (int argc,
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       root_poa.in ());
 
-      /// Initialize the Client.
-      int result = 0;
-      result = SENDER::instance ()->init (argc,
-                                          argv);
+      // Initialize the Client.
+      int const result = SENDER::instance ()->init (argc, argv);
 
       if (result < 0)
         {

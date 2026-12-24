@@ -71,18 +71,18 @@ private:
 
   /// Checks for the magic word 'GIOP' in the start of the incoming
   /// stream
-  int parse_magic_bytes (char *buf);
+  int parse_magic_bytes (char const *buf);
 
   /// Extracts and validates the version information from the incoming
   /// stream, then stores it in this object.
-  int get_version_info (char *buf);
+  int get_version_info (char const *buf);
 
   /// Extracts and validates the byte order information from the incoming
   /// stream, then stores it in this object.
-  int get_byte_order_info (char *buf);
+  int get_byte_order_info (char const *buf);
 
   /// Gets the payload size and stores it in this object.
-  void get_payload_size (char *buf);
+  void get_payload_size (char const *buf);
 
   /// Read the unsigned long from the buffer. The @a buf should just
   /// point to the next 4 bytes data that represent the ULong

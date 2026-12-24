@@ -58,6 +58,8 @@ public:
     ACE_Malloc_Header ();
     ACE_Malloc_Header (ACE_Malloc_Header &&) = delete;
     ACE_Malloc_Header &operator= (ACE_Malloc_Header &&) = delete;
+    ACE_Malloc_Header (ACE_Malloc_Header const &) = delete;
+    ACE_Malloc_Header &operator= (ACE_Malloc_Header const &) = delete;
 
     /// Points to next block if on free list.
     MALLOC_HEADER_PTR next_block_ {};
@@ -77,11 +79,6 @@ public:
 
     /// Dump the state of the object.
     void dump () const;
-
-  private:
-    // Disallow copy construction and assignment.
-    ACE_Malloc_Header (ACE_Malloc_Header const &);
-    void operator= (ACE_Malloc_Header const &);
   };
 
   /**
@@ -102,7 +99,8 @@ public:
                    char *pointer,
                    ACE_Name_Node *head);
 
-    ACE_Name_Node (ACE_Name_Node const &);
+    ACE_Name_Node (ACE_Name_Node const &) = delete;
+    ACE_Name_Node &operator= (ACE_Name_Node const &) = delete;
 
     ACE_Name_Node ();
     ~ACE_Name_Node ();
@@ -134,10 +132,6 @@ public:
 
     /// Dump the state of the object.
     void dump () const;
-
-  private:
-    // Disallow assignment.
-    void operator= (const ACE_Name_Node &);
   };
 
   /// Print out a bunch of size info for debugging.

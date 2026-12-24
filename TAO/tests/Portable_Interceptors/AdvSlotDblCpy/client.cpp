@@ -5,9 +5,8 @@ namespace
 {
   class always
   {
-    const InvokeMe_ptr server_;
   public:
-    always(const InvokeMe_ptr x):server_(x) {}
+    explicit always (InvokeMe_ptr server) : server_ (server) {}
     ~always ()
     {
       ACE_DEBUG ((LM_DEBUG, "\n"));
@@ -17,6 +16,10 @@ namespace
     always (always &&) = delete;
     always & operator = (always const &) = delete;
     always & operator = (always &&) = delete;
+
+  private:
+    // Borrowed from the client-side var; Shutdown is destroyed before it.
+    InvokeMe_ptr const server_;
   };
 }
 

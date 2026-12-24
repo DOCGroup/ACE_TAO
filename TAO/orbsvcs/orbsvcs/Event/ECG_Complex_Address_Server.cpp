@@ -1,9 +1,10 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstdlib>
-#include <cstring>
 #include "orbsvcs/Event/ECG_Complex_Address_Server.h"
 #include "ace/SString.h"
 #include "ace/streams.h"
+
+#include <cstring>
 
 #if !defined(__ACE_INLINE__)
 #include "orbsvcs/Event/ECG_Complex_Address_Server.inl"
@@ -12,12 +13,10 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_ECG_Complex_Address_Server::TAO_ECG_Complex_Address_Server (
-                                              int is_source_mapping)
+                                              bool is_source_mapping)
   : is_source_mapping_ (is_source_mapping)
 {
 }
-
-TAO_ECG_Complex_Address_Server::~TAO_ECG_Complex_Address_Server () = default;
 
 int
 TAO_ECG_Complex_Address_Server::init (char const *arg)
@@ -84,10 +83,10 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
     {
       if (this->default_addr_.set (mcast_addr) == -1)
         {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                       "mcast address specified: %s.\n",
-                             mcast_addr),
-                            -1);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to initialize: invalid ")
+                                       ACE_TEXT ("mcast address specified: %C.\n"),
+                                 mcast_addr),
+                                -1);
         }
       return 0;
     }
@@ -97,8 +96,8 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
   CORBA::Long const header_value = std::strtol (key, &endptr, 0);
   if (*endptr != '\0')
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                   "source/type specified: %s.\n",
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to initialize: invalid ")
+                                   ACE_TEXT ("source/type specified: %C.\n"),
                          key),
                         -1);
     }
@@ -106,8 +105,8 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
   ACE_INET_Addr addr;
   if (addr.set (mcast_addr) == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                   "mcast address specified: %s.\n",
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to initialize: invalid ")
+                                   ACE_TEXT ("mcast address specified: %C.\n"),
                          mcast_addr),
                          -1);
     }
@@ -201,7 +200,7 @@ TAO_ECG_Complex_Address_Server::get_address (
 void
 TAO_ECG_Complex_Address_Server::dump_content ()
 {
-  ORBSVCS_DEBUG ((LM_DEBUG, "Default address: %s:%d\n",
+  ORBSVCS_DEBUG ((LM_DEBUG, "Default address: %C:%d\n",
               this->default_addr_.get_host_addr (),
               this->default_addr_.get_port_number ()));
 
@@ -210,7 +209,7 @@ TAO_ECG_Complex_Address_Server::dump_content ()
        ++iter)
     {
       MAP::ENTRY & entry = *iter;
-      ORBSVCS_DEBUG ((LM_DEBUG, "%d --> %s:%d\n",
+      ORBSVCS_DEBUG ((LM_DEBUG, "%d --> %C:%d\n",
                   entry.ext_id_,
                   this->default_addr_.get_host_addr (),
                   this->default_addr_.get_port_number ()));

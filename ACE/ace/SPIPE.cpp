@@ -16,10 +16,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_SPIPE)
 
 // This is the do-nothing constructor.
 
-ACE_SPIPE::ACE_SPIPE ()
-{
-  // ACE_TRACE ("ACE_SPIPE::ACE_SPIPE");
-}
+ACE_SPIPE::ACE_SPIPE () = default;
 
 void
 ACE_SPIPE::dump () const
@@ -45,7 +42,7 @@ int
 ACE_SPIPE::close ()
 {
   ACE_TRACE ("ACE_SPIPE::close");
-  int result = 0;
+  int result {};
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {

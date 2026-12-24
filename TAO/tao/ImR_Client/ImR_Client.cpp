@@ -1,6 +1,5 @@
 #include "tao/ImR_Client/ImR_Client.h"
 
-#include "ace/Vector_T.h"
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
 #include "tao/Stub.h"
@@ -11,6 +10,8 @@
 #include "tao/ImR_Client/ImplRepoC.h"
 #include "tao/IORManipulation/IORManip_Loader.h"
 #include <cstring>
+#include <string>
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -18,11 +19,26 @@ namespace
 {
   char *find_delimiter (char * const ior, char const delimiter)
   {
+    if (ior == nullptr)
+    {
+      return nullptr;
+    }
+
     // Search for "corbaloc:" alone, without the protocol.  This code
     // should be protocol neutral.
     char const corbaloc[] = "corbaloc:";
-    char *pos = ACE_OS::strstr (ior, corbaloc);
+    char *pos = std::strstr (ior, corbaloc);
+    if (pos == nullptr)
+    {
+      return nullptr;
+    }
+
     pos = std::strchr (pos + sizeof (corbaloc), ':');
+    if (pos == nullptr)
+    {
+      return nullptr;
+    }
+
     pos = std::strchr (pos + 1, delimiter);
 
     return pos;
@@ -41,10 +57,11 @@ namespace
                        ACE_TEXT ("TAO_ImR_Client (%P|%t) - IMR partial IOR <%C>\n"),
                        profile_str.in ()));
       }
-    char * const pos = find_delimiter (profile_str.inout (),
-                                      profile.object_key_delimiter ());
-    if (pos)
-      pos[1] = 0;  // Crop the string.
+    char * const pos = find_delimiter (profile_str.inout (), profile.object_key_delimiter ());
+    if (pos != nullptr)
+      {
+        pos[1] = '\0';  // Crop the string.
+      }
     else
       {
         if (TAO_debug_level > 0)
@@ -55,7 +72,7 @@ namespace
         return CORBA::Object::_nil ();
       }
 
-    ACE_CString ior (profile_str.in ());
+    std::string ior (profile_str.in ());
 
     // Add the key.
     ior += key_str;
@@ -66,9 +83,9 @@ namespace
                        ACE_TEXT ("TAO_ImR_Client (%P|%t) - ImR-ified IOR <%C>\n"),
                        ior.c_str ()));
       }
-    CORBA::Object_ptr obj = orb_core.orb ()->string_to_object (ior.c_str ());
+    CORBA::Object_var obj = orb_core.orb ()->string_to_object (ior.c_str ());
     obj->_stubobj ()->type_id = type_id;
-    return obj;
+    return obj._retn ();
   }
 
   class ImRifyProfiles
@@ -89,14 +106,13 @@ namespace
       key_str_ (key_str),
       type_id_ (type_id),
       objs_ (base_profiles.profile_count ()),
-      list_buffer_ (new CORBA::Object_ptr[base_profiles.profile_count()]),
+      list_buffer_ (base_profiles.profile_count ()),
       ior_list_ (base_profiles.profile_count (),
                  base_profiles.profile_count (),
-                 list_buffer_,
-                 0)
+                 list_buffer_.data (),
+                 false)
     {
     }
-    ~ImRifyProfiles () { delete [] list_buffer_; }
 
     CORBA::Object_ptr combined_ior ()
     {
@@ -134,7 +150,7 @@ namespace
     }
 
   private:
-    bool combine_profile(const CORBA::ULong i)
+    bool combine_profile (CORBA::ULong i)
     {
       try
         {
@@ -200,8 +216,9 @@ namespace
     TAO_ORB_Core &orb_core_;
     char const * const key_str_;
     char const * const type_id_;
-    ACE_Vector<CORBA::Object_var> objs_;
-    CORBA::Object_ptr* const list_buffer_;
+    std::vector<CORBA::Object_var> objs_;
+    /// IORList borrows this pointer array; objs_ owns the referenced objects.
+    std::vector<CORBA::Object_ptr> list_buffer_;
     TAO_IOP::TAO_IOR_Manipulation::IORList ior_list_;
   };
 }
@@ -230,16 +247,13 @@ namespace TAO
               CORBA::COMPLETED_NO);
         }
 
-      if (TAO_debug_level > 0)
+      if (TAO_debug_level > 1)
         {
-          if (TAO_debug_level > 1)
-            {
-              CORBA::ORB_ptr const orb = poa->orb_core ().orb ();
-              CORBA::String_var ior = orb->object_to_string (imr.in ());
-              TAOLIB_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("TAO_ImR_Client (%P|%t) - Notifying ImR of startup IMR IOR <%C>\n"),
-                            ior.in ()));
-            }
+          CORBA::ORB_ptr const orb = poa->orb_core ().orb ();
+          CORBA::String_var const ior = orb->object_to_string (imr.in ());
+          TAOLIB_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("TAO_ImR_Client (%P|%t) - Notifying ImR of startup IMR IOR <%C>\n"),
+                        ior.in ()));
         }
 
       ImplementationRepository::Administration_var imr_locator;
@@ -302,7 +316,7 @@ namespace TAO
         }
       CORBA::ORB_var const orb = root_poa->_get_orb ();
       CORBA::String_var const full_ior = orb->object_to_string (obj.in ());
-      TAO_Profile& profile = *(svr->_stubobj ()->profile_in_use ());
+      TAO_Profile const &profile = *(svr->_stubobj ()->profile_in_use ());
       CORBA::String_var ior = profile.to_string ();
       if (TAO_debug_level > 0)
         {
@@ -311,10 +325,13 @@ namespace TAO
                         full_ior.in (),
                         ior.in ()));
         }
-      char * const pos = find_delimiter (ior.inout (),
-                                        profile.object_key_delimiter ());
+      char * const pos = find_delimiter (ior.inout (), profile.object_key_delimiter ());
+      if (pos == nullptr)
+      {
+        throw ::CORBA::INTERNAL ();
+      }
 
-      const ACE_CString partial_ior (ior.in (), (pos - ior.in ()) + 1);
+      std::string const partial_ior (ior.in (), (pos - ior.in ()) + 1);
 
       if (TAO_debug_level > 0)
         {
@@ -330,20 +347,15 @@ namespace TAO
           TAO::Portable_Server::Non_Servant_Upcall const non_servant_upcall (*poa);
           ACE_UNUSED_ARG (non_servant_upcall);
 
-          ACE_CString const serverId = poa->orb_core ().server_id ();
-          ACE_CString name;
-          if (serverId.empty ())
-            {
-              name = poa->name ();
-            }
-          else
-            {
-              name = serverId + ":" + poa->name ();
-            }
+          ACE_CString const server_id = poa->orb_core ().server_id ();
+          std::string name (server_id.c_str ());
+          if (!server_id.empty ())
+          {
+            name += ':';
+          }
+          name += poa->name ().c_str ();
 
-          imr_locator->server_is_running (name.c_str (),
-                                          partial_ior.c_str (),
-                                          svr.in ());
+          imr_locator->server_is_running (name.c_str (), partial_ior.c_str (), svr.in ());
         }
       catch (const ::CORBA::SystemException&)
         {

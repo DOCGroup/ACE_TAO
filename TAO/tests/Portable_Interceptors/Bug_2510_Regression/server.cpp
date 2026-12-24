@@ -1,5 +1,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
 #include <memory>
 #include "test_i.h"
 #include "tao/ORBInitializer_Registry.h"
@@ -7,7 +8,7 @@
 
 struct Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TString ior_output_file { ACE_TEXT ("test.ior") };
 };
 
 int
@@ -17,20 +18,22 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        options.ior_output_file = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <iorfile>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -38,16 +41,16 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       // create initializer
       Server_ORBInitializer *temp_initializer {};
+      Options options;
 
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);
-      PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
+      PortableInterceptor::ORBInitializer_var const initializer (temp_initializer);
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
       // Now create an ORB
@@ -87,18 +90,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "Test_Interceptors::Visual: <%C>\n",
                   ior.in ()));
 
-      // If the ior_output_file exists, output the ior to it
-      if (options.ior_output_file != 0)
-        {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
-          if (!output_file)
+      // Write the IOR before entering the event loop.
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
-                               options.ior_output_file),
+                               options.ior_output_file.c_str ()),
                               1);
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-        }
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       orb->run ();
 

@@ -39,18 +39,6 @@ Sender_StreamEndPoint::set_protocol_object (char const *flowname,
   return 0;
 }
 
-Sender::Sender ()
-  : sender_mmdevice_ (0),
-    frame_count_ (0),
-    filename_ (ACE_TEXT("input")),
-    input_file_ (0),
-    addr_file_ (ACE_TEXT ("addr_file")),
-    frame_rate_ (10.0),
-    mb_ (BUFSIZ),
-    sender_name_ (ACE_TEXT("sender"))
-{
-}
-
 int
 Sender::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -63,16 +51,16 @@ Sender::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'a':
-          this->addr_file_ = opts.opt_arg ();
+          this->options_.addr_file = opts.opt_arg ();
           break;
         case 'f':
-          this->filename_ = opts.opt_arg ();
+          this->options_.filename = opts.opt_arg ();
           break;
         case 'r':
-          this->frame_rate_ = (double)ACE_OS::atoi (opts.opt_arg ());
+          this->options_.frame_rate = ACE_OS::atoi (opts.opt_arg ());
           break;
         case 's':
-          this->sender_name_ = opts.opt_arg ();
+          this->options_.sender_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'd':
           ++TAO_debug_level;
@@ -113,18 +101,18 @@ Sender::init (int argc, ACE_TCHAR *argv[])
     return result;
   }
 
-  this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->addr_file_.c_str ()));
+  this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
 
   // Open file to read.
-  this->input_file_ =
-    ACE_OS::fopen (this->filename_.c_str (),
-                   "r");
+  this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (), "r"));
 
-  if (this->input_file_ == 0)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Cannot open input file %s\n",
-                       this->filename_.c_str ()),
-                      -1);
+  if (!this->input_file_)
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Cannot open input file %s\n",
+                         this->options_.filename.c_str ()),
+                        -1);
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -132,21 +120,17 @@ Sender::init (int argc, ACE_TCHAR *argv[])
     }
 
   // Register the sender mmdevice object with the ORB
-  ACE_NEW_RETURN (this->sender_mmdevice_,
-                  TAO_MMDevice (std::addressof (this->endpoint_strategy_)),
-                  -1);
+  TAO_MMDevice *sender_mmdevice {};
+  ACE_NEW_RETURN (sender_mmdevice, TAO_MMDevice (std::addressof (this->endpoint_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_mmdevice =
-    this->sender_mmdevice_;
+  PortableServer::ServantBase_var safe_mmdevice = sender_mmdevice;
 
-  AVStreams::MMDevice_var mmdevice =
-    this->sender_mmdevice_->_this ();
+  AVStreams::MMDevice_var mmdevice = sender_mmdevice->_this ();
 
   // Register the object reference with the Naming Service and bind to
   // the receivers
-  this->connection_manager_.bind_to_receivers (ACE_TEXT_ALWAYS_CHAR (this->sender_name_.c_str()),
-                                               mmdevice.in ());
+  this->connection_manager_.bind_to_receivers (this->options_.sender_name, mmdevice.in ());
 
   // Connect to the receivers
   this->connection_manager_.connect_to_receivers (mmdevice.in ());
@@ -158,18 +142,25 @@ Sender::init (int argc, ACE_TCHAR *argv[])
 int
 Sender::pace_data ()
 {
+  // Receivers can start after the sender. Dispatch requests until a flow
+  // has been established before consuming the input file.
+  while (this->connection_manager_.protocol_objects ().current_size () == 0)
+    {
+      TAO_AV_CORE::instance ()->orb ()->perform_work ();
+    }
+
   // The time that should lapse between two consecutive frames sent.
   ACE_Time_Value inter_frame_time;
 
   // The time between two consecutive frames.
-  inter_frame_time.set (1.0 / ((double) this->frame_rate_));
+  inter_frame_time.set (1.0 / this->options_.frame_rate);
 
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Frame Rate = %d / second\n"
-                  "Inter Frame Time = %d (msec)\n",
-                  this->frame_rate_,
+                  "Frame Rate = %f / second\n"
+                  "Inter Frame Time = %Lu (msec)\n",
+                  this->options_.frame_rate,
                   inter_frame_time.msec ()));
     }
 
@@ -182,15 +173,7 @@ Sender::pace_data ()
       while (true)
         {
           // Read from the file into a message block.
-          int n = ACE_OS::fread (this->mb_.wr_ptr (),
-                                 1,
-                                 this->mb_.size (),
-                                 this->input_file_);
-
-          if (n < 0)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Sender::pace_data fread failed\n"),
-                              -1);
+          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
           if (n == 0)
             {
@@ -220,7 +203,7 @@ Sender::pace_data ()
               if (TAO_debug_level > 0)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "Elapsed Time = %d\n",
+                              "Elapsed Time = %Lu\n",
                               elapsed_time.msec ()));
                 }
 
@@ -235,7 +218,7 @@ Sender::pace_data ()
                   if (TAO_debug_level > 0)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "Wait Time = %d\n",
+                                  "Wait Time = %Lu\n",
                                   wait_time.msec ()));
                     }
 
@@ -314,8 +297,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                       root_poa.in ());
 
       // Initialize the Client.
-      int result = 0;
-      result = SENDER::instance ()->init (argc, argv);
+      int result = SENDER::instance ()->init (argc, argv);
 
       if (result < 0)
         {

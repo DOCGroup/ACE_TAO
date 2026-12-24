@@ -1,20 +1,7 @@
 #include "Persistent_Client.h"
 #include "ace/Get_Opt.h"
-#include "ace/Read_Buffer.h"
 
 // This is the interface program that accesses the remote object
-
-Persistent_Client_i::Persistent_Client_i ()
-  : height_ (0),
-    width_ (0)
-{
-  //no-op
-}
-
-Persistent_Client_i::~Persistent_Client_i ()
-{
-  //no-op
-}
 
 int
 Persistent_Client_i::parse_args (int argc,
@@ -29,10 +16,10 @@ Persistent_Client_i::parse_args (int argc,
       switch (c)
       {
       case 'w':
-        this->width_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
+        this->width_ = static_cast<CORBA::Short> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
       case 'h':
-        this->height_ = (u_int) ACE_OS::atoi (get_opts.opt_arg ());
+        this->height_ = static_cast<CORBA::Short> (ACE_OS::atoi (get_opts.opt_arg ()));
         break;
       case 'r':
         this->remove_ = true;
@@ -49,7 +36,7 @@ Persistent_Client_i::run (char const *name,
                           ACE_TCHAR *argv[])
 {
   // Initialize the client.
-  if (client.init (name, argc, argv) == -1)
+  if (this->client.init (name, argc, argv) == -1)
   {
     return -1;
   }
@@ -61,30 +48,33 @@ Persistent_Client_i::run (char const *name,
   try
     {
       // Make the Grid.
-      Grid_ptr const grid = client->make_grid (width_, height_);
+      Grid_ptr const grid = this->client->make_grid (this->width_, this->height_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Made the grid successfully\n"));
-
-
-      for (CORBA::Short index_ = 0; index_ < height_; index_++)
+      for (CORBA::Short row {}; row < this->height_; ++row)
         {
-          for (CORBA::Short ctr = 0; ctr < width_; ctr++)
+          for (CORBA::Short column {}; column < this->width_; ++column)
             {
-              CORBA::Long const ret_val = grid->get (index_, ctr);
+              CORBA::Long const ret_val = grid->get (row, column);
 
               ACE_DEBUG ((LM_DEBUG,
-                          "Grid value [%d][%d] =  %d\n",index_, ctr,ret_val));
+                          "Grid value [%d][%d] = %d\n",
+                          row,
+                          column,
+                          ret_val));
             }
         }
 
-      if (client.shutdown () == 1) {
-        client->shutdown ();
-      }
+      if (this->client.shutdown ())
+        {
+          this->client->shutdown ();
+        }
 
-      if (this->remove_) {
-        client->cleanup ();
-      }
+      if (this->remove_)
+        {
+          this->client->cleanup ();
+        }
     }
   catch (CORBA::UserException const &range_ex)
     {

@@ -26,10 +26,6 @@ FileImpl::System::System (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
   poa->set_servant (std::addressof (this->fd_servant_));
 }
 
-FileImpl::System::~System ()
-{
-}
-
 PortableServer::POA_ptr
 FileImpl::System::_default_POA ()
 {
@@ -81,10 +77,6 @@ FileImpl::System::shutdown ()
 // IDL File::Descriptor constructor
 FileImpl::Descriptor::Descriptor (PortableServer::POA_ptr poa)
   : poa_ (PortableServer::POA::_duplicate (poa))
-{
-}
-
-FileImpl::Descriptor::~Descriptor ()
 {
 }
 
@@ -151,9 +143,7 @@ FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  const CORBA::Octet *data = &buffer[0];
-
-  ssize_t const len = ACE_OS::write (file_descriptor, data, buffer.length ());
+  ssize_t const len = ACE_OS::write (file_descriptor, buffer.get_buffer (), buffer.length ());
   if (len > 0)
   {
     return len;
@@ -172,10 +162,7 @@ FileImpl::Descriptor::read (CORBA::Long num_bytes)
 
   if (length > 0)
     {
-      return new File::Descriptor::DataBuffer (length,
-                                               length,
-                                               buffer,
-                                               1);
+      return new File::Descriptor::DataBuffer (length, length, buffer, true);
     }
 
   File::Descriptor::DataBuffer::freebuf (buffer);

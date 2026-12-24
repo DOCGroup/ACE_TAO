@@ -58,7 +58,7 @@ disable_signal (int sigmin, int sigmax)
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Error: (%P|%t):%p\n"),
+                  ACE_TEXT ("Error: (%P|%t): %p\n"),
                   ACE_TEXT ("sigemptyset failed")));
     }
 
@@ -73,10 +73,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -166,9 +168,12 @@ get_dh1024 ()
   static unsigned char dh1024_g[]={
     0x02,
   };
-  DH *dh;
+  DH *dh = DH_new ();
 
-  if ((dh=DH_new()) == 0) return(0);
+  if (dh == nullptr)
+    {
+      return nullptr;
+    }
 
   BIGNUM* p = BN_bin2bn(dh1024_p,sizeof(dh1024_p),0);
   BIGNUM* g = BN_bin2bn(dh1024_g,sizeof(dh1024_g),0);
@@ -176,7 +181,7 @@ get_dh1024 ()
   if ((p == nullptr) || (g == nullptr))
     {
       DH_free(dh);
-      return(0);
+      return nullptr;
     }
 
 #if (OPENSSL_VERSION_NUMBER < 0x10100000L)
@@ -186,7 +191,7 @@ get_dh1024 ()
   DH_set0_pqg(dh, p, nullptr, g);
 #endif
 
-  return(dh);
+  return dh;
 }
 
 extern "C" DH*
@@ -208,7 +213,7 @@ tmp_dh_callback (SSL *s, int is_export, int keylength)
       ACE_TEXT ("tmp_dh_callback, unsupported key length, %d\n"),
       keylength));
   }
-  return(0);
+  return nullptr;
 }
 
 bool
@@ -341,7 +346,7 @@ Server_Service_Handler::handle_read_stream(
       if (!result.success ())
       {
         ACE_DEBUG ((LM_DEBUG,
-          ACE_TEXT ("Server_Service_Handler::handle_read_stream: error: %d\n"),
+          ACE_TEXT ("Server_Service_Handler::handle_read_stream: error: %Lu\n"),
           result.error ()));
       }
       else
@@ -402,7 +407,7 @@ Server_Service_Handler::handle_write_stream (
     result.message_block ().release ();
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-      "Server_Service_Handler::handle_write_stream: error: %d\n"),
+      "Server_Service_Handler::handle_write_stream: error: %Lu\n"),
       result.error ()));
 
     this->cancel_and_close ();
@@ -545,13 +550,13 @@ public:
 
   int cancel () override;
 
-  virtual int validate_connection (const ACE_Asynch_Accept::Result& result,
+  int validate_connection (const ACE_Asynch_Accept::Result &result,
     const ACE_INET_Addr &remote, const ACE_INET_Addr& local);
 
   Server_Service_Handler *make_handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int accept (size_t bytes_to_read = 0, const void *act = nullptr);
+  int accept (size_t bytes_to_read = 0, const void *act = nullptr) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
   void handle_accept (const ACE_Asynch_Accept::Result &result) override;
@@ -584,7 +589,7 @@ Acceptor::cancel ()
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
   this->cancel_flag_ = 1;
-  this->reissue_accept (0);
+  this->reissue_accept (false);
 
   ACE_HANDLE h = this->get_handle ();
   if (h != ACE_INVALID_HANDLE)
@@ -618,7 +623,7 @@ Acceptor::validate_connection (const ACE_Asynch_Accept::Result& result,
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, -1);
 
-  if (0 != this->service_handler_ && result.success ())
+  if (this->service_handler_ != nullptr && result.success ())
   {
     return 0;
   }
@@ -633,7 +638,7 @@ Acceptor::make_handler ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, nullptr);
 
-  ACE_ASSERT (0 != this->service_handler_);
+  ACE_ASSERT (this->service_handler_ != nullptr);
   Server_Service_Handler *service_handler = this->service_handler_;
   this->service_handler_ = nullptr;
   return service_handler;
@@ -790,7 +795,7 @@ Client_Service_Handler::handle_read_stream (
       if (!result.success ())
       {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-          "Client_Service_Handler::handle_read_stream: error: %d\n"),
+          "Client_Service_Handler::handle_read_stream: error: %Lu\n"),
           result.error ()));
       }
       else
@@ -862,7 +867,7 @@ Client_Service_Handler::handle_write_stream (
     result.message_block ().release ();
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-      "Client_Service_Handler::handle_write_stream: error: %d\n"),
+      "Client_Service_Handler::handle_write_stream: error: %Lu\n"),
       result.error ()));
 
     this->cancel_and_close ();
@@ -1022,12 +1027,12 @@ public:
   ~Connector () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int connect (
+  int connect (
     const ACE_INET_Addr &remote_sap,
     const ACE_INET_Addr &local_sap =
       (const ACE_INET_Addr &)ACE_Addr::sap_any,
     int reuse_addr = 1,
-    const void *act = nullptr);
+    const void *act = nullptr) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
   int validate_connection (
@@ -1084,7 +1089,8 @@ Connector::validate_connection (const ACE_Asynch_Connect::Result& result,
   if (!result.success ())
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT (
-      "Connector::validate_connection failed: %d\n"), result.error ()));
+      "Connector::validate_connection failed: %Lu\n"),
+      result.error ()));
     return -1;
   }
   else
@@ -1108,7 +1114,7 @@ Connector::make_handler ()
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mtx_, nullptr);
 
-  ACE_ASSERT(0 != this->service_handler_);
+  ACE_ASSERT (this->service_handler_ != nullptr);
   Client_Service_Handler *service_handler = this->service_handler_;
   this->service_handler_ = nullptr;
   return service_handler;
@@ -1140,7 +1146,7 @@ run_main (int, ACE_TCHAR *[])
   // Keep RT signals on POSIX from killing us.
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
 
-  int ret = 0;
+  int ret {};
   Client_Service_Handler client_handler;
   Server_Service_Handler server_handler;
   ACE_Time_Value wait_time (10, 0);

@@ -1,41 +1,27 @@
 #include "Connection_Manager.h"
+#include <cstdio>
 #include <memory>
-
-Connection_Manager::~Connection_Manager ()
-{
-}
 
 void
 Connection_Manager::load_ep_addr (char const *file_name)
 {
-  FILE* addr_file = ACE_OS::fopen (file_name, "r");
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr addr_file (ACE_OS::fopen (file_name, "r"), ACE_OS::fclose);
 
-  if (addr_file == 0)
+  if (!addr_file)
     {
       ACE_ERROR ((LM_DEBUG,
                   "Cannot open addr file %C\n",
                   file_name));
       return;
     }
-  else
-    ACE_DEBUG ((LM_DEBUG,
-                "Addr file opened successfully\n"));
+  ACE_DEBUG ((LM_DEBUG, "Addr file opened successfully\n"));
 
   while (true)
     {
       char buf [BUFSIZ];
 
-      // Read from the file into a buffer
-
-
-      /*
-      int n = ACE_OS::fread (buf,
-                             1,
-                             BUFSIZ,
-                             addr_file);
-      */
-
-      if ((ACE_OS::fgets (buf,BUFSIZ,addr_file)) == nullptr)
+      if (ACE_OS::fgets (buf, BUFSIZ, addr_file.get ()) == nullptr)
         {
           // At end of file break the loop and end the sender.
           if (TAO_debug_level > 0)
@@ -52,9 +38,7 @@ Connection_Manager::load_ep_addr (char const *file_name)
                       buf));
         }
 
-      Endpoint_Addresses* addr;
-      ACE_NEW (addr,
-               Endpoint_Addresses);
+      Endpoint_Addresses addr {};
 
       TAO_Tokenizer addr_tokenizer (buf,'/');
 
@@ -78,17 +62,17 @@ Connection_Manager::load_ep_addr (char const *file_name)
           ACE_CString::size_type pos = token.find ('\r');
           if (pos != ACE_CString::npos)
             {
-              addr->sender_addr = CORBA::string_dup ((token.substr (0, pos)).c_str ());
+              addr.sender_addr = CORBA::string_dup ((token.substr (0, pos)).c_str ());
             }
           else
           {
-            addr->sender_addr = CORBA::string_dup (token.c_str());
+            addr.sender_addr = CORBA::string_dup (token.c_str());
           }
 
-          pos = addr->sender_addr.find ('\n');
+          pos = addr.sender_addr.find ('\n');
           if (pos != ACE_CString::npos)
             {
-              addr->sender_addr = (addr->sender_addr.substr (0, pos)).c_str ();
+              addr.sender_addr = (addr.sender_addr.substr (0, pos)).c_str ();
             }
         }
 
@@ -99,21 +83,21 @@ Connection_Manager::load_ep_addr (char const *file_name)
           ACE_CString::size_type pos = token.find ('\r');
           if (pos != ACE_CString::npos)
             {
-              addr->receiver_addr = CORBA::string_dup ((token.substr (0,pos)).c_str ());
+              addr.receiver_addr = CORBA::string_dup ((token.substr (0,pos)).c_str ());
             }
           else
           {
-            addr->receiver_addr = CORBA::string_dup (token.c_str());
+            addr.receiver_addr = CORBA::string_dup (token.c_str());
           }
 
-          pos = addr->receiver_addr.find ('\n');
+          pos = addr.receiver_addr.find ('\n');
           if (pos != ACE_CString::npos)
             {
-              addr->receiver_addr = (addr->receiver_addr.substr (0, pos)).c_str ();
+              addr.receiver_addr = (addr.receiver_addr.substr (0, pos)).c_str ();
             }
         }
 
-      int const result = ep_addr_.bind (flowname, addr);
+      int const result = this->ep_addr_.bind (flowname, addr);
       if (result == 0)
         {
           if (TAO_debug_level > 0)
@@ -304,17 +288,16 @@ Connection_Manager::connect_to_receivers (AVStreams::MMDevice_ptr sender)
       ACE_CString flowname =
         (*iterator).ext_id_;
 
-      Endpoint_Addresses* addr {};
-      ep_addr_.find (flowname,
-                     addr);
+      Endpoint_Addresses addr {};
+      bool const have_addr = this->ep_addr_.find (flowname, addr) == 0;
 
       ACE_CString sender_addr_str;
       ACE_CString receiver_addr_str;
 
-      if (addr != 0)
+      if (have_addr)
         {
-          sender_addr_str = addr->sender_addr;
-          receiver_addr_str = addr->receiver_addr;
+          sender_addr_str = addr.sender_addr;
+          receiver_addr_str = addr.receiver_addr;
           ACE_DEBUG ((LM_DEBUG,
                       "Address Strings %C %C\n",
                       sender_addr_str.c_str (),
@@ -493,17 +476,16 @@ Connection_Manager::connect_to_sender ()
     "_" +
     this->receiver_name_;
 
-  Endpoint_Addresses* addr {};
-  ep_addr_.find (flowname,
-                 addr);
+  Endpoint_Addresses addr {};
+  bool const have_addr = this->ep_addr_.find (flowname, addr) == 0;
 
   ACE_CString sender_addr_str;
   ACE_CString receiver_addr_str;
 
-  if (addr != 0)
+  if (have_addr)
     {
-      sender_addr_str = addr->sender_addr;
-      receiver_addr_str = addr->receiver_addr;
+      sender_addr_str = addr.sender_addr;
+      receiver_addr_str = addr.receiver_addr;
 
       ACE_DEBUG ((LM_DEBUG,
                   "Address Strings %C %C\n",
@@ -590,20 +572,11 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   AVStreams::StreamCtrl_ptr streamctrl {};
 
   if (streamctrl_any.in () >>= streamctrl)
-  {
-     // Any still owns the pointer, so we duplicate it
-     AVStreams::StreamCtrl::_duplicate (streamctrl);
-     this->streamctrls_.bind (flowname, streamctrl);
-  }
-}
-
-void
-Connection_Manager::destroy (const ACE_CString &flowname)
-{
-  this->protocol_objects_.unbind (flowname);
-  this->receivers_.unbind (flowname);
-
-  this->streamctrls_.unbind (flowname);
+    {
+      // Any still owns the pointer, so duplicate it before storing.
+      AVStreams::StreamCtrl_var streamctrl_copy = AVStreams::StreamCtrl::_duplicate (streamctrl);
+      this->streamctrls_.bind (flowname, streamctrl_copy);
+    }
 }
 
 Connection_Manager::Receivers &

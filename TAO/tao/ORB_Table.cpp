@@ -1,5 +1,4 @@
 #include "tao/ORB_Table.h"
-#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Singleton.h"
 
@@ -8,15 +7,12 @@
 #endif /* ! __ACE_INLINE__ */
 
 #include "ace/SString.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::ORB_Table::ORB_Table ()
-  : lock_ (),
-    first_orb_not_default_ (false),
-    table_ (TAO_DEFAULT_ORB_TABLE_SIZE),
-    first_orb_ (nullptr)
+  : table_ (TAO_DEFAULT_ORB_TABLE_SIZE)
 {
 }
 
@@ -30,17 +26,14 @@ TAO::ORB_Table::bind (char const * orb_id,
     {
       errno = EINVAL;
       return -1;
-    };
+    }
 
   value_type const value =
     std::make_pair (key_type (orb_id), data_type (orb_core));
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->lock_,
-                    -1);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, -1);
 
-  std::pair<iterator, bool> result = this->table_.insert (value);
+  std::pair<iterator, bool> const result = this->table_.insert (value);
 
   if (result.second)
     {
@@ -70,10 +63,7 @@ TAO::ORB_Table::find (char const * orb_id)
 {
   TAO_ORB_Core * orb_core {};
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->lock_,
-                    nullptr);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, nullptr);
 
   iterator const i = this->table_.find (Table::key_type (orb_id));
 
@@ -90,10 +80,7 @@ TAO::ORB_Table::find (char const * orb_id)
 int
 TAO::ORB_Table::unbind (char const *orb_id)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->lock_,
-                    -1);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, -1);
 
   iterator const result = this->table_.find (key_type (orb_id));
 
@@ -122,9 +109,7 @@ TAO::ORB_Table::unbind (char const *orb_id)
 void
 TAO::ORB_Table::set_default (char const * orb_id)
 {
-  ACE_GUARD (TAO_SYNCH_MUTEX,
-             guard,
-             this->lock_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->lock_);
 
   iterator const i = this->table_.find (key_type (orb_id));
 
@@ -141,9 +126,7 @@ TAO::ORB_Table::not_default (char const * orb_id)
   //     generalizing it. It works if the first ORB that is registered
   //     decides to not want be the default ORB. Should generalize it
   //     to handle all cases.
-  ACE_GUARD (TAO_SYNCH_MUTEX,
-             guard,
-             this->lock_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->lock_);
 
   // Check if there is a default ORB already and if it is *not* the
   // same as the orb_id thats passed in.  We don't have to do

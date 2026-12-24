@@ -5,7 +5,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://server.ior")};
+  ACE_TString ior {ACE_TEXT ("file://server.ior")};
 };
 
 int
@@ -24,20 +24,16 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
+                           ACE_TEXT ("usage: %s -k <ior>\n"),
                            argv[0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
 #if defined (ACE_WIN32)
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);
@@ -45,6 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #else
   try
     {
+      Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
@@ -52,19 +49,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Test_var const test = Test::_narrow(tmp.in ());
+      Test_var const test = Test::_narrow (object.in ());
 
       if (CORBA::is_nil (test.in ()))
         {
-          ACE_ERROR_RETURN ((LM_DEBUG, "Nil Test reference <%s>\n", options.ior), 1);
+          ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Nil Test reference <%s>\n"), options.ior.c_str ()), 1);
         }
 
       // Try a few times until we run out of "trys" or we no longer get
       // an exception.
-      for(size_t i {}; i < 10; i++)
+      for (size_t i {}; i < 10; ++i)
         try
           {
             cout << "Client: calling simple, i = " << i << endl;

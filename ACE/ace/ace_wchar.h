@@ -45,7 +45,7 @@
 
 #if defined (ACE_USES_STD_NAMESPACE_FOR_STDC_LIB) && \
             (ACE_USES_STD_NAMESPACE_FOR_STDC_LIB != 0)
-using std::size_t;
+using size_t;
 #endif /* ACE_USES_STD_NAMESPACE_FOR_STDC_LIB */
 
 // This makes the somewhat dubious assumption that if a platform lacks
@@ -140,8 +140,13 @@ class ACE_Wide_To_Ascii
 {
 public:
   ACE_Wide_To_Ascii () = delete;
+  ACE_Wide_To_Ascii (ACE_Wide_To_Ascii const &) = delete;
+  ACE_Wide_To_Ascii (ACE_Wide_To_Ascii &&) = delete;
+  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii const &) = delete;
+  ACE_Wide_To_Ascii &operator= (ACE_Wide_To_Ascii &&) = delete;
   /// Constructor must take a wchar string.
-  ACE_Wide_To_Ascii (wchar_t const *s);
+  explicit ACE_Wide_To_Ascii (wchar_t const *s);
+
   /// Destructor will free up the memory.
   ~ACE_Wide_To_Ascii ();
 
@@ -158,9 +163,6 @@ private:
 #if defined (ACE_HAS_ICONV)
   static iconv_t ACE_Wide_To_Ascii_iconv_env;
 #endif /* ACE_HAS_ICONV */
-
-  ACE_Wide_To_Ascii (ACE_Wide_To_Ascii &);
-  ACE_Wide_To_Ascii& operator= (ACE_Wide_To_Ascii &);
 };
 
 /**
@@ -176,12 +178,15 @@ class ACE_Ascii_To_Wide
 {
 public:
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &&) = delete;
+  ACE_Ascii_To_Wide (ACE_Ascii_To_Wide const &) = delete;
+  ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide const &) = delete;
   ACE_Ascii_To_Wide &operator= (ACE_Ascii_To_Wide &&) = delete;
   ACE_Ascii_To_Wide () = delete;
   ACE_Ascii_To_Wide (ACE_Ascii_To_Wide &) = delete;
   ACE_Ascii_To_Wide operator= (ACE_Ascii_To_Wide &) = delete;
   /// Constructor must take a wchar string.
-  ACE_Ascii_To_Wide (char const *s);
+  explicit ACE_Ascii_To_Wide (char const *s);
+
   /// Destructor will free up the memory.
   ~ACE_Ascii_To_Wide ();
 

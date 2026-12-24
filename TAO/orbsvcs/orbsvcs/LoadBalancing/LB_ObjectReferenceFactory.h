@@ -26,6 +26,8 @@
 #include "ace/Null_Mutex.h"
 #include "ace/SString.h"
 
+#include <vector>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -152,7 +154,7 @@ private:
    * The values are cached here to avoid querying the LoadManager,
    * which can be costly.
    */
-  CORBA::Boolean * registered_members_ {};
+  std::vector<CORBA::Boolean> registered_members_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

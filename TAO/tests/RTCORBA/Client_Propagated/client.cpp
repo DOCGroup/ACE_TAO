@@ -42,18 +42,22 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb, Client_Options const &options);
+  Task (Task const &) = delete;
+  Task &operator= (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task &&) = delete;
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
 private:
+  CORBA::ORB_var orb_;
   Client_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb, Client_Options const &options)
+            CORBA::ORB_ptr orb,
+            Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
     orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
@@ -111,8 +115,8 @@ Task::svc ()
       RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      RTCORBA::PriorityMapping *pm =
-        mapping_manager->mapping ();
+      // The mapping manager owns this mapping; this pointer is borrowed.
+      RTCORBA::PriorityMapping *pm = mapping_manager->mapping ();
 
       int const sched_policy = this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
@@ -131,7 +135,7 @@ Task::svc ()
                             -1);
         }
 
-      for (int i = 0; i < 3; ++i)
+      for (int i {}; i < 3; ++i)
         {
           current->the_priority (desired_priority);
 
@@ -171,7 +175,6 @@ Task::svc ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       // Register the interceptors to check for the RTCORBA
@@ -190,6 +193,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;
@@ -219,15 +223,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.

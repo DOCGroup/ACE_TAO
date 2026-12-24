@@ -16,8 +16,8 @@
 #include /**/ "ace/pre.h"
 
 #include "ace/Event_Handler.h"
-#include "ace/Containers.h"
 #include "orbsvcs/Time/time_serv_export.h"
+#include <vector>
 
 #include "orbsvcs/TimeServiceS.h"
 
@@ -46,10 +46,10 @@ public:
   Timer_Helper (Timer_Helper &&) = delete;
   Timer_Helper &operator= (Timer_Helper const &) = delete;
   Timer_Helper &operator= (Timer_Helper &&) = delete;
-  Timer_Helper ();
-  ~Timer_Helper () override;
+  Timer_Helper () = default;
+  ~Timer_Helper () override = default;
   /// Constructor that sets the clerk.
-  Timer_Helper (TAO_Time_Service_Clerk * clerk);
+  explicit Timer_Helper (TAO_Time_Service_Clerk * clerk);
 
   /// This method is called periodically by the Reactor to update the
   /// clerk's time.
@@ -60,8 +60,8 @@ protected:
   /// Clerk's instance that this class helps to update time.
   TAO_Time_Service_Clerk *clerk_ {};
 
-  /// The set of server IORs.
-  using IORS = ACE_Array_Base<CosTime::TimeService_var>;
+  /// The server IORs.
+  using IORS = std::vector<CosTime::TimeService_var>;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

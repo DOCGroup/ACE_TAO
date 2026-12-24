@@ -1,11 +1,6 @@
 #include "ACEXML/common/SAXExceptions.h"
 #include "ACEXML/parser/debug_validator/Debug_Attributes_Builder.h"
-
-ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder ()
-  : type_ (ERROR_TYPE),
-    default_decl_ (INVALID)
-{
-}
+#include "ace/streams.h"
 
 ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder (ACEXML_Debug_Attribute_Builder const &rhs)
   : name_ (rhs.name_),
@@ -32,14 +27,14 @@ ACEXML_Debug_Attribute_Builder::getName ()
 }
 
 int
-ACEXML_Debug_Attribute_Builder::setAttType (const ATT_TYPE type)
+ACEXML_Debug_Attribute_Builder::setAttType (ATT_TYPE type)
 {
   if (this->type_ == ERROR_TYPE)
     {
       this->type_ = type;
       return 0;
     }
-  ACEXML_THROW_RETURN (ACEXML_SAXParseException (ACE_TEXT("Attribute type redefinition in Debug Validator")), -1);
+  throw ACEXML_SAXParseException (ACE_TEXT("Attribute type redefinition in Debug Validator"));
 }
 
 int
@@ -52,8 +47,7 @@ ACEXML_Debug_Attribute_Builder::insertList (ACEXML_Char const *n)
 }
 
 int
-ACEXML_Debug_Attribute_Builder::setDefault (const DEFAULT_DECL def,
-                                            ACEXML_Char const *value)
+ACEXML_Debug_Attribute_Builder::setDefault (DEFAULT_DECL def, ACEXML_Char const *value)
 {
   this->default_decl_ = def;
   this->default_value_.set (value, false);
@@ -140,10 +134,6 @@ ACEXML_Debug_Attribute_Builder::dump ()
       break;
     }
 }
-// ========================================
-
-ACEXML_Debug_Attributes_Builder::ACEXML_Debug_Attributes_Builder () = default;
-
 ACEXML_Debug_Attributes_Builder::~ACEXML_Debug_Attributes_Builder () = default;
 
 int
@@ -174,13 +164,17 @@ ACEXML_Debug_Attributes_Builder::insertAttribute (
 
   if (def != nullptr)
     {
-      ACEXML_String attname (def->getName (), 0, 0);
-      ACEXML_Debug_Attribute_Builder *ptr =
-        dynamic_cast<ACEXML_Debug_Attribute_Builder *> (def);
-      this->attributes_.bind (attname, *ptr);
+      ACEXML_Debug_Attribute_Builder *attribute = dynamic_cast<ACEXML_Debug_Attribute_Builder *> (def);
+      if (attribute == nullptr)
+        {
+          throw ACEXML_SAXParseException (ACE_TEXT("Unexpected attribute builder type"));
+        }
+
+      ACEXML_String attname (attribute->getName (), nullptr, false);
+      this->attributes_.bind (attname, *attribute);
       return 0;
     }
-  ACEXML_THROW_RETURN (ACEXML_SAXParseException (ACE_TEXT("ACEXML_Debug_Attributes_Builder internal error")), -1);
+  throw ACEXML_SAXParseException (ACE_TEXT("ACEXML_Debug_Attributes_Builder internal error"));
 }
 
 void

@@ -9,20 +9,35 @@
 #include "tao/debug.h"
 
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_strings.h"
+#include "ace/OS_NS_stdlib.h"
 
-static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
-static int numEvents = 90;
-static Notify_Push_Consumer* consumer = 0;
-static bool useFilter = false;
+struct Consumer_Options
+{
+  ACE_TCHAR const* ior { ACE_TEXT ("file://supplier.ior") };
+  int event_count { 90 };
+  bool use_filter {};
+};
 
-static const char* GRAMMAR = "TCL";
+constexpr char grammar[] = "TCL";
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
+  Consumer_Client () = default;
+  Consumer_Client (Consumer_Client const&) = delete;
+  Consumer_Client (Consumer_Client&&) = delete;
+  Consumer_Client& operator= (Consumer_Client const&) = delete;
+  Consumer_Client& operator= (Consumer_Client&&) = delete;
+
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
+
+  Consumer_Options const& options () const
+  {
+    return this->options_;
+  }
+
+private:
+  Consumer_Options options_;
 };
 
 int
@@ -33,23 +48,25 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 
   while ((x = get_opts ()) != -1)
     switch (x)
-  {
-    case 'k':
-      ior = get_opts.opt_arg ();
-      break;
+      {
+      case 'k':
+        this->options_.ior = get_opts.opt_arg ();
+        break;
 
-    case 'e':
-      numEvents = ACE_OS::atoi (get_opts.optarg);
-      break;
+      case 'e':
+        this->options_.event_count = ACE_OS::atoi (get_opts.optarg);
+        break;
 
-    case 'f':
-      useFilter = true;
-      break;
+      case 'f':
+        this->options_.use_filter = true;
+        break;
 
-    default:
-      ACE_ERROR_RETURN ((LM_ERROR,
-        "usage:  %s -n <num events> -k <ior> [-f]\n", argv [0]), -1);
-  }
+      default:
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("usage: %s -e <num events> -k <ior> [-f]\n"),
+                           argv [0]),
+                          -1);
+      }
 
   return 0;
 }
@@ -57,13 +74,16 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 static void
 create_consumer (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                  CosNotifyChannelAdmin::EventChannel_ptr ec,
-                 Notify_Test_Client* client)
+                 Notify_Test_Client& client,
+                 Consumer_Options const& options)
 {
+  // _connect() transfers the servant's initial reference to its POA.
+  Notify_Push_Consumer* consumer {};
   ACE_NEW_THROW_EX (consumer,
-    Notify_Push_Consumer ("Consumer", numEvents, useFilter, *client),
-    CORBA::NO_MEMORY ());
+                    Notify_Push_Consumer (options.event_count, options.use_filter, client),
+                    CORBA::NO_MEMORY ());
 
-  consumer->init (client->root_poa ());
+  consumer->init (client.root_poa ());
 
   consumer->_connect (admin, ec);
 }
@@ -75,32 +95,32 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     Consumer_Client client;
 
     int const status = client.init (argc, argv);
-    ACE_UNUSED_ARG(status);
-    ACE_ASSERT(status == 0);
+    if (status != 0)
+    {
+      return 1;
+    }
 
     CosNotifyChannelAdmin::EventChannel_var ec =
       client.create_event_channel ("MyEventChannel", true);
 
-    CosNotifyChannelAdmin::AdminID adminid = 0;
+    CosNotifyChannelAdmin::AdminID admin_id {};
     CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
-      ec->new_for_consumers(CosNotifyChannelAdmin::AND_OP, adminid);
+      ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP, admin_id);
 
     ACE_ASSERT (!CORBA::is_nil (consumer_admin.in ()));
 
-    if (useFilter)
-    {
-      CosNotifyFilter::FilterFactory_var ffact =
-        ec->default_filter_factory ();
-
-      CosNotifyFilter::Filter_var filter =
-        ffact->create_filter (GRAMMAR);
-
-      if (CORBA::is_nil (filter.in ()))
+    if (client.options ().use_filter)
       {
-        ACE_ERROR ((LM_ERROR,
-          " (%P|%t) Consumer unable to initialize filter.\n"));
-        return 1;
-      }
+        CosNotifyFilter::FilterFactory_var ffact = ec->default_filter_factory ();
+
+        CosNotifyFilter::Filter_var filter = ffact->create_filter (grammar);
+
+        if (CORBA::is_nil (filter.in ()))
+          {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT (" (%P|%t) Consumer unable to initialize filter.\n")));
+            return 1;
+          }
 
         CosNotifyFilter::ConstraintExpSeq constraint_list (1);
         constraint_list.length (1);
@@ -118,14 +138,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::ORB_ptr const orb = client.orb ();
 
-    CORBA::Object_var object =
-      orb->string_to_object (ior);
+    CORBA::Object_var object = orb->string_to_object (client.options ().ior);
 
     sig_var sig = sig::_narrow (object.in ());
 
     ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
-    create_consumer (consumer_admin.in (), ec.in (), &client);
+    create_consumer (consumer_admin.in (), ec.in (), client, client.options ());
 
     ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 

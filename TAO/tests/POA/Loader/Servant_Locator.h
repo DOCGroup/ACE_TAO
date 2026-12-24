@@ -17,7 +17,6 @@
 #include "tao/ORB.h"
 
 #include "ace/DLL.h"
-#include "ace/SString.h"
 #include "ace/Log_Msg.h"
 
 /**
@@ -89,13 +88,6 @@ public:
                    PortableServer::Servant the_servant) override;
 
 private:
-  /// The name of the dll containing the servant.
-  ACE_CString dllname_;
-
-  /// The symbol which on getting invoked will give us the servant
-  /// pointer.
-  ACE_CString create_symbol_;
-
   /// The ACE_DLL object which performs the task of loading the dll
   /// and accessing it.
   ACE_DLL dll_;

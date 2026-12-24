@@ -23,8 +23,7 @@
 
 #include "asnmp/smival.h"
 
-// TODO get rid of this constant
-inline constexpr int INTOUTBUF = 15;  // largest ASCII formatted integer
+inline constexpr size_t INTOUTBUF = 3 * sizeof (long) + 2;
 
 /// @name Integer classes.
 /// These classes wrap integers in Value objects to provide a consistent
@@ -41,8 +40,7 @@ public:
   explicit SnmpUInt32 (unsigned long const i = 0);
   SnmpUInt32 (SnmpUInt32 const &c);
 
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-  ~SnmpUInt32() override;
+  ~SnmpUInt32 () override = default;
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -54,7 +52,7 @@ public:
   SnmpUInt32 &operator= (SnmpUInt32 const &uli);
 
   /// otherwise, behave like an unsigned long int
-  operator unsigned long();
+  operator unsigned long() const;
 
   /// get a printable ASCII value
   char const *to_string () override;
@@ -74,8 +72,6 @@ protected:
   char output_buffer[INTOUTBUF] {};
 };
 
-
-// 32 bit signed integer class
   /**
    * @class SnmpInt32
    *
@@ -84,14 +80,11 @@ protected:
 class ASNMP_Export SnmpInt32 : public SnmpSyntax
 {
 public:
-  /// constructor with value
   SnmpInt32 (long const i = 0);
 
-  /// constructor with value
   SnmpInt32 (SnmpInt32 const &c);
 
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-  ~SnmpInt32() override;
+  ~SnmpInt32 () override = default;
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -103,7 +96,7 @@ public:
   SnmpInt32 &operator= (SnmpInt32 const &li);
 
   /// otherwise, behave like a long int
-  operator long();
+  operator long() const;
 
   /// create a new instance of this Value
   SnmpSyntax *clone() const override;

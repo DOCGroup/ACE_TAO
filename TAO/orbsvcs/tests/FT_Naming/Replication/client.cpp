@@ -23,7 +23,8 @@ class My_Test_Object :
   public virtual POA_Test_Object
 {
 public:
-  My_Test_Object (CORBA::Short id = 0);
+  explicit My_Test_Object (CORBA::Short id = 0);
+
   ~My_Test_Object () override;
 
   /// Sets the object ID.
@@ -31,7 +32,6 @@ public:
 
   /// Gets the object ID.
   CORBA::Short id () override;
-  // Gets id.
 
 private:
   short id_;
@@ -72,67 +72,69 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int i;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'b':
-        i = ACE_OS::atoi(get_opts.opt_arg ());
-        if (i<2)
+  {
+      switch (c)
         {
-          ACE_ERROR((LM_ERROR,
-                     ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
-          ACE_OS::exit(1);
+        case 'b':
+          i = ACE_OS::atoi(get_opts.opt_arg ());
+          if (i<2)
+          {
+            ACE_ERROR((LM_ERROR,
+                       ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
+            ACE_OS::exit(1);
+          }
+          c_breadth = i;
+          break;
+        case 'd':
+          i = ACE_OS::atoi(get_opts.opt_arg ());
+          if (i<2)
+          {
+            ACE_ERROR ((LM_ERROR,
+                       ACE_TEXT ("Invalid depth, must be 2 or more\n")));
+            ACE_OS::exit (1);
+          }
+          c_depth = i;
+          break;
+        case 'o':
+          i = ACE_OS::atoi(get_opts.opt_arg ());
+          if (i<2)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
+            ACE_OS::exit (1);
+          }
+          o_breadth = i;
+          break;
+        case 'p':
+          ns1ref = get_opts.opt_arg ();
+          break;
+        case 't':
+          i = ACE_OS::atoi (get_opts.opt_arg ());
+          if (i<1)
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("Invalid number of test runs. ")
+                        ACE_TEXT ("Must be 1 or more\n")));
+            ACE_OS::exit (1);
+          }
+          test_runs = i;
+          break;
+        case 'q':
+          ns2ref = get_opts.opt_arg ();
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Argument %c \n usage:  %s")
+                             ACE_TEXT (" [-b <breadth of context tree>]")
+                             ACE_TEXT (" [-d <depth of context tree>]")
+                             ACE_TEXT (" [-o <breadth of object tree>]")
+                             ACE_TEXT (" [-t <number of performance test runs>]")
+                             ACE_TEXT (" -p <ior of first name server>")
+                             ACE_TEXT (" -q <ior of second name server>")
+                             ACE_TEXT ("\n")),
+                            -1);
         }
-        c_breadth = i;
-        break;
-      case 'd':
-        i = ACE_OS::atoi(get_opts.opt_arg ());
-        if (i<2)
-        {
-          ACE_ERROR ((LM_ERROR,
-                     ACE_TEXT ("Invalid depth, must be 2 or more\n")));
-          ACE_OS::exit (1);
-        }
-        c_depth = i;
-        break;
-      case 'o':
-        i = ACE_OS::atoi(get_opts.opt_arg ());
-        if (i<2)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
-          ACE_OS::exit (1);
-        }
-        o_breadth = i;
-        break;
-      case 'p':
-        ns1ref = get_opts.opt_arg ();
-        break;
-      case 't':
-        i = ACE_OS::atoi (get_opts.opt_arg ());
-        if (i<1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("Invalid number of test runs. ")
-                      ACE_TEXT ("Must be 1 or more\n")));
-          ACE_OS::exit (1);
-        }
-        test_runs = i;
-        break;
-      case 'q':
-        ns2ref = get_opts.opt_arg ();
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Argument %c \n usage:  %s")
-                           ACE_TEXT (" [-b <breadth of context tree>]")
-                           ACE_TEXT (" [-d <depth of context tree>]")
-                           ACE_TEXT (" [-o <breadth of object tree>]")
-                           ACE_TEXT (" [-t <number of performance test runs>]")
-                           ACE_TEXT (" -p <ior of first name server>")
-                           ACE_TEXT (" -q <ior of second name server>")
-                           ACE_TEXT ("\n")),
-                          -1);
-      }
+  }
 
   CosNaming::NamingContext_var root_context_1;
   CosNaming::NamingContext_var root_context_2;
@@ -343,6 +345,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR ((LM_ERROR,
                         "Was removed after short wait.\n"));
           }
@@ -411,6 +414,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Not on replica --- as it should be.
         if (retried)
           {
+            // Was found on the retry
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT("Was removed after short wait.\n")));
           }

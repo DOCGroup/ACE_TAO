@@ -23,11 +23,12 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_WIN32_Wakeup_Completion : public ACE_WIN32_Asynch_Result
 {
 public:
-  ACE_WIN32_Wakeup_Completion (ACE_Handler::Proxy_Ptr &handler_proxy,
-                               void const *act = nullptr,
-                               ACE_HANDLE event = ACE_INVALID_HANDLE,
-                               int priority = 0,
-                               int signal_number = ACE_SIGRTMIN);
+  explicit ACE_WIN32_Wakeup_Completion (
+    ACE_Handler::Proxy_Ptr &handler_proxy,
+    void const *act = nullptr,
+    ACE_HANDLE event = ACE_INVALID_HANDLE,
+    int priority = 0,
+    int signal_number = ACE_SIGRTMIN);
 
   virtual ~ACE_WIN32_Wakeup_Completion ();
 
@@ -40,9 +41,7 @@ public:
 
 ACE_WIN32_Proactor::ACE_WIN32_Proactor (size_t number_of_threads,
                                         bool used_with_reactor_event_loop)
-  : completion_port_ (0),
-    // This *MUST* be 0, *NOT* ACE_INVALID_HANDLE !!!
-    number_of_threads_ (static_cast<DWORD> (number_of_threads)),
+  : number_of_threads_ (static_cast<DWORD> (number_of_threads)),
     used_with_reactor_event_loop_ (used_with_reactor_event_loop)
 {
   // Create the completion port.
@@ -84,8 +83,8 @@ ACE_WIN32_Proactor::close ()
       for (;;)
         {
           ACE_OVERLAPPED *overlapped {};
-          u_long bytes_transferred = 0;
-          ULONG_PTR completion_key = 0;
+          u_long bytes_transferred {};
+          ULONG_PTR completion_key {};
 
           // Get the next asynchronous operation that completes
           BOOL res = ::GetQueuedCompletionStatus
@@ -507,7 +506,7 @@ ACE_WIN32_Proactor::handle_signal (int, siginfo_t *, ucontext_t *)
   // Perform a non-blocking "poll" for all the I/O events that have
   // completed in the I/O completion queue.
 
-  int result = 0;
+  int result {};
 
   for (ACE_Time_Value timeout (0, 0);
        ;
@@ -567,8 +566,8 @@ int
 ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
 {
   ACE_OVERLAPPED *overlapped {};
-  u_long bytes_transferred = 0;
-  ULONG_PTR completion_key = 0;
+  u_long bytes_transferred {};
+  ULONG_PTR completion_key {};
 
   // Get the next asynchronous operation that completes
   BOOL result = ::GetQueuedCompletionStatus (this->completion_port_,
@@ -679,7 +678,7 @@ ACE_WIN32_Proactor::post_completion (ACE_WIN32_Asynch_Result *result)
   // to the ::PostQueuedCompletionStatus()
   //   error will be extracted later in handle_events()
 
-  DWORD bytes_transferred = 0;
+  DWORD bytes_transferred {};
   void const *completion_key {};
 
   if (result != nullptr)
@@ -723,7 +722,7 @@ ACE_WIN32_Proactor::post_wakeup_completions (int how_many)
 {
   ACE_WIN32_Wakeup_Completion *wakeup_completion {};
 
-  for (ssize_t ci = 0; ci < how_many; ++ci)
+  for (ssize_t ci {}; ci < how_many; ++ci)
     {
       ACE_NEW_RETURN
         (wakeup_completion,

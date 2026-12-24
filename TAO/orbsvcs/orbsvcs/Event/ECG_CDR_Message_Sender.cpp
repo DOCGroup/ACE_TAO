@@ -229,14 +229,14 @@ TAO_ECG_CDR_Message_Sender::send_fragment (ACE_INET_Addr const &addr,
   iov[0].iov_len  = cdr.begin ()->length ();
 
   ssize_t const n = this->dgram ().send (iov, iovcnt, addr);
-  size_t expected_n = 0;
+  size_t expected_n {};
   for (int i {}; i < iovcnt; ++i)
     {
       expected_n += iov[i].iov_len;
     }
   if (n > 0 && size_t(n) != expected_n)
     {
-      ORBSVCS_ERROR ((LM_ERROR, ("Sent only %d out of %d bytes "
+      ORBSVCS_ERROR ((LM_ERROR, ("Sent only %b out of %B bytes "
                               "for mcast fragment.\n"),
                   n,
                   expected_n));

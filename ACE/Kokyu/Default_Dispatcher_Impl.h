@@ -21,6 +21,7 @@
 #include "Dispatcher_Impl.h"
 #include "Dispatcher_Task.h"
 #include <memory>
+#include <vector>
 
 namespace Kokyu
 {
@@ -49,16 +50,14 @@ namespace Kokyu
 
   private:
     using Dispatcher_Task_Auto_Ptr = std::unique_ptr<Dispatcher_Task>;
-    std::unique_ptr<Dispatcher_Task_Auto_Ptr[]> tasks_;
-    int ntasks_;
-    ConfigInfoSet curr_config_info_;
-    int activated_;
+    std::vector<Dispatcher_Task_Auto_Ptr> tasks_;
+    size_t activated_task_count_ {};
   };
 
   class Shutdown_Task_Command : public Dispatch_Command
   {
   public:
-    Shutdown_Task_Command (ACE_Allocator *mb_allocator = nullptr);
+    explicit Shutdown_Task_Command (ACE_Allocator *mb_allocator = nullptr);
 
     /// Command callback
     int execute () override;

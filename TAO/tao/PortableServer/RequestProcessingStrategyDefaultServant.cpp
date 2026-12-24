@@ -79,9 +79,7 @@ namespace TAO
       PortableServer::ObjectId const & system_id,
       PortableServer::Servant & servant)
     {
-      TAO_Servant_Location location = TAO_Servant_Location::Not_Found;
-
-      location = this->poa_->servant_present (system_id, servant);
+      TAO_Servant_Location location = this->poa_->servant_present (system_id, servant);
 
       if (location == TAO_Servant_Location::Not_Found)
         {
@@ -102,7 +100,7 @@ namespace TAO
       TAO::Portable_Server::POA_Current_Impl &poa_current_impl,
       bool & /*wait_occurred_restart_call*/)
     {
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
 
       servant = this->poa_->find_servant (system_id,
                                           servant_upcall,

@@ -1,6 +1,4 @@
 #include "Foo_i.h"
-#include "ace/OS_NS_string.h"
-
 
 Foo_i::Foo_i (CORBA::ORB_ptr orb,
               SecurityLevel3::SecurityCurrent_ptr current)
@@ -24,7 +22,7 @@ Foo_i::baz ()
               "\n"
               "ClientCredentials ID\n"
               "====================\n"
-              "%s\n",
+              "%C\n",
               id.in ()));
 }
 

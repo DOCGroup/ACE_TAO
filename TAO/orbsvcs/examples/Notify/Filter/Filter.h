@@ -7,6 +7,7 @@
 #ifndef NOTIFY_FILTER_CLIENT_H
 #define NOTIFY_FILTER_CLIENT_H
 
+#include <atomic>
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -26,7 +27,7 @@ class Filter_StructuredPushSupplier;
 class FilterClient
 {
  public:
-  FilterClient ();
+  FilterClient () = default;
   ~FilterClient ();
   FilterClient (FilterClient const &) = delete;
   FilterClient &operator= (FilterClient const &) = delete;
@@ -86,7 +87,7 @@ class FilterClient
   CosNotifyChannelAdmin::EventChannel_var ec_ {};
 
   /// The group operator between admin-proxy's.
-  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop_;
+  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop_ {CosNotifyChannelAdmin::AND_OP};
 
   /// Initial qos specified to the factory when creating the EC.
   CosNotification::QoSProperties initial_qos_ {};
@@ -101,19 +102,19 @@ class FilterClient
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 
   /// Consumer #1
-  Filter_StructuredPushConsumer* consumer_1;
+  Filter_StructuredPushConsumer *consumer_1_ {};
 
   /// Consumer #2
-  Filter_StructuredPushConsumer* consumer_2;
+  Filter_StructuredPushConsumer *consumer_2_ {};
 
   /// Supplier #1
-  Filter_StructuredPushSupplier* supplier_1;
+  Filter_StructuredPushSupplier *supplier_1_ {};
 
   /// Supplier #2
-  Filter_StructuredPushSupplier* supplier_2;
+  Filter_StructuredPushSupplier *supplier_2_ {};
 
   /// Set this flag to exit the run loop.
-  CORBA::Boolean done_;
+  std::atomic_bool done_ {};
 };
 
 /**
@@ -134,12 +135,10 @@ class Filter_StructuredPushConsumer
   void connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
   /// Disconnect from the supplier.
-  virtual void disconnect ();
+  void disconnect ();
 
 protected:
-  // = Data members
-
-  /// The callback for <done>
+  /// The callback for @c done().
   FilterClient *filter_ {};
 
   /// The name of this consumer.
@@ -151,17 +150,11 @@ protected:
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  // = Methods
   ~Filter_StructuredPushConsumer () override = default;
 
-  // = NotifyPublish method
-    void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const &removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
-  // = StructuredPushSupplier methods
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
   void disconnect_structured_push_consumer () override;
 };
@@ -173,7 +166,7 @@ class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
  public:
-  Filter_StructuredPushSupplier (char const* my_name);
+  explicit Filter_StructuredPushSupplier (char const *my_name);
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
@@ -187,7 +180,7 @@ class Filter_StructuredPushSupplier
   void disconnect ();
 
   /// Send one event.
-  virtual void send_event (CosNotification::StructuredEvent const& event);
+  void send_event (CosNotification::StructuredEvent const &event);
 
 protected:
   /// The name of this consumer.
@@ -199,15 +192,11 @@ protected:
   /// This supplier's id.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
-  // = Protected Methods
   ~Filter_StructuredPushSupplier () override = default;
 
-  // = NotifySubscribe
-  void subscription_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const &removed) override;
+  void subscription_change (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed) override;
 
-  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
 

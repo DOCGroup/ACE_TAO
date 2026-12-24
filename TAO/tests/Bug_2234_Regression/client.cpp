@@ -3,19 +3,18 @@
 // The bug manifests itself in the server.
 
 #include "TestC.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_string.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+#include <cstring>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'k':
@@ -31,6 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -39,13 +39,14 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::Boolean testFailed {};
+  ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
   ACE_DEBUG( (LM_INFO, "Regression test for Bug 2234 (Interceptor arg list with var len out params)\n"));
   try
   {
     CORBA::ORB_var
        orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, ior) != 0)
     {
       return 1;
     }
@@ -57,9 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Long
        aL= 1,
-       bL,
+       bL {},
        cL= 3,
-       rL= 0;
+       rL {};
     ACE_DEBUG( (LM_INFO, ". Long()            "));
     rL= foo->TestLong( aL, bL, cL);
     ACE_DEBUG( (LM_INFO, "a is %d, b is %d, c is %d, r is %d:  ", aL, bL, cL, rL));
@@ -334,10 +335,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG( (LM_INFO, ". Any()             "));
     rA= foo->TestAny( aA.in(), bA.out(), cA.inout());
     CORBA::Boolean
-       aB,
-       bB,
-       cB,
-       rB;
+       aB {},
+       bB {},
+       cB {},
+       rB {};
     ACE_DEBUG( (LM_INFO, "a is "));
     if (0 != (aB= (aA>>= aL)))
     {
@@ -405,7 +406,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG( (LM_INFO, ". MyArray()     "));
       Test::MyArray_var arr_ret = foo->TestArray (arr_a, arr_b.out (), arr_c);
-      CORBA::ULong zero (0), one (1); //Use ULong to avoid ambiguity
+      CORBA::ULong const zero (0), one (1); //Use ULong to avoid ambiguity
       if (arr_c[0].length () != 1 || arr_c[0][0] != 24)
         {
           ACE_DEBUG( (LM_ERROR, "arr_c[0] is wrong\n")); testFailed = true;

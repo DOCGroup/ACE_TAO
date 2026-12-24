@@ -11,13 +11,9 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/Sched_Params.h"
-#include <memory>
 #include "ace/OS_NS_unistd.h"
 
-
-int config_run = 0;
-
-int parse_args (int argc, ACE_TCHAR *argv[]);
+int parse_args (int argc, ACE_TCHAR *argv[], bool &config_run);
 
 using RECONFIG_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
@@ -32,10 +28,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      bool config_run {};
+      if (parse_args (argc, argv, config_run) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      "Usage: Service [-o IOR_file_name]\n"));
+                      ACE_TEXT ("Usage: Service [-c]\n")));
           return 1;
         }
 
@@ -113,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Let's say that the execution time for event 1 is 2
       // milliseconds...
-      ACE_Time_Value tv (0, 2000);
+      ACE_Time_Value tv {0, 2000};
       TimeBase::TimeT time {};
       ORBSVCS_Time::Time_Value_to_TimeT (time, tv);
       scheduler->set (consumer_rt_info1,
@@ -208,7 +205,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1,
                       RtecScheduler::OPERATION);
 
-      RtecEventComm::EventSourceID const supplier_id = 1;
+      RtecEventComm::EventSourceID const supplier_id {1};
       ACE_SupplierQOS_Factory supplier_qos;
       supplier_qos.insert (supplier_id,
                            ACE_ES_EVENT_UNDEFINED,
@@ -245,9 +242,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (config_run)
         {
           ACE_DEBUG ((LM_DEBUG, "Computing schedule\n"));
-          RtecScheduler::RT_Info_Set_var infos;
+          RtecScheduler::RT_Info_Set_var computed_infos;
           RtecScheduler::Dependency_Set_var deps;
-          RtecScheduler::Config_Info_Set_var configs;
+          RtecScheduler::Config_Info_Set_var computed_configs;
           RtecScheduler::Scheduling_Anomaly_Set_var anomalies;
 
           // Obtain the range of valid priorities in the current
@@ -259,15 +256,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           int const max_os_priority = ACE_Sched_Params::priority_max (ACE_SCHED_FIFO, ACE_SCOPE_THREAD);
           scheduler->compute_scheduling (min_os_priority,
                                          max_os_priority,
-                                         infos.out (),
+                                         computed_infos.out (),
                                          deps.out (),
-                                         configs.out (),
+                                         computed_configs.out (),
                                          anomalies.out ());
 
           // Dump the schedule to a file..
-          ACE_Scheduler_Factory::dump_schedule (infos.in (),
+          ACE_Scheduler_Factory::dump_schedule (computed_infos.in (),
                                                 deps.in (),
-                                                configs.in (),
+                                                computed_configs.in (),
                                                 anomalies.in (),
                                                 ACE_TEXT("schedule.out"));
         }
@@ -288,6 +285,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       event2[0].header.source = supplier_id;
       event2[0].header.ttl = 1;
 
+      ACE_Time_Value const push_interval {0, 10000};
       for (int i = 0; i != 200; ++i)
         {
           if (i % 2 == 0)
@@ -299,8 +297,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               consumer_proxy->push (event2);
             }
 
-          ACE_Time_Value rate (0, 10000);
-          ACE_OS::sleep (rate);
+          ACE_OS::sleep (push_interval);
         }
 
       // We should do a lot of cleanup (disconnect from the EC,
@@ -315,26 +312,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+int parse_args (int argc, ACE_TCHAR *argv[], bool &config_run)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'c':
-        config_run = 1;
+        config_run = true;
         break;
 
       case '?':
       default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-c (config run)"
-                           "\n",
-                           argv [0]),
-                          -1);
+        return -1;
       }
   // Indicates successful parsing of the command line
   return 0;

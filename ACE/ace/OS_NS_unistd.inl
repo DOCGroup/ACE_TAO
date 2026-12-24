@@ -7,6 +7,8 @@
 #include "ace/OS_Memory.h"
 #include "ace/Truncate.h"
 
+#include <memory>
+
 #if defined (ACE_HAS_CLOCK_GETTIME)
 # include "ace/os_include/os_time.h"
 #endif /* ACE_HAS_CLOCK_GETTIME */
@@ -412,14 +414,15 @@ ACE_OS::getcwd (wchar_t *buf, size_t size)
 #  if defined (ACE_WIN32)
   return ::_wgetcwd (buf, static_cast<int> (size));
 #  else
-  char *narrow_buf = new char[size];
-  char *result = nullptr;
-  result = ACE_OS::getcwd (narrow_buf, size);
+  std::unique_ptr<char[]> narrow_buf = std::make_unique<char[]> (size);
+  char *result {ACE_OS::getcwd (narrow_buf.get (), size)};
+  if (result == nullptr)
+    {
+      return nullptr;
+    }
   ACE_Ascii_To_Wide wide_buf (result);
-  delete [] narrow_buf;
-  if (result != 0)
-    ACE_OS::strsncpy (buf, wide_buf.wchar_rep (), size);
-  return result == 0 ? 0 : buf;
+  ACE_OS::strsncpy (buf, wide_buf.wchar_rep (), size);
+  return buf;
 #  endif /* ACE_WIN32 */
 }
 #endif /* ACE_HAS_WCHAR */
@@ -542,7 +545,7 @@ ACE_OS::hostname (char name[], size_t maxnamelen)
                                             ace_result_), int, -1);
   }
 #elif defined (ACE_MQX)
-  const int enet_device = 0;
+  const int enet_device {};
   IPCFG_IP_ADDRESS_DATA ip_data;
   if (ipcfg_get_ip (enet_device, &ip_data))
   {
@@ -613,7 +616,7 @@ ACE_OS::isatty (ACE_HANDLE handle)
   return 0;
 #else
   int const fd = ::_open_osfhandle (intptr_t (handle), 0);
-  int status = 0;
+  int status {};
   if (fd != -1)
     {
       status = ::_isatty (fd);
@@ -741,13 +744,10 @@ ACE_OS::read (ACE_HANDLE handle, void *buf, size_t len)
   return MQX_Filesystem::inst ().read (handle, reinterpret_cast<unsigned char *> (buf), len);
 
 #else
-
-  ssize_t result;
-
 # if defined (ACE_HAS_CHARPTR_SOCKOPT)
-  ACE_OSCALL (::read (handle, static_cast <char *> (buf), len), ssize_t, result);
+  ssize_t const result = ::read (handle, static_cast<char *> (buf), len);
 # else
-  ACE_OSCALL (::read (handle, buf, len), ssize_t, result);
+  ssize_t const result = ::read (handle, buf, len);
 # endif /* ACE_HAS_CHARPTR_SOCKOPT */
 
 # if !(defined (EAGAIN) && defined (EWOULDBLOCK) && EAGAIN == EWOULDBLOCK)
@@ -817,7 +817,7 @@ ACE_OS::pipe (ACE_HANDLE fds[])
   ACE_NOTSUP_RETURN (-1);
 # elif defined (ACE_WIN32)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL
-                        (::CreatePipe (&fds[0], &fds[1], 0, 0),
+                        (::CreatePipe (fds, fds + 1, 0, 0),
                          ace_result_), int, -1);
 # else
   return ::pipe (fds);
@@ -1022,7 +1022,7 @@ ACE_OS::swab (void const *src,
 
   char const *from = static_cast<char const*> (src);
   char *to = static_cast<char *> (dest);
-  ssize_t ptr = 0;
+  ssize_t ptr {};
   for (ptr = 1; ptr < length; ptr += 2)
     {
       char p = from[ptr];
@@ -1031,7 +1031,9 @@ ACE_OS::swab (void const *src,
       to[ptr  ] = q;
     }
   if (ptr == length) /* I.e., if length is odd, */
-    to[ptr-1] = 0;   /* then pad with a NUL. */
+    {
+      to[ptr-1] = 0;   /* then pad with a NUL. */
+    }
 #elif defined (ACE_HAS_NONCONST_SWAB)
   char const *tmp = static_cast<char const*> (src);
   char *from = const_cast<char *> (tmp);

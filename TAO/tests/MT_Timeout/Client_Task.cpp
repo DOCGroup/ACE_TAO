@@ -41,8 +41,8 @@ Client_Task::too_big_difference_calls () const
 int
 Client_Task::svc ()
 {
-  int successful_calls = 0;
-  int timed_out_calls = 0;
+  int successful_call_count {};
+  int timed_out_call_count {};
 
   try
     {
@@ -65,25 +65,18 @@ Client_Task::svc ()
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::ADD_OVERRIDE);
 
-      for (int i = 0; i != this->iterations_; ++i)
+      for (int i {}; i != this->iterations_; ++i)
         {
           int const retval = this->one_iteration ();
 
           if (retval == 1)
             {
-              ++successful_calls;
+              ++successful_call_count;
             }
           else if (retval == 0)
-            ++timed_out_calls;
-
-#if 0
-          if (i % 50 == 0)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) - Client_Task::svc %d / %d iterations\n",
-                          i, this->iterations_));
+              ++timed_out_call_count;
             }
-#endif /* 0 */
         }
     }
   catch (CORBA::Exception const& ex)
@@ -93,8 +86,8 @@ Client_Task::svc ()
     }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
-  this->successful_calls_ += successful_calls;
-  this->timed_out_calls_  += timed_out_calls;
+  this->successful_calls_ += successful_call_count;
+  this->timed_out_calls_  += timed_out_call_count;
 
   return 0;
 }
@@ -104,7 +97,7 @@ Client_Task::validate_connection ()
 {
   try
     {
-      for (int i = 0; i != 100; ++i)
+      for (int i {}; i != 100; ++i)
         {
           (void) this->sleep_service_->go_to_sleep (0);
         }

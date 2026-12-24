@@ -14,8 +14,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "tao/Storable_Base.h"
-
-#include "ace/SString.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -31,7 +30,7 @@ namespace TAO
     /// @name Factory methods
     /// @{
 
-    virtual Storable_Base *create_stream(const ACE_CString & file,
+    virtual Storable_Base *create_stream (std::string const &file,
                                          char const *mode,
                                          bool use_backup =
                                          Storable_Base::use_backup_default) = 0;

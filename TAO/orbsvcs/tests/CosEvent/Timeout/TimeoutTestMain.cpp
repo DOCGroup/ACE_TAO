@@ -4,15 +4,42 @@
 #include "orbsvcs/CosEventChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"
 
+#include <cstring>
 #include <memory>
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_unistd.h"
 
-namespace
+static char const forty_bytes[] = "1234567890123456789012345678901234567890";
+
+struct Test_Options
 {
-  const char *forty_bytes = "1234567890123456789012345678901234567890";
+  bool consumer {};
+  bool supplier {};
+  bool hang {};
+};
+
+static Test_Options
+parse_options (int argc, ACE_TCHAR *argv[])
+{
+  Test_Options options {};
+  for (int i {1}; i < argc; ++i)
+    {
+      if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-consumer")) == 0)
+        {
+          options.consumer = true;
+        }
+      else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-supplier")) == 0)
+        {
+          options.supplier = true;
+        }
+      else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-hang")) == 0)
+        {
+          options.hang = true;
+        }
+    }
+  return options;
 }
 
 struct SupplierTask : ACE_Task_Base
@@ -30,9 +57,11 @@ struct SupplierTask : ACE_Task_Base
   SupplierTask &operator= (SupplierTask const &) = delete;
   SupplierTask &operator= (SupplierTask &&) = delete;
 
-  CosEventChannelAdmin::ProxyPushConsumer_var consumer_;
-  CORBA::ORB_var orb_;
+private:
+  CosEventChannelAdmin::ProxyPushConsumer_var const consumer_;
+  CORBA::ORB_var const orb_;
 
+public:
   int svc () override
   {
     // Create an event (just a string in this case).
@@ -82,22 +111,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Found the EventChannel.\n")));
 
-      bool consumer = false;
-      bool supplier = false;
-      bool hang = false;
-      for (int i=1; i < argc; ++i)
-        {
-          if (0 == ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-consumer")))
-            consumer = true;
-          else if (0 == ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-supplier")))
-            supplier = true;
-          else if (0 == ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-hang")))
-            hang = true;
-        }
+      Test_Options const options = parse_options (argc, argv);
 
-      TestEventConsumer_i servant (orb.in (), hang);
+      TestEventConsumer_i servant (orb.in (), options.hang);
 
-      if (consumer)
+      if (options.consumer)
         {
           // Register it with the RootPOA.
           obj = orb->resolve_initial_references ("RootPOA");
@@ -124,8 +142,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           servant.activate ();
         }
 
-      std::unique_ptr<SupplierTask> pST;
-      if (supplier)
+      std::unique_ptr<SupplierTask> supplier_task;
+      if (options.supplier)
         {
           // The supplier will use its own ORB.
           CORBA::String_var const ec_str = orb->object_to_string (ec.in ());
@@ -153,10 +171,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           consumer->connect_push_supplier
             (CosEventComm::PushSupplier::_nil ());
 
-          SupplierTask *tmp = 0;
-          ACE_NEW_RETURN (tmp, SupplierTask (consumer.in (), s_orb.in ()), -1);
-          pST.reset (tmp);
-          pST->activate ();
+          supplier_task = std::make_unique<SupplierTask> (consumer.in (), s_orb.in ());
+          supplier_task->activate ();
         }
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Ready to receive events...\n")));

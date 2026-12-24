@@ -32,10 +32,10 @@ class Client_Task : public ACE_Task_Base
 
 private:
   /// Borrowed command-line path; argv outlives this task.
-  ACE_TCHAR const *input_;
+  ACE_TCHAR const * const input_;
 
   /// Client ORB.
-  CORBA::ORB_var corb_;
+  CORBA::ORB_var const corb_;
 };
 
 #include /**/ "ace/post.h"

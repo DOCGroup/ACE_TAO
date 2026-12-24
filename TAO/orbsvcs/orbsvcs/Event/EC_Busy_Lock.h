@@ -26,7 +26,7 @@ template<class Adaptee>
 class TAO_EC_Busy_Lock_Adapter
 {
 public:
-  TAO_EC_Busy_Lock_Adapter (Adaptee* adaptee);
+  explicit TAO_EC_Busy_Lock_Adapter (Adaptee* adaptee);
 
   /// @name ACE_Lock methods
   /// @{

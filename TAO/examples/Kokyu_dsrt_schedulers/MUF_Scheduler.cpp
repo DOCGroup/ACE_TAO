@@ -1,10 +1,12 @@
 #include "MUF_Scheduler.h"
-#include <cstring>
 #include "Kokyu_qosC.h"
 #include "utils.h"
 #include "tao/RTScheduling/Request_Interceptor.h"
 #include "tao/CodecFactory/CodecFactory.h"
 #include "tao/ORB_Constants.h"
+
+#include <cstring>
+#include <utility>
 
 MUF_Sched_Param_Policy::MUF_Sched_Param_Policy () = default;
 
@@ -139,11 +141,8 @@ MUF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const
 #endif
 
 #ifdef KOKYU_DSRT_LOGGING
-  int int_guid;
-  ACE_OS::memcpy (&int_guid,
-                  guid.get_buffer (),
-                  guid.length ());
-  ACE_DEBUG ((LM_DEBUG, "(%t|%T): guid is %d\n", int_guid));
+  size_t const guid_value = guid_to_size_t (guid);
+  ACE_DEBUG ((LM_DEBUG, "(%t|%T): guid is %B\n", guid_value));
 #endif
 
   MUF_Scheduler_Traits::QoSDescriptor_t qos;
@@ -186,11 +185,8 @@ MUF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const & 
   ACE_UNUSED_ARG ((implicit_sched_param));
 
 #ifdef KOKYU_DSRT_LOGGING
-  int int_guid ;
-  ACE_OS::memcpy (&int_guid,
-                  guid.get_buffer (),
-                  guid.length ());
-  ACE_DEBUG ((LM_DEBUG, "(%t|%T): update_sched_seg::guid is %d\n", int_guid));
+  size_t const guid_value = guid_to_size_t (guid);
+  ACE_DEBUG ((LM_DEBUG, "(%t|%T): update_sched_seg::guid is %B\n", guid_value));
 #endif
 
   MUF_Scheduling::SchedulingParameterPolicy_var sched_param_policy =
@@ -211,11 +207,8 @@ MUF_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid
                                        char const *)
 {
 #ifdef KOKYU_DSRT_LOGGING
-  int int_guid;
-  ACE_OS::memcpy (&int_guid,
-                  guid.get_buffer (),
-                  guid.length ());
-  ACE_DEBUG ((LM_DEBUG, "(%t|%T) call to end_sched_segment for guid %d\n", int_guid));
+  size_t const guid_value = guid_to_size_t (guid);
+  ACE_DEBUG ((LM_DEBUG, "(%t|%T) call to end_sched_segment for guid %B\n", guid_value));
 #endif
 
   kokyu_dispatcher_->cancel_schedule (guid);
@@ -238,7 +231,7 @@ MUF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
               "(%t|%T): send_request "
-              "from \"%s\"\n",
+              "from \"%C\"\n",
               operation.in ()));
 #endif
 
@@ -279,13 +272,10 @@ MUF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
       criticality = sched_param->criticality;
 
 #ifdef KOKYU_DSRT_LOGGING
-      int int_guid;
-      ACE_OS::memcpy (&int_guid,
-                      guid->get_buffer (),
-                      guid->length ());
+      size_t const guid_value = guid_to_size_t (guid.in ());
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T): send_request guid = %d\n",
-                  int_guid));
+                  "(%t|%T): send_request guid = %B\n",
+                  guid_value));
 #endif
 
       //Fill the guid in the SC Qos struct
@@ -298,7 +288,7 @@ MUF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
       sc_qos_as_any <<= sc_qos;
 
       CORBA::OctetSeq_var cdtmp = codec_->encode (sc_qos_as_any);
-      sc.context_data = cdtmp.in ();
+      sc.context_data = std::move (*cdtmp.ptr ());
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG,
@@ -338,13 +328,14 @@ MUF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
 #endif
 
   RTScheduling::Current::IdType guid;
+  RTScheduling::Current::IdType const *schedule_guid = &guid;
 
   CORBA::String_var operation = ri->operation ();
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
               "(%t|%T): receive_request from "
-              "\"%s\"\n",
+              "\"%C\"\n",
               operation.in ()));
 #endif
 
@@ -372,12 +363,8 @@ MUF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
     }
   else
     {
-      CORBA::OctetSeq oc_seq = CORBA::OctetSeq (sc->context_data.length (),
-                                                 sc->context_data.length (),
-                                                 sc->context_data.get_buffer (),
-                                                 0);
       CORBA::Any sc_qos_as_any;
-      CORBA::Any_var scqostmp = codec_->decode (oc_seq);
+      CORBA::Any_var scqostmp = codec_->decode (sc->context_data);
       sc_qos_as_any = scqostmp.in ();
       //Don't store in a _var, since >>= returns a pointer to an
       //internal buffer and we are not supposed to free it.
@@ -392,20 +379,17 @@ MUF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
 
       ACE_NEW (guid_out.ptr (),
                RTScheduling::Current::IdType);
-      guid_out.ptr ()->length (guid.length ());
-      *(guid_out.ptr ()) = guid;
 
 #ifdef KOKYU_DSRT_LOGGING
-      int int_guid;
-      ACE_OS::memcpy (&int_guid,
-                      guid.get_buffer (),
-                      guid.length ());
+      size_t const guid_value = guid_to_size_t (guid);
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t|%T): Criticality = %d, guid = %d "
+                  "(%t|%T): Criticality = %d, guid = %B "
                   "in recvd service context\n",
                   criticality,
-                  int_guid));
+                  guid_value));
 #endif
+      *(guid_out.ptr ()) = std::move (guid);
+      schedule_guid = guid_out.ptr ();
       MUF_Scheduling::SchedulingParameter sched_param;
       sched_param.criticality = criticality;
       sched_param.deadline = deadline;
@@ -417,7 +401,7 @@ MUF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
   qos.deadline_ = deadline;
   qos.exec_time_ = exec_time;
 
-  this->kokyu_dispatcher_->schedule (guid, qos);
+  this->kokyu_dispatcher_->schedule (*schedule_guid, qos);
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG, "(%t|%T): receive_request interceptor done\n"));
@@ -438,7 +422,7 @@ MUF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
-              "(%t|%T): send_reply from \"%s\"\n",
+              "(%t|%T): send_reply from \"%C\"\n",
               ri->operation ()));
 #endif
 
@@ -491,7 +475,7 @@ MUF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
       sc_qos_as_any <<= sc_qos;
 
       CORBA::OctetSeq_var cdtmp = codec_->encode (sc_qos_as_any);
-      sc.context_data = cdtmp.in ();
+      sc.context_data = std::move (*cdtmp.ptr ());
 
       // Add this context to the service context list.
       ri->add_reply_service_context (sc, true);
@@ -534,7 +518,7 @@ MUF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
               "(%t|%T):receive_reply from "
-              "\"%s\"\n",
+              "\"%C\"\n",
               opname.c_str ()));
 #endif
 
@@ -557,16 +541,12 @@ MUF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
     }
   else
     {
-      CORBA::OctetSeq oc_seq = CORBA::OctetSeq (sc->context_data.length (),
-                                                sc->context_data.length (),
-                                                sc->context_data.get_buffer (),
-                                                0);
 
       //Don't store in a _var, since >>= returns a pointer to an internal buffer
       //and we are not supposed to free it.
       Kokyu::Svc_Ctxt_DSRT_QoS const *sc_qos_ptr {};
       CORBA::Any sc_qos_as_any;
-      CORBA::Any_var scqostmp = codec_->decode (oc_seq);
+      CORBA::Any_var scqostmp = codec_->decode (sc->context_data);
       sc_qos_as_any = scqostmp.in ();
       sc_qos_as_any >>= sc_qos_ptr;
 

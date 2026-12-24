@@ -22,7 +22,7 @@ public:
   Foo_C_cust_op1 (Foo_C_cust_op1 &&) = delete;
   Foo_C_cust_op1 & operator= (Foo_C_cust_op1 const &) = delete;
   Foo_C_cust_op1 & operator= (Foo_C_cust_op1 &&) = delete;
-  Foo_C_cust_op1(Foo_C_i* servant);
+  explicit Foo_C_cust_op1(Foo_C_i* servant);
   ~Foo_C_cust_op1() override;
 
   void result();

@@ -21,18 +21,14 @@ public:
   /// Called after a new connection has been accepted.
   void open (ACE_HANDLE handle,
              ACE_Message_Block &message_block) override;
-  // This is called after the new connection has been accepted.
 
 protected:
-  // These methods are called by the framework
-
-  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
-  // This is called when asynchronous <read> operation from the socket
-  // complete.
+  /// @name Framework callbacks
+  /// @{
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
   void handle_write_file (ACE_Asynch_Write_File::Result const &result) override;
-  // This is called when an asynchronous <write> to the file
-  // completes.
+  /// @}
 
 private:
   /// Initiates an asynchronous read operation on the socket.

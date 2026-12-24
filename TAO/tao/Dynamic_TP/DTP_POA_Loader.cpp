@@ -14,10 +14,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_POA_Loader::~TAO_DTP_POA_Loader () = default;
-
-TAO_DTP_POA_Loader::TAO_DTP_POA_Loader () = default;
-
 int
 TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
 {
@@ -62,7 +58,7 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
 
   repo->init (0, nullptr);
 
-  for (int curarg {}; curarg < argc; curarg++)
+  for (int curarg {}; curarg < argc; ++curarg)
     {
       if (TAO_debug_level > 0)
         {
@@ -111,8 +107,8 @@ int
 TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
                                   TAO_CSD_Strategy_Repository *repo)
 {
-  ACE_CString poa_name;
-  ACE_CString config_name;
+  std::string poa_name;
+  std::string config_name;
   TAO_DTP_POA_Strategy *strategy_container {};
 
   ACE_TCHAR *sep = ACE_OS::strchr (map, ':');
@@ -131,7 +127,7 @@ TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
     }
 
   config_name = ACE_TEXT_ALWAYS_CHAR (sep + 1);
-  *sep = 0;
+  *sep = ACE_TEXT ('\0');
 
   // Now that we have a config name and a null strategy
   // implementation class we can allocate a new instance of a
@@ -144,7 +140,7 @@ TAO_DTP_POA_Loader::load_poa_map (ACE_TCHAR *map,
   sep = ACE_OS::strchr (map, ',');
   while (sep != nullptr)
     {
-      *sep = 0;
+      *sep = ACE_TEXT ('\0');
       poa_name = ACE_TEXT_ALWAYS_CHAR (map);
       repo->add_strategy (poa_name, strategy_container);
       map = sep + 1;

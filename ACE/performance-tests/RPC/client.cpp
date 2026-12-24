@@ -1,14 +1,18 @@
 #include "ace/Stats.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Throughput_Stats.h"
 
 #include "ping.h"
 
+#include <limits>
+#include <memory>
+
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
-  char* host {};
-  int nsamples = 10000;
+  char const *host {};
+  int nsamples {10000};
   int c {};
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -24,7 +28,20 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           break;
 
         case 'i':
-          nsamples = ACE_OS::atoi (getopt.opt_arg ());
+          {
+            ACE_TCHAR *endp {};
+            long const parsed_samples = ACE_OS::strtol (getopt.opt_arg (), &endp, 10);
+            if (endp == getopt.opt_arg ()
+                || *endp != ACE_TEXT ('\0')
+                || parsed_samples <= 0
+                || parsed_samples > (std::numeric_limits<int>::max) ())
+              {
+                ACE_DEBUG ((LM_DEBUG,
+                            "Iteration count must be a positive integer\n"));
+                return 1;
+              }
+            nsamples = static_cast<int> (parsed_samples);
+          }
           break;
         }
     }
@@ -35,10 +52,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       return 1;
     }
 
-  CLIENT *cl =
-    clnt_create (host, PINGPROG, PINGVERS, "tcp");
+  std::unique_ptr<CLIENT, void (*) (CLIENT *)> cl (clnt_create (host, PINGPROG, PINGVERS, "tcp"), clnt_destroy);
 
-  if (cl == 0)
+  if (!cl)
     {
       ACE_DEBUG ((LM_DEBUG, "Cannot create client handle\n"));
       return 1;
@@ -52,7 +68,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       int p {};
-      (void) ping_1 (&p, cl);
+      if (ping_1 (&p, cl.get ()) == nullptr)
+        {
+          ACE_DEBUG ((LM_DEBUG, "RPC ping failed\n"));
+          return 1;
+        }
 
       ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
@@ -61,8 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG, "Calibrating high resolution timer . . ."));
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, " done\n"));
 
   throughput.dump_results ("Client", gsf);

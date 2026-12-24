@@ -43,14 +43,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Predefined_Naming_Contexts::connect failed"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("ACE_Predefined_Naming_Contexts::connect failed")), -1);
     }
 
   // Print contents of naming context
   result = ::print_naming_context (naming_context, 0);
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "print_naming_context failed"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("print_naming_context failed")), -1);
     }
 
   return 0;
@@ -67,7 +67,7 @@ print_naming_context (ACE_Registry::Naming_Context &naming_context,
   int result = naming_context.list (list);
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Context::list"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("ACE_Registry::Naming_Context::list")), -1);
     }
 
   // Iterator through all entries
@@ -79,14 +79,18 @@ print_naming_context (ACE_Registry::Naming_Context &naming_context,
       ACE_Registry::Binding &binding = *i;
 
       if (binding.type () == ACE_Registry::OBJECT)
-        // If object
-        ::print_object (binding.name (),
-                        indentation);
+        {
+          // If object
+          ::print_object (binding.name (),
+                          indentation);
+        }
       else
-        // If context
-        ::print_context (naming_context,
-                         binding.name (),
-                         indentation);
+        {
+          // If context
+          ::print_context (naming_context,
+                           binding.name (),
+                           indentation);
+        }
     }
   return 0;
 }
@@ -118,7 +122,10 @@ print_context (ACE_Registry::Naming_Context &parent,
                                        KEY_READ);
   if (result != 0)
     {
-      ACE_ERROR ((LM_ERROR, "%s %s\n", "ACE_Registry::Naming_Context::resolve_context failed for:", name.c_str ()));
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%s %s\n"),
+                  ACE_TEXT ("ACE_Registry::Naming_Context::resolve_context failed for:"),
+                  name.c_str ()));
     }
   else
     {
@@ -127,7 +134,7 @@ print_context (ACE_Registry::Naming_Context &parent,
                                        indentation + INDENTATION_LEVEL);
       if (result != 0)
         {
-          ACE_ERROR ((LM_ERROR, "%p\n", "print_naming_context failed"));
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("print_naming_context failed")));
         }
     }
 }

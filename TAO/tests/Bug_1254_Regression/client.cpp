@@ -6,7 +6,7 @@ struct Client_Options
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
@@ -34,24 +34,23 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb (CORBA::ORB_init (argc, argv));
+      Client_Options options;
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object (orb->string_to_object (options.ior));
 
-      BlobServer_var blobServer = BlobServer::_narrow(tmp.in());
-      if(CORBA::is_nil(blobServer.in()))
-      {
-          ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
+      BlobServer_var const blob_server (BlobServer::_narrow (object.in ()));
+      if (CORBA::is_nil (blob_server.in ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Nil BlobServer reference <%s>\n"),
                              options.ior),
                             1);
         }
@@ -61,40 +60,40 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       BlobType1 blob1 {};
 
       blob1.length (16384);
-      for(CORBA::ULong i {}; i <  blob1.length(); i++)
+      for (CORBA::ULong i {}; i < blob1.length (); ++i)
         {
-          blob1[i] = i & 255;
+          blob1[i] = static_cast<CORBA::Octet> (i & 0xff);
         }
 
       BlobType2 blob2 {};
 
-      blobServer->test(blob1, blob2);
+      blob_server->test (blob1, blob2);
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - checking reply for ABCDEFGHIJ\n"));
 
-      for(CORBA::ULong i {}; i <  blob1.length(); i++)
+      for (CORBA::ULong i {}; i < blob1.length (); ++i)
         {
           if (blob1[i] != static_cast<CORBA::Octet> ('A' + i))
             {
               ACE_ERROR ((LM_ERROR,
-                         "Error invalid value detected on position <%d> in blob1\n",
+                         "Error invalid value detected on position <%u> in blob1\n",
                          i));
             }
         }
 
-      for(CORBA::ULong i {}; i <  blob2.length(); i++)
+      for (CORBA::ULong i {}; i < blob2.length (); ++i)
         {
          if (blob2[i] != static_cast<CORBA::Octet> ('A' + i))
            {
              ACE_ERROR ((LM_ERROR,
-                        "Error invalid value detected on position <%d> in blob2\n",
+                        "Error invalid value detected on position <%u> in blob2\n",
                         i));
            }
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - shutdown\n"));
 
-      blobServer->shutdown ();
+      blob_server->shutdown ();
 
       orb->destroy ();
     }

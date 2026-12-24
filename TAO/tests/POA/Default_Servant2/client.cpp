@@ -11,7 +11,9 @@
 #include "ace/Read_Buffer.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_fcntl.h"
-#include "ace/OS_NS_unistd.h"
+
+#include <cstring>
+#include <string>
 
 struct Client_Options
 {
@@ -24,10 +26,10 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:f:m:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'd':
         ++TAO_debug_level;
@@ -53,7 +55,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                           -1);
       }
 
-  if (options.ior_file == 0)
+  if (options.ior_file == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR for the servant"), -1);
@@ -66,18 +68,17 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
     {
       // Initialize the ORB
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
+      Client_Options options;
       // Parse the command-line arguments to get the IOR
-      parse_args (argc, argv, options);
-
-      // parse args should catch this, but just in case...
-      if (options.ior_file == 0)
-        return 0;
+      if (parse_args (argc, argv, options) != 0)
+      {
+        return -1;
+      }
 
       // Read the file, and get the IOR
       ACE_HANDLE const input_file = ACE_OS::open (options.ior_file, 0);
@@ -88,8 +89,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              options.ior_file),
                             -1);
         }
-      ACE_Read_Buffer ior_buffer (input_file);
-      char *data = ior_buffer.read ();
+      ACE_Read_Buffer ior_buffer (input_file, true);
+      ACE_Read_Buffer_Unique_Ptr const data (
+        ior_buffer.read (), {ior_buffer.alloc ()});
       if (data == nullptr)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -97,9 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      ACE_CString const ior = data;
-      ior_buffer.alloc ()->free (data);
-      ACE_OS::close (input_file);
+      ACE_CString const ior = data.get ();
 
       CORBA::Object_var object = orb->string_to_object (ior.c_str ());
 
@@ -110,10 +110,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       File::Descriptor_var fd = file_system->open (ACE_TEXT_ALWAYS_CHAR (options.filename),
                                                    O_CREAT | O_RDWR);
 
-      int const message_length = ACE_OS::strlen (options.message) + 1;
+      int const message_length = std::strlen (ACE_TEXT_ALWAYS_CHAR (options.message)) + 1;
       CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (message_length);
-      ACE_OS::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (options.message));
-      File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, 1);
+      std::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (options.message));
+      File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, true);
 
       // write the message to the file
       fd->write (data_sent);
@@ -124,11 +124,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Read back the written message
       File::Descriptor::DataBuffer_var data_received = fd->read (message_length);
 
-      char *result = (char *) &data_received[0];
+      std::string result;
+      if (data_received->length () != 0)
+        {
+          result.assign (reinterpret_cast<char const *> (data_received->get_buffer ()), data_received->length ());
+        }
 
       // print the read message
       ACE_DEBUG ((LM_DEBUG, "%C\n",
-                 result));
+                 result.c_str ()));
 
       // close the file
       fd->destroy ();

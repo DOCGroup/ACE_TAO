@@ -1,3 +1,6 @@
+#ifndef TAO_ORBSVCS_TESTS_SIMPLE_NAMING_CLIENT_H
+#define TAO_ORBSVCS_TESTS_SIMPLE_NAMING_CLIENT_H
+
 /**
  * @file client.h
  * @brief This class tests the facilities to connect to the Naming Service.
@@ -9,6 +12,9 @@
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "tao/Utils/ORB_Manager.h"
 #include "ace/Task.h"
+#include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
+#include <memory>
 
 /**
  * @class Naming_Test
@@ -34,7 +40,7 @@ public:
   virtual int execute (TAO_Naming_Client &root_context) = 0;
 
 protected:
-  Naming_Test (PortableServer::POA_ptr poa);
+  explicit Naming_Test (PortableServer::POA_ptr poa);
 
   PortableServer::POA_var poa_ {};
 };
@@ -50,7 +56,7 @@ protected:
 class Simple_Test : public Naming_Test
 {
 public:
-  Simple_Test (PortableServer::POA_ptr poa);
+  explicit Simple_Test (PortableServer::POA_ptr poa);
 
   /// Execute the simple test code.
   int execute (TAO_Naming_Client &root_context) override;
@@ -95,9 +101,6 @@ private:
    */
   CORBA::String_var name_service_ior_ {};
 
-  // This can be replaced with CORBA::String_var when <string_to_object>
-  // is fixed - this will clean up the memory properly.
-
   /// Holds name used for registering the object with Naming Service.
   CosNaming::Name test_name_ {};
 
@@ -129,7 +132,7 @@ class Tree_Test : public Naming_Test
 {
 public:
   /// Execute the tree test code.
-  Tree_Test (PortableServer::POA_ptr poa);
+  explicit Tree_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 };
 
@@ -149,7 +152,7 @@ class Iterator_Test : public Naming_Test
 {
 public:
   /// Execute the iterator test code.
-  Iterator_Test (PortableServer::POA_ptr poa);
+  explicit Iterator_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 };
 
@@ -176,7 +179,7 @@ class Exceptions_Test : public Naming_Test
 {
 public:
   /// Execute the exceptions test code.
-  Exceptions_Test (PortableServer::POA_ptr poa);
+  explicit Exceptions_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 
 private:
@@ -207,7 +210,7 @@ class Destroy_Test : public Naming_Test
 {
 public:
   /// Execute the destroy test code.
-  Destroy_Test (PortableServer::POA_ptr poa);
+  explicit Destroy_Test (PortableServer::POA_ptr poa);
   int execute (TAO_Naming_Client &root_context) override;
 
 private:
@@ -231,11 +234,10 @@ private:
 class Persistent_Test_Begin : public Naming_Test
 {
 public:
+  using File_Handle = std::unique_ptr<FILE, int (*) (FILE *)>;
+
   /// Constructor.  Takes in an orb pointer.
-  Persistent_Test_Begin (CORBA::ORB_ptr orb,
-                         PortableServer::POA_ptr poa,
-                         FILE* ior_output_file);
-  ~Persistent_Test_Begin () override;
+  Persistent_Test_Begin (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa, File_Handle ior_output_file);
 
   /// Execute the persistent test (part 1) code.
   int execute (TAO_Naming_Client &root_context) override;
@@ -245,7 +247,7 @@ private:
   CORBA::ORB_var orb_ {};
 
   /// File where we output the ior for use by part 2 of persistent test.
-  FILE* file_;
+  File_Handle file_;
 };
 
 /**
@@ -268,7 +270,6 @@ public:
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        PortableServer::POA_ptr poa,
                        ACE_TCHAR const *ior);
-  ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
   int execute (TAO_Naming_Client &root_context) override;
@@ -279,7 +280,7 @@ private:
 
   /// IOR of @c level1_context recorded during the run of part 1 of
   /// persistent test.
-  ACE_TCHAR const* ior_;
+  ACE_TString ior_ {};
 };
 
 /**
@@ -297,7 +298,6 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_List_Test (CORBA::ORB_ptr orb,
                         PortableServer::POA_ptr poa);
-  ~Persistent_List_Test () override;
 
   /// Execute the persistent test (part 3).
   int execute (TAO_Naming_Client &root_context) override;
@@ -322,8 +322,7 @@ private:
 class CosNaming_Client
 {
 public:
-  CosNaming_Client ();
-  ~CosNaming_Client ();
+  CosNaming_Client () = default;
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client &operator= (CosNaming_Client const &) = delete;
   CosNaming_Client (CosNaming_Client &&) = delete;
@@ -356,7 +355,7 @@ private:
 
   /// A pointer to the specific Naming Service test a client will
   /// execute.
-  Naming_Test* test_;
+  std::unique_ptr<Naming_Test> test_ {};
 
   /// Our ORB manager helper class.
   TAO_ORB_Manager orbmgr_;
@@ -364,3 +363,5 @@ private:
   /// Our naming client helper class.
   TAO_Naming_Client naming_client_;
 };
+
+#endif /* TAO_ORBSVCS_TESTS_SIMPLE_NAMING_CLIENT_H */

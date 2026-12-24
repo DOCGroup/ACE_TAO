@@ -47,7 +47,7 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
                             struct netbuf *opt)
 {
   ACE_TRACE ("ACE_TLI_Connector::connect");
-  int result = 0;
+  int result {};
 
   // Only open a new endpoint if we don't already have a valid handle.
 
@@ -71,8 +71,8 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
         }
       else
         {
-          int one = 1;
 #if !defined (ACE_HAS_FORE_ATM_XTI)
+          int one = 1;
           // Reusing the address causes problems with FORE's API. The
           // issue may be that t_optmgmt isn't fully supported by
           // FORE. t_errno is TBADOPT after the t_optmgmt call so

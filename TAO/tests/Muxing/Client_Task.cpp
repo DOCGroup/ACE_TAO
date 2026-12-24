@@ -18,12 +18,12 @@ Client_Task::svc ()
   Test::Payload payload (this->event_size_);
   payload.length (this->event_size_);
 
-  for (CORBA::ULong j = 0; j != payload.length (); ++j)
-    payload[j] = (j % 256);
+  for (CORBA::ULong j {}; j != payload.length (); ++j)
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   try
     {
-      for (int i {}; i != this->event_count_; ++i)
+      for (CORBA::Long i {}; i != this->event_count_; ++i)
         {
           this->receiver_->receive_data (payload);
         }

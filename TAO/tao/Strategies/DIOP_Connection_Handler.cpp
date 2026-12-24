@@ -334,7 +334,7 @@ TAO_DIOP_Connection_Handler::release_os_resources ()
 int
 TAO_DIOP_Connection_Handler::add_transport_to_cache ()
 {
-  ACE_INET_Addr addr;
+  ACE_INET_Addr const addr;
 
   // This function is called by the acceptor to add this
   // transport to the transport cache.  This is really
@@ -380,17 +380,15 @@ TAO_DIOP_Connection_Handler::set_tos (int tos)
           return 0;
         }
 # else /* !IPV6_TCLASS */
-        result = this->peer ().set_option (IPPROTO_IPV6,
-                                           IPV6_TCLASS,
-                                           (int *) &tos ,
-                                           static_cast<int> (sizeof (tos)));
+        {
+          result = this->peer ().set_option (IPPROTO_IPV6, IPV6_TCLASS, &tos, static_cast<int> (sizeof (tos)));
+        }
       else
 # endif /* IPV6_TCLASS */
 #endif /* ACE_HAS_IPV6 */
-      result = this->peer ().set_option (IPPROTO_IP,
-                                         IP_TOS,
-                                         (int *) &tos ,
-                                         static_cast<int> (sizeof (tos)));
+        {
+          result = this->peer ().set_option (IPPROTO_IP, IP_TOS, &tos, static_cast<int> (sizeof (tos)));
+        }
 
       if (TAO_debug_level)
         {
@@ -414,8 +412,7 @@ TAO_DIOP_Connection_Handler::set_tos (int tos)
 int
 TAO_DIOP_Connection_Handler::set_dscp_codepoint (CORBA::Long dscp)
 {
-  int tos = IPDSFIELD_DSCP_DEFAULT << 2;
-  tos = (int)(dscp) << 2;
+  int const tos = static_cast<int> (dscp) << 2;
   this->set_tos (tos);
   return 0;
 }
@@ -433,7 +430,7 @@ TAO_DIOP_Connection_Handler::set_dscp_codepoint (CORBA::Boolean set_network_prio
         {
           CORBA::Long const codepoint = tph->get_dscp_codepoint ();
 
-          tos = (int)(codepoint) << 2;
+          tos = static_cast<int> (codepoint) << 2;
           this->set_tos (tos);
         }
     }

@@ -4,9 +4,8 @@
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 
-
-#ifndef RECONNECTNG_CONSUMER_H
-#define RECONNECTNG_CONSUMER_H
+#ifndef RECONNECTING_CONSUMER_H
+#define RECONNECTING_CONSUMER_H
 
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -18,21 +17,19 @@ class Consumer_Main;
 class StructuredPushConsumer_i : public virtual POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  StructuredPushConsumer_i ();
   StructuredPushConsumer_i (StructuredPushConsumer_i const&) = delete;
   StructuredPushConsumer_i (StructuredPushConsumer_i&&) = delete;
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i const&) = delete;
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i&&) = delete;
-  void offer_change (
-      CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const& removed) override;
+  StructuredPushConsumer_i () = default;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
   void disconnect_structured_push_consumer () override;
 
   size_t received () const;
-  void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
+  void set_expectations (size_t expected, size_t fail, size_t serial_number, bool verbose);
   bool has_problem () const;
   void set_connected (bool flag);
   bool is_connected () const;
@@ -43,7 +40,7 @@ private:
 private:
   bool verbose_ {};
   size_t received_ {};
-  size_t expect_;
+  size_t expect_ {10};
   size_t fail_ {};
   size_t may_discard_ {};
   size_t serial_number_ {};
@@ -55,22 +52,19 @@ private:
 class SequencePushConsumer_i : public virtual POA_CosNotifyComm::SequencePushConsumer
 {
 public:
-  SequencePushConsumer_i ();
   SequencePushConsumer_i (SequencePushConsumer_i const&) = delete;
   SequencePushConsumer_i (SequencePushConsumer_i&&) = delete;
   SequencePushConsumer_i& operator= (SequencePushConsumer_i const&) = delete;
   SequencePushConsumer_i& operator= (SequencePushConsumer_i&&) = delete;
-  void offer_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed) override;
+  SequencePushConsumer_i () = default;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
-  void push_structured_events (
-        const CosNotification::EventBatch & notifications) override;
+  void push_structured_events (CosNotification::EventBatch const& notifications) override;
 
   void disconnect_sequence_push_consumer () override;
 
   size_t received () const;
-  void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
+  void set_expectations (size_t expected, size_t fail, size_t serial_number, bool verbose);
   bool has_problem () const;
   void set_connected (bool flag);
   bool is_connected () const;
@@ -81,7 +75,7 @@ private:
 private:
   bool verbose_ {};
   size_t received_ {};
-  size_t expect_;
+  size_t expect_ {10};
   size_t fail_ {};
   size_t may_discard_ {};
   size_t serial_number_ {};
@@ -93,7 +87,7 @@ private:
 class AnyPushConsumer_i : public virtual POA_CosNotifyComm::PushConsumer
 {
 public:
-  AnyPushConsumer_i ();
+  AnyPushConsumer_i () = default;
   AnyPushConsumer_i (AnyPushConsumer_i const&) = delete;
   AnyPushConsumer_i (AnyPushConsumer_i&&) = delete;
   AnyPushConsumer_i& operator= (AnyPushConsumer_i const&) = delete;
@@ -106,7 +100,7 @@ public:
   void disconnect_push_consumer () override;
 
   size_t received () const;
-  void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
+  void set_expectations (size_t expected, size_t fail, size_t serial_number, bool verbose);
   bool has_problem () const;
   void set_connected (bool flag);
   bool is_connected () const;
@@ -117,7 +111,7 @@ private:
 private:
   bool verbose_ {};
   size_t received_ {};
-  size_t expect_;
+  size_t expect_ {10};
   size_t fail_ {};
   size_t may_discard_ {};
   size_t serial_number_ {};
@@ -129,7 +123,7 @@ private:
 class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallback
 {
 public:
-  ReconnectionCallback_i (Consumer_Main & consumer_main);
+  explicit ReconnectionCallback_i (Consumer_Main& consumer_main);
   ~ReconnectionCallback_i () override;
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
@@ -161,6 +155,8 @@ class Consumer_Main
  public:
   Consumer_Main ();
   ~Consumer_Main () = default;
+  Consumer_Main (Consumer_Main const&) = delete;
+  Consumer_Main& operator= (Consumer_Main const&) = delete;
   Consumer_Main (Consumer_Main&&) = delete;
   Consumer_Main& operator= (Consumer_Main&&) = delete;
 
@@ -196,32 +192,33 @@ class Consumer_Main
   void save_ids();
   bool load_ids();
 
-  ////////////////////
-  // forbidden methods
+  /// @name Data members
+  /// @{
  private:
-    Consumer_Main (const Consumer_Main & rhs);
-    Consumer_Main & operator = (const Consumer_Main & rhs);
-
-  ////////////////
-  // Data members
- private:
-  // set by command line parameters
-  bool verbose_ {};            // -v make a glorious noise
+  /// Set by -v to enable verbose output.
+  bool verbose_ {};
   enum Mode_T{
     MODE_ANY,
     MODE_STRUCTURED,
-    MODE_SEQUENCE} mode_;   // -any, -structured, or -sequence
-  ACE_TString channel_file_ {}; // -channel fileneame
-  size_t expect_;           // -expect n
-  size_t fail_ {};             // -fail n
-  bool use_naming_service_; // -nonamesvc
-  size_t serial_number_ {};    // -serial_number
-  bool disconnect_on_exit_ {}; // -disconnect
+    MODE_SEQUENCE} mode_ {MODE_ANY};
+  /// Channel file specified by -channel.
+  ACE_TString channel_file_ {};
+  /// Expected number of events specified by -expect.
+  size_t expect_ {10};
+  /// Number of events to fail, specified by -fail.
+  size_t fail_ {};
+  /// Whether to use the naming service, controlled by -nonamesvc.
+  bool use_naming_service_ {true};
+  /// Serial number specified by -serial_number.
+  size_t serial_number_ {};
+  /// Disconnect on exit, controlled by -disconnect.
+  bool disconnect_on_exit_ {};
   size_t structured_count_ {};
   size_t sequence_count_ {};
   size_t any_count_ {};
 
-  ACE_CString id_file_;     // -ids
+  /// ID file specified by -ids.
+  ACE_CString id_file_ {"consumer.ids"};
   CORBA::ORB_var orb_;
   PortableServer::POA_var root_poa_;
   CosNaming::NamingContext_var naming_context_;
@@ -251,6 +248,7 @@ class Consumer_Main
   ReconnectionCallback_i reconnection_callback_;
 
   bool reconnecting_ {};
+  /// @}
 };
 
-#endif /* RECONNECTNG_CONSUMER_H */
+#endif /* RECONNECTING_CONSUMER_H */

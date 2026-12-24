@@ -1,5 +1,4 @@
 #include "tao/Synch_Invocation.h"
-#include <cstring>
 #include "tao/Invocation_Retry_State.h"
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/Profile.h"
@@ -22,8 +21,9 @@
 #endif /*TAO_HAS_INTERCEPTORS */
 
 #include <memory>
-#include "ace/OS_NS_string.h"
 #include "tao/ORB_Time_Policy.h"
+
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Synch_Invocation.inl"
@@ -91,15 +91,14 @@ namespace TAO
   {
     TAO::ORB_Countdown_Time countdown (max_wait_time);
 
-    TAO_Synch_Reply_Dispatcher *rd_p =
+    ACE_Intrusive_Auto_Ptr<TAO_Synch_Reply_Dispatcher> rd (
       new (std::nothrow) TAO_Synch_Reply_Dispatcher (this->resolver_.stub ()->orb_core (),
-                                                     this->details_.reply_service_info ());
-    if (!rd_p)
+                                                     this->details_.reply_service_info ()),
+      false);
+    if (!rd)
       {
         throw ::CORBA::NO_MEMORY ();
       }
-
-    ACE_Intrusive_Auto_Ptr<TAO_Synch_Reply_Dispatcher> rd(rd_p, false);
 
     Invocation_Status s = TAO_INVOKE_FAILURE;
 
@@ -467,7 +466,7 @@ namespace TAO
       case GIOP::NO_EXCEPTION:
         {
           Reply_Guard mon (this, TAO_INVOKE_FAILURE);
-          if (this->details_.demarshal_args (cdr) == false)
+          if (!this->details_.demarshal_args (cdr))
             {
               throw ::CORBA::MARSHAL ();
             }

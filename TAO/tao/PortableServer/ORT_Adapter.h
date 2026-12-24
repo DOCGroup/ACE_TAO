@@ -15,7 +15,7 @@
 
 #include "tao/PI_ForwardC.h"
 #include "ace/Service_Object.h"
-#include "ace/Array_Base.h"
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -51,10 +51,10 @@ namespace TAO
     : public ACE_Service_Object
   {
   public:
-    /// Activate the ORT library
+    /// Take ownership of @a adapter_name and return zero on successful activation.
     virtual int activate (char const *server_id,
                           char const *orb_id,
-                          PortableInterceptor::AdapterName *,
+                          PortableInterceptor::AdapterName *adapter_name,
                           PortableServer::POA_ptr poa) = 0;
 
     /// Set a different ort_factory to be used.
@@ -84,7 +84,7 @@ namespace TAO
     /// @}
   };
 
-  using ORT_Array = ACE_Array_Base<PortableInterceptor::ObjectReferenceTemplate*>;
+  using ORT_Array = std::vector<PortableInterceptor::ObjectReferenceTemplate*>;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

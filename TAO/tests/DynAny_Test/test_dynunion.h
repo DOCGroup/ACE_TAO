@@ -13,7 +13,7 @@ class Test_DynUnion
 {
 public:
   Test_DynUnion (CORBA::ORB_var orb, bool debug);
-  ~Test_DynUnion ();
+  ~Test_DynUnion () = default;
   Test_DynUnion (Test_DynUnion const&) = delete;
   Test_DynUnion (Test_DynUnion&&) = delete;
   Test_DynUnion& operator= (Test_DynUnion const&) = delete;
@@ -25,7 +25,6 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  char* test_name_;
   CORBA::ULong error_count_ {};
   bool debug_ {};
 };

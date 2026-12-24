@@ -1,9 +1,9 @@
 #include "ace/Malloc_T.h"
 #include "ace/OS_Memory.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_string.h"
+#include <limits>
 #include <cstring>
-#include "ace/Numeric_Limits.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 // FUZZ: disable check_for_streams_include
@@ -74,10 +74,12 @@ ACE_NS_WString::char_rep () const
                       nullptr);
 #endif
 
-      for (size_type i = 0; i < this->len_; ++i)
-        // Note that this cast may lose data if wide chars are
-        // actually used!
-        t[i] = char (this->rep_[i]);
+      for (size_type i {}; i < this->len_; ++i)
+        {
+          // Note that this cast may lose data if wide chars are
+          // actually used!
+          t[i] = char (this->rep_[i]);
+        }
 
       t[this->len_] = '\0';
       return t;
@@ -106,10 +108,12 @@ ACE_NS_WString::ushort_rep () const
                       nullptr);
 #endif
 
-      for (size_type i = 0; i < this->len_; ++i)
-        // Note that this cast may lose data if wide chars are
-        // actually used!
-        t[i] = (ACE_UINT16)this->rep_[i];
+      for (size_type i {}; i < this->len_; ++i)
+        {
+          // Note that this cast may lose data if wide chars are
+          // actually used!
+          t[i] = (ACE_UINT16)this->rep_[i];
+        }
 
       t[this->len_] = 0;
       return t;
@@ -137,7 +141,7 @@ ACE_NS_WString::ACE_NS_WString (char const *s,
                  this->allocator_->malloc ((this->buf_len_ + 1) *
                                            sizeof (ACE_WSTRING_TYPE)));
   this->release_ = true;
-  for (size_type i = 0; i <= this->buf_len_; ++i)
+  for (size_type i {}; i <= this->buf_len_; ++i)
     {
       this->rep_[i] = s[i];
     }
@@ -166,15 +170,14 @@ ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
                  this->allocator_->malloc ((this->buf_len_) *
                                            sizeof (ACE_WSTRING_TYPE)));
   this->release_ = true;
-  for (size_type i = 0; i < this->buf_len_; ++i)
+  for (size_type i {}; i < this->buf_len_; ++i)
     {
       this->rep_[i] = s[i];
     }
 }
 #endif /* ACE_WSTRING_HAS_USHORT_SUPPORT */
 
-ACE_SString::size_type const ACE_SString::npos =
-  ACE_Numeric_Limits<ACE_SString::size_type>::max ();
+ACE_SString::size_type const ACE_SString::npos = (std::numeric_limits<ACE_SString::size_type>::max) ();
 
 ACE_ALLOC_HOOK_DEFINE(ACE_SString)
 
@@ -203,10 +206,7 @@ ACE_SString::ACE_SString (ACE_SString const &s)
 }
 
 ACE_SString::ACE_SString (ACE_Allocator *alloc)
-  : allocator_ (alloc),
-    len_ (0),
-    rep_ (nullptr)
-
+  : allocator_ (alloc)
 {
   ACE_TRACE ("ACE_SString::ACE_SString");
 
@@ -215,7 +215,6 @@ ACE_SString::ACE_SString (ACE_Allocator *alloc)
       this->allocator_ = ACE_Allocator::instance ();
     }
 
-  this->len_ = 0;
   this->rep_ = static_cast<char *> (this->allocator_->malloc (this->len_ + 1));
   this->rep_[this->len_] = '\0';
 }
@@ -359,7 +358,7 @@ ACE_SString::substring (size_type offset,
       count = len_ - offset;
     }
 
-  return ACE_SString (&rep_[offset], count, this->allocator_);
+  return ACE_SString (this->rep_ + offset, count, this->allocator_);
 }
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)

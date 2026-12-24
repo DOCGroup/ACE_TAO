@@ -151,19 +151,19 @@ namespace ACE_RMCast
         Lock l (mutex_);
 
         while (!stop_)
-        {
-          if (cond_.wait (std::addressof (time)) == -1)
           {
-            if (errno != ETIME)
+            if (cond_.wait (std::addressof (time)) == -1)
               {
-                ACE_OS::abort ();
-              }
-            else
-              {
-                break;
+                if (errno != ETIME)
+                  {
+                    ACE_OS::abort ();
+                  }
+                else
+                  {
+                    break;
+                  }
               }
           }
-        }
 
         if (stop_)
           {
@@ -187,7 +187,7 @@ namespace ACE_RMCast
     //
     while (i != e)
     {
-      std::unique_ptr<NAK> nak (new NAK (addr));
+      std::unique_ptr<NAK> nak = std::make_unique<NAK> (addr);
 
       // Inner loop that fills NAK profile with up to max_elem elements.
       //
@@ -252,7 +252,8 @@ namespace ACE_RMCast
     //
     Lock l (mutex_);
 
-    if (NRTM const* nrtm = static_cast<NRTM const*> (m->find (NRTM::id)))
+    NRTM const *nrtm = static_cast<NRTM const *> (m->find (NRTM::id));
+    if (nrtm != nullptr)
     {
       for (Map::iterator i (hold_.begin ()), e (hold_.end ()); i != e; ++i)
       {
@@ -328,7 +329,8 @@ namespace ACE_RMCast
 
   void Acknowledge::send (Message_ptr m)
   {
-    if (Data const* data = static_cast<Data const*> (m->find (Data::id)))
+    Data const *data = static_cast<Data const *> (m->find (Data::id));
+    if (data != nullptr)
     {
       size_t const max_payload_size (params_.max_packet_size () - max_service_size);
 
@@ -361,7 +363,7 @@ namespace ACE_RMCast
   {
     // Prepare NRTM.
     //
-    std::unique_ptr<NRTM> nrtm (new NRTM ());
+    std::unique_ptr<NRTM> nrtm = std::make_unique<NRTM> ();
 
     // Gather the information.
     //
@@ -369,7 +371,7 @@ namespace ACE_RMCast
       for (Map::iterator i (hold_.begin ()), e (hold_.end ()); i != e; ++i)
       {
         Address const addr ((*i).ext_id_);
-        Queue& q = (*i).int_id_;
+        Queue const & q = (*i).int_id_;
 
         //@@ Should look for the highest known number.
         //
@@ -395,7 +397,7 @@ namespace ACE_RMCast
   ACE_THR_FUNC_RETURN Acknowledge::
   track_thunk (void* obj)
   {
-    reinterpret_cast<Acknowledge*> (obj)->track ();
+    static_cast<Acknowledge*> (obj)->track ();
     return ACE_THR_FUNC_RETURN_NULL;
   }
 }

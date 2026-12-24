@@ -26,9 +26,8 @@ public:
   TAO_FT_Naming_Service (TAO_FT_Naming_Service &&) = delete;
   TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service const &) = delete;
   TAO_FT_Naming_Service & operator= (TAO_FT_Naming_Service &&) = delete;
-  TAO_FT_Naming_Service ();
+  TAO_FT_Naming_Service () = default;
 
-  /// Constructor taking the command-line arguments.
   TAO_FT_Naming_Service (int argc, ACE_TCHAR * argv[]);
 
   /// Initialize the Naming Service with the arguments.
@@ -43,7 +42,7 @@ public:
   /// Shut down the TAO_Naming_Service; you must still call fini().
   virtual void shutdown ();
 
-  virtual ~TAO_FT_Naming_Service ();
+  virtual ~TAO_FT_Naming_Service () = default;
 
 protected:
   /// Parse the command line arguments to find
@@ -61,7 +60,7 @@ protected:
   long time_ {};
 
   /// Number of threads for running the ORB. Default is 1
-  int num_threads_;
+  int num_threads_ {1};
 };
 
 #endif /* TAO_FT_NAMING_SERVICE_H */

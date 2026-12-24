@@ -63,8 +63,7 @@ AdminProperties_Task::svc ()
 
  ACE_DEBUG ((LM_DEBUG, "\n1 supplier sending %d events...\n", event_count));
 
-
- for (int i {} ; i < event_count; ++i)
+ for (int i {}; i < event_count; ++i)
    {
      event.filterable_data[0].value <<= (CORBA::Long)i;
 
@@ -97,18 +96,17 @@ return 0;
 
 AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (AdminProperties* client)
   : client_ (client)
-  , events_received_ (0)
 {
   client_->consumer_start(this);
 }
 
 void
-AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/
-                                                               )
+AdminProperties_StructuredPushConsumer::push_structured_event (
+  CosNotification::StructuredEvent const & /*notification*/)
 {
   ++events_received_;
 
-  if (events_received_ >= client_->max_queue_length_)
+  if (events_received_.load () >= client_->max_queue_length_)
   {
     client_->consumer_done(this);
   }
@@ -117,7 +115,7 @@ AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::
 
   if (TAO_debug_level)
   {
-    ACE_DEBUG ((LM_DEBUG, "\nConsumer %x received event %d\n", this, events_received_.value ()));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer %@ received event %d\n", this, events_received_.load ()));
   }
 }
 
@@ -142,10 +140,9 @@ AdminProperties::parse_args(int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR *current_arg {};
-
   while (arg_shifter.is_anything_left ())
     {
+      ACE_TCHAR const *current_arg {};
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-max_queue_length"))))
         {
           this->max_queue_length_ = ACE_OS::atoi (current_arg);
@@ -300,7 +297,7 @@ AdminProperties::test_max_queue_length (bool reject)
   this->ORB_run();
 
   // consumer is destroyed by consumer->disconnect()
-  CORBA::Long received_count = consumer->events_received_.value ();
+  CORBA::Long received_count = consumer->events_received_.load ();
 
   // disconnect the participants.
   consumer->disconnect ();
@@ -367,13 +364,11 @@ AdminProperties::create_suppliers ()
   // @@ CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
   // @@   CosNotifyChannelAdmin::OR_OP;
 
-  int index = 0;
-
   try
     {
       TAO_Notify_Tests_StructuredPushSupplier *supplier;
 
-      for (index = 0; index < this->suppliers_; ++index)
+      for (int index {}; index < this->suppliers_; ++index)
         {
           ACE_NEW (supplier,
                    TAO_Notify_Tests_StructuredPushSupplier ());
@@ -405,13 +400,11 @@ AdminProperties::create_consumers ()
   // @@ CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
   // @@   CosNotifyChannelAdmin::OR_OP;
 
-  int index = 0;
-
   try
     {
       TAO_Notify_Tests_StructuredPushConsumer *consumer;
 
-      for (index = 0; index < this->consumers_; ++index)
+      for (int index {}; index < this->consumers_; ++index)
         {
           ACE_NEW (consumer, TAO_Notify_Tests_StructuredPushConsumer ());
           consumer->init (root_poa_.in ());

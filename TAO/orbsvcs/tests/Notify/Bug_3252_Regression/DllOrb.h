@@ -12,14 +12,14 @@
 class bug_3252_Export DllOrb: public ACE_Task_Base
 {
 public:
-  DllOrb ();
-  ~DllOrb () override;
+  DllOrb () = default;
+  ~DllOrb () override = default;
   DllOrb (DllOrb const&) = delete;
   DllOrb (DllOrb&&) = delete;
   DllOrb& operator= (DllOrb const&) = delete;
   DllOrb& operator= (DllOrb&&) = delete;
 
-  CORBA::ORB_ptr orb () const { return CORBA::ORB::_duplicate(mv_orb_.in()); }
+  CORBA::ORB_ptr orb () const { return CORBA::ORB::_duplicate (this->mv_orb_.in ()); }
 
   int init (int argc, ACE_TCHAR *argv[]) override;
 

@@ -54,15 +54,15 @@ TAO_Notify_Tests_Consumer_T<Consumer_Traits>::subscription_change (CosNotificati
   // Let the user see what we're subscribed for,
   ACE_DEBUG ((LM_DEBUG, "Calling Consumer subscription change: "));
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (; i < added.length (); ++i)
     {
-      ACE_DEBUG ((LM_DEBUG, "+(%s,%s), ", added[i].domain_name.in (), added[i].type_name.in ()));
+      ACE_DEBUG ((LM_DEBUG, "+(%C,%C), ", added[i].domain_name.in (), added[i].type_name.in ()));
     }
   for (i = 0; i < removed.length (); ++i)
     {
-      ACE_DEBUG ((LM_DEBUG, "-(%s,%s), ", removed[i].domain_name.in (), removed[i].type_name.in ()));
+      ACE_DEBUG ((LM_DEBUG, "-(%C,%C), ", removed[i].domain_name.in (), removed[i].type_name.in ()));
     }
 
   ACE_DEBUG ((LM_DEBUG, "\n"));

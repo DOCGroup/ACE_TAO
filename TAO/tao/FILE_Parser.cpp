@@ -1,5 +1,4 @@
 #include "tao/FILE_Parser.h"
-#include <cstring>
 
 #if (TAO_HAS_FILE_PARSER == 1)
 
@@ -7,10 +6,10 @@
 #include "tao/Object.h"
 
 #include "ace/Read_Buffer.h"
-#include "ace/Malloc_Base.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
+#include <memory>
 
 static const char file_prefix[] = "file:";
 
@@ -30,37 +29,26 @@ TAO_FILE_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
   char const *filename =
     ior + sizeof (::file_prefix)+1;
 
-  FILE* file = ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (filename),
-                              ACE_TEXT("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const file (
+    ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (filename), ACE_TEXT ("r")),
+    &ACE_OS::fclose);
 
   if (file == nullptr)
   {
     return CORBA::Object::_nil ();
   }
 
-  ACE_Read_Buffer reader (file, true);
+  ACE_Read_Buffer reader (file.get ());
 
-  char* string = reader.read ();
+  ACE_Read_Buffer_Unique_Ptr const string (
+    reader.read (), {reader.alloc ()});
 
   if (string == nullptr)
   {
     return CORBA::Object::_nil ();
   }
 
-  CORBA::Object_ptr object = CORBA::Object::_nil ();
-  try
-    {
-      object = orb->string_to_object (string);
-
-      reader.alloc ()->free (string);
-    }
-  catch (const ::CORBA::Exception&)
-    {
-      reader.alloc ()->free (string);
-      throw;
-    }
-
-  return object;
+  return orb->string_to_object (string.get ());
 }
 
 ACE_STATIC_SVC_DEFINE (TAO_FILE_Parser,

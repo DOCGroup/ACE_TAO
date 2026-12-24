@@ -8,8 +8,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/WFMO_Reactor.h"
@@ -17,6 +15,8 @@
 #include "ace/Pipe.h"
 #include "ace/ACE.h"
 #include <memory>
+
+#include <cstring>
 
 static char const *message = "Hello there! Hope you get this message";
 
@@ -277,7 +277,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Disp_Order_Test"));
 
-  int result = 0;
+  int result {};
   ACE_Select_Reactor select_reactor_impl;
   ACE_Reactor select_reactor (std::addressof (select_reactor_impl));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ACE_Select_Reactor\n")));

@@ -14,10 +14,12 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Notify/CosNotify_Initializer.h"
-#include "ace/SString.h"
 #include "ace/Reactor.h"
 #include "ace/Service_Object.h"
 #include "Notify_Service_Export.h"
+
+#include <string>
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Service;
@@ -29,7 +31,7 @@ class TAO_Notify_Service_Driver;
 class LoggingWorker : public ACE_Task_Base
 {
 public:
-  LoggingWorker (TAO_Notify_Service_Driver * ns);
+  explicit LoggingWorker (TAO_Notify_Service_Driver * ns);
   LoggingWorker (LoggingWorker const &) = delete;
   LoggingWorker (LoggingWorker &&) = delete;
   LoggingWorker &operator= (LoggingWorker const &) = delete;
@@ -41,7 +43,7 @@ private:
   ACE_Reactor logging_reactor_;
   TAO_Notify_Service_Driver * ns_ {};
   bool started_ {};
-  long timer_id_;
+  long timer_id_ {-1};
 };
 
 /**
@@ -122,13 +124,13 @@ protected:
   /// Parses the command line arguments.
   int parse_args (int argc, ACE_TCHAR * argv []);
 
-  // = Data members
-
+  /// @name Data members
+  /// @{
   /// true: this service is bootstrappable
   bool bootstrap_ {};
 
   /// true: register itself with the name service
-  bool use_name_svc_;
+  bool use_name_svc_ {true};
 
   /// File name where the IOR of the server object is stored.
   ACE_TCHAR const * ior_output_file_name_ {};
@@ -137,7 +139,7 @@ protected:
   ACE_CString notify_factory_name_;
 
   /// The event channel names.
-  ACE_Unbounded_Set <ACE_CString> notify_channel_name_;
+  std::vector<std::string> notify_channel_name_;
 
   /// true: create an event channel and registers it with the Naming Service
   /// with the name @c notify_channel_name_.
@@ -162,7 +164,7 @@ protected:
   Worker worker_;
 
   /// Number of worker threads.
-  int nthreads_;
+  int nthreads_ {1};
 
   /// indicate that a separate ORB is used for dispatching events.
   bool separate_dispatching_orb_ {};
@@ -177,10 +179,11 @@ protected:
   LoggingWorker logging_worker_;
 
   /// Shutdown the ORB?
-  bool shutdown_orb_;
+  bool shutdown_orb_ {true};
 
   /// Shutdown the dispatching ORB?
-  bool shutdown_dispatching_orb_;
+  bool shutdown_dispatching_orb_ {true};
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

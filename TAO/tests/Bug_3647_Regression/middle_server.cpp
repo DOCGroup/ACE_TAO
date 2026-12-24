@@ -1,5 +1,4 @@
 #include "Middle_Impl.h"
-#include <memory>
 
 #include "tao/Utils/PolicyList_Destroyer.h"
 #include "tao/Utils/RIR_Narrow.h"
@@ -8,12 +7,8 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
-bool verbose = false;
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("middle.ior");
-const ACE_TCHAR *ior = ACE_TEXT ("file://backend.ior");
-Messaging::SyncScope scope = Messaging::SYNC_NONE;
-long timeout = 2;
+#include <memory>
+#include <string>
 
 void
 usage (ACE_TCHAR const *cmd,
@@ -32,41 +27,49 @@ usage (ACE_TCHAR const *cmd,
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc,
+            ACE_TCHAR *argv[],
+            std::basic_string<ACE_TCHAR> &ior_output_file,
+            std::basic_string<ACE_TCHAR> &ior,
+            bool &verbose,
+            Messaging::SyncScope &scope,
+            long &timeout)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("vo:k:s:t:"));
-  int c;
-  ACE_TCHAR const *sname = ACE_TEXT("NONE");
+  int option {};
+  ACE_TCHAR const *sname {ACE_TEXT ("NONE")};
   ACE_TCHAR const *stimeout {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'v':
-        verbose = true;
-        break;
+  while ((option = get_opts ()) != -1)
+    {
+      switch (option)
+        {
+          case 'v':
+            verbose = true;
+            break;
 
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
+          case 'o':
+            ior_output_file = get_opts.opt_arg ();
+            break;
 
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+          case 'k':
+            ior = get_opts.opt_arg ();
+            break;
 
-      case 's':
-        sname = get_opts.opt_arg ();
-        break;
+          case 's':
+            sname = get_opts.opt_arg ();
+            break;
 
-      case 't':
-        stimeout = get_opts.opt_arg ();
-        break;
+          case 't':
+            stimeout = get_opts.opt_arg ();
+            break;
 
-      case '?':
-      default:
-        usage (argv[0], ACE_TEXT ("unknown argument"));
-        return -1;
-      }
+          case '?':
+          default:
+            usage (argv[0], ACE_TEXT ("unknown argument"));
+            return -1;
+        }
+    }
 
   if (ACE_OS::strcmp (sname, ACE_TEXT ("NONE")) == 0)
     {
@@ -97,13 +100,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
   if (stimeout != nullptr)
     {
       ACE_TCHAR *end {};
-      long tmp = ACE_OS::strtol(stimeout, &end, 10);
+      long const value = ACE_OS::strtol (stimeout, &end, 10);
       if (end == nullptr || *end != '\0')
         {
           usage (argv[0], ACE_TEXT ("Invalid timeout value"));
           return -1;
         }
-      timeout = tmp;
+      timeout = value;
     }
 
   // Indicates successful parsing of the command line
@@ -113,6 +116,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  bool verbose {};
+  std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("middle.ior")};
+  std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://backend.ior")};
+  Messaging::SyncScope scope {Messaging::SYNC_NONE};
+  long timeout {2};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -130,12 +138,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file, ior, verbose, scope, timeout) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
       // one second in TimeT units
       TimeBase::TimeT const second = 10 * TimeBase::TimeT (1000000);
@@ -166,8 +174,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                   "middle_server(%P|%t) - nil backend reference <%s>\n",
-                  ior),
-              1);
+                  ior.c_str ()),
+                            1);
         }
 
       using namespace Bug_3647_Regression;
@@ -177,23 +185,23 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
+      Bug_3647_Regression::Middle_var const middle = Bug_3647_Regression::Middle::_narrow (object.in ());
 
-      Bug_3647_Regression::Middle_var middle =
-          Bug_3647_Regression::Middle::_narrow (object.in ());
-
-      CORBA::String_var ior = orb->object_to_string (middle.in ());
+      CORBA::String_var const ior_string = orb->object_to_string (middle.in ());
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR,
-                  "middle_server(%P|%t) - Cannot open output file "
-                  "for writing IOR: %s\n",
-                  ior_output_file),
-              1);
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "middle_server(%P|%t) - Cannot open output file "
+                               "for writing IOR: %s\n",
+                               ior_output_file.c_str ()),
+                              1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior_string.in ());
       }
 
       poa_manager->activate ();

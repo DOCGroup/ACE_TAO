@@ -93,7 +93,7 @@ private:
   /// @{
   int bind_i (char const *orb_id, CORBA::Object_ptr obj);
   /// Returns a duplicate.
-  CORBA::Object_ptr find_i (char const *orb_id); // Returns a duplicate.
+  CORBA::Object_ptr find_i (char const *orb_id);
   int unbind_i (char const *orb_id);
   /// @}
 

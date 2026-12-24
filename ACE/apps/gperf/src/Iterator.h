@@ -45,12 +45,7 @@
 class Iterator
 {
 public:
-  Iterator (char *s,
-            int lo,
-            int hi,
-            int word_end,
-            int bad_val,
-            int key_end);
+  Iterator (char const *s, int lo, int hi, int word_end, int bad_val, int key_end);
   Iterator (Iterator const &) = delete;
   Iterator (Iterator &&) = delete;
   Iterator &operator= (Iterator const &) = delete;
@@ -60,7 +55,7 @@ public:
 
 private:
   /// A pointer to the string provided by the user.
-  char *str;
+  char const *str;
 
   /// Value returned after last key is processed.
   int end;
@@ -76,6 +71,11 @@ private:
 
   /// Smallest possible value, inclusive.
   int lo_bound;
+
+  /// Range progress for this iterator.
+  bool range_active_ {};
+  int current_value_ {};
+  int upper_bound_ {};
 };
 
 #endif /* ITERATOR_H */

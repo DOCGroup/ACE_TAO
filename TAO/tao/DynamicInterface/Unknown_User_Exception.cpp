@@ -21,26 +21,21 @@ CORBA::UnknownUserException::UnknownUserException ()
 
 CORBA::UnknownUserException::UnknownUserException (CORBA::Any &ex)
   : CORBA::UserException ("IDL:omg.org/CORBA/UnknownUserException:1.0",
-                         "UnknownUserException")
+                         "UnknownUserException"),
+    exception_ (std::make_unique<CORBA::Any> (ex))
 {
-  ACE_NEW (this->exception_,
-           CORBA::Any (ex));
 }
 
 CORBA::UnknownUserException::UnknownUserException (
     CORBA::UnknownUserException const& e
   )
   : CORBA::UserException (e._rep_id (),
-                         e._name ())
+                         e._name ()),
+    exception_ (std::make_unique<CORBA::Any> (*e.exception_))
 {
-  ACE_NEW (this->exception_,
-           CORBA::Any (*e.exception_));
 }
 
-CORBA::UnknownUserException::~UnknownUserException ()
-{
-  delete this->exception_;
-}
+CORBA::UnknownUserException::~UnknownUserException () = default;
 
 CORBA::Any &
 CORBA::UnknownUserException::exception ()

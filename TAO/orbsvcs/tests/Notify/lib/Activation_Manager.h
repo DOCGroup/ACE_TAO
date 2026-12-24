@@ -13,13 +13,16 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+#include "ace/Hash_Map_Manager.h"
+#include "ace/OS_NS_stdio.h"
 #include "ace/Null_Mutex.h"
 #include "ace/SString.h"
-#include "ace/Hash_Map_Manager.h"
 #include "Task_Callback.h"
 #include "Periodic_Supplier.h"
 #include "Periodic_Consumer.h"
 #include "Activation_ManagerS.h"
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Barrier;
@@ -33,6 +36,13 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Activation_Manager : public TAO_Notify_Tests_Task_Callback
                                                        , public POA_Notify_Test::Activation_Manager
 {
+  struct File_Closer
+  {
+    void operator() (FILE *file) const noexcept;
+  };
+
+  using File_Handle = std::unique_ptr<FILE, File_Closer>;
+
   using TAO_Notify_Tests_PeriodicSupplier_Map =
     ACE_Hash_Map_Manager<ACE_CString, TAO_Notify_Tests_Periodic_Supplier*, ACE_SYNCH_NULL_MUTEX>;
   using TAO_Notify_Tests_PeriodicConsumer_Map =
@@ -46,9 +56,12 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Activation_Manager : public TAO_No
 
 public:
   TAO_Notify_Tests_Activation_Manager ();
+  TAO_Notify_Tests_Activation_Manager (TAO_Notify_Tests_Activation_Manager const &) = delete;
+  TAO_Notify_Tests_Activation_Manager &operator=(TAO_Notify_Tests_Activation_Manager const &) = delete;
+  TAO_Notify_Tests_Activation_Manager (TAO_Notify_Tests_Activation_Manager &&) = delete;
+  TAO_Notify_Tests_Activation_Manager &operator=(TAO_Notify_Tests_Activation_Manager &&) = delete;
   virtual ~TAO_Notify_Tests_Activation_Manager ();
 
-  /// Interface impl.
   void start () override;
 
   /// Registers a supplier.
@@ -77,8 +90,8 @@ public:
   void done (TAO_Notify_Tests_Periodic_Supplier* supplier) override;
   void done (TAO_Notify_Tests_Periodic_Consumer* consumer) override;
 
-  // Dump stats gathered during exec..
-  void dump_stats (int dump_samples);
+  /// Dumps statistics gathered during execution.
+  void dump_stats (bool dump_samples);
 
   /// Opens the output file for writing and returns 0 on success.
   int ior_output_file (ACE_TCHAR const *file_name);
@@ -95,7 +108,7 @@ protected:
   TAO_SYNCH_MUTEX lock_;
 
   /// The barrier to synch all supplier on so that everyone starts at the same instance.
-  ACE_Barrier* barrier_;
+  std::unique_ptr<ACE_Barrier> barrier_ {};
 
   /// Number of Active suppliers (still running a ACE_Task and sending events)
   int active_suppliers_;
@@ -112,14 +125,14 @@ protected:
   /// Registered consumers.
   TAO_Notify_Tests_PeriodicConsumer_Map consumer_map_;
 
-  /// The file for output
-  FILE *ior_output_file_;
+  /// Owned output stream, closed after writing or when the manager is destroyed.
+  File_Handle ior_output_file_;
 
   /// File name used as the peer's IOR input.
   ACE_TString ior_input_file_;
 
   /// Set when the start method is called.
-  CORBA::Boolean started_;
+  bool started_;
 
   /// Signals when the start method has been called.
   TAO_SYNCH_CONDITION started_condition_;

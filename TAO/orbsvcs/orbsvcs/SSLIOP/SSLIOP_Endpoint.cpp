@@ -1,14 +1,14 @@
 #include "orbsvcs/SSLIOP/SSLIOP_Endpoint.h"
-#include <cstring>
-#include <memory>
 
 #include "tao/IIOP_Endpoint.h"
 
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 
 #include "tao/debug.h"
+
+#include <cstring>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "orbsvcs/SSLIOP/SSLIOP_Endpoint.inl"
@@ -21,14 +21,12 @@ TAO_SSLIOP_Endpoint::TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
   : TAO_Endpoint (IOP::TAG_INTERNET_IOP),
     object_addr_ (),
     iiop_endpoint_ (iiop_endp),
-    destroy_iiop_endpoint_ (false),
     qop_ (::Security::SecQOPIntegrityAndConfidentiality),
 #if !defined (VXWORKS) && !defined (__QNX__)
     // Some compilers don't like the initialization
     trust_ (),
 #endif /* !VXWORKS && !__QNX__ */
-    credentials_ (),
-    credentials_set_ (0)
+    credentials_ ()
 {
   if (ssl_component != nullptr)
     {
@@ -108,23 +106,7 @@ TAO_SSLIOP_Endpoint::~TAO_SSLIOP_Endpoint ()
 int
 TAO_SSLIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->iiop_endpoint_->host ()) // chars in host name
-    + sizeof (':')                                 // delimiter
-    + std::strlen ("65536")                        // max port
-    + sizeof ('\0');
-
-  if (length < actual_len)
-  {
-    return -1;
-  }
-
-  ACE_OS::sprintf (buffer,
-                   "%s:%d",
-                   this->iiop_endpoint_->host (),
-                   this->ssl_component_.port);
-
-  return 0;
+  return format_host_port (buffer, length, this->iiop_endpoint_->host (), this->ssl_component_.port);
 }
 
 TAO_Endpoint *
@@ -302,15 +284,11 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
   this->qop_ = q;
   this->trust_ = t;
   this->credentials_ = TAO::SSLIOP::OwnCredentials::_duplicate (c);
-  this->credentials_set_ = 1;
+  this->credentials_set_ = true;
 
   // reset the hash value to force a recomputation.
   this->hash_val_ = 0;
 }
-
-
-
-TAO_SSLIOP_Synthetic_Endpoint::~TAO_SSLIOP_Synthetic_Endpoint () = default;
 
 TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL const *ssl)
   : TAO_SSLIOP_Endpoint (ssl, nullptr)
@@ -318,7 +296,7 @@ TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL cons
 }
 
 TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp)
-  : TAO_SSLIOP_Endpoint ((const ::SSLIOP::SSL *)0, iiop_endp)
+  : TAO_SSLIOP_Endpoint (nullptr, iiop_endp)
 {
    this->ssl_component_.port = iiop_endp->port ();
 }

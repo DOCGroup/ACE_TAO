@@ -1,6 +1,7 @@
 // server.cpp
 // This version uses the Implementation Repository.
 
+#include <string>
 #include "Test_i.h"
 
 #include "tao/IORTable/IORTable.h"
@@ -14,8 +15,7 @@ namespace
 {
   ACE_CString toStr(int n)
   {
-    char buf[20];
-    return ACE_OS::itoa(n, buf, 10);
+    return ACE_CString (std::to_string (n).c_str ());
   }
 }
 
@@ -51,8 +51,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_TCHAR *other_server_ior {};
 
-    int server_num = 0;
-    int reply_delay_secs = 0;
+    int server_num {};
+    int reply_delay_secs {};
 
     bool expect_transient = false;
 

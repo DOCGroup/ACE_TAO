@@ -66,8 +66,9 @@ static char const *seperators = "----";
  * construct an UUID from the string representation
  */
 UUID::UUID (ACE_TCHAR const *string_rep)
+  : rep_ {}
 {
-  if (this->from_string(ACE_TEXT_ALWAYS_CHAR(string_rep)) == false)
+  if (!this->from_string(ACE_TEXT_ALWAYS_CHAR(string_rep)))
   {
     rep_.timestamp.hi = 0;
   }
@@ -76,6 +77,12 @@ UUID::UUID (ACE_TCHAR const *string_rep)
 bool
 UUID::from_string (char const *string_rep)
 {
+  if (string_rep == nullptr)
+  {
+    return false;
+  }
+
+  unsigned char parsed[BINARY_LENGTH] {};
   int offset {};
 
   for (int i {}; i < 5; ++i)
@@ -88,7 +95,7 @@ UUID::from_string (char const *string_rep)
         return false;
       }
 
-      rep_.uuid[offset++] = static_cast<unsigned char> (r);
+      parsed[offset++] = static_cast<unsigned char> (r);
       string_rep += 2;
     }
 
@@ -98,6 +105,7 @@ UUID::from_string (char const *string_rep)
     }
   }
 
+  std::memcpy (this->rep_.uuid, parsed, BINARY_LENGTH);
   return true;
 }
 
@@ -121,11 +129,11 @@ bytes_to_hex (unsigned char const *bytes, char *dest, int len)
 void
 UUID::to_string (char *string_rep) const
 {
+  size_t offset {};
   for (int i {}; i < 5; ++i)
   {
-    string_rep = bytes_to_hex(rep_.uuid,
-                              string_rep,
-                              counts[i]);
+    string_rep = bytes_to_hex(rep_.uuid + offset, string_rep, counts[i]);
+    offset += counts[i];
     *string_rep++ = seperators[i];
   }
 }

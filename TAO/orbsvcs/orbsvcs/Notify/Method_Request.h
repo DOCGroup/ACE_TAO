@@ -52,7 +52,7 @@ public:
   static constexpr int PRIORITY_BASE = 32768;
 
   TAO_Notify_Method_Request_Queueable ();
-  TAO_Notify_Method_Request_Queueable(TAO_Notify_Event const * event);
+  explicit TAO_Notify_Method_Request_Queueable(TAO_Notify_Event const * event);
 
   TAO_Notify_Method_Request_Queueable* copy () override;
   void init (TAO_Notify_Event const * event);

@@ -100,8 +100,6 @@ namespace TAO
     FT_FaultConsumer & operator= (FT_FaultConsumer const &) = delete;
     FT_FaultConsumer & operator= (FT_FaultConsumer &&) = delete;
 
-    ///////////////
-    // Data Members
   private:
     /// @name Data members
     /// @{

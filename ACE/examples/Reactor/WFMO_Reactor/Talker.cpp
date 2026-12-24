@@ -205,12 +205,14 @@ private:
   /// something is added to the queue.
   ACE_Reactor_Notification_Strategy strategy_;
 
-  // = Remote peer info.
+  /// @name Remote peer information
+  /// @{
   /// Name of remote host.
-  ACE_TCHAR *host_ {};
+  ACE_TCHAR const *host_ {};
 
   /// Port number for remote host.
   u_short port_ {};
+  /// @}
 
   /// Read stream
   ACE_Asynch_Read_Stream rd_stream_;
@@ -232,7 +234,7 @@ class STDIN_Handler : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
   /// Initialization.
-  STDIN_Handler (MT_TASK &ph);
+  explicit STDIN_Handler (MT_TASK &ph);
   STDIN_Handler (STDIN_Handler const &) = delete;
   STDIN_Handler (STDIN_Handler &&) = delete;
   STDIN_Handler &operator= (STDIN_Handler const &) = delete;
@@ -240,7 +242,7 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Activate object.
-  virtual int open (void * = nullptr);
+  int open (void * = nullptr) override;
 
   /// Shut down.
   ///FUZZ: enable check_for_lack_ACE_OS
@@ -347,8 +349,7 @@ Peer_Handler::open (void *)
       return result;
     }
 
-  result = this->rd_stream_.read (this->mb_,
-                                  this->mb_.size ());
+  result = this->rd_stream_.read (this->mb_, this->mb_.size () - 1);
   return result;
 }
 
@@ -358,9 +359,11 @@ Peer_Handler::open (void *)
 void
 Peer_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
-  if (result.bytes_transferred () <= 0)
-    ACE_DEBUG ((LM_DEBUG, "(%t) %p bytes = %d\n", "Message failed",
-                result.bytes_transferred ()));
+  if (result.bytes_transferred () == 0)
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) %p bytes = %B\n"), ACE_TEXT ("Message failed"),
+                  result.bytes_transferred ()));
+    }
 
   // This was allocated by the STDIN_Handler, queued, dequeued, passed
   // to the proactor, and now passed back to us.
@@ -379,7 +382,7 @@ Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
     {
       this->mb_.rd_ptr ()[result.bytes_transferred ()] = '\0';
       // Print out the message received from the server.
-      ACE_DEBUG ((LM_DEBUG, "%s", this->mb_.rd_ptr ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C"), this->mb_.rd_ptr ()));
     }
   else
     {
@@ -395,7 +398,7 @@ Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 
   // Start off another read
   if (this->rd_stream_.read (this->mb_,
-                             this->mb_.size ()) == -1)
+                             this->mb_.size () - 1) == -1)
     ACE_ERROR ((LM_ERROR, "%p Read initiate.\n", "Peer_Handler"));
 }
 
@@ -424,16 +427,18 @@ Peer_Handler::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 int
 Peer_Handler::handle_output (ACE_HANDLE)
 {
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *raw_message_block {};
 
   ACE_Time_Value tv (ACE_Time_Value::zero);
 
   // Forward the message to the remote peer receiver.
-  if (this->getq (mb, std::addressof (tv)) != -1)
+  if (this->getq (raw_message_block, std::addressof (tv)) != -1)
     {
-      if (this->wr_stream_.write (*mb,
-                                  mb->length ()) == -1)
+      ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
+      if (this->wr_stream_.write (*message_block,
+                                  message_block->length ()) == -1)
         ACE_ERROR_RETURN ((LM_ERROR, "%p Write initiate.\n", "Peer_Handler"), -1);
+      message_block.release ();
     }
   return 0;
 }
@@ -452,7 +457,7 @@ STDIN_Handler::STDIN_Handler (MT_TASK &ph)
   // Registering this signal handler just tells the kernel that we
   // know what we're doing; to leave us alone.
 
-  ACE_OS::signal (SIGINT, static_cast<ACE_SignalHandler> (STDIN_Handler::handler));
+  ACE_OS::signal (SIGINT, static_cast<ACE_SignalHandler> (&STDIN_Handler::handler));
 };
 
 // Activate object.
@@ -486,17 +491,17 @@ STDIN_Handler::svc ()
 
   for (;;)
     {
-      ACE_Message_Block *mb = new ACE_Message_Block (BUFSIZ);
+      ACE_Message_Block *raw_message_block {};
+      ACE_NEW_RETURN (raw_message_block, ACE_Message_Block (BUFSIZ), -1);
+      ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
 
       // Read from stdin into the new message block.
-      int read_result = ACE_OS::read (ACE_STDIN,
-                                      mb->rd_ptr (),
-                                      mb->size ());
+      int read_result = ACE_OS::read (ACE_STDIN, message_block->rd_ptr (), message_block->size ());
 
       // On success, enqueue the message block; otherwise, end the loop.
       if (read_result > 0)
         {
-          mb->wr_ptr (read_result);
+          message_block->wr_ptr (read_result);
           // Note that this call will first enqueue mb onto the peer
           // handler's message queue, which will then turn around and
           // notify the Reactor via the Notification_Strategy.  This
@@ -504,11 +509,14 @@ STDIN_Handler::svc ()
           // react by calling back to its handle_output() method,
           // which dequeues the message and sends it to the peer
           // across the network.
-          this->ph_.putq (mb);
+          if (this->ph_.putq (message_block.get ()) == -1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "%p putq failed\n", "STDIN_Handler"), -1);
+            }
+          message_block.release ();
         }
       else
         {
-          mb->release ();
           break;
         }
     }
@@ -559,7 +567,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Let the proactor know that it will be used with Reactor
   // Create specific proactor
-  ACE_WIN32_Proactor win32_proactor (0, 1);
+  ACE_WIN32_Proactor win32_proactor (1, true);
   // Get the interface proactor
   ACE_Proactor proactor (std::addressof (win32_proactor));
   // Put it as the instance.
@@ -577,8 +585,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   // Open active object for reading from stdin.
-  STDIN_Handler *stdin_handler =
-    new STDIN_Handler (peer_handler);
+  // The detached worker registers the handler with the reactor and its
+  // handle_close callback deletes it when the worker exits.
+  STDIN_Handler *stdin_handler = new STDIN_Handler (peer_handler);
 
   // Spawn thread.
   if (stdin_handler->open () == -1)

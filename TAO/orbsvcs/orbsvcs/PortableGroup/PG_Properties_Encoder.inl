@@ -1,16 +1,14 @@
-#include <memory>
 /**
  *  @file PG_Properties_Encoder.inl
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_PG
 {
-  ACE_INLINE
-  Properties_Encoder::NamedValue::NamedValue () = default;
-
   ACE_INLINE
   Properties_Encoder::NamedValue::NamedValue (ACE_CString const & name, PortableGroup::Value const & value)
     : name_ (name)
@@ -35,20 +33,6 @@ namespace TAO_PG
       this->value_ = rhs.value_;
     }
     return *this;
-  }
-
-  ACE_INLINE
-  bool
-  Properties_Encoder::NamedValue::operator == (const Properties_Encoder::NamedValue &rhs) const
-  {
-    return this->name_ == rhs.name_;
-  }
-
-  ACE_INLINE
-  bool
-  Properties_Encoder::NamedValue::operator != (const Properties_Encoder::NamedValue &rhs) const
-  {
-    return this->name_ != rhs.name_;
   }
 } //namespace TAO_PG
 

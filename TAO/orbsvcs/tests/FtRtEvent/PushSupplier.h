@@ -18,7 +18,8 @@ class PushSupplier_impl :
  , public virtual POA_RtecEventComm::PushSupplier
 {
 public:
-  PushSupplier_impl(CORBA::ORB_ptr orb);
+  explicit PushSupplier_impl (CORBA::ORB_ptr orb);
+  PushSupplier_impl (PushSupplier_impl const &) = delete;
   ~PushSupplier_impl () override;
   PushSupplier_impl (PushSupplier_impl &&) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl const &) = delete;
@@ -31,15 +32,16 @@ private:
   class ReactorTask : public ACE_Task_Base
   {
   public:
-    ReactorTask(ACE_Event_Handler* handler) : reactor_(0), handler_(handler){}
+    explicit ReactorTask (ACE_Event_Handler *handler);
     ReactorTask (ReactorTask const &) = delete;
     ReactorTask (ReactorTask &&) = delete;
     ReactorTask &operator= (ReactorTask const &) = delete;
     ReactorTask &operator= (ReactorTask &&) = delete;
     int svc () override;
-    // The thread entry point.
 
+    /// Borrowed from svc() while its event loop runs.
     ACE_Reactor *reactor_ {};
+    /// Borrowed from the owning PushSupplier_impl.
     ACE_Event_Handler *handler_ {};
   };
 
@@ -49,7 +51,5 @@ private:
   CORBA::ULong seq_no_ {};
   ReactorTask reactor_task_;
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_ {};
-  PushSupplier_impl(const PushSupplier_impl&);
-  bool operator==(const PushSupplier_impl&);
 };
 #endif

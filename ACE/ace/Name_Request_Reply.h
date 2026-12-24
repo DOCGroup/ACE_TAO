@@ -73,7 +73,7 @@ public:
   /// @param type_length Length of @a type.
   /// @param timeout Maximum time willing to wait for the request.
   ACE_Name_Request (ACE_INT32 msg_type,
-                    ACE_WCHAR_T const name[], //
+                    ACE_WCHAR_T const name[],
                     ACE_UINT32 const name_length,
                     ACE_WCHAR_T const value[],
                     ACE_UINT32 const value_length,

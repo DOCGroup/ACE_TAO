@@ -23,6 +23,7 @@
 #endif /* ! __ACE_INLINE__ */
 
 #include <memory>
+#include <utility>
 #include "ace/CORBA_macros.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -37,17 +38,12 @@ TAO_Stub::TAO_Stub (char const *repository_id,
   , servant_orb_ ()
   , collocated_servant_ (nullptr)
   , object_proxy_broker_ (the_tao_remote_object_proxy_broker ())
-  , base_profiles_ ((CORBA::ULong) 0)
+  , base_profiles_ (CORBA::ULong {})
   , forward_profiles_ (nullptr)
   , forward_profiles_perm_ (nullptr)
   , profile_in_use_ (nullptr)
   , profile_success_ (false)
   , refcount_ (1)
-#if (TAO_HAS_CORBA_MESSAGING == 1)
-  , policies_ (nullptr)
-#endif
-  , ior_info_ (nullptr)
-  , forwarded_ior_info_ (nullptr)
   , collocation_opt_ (orb_core->optimize_collocation_objects ())
   , forwarded_on_exception_ (false)
 {
@@ -99,28 +95,23 @@ TAO_Stub::~TAO_Stub ()
     }
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)
-  delete this->policies_;
+  this->policies_.reset ();
 #endif
-
-  delete this->ior_info_;
-
-  delete this->forwarded_ior_info_;
+  this->ior_info_.reset ();
+  this->forwarded_ior_info_.reset ();
 }
 
 void
-TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles,
-                                const CORBA::Boolean permanent_forward)
+TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles, CORBA::Boolean permanent_forward)
 {
   // we assume that the profile_in_use_ is being
   // forwarded!  Grab the lock so things don't change.
-  ACE_MT (ACE_GUARD (TAO_SYNCH_MUTEX,
-                     guard,
-                     this->profile_lock_));
+  ACE_MT (ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->profile_lock_));
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Stub::add_forward_profiles, ")
-                  ACE_TEXT ("acquired profile lock this = 0x%x\n"),
+                  ACE_TEXT ("acquired profile lock this = %@\n"),
                   this));
     }
 
@@ -132,9 +123,10 @@ TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles,
       this->reset_forward ();
     }
 
-  TAO_MProfile *now_pfiles = this->forward_profiles_;
-  if (now_pfiles == nullptr)
-    now_pfiles = std::addressof (this->base_profiles_);
+  TAO_MProfile * const now_pfiles =
+    this->forward_profiles_ != nullptr
+      ? this->forward_profiles_
+      : std::addressof (this->base_profiles_);
 
   ACE_NEW (this->forward_profiles_,
            TAO_MProfile (mprofiles));
@@ -174,28 +166,20 @@ TAO_Stub::create_ior_info (IOP::IOR *&ior_info, CORBA::ULong &index)
 {
   // We are creating the IOR info. Let us not be disturbed. So grab a
   // lock.
-  ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                            guard,
-                            this->profile_lock_,
-                            -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->profile_lock_, -1));
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Stub::create_ior_info, acquired ")
-                  ACE_TEXT ("profile lock this = 0x%x\n"),
+                  ACE_TEXT ("profile lock this = %@\n"),
                   this));
     }
-
-
-  IOP::IOR *tmp_info = nullptr;
 
   if (this->forward_profiles_ != nullptr)
     {
       if (this->forwarded_ior_info_ == nullptr)
         {
-          this->get_profile_ior_info (*this->forward_profiles_, tmp_info);
-
-          this->forwarded_ior_info_ = tmp_info;
+          this->get_profile_ior_info (*this->forward_profiles_, this->forwarded_ior_info_);
         }
 
       // First we look at the forward profiles to see whether the
@@ -207,7 +191,7 @@ TAO_Stub::create_ior_info (IOP::IOR *&ior_info, CORBA::ULong &index)
           if (this->forward_profiles_->get_profile (i)
               == this->profile_in_use_)
             {
-              ior_info = this->forwarded_ior_info_;
+              ior_info = this->forwarded_ior_info_.get ();
               index = i;
               return 0;
             }
@@ -217,11 +201,8 @@ TAO_Stub::create_ior_info (IOP::IOR *&ior_info, CORBA::ULong &index)
   // Else we look at the base profiles
   if (this->ior_info_ == nullptr)
     {
-      this->get_profile_ior_info (this->base_profiles_, tmp_info);
-
-      this->ior_info_ = tmp_info;
+      this->get_profile_ior_info (this->base_profiles_, this->ior_info_);
     }
-
 
   for (CORBA::ULong ind {};
        ind < this->base_profiles_.profile_count ();
@@ -230,7 +211,7 @@ TAO_Stub::create_ior_info (IOP::IOR *&ior_info, CORBA::ULong &index)
       if (this->base_profiles_.get_profile (ind) == this->profile_in_use_)
         {
           index = ind;
-          ior_info = this->ior_info_;
+          ior_info = this->ior_info_.get ();
           return 0;
         }
     }
@@ -266,12 +247,12 @@ TAO_Stub::object_key () const
   return this->base_profiles_.get_profile (0)->object_key ();
 }
 
-int
-TAO_Stub::get_profile_ior_info (TAO_MProfile &profiles, IOP::IOR *&ior_info)
+void
+TAO_Stub::get_profile_ior_info (TAO_MProfile &profiles, std::unique_ptr<IOP::IOR> &ior_info)
 {
-  ACE_NEW_THROW_EX (ior_info,
-                    IOP::IOR (),
-                    CORBA::NO_MEMORY ());
+  IOP::IOR *raw_ior_info {};
+  ACE_NEW_THROW_EX (raw_ior_info, IOP::IOR (), CORBA::NO_MEMORY ());
+  ior_info.reset (raw_ior_info);
 
   // Get the number of elements
   CORBA::ULong const count = profiles.profile_count ();
@@ -293,8 +274,6 @@ TAO_Stub::get_profile_ior_info (TAO_MProfile &profiles, IOP::IOR *&ior_info)
         }
       ior_info->profiles[index] = *tp;
     }
-
-  return 0;
 }
 
 void
@@ -479,7 +458,7 @@ TAO_Stub *
 TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add)
 {
   // Notice the use of an explicit constructor....
-  std::unique_ptr<TAO_Policy_Set> policy_manager (new TAO_Policy_Set (TAO_POLICY_OBJECT_SCOPE));
+  std::unique_ptr<TAO_Policy_Set> policy_manager = std::make_unique<TAO_Policy_Set> (TAO_POLICY_OBJECT_SCOPE);
 
   if (set_add == CORBA::SET_OVERRIDE)
     {
@@ -491,14 +470,14 @@ TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOve
     }
   else
     {
-      policy_manager->copy_from (this->policies_);
+      policy_manager->copy_from (this->policies_.get ());
 
       policy_manager->set_policy_overrides (policies, set_add);
     }
 
   TAO_Stub * const stub = this->orb_core_->create_stub (this->type_id.in (), this->base_profiles_);
 
-  stub->policies_ = policy_manager.release ();
+  stub->policies_ = std::move (policy_manager);
 
   // Copy the servant ORB if it is present.
   stub->servant_orb (this->servant_orb_var ().in ());
@@ -509,19 +488,15 @@ TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOve
 CORBA::PolicyList *
 TAO_Stub::get_policy_overrides (CORBA::PolicyTypeSeq const &types)
 {
-  if (this->policies_ == nullptr)
-    {
-      CORBA::PolicyList *policy_list_ptr = nullptr;
-      ACE_NEW_THROW_EX (policy_list_ptr,
-                        CORBA::PolicyList (),
-                        CORBA::NO_MEMORY ());
-
-      return policy_list_ptr;
-    }
-  else
+  if (this->policies_ != nullptr)
     {
       return this->policies_->get_policy_overrides (types);
     }
+
+  CORBA::PolicyList *policy_list {};
+  ACE_NEW_THROW_EX (policy_list, CORBA::PolicyList (), CORBA::NO_MEMORY ());
+
+  return policy_list;
 }
 #endif
 
@@ -531,37 +506,40 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
   // do as many outside of locked else-branch as posssible
 
   // STRING, a type ID hint
-  if ((cdr << this->type_id.in()) == 0)
-    return 0;
+  if (!(cdr << this->type_id.in()))
+    {
+      return false;
+    }
 
   if ( ! this->forward_profiles_perm_)
     {
       TAO_MProfile const &mprofile = this->base_profiles_;
 
       CORBA::ULong const profile_count = mprofile.profile_count ();
-      if ((cdr << profile_count) == 0)
-        return 0;
+      if (!(cdr << profile_count))
+        {
+          return false;
+        }
 
     // @@ The MProfile should be locked during this iteration, is there
     // anyway to achieve that?
     for (CORBA::ULong i {}; i < profile_count; ++i)
       {
         TAO_Profile const * const p = mprofile.get_profile (i);
-        if (p->encode (cdr) == 0)
-          return 0;
+        if (!p->encode (cdr))
+          {
+            return false;
+          }
       }
     }
   else
     {
-      ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                                guard,
-                                this->profile_lock_,
-                                0));
+      ACE_MT (ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->profile_lock_, 0));
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - Stub::marshal, acquired ")
-                  ACE_TEXT ("profile lock this = 0x%x\n"),
+                  ACE_TEXT ("profile lock this = %@\n"),
                   this));
     }
 
@@ -575,16 +553,20 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
         : this->base_profiles_;
 
       CORBA::ULong const profile_count = mprofile.profile_count ();
-      if ((cdr << profile_count) == 0)
-           return 0;
+      if (!(cdr << profile_count))
+        {
+          return false;
+        }
 
       // @@ The MProfile should be locked during this iteration, is there
       // anyway to achieve that?
       for (CORBA::ULong i {}; i < profile_count; ++i)
         {
           TAO_Profile const * const p = mprofile.get_profile (i);
-          if (p->encode (cdr) == 0)
-            return 0;
+          if (!p->encode (cdr))
+            {
+              return false;
+            }
         }
 
       // release ACE_Lock

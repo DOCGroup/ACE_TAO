@@ -5,16 +5,14 @@
 #include "orbsvcs/CosNamingC.h"
 #include "Web_ServerC.h"
 #include "ace/OS_NS_strings.h"
-#include "ace/OS_NS_string.h"
+#include <string>
 
 // Retrieve the data from the server
 int retrieve_data (char const *content_type,
                    Web_Server::Content_Iterator_ptr contents);
 
 // Map content type to viewer.
-int external_viewer (char const *content_type,
-                     char *viewer,
-                     size_t length);
+int external_viewer (char const *content_type, std::string& viewer);
 
 // Spawn an external viewer
 int spawn_viewer (char const *content_type,
@@ -149,11 +147,10 @@ int retrieve_data (char const *content_type,
   // Retrieve and store chunks of data.
   Web_Server::Chunk_Type_var chunk;
   CORBA::ULong offset {};
-  int rc;
 
   for (;;)
     {
-      rc = contents->next_chunk (offset, chunk);
+      CORBA::Boolean const rc = contents->next_chunk (offset, chunk);
 
       if (!rc)
       {
@@ -191,9 +188,7 @@ int retrieve_data (char const *content_type,
   return 0;
 }
 
-int external_viewer (char const *content_type,
-                     char *viewer,
-                     size_t length)
+int external_viewer (char const *content_type, std::string& viewer)
 {
   if (content_type == nullptr)
   {
@@ -202,38 +197,19 @@ int external_viewer (char const *content_type,
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {
-      const char lynx[] = "lynx";
-      if (length <= sizeof (lynx))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, lynx);
+      viewer = "lynx";
     }
-  else if (ACE_OS::strcasecmp (content_type,
-                               "text/plain") == 0)
+  else if (ACE_OS::strcasecmp (content_type, "text/plain") == 0)
     {
-      const char more[] = "more";
-      if (length <= sizeof (more))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, more);
+      viewer = "more";
     }
-  else if (ACE_OS::strcasecmp (content_type,
-                               "application/postscript") == 0)
+  else if (ACE_OS::strcasecmp (content_type, "application/postscript") == 0)
     {
-      const char ghostview[] = "ghostview";
-      if (length <= sizeof (ghostview))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, ghostview);
+      viewer = "ghostview";
     }
-  else if (ACE_OS::strcasecmp (content_type,
-                               "application/pdf") == 0)
+  else if (ACE_OS::strcasecmp (content_type, "application/pdf") == 0)
     {
-      const char acroread[] = "acroread";
-      if (length <= sizeof (acroread))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, acroread);
+      viewer = "acroread";
     }
   else if (ACE_OS::strcasecmp (content_type,
                                "image/jpeg") == 0
@@ -244,11 +220,7 @@ int external_viewer (char const *content_type,
            || ACE_OS::strcasecmp (content_type,
                                   "image/png") == 0)
     {
-      const char xv[] = "xv";
-      if (length <= sizeof (xv))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, xv);
+      viewer = "xv";
     }
   else
     {
@@ -265,11 +237,9 @@ int
 spawn_viewer (char const *content_type,
               char const *filename)
 {
-  char viewer[BUFSIZ];
+  std::string viewer;
 
-  if (::external_viewer (content_type,
-                         viewer,
-                         sizeof (viewer)) != 0)
+  if (::external_viewer (content_type, viewer) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Problem determining which external ")
@@ -280,9 +250,7 @@ spawn_viewer (char const *content_type,
   // Set up the command line that will be used when spawning the
   // external viewer.
   ACE_Process_Options opts;
-  opts.command_line (ACE_TEXT ("%s %s"),
-                     viewer,
-                     filename);
+  opts.command_line (ACE_TEXT ("%s %s"), viewer.c_str (), filename);
 
   pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
@@ -300,7 +268,7 @@ spawn_viewer (char const *content_type,
       // Parent
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("Spawned viewer <%s> with PID <%d>.\n"),
-                  viewer,
+                  viewer.c_str (),
                   result));
       break;
     }

@@ -10,12 +10,11 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/Stream.h"
 #include "ace/UPIPE_Acceptor.h"
 #include "ace/UPIPE_Connector.h"
 #include "ace/OS_NS_unistd.h"
-
+#include <cstring>
 
 #if defined (ACE_HAS_THREADS) && \
     (defined (ACE_HAS_STREAM_PIPES) || defined (ACE_HAS_WIN32_NAMED_PIPES))
@@ -75,7 +74,7 @@ connector (void *)
 
   int i = 0;
 
-  for (char c = ' '; c != '!'; i++)
+  for (char c = ' '; c != '!'; ++i)
     {
       if (c_stream.recv (&c, 1) == -1)
         {
@@ -163,15 +162,15 @@ run_main (int, ACE_TCHAR *[])
   ACE_UPIPE_Acceptor acc (addr);
 
   // Spawn a acceptor thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (acceptor),
+  if (ACE_Thread_Manager::instance ()->spawn (acceptor,
                                               &acc,
                                               THR_NEW_LWP,
                                               0) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
 
   // Spawn a connector thread.
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (connector),
-                                              (void *) 0,
+  if (ACE_Thread_Manager::instance ()->spawn (connector,
+                                              nullptr,
                                               THR_NEW_LWP,
                                               0) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);

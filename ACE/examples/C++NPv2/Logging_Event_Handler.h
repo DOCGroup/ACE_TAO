@@ -22,17 +22,17 @@ protected:
   Logging_Handler logging_handler_;
 
 public:
-  // Initialize the base class and logging handler.
-  Logging_Event_Handler (ACE_Reactor *reactor)
+  /// Initialize the base class and logging handler.
+  explicit Logging_Event_Handler (ACE_Reactor *reactor)
     : ACE_Event_Handler (reactor),
       logging_handler_ (log_file_) {};
-  ~Logging_Event_Handler () override = default; // No-op destructor.
   Logging_Event_Handler (Logging_Event_Handler const &) = delete;
   Logging_Event_Handler (Logging_Event_Handler &&) = delete;
   Logging_Event_Handler &operator= (Logging_Event_Handler const &) = delete;
   Logging_Event_Handler &operator= (Logging_Event_Handler &&) = delete;
 
-  // Activate the object.
+  ~Logging_Event_Handler () override = default;
+  /// Activate the object.
   virtual int open ();
 
   /// Called by a reactor when logging events arrive.

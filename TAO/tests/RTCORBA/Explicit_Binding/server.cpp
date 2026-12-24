@@ -1,27 +1,30 @@
 #include "testS.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 
 #include "tao/Strategies/advanced_resource.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 
-/// Implements the Test interface defined in test.idl.
+#include <cstdio>
+#include <memory>
+
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
-
-  // = The Test methods.
+  explicit Test_i (CORBA::ORB_ptr orb);
+  /// @name Test operations
+  /// @{
   void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 
 private:
   /// ORB used to shut down the server.
@@ -34,7 +37,7 @@ Test_i::Test_i (CORBA::ORB_ptr orb)
 }
 
 void
-Test_i::test_method (/* */)
+Test_i::test_method ()
 {
   ACE_DEBUG ((LM_DEBUG,
               "Server: test_method invoked.\n"));
@@ -88,8 +91,8 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
                          msg),
                         -1);
     }
-  else
-    return 0;
+
+  return 0;
 }
 
 int
@@ -109,17 +112,12 @@ create_object (PortableServer::POA_ptr poa,
   ACE_DEBUG ((LM_DEBUG, "<%C>\n\n", ior.in ()));
 
   // Print ior to the file.
-  if (filename != 0)
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+  if (!output_file)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-        ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
-      if (!output_file)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
-                           filename),
-                          -1);
-      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
     }
+  ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 
   return 0;
 }
@@ -127,9 +125,10 @@ create_object (PortableServer::POA_ptr poa,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
+      Server_Options options;
+
       // ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
@@ -154,11 +153,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Test_i server_impl (orb.in ());
 
       // Create Object.
-      int result;
-      result = create_object (root_poa.in (),
-                              orb.in (),
-                              &server_impl,
-                              options.ior_output_file);
+      int const result = create_object (root_poa.in (), orb.in (), &server_impl, options.ior_output_file);
       if (result == -1)
       {
         return -1;

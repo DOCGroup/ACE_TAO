@@ -6,41 +6,43 @@
 
 // IDL generated header
 #include "simpleS.h"
-#include <memory>
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 struct Options
 {
   ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        options.ior_output_file = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv[0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <iorfile>"
+                             "\n",
+                             argv[0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -49,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 class SimpleImpl : public POA_simple
 {
 public:
-  SimpleImpl (CORBA::ORB_ptr orb)
+  explicit SimpleImpl (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {}
   SimpleImpl (SimpleImpl const &) = delete;
@@ -69,12 +71,9 @@ public:
     ACE_DEBUG ((LM_DEBUG,
                 "Server: inserted string: %C\n\n", any_str));
 
-    CORBA::Any *out_ptr = 0;
-    ACE_NEW_RETURN (out_ptr,
-                    CORBA::Any,
-                    0);
-    (*out_ptr) <<= any_str;
-    outany = out_ptr;
+    std::unique_ptr<CORBA::Any> out_ptr = std::make_unique<CORBA::Any> ();
+    *out_ptr <<= any_str;
+    outany = out_ptr.release ();
 
     return CORBA::string_dup (name);
   };
@@ -100,11 +99,16 @@ private:
 // Main routine
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       // Init the orb
-      CORBA::ORB_var orb= CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+
+      Options options {};
+      if (parse_args (argc, argv, options) != 0)
+      {
+        return 1;
+      }
 
       // Initialize POA
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
@@ -122,11 +126,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get the POA manager
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
-
-      if (parse_args (argc, argv, options) != 0)
-        {
-          return 1;
-        }
 
       // Create a C++ implementation of CORBA object
       SimpleImpl *my_impl {};
@@ -146,8 +145,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: server.ior"), 1);

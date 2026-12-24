@@ -20,10 +20,7 @@ ACE_SOCK::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_SOCK::ACE_SOCK ()
-{
-  // ACE_TRACE ("ACE_SOCK::ACE_SOCK");
-}
+ACE_SOCK::ACE_SOCK () = default;
 
 // Returns information about the remote peer endpoint (if there is
 // one).
@@ -74,7 +71,7 @@ int
 ACE_SOCK::close ()
 {
   ACE_TRACE ("ACE_SOCK::close");
-  int result = 0;
+  int result {};
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {

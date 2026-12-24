@@ -1,8 +1,9 @@
 #include "ace/SOCK_SEQPACK_Association.h"
 
 #include "ace/Log_Category.h"
+#include "ace/Malloc_Base.h"
 #include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -87,8 +88,8 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
 
   sockaddr_in *si {};
   sockaddr *laddrs {};
-  int err = 0;
-  size_t len = 0;
+  int err {};
+  size_t len {};
 
   err = sctp_getladdrs(this->get_handle(), 0, &laddrs);
   if (err > 0)
@@ -103,7 +104,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
       len = size;
     }
 
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
     {
       // first we cast the sockaddr to sockaddr_in
       // since we only support ipv4 at this time.
@@ -143,10 +144,8 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
 
   */
 
-  // The array of sockaddr_in will be stored in an std::unique_ptr,
-  // which causes dynamically-allocated memory to be released as soon
-  // as the std::unique_ptr goes out of scope.
-  std::unique_ptr<sockaddr_in[]> addr_structs;
+  // Keep the temporary address buffer owned until the method returns.
+  std::unique_ptr<sockaddr_in[], ACE_Array_Deleter<sockaddr_in>> addr_structs;
 
   // The allocation macros require a raw pointer, which is adopted immediately.
   {
@@ -164,9 +163,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
   size_t const physical_size = size * sizeof(sockaddr_in);
 
   /* Clear the array */
-  ACE_OS::memset(addr_structs.get(),
-                 0,
-                 physical_size);
+  std::memset (addr_structs.get (), 0, physical_size);
 
   /*
   ** Populate the array with real values from the getsockname system
@@ -189,7 +186,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
   /* Copy each sockaddr_in to the address structure of an ACE_Addr from
      the passed-in array */
   const int addrlen (static_cast<int> (sizeof (sockaddr_in)));
-  for (int i = 0; i < name_size; ++i)
+  for (int i {}; i < name_size; ++i)
     {
       addrs[i].set_addr (&(addr_structs[i]), addrlen);
       addrs[i].set_type (addr_structs[i].sin_family);
@@ -223,8 +220,8 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
 
   sockaddr_in *si {};
   sockaddr *paddrs {};
-  int err = 0;
-  size_t len = 0;
+  int err {};
+  size_t len {};
 
 #ifndef ACE_HAS_VOID_PTR_SCTP_GETPADDRS
   err = sctp_getpaddrs(this->get_handle(), 0, &paddrs);
@@ -244,7 +241,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
       len = size;
     }
 
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
     {
       // first we cast the sockaddr to sockaddr_in
       // since we only support ipv4 at this time.
@@ -284,10 +281,8 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
 
   */
 
-  // The array of sockaddr_in will be stored in an std::unique_ptr,
-  // which causes dynamically-allocated memory to be released as soon
-  // as the std::unique_ptr goes out of scope.
-  std::unique_ptr<sockaddr_in[]> addr_structs;
+  // Keep the temporary address buffer owned until the method returns.
+  std::unique_ptr<sockaddr_in[], ACE_Array_Deleter<sockaddr_in>> addr_structs;
 
   // The allocation macros require a raw pointer, which is adopted immediately.
   {
@@ -305,9 +300,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
   size_t const physical_size = size * sizeof(sockaddr_in);
 
   /* Clear the array */
-  ACE_OS::memset(addr_structs.get(),
-                 0,
-                 physical_size);
+  std::memset (addr_structs.get (), 0, physical_size);
 
   /*
   ** Populate the array with real values from the getpeername system
@@ -330,7 +323,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
   /* Copy each sockaddr_in to the address structure of an ACE_Addr from
      the passed-in array */
   const int addrlen (static_cast<int> (sizeof (sockaddr_in)));
-  for (int i = 0; i < name_size; ++i)
+  for (int i {}; i < name_size; ++i)
     {
       addrs[i].set_addr (&(addr_structs[i]), addrlen);
       addrs[i].set_type (addr_structs[i].sin_family);

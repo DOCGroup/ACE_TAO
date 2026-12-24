@@ -11,6 +11,7 @@
 
 #if defined (ACE_HAS_RAPI) || defined (ACE_HAS_WINSOCK2_GQOS)
 
+#include <memory>
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 #include "ace/Service_Config.h"
@@ -47,7 +48,7 @@ class TAO_AV_UDP_QoS_Transport
 public:
   TAO_AV_UDP_QoS_Transport ();
 
-  TAO_AV_UDP_QoS_Transport (TAO_AV_UDP_QoS_Flow_Handler *handler);
+  explicit TAO_AV_UDP_QoS_Transport (TAO_AV_UDP_QoS_Flow_Handler *handler);
 
   ~TAO_AV_UDP_QoS_Transport () override;
 

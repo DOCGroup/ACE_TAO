@@ -6,8 +6,6 @@
 // other things.
 
 #include "ace/High_Res_Timer.h"
-#include <cstdlib>
-#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/High_Res_Timer.inl"
@@ -21,6 +19,10 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Truncate.h"
+
+#include <cstdlib>
+#include <cstring>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -86,8 +88,8 @@ ACE_High_Res_Timer::get_cpuinfo ()
   // BogoMips rating had better come after CPU type and model info.
   bool supported = false;
 
-  FILE *cpuinfo = ACE_OS::fopen (ACE_TEXT ("/proc/cpuinfo"),
-                                 ACE_TEXT ("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const cpuinfo (
+    ACE_OS::fopen (ACE_TEXT ("/proc/cpuinfo"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
   if (cpuinfo != nullptr)
     {
@@ -95,14 +97,14 @@ ACE_High_Res_Timer::get_cpuinfo ()
 
       // ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nReading /proc/cpuinfo...")));
 
-      while (ACE_OS::fgets (buf, sizeof buf, cpuinfo))
+      while (ACE_OS::fgets (buf, sizeof buf, cpuinfo.get ()))
         {
           double mhertz = 1;
           double bmips = 1;
           char arg[128];
 
           // CPU type?
-          if (::sscanf (buf, "cpu : %s\n", arg) == 1)
+          if (::sscanf (buf, "cpu : %127s\n", arg) == 1)
             {
               // If this is an Alpha chip, then the BogoMips rating is
               // usable...
@@ -113,7 +115,7 @@ ACE_High_Res_Timer::get_cpuinfo ()
             }
           // Pentium CPU model?
           else if (!supported
-                   && ::sscanf (buf, "model name : Pentium %s\n", arg) == 1)
+                   && ::sscanf (buf, "model name : Pentium %127s\n", arg) == 1)
             {
               // But if we don't have the right kind of Intel chip,
               // just quit.
@@ -159,7 +161,6 @@ ACE_High_Res_Timer::get_cpuinfo ()
 
       // ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" (done)\n")));
 
-      ACE_OS::fclose (cpuinfo);
     }
 
   return scale_factor;
@@ -180,8 +181,7 @@ ACE_High_Res_Timer::global_scale_factor ()
     {
       // Grab ACE's static object lock.  This doesn't have anything to
       // do with static objects; it's just a convenient lock to use.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Static_Object_Lock::instance (), 0));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance (), 0));
 
       // Double check
       if (ACE_High_Res_Timer::global_scale_factor_status_ == 0)
@@ -211,8 +211,10 @@ ACE_High_Res_Timer::global_scale_factor ()
 
 #         if !defined (ACE_WIN32)
           if (ACE_High_Res_Timer::global_scale_factor_ <= 1u)
-            // Failed to retrieve CPU speed from system, so calculate it.
-            ACE_High_Res_Timer::calibrate ();
+            {
+              // Failed to retrieve CPU speed from system, so calculate it.
+              ACE_High_Res_Timer::calibrate ();
+            }
 
           // We have set the global scale factor so set out status
           // to 1, this way we only set the global_scale_factor_ once.
@@ -251,7 +253,7 @@ ACE_High_Res_Timer::calibrate (ACE_UINT32 const usec,
   // In units of 100 usec, to avoid overflow.
   ACE_Stats actual_sleeps;
 
-  for (u_int i = 0;
+  for (u_int i {};
        i < iterations;
        ++i)
     {
@@ -407,19 +409,20 @@ ACE_High_Res_Timer::print_ave (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs = static_cast<u_long> (total_nanoseconds / static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
+  ACE_UINT32 const extra_nsecs =
+    static_cast<ACE_UINT32> (total_nanoseconds % static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
 
   ACE_TCHAR buf[100];
   if (count > 1)
     {
-      ACE_hrtime_t const avg_nsecs = total_nanoseconds / (ACE_UINT32) count;
+      ACE_hrtime_t const avg_nsecs = total_nanoseconds / static_cast<ACE_UINT32> (count);
       ACE_OS::snprintf (buf, 100,
                         ACE_TEXT (" count = %d, total (secs %lu, usecs %u), avg usecs = %lu\n"),
                         count,
                         total_secs,
                         (extra_nsecs + 500u) / 1000u,
-                        (u_long) ((avg_nsecs + 500u) / 1000u));
+                        static_cast<u_long> ((avg_nsecs + 500u) / 1000u));
     }
   else
     {
@@ -449,20 +452,21 @@ ACE_High_Res_Timer::print_total (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs = static_cast<u_long> (total_nanoseconds / static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
+  ACE_UINT32 const extra_nsecs =
+    static_cast<ACE_UINT32> (total_nanoseconds % static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
 
   ACE_TCHAR buf[100];
   if (count > 1)
     {
-      ACE_hrtime_t const avg_nsecs = this->total_ / (ACE_UINT32) count;
+      ACE_hrtime_t const avg_nsecs = this->total_ / static_cast<ACE_UINT32> (count);
 
       ACE_OS::snprintf (buf, 100,
                         ACE_TEXT (" count = %d, total (secs %lu, usecs %u), avg usecs = %lu\n"),
                         count,
                         total_secs,
                         (extra_nsecs + 500u) / 1000u,
-                        (u_long) ((avg_nsecs + 500u) / 1000u));
+                        static_cast<u_long> ((avg_nsecs + 500u) / 1000u));
     }
   else
     {

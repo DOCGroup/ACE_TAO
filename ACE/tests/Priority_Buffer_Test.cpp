@@ -31,15 +31,14 @@ static const long max_queue = LONG_MAX;
 static void *
 consumer (void *args)
 {
-  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
-    reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
+  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
 
   u_long cur_priority = 27;
   ACE_UNUSED_ARG (cur_priority);
   // To suppress ghs warning about unused local variable
   // "cur_priority".
 
-  int local_count = 0;
+  int local_count {};
 
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.
@@ -73,8 +72,10 @@ consumer (void *args)
       mb->release ();
 
       if (length == 0)
-        // This was a "shutdown" message, so break out of the loop.
-        break;
+        {
+          // This was a "shutdown" message, so break out of the loop.
+          break;
+        }
     }
 
   ACE_TEST_ASSERT (local_count == message_count);
@@ -90,12 +91,11 @@ consumer (void *args)
 static ACE_THR_FUNC_RETURN
 producer (void *args)
 {
-  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
-    reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
+  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue = static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
 
   ACE_Message_Block *mb {};
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     {
       ++message_count;
 
@@ -112,15 +112,17 @@ producer (void *args)
 
       // Enqueue in priority order.
       if (msg_queue->enqueue_prio (mb) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("put_next")),
-                          0);
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) %p\n"),
+                      ACE_TEXT ("put_next")));
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
     }
 
   // Now send a 0-sized shutdown message to the other thread
   ACE_NEW_RETURN (mb,
-                  ACE_Message_Block ((size_t) 0),
+                  ACE_Message_Block (size_t {0}),
                   ACE_THR_FUNC_RETURN_NULL);
 
   if (msg_queue->enqueue_tail (mb) == -1)
@@ -154,7 +156,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue (max_queue);
 
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (producer),
+      (producer,
        &msg_queue,
        THR_NEW_LWP | THR_DETACHED) == -1)
     {

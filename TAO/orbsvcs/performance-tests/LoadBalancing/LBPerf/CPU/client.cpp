@@ -3,6 +3,7 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/Sched_Params.h"
 #include "ace/Stats.h"
+#include "ace/Throughput_Stats.h"
 #include "ace/Sample_History.h"
 #include "ace/OS_NS_errno.h"
 
@@ -112,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       for (int j = 0; j < 100; ++j)
         {
-          ACE_hrtime_t start = 0;
+          ACE_hrtime_t start {};
           (void) roundtrip->test_method (start, number);
         }
 

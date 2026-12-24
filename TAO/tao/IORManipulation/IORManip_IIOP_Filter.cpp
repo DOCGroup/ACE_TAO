@@ -6,7 +6,9 @@
 #include "tao/IIOP_Profile.h"
 #include "tao/MProfile.h"
 #include "tao/CDR.h"
+#include <cstdlib>
 #include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -42,18 +44,10 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &ne
   this->get_endpoints (profile, endpoints);
   if (endpoints.length () == 0)
     {
-      CORBA::Boolean matches = false;
       this->fill_profile_info (profile, pinfo);
-
-      if (guideline == nullptr)
-        {
-          matches = this->profile_info_matches (pinfo);
-        }
-      else
-        {
-          // Compare the current profile with the guideline profile
-          matches = this->compare_profile_info (pinfo, ginfo);
-        }
+      CORBA::Boolean const matches = guideline == nullptr
+        ? this->profile_info_matches (pinfo)
+        : this->compare_profile_info (pinfo, ginfo);
 
       if (matches)
         {
@@ -67,8 +61,19 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &ne
     {
       // Create a new profile with just the
       // components we are looking for
-      TAO_IIOP_Profile* new_profile =
-          this->create_profile (profile);
+      struct Profile_Deleter
+      {
+        void operator() (TAO_IIOP_Profile *profile) const
+        {
+          if (profile != nullptr)
+          {
+            profile->_decr_refcnt ();
+          }
+        }
+      };
+      std::unique_ptr<TAO_IIOP_Profile, Profile_Deleter> new_profile {
+        this->create_profile (profile)
+      };
 
       // Set pinfo to match the current profile
       this->fill_profile_info (profile, pinfo);
@@ -76,100 +81,84 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &ne
       // Add each endpoint if it matches.  Begin from the end
       // of the sequence to preserve endpoint order, since <add_endpoint>
       // method reverses the order of endpoints in the list.
-      for (CORBA::Long i = endpoints.length () - 1; i >= 0; i--) {
-        // Set pinfo host name to the current endpoint host name
-        pinfo.host_name_ = endpoints[i].host.in ();
-        pinfo.port_ = endpoints[i].port;
+      for (CORBA::ULong i {endpoints.length ()}; i > 0; --i)
+        {
+          CORBA::ULong const endpoint_index = i - 1;
 
-        CORBA::Boolean matches = false;
-        if (guideline == nullptr)
-          {
-            matches = this->profile_info_matches (pinfo);
-          }
-        else
-          {
-            // Compare the current profile with the guideline profile
-            matches = this->compare_profile_info (pinfo, ginfo);
-          }
+          // Set pinfo host name to the current endpoint host name
+          pinfo.host_name_ = endpoints[endpoint_index].host.in ();
+          pinfo.port_ = endpoints[endpoint_index].port;
 
-        if (matches)
-          {
-            // Set the main endpoint on the profile
-            if (i == 0)
-              {
-                TAO_IIOP_Endpoint * const ep = dynamic_cast<TAO_IIOP_Endpoint *> (new_profile->endpoint ());
-                if (ep == nullptr)
-                  {
-                    new_profile->_decr_refcnt ();
-                    return;
-                  }
-                else
-                  {
-                    ep->host (endpoints[i].host);
-                    ep->port (endpoints[i].port);
-                    ep->priority (endpoints[i].priority);
-                  }
-              }
-            else
-              {
-                TAO_IIOP_Endpoint *endpoint =
-                  new (std::nothrow) TAO_IIOP_Endpoint (endpoints[i].host,
-                                                        endpoints[i].port,
-                                                        endpoints[i].priority);
-                if (!endpoint)
-                  {
-                    new_profile->_decr_refcnt ();
-                    return;
-                  }
+          CORBA::Boolean const matches = guideline == nullptr
+            ? this->profile_info_matches (pinfo)
+            : this->compare_profile_info (pinfo, ginfo);
 
-                new_profile->add_endpoint (endpoint);
-              }
-          }
-      }
+          if (matches)
+            {
+              // Set the main endpoint on the profile
+              if (endpoint_index == 0)
+                {
+                  TAO_IIOP_Endpoint * const ep = dynamic_cast<TAO_IIOP_Endpoint *> (new_profile->endpoint ());
+                  if (ep == nullptr)
+                    {
+                      return;
+                    }
+                  ep->host (endpoints[endpoint_index].host);
+                  ep->port (endpoints[endpoint_index].port);
+                  ep->priority (endpoints[endpoint_index].priority);
+                }
+              else
+                {
+                  std::unique_ptr<TAO_IIOP_Endpoint> endpoint {
+                    new (std::nothrow) TAO_IIOP_Endpoint (
+                      endpoints[endpoint_index].host,
+                      endpoints[endpoint_index].port,
+                      endpoints[endpoint_index].priority)
+                  };
+                  if (!endpoint)
+                    {
+                      return;
+                    }
 
-      if (new_profiles.add_profile (new_profile) == -1)
+                  new_profile->add_endpoint (endpoint.release ());
+                }
+            }
+        }
+
+      if (new_profiles.add_profile (new_profile.get ()) == -1)
         {
           throw CORBA::NO_MEMORY ();
         }
 
       new_profile->encode_endpoints ();
 
-      // After adding the profile to the MProfile,
-      // we must decrement the reference to avoid a memory leak
-      new_profile->_decr_refcnt ();
+      // The unique pointer releases the initial reference after MProfile has
+      // retained its own reference.
     }
 }
 
-
-int
-TAO_IORManip_IIOP_Filter::fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo)
+void TAO_IORManip_IIOP_Filter::fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo)
 {
   static constexpr int host_length = 384;
-  int status = 0;
   if (profile != nullptr)
     {
-      char host[host_length] = "";
+      char host[host_length] {};
       if (profile->endpoint ()->addr_to_string (host, host_length) != -1)
         {
-          char* delim = std::strchr (host, ':');
+          char * const delim = std::strchr (host, ':');
           if (delim != nullptr)
             {
               *delim = '\0';
-              pinfo.port_ = static_cast<CORBA::UShort> (ACE_OS::atoi (delim + 1));
-              status = 1;
+              pinfo.port_ = static_cast<CORBA::UShort> (std::atoi (delim + 1));
             }
         }
 
       pinfo.host_name_ = host;
       pinfo.version_ = profile->version ();
     }
-
-  return status;
 }
 
-
-int
-TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints)
+void TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints)
 {
   // Reset the endpoints
   endpoints.length (0);
@@ -191,7 +180,7 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpoint
       CORBA::Boolean byte_order {};
       if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
       {
-        return 0;
+        return;
       }
 
       in_cdr.reset_byte_order (static_cast<int> (byte_order));
@@ -199,21 +188,19 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpoint
       // Extract endpoints sequence.
       if (!(in_cdr >> endpoints))
       {
-        return 0;
+        return;
       }
     }
   else
     {
-      return 0;
+      return;
     }
-
-  return 1;
 }
 
 TAO_IIOP_Profile *
 TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
 {
-  ACE_INET_Addr addr;
+  ACE_INET_Addr const addr;
   TAO_IIOP_Profile *new_profile {};
   ACE_NEW_THROW_EX (new_profile,
                    TAO_IIOP_Profile (addr,
@@ -226,6 +213,18 @@ TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
                        ENOMEM),
                      CORBA::COMPLETED_NO));
 
+  struct Profile_Deleter
+  {
+    void operator() (TAO_IIOP_Profile *profile) const
+    {
+      if (profile != nullptr)
+      {
+        profile->_decr_refcnt ();
+      }
+    }
+  };
+  std::unique_ptr<TAO_IIOP_Profile, Profile_Deleter> profile_owner {new_profile};
+
   // Copy all of the tagged components
   TAO_Tagged_Components const &comps = profile->tagged_components ();
   new_profile->tagged_components () = comps;
@@ -235,7 +234,7 @@ TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
   tagged_component.tag = TAO_TAG_ENDPOINTS;
   new_profile->tagged_components ().set_component (tagged_component);
 
-  return new_profile;
+  return profile_owner.release ();
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

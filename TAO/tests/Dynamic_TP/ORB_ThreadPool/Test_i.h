@@ -10,7 +10,7 @@
 class Sleeper_i : public virtual POA_Test::Sleeper
 {
 public:
-  Sleeper_i (CORBA::ORB_ptr orb);
+  explicit Sleeper_i (CORBA::ORB_ptr orb);
   Sleeper_i (Sleeper_i const &) = delete;
   Sleeper_i (Sleeper_i &&) = delete;
   Sleeper_i &operator= (Sleeper_i const &) = delete;
@@ -21,7 +21,7 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 /// Implement the Test::Sleeper interface
@@ -39,8 +39,8 @@ public:
   void shutdown () override;
 
 private:
-  CORBA::ORB_var orb_;
-  Test::Sleeper_var sleeper_;
+  CORBA::ORB_var const orb_;
+  Test::Sleeper_var const sleeper_;
 
   TAO_SYNCH_MUTEX lock_;
   ACE_Unbounded_Set<ACE_hthread_t> threads_;

@@ -1,12 +1,12 @@
 #include "Counting_Supplier.h"
 #include "Counting_Consumer.h"
 
-#include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
 #include "orbsvcs/CosEvent/CEC_Default_Factory.h"
+#include "ace/Log_Msg.h"
 
-static void run_test (PortableServer::POA_ptr poa,
-                      int use_callbacks);
+static void run_test (PortableServer::POA_ptr poa, bool use_callbacks);
+static void deactivate_servant (PortableServer::Servant servant);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -39,7 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void
+static void
 deactivate_servant (PortableServer::Servant servant)
 {
   PortableServer::POA_var const poa = servant->_default_POA ();
@@ -48,8 +48,7 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 void
-run_test (PortableServer::POA_ptr poa,
-          int use_callbacks)
+run_test (PortableServer::POA_ptr poa, bool use_callbacks)
 {
   TAO_CEC_EventChannel_Attributes attributes (poa, poa);
   attributes.disconnect_callbacks = use_callbacks;
@@ -65,7 +64,7 @@ run_test (PortableServer::POA_ptr poa,
   // and the supplier admin..
   CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->for_suppliers ();
 
-  int iterations = 100;
+  constexpr int iterations {100};
 
   CEC_Counting_Supplier supplier_0;
   CEC_Counting_Supplier supplier_1;
@@ -101,7 +100,7 @@ run_test (PortableServer::POA_ptr poa,
 
   deactivate_servant (&ec_impl);
 
-  CORBA::ULong count_0 = 1;
+  CORBA::ULong count_0 {1};
   CORBA::ULong count_1 {};
   if (use_callbacks)
     {
@@ -112,7 +111,7 @@ run_test (PortableServer::POA_ptr poa,
   if (consumer_0.disconnect_count != count_0)
     {
       ACE_ERROR ((LM_ERROR,
-                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "ERROR: incorrect number of disconnect calls (%u/%u) for "
                   "consumer 0 (%d)\n",
                   consumer_0.disconnect_count, count_0,
                   use_callbacks));
@@ -120,7 +119,7 @@ run_test (PortableServer::POA_ptr poa,
   if (supplier_0.disconnect_count != count_0)
     {
       ACE_ERROR ((LM_ERROR,
-                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "ERROR: incorrect number of disconnect calls (%u/%u) for "
                   "supplier 0 (%d)\n",
                   supplier_0.disconnect_count, count_0,
                   use_callbacks));
@@ -129,7 +128,7 @@ run_test (PortableServer::POA_ptr poa,
   if (consumer_1.disconnect_count != count_1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "ERROR: incorrect number of disconnect calls (%u/%u) for "
                   "consumer 1 (%d)\n",
                   consumer_1.disconnect_count, count_1,
                   use_callbacks));
@@ -137,7 +136,7 @@ run_test (PortableServer::POA_ptr poa,
   if (supplier_1.disconnect_count != count_1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "ERROR: incorrect number of disconnect calls (%d/%d) for "
+                  "ERROR: incorrect number of disconnect calls (%u/%u) for "
                   "supplier 1 (%d)\n",
                   supplier_1.disconnect_count, count_1,
                   use_callbacks));

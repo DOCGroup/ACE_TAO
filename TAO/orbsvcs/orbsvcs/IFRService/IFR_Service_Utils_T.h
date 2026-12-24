@@ -36,9 +36,7 @@ public:
 
   /// Common to Container::create_value(), create_ext_value
   /// and ValueDef::initializers().
-  static void set_initializers (const T &initializers,
-                                ACE_Configuration *config,
-                                ACE_Configuration_Section_Key &key);
+  static void set_initializers (T const &initializers, ACE_Configuration *config, ACE_Configuration_Section_Key &key);
 };
 
 template<typename T_desc, typename T_impl>

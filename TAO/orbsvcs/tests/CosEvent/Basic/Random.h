@@ -26,7 +26,7 @@ class RND_Consumer
   : public POA_CosEventComm::PushConsumer
 {
 public:
-  RND_Consumer (RND_Driver *driver);
+  explicit RND_Consumer (RND_Driver *driver);
   RND_Consumer (RND_Consumer const &) = delete;
   RND_Consumer (RND_Consumer &&) = delete;
   RND_Consumer &operator= (RND_Consumer const &) = delete;
@@ -40,7 +40,8 @@ public:
 
 protected:
   /// The driver
-  RND_Driver *driver_ {};
+  /// Non-owning; the driver outlives its consumers.
+  RND_Driver * const driver_ {};
 
   /// The supplier.
   CosEventChannelAdmin::ProxyPushSupplier_var proxy_;
@@ -61,7 +62,7 @@ class RND_Supplier
   , public ACE_Task_Base
 {
 public:
-  RND_Supplier ();
+  RND_Supplier () = default;
   RND_Supplier (RND_Supplier const &) = delete;
   RND_Supplier (RND_Supplier &&) = delete;
   RND_Supplier &operator= (RND_Supplier const &) = delete;
@@ -87,15 +88,14 @@ private:
   TAO_SYNCH_MUTEX lock_;
 };
 
-inline
-RND_Supplier::RND_Supplier () = default;
-
 class RND_Driver
 {
 public:
   RND_Driver ();
   RND_Driver (RND_Driver &&) = delete;
   RND_Driver &operator= (RND_Driver &&) = delete;
+  RND_Driver (RND_Driver const &) = delete;
+  RND_Driver &operator= (RND_Driver const &) = delete;
 
   /// Run the test
   int run (int argc, ACE_TCHAR *argv[]);
@@ -107,27 +107,25 @@ public:
   void event (CORBA::Any const & e);
 
 private:
-  RND_Driver (const RND_Driver &);
-  RND_Driver& operator= (const RND_Driver &);
-
-private:
   /// The supplier
   RND_Supplier supplier_;
 
   /// Number of suppliers
-  int nsuppliers_;
+  int nsuppliers_ {4};
 
   /// The suppliers
+  /// ACE-allocated pointer array; servants are deactivated and released in run().
   RND_Supplier** suppliers_ {};
 
   /// Number of consumers
-  int nconsumers_;
+  int nconsumers_ {4};
 
   /// The consumers
+  /// ACE-allocated pointer array; servants are deactivated and released in run().
   RND_Consumer** consumers_ {};
 
   /// Maximum recursion
-  int max_recursion_;
+  int max_recursion_ {1};
 
   CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_;
   CosEventChannelAdmin::SupplierAdmin_var supplier_admin_;

@@ -30,7 +30,7 @@ int printUsage(ACE_TCHAR *arg) {
 
 int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     // size and count for transmissions
-    int size {}, count = -1;
+    int size {}, count {-1};
 
     // the server's answer is a single byte
     char answer {};
@@ -44,7 +44,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
 
     // take size as the number of MiB and create appropriate buffer
     size *= BASE;
-    char *someData = new (std::nothrow) char[size];
+    std::unique_ptr<char[]> const someData (new (std::nothrow) char[size]);
 
     if (someData == nullptr)
       {
@@ -52,9 +52,6 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
                            ACE_TEXT ("%N:%l: Failed to allocate ")
                            ACE_TEXT ("data buffer.\n")), -1);
       }
-
-    // put someData in a kind of auto_ptr so it gets deleted automatically
-    std::unique_ptr<char[]> pSomeData(someData);
 
     // parse the <count> argument if available
     if ((argc == 3) && (((count = ACE_OS::strtol(argv[2], nullptr, 10)) < 1) ||
@@ -109,9 +106,10 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
             if (answer == 'K')
               {
                 // send a huge message to the server
-                if (stream.send_n(someData, size, &connTimeout) != size) {
-                  ACE_ERROR((LM_ERROR, ACE_TEXT("%N:%l: Failed to send ")
-                             ACE_TEXT ("someData. (errno = %i: %m)\n"), ACE_ERRNO_GET));
+                if (stream.send_n(someData.get (), size, &connTimeout) != size)
+                  {
+                    ACE_ERROR((LM_ERROR, ACE_TEXT("%N:%l: Failed to send ")
+                               ACE_TEXT ("someData. (errno = %i: %m)\n"), ACE_ERRNO_GET));
                     throw 1;
                   }
 

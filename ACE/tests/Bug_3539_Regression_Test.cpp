@@ -12,9 +12,9 @@
 #include <memory>
 #include "ace/TSS_T.h"
 #include "ace/Thread_Manager.h"
-#include "ace/Atomic_Op_T.h"
+#include <atomic>
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> status;
+std::atomic<int> status;
 
 #if defined (ACE_HAS_THREADS)
 
@@ -28,7 +28,7 @@ public:
 int Errno::flags_;
 int Errno::created_;
 int Errno::deleted_;
-ACE_Thread_Mutex *Errno::lock_ = nullptr;
+ACE_Thread_Mutex *Errno::lock_ {};
 
 ACE_THR_FUNC_RETURN
 check_tss (ObjectWithTSS *o)
@@ -85,7 +85,7 @@ run_main (int, ACE_TCHAR *[])
 
     if (ACE_Thread_Manager::instance ()->spawn_n
         (threads,
-         ACE_THR_FUNC (worker),
+         worker,
          o,
          THR_BOUND) == -1)
       {
@@ -116,5 +116,5 @@ run_main (int, ACE_TCHAR *[])
 #endif /* ACE_HAS_THREADS */
 
   ACE_END_TEST;
-  return status.value ();
+  return status.load ();
 }

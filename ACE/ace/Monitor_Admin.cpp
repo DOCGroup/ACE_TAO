@@ -17,9 +17,7 @@ namespace ACE
       ACE_Time_Value const& /* current_time */,
       void const* monitor_point)
     {
-      Monitor_Base const* const_mp =
-        reinterpret_cast<Monitor_Base const*> (monitor_point);
-      Monitor_Base* const mp = const_cast<Monitor_Base*> (const_mp);
+      Monitor_Base* const mp = const_cast<Monitor_Base*> (static_cast<Monitor_Base const*> (monitor_point));
       mp->update ();
       return 0;
     }
@@ -49,13 +47,19 @@ namespace ACE
     Monitor_Admin::monitor_point (Monitor_Base* monitor_point,
                                   ACE_Time_Value const& time)
     {
-      /// This call checks for a null monitor_point.
+      if (monitor_point == nullptr)
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                                "registration of null monitor failed\n"),
+                               false);
+        }
+
       bool const good_reg_add = Monitor_Point_Registry::instance ()->add (monitor_point);
 
       if (!good_reg_add)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             "registration of %s failed\n",
+                             "registration of %C failed\n",
                              monitor_point->name ()),
                              good_reg_add);
         }

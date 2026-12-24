@@ -1,7 +1,7 @@
 #include "ace/Get_Opt.h"
-#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "Test_i.h"
+#include <memory>
 
 #include "tao/IORTable/IORTable.h"
 
@@ -43,7 +43,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb =
@@ -62,6 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -88,20 +88,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       adapter->bind ("Name-with-hyphens", ior.in ());
 
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
         if (!output_file)
-           ACE_ERROR_RETURN ((LM_ERROR,
-                                 "SERVER (%P): Cannot open output file "
-                                 "for writing IOR: %s",
-                                 options.ior_file),
-                                1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("SERVER (%P): Cannot open output file "
+                                         "for writing IOR: %s"),
+                               options.ior_file),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as file://%s\n",
-                      options.ior_file));
+                  ACE_TEXT ("SERVER (%P): Activated as file://%s\n"),
+                  options.ior_file));
 
       poa_manager->activate ();
 

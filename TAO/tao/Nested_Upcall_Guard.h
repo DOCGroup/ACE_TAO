@@ -56,8 +56,8 @@ namespace TAO
       if (TAO_debug_level > 6)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - Wait_On_LF_No_Upcall[%d]::wait, "
-                      "disabling upcalls\n", t->id ()));
+                         "TAO (%P|%t) - Wait_On_LF_No_Upcall[%B]::wait, "
+                         "disabling upcalls\n", t->id ()));
         }
     }
     ~Nested_Upcall_Guard ()
@@ -74,13 +74,13 @@ namespace TAO
       if (TAO_debug_level > 6)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - Wait_On_LF_No_Upcall[%d]::wait, "
+                      "TAO (%P|%t) - Wait_On_LF_No_Upcall[%B]::wait, "
                       "re-enabling upcalls\n", this->t_->id ()));
         }
     }
 
   private:
-    /// Pointer to the transport that we plan to use.
+    /// Non-owning pointer to the transport.
     TAO_Transport *t_;
 
     /// A flag to support conditional waiting in the LF_Connect_Strategy

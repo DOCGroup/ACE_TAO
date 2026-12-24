@@ -3,12 +3,6 @@
 #include "MessengerC.h"
 #include <iostream>
 
-ClientInitializer::ClientInitializer ()
- : slot_ (0),
-   current_ (PortableInterceptor::Current::_nil())
-{
-}
-
 void
 ClientInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr)
 {
@@ -36,8 +30,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
     PortableInterceptor::Current::_narrow (current_obj.in ());
 
   // Create and register the request interceptors.
-  PortableInterceptor::ClientRequestInterceptor_var ci =
-      new ClientInterceptor(messenger, current_.in(), slot_);
+  PortableInterceptor::ClientRequestInterceptor_var ci = new ClientInterceptor (messenger.in (), current_.in (), slot_);
   info->add_client_request_interceptor (ci.in());
 }
 

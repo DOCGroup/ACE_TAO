@@ -37,8 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      PortableInterceptor::ORBInitializer_ptr temp_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
+      PortableInterceptor::ORBInitializer_ptr temp_initializer {};
 
       ACE_NEW_RETURN (temp_initializer,
                       ClientORBInitializer,
@@ -75,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Insert some data into the allocated PICurrent slot.
       CORBA::Any data {};
-      CORBA::Long const number = 46;
+      CORBA::Long const number (46);
 
       data <<= number;
 
@@ -110,15 +109,33 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "(%P|%t) _get_policy_overrides returned nill pointer\n"));
           throw CORBA::INTERNAL ();
         }
-      else
+      CORBA::ULong const list_size (policies->length ());
+      if (list_size != 0)
         {
-          CORBA::ULong const list_size = policies->length();
-          if (list_size != 0)
-            {
-              ACE_ERROR ((LM_ERROR,
-                          "(%P|%t) _get_policy_overrides returned list with size not equal 0\n"));
-              throw CORBA::INTERNAL ();
-            }
+          ACE_ERROR ((LM_ERROR,
+                      "(%P|%t) _get_policy_overrides returned list with size not equal 0\n"));
+          throw CORBA::INTERNAL ();
+        }
+
+      // An object with a policy set uses a different allocation path.
+      CORBA::PolicyList empty_policies;
+      CORBA::Object_var policy_object = server->_set_policy_overrides (empty_policies, CORBA::SET_OVERRIDE);
+      policies = policy_object->_get_policy_overrides (types);
+      if (policies.ptr () == nullptr || policies->length () != 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Empty policy set returned an invalid list\n"),
+                            1);
+        }
+
+      types.length (1);
+      types[0] = 0;
+      policies = policy_object->_get_policy_overrides (types);
+      if (policies.ptr () == nullptr || policies->length () != 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%P|%t) Filtered policy set returned an invalid list\n"),
+                            1);
         }
 
       server->invoke_me ();

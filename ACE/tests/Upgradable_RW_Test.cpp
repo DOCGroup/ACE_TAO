@@ -12,9 +12,9 @@
 #include "Upgradable_RW_Test.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
-#include "ace/Atomic_Op.h"
-#include <memory>
+#include <atomic>
 
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -59,8 +59,8 @@ static ACE_Thread_Mutex mutex;
 #endif /* RW_MUTEX */
 
 // Count of the number of readers and writers.
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> current_readers;
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> current_writers;
+static std::atomic<int> current_readers;
+static std::atomic<int> current_writers;
 
 static Linked_List *linked_list_ptr;
 
@@ -83,10 +83,12 @@ find_last ()
     {
       element_ptr = iterator.next ();
       if (element_ptr)
-        if (*element_ptr->value () == cString)
-          {
-            return 1;
-          }
+        {
+          if (*element_ptr->value () == cString)
+            {
+              return 1;
+            }
+        }
     }
 
   return 0;
@@ -111,29 +113,31 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
       {
-      case 'e':
-        n_entries = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'f':
-        thr_flags = THR_BOUND | THR_SCHED_FIFO;
-        break;
-      case 'r':
-        n_readers = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'w':
-        n_writers = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'n':
-        n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'u':
-        use_try_upgrade = 1;
-        break;
-      default:
-        print_usage_and_die ();
-        break;
+      switch (c)
+        {
+        case 'e':
+          n_entries = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'f':
+          thr_flags = THR_BOUND | THR_SCHED_FIFO;
+          break;
+        case 'r':
+          n_readers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'w':
+          n_writers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'n':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'u':
+          use_try_upgrade = 1;
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
       }
 }
 
@@ -158,7 +162,7 @@ Reader_Task::svc ()
     {
       ACE_Thread::yield ();
 
-      int result {};
+      const int result {};
 
       {
 #if defined (RW_MUTEX)
@@ -343,7 +347,7 @@ int
 run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Upgradable_RW_Test"));
-  int status = 0;
+  int status {};
 
 #if defined (ACE_HAS_THREADS)
   parse_args (argc, argv);
@@ -372,7 +376,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_NEW_RETURN (reader_tasks,
                   Reader_Task *[n_readers],
                   -1);
-  u_int i = 0;
+  u_int i {};
 
   for (i = 0;
        i < n_readers;
@@ -419,8 +423,8 @@ run_main (int argc, ACE_TCHAR *argv[])
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                                 max_wait.msec ()));
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
+                      max_wait.msec ()));
         }
       else
         {

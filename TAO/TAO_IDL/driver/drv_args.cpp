@@ -98,7 +98,7 @@ DRV_prep_cpp_arg (std::string const& input)
   std::string newarg;
   newarg.reserve (512);
 
-  std::string::size_type start = 0;
+  std::string::size_type start {};
   for (std::string::size_type pos = input.find (',', start);
        pos != std::string::npos;
        start = pos + 1, pos = input.find (',', start))

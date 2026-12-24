@@ -1,9 +1,11 @@
+#ifndef TAO_IMR_ADVANCED_TEST_CLIENT_H
+#define TAO_IMR_ADVANCED_TEST_CLIENT_H
+
 #include "tao/ORB.h"
 
 #include "ace/Task.h"
 
 #include <vector>
-#include <string>
 #include "ace/Capabilities.h"
 
 class TestClient : public ACE_Task_Base, public ACE_Capabilities
@@ -11,31 +13,36 @@ class TestClient : public ACE_Task_Base, public ACE_Capabilities
 public:
   TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[]);
   ~TestClient () override = default;
+  bool run ();
   TestClient (TestClient const &) = delete;
   TestClient (TestClient &&) = delete;
   TestClient &operator= (TestClient const &) = delete;
   TestClient &operator= (TestClient &&) = delete;
 
-  void run();
-
 private:
+  struct Options
+  {
+    ACE_TCHAR pause_type {ACE_TEXT ('s')};
+    int startup_pause {};
+    int thread_count {};
+    int iterations {};
+    int request_count {};
+    bool random_requests {};
+    bool shutdown_orb {};
+    bool expect_holding {};
+    bool expect_no_profile {};
+    ACE_TString ior_file {ACE_TEXT ("imr_test.ior")};
+  };
+
   int parseCommands (int argc, ACE_TCHAR *argv[]);
-  void buildIORList();
+  bool buildIORList ();
   void pause (int milliseconds);
   int svc () override;
 
   CORBA::ORB_var orb_;
   std::vector<ACE_TString> iors_;
-
-  ACE_TCHAR          pauseType_;
-  int                startupPause_;
-  int                threadCount_;
+  Options options_;
   int instance_ {};
-  int                iterations_;
-  int                requestCount_;
-  bool               randomRequests_;
-  bool               shutdownOrb_;
-  bool               expectHolding_;
-  bool               expectNoProfile_;
-  const ACE_TCHAR    *iorFile_;
 };
+
+#endif /* TAO_IMR_ADVANCED_TEST_CLIENT_H */

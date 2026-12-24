@@ -5,10 +5,9 @@
  */
 
 #include "ace/Codeset_Registry.h"
+#include "ace/OS_Memory.h"
 #include <cstring>
 #include <memory>
-#include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Codeset_Registry.inl"
@@ -23,11 +22,13 @@ ACE_Codeset_Registry::locale_to_registry_i (ACE_CString const &locale,
                                             ACE_CDR::UShort **char_sets)
 {
   registry_entry const *element {};
-  for (size_t i {}; element == nullptr && i < num_registry_entries_; i++)
-    if (std::strcmp (registry_db_[i].loc_name_, locale.c_str ()) == 0)
-      {
-        element = std::addressof (registry_db_[i]);
-      }
+  for (size_t i {}; element == nullptr && i < num_registry_entries_; ++i)
+    {
+      if (std::strcmp (registry_db_[i].loc_name_, locale.c_str ()) == 0)
+        {
+          element = std::addressof (registry_db_[i]);
+        }
+    }
   if (element == nullptr)
     {
       return 0;
@@ -56,11 +57,13 @@ ACE_Codeset_Registry::registry_to_locale_i (ACE_CDR::ULong codeset_id,
                                             ACE_CDR::UShort **char_sets)
 {
   registry_entry const *element {};
-  for (size_t i {}; element == nullptr && i < num_registry_entries_; i++)
-    if (codeset_id == registry_db_[i].codeset_id_)
-      {
-        element = std::addressof (registry_db_[i]);
-      }
+  for (size_t i {}; element == nullptr && i < num_registry_entries_; ++i)
+    {
+      if (codeset_id == registry_db_[i].codeset_id_)
+        {
+          element = std::addressof (registry_db_[i]);
+        }
+    }
   if (element == nullptr)
     {
       return 0;
@@ -88,7 +91,7 @@ ACE_Codeset_Registry::is_compatible_i (ACE_CDR::ULong codeset_id,
 {
   registry_entry const *lhs {};
   registry_entry const *rhs {};
-  for (size_t i {}; (lhs == nullptr || rhs == nullptr) && i < num_registry_entries_; i++)
+  for (size_t i {}; (lhs == nullptr || rhs == nullptr) && i < num_registry_entries_; ++i)
     {
       if (codeset_id == registry_db_[i].codeset_id_)
       {
@@ -105,23 +108,29 @@ ACE_Codeset_Registry::is_compatible_i (ACE_CDR::ULong codeset_id,
     return false;
   }
 
-  for (ACE_CDR::UShort l {}; l < lhs->num_sets_; l++)
-    for (ACE_CDR::UShort r {}; r < rhs->num_sets_; r++)
-      if (rhs->char_sets_[r] == lhs->char_sets_[l])
+  for (ACE_CDR::UShort l {}; l < lhs->num_sets_; ++l)
+    {
+      for (ACE_CDR::UShort r {}; r < rhs->num_sets_; ++r)
         {
-          return true;
+          if (rhs->char_sets_[r] == lhs->char_sets_[l])
+            {
+              return true;
+            }
         }
+    }
   return false;
 }
 
 ACE_CDR::Short
 ACE_Codeset_Registry::get_max_bytes_i (ACE_CDR::ULong codeset_id)
 {
-  for (size_t i {}; i < num_registry_entries_; i++)
-    if (codeset_id == registry_db_[i].codeset_id_)
-      {
-        return registry_db_[i].max_bytes_;
-      }
+  for (size_t i {}; i < num_registry_entries_; ++i)
+    {
+      if (codeset_id == registry_db_[i].codeset_id_)
+        {
+          return registry_db_[i].max_bytes_;
+        }
+    }
   return 0;
 }
 

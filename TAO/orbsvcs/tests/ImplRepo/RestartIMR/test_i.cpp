@@ -1,7 +1,6 @@
 #include "test_i.h"
 #include "ace/OS_NS_time.h"
 
-// Implementation skeleton constructor
 Test_Dummy_i::Test_Dummy_i () = default;
 
 Test_Dummy_i::~Test_Dummy_i () = default;

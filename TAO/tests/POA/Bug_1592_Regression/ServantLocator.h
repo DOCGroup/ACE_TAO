@@ -39,7 +39,7 @@ class ServantLocator
     public virtual ::CORBA::LocalObject
 {
 public:
-  ServantLocator (CORBA::ORB_ptr orb);
+  explicit ServantLocator (CORBA::ORB_ptr orb);
   ServantLocator (ServantLocator const &) = delete;
   ServantLocator &operator= (ServantLocator const &) = delete;
   ServantLocator (ServantLocator &&) = delete;

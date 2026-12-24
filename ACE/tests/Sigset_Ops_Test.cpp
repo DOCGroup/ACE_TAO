@@ -16,11 +16,10 @@ void
 siglistset (sigset_t x, int *sigset, int can_miss = 0)
 {
   bool empty = true;
-  int result = 0;
 
   for (int i = 1; i < ACE_NSIG; ++i)
     {
-      result = ACE_OS::sigismember (&x, i);
+      int result = ACE_OS::sigismember (&x, i);
 
       if (result > 0)
         {
@@ -61,7 +60,7 @@ run_main (int, ACE_TCHAR *[])
   sigset_t x ;                  // examined sigset
   int sigset [ACE_NSIG] ;       // a comparison sigset
   int i ;
-  int status = 0;               // 0 is success, else fail code
+  int status {};                // 0 is success, else fail code
 
   // Two test signal numbers.  I choose these low value signals to
   // avoid exceeding the ACE_NSIG range.

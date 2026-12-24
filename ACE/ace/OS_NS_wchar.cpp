@@ -1,4 +1,6 @@
 #include "ace/OS_NS_wchar.h"
+#include <algorithm>
+#include <limits>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_wchar.inl"
@@ -50,14 +52,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCAT)
 wchar_t *
-ACE_OS::wcscat_emulation (wchar_t *destination,
-                          const wchar_t *source)
+ACE_OS::wcscat_emulation (wchar_t *destination, wchar_t const *source)
 {
-  wchar_t *save = destination;
-
-  for (; *destination; ++destination);
-  while ((*destination++ = *source++));
-  return save;
+  ACE_OS::strcpy (destination + ACE_OS::strlen (destination), source);
+  return destination;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCAT */
 
@@ -65,13 +63,16 @@ ACE_OS::wcscat_emulation (wchar_t *destination,
 wchar_t *
 ACE_OS::wcschr_emulation (const wchar_t *string, wchar_t c)
 {
-  for (;*string ; ++string)
-    if (*string == c)
-      {
-        return const_cast<wchar_t *> (string);
-      }
+  while (*string != c)
+    {
+      if (*string == L'\0')
+        {
+          return nullptr;
+        }
+      ++string;
+    }
 
-  return nullptr;
+  return const_cast<wchar_t *> (string);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCHR */
 
@@ -80,84 +81,79 @@ int
 ACE_OS::wcscmp_emulation (ACE_WCHAR_T const *string1,
                           ACE_WCHAR_T const *string2)
 {
-  while (*string1 == *string2++)
-    if (*string1++ == 0)
-      {
-        return 0;
-      }
-  return (*string1 - *--string2);
+  while (*string1 == *string2)
+    {
+      if (*string1 == 0)
+        {
+          return 0;
+        }
+      ++string1;
+      ++string2;
+    }
+  return *string1 < *string2 ? -1 : 1;
 }
 #endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSCMP */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCPY)
 wchar_t *
-ACE_OS::wcscpy_emulation (wchar_t *destination,
-                          const wchar_t *source)
+ACE_OS::wcscpy_emulation (wchar_t *destination, wchar_t const *source)
 {
-  wchar_t *save = destination;
-
-  for (; (*destination = *source); ++source, ++destination);
-  return save;
+  wchar_t *out = destination;
+  while (*source != L'\0')
+    {
+      *out++ = *source++;
+    }
+  *out = L'\0';
+  return destination;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCPY */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSCSPN)
 size_t
-ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
+ACE_OS::wcscspn_emulation (wchar_t const *string, wchar_t const *reject)
 {
-  const wchar_t *scan {};
-  const wchar_t *rej_scan {};
-  int count {};
-
-  for (scan = s; *scan; scan++)
+  size_t count {};
+  while (string[count] != L'\0' && ACE_OS::strchr (reject, string[count]) == nullptr)
     {
-      for (rej_scan = reject; *rej_scan; rej_scan++)
-        if (*scan == *rej_scan)
-          {
-            return count;
-          }
-
       ++count;
     }
   return count;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCSPN */
 
+#if defined (ACE_HAS_WCHAR) && (defined (ACE_LACKS_WCSICMP) || defined (ACE_LACKS_WCSNICMP))
+namespace
+{
+  int compare_case_insensitive (wchar_t const *s, wchar_t const *t, size_t len)
+  {
+    while (len != 0)
+      {
+        if (*s == 0 || *t == 0)
+          {
+            return (*s != 0) - (*t != 0);
+          }
+
+        wint_t const left = ACE_OS::ace_towlower (*s);
+        wint_t const right = ACE_OS::ace_towlower (*t);
+        if (left != right)
+          {
+            return left < right ? -1 : 1;
+          }
+        ++s;
+        ++t;
+        --len;
+      }
+
+    return 0;
+  }
+}
+#endif
+
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSICMP)
 int
-ACE_OS::wcsicmp_emulation (const wchar_t *s, const wchar_t *t)
+ACE_OS::wcsicmp_emulation (wchar_t const *s, wchar_t const *t)
 {
-  const wchar_t *scan1 = s;
-  const wchar_t *scan2 = t;
-
-  while (*scan1 != 0
-         && ACE_OS::ace_towlower (*scan1)
-            == ACE_OS::ace_towlower (*scan2))
-    {
-      ++scan1;
-      ++scan2;
-    }
-
-  // The following case analysis is necessary so that characters which
-  // look negative collate low against normal characters but high
-  // against the end-of-string NUL.
-
-  if (*scan1 == '\0' && *scan2 == '\0')
-    {
-      return 0;
-    }
-  else if (*scan1 == '\0')
-    {
-      return -1;
-    }
-  else if (*scan2 == '\0')
-    {
-      return 1;
-    }
-  else
-    {
-      return ACE_OS::ace_tolower (*scan1) - ACE_OS::ace_towlower (*scan2);
-    }
+  return compare_case_insensitive (s, t, (std::numeric_limits<size_t>::max) ());
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSICMP */
 
@@ -168,7 +164,8 @@ ACE_OS::wcslen_emulation (ACE_WCHAR_T const *string)
   ACE_WCHAR_T const *s {};
 
   for (s = string; *s; ++s)
-    continue;
+    {
+    }
 
   return s - string;
 }
@@ -180,30 +177,27 @@ ACE_OS::wcsncat_emulation (ACE_WCHAR_T *destination,
                            ACE_WCHAR_T const *source,
                            size_t count)
 {
-  if (count != 0)
+  if (count == 0)
     {
-      ACE_WCHAR_T *d = destination;
-      ACE_WCHAR_T const *s = source;
-
-      while (*d != 0)
-        ++d;
-
-      do
-        {
-          if ((*d = *s++) == 0)
-            {
-              break;
-            }
-
-          ++d;
-        } while (--count != 0);
-
-      *d = 0;
+      return destination;
     }
+
+  ACE_WCHAR_T *out = destination;
+  while (*out != 0)
+    {
+      ++out;
+    }
+
+  while (count != 0 && *source != 0)
+    {
+      *out++ = *source++;
+      --count;
+    }
+  *out = 0;
 
   return destination;
 }
-#endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSCAT */
+#endif /* !ACE_HAS_WCHAR || ACE_LACKS_WCSNCAT */
 
 #if !defined (ACE_HAS_WCHAR) || defined (ACE_LACKS_WCSNCMP)
 int
@@ -211,22 +205,20 @@ ACE_OS::wcsncmp_emulation (ACE_WCHAR_T const *s1,
                            ACE_WCHAR_T const *s2,
                            size_t len)
 {
-  if (len == 0)
+  while (len != 0)
     {
-      return 0;
-    }
-
-  do
-    {
-      if (*s1 != *s2++)
+      if (*s1 != *s2)
         {
-          return (*s1 - *--s2);
+          return *s1 < *s2 ? -1 : 1;
         }
-      if (*s1++ == 0)
+      if (*s1 == 0)
         {
           break;
         }
-    } while (--len != 0);
+      ++s1;
+      ++s2;
+      --len;
+    }
 
   return 0;
 }
@@ -238,22 +230,13 @@ ACE_OS::wcsncpy_emulation (ACE_WCHAR_T *destination,
                            ACE_WCHAR_T const *source,
                            size_t len)
 {
-  if (len != 0)
+  ACE_WCHAR_T *out = destination;
+  while (len != 0 && *source != 0)
     {
-      ACE_WCHAR_T *d = destination;
-      ACE_WCHAR_T const *s = source;
-
-      do
-        {
-          if ((*d++ = *s++) == 0)
-            {
-              // NUL pad the remaining n-1 bytes
-              while (--len != 0)
-                *d++ = 0;
-              break;
-            }
-        } while (--len != 0);
+      *out++ = *source++;
+      --len;
     }
+  std::fill_n (out, len, ACE_WCHAR_T {});
 
   return destination;
 }
@@ -261,154 +244,88 @@ ACE_OS::wcsncpy_emulation (ACE_WCHAR_T *destination,
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSNICMP)
 int
-ACE_OS::wcsnicmp_emulation (const wchar_t *s,
-                            const wchar_t *t,
-                            size_t len)
+ACE_OS::wcsnicmp_emulation (wchar_t const *s, wchar_t const *t, size_t len)
 {
-  const wchar_t *scan1 = s;
-  const wchar_t *scan2 = t;
-  size_t count = 0;
-
-  while (count++ < len
-         && *scan1 != 0
-         && ACE_OS::ace_towlower (*scan1)
-            == ACE_OS::ace_towlower (*scan2))
-    {
-      ++scan1;
-      ++scan2;
-    }
-
-  if (count > len)
-  {
-    return 0;
-  }
-
-  // The following case analysis is necessary so that characters which
-  // look negative collate low against normal characters but high
-  // against the end-of-string NUL.
-
-  if (*scan1 == '\0' && *scan2 == '\0')
-    {
-      return 0;
-    }
-  else if (*scan1 == '\0')
-    {
-      return -1;
-    }
-  else if (*scan2 == '\0')
-    {
-      return 1;
-    }
-  else
-    {
-      return ACE_OS::ace_towlower (*scan1) - ACE_OS::ace_towlower (*scan2);
-    }
+  return compare_case_insensitive (s, t, len);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSNICMP */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSPBRK)
 wchar_t *
-ACE_OS::wcspbrk_emulation (const wchar_t *string,
-                           const wchar_t *charset)
+ACE_OS::wcspbrk_emulation (wchar_t const *string, wchar_t const *charset)
 {
-  const wchar_t *scanp {};
-  int c, sc;
-
-  while ((c = *string++) != 0)
-    {
-      for (scanp = charset; (sc = *scanp++) != 0;)
-        if (sc == c)
-          {
-            return const_cast<wchar_t *> (string - 1);
-          }
-    }
-
-  return nullptr;
+  wchar_t const *match = string + ACE_OS::strcspn (string, charset);
+  return *match != L'\0' ? const_cast<wchar_t *> (match) : nullptr;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSPBRK */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSRCHR)
-const wchar_t *
-ACE_OS::wcsrchr_emulation (const wchar_t *s, wint_t c)
+namespace
 {
-  const wchar_t *p = s + ACE_OS::strlen (s);
-
-  while (*p != static_cast<wchar_t> (c))
-    if (p == s)
+  template <typename Char>
+  Char *find_last_wchar (Char *string, wchar_t c)
+  {
+    Char *last {};
+    do
       {
-        return nullptr;
-      }
-    else
-      {
-        p--;
-      }
+        if (*string == c)
+          {
+            last = string;
+          }
+      } while (*string++ != L'\0');
+    return last;
+  }
+}
 
-  return p;
+wchar_t const *
+ACE_OS::wcsrchr_emulation (wchar_t const *s, wint_t c)
+{
+  return find_last_wchar (s, static_cast<wchar_t> (c));
 }
 
 wchar_t *
 ACE_OS::wcsrchr_emulation (wchar_t *s, wint_t c)
 {
-  wchar_t *p = s + ACE_OS::strlen (s);
-
-  while (*p != static_cast<wchar_t> (c))
-    if (p == s)
-      {
-        return nullptr;
-      }
-    else
-      {
-        p--;
-      }
-
-  return p;
+  return find_last_wchar (s, static_cast<wchar_t> (c));
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSRCHR */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSPN)
 size_t
-ACE_OS::wcsspn_emulation (const wchar_t *string,
-                          const wchar_t *charset)
+ACE_OS::wcsspn_emulation (wchar_t const *string, wchar_t const *accept)
 {
-  const wchar_t *p = string;
-  const wchar_t *spanp {};
-  wchar_t c, sc;
-
-  // Skip any characters in charset, excluding the terminating \0.
-cont:
-  c = *p++;
-  for (spanp = charset; (sc = *spanp++) != 0;)
-    if (sc == c)
-      {
-        goto cont;
-      }
-  return (p - 1 - string);
+  size_t count {};
+  while (string[count] != L'\0' && ACE_OS::strchr (accept, string[count]) != nullptr)
+    {
+      ++count;
+    }
+  return count;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSPN */
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_LACKS_WCSSTR)
 wchar_t *
-ACE_OS::wcsstr_emulation (const wchar_t *string,
-                          const wchar_t *charset)
+ACE_OS::wcsstr_emulation (wchar_t const *string, wchar_t const *substring)
 {
-  wchar_t c, sc;
-  size_t len;
-
-  if ((c = *charset++) != 0)
+  wchar_t const first = *substring;
+  if (first == L'\0')
     {
-      len = ACE_OS::strlen (charset);
-      do
-        {
-          do
-            {
-              if ((sc = *string++) == 0)
-                return 0;
-            } while (sc != c);
-        } while (ACE_OS::strncmp (string, charset, len) != 0);
-      string--;
+      return const_cast<wchar_t *> (string);
     }
 
-  return const_cast<wchar_t *> (string);
+  ++substring;
+  size_t const remaining = ACE_OS::strlen (substring);
+  for (wchar_t const *match = ACE_OS::strchr (string, first);
+       match != nullptr;
+       match = ACE_OS::strchr (match + 1, first))
+    {
+      if (ACE_OS::strncmp (match + 1, substring, remaining) == 0)
+        {
+          return const_cast<wchar_t *> (match);
+        }
+    }
+
+  return nullptr;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSSTR */
 

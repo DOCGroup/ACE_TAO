@@ -67,9 +67,7 @@ public:
 
   /// Send @a size bytes in @a buf to the connected peer.  This is a
   /// completely unbuffered call.
-  virtual ssize_t send_n (void const *buf,
-                          size_t size,
-                          ACE_Time_Value *tv = nullptr);
+  virtual ssize_t send_n (void const *buf, size_t size, ACE_Time_Value const *tv = nullptr);
 
   /**
    * Return the next character in the stream and advance the @c get
@@ -136,17 +134,6 @@ public:
   /// Returns 1 if we're at the end of the HTTP stream, else 0.
   virtual int eof () const;
 
-
-  /*
-  typedef ACE_NOOP_Creation_Strategy<Svc_Handler>
-  NULL_CREATION_STRATEGY;
-  typedef ACE_NOOP_Concurrency_Strategy<Svc_Handler>
-  NULL_ACTIVATION_STRATEGY;
-  typedef ACE_Cached_Connect_Strategy<Svc_Handler,
-                                    ACE_SOCK_CONNECTOR,
-                                    ACE_SYNCH_NULL_MUTEX>
-                                    CACHED_CONNECT_STRATEGY;*/
-
   Svc_Handler *svc_handler ();
 
   /// @}
@@ -166,13 +153,6 @@ private:
    * connection.
    */
   Svc_Handler *svc_handler_ {};
-  /*
-  NULL_CREATION_STRATEGY creation_strategy_;
-  NULL_ACTIVATION_STRATEGY activation_strategy_;
-  CACHED_CONNECT_STRATEGY caching_connect_strategy_;
-
-  STRAT_CONNECTOR *strat_connector_;  */
-
   /// Memory-mapped file that we're iterating over.
   ACE_Mem_Map mem_map_;
 

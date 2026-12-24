@@ -12,8 +12,6 @@ namespace FTRTEC {
     char const oid[] = "\xF8\xB3\xB1\xFE\xAC\xC6\x07\x11\x02\x0C\x02\x50\xEB\x05\x77\xD0";
   }
 
-  Identification_Service::Identification_Service() = default;
-
   Identification_Service* Identification_Service::instance()
   {
     return service;
@@ -42,7 +40,7 @@ namespace FTRTEC {
             ORBSVCS_ERROR_RETURN((LM_ERROR, "Invalid Object_ID\n"), -1);
           }
           object_id_.length(16);
-          uuid.to_binary(&object_id_[0]);
+          uuid.to_binary(object_id_.get_buffer ());
         }
         --argc; ++argv;
       }
@@ -62,7 +60,7 @@ namespace FTRTEC {
     if (object_id_.length() == 0) {
       // assign an default value for object id
       object_id_.length(16);
-      std::memcpy(&object_id_[0], oid, 16);
+      std::memcpy (object_id_.get_buffer (), oid, 16);
     }
     service = this;
     return 0;

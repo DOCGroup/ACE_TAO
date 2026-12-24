@@ -13,6 +13,10 @@
 #include "ace/Containers.h"
 #include "ace/SString.h"
 
+#include <memory>
+#include <string>
+#include <vector>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -37,15 +41,17 @@ public:
   char *token ();
 
   /// Number of tokens.
-  int num_tokens ();
+  int num_tokens () const;
 
   char const *operator [] (size_t index) const;
 
 protected:
+  void clear_tokens ();
+
+  /// Owns the duplicated tokens; clear_tokens frees each token.
   ACE_Array<char *> token_array_;
   size_t count_ {};
   size_t num_tokens_ {};
-  char string_ [BUFSIZ];
 };
 
 // Forward declaration.
@@ -147,13 +153,13 @@ public:
   int set_peer_control_addr (ACE_Addr *peer_control_addr);
   ACE_Addr *get_peer_control_addr ();
 
-  int set_local_sec_addr (char** local_sec_addr, int size);
-  char** get_local_sec_addr ();
-  int num_local_sec_addrs ();
+  void set_local_sec_addrs (std::vector<std::string> const &addresses);
+  std::vector<std::string> const &get_local_sec_addrs () const;
+  size_t num_local_sec_addrs () const;
 
-  int set_peer_sec_addr (char** peer_sec_addr, int size);
-  char** get_peer_sec_addr ();
-  int num_peer_sec_addrs ();
+  void set_peer_sec_addrs (std::vector<std::string> const &addresses);
+  std::vector<std::string> const &get_peer_sec_addrs () const;
+  size_t num_peer_sec_addrs () const;
 
   int set_local_addr (ACE_Addr *local_addr);
   ACE_Addr *get_local_addr ();
@@ -182,7 +188,7 @@ public:
                      TAO_AV_Core::Flow_Component flow_component);
 
   /// returns true for a multicast address.
-  int is_multicast ();
+  bool is_multicast () const;
 
 protected:
   /// parses the flow protocol string with tokens separated by :
@@ -194,11 +200,14 @@ protected:
   /// sets the protocol_ enum from the carrier_protocol_ string.
   int set_protocol ();
 
-  /// Addr information for the carrier protocol.
+  /// Owns addresses parsed from a flow specification when these addresses are local.
+  std::unique_ptr<ACE_Addr> owned_address_ {};
+  std::unique_ptr<ACE_Addr> owned_control_address_ {};
+  std::unique_ptr<ACE_Addr> owned_peer_addr_ {};
+
+  /// Non-owning address views; parsed addresses are owned by the members above.
   ACE_Addr *address_ {};
-  int clean_up_address_;         // added to clean up a memory leak
   ACE_Addr *control_address_ {};
-  int clean_up_control_address_; // added to clean up a memory leak
 
   /// Fwd Addr in string format i.e hostname:port.
   ACE_CString address_str_;
@@ -210,7 +219,7 @@ protected:
   ACE_CString format_;
 
   /// Direction of this flow.
-  Direction direction_;
+  Direction direction_ {TAO_AV_INVALID};
 
   /// string representation of the direction.
   ACE_CString direction_str_;
@@ -219,7 +228,7 @@ protected:
   ACE_CString flowname_;
 
   /// name of the protocol used.
-  TAO_AV_Core::Protocol protocol_;
+  TAO_AV_Core::Protocol protocol_ {TAO_AV_Core::TAO_AV_NOPROTOCOL};
 
   /// carrier protocol string.
   ACE_CString carrier_protocol_;
@@ -227,28 +236,26 @@ protected:
   /// flow protocol string.
   ACE_CString flow_protocol_;
 
-  int use_flow_protocol_;
+  bool use_flow_protocol_ {};
 
   /// The flowspec entry;
   ACE_CString entry_;
 
-  int is_multicast_;
-  bool delete_peer_addr_;
+  bool is_multicast_ {};
   ACE_Addr *peer_addr_ {};
-  char** local_sec_addr_;
-  int num_local_sec_addrs_;
-  char** peer_sec_addr_;
-  int num_peer_sec_addrs_;
+  std::vector<std::string> local_sec_addrs_ {};
+  std::vector<std::string> peer_sec_addrs_ {};
   ACE_Addr *peer_control_addr_ {};
   ACE_Addr *local_addr_ {};
-  ACE_Addr *local_control_addr_;
+  /// Owns the local control address passed to set_local_control_addr().
+  std::unique_ptr<ACE_Addr> local_control_addr_ {};
   TAO_AV_Transport *transport_ {};
   TAO_AV_Transport *control_transport_ {};
   TAO_AV_Flow_Handler *handler_ {};
   TAO_AV_Flow_Handler *control_handler_ {};
   TAO_AV_Protocol_Object *protocol_object_ {};
   TAO_AV_Protocol_Object *control_protocol_object_ {};
-  Role role_;
+  Role role_ {TAO_AV_INVALID_ROLE};
 };
 
 /**

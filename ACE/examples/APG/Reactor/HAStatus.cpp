@@ -4,6 +4,7 @@
 // Listing 1 code/ch07
 #include "ace/Log_Msg.h"
 #include "ace/INET_Addr.h"
+#include "ace/Message_Block.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Reactor.h"
 #include <memory>
@@ -11,6 +12,11 @@
 class ClientAcceptor : public ACE_Event_Handler
 {
 public:
+  ClientAcceptor () = default;
+  ClientAcceptor (ClientAcceptor const &) = delete;
+  ClientAcceptor (ClientAcceptor &&) = delete;
+  ClientAcceptor &operator= (ClientAcceptor const &) = delete;
+  ClientAcceptor &operator= (ClientAcceptor &&) = delete;
   ~ClientAcceptor () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -42,6 +48,12 @@ protected:
 class ClientService : public ACE_Event_Handler
 {
 public:
+  ClientService () = default;
+  ClientService (ClientService const &) = delete;
+  ClientService (ClientService &&) = delete;
+  ClientService &operator= (ClientService const &) = delete;
+  ClientService &operator= (ClientService &&) = delete;
+
   ACE_SOCK_Stream &peer () { return this->sock_; }
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -95,9 +107,9 @@ ClientAcceptor::open (ACE_INET_Addr const &listen_addr)
 int
 ClientAcceptor::handle_input (ACE_HANDLE)
 {
-  ClientService *client = nullptr;
-  ACE_NEW_RETURN (client, ClientService, -1);
-  std::unique_ptr<ClientService> p (client);
+  ClientService *raw_client {};
+  ACE_NEW_RETURN (raw_client, ClientService, -1);
+  std::unique_ptr<ClientService> client {raw_client};
 
   if (this->acceptor_.accept (client->peer ()) == -1)
     {
@@ -107,10 +119,13 @@ ClientAcceptor::handle_input (ACE_HANDLE)
                          ACE_TEXT ("client connection")),
                         -1);
     }
-  p.release ();
   client->reactor (this->reactor ());
-  if (client->open () == -1)
-    client->handle_close (ACE_INVALID_HANDLE, 0);
+  // The registered handler owns the accepted service from here onward.
+  ClientService *const accepted_client = client.release ();
+  if (accepted_client->open () == -1)
+  {
+    accepted_client->handle_close (ACE_INVALID_HANDLE, 0);
+  }
   return 0;
 }
 // Listing 3
@@ -153,7 +168,8 @@ ClientService::handle_input (ACE_HANDLE)
 {
   constexpr size_t INPUT_SIZE = 4096;
   char buffer[INPUT_SIZE] {};
-  ssize_t recv_cnt, send_cnt;
+  ssize_t recv_cnt {};
+  ssize_t send_cnt {};
 
   if ((recv_cnt = this->sock_.recv (buffer, sizeof(buffer))) <= 0)
     {
@@ -179,20 +195,21 @@ ClientService::handle_input (ACE_HANDLE)
   {
     send_cnt = 0;
   }
-  ACE_Message_Block *mb = nullptr;
+  ACE_Message_Block *raw_message_block {};
   size_t const remaining = static_cast<size_t> ((recv_cnt - send_cnt));
-  ACE_NEW_RETURN (mb, ACE_Message_Block (remaining), -1);
-  mb->copy (&buffer[send_cnt], remaining);
+  ACE_NEW_RETURN (raw_message_block, ACE_Message_Block (remaining), -1);
+  ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
+  message_block->copy (&buffer[send_cnt], remaining);
   int const output_off = this->output_queue_.is_empty ();
-  ACE_Time_Value nowait (ACE_OS::gettimeofday ());
-  if (this->output_queue_.enqueue_tail (mb, std::addressof (nowait)) == -1)
+  ACE_Time_Value nowait {ACE_OS::gettimeofday ()};
+  if (this->output_queue_.enqueue_tail (message_block.get (), std::addressof (nowait)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p; discarding data\n"),
                   ACE_TEXT ("enqueue failed")));
-      mb->release ();
       return 0;
     }
+  message_block.release ();
   if (output_off)
     {
       return this->reactor ()->register_handler
@@ -206,12 +223,12 @@ ClientService::handle_input (ACE_HANDLE)
 int
 ClientService::handle_output (ACE_HANDLE)
 {
-  ACE_Message_Block *mb = nullptr;
-  ACE_Time_Value nowait (ACE_OS::gettimeofday ());
-  while (0 <= this->output_queue_.dequeue_head
-                                    (mb, &nowait))
+  ACE_Message_Block *raw_message_block {};
+  ACE_Time_Value nowait {ACE_OS::gettimeofday ()};
+  while (this->output_queue_.dequeue_head (raw_message_block, &nowait) != -1)
     {
-      ssize_t const send_cnt = this->sock_.send (mb->rd_ptr (), mb->length ());
+      ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
+      ssize_t const send_cnt = this->sock_.send (message_block->rd_ptr (), message_block->length ());
       if (send_cnt == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -220,14 +237,17 @@ ClientService::handle_output (ACE_HANDLE)
         }
       else
       {
-        mb->rd_ptr (static_cast<size_t> (send_cnt));
+        message_block->rd_ptr (static_cast<size_t> (send_cnt));
       }
-      if (mb->length () > 0)
+      if (message_block->length () > 0)
         {
-          this->output_queue_.enqueue_head (mb);
+          if (this->output_queue_.enqueue_head (message_block.get ()) == -1)
+          {
+            return -1;
+          }
+          message_block.release ();
           break;
         }
-      mb->release ();
     }
   return (this->output_queue_.is_empty ()) ? -1 : 0;
 }
@@ -256,7 +276,7 @@ ClientService::handle_close (ACE_HANDLE, ACE_Reactor_Mask mask)
 class LoopStopper : public ACE_Event_Handler
 {
 public:
-  LoopStopper (int signum = SIGINT);
+  explicit LoopStopper (int signum = SIGINT);
   LoopStopper (LoopStopper const &) = delete;
   LoopStopper (LoopStopper &&) = delete;
   LoopStopper &operator= (LoopStopper const &) = delete;

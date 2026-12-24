@@ -1,5 +1,4 @@
 #include "tao/ORB.h"
-#include <cstdlib>
 #include "tao/ORB_Table.h"
 #include "tao/Connector_Registry.h"
 #include "tao/IOR_Parser.h"
@@ -39,8 +38,10 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/CORBA_macros.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
+#include <string>
 
 static const char ior_prefix[] = "IOR:";
 
@@ -114,16 +115,13 @@ void CORBA::ORB::InvalidName::_tao_decode (TAO_InputCDR &)
 CORBA::ORB::ORB (TAO_ORB_Core *orb_core)
   : refcount_ (1)
   , orb_core_ (orb_core)
-  , use_omg_ior_format_ (1)
   , timeout_ (nullptr)
 {
 }
 
-CORBA::ORB::~ORB ()
-{
-  // This destructor is only invoked when the last ORB reference (not
-  // instance) is being destroyed.
-}
+// This destructor is only invoked when the last ORB reference (not
+// instance) is being destroyed.
+CORBA::ORB::~ORB () = default;
 
 void
 CORBA::ORB::shutdown (CORBA::Boolean wait_for_completion)
@@ -843,7 +841,7 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
       // Set the port value in ORB_Params: modify the default mcast
       // value.
       static char const mcast_fmt[] = "mcast://:%d::";
-      static size_t const PORT_BUF_SIZE = 256;
+      static constexpr size_t PORT_BUF_SIZE = 256;
 
       char def_init_ref[PORT_BUF_SIZE] = { 0 };
 
@@ -955,18 +953,14 @@ CORBA::ORB::resolve_initial_references (char const *name,
   //
   static const char ior_string[] = "IOR";
 
-  CORBA::String_var ior_env_var_name =
-    CORBA::string_alloc (
-      static_cast<CORBA::ULong> (std::strlen (name) + sizeof (ior_string)));
+  std::string ior_env_var_name (name);
+  ior_env_var_name += ior_string;
 
-  ACE_OS::strcpy (ior_env_var_name.inout (), name);
+  char const *service_ior_value = ACE_OS::getenv (ior_env_var_name.c_str ());
 
-  ACE_OS::strcat (ior_env_var_name.inout (), ior_string);
-
-  ACE_CString service_ior = ACE_OS::getenv (ior_env_var_name.in ());
-
-  if (ACE_OS::strcmp (service_ior.c_str (), "") != 0)
+  if (service_ior_value != nullptr && *service_ior_value != '\0')
     {
+      std::string const service_ior (service_ior_value);
       result = this->string_to_object (service_ior.c_str());
 
       return result._retn ();
@@ -1171,13 +1165,15 @@ namespace TAO
 
       if (ACE_OS::strcasecmp (arg, ACE_TEXT ("CURRENT")) == 0)
         {
-          return ACE_Service_Config::current ();
+          return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+            ACE_Service_Config::current ()};
         }
 
       // Explicit global case?
       if (orbconfig_string.is_empty () || ACE_OS::strcasecmp (arg, ACE_TEXT ("GLOBAL")) == 0)
         {
-          return ACE_Service_Config::global ();
+          return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+            ACE_Service_Config::global ()};
         }
 
       // Someone else's context?
@@ -1191,7 +1187,10 @@ namespace TAO
           TAO_ORB_Core_Auto_Ptr oc (TAO::ORB_Table::instance ()->find (
             ACE_TEXT_ALWAYS_CHAR(orbid.c_str ())));
           if (oc.get () != nullptr)
-              return oc->configuration ();
+            {
+              return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+                oc->configuration ()};
+            }
 
           if (TAO_debug_level > 0)
             {
@@ -1346,7 +1345,9 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
   // Initialize the Service Configurator.  This must occur before the
   // ORBInitializer::pre_init() method is invoked on each registered
   // ORB initializer.
-  int result = TAO::ORB::open_services (oc->configuration (),
+  int result = TAO::ORB::open_services (
+                                        ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+                                          oc->configuration ()},
                                         command_line.get_argc (),
                                         command_line.get_TCHAR_argv ());
 
@@ -1470,7 +1471,7 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       // pair.
 
       // support limited oref ACE_OS::strcmp.
-      (void) std::memset (buf, 0, sizeof (buf));
+      std::memset (buf, 0, sizeof (buf));
 
       // Marshal the objref into an encapsulation bytestream.
       (void) cdr.write_octet (TAO_ENCAP_BYTE_ORDER);

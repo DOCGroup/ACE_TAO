@@ -39,8 +39,13 @@ namespace TAO
     class TAO_Security_Export SecurityCurrent_Impl
     {
     public:
+      SecurityCurrent_Impl () = default;
       virtual ~SecurityCurrent_Impl ();
 
+      SecurityCurrent_Impl (SecurityCurrent_Impl const &) = delete;
+      SecurityCurrent_Impl (SecurityCurrent_Impl &&) = delete;
+      SecurityCurrent_Impl &operator= (SecurityCurrent_Impl const &) = delete;
+      SecurityCurrent_Impl &operator= (SecurityCurrent_Impl &&) = delete;
       /**
        * @name SecurityLevel3::Current Methods
        *

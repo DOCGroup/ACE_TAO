@@ -4,7 +4,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
 };
 
 int parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
@@ -35,57 +35,56 @@ int parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
   try
-  {
-    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
-    if (parse_args (argc, argv, options) != 0)
-      {
-        return -1;
-      }
-
-    CORBA::Object_var const tmp = orb->string_to_object(options.ior);
-
-    Echo_var const echo = Echo::_narrow (tmp.in ());
-
-    if (CORBA::is_nil (echo.in ()))
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "Nil Echo reference <%s>\n",
-                         options.ior),
-                        -1);
-    }
+      Client_Options options;
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return -1;
+        }
+
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
+
+      Echo_var const echo = Echo::_narrow (tmp.in ());
+
+      if (CORBA::is_nil (echo.in ()))
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Nil Echo reference <%s>\n"),
+                           options.ior.c_str ()),
+                          -1);
 
       Echo::List_var list = echo->return_list ();
 
-    ACE_DEBUG ((LM_DEBUG,
-                "Received list of length %u\n",
-                list->length ()));
-    if (list->length () != 2)
+      ACE_DEBUG ((LM_DEBUG,
+                  "Received list of length %u\n",
+                  list->length ()));
+      if (list->length () != 2)
     {
-       ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
     }
-    const char* value = (*list)[0].in();
-    size_t length = std::strlen (value);
-    ACE_DEBUG ((LM_DEBUG,
-                "First element has length %u\n",
-                length));
-    for (size_t n = 0; n < length; ++n)
-    {
-       if (value[n] != 'A')
-       {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Character at position %u should be 'A',"
-                             " but is '%c'\n", value[n]), -1);
-       }
-    }
-    value = (*list)[1].in ();
-    length = std::strlen (value);
-    ACE_DEBUG ((LM_DEBUG,
-                "Second element has length %u, value: <%C>\n",
-                length, value));
-    if (std::strcmp (value, "Hello World") != 0)
+
+      char const *value = (*list)[0].in ();
+      size_t length = std::strlen (value);
+      ACE_DEBUG ((LM_DEBUG,
+                  "First element has length %B\n",
+                  length));
+      for (size_t n {}; n < length; ++n)
+        {
+          if (value[n] != 'A')
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Character at position %B should be 'A', but is '%c'\n",
+                               n,
+                               value[n]),
+                              -1);
+        }
+      value = (*list)[1].in ();
+      length = std::strlen (value);
+      ACE_DEBUG ((LM_DEBUG,
+                  "Second element has length %B, value: <%C>\n",
+                  length, value));
+      if (std::strcmp (value, "Hello World") != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);
     }

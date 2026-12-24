@@ -35,8 +35,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_IIOP_Profile : public TAO_Profile
 {
 public:
+  TAO_IIOP_Profile (TAO_IIOP_Profile const &) = delete;
+  TAO_IIOP_Profile &operator= (TAO_IIOP_Profile const &) = delete;
+  TAO_IIOP_Profile (TAO_IIOP_Profile &&) = delete;
+  TAO_IIOP_Profile &operator= (TAO_IIOP_Profile &&) = delete;
   TAO_IIOP_Profile () = delete;
-  static const char object_key_delimiter_;
+  static constexpr char object_key_delimiter_ = '/';
 
   /// Return the char string prefix.
   static char const *prefix ();
@@ -58,7 +62,7 @@ public:
                     TAO_ORB_Core *orb_core);
 
   /// Profile constructor, default.
-  TAO_IIOP_Profile (TAO_ORB_Core *orb_core);
+  explicit TAO_IIOP_Profile (TAO_ORB_Core *orb_core);
 
   /**
    * Add @a endp to this profile's list of endpoints (it is inserted
@@ -165,8 +169,8 @@ protected:
   /// For efficient insertion at the end of the list
   TAO_IIOP_Endpoint *last_endpoint_;
 
-  /// Number of endpoints in the list headed by <endpoint_>.
-  CORBA::ULong count_;
+  /// Number of endpoints in the list headed by @c endpoint_.
+  CORBA::ULong count_ {1};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

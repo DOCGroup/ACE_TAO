@@ -25,7 +25,7 @@ ACE_Asynch_Result::act () const
   return this->implementation ()->act ();
 }
 
-int
+bool
 ACE_Asynch_Result::success () const
 {
   return this->implementation ()->success ();
@@ -159,7 +159,8 @@ ACE_Asynch_Read_Stream::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_read_stream ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_read_stream ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -198,7 +199,7 @@ ACE_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
                                int priority,
                                int signal_number)
 {
-  if (0 == this->implementation_)
+  if (this->implementation_ == nullptr)
     {
       errno = EFAULT;
       return -1;
@@ -272,7 +273,8 @@ ACE_Asynch_Write_Stream::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_write_stream ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_write_stream ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -311,7 +313,7 @@ ACE_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
                                  int priority,
                                  int signal_number)
 {
-  if (0 == this->implementation_)
+  if (this->implementation_ == nullptr)
     {
       errno = EFAULT;
       return -1;
@@ -385,7 +387,8 @@ ACE_Asynch_Read_File::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_read_file ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_read_file ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -430,7 +433,7 @@ ACE_Asynch_Read_File::readv (ACE_Message_Block &message_block,
                              int priority,
                              int signal_number)
 {
-  if (0 == this->implementation_)
+  if (this->implementation_ == nullptr)
     {
       errno = EFAULT;
       return -1;
@@ -488,7 +491,8 @@ ACE_Asynch_Write_File::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_write_file ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_write_file ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -533,7 +537,7 @@ ACE_Asynch_Write_File::writev (ACE_Message_Block &message_block,
                                int priority,
                                int signal_number)
 {
-  if (0 == this->implementation_)
+  if (this->implementation_ == nullptr)
     {
       errno = EFAULT;
       return -1;
@@ -591,7 +595,8 @@ ACE_Asynch_Accept::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_accept ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_accept ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -693,7 +698,8 @@ ACE_Asynch_Connect::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_connect ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_connect ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -777,7 +783,8 @@ ACE_Asynch_Transmit_File::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_transmit_file ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_transmit_file ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -999,7 +1006,7 @@ ACE_Asynch_Transmit_File::Header_And_Trailer::transmit_buffers ()
 }
 
 ACE_Handler::ACE_Handler ()
-  : proactor_ (nullptr), handle_ (ACE_INVALID_HANDLE)
+  : handle_ (ACE_INVALID_HANDLE)
 {
   ACE_Handler::Proxy *p;
   ACE_NEW (p, ACE_Handler::Proxy (this));
@@ -1149,7 +1156,8 @@ ACE_Asynch_Read_Dgram::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_read_dgram ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_read_dgram ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }
@@ -1253,7 +1261,8 @@ ACE_Asynch_Write_Dgram::open (ACE_Handler &handler,
   proactor = this->get_proactor (proactor, handler);
 
   // Now let us get the implementation initialized.
-  if ((this->implementation_ = proactor->create_asynch_write_dgram ()) == nullptr)
+  this->implementation_ = proactor->create_asynch_write_dgram ();
+  if (this->implementation_ == nullptr)
     {
       return -1;
     }

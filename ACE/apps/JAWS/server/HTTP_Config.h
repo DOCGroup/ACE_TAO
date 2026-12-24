@@ -20,10 +20,6 @@ public:
   HTTP_Config () = delete;
   /// Access the Singleton.
   static HTTP_Config_Info *instance ();
-
-private:
-  /// Store the Singleton.
-  static HTTP_Config_Info *instance_;
 };
 
 /**
@@ -63,18 +59,6 @@ public:
   int proxy_flag () const;
 
 private:
-  // = Accesors that can set the data
-
-  const char *document_root (const char *dr_string);
-  const char *cgi_path (const char *cp_string);
-  const char *user_dir (const char *ud_string);
-  const char *dir_index (const char *di_string);
-
-  int proxy_flag (int pf);
-
-private:
-  // = Data members
-
   /// The directory root from which documents will be fetched
   char const *document_root_ {};
 

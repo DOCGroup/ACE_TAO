@@ -36,8 +36,8 @@
 #include "ace/Acceptor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/TP_Reactor.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
@@ -128,7 +128,7 @@ int
 Request_Handler::handle_input (ACE_HANDLE fd)
 {
   ACE_TCHAR buffer[BUFSIZ];
-  ACE_TCHAR len = 0;
+  ACE_TCHAR len {};
   ssize_t const result = this->peer ().recv (&len, sizeof (ACE_TCHAR));
 
   if (result > 0
@@ -193,8 +193,7 @@ svr_worker (void *)
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "(%t) %p\n",
-                         "Error handling events"),
+                         "(%t) Error handling events: %m\n"),
                         0);
     }
 
@@ -219,23 +218,21 @@ cli_worker (void *arg)
       if (connect.connect (stream, addr) < 0)
         {
           ACE_ERROR ((LM_ERROR,
-                      "(%t) %p\n",
-                      "connect"));
+                      "(%t) connect: %m\n"));
           continue;
         }
 
       for (size_t j = 0; j < cli_req_no; ++j)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) conn_worker handle %H, req %d\n",
+                      "(%t) conn_worker handle %H, req %B\n",
                       stream.get_handle (),
                       j + 1));
           if (stream.send_n (arg,
                              (len + 1) * sizeof (ACE_TCHAR)) == -1)
             {
               ACE_ERROR ((LM_ERROR,
-                          "(%t) %p\n",
-                          "send_n"));
+                          "(%t) send_n: %m\n"));
               continue;
             }
           ACE_OS::sleep (delay);
@@ -259,7 +256,7 @@ worker (void *)
   ACE_INET_Addr const addr (rendezvous);
 
   ACE_DEBUG((LM_DEBUG,
-             "(%t) Spawning %d client threads...\n",
+             "(%t) Spawning %B client threads...\n",
              cli_thrno));
   int const grp = ACE_Thread_Manager::instance ()->spawn_n (cli_thrno, &cli_worker, buf);
   ACE_TEST_ASSERT (grp != -1);
@@ -274,8 +271,7 @@ worker (void *)
   if (connect.connect (stream, addr) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%t) %p Error while connecting\n",
-                  "connect"));
+                  "(%t) Error while connecting: %m\n"));
     }
 
   ACE_TCHAR const *sbuf = ACE_TEXT ("\011shutdown");
@@ -287,8 +283,7 @@ worker (void *)
   if (stream.send_n (sbuf, (ACE_OS::strlen (sbuf) + 1) * sizeof (ACE_TCHAR)) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  "(%t) %p\n",
-                  "send_n"));
+                  "(%t) send_n: %m\n"));
     }
 
   stream.close ();
@@ -313,13 +308,12 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (acceptor.open (accept_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("open")),
+                         ACE_TEXT ("open: %m\n")),
                         1);
     }
 
   ACE_DEBUG((LM_DEBUG,
-             ACE_TEXT ("(%t) Spawning %d server threads...\n"),
+             ACE_TEXT ("(%t) Spawning %B server threads...\n"),
              svr_thrno));
   ACE_Thread_Manager::instance ()->spawn_n (svr_thrno,
                                             svr_worker);

@@ -106,7 +106,7 @@ Peer_Task::Peer_Task (PeerSet const& the_peers,
 int
 Peer_Task::svc ()
 {
-  for (int i = 0; i != this->iterations_; ++i)
+  for (CORBA::Long i = 0; i != this->iterations_; ++i)
     {
       CORBA::ULong const l = this->the_peers_.length ();
       for (CORBA::ULong j = 0; j != l; ++j)

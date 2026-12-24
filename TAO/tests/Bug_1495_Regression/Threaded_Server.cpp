@@ -12,12 +12,11 @@ struct Options
   ACE_TCHAR const *ior_input_file {ACE_TEXT ("file://thr_server.ior")};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:o:"));
-  int c;
-
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -45,7 +44,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       // Create the ORB initializer.
@@ -54,6 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       Server_ORBInitializer,
                       -1);
 
+      // The var owns the newly allocated initializer reference; this pointer is borrowed.
       PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
@@ -76,12 +75,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
 
       // Create the interceptor.
+      // The initializer owns the interceptor; this pointer is borrowed.
       Echo_Server_Request_Interceptor * const server_interceptor = temp_initializer->server_interceptor ();
 
       if (server_interceptor == nullptr)
@@ -118,9 +119,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Output the server IOR to a file
       if (options.ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
-
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,

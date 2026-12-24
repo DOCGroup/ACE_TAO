@@ -33,9 +33,7 @@ void
 TAO_StringDef_i::destroy_i ()
 {
   ACE_TString name;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            "name",
-                                            name);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), name);
 
   this->repo_->config ()->remove_section (this->repo_->strings_key (),
                                           name.c_str (),
@@ -75,10 +73,8 @@ TAO_StringDef_i::bound ()
 CORBA::ULong
 TAO_StringDef_i::bound_i ()
 {
-  u_int retval = 0;
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             "bound",
-                                             retval);
+  u_int retval {};
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("bound"), retval);
 
   return static_cast<CORBA::ULong> (retval);
 }
@@ -96,9 +92,7 @@ TAO_StringDef_i::bound (CORBA::ULong bound)
 void
 TAO_StringDef_i::bound_i (CORBA::ULong bound)
 {
-  this->repo_->config ()->set_integer_value (this->section_key_,
-                                             "bound",
-                                             bound);
+  this->repo_->config ()->set_integer_value (this->section_key_, ACE_TEXT ("bound"), bound);
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

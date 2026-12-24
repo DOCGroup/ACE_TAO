@@ -1,12 +1,9 @@
 #include "EC_Wrapper.h"
 #include "orbsvcs/Event/EC_Event_Channel.h"
+#include <utility>
 #include <memory>
 
-EC_Wrapper::EC_Wrapper ()
-  : ec_impl_ (0),
-    orb_ ()
-{
-}
+EC_Wrapper::EC_Wrapper () = default;
 
 PortableServer::Servant_var<EC_Wrapper>
 EC_Wrapper::create ()
@@ -48,6 +45,7 @@ EC_Wrapper::init (CORBA::ORB_ptr orb,
   // Allow reconnections - used by some tests.
   attr.consumer_reconnect = true;
 
+  // ACE_NEW_RETURN provides the -1 result when allocation fails.
   TAO_EC_Event_Channel* impl {};
   ACE_NEW_RETURN (impl,
                   TAO_EC_Event_Channel (attr),
@@ -65,7 +63,7 @@ EC_Wrapper::init (CORBA::ORB_ptr orb,
       return -1;
     }
 
-  this->ec_impl_ = impl_release.release ();
+  this->ec_impl_ = std::move (impl_release);
   return 0;
 }
 
@@ -76,8 +74,7 @@ EC_Wrapper::for_consumers ()
   {
     return this->ec_impl_->for_consumers ();
   }
-  else
-    throw CORBA::OBJECT_NOT_EXIST ();
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 RtecEventChannelAdmin::SupplierAdmin_ptr
@@ -87,17 +84,15 @@ EC_Wrapper::for_suppliers ()
   {
     return this->ec_impl_->for_suppliers ();
   }
-  else
-    throw CORBA::OBJECT_NOT_EXIST ();
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 void
 EC_Wrapper::destroy_ec ()
 {
-  std::unique_ptr<TAO_EC_Event_Channel> ec_impl_aptr (this->ec_impl_);
-  this->ec_impl_ = 0;
+  std::unique_ptr<TAO_EC_Event_Channel> ec_impl_aptr = std::move (this->ec_impl_);
 
-  if (ec_impl_aptr.get ())
+  if (ec_impl_aptr)
     {
       ec_impl_aptr->destroy ();
     }
@@ -129,15 +124,15 @@ EC_Wrapper::append_observer (RtecEventChannelAdmin::Observer_ptr observer)
   {
     return this->ec_impl_->append_observer (observer);
   }
-  else
-    throw CORBA::OBJECT_NOT_EXIST ();
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 void
 EC_Wrapper::remove_observer (RtecEventChannelAdmin::Observer_Handle handle)
 {
-  if (this->ec_impl_)
-    this->ec_impl_->remove_observer (handle);
-  else
+  if (!this->ec_impl_)
+  {
     throw CORBA::OBJECT_NOT_EXIST ();
+  }
+  this->ec_impl_->remove_observer (handle);
 }

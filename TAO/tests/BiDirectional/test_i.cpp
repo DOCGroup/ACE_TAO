@@ -17,7 +17,7 @@ Callback_i::shutdown ()
 }
 
 void
-Callback_i::callback_method (/**/)
+Callback_i::callback_method ()
 {
   if (TAO_debug_level > 0)
   {
@@ -30,7 +30,7 @@ Simple_Server_i::test_method (CORBA::Boolean do_callback)
 {
   if (do_callback)
     {
-      this->flag_ = 1;
+      this->flag_ = true;
     }
 
   return 0;
@@ -48,7 +48,7 @@ Simple_Server_i::call_client ()
 {
   if (this->flag_)
     {
-      for (int times = 0; times < this->no_iterations_; ++times)
+      for (int times {}; times < this->no_iterations_; ++times)
         {
           this->callback_->callback_method ();
 
@@ -65,7 +65,7 @@ Simple_Server_i::call_client ()
         }
 
       this->callback_->shutdown ();
-      this->flag_ = 0;
+      this->flag_ = false;
 
       return 1;
     }

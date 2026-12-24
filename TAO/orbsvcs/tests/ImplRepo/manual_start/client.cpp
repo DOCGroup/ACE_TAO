@@ -57,7 +57,7 @@ do_test ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
 
   try
   {

@@ -5,16 +5,14 @@
 #include "ace/Process_Manager.h"
 #include "Iterator_Handler.h"
 #include "ace/OS_NS_strings.h"
-#include "ace/OS_NS_string.h"
 
-Iterator_Handler::Iterator_Handler ()
+Iterator_Handler::Iterator_Handler (int& request_count)
   : file_ (ACE_sap_any_cast (ACE_FILE_Addr const&)),
     file_io_ (),
     contents_ (),
     metadata_ (),
-    offset_ (0),
     ami_handler_ (),
-    request_count_ (0)
+    request_count_ (request_count)
 {
   // Nothing else
 }
@@ -56,7 +54,7 @@ Iterator_Handler::next_chunk (CORBA::Boolean pending_data, Web_Server::Chunk_Typ
                   ACE_TEXT ("Wrote retrieved data to file <%s>\n"),
                   this->file_.get_path_name ()));
 
-      (*this->request_count_)--;  // No more data.
+      --this->request_count_;  // No more data.
 
       // Done with the iterator, so destroy it.
       this->contents_->sendc_destroy (this->ami_handler_.in ());
@@ -75,15 +73,8 @@ Iterator_Handler::destroy ()
 }
 
 void
-Iterator_Handler::run (int *request_count,
-                       char const *pathname,
-                       Web_Server::Iterator_Factory_ptr factory)
+Iterator_Handler::run (char const *pathname, Web_Server::Iterator_Factory_ptr factory)
 {
-  if (request_count != 0)
-      this->request_count_ = request_count;
-  else
-    // @@ Application code shouldn't throw system exceptions.
-    throw CORBA::BAD_PARAM ();
   // Initialize the Content Iterator
   this->initialize_content_iterator (pathname,
                                      factory);
@@ -123,7 +114,7 @@ Iterator_Handler::initialize_content_iterator
     }
   else
   {
-    (*this->request_count_)++;
+    ++this->request_count_;
   }
 }
 
@@ -143,45 +134,28 @@ Iterator_Handler::deactivate ()
 }
 
 int
-Iterator_Handler::get_viewer (char *viewer,
-                              size_t length)
+Iterator_Handler::get_viewer (std::string& viewer) const
 {
   char const *const content_type = this->metadata_->content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {
-      const char lynx[] = "lynx";
-      if (length <= sizeof (lynx))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, lynx);
+      viewer = "lynx";
     }
   else if (ACE_OS::strcasecmp (content_type,
                                "text/plain") == 0)
     {
-      const char more[] = "more";
-      if (length <= sizeof (more))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, more);
+      viewer = "more";
     }
   else if (ACE_OS::strcasecmp (content_type,
                                "application/postscript") == 0)
     {
-      const char ghostview[] = "ghostview";
-      if (length <= sizeof (ghostview))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, ghostview);
+      viewer = "ghostview";
     }
   else if (ACE_OS::strcasecmp (content_type,
                                "application/pdf") == 0)
     {
-      const char acroread[] = "acroread";
-      if (length <= sizeof (acroread))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, acroread);
+      viewer = "acroread";
     }
   else if (ACE_OS::strcasecmp (content_type,
                                "image/jpeg") == 0
@@ -192,11 +166,7 @@ Iterator_Handler::get_viewer (char *viewer,
            || ACE_OS::strcasecmp (content_type,
                                   "image/png") == 0)
     {
-      const char xv[] = "xv";
-      if (length <= sizeof (xv))
-        return -1;
-      else
-        ACE_OS::strcpy (viewer, xv);
+      viewer = "xv";
     }
   else
     {
@@ -210,12 +180,11 @@ Iterator_Handler::get_viewer (char *viewer,
 }
 
 int
-Iterator_Handler::spawn_viewer ()
+Iterator_Handler::spawn_viewer () const
 {
-  char viewer[BUFSIZ];
+  std::string viewer;
 
-  if (this->get_viewer (viewer,
-                        sizeof viewer) != 0)
+  if (this->get_viewer (viewer) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Problem determining which external ")
@@ -226,9 +195,7 @@ Iterator_Handler::spawn_viewer ()
   // Set up the command line that will be used when spawning the
   // external viewer.
   ACE_Process_Options opts;
-  opts.command_line (ACE_TEXT ("%s %s"),
-                     viewer,
-                     this->file_.get_path_name ());
+  opts.command_line (ACE_TEXT ("%s %s"), viewer.c_str (), this->file_.get_path_name ());
 
   pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 
@@ -246,7 +213,7 @@ Iterator_Handler::spawn_viewer ()
       // Parent
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("Spawned viewer <%s> with PID <%d>.\n"),
-                  viewer,
+                  viewer.c_str (),
                   result));
       break;
     }

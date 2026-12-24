@@ -10,7 +10,7 @@ class Logging_Svc_Shutdown
   : public Shutdown_Functor
 {
 public:
-  Logging_Svc_Shutdown (RTEvent_Logging_Service& svc);
+  explicit Logging_Svc_Shutdown (RTEvent_Logging_Service &svc);
   Logging_Svc_Shutdown (Logging_Svc_Shutdown const &) = delete;
   Logging_Svc_Shutdown (Logging_Svc_Shutdown &&) = delete;
   Logging_Svc_Shutdown &operator= (Logging_Svc_Shutdown const &) = delete;
@@ -33,7 +33,7 @@ Logging_Svc_Shutdown::operator() (int which_signal)
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "RTEvent_Logging_Service: shutting down on signal %d\n",
+                  ACE_TEXT ("RTEvent_Logging_Service: shutting down on signal %d\n"),
                   which_signal));
     }
 
@@ -54,19 +54,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int rc;
+      int const init_result = service.init (argc, argv);
+      if (init_result == -1)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Failed to initialize the Telecom Log Service.\n")),
+                            1);
+        }
 
-      rc = service.init (argc, argv);
-      if (rc == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           "Failed to initialize the Telecom Log Service.\n"),
-                          1);
-
-      rc = service.run ();
-      if (rc == -1)
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           "Failed to start the Telecom Log Service.\n"),
-                          1);
+      int const run_result = service.run ();
+      if (run_result == -1)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Failed to start the Telecom Log Service.\n")),
+                            1);
+        }
     }
   catch (CORBA::Exception const &ex)
     {

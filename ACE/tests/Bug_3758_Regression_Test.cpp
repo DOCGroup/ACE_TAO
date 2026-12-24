@@ -20,7 +20,7 @@ fileno_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing fileno method\n")));
 
-  int test_status = 0;
+  int test_status {};
 
   ACE_HANDLE fn;
 
@@ -88,10 +88,9 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3758_Regression_Test"));
 
-  int status = 0;
-  int result;
+  int status {};
 
-  if ((result = fileno_test ()) != 0)
+  if (fileno_test () != 0)
   {
     status = -1;
   }

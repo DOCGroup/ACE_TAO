@@ -21,10 +21,9 @@ IdAssignment::parse_args (int argc,
 {
     ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    const ACE_TCHAR *current_arg {};
-
     while (arg_shifter.is_anything_left ())
     {
+      ACE_TCHAR const *current_arg {};
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-iter"))))
         {
           this->iter_ = ACE_OS::atoi (current_arg);
@@ -401,7 +400,7 @@ IdAssignment::run_test()
                 this->create_consumer_admin (ec_id [ec_count]);
             }
 
-          if (this->default_consumer_admin_test (ec_id[ec_count]) == false)
+          if (!this->default_consumer_admin_test (ec_id[ec_count]))
           {
             ACE_OS::exit (1);
           }
@@ -416,7 +415,7 @@ IdAssignment::run_test()
                 this->create_supplier_admin (ec_id [ec_count]);
             }
 
-          if (this->default_supplier_admin_test (ec_id[ec_count]) == false)
+          if (!this->default_supplier_admin_test (ec_id[ec_count]))
           {
             ACE_OS::exit (1);
           }

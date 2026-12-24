@@ -3,18 +3,18 @@
 #include "orbsvcs/CosNamingC.h"
 #include <iostream>
 
-MessengerTask::MessengerTask()
+static CORBA::ORB_ptr
+init_messenger_orb ()
 {
-  // cast away constness to make Sun CC family of compilers happy.
-  char* argv[] = {const_cast<char *>("Messenger"), nullptr };
+  ACE_TCHAR arg0[] = ACE_TEXT ("Messenger");
+  ACE_TCHAR *argv[] = {arg0, nullptr};
   int argc = 1;
-  orb_ = CORBA::ORB_init(argc, argv, "ServerORB");
+  return CORBA::ORB_init (argc, argv, "NamingORB");
 }
 
-void MessengerTask::end()
+MessengerTask::MessengerTask ()
+  : orb_ (init_messenger_orb ())
 {
-  orb_->shutdown(0);
-  this->wait();
 }
 
 int MessengerTask::svc ()
@@ -25,29 +25,33 @@ int MessengerTask::svc ()
       CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
-    // Activate POA Manager
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
-    mgr->activate();
+      // Activate POA Manager
+      PortableServer::POAManager_var const manager = poa->the_POAManager ();
+      manager->activate ();
 
       // Find the Naming Service
       obj = orb_->resolve_initial_references ("NameService");
       CosNaming::NamingContext_var root =
         CosNaming::NamingContext::_narrow (obj.in ());
 
-    if (CORBA::is_nil(root.in())) {
-      std::cerr << "Nil Naming Context reference" << std::endl;
-      return 1;
-    }
-    // Bind the example Naming Context, if necessary
-    CosNaming::Name name;
-    name.length (1);
-    name[0].id = CORBA::string_dup ("example");
-    try {
-      root->resolve(name);
-    }
-    catch(const CosNaming::NamingContext::NotFound&) {
-      root->bind_new_context(name);
-    }
+      if (CORBA::is_nil (root.in ()))
+        {
+          std::cerr << "Nil Naming Context reference" << std::endl;
+          return 1;
+        }
+
+      // Bind the example Naming Context, if necessary
+      CosNaming::Name name;
+      name.length (1);
+      name[0].id = CORBA::string_dup ("example");
+      try
+        {
+          CORBA::Object_var const existing_context = root->resolve (name);
+        }
+      catch (CosNaming::NamingContext::NotFound const &)
+        {
+          CosNaming::NamingContext_var const new_context = root->bind_new_context (name);
+        }
 
       // Bind the Messenger object
       name.length (2);
@@ -61,14 +65,10 @@ int MessengerTask::svc ()
 
       std::cout << "Messenger object bound in Naming Service" << std::endl;
 
-    // Normally we run the orb and the orb is shutdown by
-    // calling MessengerTask::end(). To simplify the coordination
-    // between the main thread and this Messenger thread, specify
-    // the time period to let the Messenger thread finish by itself.
-    // Accept requests
-    ACE_Time_Value tv(1);
-    orb_->run(tv);
-    orb_->destroy();
+      // Let this task finish after a short period while the naming task keeps
+      // the shared ORB running.
+      ACE_Time_Value timeout (1);
+      orb_->run (timeout);
 
       return 0;
     }

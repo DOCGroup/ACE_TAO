@@ -76,7 +76,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~ContextEstablishmentPolicy () override;
+      ~ContextEstablishmentPolicy () override = default;
 
     private:
       SecurityLevel3::CredsDirective     creds_directive_;

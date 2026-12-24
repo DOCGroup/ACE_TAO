@@ -2,12 +2,12 @@
 #define FOO_I_H
 
 #include "FooS.h"
-
+#include <atomic>
 
 class Foo_i : public virtual POA_Foo
 {
   public:
-    Foo_i(unsigned num_clients);
+    explicit Foo_i (unsigned num_clients);
     ~Foo_i () override = default;
     Foo_i (Foo_i const &) = delete;
     Foo_i (Foo_i &&) = delete;
@@ -27,8 +27,8 @@ class Foo_i : public virtual POA_Foo
     void done () override;
 
   private:
-    CORBA::Long value_;
-    unsigned num_clients_;
+    std::atomic<CORBA::Long> value_ {};
+    std::atomic<unsigned> num_clients_ {};
 };
 
 #endif

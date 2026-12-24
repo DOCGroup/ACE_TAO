@@ -1,8 +1,7 @@
 #include "orbsvcs/Trader/Interpreter.h"
+#include "orbsvcs/Trader/Constraint_Visitors.h"
 #include <cstring>
 #include <memory>
-#include "orbsvcs/Trader/Constraint_Visitors.h"
-#include "ace/OS_NS_string.h"
 
 template<class T> class Literal_Interpreter;
 
@@ -10,8 +9,8 @@ template<class T>
 class Literal_Visitor: public TAO_Constraint_Visitor
 {
 public:
-  Literal_Visitor (Literal_Interpreter<T>* interp);
-  ~Literal_Visitor () override;
+  explicit Literal_Visitor (Literal_Interpreter<T> * const interp);
+  ~Literal_Visitor () override = default;
   Literal_Visitor (Literal_Visitor const &) = delete;
   Literal_Visitor (Literal_Visitor &&) = delete;
   Literal_Visitor &operator= (Literal_Visitor const &) = delete;
@@ -55,13 +54,9 @@ private:
 };
 
 template<class T>
-Literal_Visitor<T>::Literal_Visitor (Literal_Interpreter<T>* interp)
- : interp_ (interp)
+Literal_Visitor<T>::Literal_Visitor (Literal_Interpreter<T> * const interp) : interp_ (interp)
 {
 }
-
-template<class T>
-Literal_Visitor<T>::~Literal_Visitor () = default;
 
 template<class T> int
 Literal_Visitor<T>::visit_constraint (TAO_Unary_Constraint *c)
@@ -80,15 +75,15 @@ template<class T>
 class Literal_Interpreter: public TAO_Interpreter
 {
 public:
-  Literal_Interpreter ();
-  virtual ~Literal_Interpreter ();
+  Literal_Interpreter () = default;
+  ~Literal_Interpreter () = default;
   Literal_Interpreter (Literal_Interpreter const &) = delete;
   Literal_Interpreter (Literal_Interpreter &&) = delete;
   Literal_Interpreter &operator= (Literal_Interpreter const &) = delete;
   Literal_Interpreter &operator= (Literal_Interpreter &&) = delete;
 
   bool test (char const *str, T expected);
-  void constraint (TAO_Literal_Constraint& constraint);
+  void constraint (TAO_Literal_Constraint const &constraint);
   TAO_Literal_Constraint const &constraint () const;
 
 private:
@@ -96,12 +91,6 @@ private:
 
   TAO_Literal_Constraint constraint_;
 };
-
-template<class T>
-Literal_Interpreter<T>::Literal_Interpreter () = default;
-
-template<class T>
-Literal_Interpreter<T>::~Literal_Interpreter () = default;
 
 template<class T> bool
 Literal_Interpreter<T>::test (char const *str, T expected)
@@ -122,7 +111,7 @@ Literal_Interpreter<T>::test (char const *str, T expected)
 template<> bool
 Literal_Interpreter<char const *>::compare (char const *expected) const
 {
-  return (std::strcmp(static_cast<char const*> (this->constraint_), expected) == 0);
+  return std::strcmp (static_cast<char const *> (this->constraint_), expected) == 0;
 }
 
 template<class T> bool
@@ -132,7 +121,7 @@ Literal_Interpreter<T>::compare (T expected) const
 }
 
 template<class T> void
-Literal_Interpreter<T>::constraint (TAO_Literal_Constraint& constraint)
+Literal_Interpreter<T>::constraint (TAO_Literal_Constraint const &constraint)
 {
   this->constraint_ = constraint;
 }

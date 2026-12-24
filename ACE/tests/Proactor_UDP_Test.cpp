@@ -9,7 +9,6 @@
 
 #include "test_config.h"
 #include <memory>
-#include <cstring>
 
 #if defined (ACE_HAS_THREADS) && (defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS))
   // This only works on Win32 platforms and on Unix platforms
@@ -36,7 +35,8 @@
 #include "ace/Sock_Connect.h"
 #include "ace/os_include/netinet/os_tcp.h"
 
-#include "ace/Atomic_Op.h"
+#include <cstring>
+#include <atomic>
 #include "ace/Synch_Traits.h"
 
 #if defined (ACE_WIN32)
@@ -129,10 +129,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error: (%P|%t): %p\n"),
                        ACE_TEXT ("SIG_BLOCK failed")),
                       -1);
+  }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -253,9 +255,7 @@ MyTask::create_proactor (ProactorType type_proactor, size_t max_op)
 #endif /* ACE_WIN32 */
 
   // Always delete the implementation, even when it is nullptr.
-  ACE_NEW_RETURN (this->proactor_,
-                  ACE_Proactor (proactor_impl, 1 ),
-                  -1);
+  ACE_NEW_RETURN (this->proactor_, ACE_Proactor (proactor_impl, true), -1);
   // Set new singleton and delete it in close_singleton()
   ACE_Proactor::instance (this->proactor_, true);
   return 0;
@@ -487,15 +487,15 @@ private:
   {
     // Track number of sessions that report start, and those that report
     // their end (and stats).
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> sessions_up_;
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> sessions_down_;
+    std::atomic<int> sessions_up_ {};
+    std::atomic<int> sessions_down_ {};
 
     // Total read and write bytes for all sessions.
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> w_cnt_;
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> r_cnt_;
+    std::atomic<size_t> w_cnt_ {};
+    std::atomic<size_t> r_cnt_ {};
     // Total read and write operations issues for all sessions.
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> w_ops_;
-    ACE_Atomic_Op<ACE_SYNCH_MUTEX, size_t> r_ops_;
+    std::atomic<size_t> w_ops_ {};
+    std::atomic<size_t> r_ops_ {};
   } servers_, clients_;
 
   ACE_SYNCH_MUTEX list_lock_;
@@ -519,13 +519,15 @@ TestData::TestData ()
 bool
 TestData::testing_done ()
 {
-  int const svr_up = this->servers_.sessions_up_.value ();
-  int const svr_dn = this->servers_.sessions_down_.value ();
-  int const clt_up = this->clients_.sessions_up_.value ();
-  int const clt_dn = this->clients_.sessions_down_.value ();
+  int const svr_up = this->servers_.sessions_up_.load ();
+  int const svr_dn = this->servers_.sessions_down_.load ();
+  int const clt_up = this->clients_.sessions_up_.load ();
+  int const clt_dn = this->clients_.sessions_down_.load ();
 
   if (svr_up == 0 && clt_up == 0)      // No connections up yet
+  {
     return false;
+  }
 
   return (svr_dn >= svr_up && clt_dn >= clt_up);
 }
@@ -544,8 +546,8 @@ TestData::server_up ()
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) Server %d up; now %d up, %d down.\n"),
                       i,
-                      this->servers_.sessions_up_.value (),
-                      this->servers_.sessions_down_.value ()));
+                      this->servers_.sessions_up_.load (),
+                      this->servers_.sessions_down_.load ()));
           return this->server_list_[i];
         }
     }
@@ -566,8 +568,8 @@ TestData::client_up ()
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) Client %d up; now %d up, %d down.\n"),
                       i,
-                      this->clients_.sessions_up_.value (),
-                      this->clients_.sessions_down_.value ()));
+                      this->clients_.sessions_up_.load (),
+                      this->clients_.sessions_down_.load ()));
           return this->client_list_[i];
         }
     }
@@ -585,8 +587,8 @@ TestData::server_done (Server *s)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Server %d gone; now %d up, %d down\n"),
               s->id (),
-              this->servers_.sessions_up_.value (),
-              this->servers_.sessions_down_.value ()));
+              this->servers_.sessions_up_.load (),
+              this->servers_.sessions_down_.load ()));
 
   ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->list_lock_);
   int i;
@@ -607,7 +609,7 @@ TestData::server_done (Server *s)
     }
   if (i >= MAX_SERVERS)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Server %@ done but not listed\n"), s));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Server %@ done but not listed\n"), static_cast<void *> (s)));
   }
 
   return;
@@ -624,8 +626,8 @@ TestData::client_done (Client *c)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Client %d gone; now %d up, %d down\n"),
               c->id (),
-              this->clients_.sessions_up_.value (),
-              this->clients_.sessions_down_.value ()));
+              this->clients_.sessions_up_.load (),
+              this->clients_.sessions_down_.load ()));
 
   ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->list_lock_);
   int i;
@@ -646,7 +648,7 @@ TestData::client_done (Client *c)
     }
   if (i >= MAX_CLIENTS)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Client %@ done but not listed\n"), c));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Client %@ done but not listed\n"), static_cast<void *> (c)));
   }
 
   return;
@@ -707,14 +709,14 @@ TestData::report ()
   ACE_OS::snprintf (bufs, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->clients_.w_cnt_.value (),
-                   this->clients_.w_ops_.value ());
+                   this->clients_.w_cnt_.load (),
+                   this->clients_.w_ops_.load ());
 
   ACE_OS::snprintf (bufr, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->clients_.r_cnt_.value (),
-                   this->clients_.r_ops_.value ());
+                   this->clients_.r_cnt_.load (),
+                   this->clients_.r_ops_.load ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Clients total bytes (ops): snd=%s rcv=%s\n"),
@@ -724,24 +726,24 @@ TestData::report ()
   ACE_OS::snprintf (bufs, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->servers_.w_cnt_.value (),
-                   this->servers_.w_ops_.value ());
+                   this->servers_.w_cnt_.load (),
+                   this->servers_.w_ops_.load ());
 
   ACE_OS::snprintf (bufr, 256,
                    ACE_SIZE_T_FORMAT_SPECIFIER
                    ACE_TEXT ("(") ACE_SIZE_T_FORMAT_SPECIFIER ACE_TEXT (")"),
-                   this->servers_.r_cnt_.value (),
-                   this->servers_.r_ops_.value ());
+                   this->servers_.r_cnt_.load (),
+                   this->servers_.r_ops_.load ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Servers total bytes (ops): snd=%s rcv=%s\n"),
               bufs,
               bufr));
 
-  if (this->clients_.w_cnt_.value () == 0 ||
-      this->clients_.r_cnt_.value () == 0 ||
-      this->servers_.w_cnt_.value () == 0 ||
-      this->servers_.r_cnt_.value () == 0   )
+  if (this->clients_.w_cnt_.load () == 0 ||
+      this->clients_.r_cnt_.load () == 0 ||
+      this->servers_.w_cnt_.load () == 0 ||
+      this->servers_.r_cnt_.load () == 0   )
   {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("It appears that this test didn't ")
                 ACE_TEXT ("really do anything. Something is very wrong.\n")));
@@ -784,7 +786,7 @@ private:
   ACE_SOCK_Dgram sock_;
   ACE_Asynch_Read_Dgram rd_;
   ACE_Message_Block *mb_;
-  ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> sessions_expected_;
+  std::atomic<int> sessions_expected_;
   volatile bool recv_in_progress_;
 };
 
@@ -1185,7 +1187,7 @@ Server::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -1193,9 +1195,9 @@ Server::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),
                     result.error ()));
         ACE_DEBUG ((LM_DEBUG,
@@ -1308,7 +1310,7 @@ Server::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -1316,9 +1318,9 @@ Server::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),
                     result.error ()));
         ACE_DEBUG ((LM_DEBUG,
@@ -1602,7 +1604,9 @@ Client::go (ACE_HANDLE handle, ACE_INET_Addr const &server)
     else if (this->initiate_write () == 0)
       {
         if (duplex != 0)    // Start an asynchronous read
+        {
           this->initiate_read ();
+        }
       }
 
     if (this->io_count_ > 0)
@@ -1628,7 +1632,9 @@ Client::initiate_write ()
   if (this->stop_writing_ > 0)    // Need to tell server to "close"
     {
       if (this->stop_writing_ > 1)   // Already told server to close
-        return 0;
+        {
+          return 0;
+        }
 
       ++this->stop_writing_;
       ACE_DEBUG ((LM_DEBUG,
@@ -1659,7 +1665,7 @@ Client::initiate_write ()
 #if defined (ACE_WIN32)
 
   ACE_Message_Block *mb1 {},
-                    *mb2 = 0,
+                    *mb2 {},
                     *mb3 {};
 
   // No need to allocate +1 for proper printing - the memory includes it already
@@ -1736,10 +1742,10 @@ Client::initiate_read ()
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
   ACE_Message_Block *mb1 {},
-                    *mb2 = 0,
-                    *mb3 = 0,
-                    *mb4 = 0,
-                    *mb5 = 0,
+                    *mb2 {},
+                    *mb3 {},
+                    *mb4 {},
+                    *mb5 {},
                     *mb6 {};
 
   // We allocate +1 only for proper printing - we can just set the last byte
@@ -1844,7 +1850,7 @@ Client::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -1852,9 +1858,9 @@ Client::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),
                     result.error ()));
 
@@ -1951,10 +1957,14 @@ Client::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
         if (duplex != 0)   // full duplex, continue write
           {
             if ((this->total_snd_- this->total_rcv_) < 1024*32 ) //flow control
-              this->initiate_write ();
+              {
+                this->initiate_write ();
+              }
           }
         else  // half-duplex   read reply, after read we will start write
-          this->initiate_read ();
+          {
+            this->initiate_read ();
+          }
       }
 
     --this->io_count_;
@@ -1996,7 +2006,7 @@ Client::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("act"),
-                    result.act ()));
+                    const_cast<void *> (result.act ())));
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %d\n"),
                     ACE_TEXT ("success"),
@@ -2004,9 +2014,9 @@ Client::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%s = %@\n"),
                     ACE_TEXT ("completion_key"),
-                    result.completion_key ()));
+                    const_cast<void *> (result.completion_key ())));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %Lu\n"),
                     ACE_TEXT ("error"),
                     result.error ()));
 
@@ -2089,7 +2099,9 @@ Client::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
                 this->initiate_read ();
               }
             else  // half-duplex  write, after write we will start read
-              this->initiate_write ();
+              {
+                this->initiate_write ();
+              }
           }
       }
 
@@ -2188,7 +2200,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 #endif
 
   if (argc == 1) // no arguments , so one button test
-    return 0;
+    {
+      return 0;
+    }
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("x:t:o:n:p:d:h:c:v:ub"));
   int c;
@@ -2200,9 +2214,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'x':  // xfer limit
         xfer_limit = static_cast<size_t> (ACE_OS::atoi (get_opt.opt_arg ()));
         if (xfer_limit == 0)
-          {
-            xfer_limit = 1;          // Bare minimum.
-          }
+        {
+          xfer_limit = 1;          // Bare minimum.
+        }
         break;
       case 'b':  // both client and server
         both = 1;

@@ -1,25 +1,25 @@
 #include "worker.h"
-#include <memory>
 #include "Object_Factory_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <memory>
 
 struct Server_Options
 {
-  /// Default length of reply message in bytes.
+  ACE_TString ior_output_file {ACE_TEXT ("test.ior")};
+  /// Default length of reply message is 100 bytes.
   int message_length {100};
   int thread_count {2};
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
 };
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:n:l:t:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'o':
         options.ior_output_file = get_opts.opt_arg ();
@@ -51,7 +51,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       // Initialize the ORB
@@ -74,14 +73,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Parse the arguments
+      Server_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      ACE_DEBUG(( LM_DEBUG, "ior file = %s\t#threads = %d\t"
-                  "msglen = %d\n",
-                  options.ior_output_file, options.thread_count, options.message_length));
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("ior file = %s\t#threads = %d\tmsglen = %d\n"),
+                  options.ior_output_file.c_str (),
+                  options.thread_count,
+                  options.message_length));
 
       // Create the factory servant
       Object_Factory_i *factory_impl {};
@@ -102,13 +104,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // be saved in a file and used by clinet programs later
       CORBA::String_var const ior = orb->object_to_string (factory.in ());
 
-      // If the ior_output_file exists, output the ior to it
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
-
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
+          ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                               options.ior_output_file.c_str ()),
+                              1);
+          }
 
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

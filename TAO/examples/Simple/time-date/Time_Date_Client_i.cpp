@@ -4,8 +4,6 @@
 
 // This is the interface program that accesses the remote object
 
-Time_Date_Client_i::Time_Date_Client_i () = default;
-
 int
 Time_Date_Client_i::parse_args (int,
                                 ACE_TCHAR *[])
@@ -48,7 +46,7 @@ Time_Date_Client_i::run (char const *name,
                   ACE_TEXT ("(%P|%t) String time_date = %C\n"),
                   str_var.in()));
 
-      if (client_.do_shutdown () == 1)
+      if (client_.do_shutdown ())
       {
         client_->shutdown ();
       }

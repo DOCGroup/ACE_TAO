@@ -192,7 +192,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
   CORBA::ULong i {};
 
   // Get the index.
-  for (i = 0; i < count; ++i)
+  for (; i < count; ++i)
     {
       CORBA::Any_var const label_any = tc->member_label (i);
 
@@ -215,11 +215,9 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
       CORBA::TypeCode_var const member_tc = tc->member_type (i);
 
       CORBA::Any member_any;
-      TAO::Unknown_IDL_Type *unk = nullptr;
-      ACE_NEW (unk,
-               TAO::Unknown_IDL_Type (member_tc.in (),
-                                      in));
-      member_any.replace (unk);
+      TAO::Unknown_IDL_Type *member_unk {};
+      ACE_NEW (member_unk, TAO::Unknown_IDL_Type (member_tc.in (), in));
+      member_any.replace (member_unk);
 
       this->member_ =
         TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
@@ -251,11 +249,9 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
             tc->member_type (index);
 
           CORBA::Any default_any;
-          TAO::Unknown_IDL_Type *unk = nullptr;
-          ACE_NEW (unk,
-                   TAO::Unknown_IDL_Type (default_tc.in (),
-                                          in));
-          default_any.replace (unk);
+          TAO::Unknown_IDL_Type *default_member_unk {};
+          ACE_NEW (default_member_unk, TAO::Unknown_IDL_Type (default_tc.in (), in));
+          default_any.replace (default_member_unk);
 
           this->member_ =
             TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
@@ -314,7 +310,7 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
 
   CORBA::Boolean match {};
 
-  for (i = 0; i < length; ++i)
+  for (; i < length; ++i)
     {
       label_any = unaliased_tc->member_label (i);
 
@@ -379,9 +375,6 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
   else
     {
       // default_index() does not work with aliased type codes.
-      CORBA::TypeCode_var unaliased_tc =
-        TAO_DynAnyFactory::strip_alias (this->type_.in ());
-
       // If no match, either the default member or no member is active.
       CORBA::Long const default_index = unaliased_tc->default_index ();
 
@@ -834,15 +827,24 @@ TAO_DynUnion_i::label_match (CORBA::Any const& my_any,
         // check whether the discriminator is possibly an enum type
         // since these get stored as ulong label values as well
         CORBA::TypeCode_var const other_tc = other_any.type ();
-        CORBA::TCKind kind = TAO_DynAnyFactory::unalias (other_tc.in ());
-        if (kind == CORBA::tk_enum)
+        CORBA::TCKind const other_kind = TAO_DynAnyFactory::unalias (other_tc.in ());
+        if (other_kind == CORBA::tk_enum)
           {
             TAO::Any_Impl *other_impl = other_any.impl ();
 
+            if (other_impl == nullptr)
+              {
+                return false;
+              }
+
             if (other_impl->encoded ())
               {
-                TAO::Unknown_IDL_Type *other_unk =
-                  dynamic_cast<TAO::Unknown_IDL_Type *> (other_impl);
+                TAO::Unknown_IDL_Type *other_unk = dynamic_cast<TAO::Unknown_IDL_Type *> (other_impl);
+
+                if (other_unk == nullptr)
+                  {
+                    return false;
+                  }
 
                 // We don't want unk's rd_ptr to move, in case we are
                 // shared by another Any, so we use this to copy the

@@ -1,9 +1,10 @@
 #include "Server_Task.h"
-#include <memory>
 #include "test_i.h"
 #include "interceptors.h"
 
 #include "ace/Manual_Event.h"
+#include "ace/OS_NS_stdio.h"
+#include <memory>
 
 Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
@@ -50,15 +51,14 @@ Server_Task::svc ()
       ACE_DEBUG ((LM_DEBUG, "Test_Interceptors::Visual: <%C>\n", ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (output_ != 0)
+      if (!this->output_.empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+            ACE_OS::fopen (this->output_.c_str (), "w"), ACE_OS::fclose);
           if (!output_file)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               this->output_),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_.c_str ()), 1);
+            }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 

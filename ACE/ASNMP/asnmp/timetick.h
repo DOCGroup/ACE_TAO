@@ -24,13 +24,8 @@
 
 #include "asnmp/integer.h"
 
-inline constexpr int TICKOUTBUF = 30; // max formatted time string
+inline constexpr size_t TICKOUTBUF = 3 * sizeof (unsigned long) + 12;
 
-//------------[ TimeTicks Class ]-----------------------------------
-// The timeticks class allows all the functionality of unsigned
-// integers but is recognized as a distinct SMI type. TimeTicks
-// objects may be get or set into Vb objects.
-//
 /**
  * @class TimeTicks
  *
@@ -43,7 +38,7 @@ class ASNMP_Export TimeTicks : public SnmpUInt32
 public:
   TimeTicks (unsigned long const i = 0);
   TimeTicks (TimeTicks const &t);
-  ~TimeTicks() override;
+  ~TimeTicks () override = default;
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -61,10 +56,10 @@ public:
   TimeTicks &operator= (TimeTicks const &uli);
 
   /// overloaded assignment
-  TimeTicks& operator=( const unsigned long int i);
+  TimeTicks &operator= (unsigned long const i);
 
   /// otherwise, behave like an unsigned long
-  operator unsigned long();
+  operator unsigned long() const;
 
 protected:
   /// for storing printed form

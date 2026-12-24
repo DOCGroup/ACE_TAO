@@ -17,11 +17,11 @@
 #include "ace/OS_NS_stdio.h"
 
 static int
-test_write (TAO_OutputCDR &cdr, int n)
+test_write (TAO_OutputCDR &cdr, int const n)
 {
   CORBA::Long const l = 0xdeadbeef;
 
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       if (cdr.write_long (l) == 0)
         {
@@ -36,11 +36,11 @@ test_write (TAO_OutputCDR &cdr, int n)
 }
 
 static int
-test_read (TAO_InputCDR &cdr, int n)
+test_read (TAO_InputCDR &cdr, int const n)
 {
   CORBA::Long xl {};
 
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       if (cdr.read_long (xl) == 0)
         {
@@ -57,10 +57,10 @@ test_read (TAO_InputCDR &cdr, int n)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n = 100;
-  int low = 64;
-  int hi = 4096;
-  int s = 4;
+  int n {100};
+  int low {64};
+  int hi {4096};
+  int s {4};
   bool quiet {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:h:s:q"));
@@ -117,7 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG, "\nx= %d\n", x));
       }
 
-      for (int i = 0; i < n; ++i)
+      for (int i {}; i < n; ++i)
         {
           writing.start_incr ();
           TAO_OutputCDR output;

@@ -4,11 +4,12 @@
  */
 
 #include "orbsvcs/Naming/Naming_Context_Interface.h"
-#include <iterator>
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_ctype.h"
+
+#include <cstring>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -17,10 +18,7 @@ TAO_Naming_Context::TAO_Naming_Context (TAO_Naming_Context_Impl *impl)
 {
 }
 
-TAO_Naming_Context::~TAO_Naming_Context ()
-{
-  delete impl_;
-}
+TAO_Naming_Context::~TAO_Naming_Context () = default;
 
 PortableServer::POA_ptr
 TAO_Naming_Context::_default_POA (/*env*/)
@@ -135,7 +133,7 @@ TAO_Naming_Context::to_string (CosNaming::Name const &n)
   }
 
   // Length of the return string
-  CORBA::ULong len = 0;
+  CORBA::ULong len {};
 
   CORBA::ULong i;
   for (i=0; i < n.length (); ++i)
@@ -241,10 +239,10 @@ TAO_Naming_Context::to_name (char const *sn)
   CosNaming::Name n;
 
   // Total number of name components in the name
-  CORBA::ULong ncomp = 0;
+  CORBA::ULong ncomp {};
 
   // Total length of the unstrigified name
-  CORBA::ULong len=0;
+  CORBA::ULong len {};
 
   for (char const *j = sn; *j != '\0'; ++j)
     {
@@ -281,7 +279,7 @@ TAO_Naming_Context::to_name (char const *sn)
 
   // Keeps track of the number of the name component
   //
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
 
   for (char const *k = sn; *k != '\0';)
     {
@@ -313,10 +311,10 @@ TAO_Naming_Context::to_name (char const *sn)
       ++count;
 
       // End
-       if (*k == '\0')
-         {
-           break;
-         }
+      if (*k == '\0')
+        {
+          break;
+        }
       ++k;
     }
 
@@ -368,7 +366,7 @@ TAO_Naming_Context::to_url_validate_and_compute_size (
   // Make a pass through the in string name to count the number of
   // characters and if the character
   // is to be escaped, increment the number of characters by 3.
-  size_t sn_len = 0;
+  size_t sn_len {};
   for (char const *i = sn; *i != '\0'; ++i)
     {
       ++sn_len;

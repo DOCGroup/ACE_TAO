@@ -19,14 +19,15 @@ public:
   JAWS_Hash_Bucket_Item (EXT_ID const &ext_id, INT_ID const &int_id,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = nullptr,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
-  JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = nullptr,
+  explicit JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = nullptr,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = nullptr);
-  ~JAWS_Hash_Bucket_Item ();
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item const &) = delete;
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item &&) = delete;
   JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item const &) = delete;
   JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item &&) = delete;
 
+  ~JAWS_Hash_Bucket_Item () = default;
+  /// Key used to look up an entry.
   EXT_ID ext_id_;
 
   /// Contents of the entry.
@@ -47,28 +48,25 @@ class JAWS_Hash_Bucket_Manager;
 /// Doubly linked circular stack managed by JAWS_Hash_Bucket_Manager.
 template <class EXT_ID, class INT_ID>
 class JAWS_Hash_Bucket_DLCStack
-// Create a doubly linked circular stack to be managed by the
-// Hash_Bucket_Manager
 {
   friend class JAWS_Hash_Bucket_DLCStack_Iterator<EXT_ID, INT_ID>;
 
 public:
-  JAWS_Hash_Bucket_DLCStack (ACE_Allocator *alloc = nullptr);
+  explicit JAWS_Hash_Bucket_DLCStack (ACE_Allocator *alloc = nullptr);
   ~JAWS_Hash_Bucket_DLCStack ();
   JAWS_Hash_Bucket_DLCStack (JAWS_Hash_Bucket_DLCStack const &) = delete;
   JAWS_Hash_Bucket_DLCStack (JAWS_Hash_Bucket_DLCStack &&) = delete;
   JAWS_Hash_Bucket_DLCStack &operator= (JAWS_Hash_Bucket_DLCStack const &) = delete;
   JAWS_Hash_Bucket_DLCStack &operator= (JAWS_Hash_Bucket_DLCStack &&) = delete;
 
-  int is_empty () const;
-  // Returns 1 if the container is empty, otherwise returns 0.
+  bool is_empty () const;
 
   /// Add an item at the head of the list and return the inserted item.
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *push (EXT_ID const &ext_id,
                                               INT_ID const &int_id);
-  // Adds <new_item> to the head of the list.
-  // Returns the new item that was inserted.
 
+  /// Remove and return the first item, or nullptr if empty. The caller owns
+  /// the returned node and must free it.
   JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *pop ();
 
   /// Delete all items and reset the stack to empty.
@@ -89,7 +87,7 @@ template <class EXT_ID, class INT_ID>
 class JAWS_Hash_Bucket_DLCStack_Iterator
 {
 public:
-  JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_HASH_BUCKET_DLCSTACK const &dlcstack);
+  explicit JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_HASH_BUCKET_DLCSTACK const &dlcstack);
   JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_Hash_Bucket_DLCStack_Iterator const &) = delete;
   JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_Hash_Bucket_DLCStack_Iterator &&) = delete;
   JAWS_Hash_Bucket_DLCStack_Iterator &operator= (JAWS_Hash_Bucket_DLCStack_Iterator const &) = delete;
@@ -97,13 +95,9 @@ public:
 
   /// Move to the first element and clear the done flag; return 0 if empty.
   int first ();
-  // Moves to first element in the set, clears done flag.  Returns 0
-  // if empty, 1 otherwise.
 
   /// Move to the last element and clear the done flag; return 0 if empty.
   int last ();
-  // Moves to last element in the set, clears done flag.  Returns 0 if
-  // empty, 1 otherwise.
 
   /// Move forward one element; return 0 if empty or positioned at the first
   /// element, and set done when wrapping to the first element.
@@ -133,10 +127,10 @@ template <class EXT_ID, class INT_ID, class EQ_FUNC>
 class JAWS_Hash_Bucket_Manager
 {
 public:
-  JAWS_Hash_Bucket_Manager (ACE_Allocator *alloc = nullptr);
+  explicit JAWS_Hash_Bucket_Manager (ACE_Allocator *alloc = nullptr);
   int open (ACE_Allocator *alloc = nullptr);
 
-  ~JAWS_Hash_Bucket_Manager ();
+  ~JAWS_Hash_Bucket_Manager () = default;
   JAWS_Hash_Bucket_Manager (JAWS_Hash_Bucket_Manager const &) = delete;
   JAWS_Hash_Bucket_Manager (JAWS_Hash_Bucket_Manager &&) = delete;
   JAWS_Hash_Bucket_Manager &operator= (JAWS_Hash_Bucket_Manager const &) = delete;

@@ -18,10 +18,7 @@ namespace ACE
 {
   namespace FTP
   {
-    ClientRequestHandler::SessionHolder::SessionHolder ()
-      : session_ ()
-      {
-      }
+    ClientRequestHandler::SessionHolder::SessionHolder () = default;
 
     ClientRequestHandler::SessionHolder::~SessionHolder() = default;
 
@@ -361,21 +358,23 @@ namespace ACE
       {
         if (transfer_active_)
           {
-            stream_type* old_stream = dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (nullptr));
-            if (old_stream)
-              {
-                // decrease ref count to 1
-                const_cast<connection_type&> (old_stream->stream ()).remove_reference ();
-                // also removes last ref count on stream handler
-                delete old_stream;
-              }
-            old_stream = dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (nullptr));
-              {
-                // decrease ref count to 1
-                const_cast<connection_type&> (old_stream->stream ()).remove_reference ();
-                // also removes last ref count on stream handler
-                delete old_stream;
-              }
+            {
+              std::unique_ptr<stream_type> old_stream (
+                dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (nullptr)));
+              if (old_stream != nullptr)
+                {
+                  old_stream->stream ().remove_reference ();
+                }
+            }
+
+            {
+              std::unique_ptr<stream_type> old_stream (
+                dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (nullptr)));
+              if (old_stream != nullptr)
+                {
+                  old_stream->stream ().remove_reference ();
+                }
+            }
 
             this->transfer_active_ = false;
 
@@ -396,20 +395,23 @@ namespace ACE
               this->session ()->receive_response (this->response_);
             }
 
-            stream_type* old_stream = dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (nullptr));
-              {
-                // decrease ref count to 1
-                const_cast<connection_type&> (old_stream->stream ()).remove_reference ();
-                // also removes last ref count on stream handler
-                delete old_stream;
-              }
-            old_stream = dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (nullptr));
-              {
-                // decrease ref count to 1
-                const_cast<connection_type&> (old_stream->stream ()).remove_reference ();
-                // also removes last ref count on stream handler
-                delete old_stream;
-              }
+            {
+              std::unique_ptr<stream_type> old_stream (
+                dynamic_cast<stream_type*> (this->in_data_stream_.set_stream (nullptr)));
+              if (old_stream != nullptr)
+                {
+                  old_stream->stream ().remove_reference ();
+                }
+            }
+
+            {
+              std::unique_ptr<stream_type> old_stream (
+                dynamic_cast<stream_type*> (this->out_data_stream_.set_stream (nullptr)));
+              if (old_stream != nullptr)
+                {
+                  old_stream->stream ().remove_reference ();
+                }
+            }
 
             this->transfer_active_ = false;
 
@@ -488,14 +490,14 @@ namespace ACE
                 stream_type* data_stream {};
                 ACE_NEW_NORETURN (data_stream,
                                   stream_type (data_connection));
-                if (data_stream)
+                std::unique_ptr<stream_type> data_stream_owner (data_stream);
+                if (data_stream_owner != nullptr)
                   {
                     if (this->process_command (cmd, arg) == Response::PRELIM_OK)
                     {
-                      return data_stream;
+                      return data_stream_owner.release ();
                     }
-
-                    delete data_stream; // decreases ref count on connection
+                    data_stream_owner.reset ();
                   }
                 // remove last ref count -> delete
                 data_connection->remove_reference ();
@@ -559,10 +561,11 @@ namespace ACE
                     stream_type* data_stream {};
                     ACE_NEW_NORETURN (data_stream,
                                       stream_type (data_connection));
-                    if (data_stream)
-                      {
-                        return data_stream;
-                      }
+                    std::unique_ptr<stream_type> data_stream_owner (data_stream);
+                    if (data_stream_owner != nullptr)
+                    {
+                      return data_stream_owner.release ();
+                    }
                     // remove last ref count -> delete
                     data_connection->remove_reference ();
                   }
@@ -652,7 +655,7 @@ namespace ACE
             sis.ignore (str.length (), delim);
             if (sis.peek () != eof_)
               {
-                u_short port = 0;
+                u_short port {};
                 sis >> port;
                 addr.set (port, this->session ()->get_host ().c_str ());
                 return true;
@@ -677,7 +680,7 @@ namespace ACE
             arg << '|'
                 << (addr.get_type () == AF_INET ? '1' : '2')
                 << '|'
-                << (&ip_buf[0])
+                << ip_buf
                 << '|'
                 << port
                 << '|';

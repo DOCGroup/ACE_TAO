@@ -62,17 +62,17 @@ ACE_Token_Request::decode ()
       return -1;
     }
   else // Skip this->tokenName_ + '\0' + ':'.
-    this->client_id_ =
-      &this->token_name_[(token_len + 2) * sizeof (ACE_TCHAR)];
+    {
+      this->client_id_ = std::addressof (this->token_name_[token_len + 2]);
+    }
 
   // Fixed size header
   // token_name_ plus '\0'
   // ':'
   // client_id_ plus '\0'
   size_t const data_size = ACE_TOKEN_REQUEST_HEADER_SIZE
-                           + ACE_OS::strlen (this->token_name_) + 1
-                           + ACE_OS::strlen (this->client_id_) + 1
-                           + 1;
+                           + (token_len + ACE_OS::strlen (this->client_id_) + 3)
+                             * sizeof (ACE_TCHAR);
 
   // Make sure the message was correctly received and framed.
   return this->length () == data_size ? 0 : -1;
@@ -85,8 +85,8 @@ ACE_Token_Request::dump () const
 {
 #if defined (ACE_HAS_DUMP)
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("*******\nlength = %d\ntoken name = %s\nclient id = %s\n"),
-             this->length (), this->token_name (), this->client_id ()));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("*******\nlength = %u\ntoken name = %s\nclient id = %s\n"),
+                 this->length (), this->token_name (), this->client_id ()));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("type = ")));
 
   if (this->token_type () == ACE_Tokens::MUTEX)
@@ -100,7 +100,9 @@ ACE_Token_Request::dump () const
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("RLOCK\n")));
         }
       else // == WRITER
-        ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("WLOCK\n")));
+        {
+          ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("WLOCK\n")));
+        }
     }
 
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("operation = ")));
@@ -126,8 +128,8 @@ ACE_Token_Request::dump () const
     }
   else
     {
-      ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("waiting for %d secs and %d usecs\n"),
-                 this->options ().timeout ().sec (), this->options ().timeout ().usec ()));
+      ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("waiting for %: secs and %q usecs\n"),
+                     this->options ().timeout ().sec (), static_cast<ACE_INT64> (this->options ().timeout ().usec ())));
     }
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -167,8 +169,8 @@ void
 ACE_Token_Reply::dump () const
 {
 #if defined (ACE_HAS_DUMP)
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("*******\nlength = %d\nerrnum = %d"),
-             this->length (), this->errnum ()));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("*******\nlength = %u\nerrnum = %u"),
+                 this->length (), this->errnum ()));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("arg = %d"), this->arg ()));
 #endif /* ACE_HAS_DUMP */
 }

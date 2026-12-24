@@ -105,7 +105,7 @@ class ACE_Svc_Export Thread_Timer_Queue_Custom_Handler_Test
 {
 public:
   Thread_Timer_Queue_Custom_Handler_Test ();
-  ~Thread_Timer_Queue_Custom_Handler_Test () override;
+  ~Thread_Timer_Queue_Custom_Handler_Test () override = default;
 
   int display_menu () override;
   int init () override;

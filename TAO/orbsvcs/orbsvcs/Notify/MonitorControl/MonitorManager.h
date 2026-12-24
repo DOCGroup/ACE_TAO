@@ -6,7 +6,6 @@
 #include "ace/Service_Object.h"
 #include "ace/Task.h"
 #include "ace/ARGV.h"
-#include "ace/Atomic_Op.h"
 #include "ace/Barrier.h"
 #include "ace/Service_Config.h"
 
@@ -35,6 +34,10 @@ public:
   /// This will call the run() method.
   int resume () override;
 
+  TAO_MonitorManager (TAO_MonitorManager const&) = delete;
+  TAO_MonitorManager (TAO_MonitorManager&&) = delete;
+  TAO_MonitorManager& operator= (TAO_MonitorManager const&) = delete;
+  TAO_MonitorManager& operator= (TAO_MonitorManager&&) = delete;
   /// Get the dynamic instance of the TAO_MonitorManager and
   /// shut it down
   static void shutdown ();
@@ -54,9 +57,9 @@ private:
     ACE_ARGV_T<ACE_TCHAR> argv_;
     CORBA::ORB_var orb_;
     ACE_TString ior_output_;
-    bool use_name_svc_;
+    bool use_name_svc_ {true};
     ACE_Barrier startup_barrier_;
-    ACE_TString mc_orb_name_;
+    ACE_TString mc_orb_name_ {ACE_TEXT ("TAO_MonitorAndControl")};
   };
 
   bool run_ {};

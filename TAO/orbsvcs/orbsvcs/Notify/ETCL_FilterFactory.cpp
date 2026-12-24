@@ -1,10 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstdlib>
-#include <cstring>
 #include "orbsvcs/Notify/ETCL_FilterFactory.h"
 #include "orbsvcs/Notify/ETCL_Filter.h"
 #include "orbsvcs/Notify/Properties.h"
 #include "tao/debug.h"
+
+#include <cstring>
+#include <cstdlib>
 
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
@@ -22,7 +23,7 @@ TAO_Notify_ETCL_FilterFactory::~TAO_Notify_ETCL_FilterFactory ()
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mtx_);
   FILTERMAP::ITERATOR iterator (this->filters_);
 
-  for (FILTERMAP::ENTRY *entry = nullptr;
+  for (FILTERMAP::ENTRY *entry {};
     iterator.next (entry) != 0;
     iterator.advance ())
   {
@@ -114,7 +115,6 @@ TAO_Notify_ETCL_FilterFactory::create_filter (
     if (filters_.bind (id, filter) == -1)
     {
       throw CORBA::INTERNAL ();
-      return 0;
     }
   }
 
@@ -132,7 +132,6 @@ TAO_Notify_ETCL_FilterFactory::create_filter (
       catch (CORBA::Exception const& )
         {
           throw CORBA::INTERNAL ();
-          return 0;
         }
     }
   CORBA::Object_var obj =
@@ -200,7 +199,7 @@ TAO_Notify_ETCL_FilterFactory::save_persistent (TAO_Notify::Topology_Saver &save
     int index {};
     FILTERMAP::ITERATOR iterator (this->filters_);
 
-    for (FILTERMAP::ENTRY *entry = nullptr;
+    for (FILTERMAP::ENTRY *entry {};
       iterator.next (entry) != 0;
       iterator.advance (), ++index)
     {
@@ -282,20 +281,19 @@ TAO_Notify_ETCL_FilterFactory::find_filter (TAO_Notify_Object::ID const& id)
                     this->mtx_,
                     CosNotifyFilter::Filter::_nil ());
 
-  TAO_Notify_ETCL_Filter* filter = nullptr;
-  if (filters_.find (id, filter) == -1)
+  TAO_Notify_ETCL_Filter* filter_servant {};
+  if (filters_.find (id, filter_servant) == -1)
     {
       return CosNotifyFilter::Filter::_nil ();
     }
   else
   {
-    CORBA::Object_var obj =
-      this->filter_poa_->servant_to_reference (filter);
+    CORBA::Object_var obj = this->filter_poa_->servant_to_reference (filter_servant);
 
-    CosNotifyFilter::Filter_var filter
+    CosNotifyFilter::Filter_var filter_ref
       = CosNotifyFilter::Filter::_narrow (obj.in ());
 
-    return filter._retn ();
+    return filter_ref._retn ();
   }
 }
 
@@ -309,7 +307,7 @@ TAO_Notify_ETCL_FilterFactory::find_filter_id (CosNotifyFilter::Filter_ptr filte
 
   FILTERMAP::ITERATOR iterator (this->filters_);
 
-  for (FILTERMAP::ENTRY *entry = nullptr;
+  for (FILTERMAP::ENTRY *entry {};
     iterator.next (entry) != 0;
     iterator.advance ())
   {
@@ -320,7 +318,6 @@ TAO_Notify_ETCL_FilterFactory::find_filter_id (CosNotifyFilter::Filter_ptr filte
   }
 
   throw CORBA::INTERNAL ();
-  return 0;
 }
 
 ACE_FACTORY_DEFINE (TAO_Notify_Serv, TAO_Notify_ETCL_FilterFactory)

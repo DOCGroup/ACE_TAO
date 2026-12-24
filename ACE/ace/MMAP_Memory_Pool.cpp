@@ -7,6 +7,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Truncate.h"
 #include "ace/Lib_Find.h"
+#include <iterator>
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 #include "ace/Based_Pointer_T.h"
@@ -53,6 +54,12 @@ int
 ACE_MMAP_Memory_Pool::sync (size_t len, int flags)
 {
   ACE_TRACE ("ACE_MMAP_Memory_Pool::sync");
+
+  // ACE_Malloc_T forwards its -1 sync-all sentinel through size_t.
+  if (len == static_cast<size_t> (-1))
+    {
+      return this->sync (flags);
+    }
 
   return this->mmap_.sync (len, flags);
 }
@@ -113,14 +120,6 @@ ACE_MMAP_Memory_Pool::protect (void *addr, size_t len, int prot)
 ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
   ACE_TCHAR const *backing_store_name,
   OPTIONS const *options)
-  : base_addr_ (nullptr),
-    use_fixed_addr_(0),
-    flags_ (MAP_SHARED),
-    write_each_page_ (false),
-    minimum_bytes_ (0),
-    sa_ (0),
-    file_mode_ (ACE_DEFAULT_FILE_PERMS),
-    install_signal_handler_ (true)
 {
   ACE_TRACE ("ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool");
 
@@ -190,23 +189,21 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
 
       // If requested an unique filename, use mktemp to get a random file.
       if (options && options->unique_)
-#  if defined (ACE_DISABLE_MKTEMP)
         {
+#  if defined (ACE_DISABLE_MKTEMP)
           ACELIB_ERROR ((LM_ERROR,
                          ACE_TEXT ("mktemp disabled; ")
                          ACE_TEXT ("can't generate unique name")));
           this->backing_store_name_[0] = 0;
-        }
 #  else
           ACE_OS::mktemp(this->backing_store_name_);
 #  endif /* ACE_DISABLE_MKTEMP */
+        }
 #endif /* ACE_DEFAULT_BACKING_STORE */
     }
   else
     {
-      ACE_OS::strsncpy (this->backing_store_name_,
-                        backing_store_name,
-                        (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+      ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, std::size (this->backing_store_name_));
     }
 
 #if !defined (ACE_WIN32)
@@ -237,18 +234,22 @@ ACE_MMAP_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
   size_t seek_len;
 
   if (this->write_each_page_)
-    // Write to the end of every block to ensure that we have enough
-    // space in the backing store.
-    seek_len = this->round_up (1); // round_up(1) is one page.
+    {
+      // Write to the end of every block to ensure that we have enough
+      // space in the backing store.
+      seek_len = this->round_up (1); // round_up(1) is one page.
+    }
   else
-    // We're willing to risk it all in the name of efficiency...
-    seek_len = rounded_bytes;
+    {
+      // We're willing to risk it all in the name of efficiency...
+      seek_len = rounded_bytes;
+    }
 
   // The following loop will execute multiple times (if
   // this->write_each_page == 1) or just once (if
   // this->write_each_page == 0).
 
-  for (size_t cur_block = 0;
+  for (size_t cur_block {};
        cur_block < rounded_bytes;
        cur_block += seek_len)
     {
@@ -365,7 +366,7 @@ ACE_MMAP_Memory_Pool::acquire (size_t nbytes,
   // rounded_bytes = %B, map_size = %B\n", nbytes, rounded_bytes,
   // map_size));
 
-  return (void *) (static_cast<char *> (this->mmap_.addr ()) + (this->mmap_.size () - rounded_bytes));
+  return static_cast<char *> (this->mmap_.addr ()) + (this->mmap_.size () - rounded_bytes);
 }
 
 // Ask system for initial chunk of shared memory.

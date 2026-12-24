@@ -1,18 +1,14 @@
 #include "Client_Request_Interceptor.h"
-#include <cstring>
 #include "testC.h"
 #include "ace/Log_Msg.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 Client_Request_Interceptor::Client_Request_Interceptor (
   char const *orb_id,
   char const *first_forward_str, char const *second_forward_str)
   : orb_id_ (CORBA::string_dup (orb_id)),
-    orb_ (),
-    request_count_ (0),
-    exception_count_ (0),
     first_forward_str_ (CORBA::string_dup (first_forward_str)),
     second_forward_str_ (CORBA::string_dup (second_forward_str))
 {
@@ -79,14 +75,12 @@ Client_Request_Interceptor::receive_exception (
     }
   else if (this->exception_count_ == 3)
     {
-      CORBA::Any_var ex = ri->received_exception ();
+      CORBA::Any_var const ex = ri->received_exception ();
 
-      CORBA::TypeCode_var tc;
-      const char * id = 0;
-      tc = ex->type ();
-      id = tc->id ();
+      CORBA::TypeCode_var const tc = ex.in ().type ();
+      CORBA::String_var const id = tc->id ();
 
-      if (std::strcmp (id, "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
+      if (std::strcmp (id.in (), "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
       {
         throw ::CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
       }

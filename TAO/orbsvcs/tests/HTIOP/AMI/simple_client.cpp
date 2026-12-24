@@ -59,7 +59,7 @@ class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
   Handler () = default;
-    ~Handler () override = default;
+  ~Handler () override = default;
 
   void foo (CORBA::Long ami_return_val,
             CORBA::Long out_l) override
@@ -188,7 +188,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       for (ssize_t ni = 0; ni < niterations; ++ni)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Sending asynch message: %d\n",
+                          "Sending asynch message: %b\n",
                       ni));
 
           ami_test_var->sendc_foo (the_handler_var.in (),

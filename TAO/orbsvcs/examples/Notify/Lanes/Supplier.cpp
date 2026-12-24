@@ -2,17 +2,16 @@
 
 #include "tao/ORB_Core.h"
 
+#include <string>
+
 TAO_Notify_Lanes_Supplier::TAO_Notify_Lanes_Supplier (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
-  , proxy_consumer_id_ (0)
-  , expected_consumer_count_ (2)
   , consumers_connected_ (lock_)
-  , consumer_count_ (0)
 {
 }
 
 void
-TAO_Notify_Lanes_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_var& admin, int expected_consumer_count)
+TAO_Notify_Lanes_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, int expected_consumer_count)
 {
   // First initialize the class members.
   this->admin_ = admin;
@@ -25,12 +24,14 @@ void
 TAO_Notify_Lanes_Supplier::run ()
 {
   // The Priority at which we send the first event to the first consumer.
-  RTCORBA::Priority priority = 1;
+  RTCORBA::Priority priority {1};
 
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-    ACE_DEBUG ((LM_DEBUG, "(%P, %t) Waiting for %d consumers to connect...\n", this->expected_consumer_count_));
+    ACE_DEBUG ((LM_DEBUG,
+                ACE_TEXT ("(%P, %t) Waiting for %d consumers to connect...\n"),
+                this->expected_consumer_count_));
 
     // Wait till the consumers are ready to go.
     while (this->consumer_count_ != this->expected_consumer_count_)
@@ -62,14 +63,14 @@ TAO_Notify_Lanes_Supplier::run ()
       opt[0].value = buffer;
 
       // Set the domain and type nams in the event's fixed header.
-      char type[BUFSIZ];
-      ACE_OS::sprintf (type, "TEST_TYPE_%d", thread_priority);
+      std::string const type {"TEST_TYPE_" + std::to_string (thread_priority)};
 
       event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("TEST_DOMAIN");
-      event.header.fixed_header.event_type.type_name = CORBA::string_dup(type);
+      event.header.fixed_header.event_type.type_name = CORBA::string_dup (type.c_str ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P, %t) Supplier is sending an event of type %s at priority %d\n", type, thread_priority));
+                  ACE_TEXT ("(%P, %t) Supplier sends event type %C at priority %d\n"),
+                  type.c_str (), thread_priority));
 
       // send the event
       this->send_event (event);
@@ -94,7 +95,7 @@ TAO_Notify_Lanes_Supplier::connect ()
   // Obtain the proxy.
   CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     this->admin_->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT
-                                                     , proxy_consumer_id_);
+                                                     , this->proxy_consumer_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxyconsumer.in ()));
 
@@ -128,7 +129,7 @@ TAO_Notify_Lanes_Supplier::deactivate ()
 
 void
 TAO_Notify_Lanes_Supplier::subscription_change (CosNotification::EventTypeSeq const& added,
-                                      CosNotification::EventTypeSeq const & /*removed */)
+                                                CosNotification::EventTypeSeq const& /*removed*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
@@ -147,7 +148,7 @@ TAO_Notify_Lanes_Supplier::send_event (CosNotification::StructuredEvent const& e
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 
-  proxy_consumer_->push_structured_event (event);
+  this->proxy_consumer_->push_structured_event (event);
 }
 
 void

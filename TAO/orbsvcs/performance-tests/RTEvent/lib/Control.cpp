@@ -26,14 +26,11 @@ Control::Control (size_t peers_expected,
   , orb_ (CORBA::ORB::_duplicate (orb))
   , poa_ (PortableServer::POA::_duplicate (poa))
   , peers_count_ (0)
-  , peers_ (new Federated_Test::Peer_var[this->peers_expected_])
+  , peers_ (std::make_unique<Federated_Test::Peer_var[]> (this->peers_expected_))
 {
 }
 
-Control::~Control ()
-{
-  delete[] this->peers_;
-}
+Control::~Control () = default;
 
 void
 Control::join (Federated_Test::Peer_ptr peer)
@@ -59,7 +56,7 @@ Control::join (Federated_Test::Peer_ptr peer)
 
   /// Automatically shutdown the peers
   using Peer_Shutdown = ACE_Utils::Auto_Functor<Federated_Test::Peer, Shutdown<Federated_Test::Peer>>;
-  std::unique_ptr<Peer_Shutdown[]> peer_shutdown (new Peer_Shutdown[this->peers_count_]);
+  std::unique_ptr<Peer_Shutdown[]> peer_shutdown = std::make_unique<Peer_Shutdown[]> (this->peers_count_);
 
   size_t i;
   for (i = 0; i != this->peers_count_; ++i)
@@ -86,21 +83,22 @@ Control::join (Federated_Test::Peer_ptr peer)
   for (i = 0; i != this->peers_count_; ++i)
     {
       /// ... automatically release the object references ...
-      std::unique_ptr<Federated_Test::Loopback_var[]> loopbacks (
-          new Federated_Test::Loopback_var[2*this->peers_count_]);
+      std::unique_ptr<Federated_Test::Loopback_var[]> loopbacks = std::make_unique<Federated_Test::Loopback_var[]> (
+        2 * this->peers_count_);
 
       /// ... and automatically disconnect the loopbacks ...
       using Loopback_Disconnect = Auto_Disconnect<Federated_Test::Loopback>;
-      std::unique_ptr<std::unique_ptr<Loopback_Disconnect>[] > disconnects (
-          new std::unique_ptr<Loopback_Disconnect>[2*this->peers_count_]);
+      std::unique_ptr<std::unique_ptr<Loopback_Disconnect>[]> disconnects =
+        std::make_unique<std::unique_ptr<Loopback_Disconnect>[]> (
+        2 * this->peers_count_);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Control (%P|%t) Running test for peer %d\n",
+                  "Control (%P|%t) Running test for peer %B\n",
                   i));
       CORBA::Long experiment_id = 128 + i;
       CORBA::Long base_event_type = ACE_ES_EVENT_UNDEFINED;
 
-      size_t lcount = 0;
+      size_t lcount {};
 
       size_t j;
       for (j = 0; j != this->peers_count_; ++j)
@@ -111,14 +109,14 @@ Control::join (Federated_Test::Peer_ptr peer)
                 this->peers_[j]->setup_loopback (experiment_id,
                                                  base_event_type);
 
-              disconnects[lcount].reset (new Loopback_Disconnect (loopbacks[lcount].in ()));
+              disconnects[lcount] = std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
               ++lcount;
 
               loopbacks[lcount] =
                 this->peers_[j]->setup_loopback (experiment_id,
                                                  base_event_type + 2);
 
-              disconnects[lcount].reset (new Loopback_Disconnect (loopbacks[lcount].in ()));
+              disconnects[lcount] = std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
               ++lcount;
             }
         }

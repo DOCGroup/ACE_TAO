@@ -100,7 +100,7 @@ handle_signal (int signum)
 #if 0
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
-                  "sigwait"));
+                  ACE_TEXT ("sigwait")));
 #endif
       return -1;
       /* NOTREACHED */
@@ -318,7 +318,8 @@ worker_parent (void *arg)
                   status));
     }
   else
-    while (shut_down == 0)
+    {
+      while (shut_down == 0)
       {
         // Wait for a signal to arrive.
         if (ACE_OS::sigsuspend (nullptr) == -1 && errno != EINTR)
@@ -330,6 +331,7 @@ worker_parent (void *arg)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) got signal!\n")));
       }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) parent worker done\n")));
@@ -407,30 +409,32 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'i':
-      n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'c':
-      child = 1;
-      break;
-    case 'p':
-      parent_pid = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 't':
-      test_number = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'h':
-    default:
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) usage:\n")
-                  ACE_TEXT ("-i <iterations>\n")
-                  ACE_TEXT ("-c\n")
-                  ACE_TEXT ("-p <parent_pid>\n")
-                  ACE_TEXT ("-t <test_number>\n")));
-      break;
-  }
+      switch (c)
+        {
+        case 'i':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'c':
+          child = 1;
+          break;
+        case 'p':
+          parent_pid = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 't':
+          test_number = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'h':
+        default:
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) usage:\n")
+                      ACE_TEXT ("-i <iterations>\n")
+                      ACE_TEXT ("-c\n")
+                      ACE_TEXT ("-p <parent_pid>\n")
+                      ACE_TEXT ("-t <test_number>\n")));
+          break;
+        }
+    }
 }
 
 int

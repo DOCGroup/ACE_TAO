@@ -35,8 +35,7 @@
 
 #include "asnmp/smival.h"
 #include "asnmp/octet.h"
-
-//----[ enumerated types ] --------------------------------
+#include <memory>
 enum address_lengths {
    IPV4LEN=4,
    UDPIPV4LEN=6,
@@ -193,8 +192,7 @@ public:
   IpAddress( IpAddress const  &ipaddr);
 
   /// construct an IP address with a GenAddress
-  IpAddress( GenAddress const &genaddr);
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
+  explicit IpAddress (GenAddress const &genaddr);
   ~IpAddress() override;
 
   /// copy an instance of this Value
@@ -215,8 +213,8 @@ public:
   /// return string representation of object (dotted quad returned)
   char const *to_string() override;
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// logically AND two IPaddresses and
   /// return the new one
@@ -244,7 +242,8 @@ public:
   void to_octet(OctetStr& octet) const override;
 
 protected:
-  char output_buffer[MAX_DISPLAY_SZ] {};           // output buffer
+  /// Output buffer.
+  char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// friendly name storage
   char iv_friendly_name_[MAX_DISPLAY_SZ] {};
@@ -285,7 +284,8 @@ protected:
 class ASNMP_Export Address_Iter
 {
 public:
-  Address_Iter(char const *hostname); // fully qualified domain name, hostname
+  explicit Address_Iter (char const *hostname);
+  Address_Iter (Address_Iter const &) = delete;
   Address_Iter &operator= (Address_Iter const &) = delete;
   Address_Iter (Address_Iter &&) = delete;
   Address_Iter &operator= (Address_Iter &&) = delete;
@@ -294,16 +294,16 @@ public:
   int valid() const;
 
   /// how many addresses associated with this hostname
-  int how_many_addresses();
+  int how_many_addresses() const;
 
   /// return next address
   int next (IpAddress &addr);
 
 private:
-  Address_Iter(const Address_Iter&);
-  int valid_;                  // ctor status
-  int count_ {};                   // number of addresses
-  char **entry_;                // ptr to current address
+  bool valid_ {};
+  int count_ {};
+  int entry_index_ {};
+  /// Resolver results point into buffer_; both stay alive during iteration.
   struct hostent lookupResult_;
   ACE_HOSTENT_DATA buffer_;
   int query_dns (char const *hostname);
@@ -322,15 +322,14 @@ public:
   /// default constructor with a dotted string in the form of addr:port
   UdpAddress (char const *inaddr = "");
 
-  /// construct an Udp address with another Udp address
   UdpAddress( UdpAddress const &udpaddr);
 
   /// construct a Udp address with a GenAddress
-  UdpAddress( GenAddress const &genaddr);
+  explicit UdpAddress (GenAddress const &genaddr);
 
   /// construct a Udp address with an IpAddress
   /// default port # to zero
-  UdpAddress( IpAddress const &ipaddr);
+  explicit UdpAddress (IpAddress const &ipaddr);
   ~UdpAddress() override;
 
   /// syntax type
@@ -348,8 +347,8 @@ public:
   /// output in the form of address:port
   char const *to_string() override;
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// set the port number
   void set_port( const unsigned short p);
@@ -382,14 +381,12 @@ protected:
 class  ASNMP_Export MacAddress : public Address
 {
 public:
-  /// constructor with a string argument
   MacAddress( char const  *inaddr = "");
 
-  /// constructor with another MAC object
   MacAddress( MacAddress const  &macaddr);
 
   /// construct a MacAddress with a GenAddress
-  MacAddress( GenAddress const &genaddr);
+  explicit MacAddress (GenAddress const &genaddr);
   ~MacAddress() override;
 
   /// syntax type
@@ -407,8 +404,8 @@ public:
   /// create a string to internal class storage representing object
   char const *to_string() override;
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// return the type
   addr_type get_type() const override;
@@ -438,7 +435,6 @@ protected:
 class  ASNMP_Export NetbiosAddress : public Address
 {
 public:
-   /// default constructor with string arg
    NetbiosAddress( char const *inaddr = "");
 
    /// set name and service type
@@ -447,7 +443,7 @@ public:
    NetbiosAddress( NetbiosAddress const& nbaddr);
 
    /// construct with a GenAddress
-   NetbiosAddress( GenAddress const& genaddr);
+   explicit NetbiosAddress (GenAddress const &genaddr);
    ~NetbiosAddress() override;
 
    char const *to_string() override;
@@ -460,8 +456,8 @@ public:
    /// set the service type (workstation, server, etc)
    void set_service_type(nb_service nbservice);
 
-   /// const char * operator overloaded for streaming output
-   virtual operator char const *() const;
+   /// char const * operator overloaded for streaming output
+   operator char const *() const override;
 
    /// syntax type
    SmiUINT32 get_syntax() override;
@@ -493,13 +489,12 @@ protected:
 class  ASNMP_Export DecNetAddress : public Address
 {
 public:
-  /// default constructor with string arg
   DecNetAddress( char const *inaddr = "");
 
   DecNetAddress( DecNetAddress const& decaddr);
 
   /// construct with a GenAddress
-  DecNetAddress( GenAddress const& genaddr);
+  explicit DecNetAddress (GenAddress const &genaddr);
   ~DecNetAddress() override;
 
   char const *to_string() override;
@@ -509,8 +504,8 @@ public:
   /// convert address into octet string format 2 bytes of decnet address
   void to_octet(OctetStr& octet) const override;
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -536,13 +531,12 @@ protected:
 class  ASNMP_Export AppleTalkAddress :  public Address
 {
 public:
-  /// default constructor with string arg
   AppleTalkAddress( char const *inaddr = "");
 
   AppleTalkAddress( AppleTalkAddress const& atkaddr);
 
   /// construct with a GenAddress
-  AppleTalkAddress( GenAddress const& genaddr);
+  explicit AppleTalkAddress (GenAddress const &genaddr);
   ~AppleTalkAddress() override;
 
   char const *to_string() override;
@@ -564,8 +558,8 @@ public:
   /// set the host 2 byte atk  network address
   void set_net_address(const short atknet);
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -591,14 +585,12 @@ private:
 class ASNMP_Export IpxAddress : public Address
 {
 public:
-  /// default constructor with a string arg
   IpxAddress( char const  *inaddr = "");
 
-  /// constructor with another ipx object
   IpxAddress( IpxAddress const  &ipxaddr);
 
   /// construct with a GenAddress
-  IpxAddress( GenAddress const &genaddr);
+  explicit IpxAddress (GenAddress const &genaddr);
   ~IpxAddress() override;
 
   /// syntax type
@@ -619,8 +611,8 @@ public:
   /// create string represtation of object value
   char const *to_string() override;
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// return the type
   addr_type get_type() const override;
@@ -651,17 +643,14 @@ protected:
 class ASNMP_Export IpxSockAddress : public IpxAddress
 {
 public:
-  /// constructor with a dotted string
   IpxSockAddress( char const *inaddr = "");
 
-  /// construct an Udp address with another Udp address
   IpxSockAddress( IpxSockAddress const &ipxaddr);
 
-  ///constructor with a GenAddress
-  IpxSockAddress( GenAddress const &genaddr);
+  explicit IpxSockAddress (GenAddress const &genaddr);
 
   /// default socket # is 0
-  IpxSockAddress( IpxAddress const &ipxaddr);
+  explicit IpxSockAddress (IpxAddress const &ipxaddr);
   ~IpxSockAddress() override;
 
   /// syntax type
@@ -685,8 +674,8 @@ public:
   /// create string representation of object value
   char const *to_string() override;
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// return the type
   addr_type get_type() const override;
@@ -711,14 +700,11 @@ protected:
 class ASNMP_Export GenAddress : public Address
 {
 public:
-  /// constructor with a string argument
   GenAddress (char const *addr = "");
 
-  /// constructor with an Address
-  GenAddress( Address const &addr);
+  explicit GenAddress (Address const &addr);
+  GenAddress (GenAddress const &addr);
 
-  /// constructor with another GenAddress
-  GenAddress( GenAddress const &addr);
   ~GenAddress() override;
 
   /// get the snmp syntax of the contained address
@@ -736,8 +722,8 @@ public:
   /// string representation of object value
   char const *to_string() override;
 
-  /// const char * operator overloaded for streaming output
-  virtual operator char const *() const;
+  /// char const * operator overloaded for streaming output
+  operator char const *() const override;
 
   /// return the type
   addr_type get_type() const override;
@@ -746,8 +732,8 @@ public:
   void to_octet(OctetStr& octet) const override;
 
 protected:
-  /// pointer to a a concrete address
-  Address *address;
+  /// owns the concrete address represented by this generic address
+  std::unique_ptr<Address> address {};
 
   /// output buffer of objects value
   char output_buffer[MAX_DISPLAY_SZ] {};
@@ -760,6 +746,9 @@ protected:
 
   /// initialize smi data structure
   void init_smi();
+
+  /// copy the contained address's syntax and octet value into this object's SMI value
+  void copy_smi_value ();
 };
 
 #endif  //_ADDRESS

@@ -24,8 +24,7 @@
 #include "asnmp/gauge.h"          // header file for gauge class
 #include <memory>
 
-// constructor with a value
-Gauge32::Gauge32( const unsigned long i):SnmpUInt32(i)
+Gauge32::Gauge32 (unsigned long i) : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_GAUGE32;
 }
@@ -37,8 +36,6 @@ Gauge32::Gauge32 (Gauge32 const &g)
   smival.syntax = sNMP_SYNTAX_GAUGE32;
   valid_flag = true;
 }
-
-Gauge32::~Gauge32() = default;
 
 /// Syntax type.
 SmiUINT32 Gauge32::get_syntax()
@@ -53,8 +50,8 @@ Gauge32 &Gauge32::operator= (Gauge32 const &uli)
   return *this;
 }
 
-// overloaded assignment
-Gauge32& Gauge32::operator=( const unsigned long int i)
+/// Overloaded assignment.
+Gauge32 &Gauge32::operator= (unsigned long i)
 {
   smival.value.uNumber = i;
   return *this;
@@ -89,7 +86,7 @@ SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
 }
 
 /// Otherwise, act as an unsigned long.
-Gauge32::operator unsigned long()
+Gauge32::operator unsigned long() const
 {
   return smival.value.uNumber;
 }
@@ -97,5 +94,5 @@ Gauge32::operator unsigned long()
 /// Create a new instance of this value.
 SnmpSyntax* Gauge32::clone() const
 {
-  return ( SnmpSyntax *) new Gauge32(*this);
+  return new Gauge32(*this);
 }

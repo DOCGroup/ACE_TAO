@@ -7,22 +7,17 @@
 #include "helper.h"
 #include <cstring>
 #include "ub_str_seq.h"
+#include <iterator>
 
 //               Test_String_Sequence
 
 Test_String_Sequence::Test_String_Sequence ()
-  : opname_ (CORBA::string_dup ("test_strseq")),
+  : opname_ ("test_strseq"),
     in_ (new CORBA::StringSeq),
     inout_ (new CORBA::StringSeq),
     out_ (new CORBA::StringSeq),
     ret_ (new CORBA::StringSeq)
 {
-}
-
-Test_String_Sequence::~Test_String_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -68,14 +63,14 @@ Test_String_Sequence::init_parameters (Param_Test_ptr)
     "four"
   };
 
-  CORBA::ULong const len = sizeof(choiceList)/sizeof(char *) - 1;
+  CORBA::ULong const len = std::size (choiceList) - 1;
 
   // set the length of the sequences
   this->in_->length (len);
   this->inout_->length (len);
 
   // now set each individual element
-  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_->length (); ++i)
     {
       this->in_[i] = choiceList[i];
       this->inout_[i] = choiceList[i+1];
@@ -122,7 +117,7 @@ Test_String_Sequence::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
+      for (CORBA::ULong i {}; i < this->in_->length () && flag; ++i)
         {
           if (std::strcmp(this->in_[i], this->inout_[i]) ||
               std::strcmp(this->in_[i], this->out_[i]) ||

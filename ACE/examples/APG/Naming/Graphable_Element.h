@@ -1,8 +1,10 @@
 #ifndef GRAPHABLE_ELEMENT_H
 #define GRAPHABLE_ELEMENT_H
 
-#include "Name_Binding.h"
+#include <cstdio>
 #include <list>
+
+#include "Name_Binding.h"
 
 // A helper class that knows how to sort two ACE_Name_Binding objects
 // which contain temperature metrics. The value stored in the binding
@@ -12,10 +14,10 @@
 class Graphable_Element : public Name_Binding
 {
 public:
-  Graphable_Element (ACE_Name_Binding *entry)
+  explicit Graphable_Element (ACE_Name_Binding const *entry)
     : Name_Binding (entry)
   {
-    sscanf (this->value (), "%d|%f", &this->when_, &this->temp_);
+    std::sscanf (this->value (), "%d|%f", &this->when_, &this->temp_);
   }
   // Listing 1
 
@@ -25,7 +27,7 @@ public:
     return this->when_;
   }
 
-  inline float temp ()
+  inline float temp () const
   {
     return this->temp_;
   }

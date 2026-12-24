@@ -103,8 +103,8 @@ CORBA::TypeCode::equivalent (TypeCode_ptr tc) const
       char const * const this_id = unaliased_this->id ();
       char const * const tc_id = unaliased_tc->id ();
 
-      if (std::strlen (this_id) != 0
-          && std::strlen (tc_id) != 0)
+      if (this_id[0] != '\0'
+          && tc_id[0] != '\0')
         {
           return std::strcmp (this_id, tc_id) == 0;
         }
@@ -382,27 +382,25 @@ TAO::unaliased_typecode (CORBA::TypeCode_ptr tc)
 /// Traits specializations for CORBA::TypeCode.
 namespace TAO
 {
-  CORBA::TypeCode_ptr
-  Objref_Traits<CORBA::TypeCode>::duplicate (CORBA::TypeCode_ptr p)
+  ::CORBA::TypeCode_ptr Objref_Traits<::CORBA::TypeCode>::duplicate (::CORBA::TypeCode_ptr p)
   {
     return CORBA::TypeCode::_duplicate (p);
   }
 
   void
-  Objref_Traits<CORBA::TypeCode>::release (CORBA::TypeCode_ptr p)
+  Objref_Traits<::CORBA::TypeCode>::release (::CORBA::TypeCode_ptr p)
   {
     ::CORBA::release (p);
   }
 
-  CORBA::TypeCode_ptr
-  Objref_Traits<CORBA::TypeCode>::nil ()
+  ::CORBA::TypeCode_ptr
+  Objref_Traits<::CORBA::TypeCode>::nil ()
   {
     return CORBA::TypeCode::_nil ();
   }
 
   CORBA::Boolean
-  Objref_Traits<CORBA::TypeCode>::marshal (CORBA::TypeCode_ptr p,
-                                           TAO_OutputCDR & cdr)
+  Objref_Traits<::CORBA::TypeCode>::marshal (::CORBA::TypeCode_ptr p, TAO_OutputCDR & cdr)
   {
     return cdr << p;
   }

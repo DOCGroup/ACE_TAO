@@ -13,7 +13,7 @@ Test::Payload *
 Echo::echo_payload (Test::Payload const &)
 {
   ACE_Time_Value tick (0, 10000);
-  orb_->run(tick);
+  this->orb_->run (tick);
 
   Test::Payload_var pload (new Test::Payload);
   pload->length (1024);

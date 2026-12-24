@@ -20,6 +20,8 @@
 
 #include "tao/Basic_Types.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Service_Callbacks;
@@ -35,6 +37,8 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Fault_Tolerance_Service
 {
 public:
+  TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service const &) = delete;
+  TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service const &) = delete;
   TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service &operator= (TAO_Fault_Tolerance_Service &&) = delete;
   TAO_Fault_Tolerance_Service () = default;
@@ -45,14 +49,9 @@ public:
 
   /// Return the underlying callback object
   TAO_Service_Callbacks *service_callback ();
-
-private:
-  void operator= (TAO_Fault_Tolerance_Service const &);
-  TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service const &);
-
 private:
   /// hook to callback on to the service
-  TAO_Service_Callbacks *ft_service_callback_ {};
+  std::unique_ptr<TAO_Service_Callbacks> ft_service_callback_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

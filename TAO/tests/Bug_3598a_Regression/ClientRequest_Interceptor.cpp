@@ -4,7 +4,7 @@
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
 
-  CORBA::Boolean
+  bool
   ClientRequest_Interceptor::success_flag_ {};
 
   ClientRequest_Interceptor::ClientRequest_Interceptor ()

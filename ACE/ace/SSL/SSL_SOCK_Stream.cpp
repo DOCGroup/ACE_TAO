@@ -135,13 +135,10 @@ ACE_SSL_SOCK_Stream::recvv (iovec *io_vec,
 
   io_vec->iov_base = nullptr;
 
+  int const select_width = handle_set.select_width ();
+
   // Check the status of the current socket.
-  switch (
-    ACE_OS::select (handle_set.select_width (),
-                    handle_set,
-                    nullptr,
-                    nullptr,
-                    timeout))
+  switch (ACE_OS::select (select_width, handle_set, nullptr, nullptr, timeout))
     {
     case -1:
       return -1;

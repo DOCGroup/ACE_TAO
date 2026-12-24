@@ -114,7 +114,7 @@ namespace TAO
 
     void minimum_populate () override;
 
-    int has_member_at (PortableGroup::Location const & location ) override;
+    bool has_member_at (PortableGroup::Location const & location) override;
 
     void distribute (int value) override;
 
@@ -124,12 +124,10 @@ namespace TAO
 
     PortableGroup::ObjectGroupId get_object_group_id () const override;
 
-  private:
-    /////////////////////////
-    // Forbidden methods
-    PG_Object_Group_Storable (PG_Object_Group_Storable const & rhs);
-    PG_Object_Group_Storable & operator = (PG_Object_Group_Storable const & rhs);
+    PG_Object_Group_Storable (PG_Object_Group_Storable const &) = delete;
+    PG_Object_Group_Storable &operator= (PG_Object_Group_Storable const &) = delete;
 
+  private:
     /// Indicate if instance of object group has been restored from store
     bool group_previously_stored_ {};
     PortableGroup::ObjectGroupId group_id_previously_stored_ {};

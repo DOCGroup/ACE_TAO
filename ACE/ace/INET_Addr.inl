@@ -1,7 +1,6 @@
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/Global_Macros.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include <cstring>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -135,7 +134,7 @@ ACE_INET_Addr::operator < (ACE_INET_Addr const &rhs) const
 
   if (this->get_type() == PF_INET6)
   {
-    int memval = std::memcmp (this->ip_addr_pointer(), rhs.ip_addr_pointer (), this->ip_addr_size ());
+    int memval = std::memcmp (this->ip_addr_pointer (), rhs.ip_addr_pointer (), this->ip_addr_size ());
 
     return memval < 0
             || (memval == 0

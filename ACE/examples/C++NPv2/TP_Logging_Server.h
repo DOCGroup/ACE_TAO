@@ -36,21 +36,21 @@ class TP_Logging_Acceptor;
 class TP_Logging_Handler : public Logging_Event_Handler {
   friend class TP_Logging_Acceptor;
 protected:
-  ~TP_Logging_Handler () override = default; // No-op destructor.
+  ~TP_Logging_Handler () override = default;
 
   /// Number of pointers to this class instance that currently
   /// reside in the @c TP_LOGGING_TASK singleton's message queue.
   int queued_count_;
 
-  // Indicates whether <Logging_Event_Handler::handle_close()>
-  // must be called to cleanup and delete this object.
-  int deferred_close_;
+  /// Indicates whether <Logging_Event_Handler::handle_close()>
+  /// must be called to cleanup and delete this object.
+  bool deferred_close_;
 
   /// Serialize access to @c queued_count_ and @c deferred_close_.
   ACE_SYNCH_MUTEX lock_;
 
 public:
-  TP_Logging_Handler (ACE_Reactor *reactor)
+  explicit TP_Logging_Handler (ACE_Reactor *reactor)
     : Logging_Event_Handler (reactor),
       queued_count_ (0),
       deferred_close_ (false) {}
@@ -80,7 +80,9 @@ public:
       delete peer_handler;
       return -1;
     } else if (peer_handler->open () == -1)
-      peer_handler->handle_close (ACE_INVALID_HANDLE, 0);
+      {
+        peer_handler->handle_close (ACE_INVALID_HANDLE, 0);
+      }
     return 0;
   }
 };
@@ -89,25 +91,26 @@ class TP_Logging_Server : public ACE_Service_Object {
 protected:
   /// Contains the reactor, acceptor, and handlers.
   using LOGGING_DISPATCHER = Reactor_Logging_Server<TP_Logging_Acceptor>;
-  LOGGING_DISPATCHER *logging_dispatcher_;
+  std::unique_ptr<LOGGING_DISPATCHER> logging_dispatcher_;
 
 public:
-  TP_Logging_Server (): logging_dispatcher_ (0) {}
+  TP_Logging_Server () = default;
+  TP_Logging_Server (TP_Logging_Server const &) = delete;
+  TP_Logging_Server (TP_Logging_Server &&) = delete;
+  TP_Logging_Server &operator= (TP_Logging_Server const &) = delete;
+  TP_Logging_Server &operator= (TP_Logging_Server &&) = delete;
 
   int init (int argc, ACE_TCHAR *argv[]) override {
-    int i;
-    char **array = 0;
-    ACE_NEW_RETURN (array, char*[argc], -1);
-    std::unique_ptr<char *[]> char_argv (array);
-
-    for (i = 0; i < argc; ++i)
-      char_argv[i] = ACE::strnew (ACE_TEXT_ALWAYS_CHAR (argv[i]));
+    LOGGING_DISPATCHER *dispatcher {};
     ACE_NEW_NORETURN
-      (logging_dispatcher_,
+      (dispatcher,
        TP_Logging_Server::LOGGING_DISPATCHER
-       (i, char_argv.get (), ACE_Reactor::instance ()));
-    for (i = 0; i < argc; ++i) ACE::strdelete (char_argv[i]);
-    if (logging_dispatcher_ == 0) return -1;
+       (argc, argv, ACE_Reactor::instance ()));
+    logging_dispatcher_.reset (dispatcher);
+    if (!logging_dispatcher_)
+      {
+        return -1;
+      }
     else
       {
         return TP_LOGGING_TASK::instance ()->open ();
@@ -118,7 +121,7 @@ public:
     TP_LOGGING_TASK::instance ()->flush ();
     TP_LOGGING_TASK::instance ()->wait ();
     TP_LOGGING_TASK::close ();
-    delete logging_dispatcher_;
+    logging_dispatcher_.reset ();
     return 0;
   }
 };

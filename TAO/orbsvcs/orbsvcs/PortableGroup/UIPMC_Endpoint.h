@@ -19,6 +19,7 @@
 #include "tao/CORBA_String.h"
 #include "ace/INET_Addr.h"
 
+#include <memory>
 #include "orbsvcs/PortableGroup/portablegroup_export.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -34,7 +35,7 @@ class TAO_PortableGroup_Export TAO_UIPMC_Endpoint : public TAO_Endpoint
 {
 public:
   TAO_UIPMC_Endpoint ();
-  TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr);
+  explicit TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr);
 
   ~TAO_UIPMC_Endpoint () override;
 
@@ -92,6 +93,10 @@ public:
   /// Acessor for the preferred network interface name if set
   char const *preferred_if () const;
 
+  TAO_UIPMC_Endpoint (TAO_UIPMC_Endpoint const &) = delete;
+  TAO_UIPMC_Endpoint (TAO_UIPMC_Endpoint &&) = delete;
+  TAO_UIPMC_Endpoint & operator= (TAO_UIPMC_Endpoint const &) = delete;
+  TAO_UIPMC_Endpoint & operator= (TAO_UIPMC_Endpoint &&) = delete;
 private:
   /// String representing the host address.
   CORBA::String_var host_;
@@ -108,7 +113,7 @@ private:
 
   /// UIPMC Endpoints can be strung into a list.  Return the next
   /// endpoint in the list, if any.
-  TAO_UIPMC_Endpoint *next_;
+  std::unique_ptr<TAO_UIPMC_Endpoint> next_ {};
 
   /// Preferred interface name (if set)
   CORBA::String_var preferred_if_;

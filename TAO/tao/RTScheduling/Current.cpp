@@ -6,10 +6,9 @@
 #include "tao/TSS_Resources.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_errno.h"
-#include <algorithm>
 #include <cstring>
 #include <memory>
-#include "ace/OS_NS_string.h"
+#include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -313,12 +312,6 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
       this->guid_.length (sizeof(size_t));
       std::memcpy (this->guid_.get_buffer (), &temp, sizeof(size_t));
 
-      size_t guid;
-      ACE_OS::memcpy (&guid,
-                      this->guid_.get_buffer (),
-                      this->guid_.length ());
-
-
       // Inform the scheduler of the new scheduling segment.
       this->scheduler_->begin_new_scheduling_segment (this->guid_,
                                                       name,
@@ -326,8 +319,10 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
                                                       implicit_sched_param);
 
       if (CORBA::is_nil (this->dt_.in ()))
-        //Create new DT.
-        this->dt_ = TAO_DistributableThread_Factory::create_DT ();
+        {
+          //Create new DT.
+          this->dt_ = TAO_DistributableThread_Factory::create_DT ();
+        }
 
       //Add new DT to map
       int const result = this->dt_hash_->bind (this->guid_, this->dt_);
@@ -471,14 +466,15 @@ TAO_RTScheduler_Current_i::spawn (RTScheduling::ThreadAction_ptr start,
                   TAO_RTScheduler_Current_i (this->orb_,
                                              this->dt_hash_),
                   nullptr);
+  std::unique_ptr<TAO_RTScheduler_Current_i> current_owner (new_current);
 
-  new_current->DT (dt.in ());
+  current_owner->DT (dt.in ());
 
   ACE_NEW_RETURN (dttask,
                   DTTask (
                           this->orb_,
                           this->dt_hash_,
-                          new_current,
+                          std::move (current_owner),
                           start,
                           data,
                           name,
@@ -527,36 +523,35 @@ DTTask::activate_task (RTCORBA::Priority base_priority,
   stack [0] = stack_size;
   if (this->activate (flags,
                       1,
-                      0,//force_active
+                      false, // force_active
                       native_priority, // priority
                       -1, // grp_id
-                      nullptr,//ACE_Task_Base
-                      nullptr,//thread_handles
-                      nullptr,//stack
+                      nullptr, // ACE_Task_Base
+                      nullptr, // thread_handles
+                      nullptr, // stack
                       stack // stack_size
                       ) == -1)
     {
       if (ACE_OS::last_error () == EPERM)
         {
-          TAOLIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Insufficient privilege to run this test.\n")),
-                            -1);
+          TAOLIB_ERROR ((LM_ERROR,
+                       ACE_TEXT ("Insufficient privilege to run this test.\n")));
         }
+      return -1;
     }
   return 0;
 }
 
 DTTask::DTTask (TAO_ORB_Core *orb,
                 DT_Hash_Map *,
-                TAO_RTScheduler_Current_i* new_current,
+                std::unique_ptr<TAO_RTScheduler_Current_i> new_current,
                 RTScheduling::ThreadAction_ptr start,
                 CORBA::VoidData data,
                 char const *name,
                 CORBA::Policy_ptr sched_param,
                 CORBA::Policy_ptr implicit_sched_param)
   :orb_ (orb),
-   // dt_hash_ (dt_hash),
-   current_ (new_current),
+   current_ (std::move (new_current)),
    start_ (RTScheduling::ThreadAction::_duplicate (start)),
    data_ (data),
    name_ (CORBA::string_dup (name)),
@@ -565,10 +560,7 @@ DTTask::DTTask (TAO_ORB_Core *orb,
 {
 }
 
-DTTask::~DTTask ()
-{
-  delete this->current_;
-}
+DTTask::~DTTask () = default;
 
 int
 DTTask::svc ()
@@ -577,16 +569,18 @@ DTTask::svc ()
     {
       TAO_TSS_Resources * const tss = TAO_TSS_Resources::instance ();
 
-      tss->rtscheduler_current_impl_ = this->current_;
+      // Current_i manages its own lifetime after it becomes the TSS current.
+      TAO_RTScheduler_Current_i * const current = this->current_.release ();
+      tss->rtscheduler_current_impl_ = current;
 
-      this->current_->begin_scheduling_segment (this->name_.in (),
-                                                this->sched_param_.in (),
-                                                this->implicit_sched_param_.in ());
+      current->begin_scheduling_segment (this->name_.in (),
+                                         this->sched_param_.in (),
+                                         this->implicit_sched_param_.in ());
 
       // Invoke entry point into new DT.
       this->start_->_cxx_do (this->data_);
 
-      this->current_->end_scheduling_segment (this->name_.in ());
+      current->end_scheduling_segment (this->name_.in ());
     }
   catch (const ::CORBA::Exception& ex)
     {
@@ -623,17 +617,18 @@ TAO_RTScheduler_Current_i::current_scheduling_segment_names ()
   ACE_NEW_RETURN (name_list,
                   RTScheduling::Current::NameList,
                   nullptr);
+  std::unique_ptr<RTScheduling::Current::NameList> name_list_owner {name_list};
 
-  TAO_RTScheduler_Current_i* current = this;
+  TAO_RTScheduler_Current_i* current {this};
 
-  for (int index {}; current != nullptr; index++)
+  for (int index {}; current != nullptr; ++index)
     {
-      name_list->length (index+1);
-      (*name_list) [index] = current->name ();
+      name_list_owner->length (index + 1);
+      (*name_list_owner)[index] = current->name ();
       current = current->previous_current_;
     }
 
-  return name_list;
+  return name_list_owner.release ();
 }
 
 char const *
@@ -650,15 +645,17 @@ void
 TAO_RTScheduler_Current_i::cancel_thread ()
 {
   size_t guid {};
-  size_t const length = (std::min) (sizeof (guid), static_cast<size_t> (this->guid_.length ()));
-  if (length != 0)
+  if (this->guid_.length () == sizeof (guid))
     {
-      std::memcpy (&guid, this->guid_.get_buffer (), length);
+      std::memcpy (&guid, this->guid_.get_buffer (), sizeof (guid));
+      TAOLIB_DEBUG ((LM_DEBUG,
+                     "Distributable Thread - %B is cancelled\n",
+                     guid));
     }
-
-  TAOLIB_DEBUG ((LM_DEBUG,
-              "Distributable Thread - %d is cancelled\n",
-              guid));
+  else
+    {
+      TAOLIB_DEBUG ((LM_DEBUG, "Distributable Thread is cancelled\n"));
+    }
 
   // Let the scheduler know that the thread has
   // been cancelled.

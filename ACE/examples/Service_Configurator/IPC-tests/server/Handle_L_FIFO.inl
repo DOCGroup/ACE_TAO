@@ -32,13 +32,17 @@ Handle_L_FIFO::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcpy (buf, rendezvous_fifo);
   ACE_OS::strcat (buf, ACE_TEXT(" # tests local ACE_FIFO\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (buf));
@@ -99,8 +103,9 @@ Handle_L_FIFO::handle_input (ACE_HANDLE)
       return -1;
     }
   else
-
-  ACE_OS::write (ACE_STDOUT, (const char *) msg.buf, (int) msg.len);
+    {
+      ACE_OS::write (ACE_STDOUT, msg.buf, (int) msg.len);
+    }
   return 0;
 }
 

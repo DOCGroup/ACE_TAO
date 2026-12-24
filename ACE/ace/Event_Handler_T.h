@@ -9,6 +9,8 @@
 
 #include "ace/Event_Handler.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -89,7 +91,10 @@ public:
   /// Close down and delete the @c op_handler
   ~ACE_Event_Handler_T () override;
 
-  // = Override all the ACE_Event_Handler methods.
+  ACE_Event_Handler_T (ACE_Event_Handler_T const &) = delete;
+  ACE_Event_Handler_T &operator= (ACE_Event_Handler_T const &) = delete;
+  ACE_Event_Handler_T (ACE_Event_Handler_T &&) = delete;
+  ACE_Event_Handler_T &operator= (ACE_Event_Handler_T &&) = delete;
 
   /// @name ACE_Event_Handler overrides
   /// These methods delegate to the @c T operations handler.
@@ -143,9 +148,23 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+private:
+  struct Op_Handler_Deleter
+  {
+    bool delete_handler {};
+
+    void operator() (T *op_handler) const
+    {
+      if (this->delete_handler)
+        {
+          delete op_handler;
+        }
+    }
+  };
+
 protected:
-  /// Pointer to the object that handles all the delegated operations.
-  T *op_handler_;
+  /// Can own or borrow the operations handler, according to its deleter.
+  std::unique_ptr<T, Op_Handler_Deleter> op_handler_;
 
   /// @name Input, output, and exception event handlers
   /// @{
@@ -163,12 +182,11 @@ protected:
   /// Handle signal events.
   SIG_HANDLER sig_handler_;
 
-  /// Whether the destructor deletes the handler.
-  bool delete_handler_;
-
-  // = Get/set underlying handle.
+  /// @name Get/set underlying handle
+  /// @{
   SET_HANDLE set_handle_;
   GET_HANDLE get_handle_;
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

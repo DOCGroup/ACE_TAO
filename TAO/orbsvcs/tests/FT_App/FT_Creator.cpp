@@ -8,13 +8,13 @@
  */
 
 #include "FT_Creator.h"
-#include <cstring>
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 #include <orbsvcs/PortableGroup/PG_Properties_Encoder.h>
 
 #include <ace/Get_Opt.h>
 #include <ace/OS_NS_stdio.h>
+#include <cstring>
 
 FTAPP::FT_Creator::FT_Creator ()
   : creator_ ()
@@ -35,7 +35,7 @@ FTAPP::FT_Creator::~FT_Creator () = default;
 int
 FTAPP::FT_Creator::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("r:ignf:u:p:"));
   int c;
@@ -46,12 +46,12 @@ FTAPP::FT_Creator::parse_args (int argc, ACE_TCHAR *argv[])
     {
       case 'r':
       {
-        this->create_roles_.push_back (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->create_roles_.emplace_back (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'u':
       {
-        this->unregister_roles_.push_back (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->unregister_roles_.emplace_back (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'f':
@@ -100,7 +100,7 @@ FTAPP::FT_Creator::parse_args (int argc, ACE_TCHAR *argv[])
     }
   }
 
-  if ( this->create_roles_.size() == 0 && this->unregister_roles_.size() == 0)
+  if (this->create_roles_.empty () && this->unregister_roles_.empty ())
   {
     //FUZZ: disable check_for_lack_ACE_OS
     ACE_OS::fprintf (stderr, "Creator: neither create (-t) nor kill (-u) specified.  Nothing to do.\n");
@@ -126,7 +126,7 @@ void FTAPP::FT_Creator::usage(FILE* out)const
 
 int FTAPP::FT_Creator::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // if a factory IOR was specified on command line
@@ -167,9 +167,9 @@ int FTAPP::FT_Creator::init (CORBA::ORB_ptr orb)
 
 int FTAPP::FT_Creator::run ()
 {
-  int result = 0;
+  int result {};
   size_t typeCount = this->create_roles_.size();
-  size_t nType = 0;
+  size_t nType {};
   for ( nType = 0; result == 0 && nType < typeCount; ++nType)
   {
     char const *role = this->create_roles_[nType].c_str();
@@ -239,7 +239,7 @@ int FTAPP::FT_Creator::fini ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
   {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);

@@ -16,8 +16,7 @@ public:
   EchoEventConsumer_i &operator= (EchoEventConsumer_i &&) = delete;
 
   // Override operations from PushConsumer interface.
-  void push(const RtecEventComm::EventSet& events) override;
-
+  void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
 
 private:

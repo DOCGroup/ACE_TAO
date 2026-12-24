@@ -4,6 +4,12 @@
 
 #include "ace/OS_NS_string.h"
 
+#if defined (ACE_HAS_FORE_ATM_WS2)
+#include "ace/OS_NS_ctype.h"
+#include <cassert>
+#include <fstream>
+#endif
+
 #if !defined (__ACE_INLINE__)
 #include "ace/ATM_Stream.inl"
 #endif /* __ACE_INLINE__ */
@@ -66,30 +72,32 @@ ACE_ATM_Stream::get_peer_name () const
     }
 
   char buffer[256];
-  for (unsigned int index = 0; index < ATM_ADDR_SIZE - 1; index++) {
-    buffer[ index * 3 ] = '\0';
-    ACE_OS::sprintf (buffer, "%s%02x.", buffer, name.satm_number.Addr[ index ]);
-  }
+  for (unsigned int index {}; index < ATM_ADDR_SIZE - 1; ++index)
+    {
+      buffer[ index * 3 ] = '\0';
+      ACE_OS::sprintf (buffer, "%s%02x.", buffer, name.satm_number.Addr[ index ]);
+    }
   buffer[ (ATM_ADDR_SIZE - 1) * 3 ] = '\0';
   ACE_OS::sprintf (buffer, "%s%02x.", buffer, 0);
   buffer[ ATM_ADDR_SIZE * 3 - 1 ] = '\0';
-  for (index = 0; index < ACE_OS::strlen (buffer); ++index)
+  for (size_t index {}; index < ACE_OS::strlen (buffer); ++index)
     {
       buffer[index] = ACE_OS::ace_tolower (buffer[index]);
     }
 
-  ifstream atm_hosts ("C:/WINNT/atmhosts");
+  std::ifstream atm_hosts ("C:/WINNT/atmhosts");
   assert (atm_hosts.is_open ());
 
   // Find the host address in the ATM hosts file and return the
   //  host name
   char line[256];
-  char *host_ptr, *host_name = 0;
+  char *host_ptr;
+  char *host_name {};
   ACE_NEW_RETURN (host_name, char[256], nullptr);
   while (!atm_hosts.eof ()) {
     atm_hosts.getline (line, 256);
     // Convert the line to lower case to ease comparison
-    for (index = 0; index < ACE_OS::strlen (line); ++index)
+    for (size_t index {}; index < ACE_OS::strlen (line); ++index)
       {
         line[index] = ACE_OS::ace_tolower (line[index]);
       }
@@ -98,7 +106,7 @@ ACE_ATM_Stream::get_peer_name () const
         char *strtok_p;
         // Grab the second token which is the host name
         ACE_OS::strtok_r (line, " \t", &strtok_p);
-        host_ptr = ACE_OS::strtok (0, " \t", &strtok_p);
+        host_ptr = ACE_OS::strtok_r (nullptr, " \t", &strtok_p);
         ACE_OS::strcpy (host_name, host_ptr);
         break;
       }
@@ -118,13 +126,11 @@ ACE_ATM_Stream::get_peer_name () const
     }
 
   static ACE_TCHAR buffer[MAX_ATM_ADDR_LEN + 1];
-  int total_len;
-  if ((total_len = atm2text (buffer,sizeof buffer,
- (struct sockaddr *) & (name.sockaddratmsvc),
-                            A2T_PRETTY|A2T_NAME)) < 0) {
-    ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ACE_ATM_Stream (get_peer_name) :%d"), errno));
-    return nullptr;
-  }
+  if (atm2text (buffer, sizeof buffer, (struct sockaddr *) & (name.sockaddratmsvc), A2T_PRETTY | A2T_NAME) < 0)
+    {
+      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ACE_ATM_Stream (get_peer_name) :%d"), errno));
+      return nullptr;
+    }
 
   return (char*) buffer;
 #else
@@ -177,6 +183,7 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
       ACE_OS::fprintf (stderr,
                       "Unable to allocate %ld bytes for options\n",
                       info.options);
+      ACE_OS::free (buf_req);
       return -1;
     }
 
@@ -204,12 +211,13 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
   opt_ret.opt.maxlen  = info.options;
   opt_ret.opt.buf = (char *) popt_ret;
 
-  if (ACE_OS::t_optmgmt (stream_.get_handle (),
-                        &opt_req,
-                        &opt_ret) < 0) {
-    ACE_OS::t_error ("t_optmgmt");
-    return -1;
-  }
+  if (ACE_OS::t_optmgmt (stream_.get_handle (), &opt_req, &opt_ret) < 0)
+    {
+      ACE_OS::t_error ("t_optmgmt");
+      ACE_OS::free (buf_ret);
+      ACE_OS::free (buf_req);
+      return -1;
+    }
 
   ACE_OS::memcpy (connect_opts, (char *) popt_ret + sizeof (struct t_opthdr), opt_size);
 
@@ -223,18 +231,12 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
   ATM_CONNECTION_ID connID;
   DWORD bytes {};
 
-  if (::WSAIoctl ((int) this -> get_handle (),
-                  SIO_GET_ATM_CONNECTION_ID,
-                  0,
-                  0,
- (LPVOID) &connID,
-                  sizeof (ATM_CONNECTION_ID),
-                  &bytes,
-                  0,
-                  0)
-       == SOCKET_ERROR) {
-    ACE_OS::printf ("Error: WSAIoctl %d\n", WSAGetLastError ());
-  }
+  if (::WSAIoctl (reinterpret_cast<ACE_SOCKET> (this->get_handle ()), SIO_GET_ATM_CONNECTION_ID,
+                  nullptr, 0, &connID, sizeof (connID), &bytes, nullptr, nullptr) == SOCKET_ERROR)
+    {
+      ACE_OS::printf ("Error: WSAIoctl %d\n", ::WSAGetLastError ());
+      return -1;
+    }
 
   vpi = static_cast<ACE_UINT16> (connID.VPI);
   vci = static_cast<ACE_UINT16> (connID.VCI);

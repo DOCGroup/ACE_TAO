@@ -9,17 +9,18 @@
 #include "DatabaseC.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
-#include "ace/OS_NS_string.h"
+
+#include <string>
 
 struct Client_Options
 {
-  char *ior {};
+  std::string ior;
   ACE_TCHAR const *ior_file {};
-  int shutdown_server {};
+  bool shutdown_server {};
 };
 
 static int
-parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:f:"));
   int c {};
@@ -28,7 +29,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
     switch (c)
       {
       case 'k':
-        options.ior = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
+        options.ior = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
         break;
 
       case 'f':
@@ -36,7 +37,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
         break;
 
       case 'x':
-        options.shutdown_server = 1;
+        options.shutdown_server = true;
         break;
 
       case '?':
@@ -51,90 +52,70 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
                           -1);
       }
 
-  if (options.ior == 0 && options.ior_file == 0)
+  if (options.ior.empty () && options.ior_file == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR or IOR_file for the servant\n"),
                         -1);
     }
 
-  // Indicates successful parsing of command line.
   return 0;
 }
 
-int
-read_IOR_from_file (Client_Options &options)
+static int
+read_IOR_from_file (ACE_TCHAR const *ior_file, std::string &ior)
 {
-  // Open the file for reading.
-  ACE_HANDLE const f_handle = ACE_OS::open (options.ior_file, 0);
-
+  ACE_HANDLE const f_handle = ACE_OS::open (ior_file, 0);
   if (f_handle == ACE_INVALID_HANDLE)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "Unable to open %s for reading\n",
-                         options.ior_file),
+                         ACE_TEXT ("Unable to open %s for reading\n"),
+                         ior_file),
                         -1);
     }
 
-  ACE_Read_Buffer ior_buffer (f_handle);
-  char *data = ior_buffer.read ();
+  ACE_Read_Buffer ior_buffer (f_handle, true);
+  ACE_Read_Buffer_Unique_Ptr const data (
+    ior_buffer.read (), {ior_buffer.alloc ()});
+  if (!data)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Unable to read ior\n"), -1);
+    }
 
-  if (data == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to read ior\n"),
-                      -1);
-
-  options.ior = ACE_OS::strdup (data);
-  ior_buffer.alloc ()->free (data);
-
-  ACE_OS::close (f_handle);
-
+  ior = data.get ();
   return 0;
 }
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_Options options {};
-  char str [255];
-  // Initialize the ORB
+  std::string current_operation;
   try
     {
-      ACE_OS::strcpy (str,
-                      "CORBA::ORB_init");
+      current_operation = "CORBA::ORB_init";
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      // Parse the command-line arguments to get the location of the
-      // IOR
+      Client_Options options {};
       if (parse_args (argc, argv, options) == -1)
       {
         return -1;
       }
 
-      if (options.ior == 0)
+      if (options.ior.empty ())
         {
-          int const result = read_IOR_from_file (options);
+          current_operation = "read IOR file";
+          int const result = read_IOR_from_file (options.ior_file, options.ior);
           if (result != 0)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot read IOR from %s\n",
-                               options.ior_file),
-                              -1);
+            return result;
           }
         }
 
-      ACE_OS::strcpy (str,
-                      "CORBA::ORB::string_to_object");
+      current_operation = "CORBA::ORB::string_to_object";
+      CORBA::Object_var object = orb->string_to_object (options.ior.c_str ());
 
-      // Get the object reference with the IOR
-      CORBA::Object_var object = orb->string_to_object (options.ior);
-
-      ACE_OS::strcpy (str,
-                      "Database::Agent::_narrow");
-
-      // Narrow the object reference to a Database::Agent
-      Database::Agent_var database_agent =
-        Database::Agent::_narrow (object.in ());
+      current_operation = "Database::Agent::_narrow";
+      Database::Agent_var database_agent = Database::Agent::_narrow (object.in ());
 
       Database::NVPairSequence employee_attributes (2);
       employee_attributes.length (2);
@@ -150,53 +131,54 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       second.name = CORBA::string_dup ("id");
       second.value <<= id;
 
-      ACE_OS::strcpy (str,
-                      "Database::Agent::create_entry");
-
-      // Create an employee
+      current_operation = "Database::Agent::create_entry";
       Database::Entry_var entry =
         database_agent->create_entry ("irfan",
                                       "Employee",
                                       employee_attributes);
 
-      ACE_OS::strcpy (str, "Database::Employee::_narrow");
+      bool duplicate_key_rejected {};
+      try
+        {
+          database_agent->create_entry ("irfan", "Employee", employee_attributes);
+        }
+      catch (Database::Duplicate_Key const &)
+        {
+          duplicate_key_rejected = true;
+        }
+      if (!duplicate_key_rejected)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "Duplicate key was accepted\n"), -1);
+      }
 
-      Database::Employee_var employee =
-        Database::Employee::_narrow (entry.in ());
+      current_operation = "Database::Employee::_narrow";
+      Database::Employee_var employee = Database::Employee::_narrow (entry.in ());
 
       /*
        * NOT IMPLEMENTED YET
        */
 #if 0
-      // Reset the id
-      ACE_OS::strcpy (str, "Database::Employee::id");
+      current_operation = "Database::Employee::id";
       employee->id (666);
 #endif /* 0 */
 
-      ACE_OS::strcpy (str, "Database::Entry::find");
-      // Find the employee
-      entry = database_agent->find_entry ("irfan",
-                                          "Employee");
+      current_operation = "Database::Entry::find";
+      entry = database_agent->find_entry ("irfan", "Employee");
 
-      ACE_OS::strcpy (str, "Database::Entry::destroy");
-      // Destroy the employee
-      database_agent->destroy_entry ("irfan",
-                                     "Employee");
+      current_operation = "Database::Entry::destroy";
+      database_agent->destroy_entry ("irfan", "Employee");
 
-      ACE_OS::strcpy (str, "Shutdown server");
-
+      current_operation = "Shutdown server";
       if (options.shutdown_server)
-        {
-          database_agent->shutdown ();
-        }
-
-      ACE_OS::free (options.ior);
+      {
+        database_agent->shutdown ();
+      }
 
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (str);
+      ex._tao_print_exception (current_operation.c_str ());
       return -1;
     }
 

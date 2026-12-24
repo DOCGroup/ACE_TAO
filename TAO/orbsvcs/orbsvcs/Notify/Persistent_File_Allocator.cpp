@@ -3,7 +3,8 @@
 
 #include "tao/debug.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
+#include <memory>
+#include <new>
 
 //#define DEBUG_LEVEL 9
 #ifndef DEBUG_LEVEL
@@ -25,8 +26,10 @@ Persistent_Storage_Block::Persistent_Storage_Block(size_t const block_number,
   , callback_(nullptr)
   , allocator_owns_(true)
 {
-  ACE_NEW(this->data_, unsigned char[this->block_size_]);
-  ACE_OS::memset(this->data_, 0, this->block_size_);
+  unsigned char *data {};
+  ACE_NEW (data, unsigned char[this->block_size_]);
+  this->data_.reset (data);
+  std::memset (this->data_.get (), 0, this->block_size_);
 }
 
 Persistent_Storage_Block::Persistent_Storage_Block(
@@ -38,15 +41,40 @@ Persistent_Storage_Block::Persistent_Storage_Block(
   , callback_(psb.callback_)
   , allocator_owns_(psb.allocator_owns_)
 {
-  ACE_NEW(this->data_, unsigned char[this->block_size_]);
-  std::memcpy(this->data_, psb.data(), this->block_size_);
+  if (psb.data () != nullptr)
+    {
+      unsigned char *data {};
+      ACE_NEW (data, unsigned char[this->block_size_]);
+      this->data_.reset (data);
+      std::memcpy (this->data_.get (), psb.data (), this->block_size_);
+    }
 }
 
-Persistent_Storage_Block::~Persistent_Storage_Block()
+Persistent_Storage_Block&
+Persistent_Storage_Block::operator= (Persistent_Storage_Block const &psb)
 {
-  delete [] this->data_;
-  this->data_ = nullptr;
+  if (this != std::addressof (psb))
+    {
+      unsigned char *data {};
+      if (psb.data () != nullptr)
+        {
+          data = new unsigned char[psb.block_size_];
+          std::memcpy (data, psb.data (), psb.block_size_);
+        }
+
+      this->data_.reset (data);
+      this->block_number_ = psb.block_number_;
+      this->no_write_ = psb.no_write_;
+      this->sync_ = psb.sync_;
+      this->block_size_ = psb.block_size_;
+      this->callback_ = psb.callback_;
+      this->allocator_owns_ = psb.allocator_owns_;
+    }
+
+  return *this;
 }
+
+Persistent_Storage_Block::~Persistent_Storage_Block () = default;
 
 void
 Persistent_Storage_Block::set_no_write()
@@ -82,18 +110,28 @@ Persistent_Storage_Block::block_number() const
 unsigned char*
 Persistent_Storage_Block::data() const
 {
-  return this->data_;
+  return this->data_.get ();
 }
 
 void
 Persistent_Storage_Block::reassign_data(unsigned char* newptr,
   bool delete_old)
 {
-  if (delete_old)
+  if (this->data_.get () == newptr)
   {
-    delete [] this->data_;
+    return;
   }
-  this->data_ = newptr;
+
+  if (delete_old)
+    {
+      this->data_.reset ();
+    }
+  else
+  {
+    this->data_.release ();
+  }
+
+  this->data_.reset (newptr);
 }
 
 void
@@ -247,7 +285,6 @@ Persistent_File_Allocator::read(Persistent_Storage_Block* psb)
   bool cached {};
   if (result)
   {
-    Persistent_Storage_Block** psbtemp = nullptr;
     {
       ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_, false);
       size_t const queue_size = this->block_queue_.size();
@@ -255,16 +292,15 @@ Persistent_File_Allocator::read(Persistent_Storage_Block* psb)
       {
         // We want to start at the end of the queue and work backwards...
         size_t actual_block = (queue_size - idx) - 1;
-        if ((0 == this->block_queue_.get(psbtemp, actual_block))
-            && (psbtemp != nullptr))
+        Persistent_Storage_Block* queued_block = this->block_queue_[actual_block];
+        if (queued_block != nullptr)
         {
-          cached = ((*psbtemp)->block_number() == psb->block_number());
+          cached = (queued_block->block_number() == psb->block_number());
         }
-      }
-      // this needs to be done in the guarded section
-      if (cached && (0 != psbtemp))
-      {
-        std::memcpy(psb->data(), (*psbtemp)->data(), this->block_size());
+        if (cached)
+        {
+          std::memcpy (psb->data (), queued_block->data (), this->block_size ());
+        }
       }
     }
     if (!cached)
@@ -302,8 +338,19 @@ Persistent_File_Allocator::write(Persistent_Storage_Block* psb)
           , psb->block_number ()
           ));
       }
-    result = (0 == this->block_queue_.enqueue_tail(ourpsb));
-    this->wake_up_thread_.signal();
+    try
+      {
+        this->block_queue_.push_back (ourpsb);
+        this->wake_up_thread_.signal();
+      }
+    catch (std::bad_alloc const&)
+      {
+        if (ourpsb != psb)
+        {
+          delete ourpsb;
+        }
+        result = false;
+      }
   }
   return result;
 }
@@ -329,7 +376,7 @@ Persistent_File_Allocator::thr_func(void * arg)
 {
   Persistent_File_Allocator* pfa = static_cast<Persistent_File_Allocator*> (arg);
   pfa->run();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 ACE_OFF_T
@@ -366,16 +413,14 @@ Persistent_File_Allocator::run()
     Persistent_Storage_Block * blk {};
     {
       ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
-      while (this->block_queue_.is_empty() && !terminate_thread_)
+      while (this->block_queue_.empty() && !terminate_thread_)
       {
         this->wake_up_thread_.wait();
       }
-      // Awkward interface to peek at head of unbounded queue
-      Persistent_Storage_Block ** pblk = nullptr;
-      if (0 == this->block_queue_.get(pblk))
+      if (! this->block_queue_.empty ())
       {
         do_more_work = true;
-        blk = *pblk;
+        blk = this->block_queue_.front ();
       }
     }
     if (blk != nullptr)
@@ -388,10 +433,15 @@ Persistent_File_Allocator::run()
       {
         Persistent_Storage_Block * blk2 {};
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
-        this->block_queue_.dequeue_head (blk2);
+        if (! this->block_queue_.empty ())
+          {
+            blk2 = this->block_queue_.front ();
+            this->block_queue_.pop_front ();
+          }
         // if this triggers, someone pushed onto the head of the queue
         // or removed the head from the queue without telling ME.
         ACE_ASSERT (blk2 == blk);
+        ACE_UNUSED_ARG (blk2);
       }
       // If we own the block, then delete it.
       if (blk->get_allocator_owns())

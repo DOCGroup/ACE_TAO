@@ -1,5 +1,6 @@
 #include "orbsvcs/Event/EC_Kokyu_Filter.h"
 #include "orbsvcs/Event_Service_Constants.h"
+#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Event/EC_Kokyu_Filter_Builder.h"
 #include "orbsvcs/Event/EC_Type_Filter.h"
 #include "orbsvcs/Event/EC_Conjunction_Filter.h"
@@ -7,6 +8,8 @@
 #include "orbsvcs/Event/EC_Timeout_Filter.h"
 #include "orbsvcs/Event/EC_Event_Channel_Base.h"
 #include "ace/OS_NS_stdio.h"
+
+#include <cstdio>
 
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/Event/EC_Kokyu_Filter_Builder.inl"
@@ -31,17 +34,15 @@ char const *designator (long dsgn)
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Kokyu_Filter_Builder::~TAO_EC_Kokyu_Filter_Builder () = default;
-
 TAO_EC_Filter*
 TAO_EC_Kokyu_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong i {}, found {};
+  bool found {};
   CORBA::ULong pos {};
   CORBA::Long npos = -1;
-  int establish_final_consumer_dependency {};
+  bool establish_final_consumer_dependency {};
 
   CORBA::Object_var tmp =
     this->event_channel_->scheduler ();
@@ -50,10 +51,10 @@ TAO_EC_Kokyu_Filter_Builder::build (
     RtecScheduler::Scheduler::_narrow (tmp.in ());
 
 #ifdef EC_KOKYU_LOGGING
-  for (i=0; i<qos.dependencies.length (); ++i)
+  for (CORBA::ULong i {}; i < qos.dependencies.length (); ++i)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "consumerqos[%d] event.header.type = %s,"
+                  "consumerqos[%d] event.header.type = %C,"
                   "rt_info = %d\n",
                   i,
                   designator (qos.dependencies[i].event.header.type),
@@ -64,7 +65,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
   //find the first entry which is not a designator. We are going to
   //assume that this entry will have the rt_info of the connecting
   //consumer (ProxyPushSupplier), which is passed into this function.
-  for (i=0; !found && i<qos.dependencies.length (); ++i)
+  for (CORBA::ULong i {}; !found && i < qos.dependencies.length (); ++i)
     {
       switch (qos.dependencies[i].event.header.type)
         {
@@ -75,7 +76,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
         case ACE_ES_BITMASK_DESIGNATOR:
         case ACE_ES_MASKED_TYPE_DESIGNATOR:
         case ACE_ES_NULL_DESIGNATOR:
-          establish_final_consumer_dependency = 1;
+          establish_final_consumer_dependency = true;
           continue;
 
         case ACE_ES_GLOBAL_DESIGNATOR:
@@ -92,14 +93,14 @@ TAO_EC_Kokyu_Filter_Builder::build (
     }
 
   ACE_CString final_consumer_rep_name;
-  RtecScheduler::handle_t h_final_consumer_rt_info = 0;
-  RtecScheduler::handle_t h_final_consumer_rep_rt_info = 0;
+  RtecScheduler::handle_t h_final_consumer_rt_info {};
+  RtecScheduler::handle_t h_final_consumer_rep_rt_info {};
 
 #ifdef EC_KOKYU_LOGGING
   ORBSVCS_DEBUG ((LM_DEBUG, "consumer rt_info found in consumerqos[%d]\n", npos));
 #endif
 
-  if (npos >= 0 && establish_final_consumer_dependency == 1)
+  if (npos >= 0 && establish_final_consumer_dependency)
     {
       //Hopefully this will have the final consumer's rt_info
       h_final_consumer_rt_info = qos.dependencies[npos].rt_info;
@@ -116,7 +117,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
       final_consumer_rep_name += "#rep";
 
 #ifdef EC_KOKYU_LOGGING
-      ORBSVCS_DEBUG ((LM_DEBUG, "about to create consumer rep %s\n",
+      ORBSVCS_DEBUG ((LM_DEBUG, "about to create consumer rep %C\n",
                   final_consumer_rep_name.c_str ()));
 #endif
 
@@ -144,7 +145,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
               " dependency can be established\n"));
 #endif
 
-  if (npos >= 0 && establish_final_consumer_dependency == 1)
+  if (npos >= 0 && establish_final_consumer_dependency)
     {
 #ifdef EC_KOKYU_LOGGING
       ORBSVCS_DEBUG ((LM_DEBUG,
@@ -191,7 +192,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
       this->recursive_name (qos, npos,
                             scheduler, name);
 
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
 
       CORBA::ULong const n = this->count_children (qos, pos);
 
@@ -233,7 +234,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
       this->recursive_name (qos, npos,
                             scheduler, name);
 
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
 
       RtecBase::handle_t disj_rt_info = parent_info;
 
@@ -279,7 +280,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
         RtecBase::handle_t h_consumer_rt_info = qos.dependencies[pos].rt_info;
 
         //build a unique name using the cosumer_rt_info
-        ACE_OS::sprintf (buf, "TIMEOUT:%umsec:%d",
+        std::sprintf (buf, "TIMEOUT:%umsec:%d",
                          static_cast<u_int> ((e.header.creation_time / 10000)),
                          h_consumer_rt_info);
         ACE_CString name = buf;
@@ -381,7 +382,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
 
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
       CORBA::ULong const n = this->count_children (qos, pos);
 
       for (CORBA::ULong i {}; i != n; ++i)
@@ -407,7 +408,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
 
   else if (e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
     {
-      pos++; // Consume the designator
+      ++pos; // Consume the designator
       CORBA::ULong const n = this->count_children (qos, pos);
 
       for (CORBA::ULong i {}; i != n; ++i)
@@ -439,8 +440,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
       ++pos;
 
       char buf[64];
-      ACE_OS::sprintf (buf, "TIMEOUT:%umsec",
-                       static_cast<u_int> ((e.header.creation_time / 10000)));
+      std::sprintf (buf, "TIMEOUT:%umsec", static_cast<u_int> ((e.header.creation_time / 10000)));
       name = buf;
 
       return;

@@ -15,7 +15,7 @@ class Foo_Statistics;
 class CSD_PT_TestServant_Export Foo_ClientEngine : public ClientEngine
 {
 public:
-  Foo_ClientEngine(Foo_ptr obj, unsigned  client_id = 0);
+  explicit Foo_ClientEngine (Foo_ptr obj, unsigned client_id = 0);
   ~Foo_ClientEngine () override;
   Foo_ClientEngine (Foo_ClientEngine const &) = delete;
   Foo_ClientEngine (Foo_ClientEngine &&) = delete;

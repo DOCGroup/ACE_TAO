@@ -19,11 +19,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO::IIOP_SSL_Connector::IIOP_SSL_Connector ()
   : TAO_IIOP_Connector (),
     connect_strategy_ (),
-    base_connector_ (0)
+    creation_strategy_ {},
+    concurrency_strategy_ {},
+    base_connector_ (nullptr)
 {
 }
-
-TAO::IIOP_SSL_Connector::~IIOP_SSL_Connector () = default;
 
 int
 TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
@@ -43,6 +43,7 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
                   CONNECT_CREATION_STRATEGY (orb_core->thr_mgr (),
                                              orb_core),
                   -1);
+  this->creation_strategy_.reset (connect_creation_strategy);
 
   // Our activation strategy
   CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
@@ -50,20 +51,21 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
   ACE_NEW_RETURN (concurrency_strategy,
                   CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
-
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
   return this->base_connector_.open (this->orb_core ()->reactor (),
-                                     connect_creation_strategy,
+                                     this->creation_strategy_.get (),
                                      std::addressof (this->connect_strategy_),
-                                     concurrency_strategy);
+                                     this->concurrency_strategy_.get ());
 }
 
 int
 TAO::IIOP_SSL_Connector::close ()
 {
-  delete this->base_connector_.creation_strategy ();
-  delete this->base_connector_.concurrency_strategy ();
-  return this->base_connector_.close ();
+  int const result = this->base_connector_.close ();
+  this->creation_strategy_.reset ();
+  this->concurrency_strategy_.reset ();
+  return result;
 }
 
 int
@@ -211,10 +213,10 @@ TAO::IIOP_SSL_Connector::make_connection (
   if (TAO_debug_level > 2)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO (%P|%t) - IIOP_SSL_Connector::make_connection, "
-                  "new connection to <%s:%d> on Transport[%H]\n",
-                  iiop_endpoint->host (), iiop_endpoint->port (),
-                  svc_handler->peer ().get_handle ()));
+                "TAO (%P|%t) - IIOP_SSL_Connector::make_connection, "
+                "new connection to <%s:%d> on handle %H\n",
+                iiop_endpoint->host (), iiop_endpoint->port (),
+                svc_handler->peer ().get_handle ()));
     }
 
   // Add the handler to Cache
@@ -275,8 +277,10 @@ TAO::IIOP_SSL_Connector::cancel_svc_handler (
     dynamic_cast<IIOP_SSL_Connection_Handler*> (svc_handler);
 
   if (handler)
-    // Cancel from the connector
-    return this->base_connector_.cancel (handler);
+    {
+      // Cancel from the connector
+      return this->base_connector_.cancel (handler);
+    }
 
   return -1;
 }

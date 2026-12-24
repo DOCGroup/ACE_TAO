@@ -7,6 +7,7 @@
 #define _CLIENT_ACCEPTOR_H
 
 #include "ace/SOCK_Acceptor.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -46,6 +47,7 @@ private:
 
   /// By making this private we ensure that the @c Logging_Acceptor is
   /// allocated dynamically.
+  friend struct std::default_delete<Logging_Acceptor>;
   ~Logging_Acceptor () = default;
 
   /// Passive connection acceptor factory.

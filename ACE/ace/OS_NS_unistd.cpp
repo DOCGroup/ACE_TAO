@@ -8,7 +8,9 @@
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/Default_Constants.h"
+#include "ace/Malloc_Base.h"
 #include "ace/OS_Memory.h"
+#include "ace/OS_Errno.h"
 #include "ace/OS_NS_Thread.h"
 #include "ace/Object_Manager_Base.h"
 #if defined (ACE_HAS_SYSCTL)
@@ -20,9 +22,56 @@
 # include "cpuset.h"
 #endif /* ACE_HAS_VXCPULIB */
 
+#include <algorithm>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  void free_argv_storage (void *ptr)
+  {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+    ACE_Allocator::instance ()->free (ptr);
+#else
+    ACE_OS::free (ptr);
+#endif
+  }
+
+  struct Argv_Copy_Deleter
+  {
+    ACE_TCHAR *const *original;
+    int count;
+
+    void operator() (ACE_TCHAR **copy) const
+    {
+      ACE_Errno_Guard const guard (errno);
+      for (int i {}; i < this->count; ++i)
+        {
+          if (copy[i] != this->original[i] && copy[i] != nullptr)
+            {
+              free_argv_storage (copy[i]);
+            }
+        }
+      free_argv_storage (copy);
+    }
+  };
+
+  ACE_TCHAR **copy_argv_pointers (ACE_TCHAR *const *argv, int argc)
+  {
+#if defined (ACE_HAS_ALLOC_HOOKS)
+    void *const storage = ACE_Allocator::instance ()->malloc (argc * sizeof (*argv));
+#else
+    void *const storage = ACE_OS::malloc (argc * sizeof (*argv));
+#endif
+    ACE_TCHAR **const copy = static_cast<ACE_TCHAR **> (storage);
+    if (copy != nullptr)
+      {
+        std::copy_n (argv, argc, copy);
+      }
+    return copy;
+  }
+}
 
 int
 ACE_OS::argv_to_string (ACE_TCHAR **argv,
@@ -37,7 +86,8 @@ ACE_OS::argv_to_string (ACE_TCHAR **argv,
 
   int argc;
   for (argc = 0; argv[argc] != nullptr; ++argc)
-    continue;
+    {
+    }
 
   return argv_to_string (argc,
                          argv,
@@ -58,13 +108,14 @@ ACE_OS::argv_to_string (int argc,
     return 0;
   }
 
-  size_t buf_len = 0;
+  size_t buf_len {};
 
   // Determine the length of the buffer.
 
+  std::unique_ptr<ACE_TCHAR *[], Argv_Copy_Deleter> copy (nullptr, Argv_Copy_Deleter {argv, argc});
   ACE_TCHAR **argv_p = argv;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       // Account for environment variables.
       if (substitute_env_args
@@ -72,26 +123,17 @@ ACE_OS::argv_to_string (int argc,
         {
           if (argv_p == argv)
             {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              argv_p = static_cast<ACE_TCHAR **> (ACE_Allocator::instance()->malloc (argc * sizeof (ACE_TCHAR *)));
-#else
-              argv_p = static_cast<ACE_TCHAR **> (ACE_OS::malloc (argc * sizeof (ACE_TCHAR *)));
-#endif /* ACE_HAS_ALLOC_HOOKS */
+              copy.reset (copy_argv_pointers (argv, argc));
+              argv_p = copy.get ();
               if (argv_p == nullptr)
                 {
                   errno = ENOMEM;
                   return 0;
                 }
-              ACE_OS::memcpy (argv_p, argv, argc * sizeof (ACE_TCHAR *));
             }
           argv_p[i] = ACE_OS::strenvdup (argv[i]);
           if (argv_p[i] == nullptr)
             {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free (argv_p);
-#else
-              ACE_OS::free (argv_p);
-#endif /* ACE_HAS_ALLOC_HOOKS */
               errno = ENOMEM;
               return 0;
             }
@@ -107,47 +149,30 @@ ACE_OS::argv_to_string (int argc,
         {
           if (argv_p == argv)
             {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              argv_p = static_cast<ACE_TCHAR **> (ACE_Allocator::instance()->malloc (argc * sizeof (ACE_TCHAR *)));
-#else
-              argv_p = static_cast<ACE_TCHAR **> (ACE_OS::malloc (argc * sizeof (ACE_TCHAR *)));
-#endif /* ACE_HAS_ALLOC_HOOKS */
+              copy.reset (copy_argv_pointers (argv, argc));
+              argv_p = copy.get ();
               if (argv_p == nullptr)
                 {
                   errno = ENOMEM;
                   return 0;
                 }
-              ACE_OS::memcpy (argv_p, argv, argc * sizeof (ACE_TCHAR *));
             }
-          int quotes = 0;
           ACE_TCHAR *const temp = argv_p[i];
-          if (ACE_OS::strchr (temp, ACE_TEXT ('"')) != nullptr)
-            {
-              for (int j = 0; temp[j] != 0; ++j)
-                if (temp[j] == ACE_TEXT ('"'))
-                  {
-                    ++quotes;
-                  }
-            }
-          argv_p[i] =
+          size_t const length = ACE_OS::strlen (temp);
+          size_t const quotes = std::count (temp, temp + length, ACE_TEXT ('"'));
+          ACE_TCHAR *const quoted =
 #if defined (ACE_HAS_ALLOC_HOOKS)
-            static_cast<ACE_TCHAR *> (ACE_Allocator::instance()->malloc ((ACE_OS::strlen (temp) + quotes + 3)
-                                                             * sizeof (ACE_TCHAR)));
+            static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc ((length + quotes + 3) * sizeof (ACE_TCHAR)));
 #else
-            static_cast<ACE_TCHAR *> (ACE_OS::malloc ((ACE_OS::strlen (temp) + quotes + 3)
-                                          * sizeof (ACE_TCHAR)));
+            static_cast<ACE_TCHAR *> (ACE_OS::malloc ((length + quotes + 3) * sizeof (ACE_TCHAR)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
-          if (argv_p[i] == nullptr)
+          if (quoted == nullptr)
             {
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free (argv_p);
-#else
-              ACE_OS::free (argv_p);
-#endif /* ACE_HAS_ALLOC_HOOKS */
               errno = ENOMEM;
               return 0;
             }
-          ACE_TCHAR *end = argv_p[i];
+          argv_p[i] = quoted;
+          ACE_TCHAR *end = quoted;
 
           *end++ = ACE_TEXT ('"');
 
@@ -156,10 +181,12 @@ ACE_OS::argv_to_string (int argc,
               for (ACE_TCHAR *p = temp;
                    *p != 0;
                    *end++ = *p++)
-                if (*p == ACE_TEXT ('"'))
-                  {
-                    *end++ = ACE_TEXT ('\\');
-                  }
+                {
+                  if (*p == ACE_TEXT ('"'))
+                    {
+                      *end++ = ACE_TEXT ('\\');
+                    }
+                }
 
               *end++ = ACE_TEXT ('\0');
             }
@@ -172,11 +199,9 @@ ACE_OS::argv_to_string (int argc,
 
           *end = ACE_TEXT ('\0');
           if (temp != argv[i])
-#if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free (temp);
-#else
-              ACE_OS::free (temp);
-#endif /* ACE_HAS_ALLOC_HOOKS */
+            {
+              free_argv_storage (temp);
+            }
         }
       buf_len += ACE_OS::strlen (argv_p[i]);
 
@@ -201,29 +226,15 @@ ACE_OS::argv_to_string (int argc,
   buf[0] = ACE_TEXT ('\0');
   ACE_TCHAR *end = buf;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       end = ACE_OS::strecpy (end, argv_p[i]);
-      if (argv_p[i] != argv[i])
-#if defined (ACE_HAS_ALLOC_HOOKS)
-          ACE_Allocator::instance()->free (argv_p[i]);
-#else
-          ACE_OS::free (argv_p[i]);
-#endif /* ACE_HAS_ALLOC_HOOKS */
-
       // Replace the null char that strecpy put there with white
       // space.
       end[-1] = ACE_TEXT (' ');
     }
   // Null terminate the string.
   *end = ACE_TEXT ('\0');
-
-  if (argv_p != argv)
-#if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free (argv_p);
-#else
-      ACE_OS::free (argv_p);
-#endif /* ACE_HAS_ALLOC_HOOKS */
 
   // The number of arguments.
   return argc;
@@ -304,7 +315,7 @@ ACE_OS::fork_exec (ACE_TCHAR *argv[])
 # if defined (ACE_WIN32)
 
   ACE_TCHAR *buf {};
-  std::unique_ptr<ACE_TCHAR[]> safe_ptr (buf);
+  std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> safe_ptr (buf);
   if (ACE_OS::argv_to_string (argv, buf) != -1)
     {
       PROCESS_INFORMATION process_info;
@@ -404,7 +415,7 @@ ACE_OS::num_processors ()
 #elif defined (_SC_NPROCESSORS_CONF)
   return ::sysconf (_SC_NPROCESSORS_CONF);
 #elif defined (ACE_HAS_SYSCTL)
-  int num_processors = 0;
+  int num_processors {};
   int mib[2] = { CTL_HW, HW_NCPU };
   size_t len = sizeof (num_processors);
   if (::sysctl (mib, 2, &num_processors, &len, 0, 0) != -1)
@@ -428,7 +439,7 @@ ACE_OS::num_processors_online ()
 #if defined (ACE_WIN32)
   SYSTEM_INFO sys_info;
   ::GetSystemInfo (&sys_info);
-  long active_processors = 0;
+  long active_processors {};
   DWORD_PTR mask = sys_info.dwActiveProcessorMask;
   while (mask != 0)
     {
@@ -440,12 +451,12 @@ ACE_OS::num_processors_online ()
     }
   return active_processors;
 #elif defined (ACE_HAS_VXCPULIB)
-  long num_cpu = 0;
+  long num_cpu {};
   cpuset_t cpuset;
   CPUSET_ZERO (cpuset);
   cpuset = vxCpuEnabledGet();
   unsigned int const maxcpu = vxCpuConfiguredGet();
-  for (unsigned int i =0; i < maxcpu; ++i)
+  for (unsigned int i {}; i < maxcpu; ++i)
     {
       if (CPUSET_ISSET (cpuset, i))
         {
@@ -480,7 +491,7 @@ ACE_OS::read_n (ACE_HANDLE handle,
 {
   size_t temp {};
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
-  ssize_t n = 0;
+  ssize_t n {};
 
   for (bytes_transferred = 0;
        bytes_transferred < len;
@@ -511,11 +522,8 @@ ACE_OS::pread (ACE_HANDLE handle,
   ACE_OS_GUARD
 
   // Remember the original file pointer position
-  LONG original_high_position = 0;
-  DWORD original_low_position = ::SetFilePointer (handle,
-                                                  0,
-                                                  &original_high_position,
-                                                  FILE_CURRENT);
+  LONG original_high_position {};
+  DWORD original_low_position = ::SetFilePointer (handle, 0, &original_high_position, FILE_CURRENT);
 
   if (original_low_position == INVALID_SET_FILE_POINTER
       && GetLastError () != NO_ERROR)
@@ -659,11 +667,8 @@ ACE_OS::pwrite (ACE_HANDLE handle,
   ACE_OS_GUARD
 
   // Remember the original file pointer position
-  LONG original_high_position = 0;
-  DWORD original_low_position = ::SetFilePointer (handle,
-                                                  0,
-                                                  &original_high_position,
-                                                  FILE_CURRENT);
+  LONG original_high_position {};
+  DWORD original_low_position = ::SetFilePointer (handle, 0, &original_high_position, FILE_CURRENT);
 
   if (original_low_position == INVALID_SET_FILE_POINTER
       && GetLastError () != NO_ERROR)
@@ -836,7 +841,8 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
               // Scan past the string..
               for (++cp; *cp != ACE_TEXT ('\0')
                    && (*cp != quote || cp[-1] == ACE_TEXT ('\\')); ++cp)
-                continue;
+                {
+                }
 
               // '\0' implies unmatched quote..
               if (*cp == ACE_TEXT ('\0'))
@@ -863,15 +869,16 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
   // Make sure that the buffer we're copying into is always large
   // enough.
   if (cp - buf >= ACE_DEFAULT_ARGV_BUFSIZ)
+    {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_ALLOCATOR_RETURN(argp,
-                       static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
-                       -1);
+      ACE_ALLOCATOR_RETURN(argp,
+                           static_cast<ACE_TCHAR *> (
+                             ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
+                           -1);
 #else
-      ACE_NEW_RETURN (argp,
-                      ACE_TCHAR[cp - buf + 1],
-                      -1);
+      ACE_NEW_RETURN (argp, ACE_TCHAR[cp - buf + 1], -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+    }
 
   // Make a new argv vector of argc + 1 elements.
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -886,7 +893,7 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
 
   ACE_TCHAR *ptr = buf;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       // Skip whitespace..
       while (ACE_OS::ace_isspace (*ptr))
@@ -897,29 +904,31 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
       // Copy next argument and move to next whitespace..
       cp = argp;
       while (*ptr != ACE_TEXT ('\0') && !ACE_OS::ace_isspace (*ptr))
-        if (*ptr == ACE_TEXT ('\'') || *ptr == ACE_TEXT ('"'))
-          {
-            ACE_TCHAR const quote = *ptr++;
+        {
+          if (*ptr == ACE_TEXT ('\'') || *ptr == ACE_TEXT ('"'))
+            {
+              ACE_TCHAR const quote = *ptr++;
 
-            while (*ptr != ACE_TEXT ('\0')
-                   && (*ptr != quote || ptr[-1] == ACE_TEXT ('\\')))
-              {
-                if (*ptr == quote && ptr[-1] == ACE_TEXT ('\\'))
-                  {
-                    --cp;
-                  }
-                *cp++ = *ptr++;
-              }
+              while (*ptr != ACE_TEXT ('\0')
+                     && (*ptr != quote || ptr[-1] == ACE_TEXT ('\\')))
+                {
+                  if (*ptr == quote && ptr[-1] == ACE_TEXT ('\\'))
+                    {
+                      --cp;
+                    }
+                  *cp++ = *ptr++;
+                }
 
-            if (*ptr == quote)
-              {
-                ++ptr;
-              }
-          }
-        else
-          {
-            *cp++ = *ptr++;
-          }
+              if (*ptr == quote)
+                {
+                  ++ptr;
+                }
+            }
+          else
+            {
+              *cp++ = *ptr++;
+            }
+        }
 
       *cp = ACE_TEXT ('\0');
 
@@ -931,11 +940,13 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
           if (argv[i] == nullptr)
             {
               if (argp != arg)
+                {
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(argp);
 #else
                   delete [] argp;
 #endif /* ACE_HAS_ALLOC_HOOKS */
+                }
               errno = ENOMEM;
               return -1;
             }

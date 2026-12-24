@@ -199,7 +199,7 @@ TAO_ORB_Parameters::parse_and_add_endpoints (ACE_CString const &endpoints,
           if (check_offset > 0 &&
               check_offset != endpt.npos)
             {
-              endpoint_set.enqueue_tail (endpt);
+              endpoint_set.push_back (endpt);
               // Insert endpoint into list
             }
           else
@@ -230,54 +230,57 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
   // treated as wildcards.
   bool expect_assign {};
   bool expect_comma {};
-  bool expect_wild = true;
+  bool expect_wild {true};
   bool found_remote {};
 
-  for (char const *p = s; *p; ++p) switch (*p)
+  for (char const *p = s; *p; ++p)
     {
+      switch (*p)
+        {
 #if !defined (ACE_HAS_IPV6)
           // Can't use this as assignment operator when IPv6 decimal
           // addresses may be involved.
         case ':':
 #endif /* ACE_HAS_IPV6 */
-    case '=':
-      if (!expect_assign)
-        {
-          return false;
-        }
-      found_remote = true;
-      expect_assign = false;
-      expect_comma = false;
-      expect_wild = true;
-      break;
+        case '=':
+          if (!expect_assign)
+            {
+              return false;
+            }
+          found_remote = true;
+          expect_assign = false;
+          expect_comma = false;
+          expect_wild = true;
+          break;
 
-    case ',':
-      if (!expect_comma)
-        {
-          return false;
-        }
-      found_remote = false;
-      expect_assign = false;
-      expect_comma = false;
-      expect_wild = true;
-      break;
+        case ',':
+          if (!expect_comma)
+            {
+              return false;
+            }
+          found_remote = false;
+          expect_assign = false;
+          expect_comma = false;
+          expect_wild = true;
+          break;
 
-    case '*':
-    case '?':
-      if (!expect_wild)
-        {
-          return false;
-        }
-      expect_assign = !found_remote;
-      expect_comma = found_remote;
-      expect_wild = false;
-      break;
+        case '*':
+        case '?':
+          if (!expect_wild)
+            {
+              return false;
+            }
+          expect_assign = !found_remote;
+          expect_comma = found_remote;
+          expect_wild = false;
+          break;
 
-    default:
-      expect_assign = !found_remote;
-      expect_comma = found_remote;
-      expect_wild = true;
-      break;
+        default:
+          expect_assign = !found_remote;
+          expect_comma = found_remote;
+          expect_wild = true;
+          break;
+        }
     }
 
   return expect_comma && !expect_assign;
@@ -292,7 +295,7 @@ TAO_ORB_Parameters::preferred_interfaces (char const *s)
       // Append any valid string to those already specified
       // (by other -ORBPreferredInterfaces options that have been
       // seen previously)
-      if (this->pref_network_.length ())
+      if (!this->pref_network_.empty ())
       {
         this->pref_network_+= ',';
       }

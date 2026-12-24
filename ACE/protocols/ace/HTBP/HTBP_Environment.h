@@ -11,6 +11,7 @@
 #include "ace/Configuration.h"
 #include "ace/Configuration_Import_Export.h"
 #include "ace/Singleton.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,7 +31,7 @@ namespace ACE
     {
     public:
       Environment (ACE_Configuration *config = nullptr,
-                   int using_registry = 0,
+                   bool using_registry = false,
                    ACE_TCHAR const* persistent_file = nullptr);
       ~Environment ();
       Environment (Environment const&) = delete;
@@ -77,7 +78,7 @@ namespace ACE
 
     private:
       /// Open config, set sections etc
-      int initialize (int use_registry, ACE_TCHAR const* persistent_file);
+      int initialize (bool use_registry, ACE_TCHAR const* persistent_file);
 
       /// Open an ACE_Configuration of the appropriate type.
       int open_registry_config ();
@@ -90,7 +91,7 @@ namespace ACE
       ACE_Configuration_Section_Key htbp_key_;
 
       /// the wrapper used to import or export initialization values
-      ACE_Ini_ImpExp *imp_exp_;
+      std::unique_ptr<ACE_Ini_ImpExp> imp_exp_ {};
 
       /// We created the config instance, so we must clean it up
       bool own_config_;

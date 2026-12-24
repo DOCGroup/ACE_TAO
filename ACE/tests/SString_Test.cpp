@@ -12,6 +12,7 @@
 #include "ace/OS_NS_string.h"
 #include <memory>
 #include "ace/SString.h"
+#include "ace/Local_Name_Space.h"
 
 static int testConcatenation() {
 #ifdef ACE_HAS_WCHAR
@@ -59,7 +60,7 @@ int testIterator()
   ACE_CString s1 ("Hello, World");
 
   // Use the advance () method to count number of characters.
-  size_t count = 0;
+  size_t count {};
   for (ACE_CString::ITERATOR iter (s1); !iter.done (); iter.advance ())
     {
       ++ count;
@@ -89,10 +90,10 @@ int testIterator()
   count = 0;
 
   for (ACE_CString::iterator iter = s1.begin (), iter_end = s1.end ();
-       iter != iter_end; iter ++)
-  {
-    ++ count;
-  }
+       iter != iter_end; ++iter)
+    {
+      ++ count;
+    }
 
   if (count != s1.length ())
     {
@@ -118,7 +119,7 @@ int testConstIterator()
   ACE_CString const s1 ("Hello, World");
 
   // Use the advance () method to count number of characters.
-  size_t count = 0;
+  size_t count {};
   for (ACE_CString::CONST_ITERATOR iter (s1); !iter.done (); iter.advance ())
     {
       ++count;
@@ -148,10 +149,10 @@ int testConstIterator()
   count = 0;
 
   for (ACE_CString::const_iterator iter = s1.begin (), iter_end = s1.end ();
-       iter != iter_end; iter ++)
-  {
-    ++ count;
-  }
+       iter != iter_end; ++iter)
+    {
+      ++ count;
+    }
 
   if (count != s1.length ())
     {
@@ -213,6 +214,17 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("SString_Test"));
 
   {
+    ACE_NS_String const empty;
+    ACE_NS_String const empty_copy (nullptr, nullptr, 0);
+    ACE_NS_String const nonempty (ACE_NS_WString ("value"));
+    if (!(empty == empty_copy) || empty != empty_copy
+        || empty == nonempty || !(empty != nonempty))
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Empty namespace string comparison failed\n")), 1);
+      }
+  }
+
+  {
     /* Set #1 */
     ACE_CString const s0 ("hello");
     ACE_CString const s1 ("hello");
@@ -224,7 +236,7 @@ run_main (int, ACE_TCHAR *[])
     char const single_character = 'z';
     ACE_CString const single_character_string (single_character);
 
-    ACE_CString empty_string;
+    ACE_CString const empty_string;
     ACE_CString const zero_size_string (s1.c_str (), 0, nullptr, true);
 
     if (ACE_CString::npos == 0)
@@ -534,8 +546,12 @@ run_main (int, ACE_TCHAR *[])
         ACE_ERROR((LM_ERROR,"Auto_ptr s:\n"));
       };
 
-    ACE_CString s7 (s.get ());
-    if (s1 != s7){ACE_ERROR((LM_ERROR,"Set #2:\n"));return 1;}
+    ACE_CString const s7 (s.get ());
+    if (s1 != s7)
+      {
+        ACE_ERROR((LM_ERROR,"Set #2:\n"));
+        return 1;
+      }
   }
 
   {
@@ -551,7 +567,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_WCHAR_T const single_character = 'z';
     ACE_NS_WString const single_character_string (single_character);
 
-    ACE_NS_WString empty_string;
+    ACE_NS_WString const empty_string;
     ACE_NS_WString const zero_size_string (s1.c_str (), 0, nullptr);
 
     // Not equal comparisons. Error if they are equal

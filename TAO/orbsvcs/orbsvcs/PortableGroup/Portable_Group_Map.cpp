@@ -1,8 +1,9 @@
 #include "orbsvcs/PortableGroup/Portable_Group_Map.h"
-#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Server_Request.h"
 #include "tao/CDR.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -81,7 +82,8 @@ TAO_Portable_Group_Map::add_groupid_objectkey_pair (
 }
 
 void
-TAO_Portable_Group_Map::remove_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent const * /*group_id*/,
+TAO_Portable_Group_Map::remove_groupid_objectkey_pair (
+  PortableGroup::TagGroupTaggedComponent const * /*group_id*/,
   TAO::ObjectKey const & /*key*/)
 {
 }
@@ -128,8 +130,8 @@ TAO_GroupId_Hash::operator () (PortableGroup::TagGroupTaggedComponent const *id)
     ACE::hash_pjw (static_cast<char const *> (id->group_domain_id),
                    std::strlen (static_cast<char const *> (id->group_domain_id)));
 
-  // Truncate the object_group_id in half for the has.
-  hash += static_cast<u_long> (id->object_group_id / 1);
+  // Mix the object_group_id into the hash.
+  hash += static_cast<u_long> (id->object_group_id);
   hash += id->object_group_ref_version;
 
   return hash;

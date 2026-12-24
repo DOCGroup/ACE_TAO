@@ -1,5 +1,4 @@
 #include "testS.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/RTCORBA/RTCORBA.h"
@@ -9,10 +8,17 @@
 #include "Custom_Network_Priority_Mapping.h"
 #include "tao/debug.h"
 
+#include <memory>
+
+struct Server_Options
+{
+  RTCORBA::Priority corba_priority {RTCORBA::minPriority};
+};
+
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
+  explicit Test_i (CORBA::ORB_ptr orb);
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
@@ -25,7 +31,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
@@ -46,21 +52,17 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-static const ACE_TCHAR *simple_servant_ior_file = ACE_TEXT("simple_servant.ior");
-static const ACE_TCHAR *diffserv_servant_ior_file = ACE_TEXT("diffserv_servant.ior");
-struct Server_Options
-{
-  RTCORBA::Priority corba_priority {RTCORBA::minPriority};
-};
+constexpr ACE_TCHAR simple_servant_ior_file[] = ACE_TEXT("simple_servant.ior");
+constexpr ACE_TCHAR diffserv_servant_ior_file[] = ACE_TEXT("diffserv_servant.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:"));
-  int c;
+  int option;
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'p':
         options.corba_priority = ACE_OS::atoi (get_opts.opt_arg ());
@@ -79,7 +81,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
   return 0;
 }
 
-void
+int
 create_object (PortableServer::POA_ptr poa,
                CORBA::ORB_ptr orb,
                PortableServer::Servant servant,
@@ -92,19 +94,22 @@ create_object (PortableServer::POA_ptr poa,
 
   CORBA::String_var const ior = orb->object_to_string (object.in ());
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
   if (!output_file)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
-      throw CORBA::INTERNAL ();
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Cannot open output file for IOR: %s\n"),
+                         filename),
+                        -1);
     }
+
   ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+  return 0;
 }
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Server_Options options {};
   try
     {
       CORBA::Object_var object;
@@ -113,6 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
+      Server_Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return -1;
@@ -131,25 +137,24 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Test_i servant (orb.in ());
 
       // Create the first object in Root POA
-      create_object (root_poa.in (),
-                     orb.in (),
-                     &servant,
-                     simple_servant_ior_file);
+      if (create_object (root_poa.in (), orb.in (), &servant, simple_servant_ior_file) != 0)
+      {
+        return -1;
+      }
 
-      object =
-        orb->resolve_initial_references ("NetworkPriorityMappingManager");
+      object = orb->resolve_initial_references ("NetworkPriorityMappingManager");
 
       RTCORBA::NetworkPriorityMappingManager_var const mapping_manager =
         RTCORBA::NetworkPriorityMappingManager::_narrow (object.in ());
 
-      Custom_Network_Priority_Mapping *cnpm = 0;
-      ACE_NEW_RETURN  (cnpm,
-                       Custom_Network_Priority_Mapping,
-                       -1);
+      Custom_Network_Priority_Mapping *raw_mapping {};
+      ACE_NEW_RETURN (raw_mapping, Custom_Network_Priority_Mapping, -1);
+      std::unique_ptr<Custom_Network_Priority_Mapping> cnpm {raw_mapping};
 
       cnpm->corba_priority (options.corba_priority);
 
-      mapping_manager->mapping (cnpm);
+      // The manager takes ownership of the custom mapping.
+      mapping_manager->mapping (cnpm.release ());
 
       // RTORB.
       object =
@@ -187,10 +192,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               policy_list);
 
       // Create object 2.
-      create_object (poa_with_diffserv.in (),
-                     orb.in (),
-                     &servant,
-                     diffserv_servant_ior_file);
+      if (create_object (poa_with_diffserv.in (), orb.in (), &servant, diffserv_servant_ior_file) != 0)
+      {
+        return -1;
+      }
 
       // Activate POA manager.
       poa_manager->activate ();

@@ -76,11 +76,11 @@ ACE_Future_Rep<T>::create ()
  }
 
 template <class T> ACE_Future_Rep<T> *
-ACE_Future_Rep<T>::attach (ACE_Future_Rep<T>*& rep)
+ACE_Future_Rep<T>::attach (ACE_Future_Rep<T> *rep)
 {
   ACE_ASSERT (rep != nullptr);
   // Use value_ready_mutex_ for both condition and ref count management
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, r_mon, rep->value_ready_mutex_, nullptr);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, r_mon, rep->value_ready_mutex_, nullptr);
   ++rep->ref_count_;
   return rep;
 }
@@ -149,10 +149,7 @@ ACE_Future_Rep<T>::set (T const &r,
   // If the value is already produced, ignore it...
   if (this->value_ == nullptr)
     {
-      ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX,
-                        ace_mon,
-                        this->value_ready_mutex_,
-                        -1);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, -1);
       // Otherwise, create a new result value.  Note the use of the
       // Double-checked locking pattern to avoid multiple allocations.
 
@@ -190,18 +187,18 @@ ACE_Future_Rep<T>::get (T &value,
   // If the value is already produced, return it.
   if (this->value_ == nullptr)
     {
-      ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon,
-                        this->value_ready_mutex_,
-                        -1);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, -1);
       // If the value is not yet defined we must block until the
       // producer writes to it.
 
       while (this->value_ == nullptr)
-        // Perform a timed wait.
-        if (this->value_ready_.wait (tv) == -1)
-          {
-            return -1;
-          }
+        {
+          // Perform a timed wait.
+          if (this->value_ready_.wait (tv) == -1)
+            {
+              return -1;
+            }
+        }
 
       // Destructor releases the lock.
     }
@@ -214,7 +211,7 @@ template <class T> int
 ACE_Future_Rep<T>::attach (ACE_Future_Observer<T> *observer,
                           ACE_Future<T> &caller)
 {
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, -1);
 
   // Otherwise, create a new result value.  Note the use of the
   // Double-checked locking pattern to avoid corrupting the list.
@@ -237,7 +234,7 @@ ACE_Future_Rep<T>::attach (ACE_Future_Observer<T> *observer,
 template <class T> int
 ACE_Future_Rep<T>::detach (ACE_Future_Observer<T> *observer)
 {
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, -1);
 
   // Remove all occurrences of the specified observer from this
   // objects hash map.
@@ -251,7 +248,7 @@ ACE_Future_Rep<T>::operator T ()
   if (this->value_ == nullptr)
     {
       // Constructor of ace_mon acquires the mutex.
-      ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, 0);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->value_ready_mutex_, 0);
 
       // If the value is not yet defined we must block until the
       // producer writes to it.
@@ -259,11 +256,15 @@ ACE_Future_Rep<T>::operator T ()
       // Wait ``forever.''
 
       while (this->value_ == nullptr)
-        if (this->value_ready_.wait () == -1)
-          // What to do in this case since we've got to indicate
-          // failure somehow?  Exceptions would be nice, but they're
-          // not portable...
-          return 0;
+        {
+          if (this->value_ready_.wait () == -1)
+            {
+              // What to do in this case since we've got to indicate
+              // failure somehow?  Exceptions would be nice, but they're
+              // not portable...
+              return 0;
+            }
+        }
 
       // Destructor releases the mutex
     }
@@ -279,7 +280,7 @@ ACE_Future<T>::ACE_Future ()
 
 template <class T>
 ACE_Future<T>::ACE_Future (ACE_Future<T> const &r)
-  : future_rep_ (FUTURE_REP::attach (((ACE_Future<T> &) r).future_rep_))
+  : future_rep_ (FUTURE_REP::attach (r.future_rep_))
 {
 }
 
@@ -383,10 +384,9 @@ ACE_Future<T>::operator = (ACE_Future<T> const &rhs)
   //
   //  bind <this> to the same <ACE_Future_Rep> as <r>.
 
-  // This will work if &r == this, by first increasing the ref count
-  ACE_Future<T> &r = (ACE_Future<T> &) rhs;
-  FUTURE_REP::assign (this->future_rep_,
-                      FUTURE_REP::attach (r.future_rep_));
+  // Attach the shared representation before releasing the current one so
+  // self-assignment remains safe.
+  FUTURE_REP::assign (this->future_rep_, FUTURE_REP::attach (rhs.future_rep_));
 }
 
 template <class T> void
@@ -407,7 +407,7 @@ ACE_Future<T>::dump () const
 }
 
 template <class T> ACE_Future_Rep<T> *
-ACE_Future<T>::get_rep ()
+ACE_Future<T>::get_rep () const
 {
   return this->future_rep_;
 }

@@ -47,10 +47,12 @@ template <class T>
 class TAO_EC_Auto_Command
 {
 public:
+  TAO_EC_Auto_Command (TAO_EC_Auto_Command const&) = delete;
+  TAO_EC_Auto_Command& operator= (TAO_EC_Auto_Command const&) = delete;
   TAO_EC_Auto_Command (TAO_EC_Auto_Command&&) = delete;
   TAO_EC_Auto_Command& operator= (TAO_EC_Auto_Command&&) = delete;
   TAO_EC_Auto_Command ();
-  TAO_EC_Auto_Command (T const & command);
+  explicit TAO_EC_Auto_Command (T const & command);
   ~TAO_EC_Auto_Command ();
   void set_command (T const & command);
   void set_command (TAO_EC_Auto_Command<T> & auto_command);
@@ -59,9 +61,6 @@ public:
   void disallow_command ();
 
 private:
-  TAO_EC_Auto_Command (TAO_EC_Auto_Command const &);
-  TAO_EC_Auto_Command & operator=  (TAO_EC_Auto_Command const &);
-
   T command_;
   bool allow_command_;
 };
@@ -71,7 +70,7 @@ class TAO_EC_Shutdown_Command
 {
 public:
   TAO_EC_Shutdown_Command ();
-  TAO_EC_Shutdown_Command (T target);
+  explicit TAO_EC_Shutdown_Command (T target);
   void execute ();
 
 private:

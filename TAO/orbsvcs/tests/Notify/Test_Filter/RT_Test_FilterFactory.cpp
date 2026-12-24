@@ -1,18 +1,13 @@
 #include "RT_Test_FilterFactory.h"
-#include <cstring>
-
 #include "RT_Test_Filter.h"
 #include "tao/debug.h"
-#include "ace/OS_NS_string.h"
 
-TAO_Notify_Tests_RT_Test_FilterFactory::TAO_Notify_Tests_RT_Test_FilterFactory () = default;
-
-TAO_Notify_Tests_RT_Test_FilterFactory::~TAO_Notify_Tests_RT_Test_FilterFactory () = default;
+#include <cstring>
 
 CosNotifyFilter::FilterFactory_ptr
 TAO_Notify_Tests_RT_Test_FilterFactory::create (PortableServer::POA_ptr filter_poa)
 {
-  this->filter_poa_ = PortableServer::POA::_duplicate(filter_poa); // save the filter poa.
+  this->filter_poa_ = PortableServer::POA::_duplicate (filter_poa);
 
   PortableServer::ObjectId_var id = filter_poa->activate_object (this);
 

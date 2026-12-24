@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
 
 test_i::test_i (CORBA::ORB_ptr orb)
@@ -13,10 +14,10 @@ test_i::shutdown ()
 }
 
 CORBA::ULong
-test_i::method (CORBA::ULong work)
+test_i::method (CORBA::ULong const work)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Server: Working for %d milli seconds @ %T\n",
+              ACE_TEXT ("Server: Working for %u milli seconds @ %T\n"),
               work));
 
   // Time required to process this request. <work> is time units in

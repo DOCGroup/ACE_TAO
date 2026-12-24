@@ -16,7 +16,7 @@
 class PMC_Usr : public PM_Client
 {
 public:
-  PMC_Usr (char *usr_name);
+  explicit PMC_Usr (char *usr_name);
   void process () override;
 
 protected:

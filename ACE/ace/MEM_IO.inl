@@ -1,29 +1,12 @@
-#include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_INLINE
-ACE_Reactive_MEM_IO::ACE_Reactive_MEM_IO () = default;
-
 #if defined (ACE_WIN32) || !defined (_ACE_USE_SV_SEM)
 ACE_INLINE
-ACE_MT_MEM_IO::Simple_Queue::Simple_Queue () = default;
-
-ACE_INLINE
-ACE_MT_MEM_IO::ACE_MT_MEM_IO ()
-{
-  this->recv_channel_.sema_ = 0;
-  this->recv_channel_.lock_ = 0;
-  this->send_channel_.sema_ = 0;
-  this->send_channel_.lock_ = 0;
-}
-
-ACE_INLINE
 ACE_MT_MEM_IO::Simple_Queue::Simple_Queue (MQ_Struct *mq)
-  : mq_ (mq),
-    malloc_ (0)
+  : mq_ (mq)
 {
 }
 
@@ -70,23 +53,12 @@ ACE_Reactive_MEM_IO::get_buf_len (ACE_OFF_T const off, ACE_MEM_SAP_Node *&buf)
   return retv;
 }
 
-// Send an n byte message to the connected socket.
-ACE_INLINE
-ACE_MEM_IO::ACE_MEM_IO ()
-  : deliver_strategy_ (0),
-    recv_buffer_ (0),
-    buf_size_ (0),
-    cur_offset_ (0)
-{
-  // ACE_TRACE ("ACE_MEM_IO::ACE_MEM_IO");
-}
-
 ACE_INLINE ssize_t
 ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
 {
   ACE_TRACE ("ACE_MEM_IO::fetch_recv_buf");
 
-  if (this->deliver_strategy_ == 0)
+  if (!this->deliver_strategy_)
     {
       return -1;
     }
@@ -101,11 +73,9 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
     }
 
   this->cur_offset_ = 0;
-  ssize_t retv = 0;
+  ssize_t const retv = this->deliver_strategy_->recv_buf (this->recv_buffer_, flag, timeout);
 
-  if ((retv = this->deliver_strategy_->recv_buf (this->recv_buffer_,
-                                                 flag,
-                                                 timeout)) > 0)
+  if (retv > 0)
     {
       this->buf_size_ = retv;
     }
@@ -117,12 +87,6 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
   return retv;
 }
 
-ACE_INLINE
-ACE_MEM_IO::~ACE_MEM_IO ()
-{
-  delete this->deliver_strategy_;
-}
-
 ACE_INLINE ssize_t
 ACE_MEM_IO::send (void const *buf,
                   size_t len,
@@ -131,7 +95,7 @@ ACE_MEM_IO::send (void const *buf,
 {
   ACE_TRACE ("ACE_MEM_IO::send");
 
-  if (this->deliver_strategy_ == 0)
+  if (!this->deliver_strategy_)
     {
       return 0;
     }

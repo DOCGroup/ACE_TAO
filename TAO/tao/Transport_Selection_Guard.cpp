@@ -45,9 +45,7 @@ namespace TAO
   {
 #if TAO_HAS_TRANSPORT_CURRENT == 1
     TAO_TSS_Resources::instance ()->tsg_ = prev_;
-    this->prev_ = nullptr;
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
-    this->curr_ = nullptr;
   }
 
   bool

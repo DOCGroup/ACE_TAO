@@ -1,13 +1,13 @@
 #include "orbsvcs/Event/EC_Event_Channel.h"
-#include <memory>
 #include "orbsvcs/Event/EC_Default_Factory.h"
 #include "ace/Get_Opt.h"
 #include "orbsvcs/CosNamingC.h"
 #include "ace/OS_NS_stdio.h"
+#include "ace/SString.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ec.ior");
+#include <memory>
 
-int parse_args (int argc, ACE_TCHAR *argv[]);
+int parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior_output_file);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -19,6 +19,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // ORB initialization boiler plate...
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
+
+      ACE_TString ior_output_file {ACE_TEXT ("ec.ior")};
+      if (parse_args (argc, argv, ior_output_file) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("Usage: Service [-o <iorfile>]\n")));
+          return 1;
+        }
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
@@ -65,15 +73,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (event_channel.in ());
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (!ior_output_file.is_empty ())
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-          if (!output_file)
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (ior_output_file.c_str (), "w"), ACE_OS::fclose);
+          if (output_file == nullptr)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 ior_output_file),
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                                 ior_output_file.c_str ()),
                                 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -98,27 +106,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+int parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
+  while ((option = get_opts ()) != -1)
+            {
+      switch (option)
+        {
+        case 'o':
+          ior_output_file = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          return -1;
+        }
+            }
   // Indicates successful parsing of the command line
   return 0;
 }

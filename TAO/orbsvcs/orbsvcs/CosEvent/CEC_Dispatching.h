@@ -37,8 +37,12 @@ class TAO_CEC_TypedEvent;
 class TAO_Event_Serv_Export TAO_CEC_Dispatching
 {
 public:
-  /// destructor...
-  virtual ~TAO_CEC_Dispatching ();
+  TAO_CEC_Dispatching () = default;
+  TAO_CEC_Dispatching (TAO_CEC_Dispatching const &) = delete;
+  TAO_CEC_Dispatching (TAO_CEC_Dispatching &&) = delete;
+  TAO_CEC_Dispatching &operator= (TAO_CEC_Dispatching const &) = delete;
+  TAO_CEC_Dispatching &operator= (TAO_CEC_Dispatching &&) = delete;
+  virtual ~TAO_CEC_Dispatching () = default;
 
   /// Initialize all the data structures, activate any internal threads,
   /// etc.

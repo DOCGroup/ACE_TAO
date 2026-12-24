@@ -1,9 +1,9 @@
 #include "Coordinator.h"
-#include <memory>
 #include "Session_Control.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 struct Options
 {
@@ -63,7 +63,6 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -81,6 +80,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
+      Options options;
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
@@ -100,19 +100,24 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (coordinator.in ());
 
-      // If the ior_output_file exists, output the ior to it
+      // Write the IOR before activating the POA manager.
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
-          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file),
+                              1);
+          }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
       poa_manager->activate ();
 
       ACE_DEBUG ((LM_DEBUG, "Waiting for peers . . . "));
-      for (int i = 0;
+      for (int i {};
            i != 30 && !coordinator_impl->has_all_peers ();
            ++i)
         {
@@ -159,7 +164,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           Test::Session_List other_sessions (options.peer_count - 1);
           other_sessions.length (options.peer_count - 1);
           CORBA::ULong count {};
-          for (CORBA::ULong k = 0; k != options.peer_count; ++k)
+          for (CORBA::ULong k {}; k != options.peer_count; ++k)
             {
               if (k == j)
               {
@@ -175,7 +180,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "done.\n"));
 
       ACE_DEBUG ((LM_DEBUG, "Waiting for sessions . . .\n"));
-      for (int k = 0;
+      for (int k {};
            k != 300 && !session_control_impl->all_sessions_finished ();
            ++k)
         {

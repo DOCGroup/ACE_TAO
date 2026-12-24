@@ -15,7 +15,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class TYPE>
 TAO_Notify_PropertyBase_T<TYPE>::TAO_Notify_PropertyBase_T (char const *name)
-  : name_ (name), valid_(0)
+  : name_ (name)
 {
 }
 
@@ -33,9 +33,6 @@ TAO_Notify_PropertyBase_T<TYPE>::TAO_Notify_PropertyBase_T (
     valid_ (rhs.valid_)
 {
 }
-
-template <class TYPE>
-TAO_Notify_PropertyBase_T<TYPE>::~TAO_Notify_PropertyBase_T () = default;
 
 template <class TYPE> void
 TAO_Notify_PropertyBase_T<TYPE>::get (CosNotification::PropertySeq& prop_seq)
@@ -87,7 +84,7 @@ TAO_Notify_Property_T<TYPE>::set(CosNotification::PropertyValue const &value)
 
 template <class TYPE>
 TAO_Notify_StructProperty_T<TYPE>::TAO_Notify_StructProperty_T (char const *name)
-  :name_ (name), valid_(0)
+  :name_ (name)
 {
 }
 

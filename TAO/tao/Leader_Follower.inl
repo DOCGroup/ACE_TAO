@@ -7,12 +7,6 @@ ACE_INLINE
 TAO_Leader_Follower::TAO_Leader_Follower (TAO_ORB_Core *orb_core, TAO_New_Leader_Generator *new_leader_generator)
   : orb_core_ (orb_core),
     reverse_lock_ (lock_),
-    leaders_ (0),
-    clients_ (0),
-    reactor_ (0),
-    avoid_client_leader_ (false),
-    client_thread_is_leader_ (0),
-    event_loop_threads_waiting_ (0),
     event_loop_threads_condition_ (lock_),
     new_leader_generator_ (new_leader_generator)
 {
@@ -145,7 +139,7 @@ TAO_Leader_Follower::set_upcall_thread ()
 
   if (tss->event_loop_thread_ > 0)
     {
-      ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
+      ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
       this->reset_event_loop_thread_i (tss);
 
       this->elect_new_leader ();
@@ -156,7 +150,7 @@ TAO_Leader_Follower::set_upcall_thread ()
       // now always be the case since we implement leadership
       // abdication here) we can now give up leadership to allow a
       // waiting event thread to take over leaderpship
-      ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
+      ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
       this->reset_client_leader_thread ();
 
       this->elect_new_leader ();

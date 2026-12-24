@@ -6,7 +6,6 @@
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
 
-#include "ace/OS_NS_stdio.h"
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Strategies/SHMIOP_Endpoint.inl"
@@ -16,8 +15,6 @@
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_SHMIOP_Endpoint::~TAO_SHMIOP_Endpoint () = default;
 
 TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (ACE_MEM_Addr const &addr,
                                           int use_dotted_decimal_addresses)
@@ -88,7 +85,8 @@ TAO_SHMIOP_Endpoint::set (ACE_INET_Addr const &addr,
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - SHMIOP_Endpoint::set, ")
-                      ACE_TEXT ("- %p cannot determine hostname\n")));
+                      ACE_TEXT ("- %p cannot determine hostname\n"),
+                      ACE_TEXT ("get_host_name")));
         }
 
       char const *tmp = addr.get_host_addr ();
@@ -122,21 +120,7 @@ TAO_SHMIOP_Endpoint::set (ACE_INET_Addr const &addr,
 int
 TAO_SHMIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->host_.in ()) // chars in host name
-    + sizeof (':')                     // delimiter
-    + std::strlen ("65536")         // max port
-    + sizeof ('\0');
-
-  if (length < actual_len)
-  {
-    return -1;
-  }
-
-  ACE_OS::sprintf (buffer, "%s:%d",
-                   this->host_.in (), this->port_);
-
-  return 0;
+  return format_host_port (buffer, length, this->host_.in (), this->port_);
 }
 
 char const *

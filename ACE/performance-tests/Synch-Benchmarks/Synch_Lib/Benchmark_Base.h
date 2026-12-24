@@ -11,7 +11,7 @@
 
 # include "ace/Service_Repository.h"
 # include "ace/Service_Types.h"
-# include "ace/Atomic_Op.h"
+#include <atomic>
 # include "export_mac.h"
 # include "ace/TSS_T.h"
 
@@ -19,18 +19,10 @@
 
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
 
-using MT_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
+using MT_INT = std::atomic<int>;
 
 /// Provides a thread-specific value to compensate for POSIX Pthreads.
 class Thr_ID
-  // TITLE
-  //   A simple class that provides a thread-specific value in order
-  //   to compensate for POSIX Pthreads.
-  //
-  // DESCRIPTION
-  //   Pthreads are too lame to have a sensible scalar values for the
-  //   thread id.   Therefore, we have to
-  //   emulate this ourselves with this class (gag).
 {
 public:
   Thr_ID ();
@@ -38,8 +30,8 @@ public:
   Thr_ID (Thr_ID &&) = delete;
   Thr_ID &operator= (Thr_ID const &) = delete;
   Thr_ID &operator= (Thr_ID &&) = delete;
-  int thr_id ();
-  void thr_id (int);
+  int thr_id () const;
+  void thr_id (int const);
 
 private:
   int thr_id_;
@@ -67,32 +59,27 @@ public:
     PERFORMANCE
   };
 
-  int benchmark_type ();
-  // RTTI information of this module.
+  /// Returns the benchmark type.
+  int benchmark_type () const;
 
-  int thr_id ();
-  // Returns our thread id;
+  /// Returns the thread identifier.
+  int thr_id () const;
 
 protected:
-  Benchmark_Base (int type = BENCHMARK_BASE);
-  // Default ctor.
+  explicit Benchmark_Base (int const type = BENCHMARK_BASE);
 
-  int benchmark_type_;
-  // Store the RTTI info of this module.
+  /// RTTI value identifying this benchmark module.
+  int const benchmark_type_;
 
 #   if defined (ACE_HAS_PTHREADS) || defined (VXWORKS)
   /// Tracks this thread's virtual benchmark identifier.
   ACE_TSS<Thr_ID> id_;
-  // Keeps track of our "virtual" thread id...
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */
 };
 
 /// Identifies and configures a benchmark method.
 class SYNCHLIB_Export Benchmark_Method_Base : public Benchmark_Base
 {
-  // = TITLE
-  //     This class identifies itself as Benmarking Method class.
-  //     It defines a method as of how the test is setup and measured.
 public:
   Benchmark_Method_Base (Benchmark_Method_Base const &) = delete;
   Benchmark_Method_Base (Benchmark_Method_Base &&) = delete;

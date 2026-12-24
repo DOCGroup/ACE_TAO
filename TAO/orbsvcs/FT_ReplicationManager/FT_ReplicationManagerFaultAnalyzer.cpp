@@ -5,7 +5,6 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "FT_ReplicationManagerFaultAnalyzer.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/FT_NotifierC.h"
@@ -15,14 +14,14 @@
 #include "orbsvcs/PortableGroup/PG_Operators.h"
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "tao/debug.h"
+#include <cstring>
 #include <iostream>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::FT_ReplicationManagerFaultAnalyzer::FT_ReplicationManagerFaultAnalyzer (
-  TAO::FT_ReplicationManager const * replication_manager)
-  : replication_manager_ (
-      const_cast<TAO::FT_ReplicationManager *> (replication_manager))
+  TAO::FT_ReplicationManager * replication_manager)
+  : replication_manager_ (replication_manager)
 {
 }
 
@@ -36,10 +35,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::validate_event_type (
   CosNotification::StructuredEvent const & event)
 {
   // Delegate to base class.
-  //@@ Visual C++ 6.0 won't compile this if I include the namespace name
-  // on the base class.
-  // return TAO::FT_DefaultFaultAnalyzer::validate_event_type (event);
-  return FT_DefaultFaultAnalyzer::validate_event_type (event);
+  return TAO::FT_DefaultFaultAnalyzer::validate_event_type (event);
 }
 
 /// Analyze a fault event.
@@ -53,7 +49,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   CORBA::ULong item_count = filterable.length ();
   if (TAO_debug_level > 6)
   {
-    for (CORBA::ULong n_prop = 0; n_prop < item_count; ++n_prop)
+    for (CORBA::ULong n_prop {}; n_prop < item_count; ++n_prop)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
         ACE_TEXT("TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event: ")
@@ -112,19 +108,19 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   }
 
   // A specific object at a location failed.
-  if ((result == 0) && (fault_event_desc.object_at_location_failed))
+  if ((result == 0) && fault_event_desc.object_at_location_failed)
   {
     result = this->single_replica_failure (fault_event_desc);
   }
 
   // All objects at location failed.
-  if ((result == 0) && (fault_event_desc.all_at_location_failed))
+  if ((result == 0) && fault_event_desc.all_at_location_failed)
   {
     result = this->location_failure (fault_event_desc);
   }
 
   // All objects of type at location failed.
-  if ((result == 0) && (fault_event_desc.all_of_type_at_location_failed))
+  if ((result == 0) && fault_event_desc.all_of_type_at_location_failed)
   {
     result = this->type_failure (fault_event_desc);
   }
@@ -838,14 +834,14 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::add_members (
       FT_Location_Set valid_locations;
 
       // For each factory that can be used for this type...
-      for (CORBA::ULong f=0; f<factories_by_type->length(); ++f)
+      for (CORBA::ULong f {}; f<factories_by_type->length(); ++f)
       {
         // ...insert its location into valid_locations set.
         valid_locations.insert (factories_by_type[f].the_location);
       }
 
       // Now remove any locations where members already exist.
-      for (CORBA::ULong m=0; m<num_members; ++m)
+      for (CORBA::ULong m {}; m<num_members; ++m)
       {
         if (valid_locations.find (locations[m]))
           valid_locations.remove (locations[m]);
@@ -919,7 +915,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::location_failure (
       fault_event_desc.location.in());
 
     // Handle each one of them as a single replica failure.
-    for (CORBA::ULong i=0;
+    for (CORBA::ULong i {};
          result==0 && i<object_groups_at_location->length();
          ++i)
     {
@@ -985,7 +981,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::type_failure (
 
     // For each one, if it was of the same type as the failed type,
     // handle it as a single replica failure.
-    for (CORBA::ULong i=0;
+    for (CORBA::ULong i {};
          result==0 && i<object_groups_at_location->length();
          ++i)
     {

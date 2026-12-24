@@ -81,7 +81,7 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("i:"));
 
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     {
@@ -105,7 +105,7 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ClientApp::usage_statement()
+ClientApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
               "Usage:  %s [options]\n\n"

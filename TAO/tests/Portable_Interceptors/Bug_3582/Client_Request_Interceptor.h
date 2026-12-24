@@ -26,8 +26,7 @@ class Client_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Client_Request_Interceptor (char const *orb_id,
-                              char const *forward_str);
+  explicit Client_Request_Interceptor (char const *orb_id);
   Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;
@@ -70,11 +69,6 @@ private:
   /// Pseudo-reference to the ORB this interceptor is registered
   /// with.
   CORBA::ORB_var orb_ {};
-
-  /// The number of requests intercepted by this interceptor.
-  CORBA::ULong request_count_;
-
-  CORBA::String_var forward_str_;
 };
 
 #if defined(_MSC_VER)

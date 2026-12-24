@@ -6,8 +6,6 @@
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Strategies/DIOP_Endpoint.inl"
@@ -65,10 +63,6 @@ TAO_DIOP_Endpoint::set (ACE_INET_Addr const &addr,
 {
   char tmp_host[MAXHOSTNAMELEN + 1];
 
-#if defined (ACE_HAS_IPV6)
-  this->is_ipv6_decimal_ = false; // Reset
-#endif /* ACE_HAS_IPV6 */
-
   if (use_dotted_decimal_addresses
       || addr.get_host_name (tmp_host, sizeof (tmp_host)) != 0)
     {
@@ -93,18 +87,11 @@ TAO_DIOP_Endpoint::set (ACE_INET_Addr const &addr,
             }
           return -1;
         }
-      else
-        {
-          this->host_ = tmp;
-#if defined (ACE_HAS_IPV6)
-          if (addr.get_type () == PF_INET6)
-            this->is_ipv6_decimal_ = true;
-#endif /* ACE_HAS_IPV6 */
-        }
+      this->host (tmp);
     }
   else
     {
-      this->host_ = CORBA::string_dup (tmp_host);
+      this->host (tmp_host);
     }
 
   this->port_ = addr.get_port_number ();
@@ -115,30 +102,11 @@ TAO_DIOP_Endpoint::set (ACE_INET_Addr const &addr,
 int
 TAO_DIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->host_.in ()) // chars in host name
-    + sizeof (':')                     // delimiter
-    + std::strlen ("65536")         // max port
-    + sizeof ('\0');
-
 #if defined (ACE_HAS_IPV6)
-  if (this->is_ipv6_decimal_)
-    actual_len += 2; // '[' + ']'
-#endif /* ACE_HAS_IPV6 */
-
-  if (length < actual_len)
-    return -1;
-
-#if defined (ACE_HAS_IPV6)
-  if (this->is_ipv6_decimal_)
-    ACE_OS::sprintf (buffer, "[%s]:%d",
-                     this->host_.in (), this->port_);
-  else
-#endif /* ACE_HAS_IPV6 */
-  ACE_OS::sprintf (buffer, "%s:%d",
-                   this->host_.in (), this->port_);
-
-  return 0;
+  return format_host_port (buffer, length, this->host_.in (), this->port_, this->is_ipv6_decimal_);
+#else
+  return format_host_port (buffer, length, this->host_.in (), this->port_);
+#endif
 }
 
 char const *
@@ -146,8 +114,7 @@ TAO_DIOP_Endpoint::host (char const *h)
 {
   this->host_ = h;
 #if defined (ACE_HAS_IPV6)
-  if (std::strchr (h, ':') != nullptr)
-    this->is_ipv6_decimal_ = true;
+  this->is_ipv6_decimal_ = this->host_.in () != nullptr && std::strchr (this->host_.in (), ':') != nullptr;
 #endif /* ACE_HAS_IPV6 */
 
   return this->host_.in ();
@@ -249,8 +216,7 @@ TAO_DIOP_Endpoint::object_addr_i () const
   bool is_ipv4_decimal_ {};
   if (!this->is_ipv6_decimal_)
     {
-      is_ipv4_decimal_ =
-        std::strspn (this->host_.in (), ".0123456789") == std::strlen (this->host_.in ());
+      is_ipv4_decimal_ = std::strspn (this->host_.in (), ".0123456789") == std::strlen (this->host_.in ());
     }
 
   // If this is *not* an IPv4 decimal address at first try to

@@ -7,6 +7,8 @@
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 
+#ifndef TAO_AVSTREAMS_ASYNCH_THREE_STAGE_RECEIVER_H
+#define TAO_AVSTREAMS_ASYNCH_THREE_STAGE_RECEIVER_H
 
 #include "Connection_Manager.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -23,7 +25,7 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  Receiver_Callback ();
+  Receiver_Callback () = default;
   Receiver_Callback (Receiver_Callback const &) = delete;
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
   Receiver_Callback (Receiver_Callback &&) = delete;
@@ -39,7 +41,7 @@ public:
 
 private:
   /// Keeping a count of the incoming frames.
-  int frame_count_;
+  int frame_count_ {1};
 };
 
 /**
@@ -52,7 +54,12 @@ private:
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
-  // Create a receiver application callback.
+  Receiver_StreamEndPoint () = default;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
+  /// Return the receiver's application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -72,21 +79,20 @@ private:
 class Receiver
 {
 public:
-  Receiver ();
-  ~Receiver ();
+  Receiver () = default;
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
   Receiver &operator= (Receiver &&) = delete;
 
   /// Initialize data components.
-  int init (int argc, ACE_TCHAR *argv[]);
+  int init ();
 
   /// Parse args.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Name of the output file.
-  ACE_TString output_file_name ();
+  ACE_TString const &output_file_name () const;
 
 protected:
   /// Connection manager.
@@ -96,23 +102,15 @@ protected:
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
-  /// The receiver MMDevice.
-  AVStreams::MMDevice_var mmdevice_obj_;
+  struct Options
+  {
+    ACE_TString output_file_name {ACE_TEXT ("output")};
+    ACE_TString addr_file {ACE_TEXT ("addr_file")};
+    ACE_CString sender_name {"distributer"};
+    ACE_CString receiver_name {"receiver"};
+  };
 
-  /// Receiver MMDevice.
-  TAO_MMDevice *mmdevice_;
-
-  /// The sender MMDevice
-  AVStreams::MMDevice_var sender_mmdevice_;
-
-  /// File name of the file into which received data is written.
-  ACE_TString output_file_name_;
-
-  ACE_TString addr_file_;
-
-  /// Sender name.
-  ACE_CString sender_name_;
-
-  /// Receiver name.
-  ACE_CString receiver_name_;
+  Options options_;
 };
+
+#endif /* TAO_AVSTREAMS_ASYNCH_THREE_STAGE_RECEIVER_H */

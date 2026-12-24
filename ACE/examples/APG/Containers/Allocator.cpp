@@ -2,6 +2,7 @@
 #include "ace/Malloc_T.h"
 #include "ace/Synch.h" // Needed for the lock.
 #include "DataElement.h"
+#include <memory>
 
 class StackExample
 {
@@ -20,23 +21,23 @@ int StackExample::run ()
 {
   ACE_TRACE ("StackExample::run");
 
-  ACE_Allocator *allocator = nullptr;
+  ACE_Allocator *allocator_raw {};
   size_t const block_size = sizeof (ACE_Node<DataElement>);
   ACE_NEW_RETURN
-    (allocator,
+    (allocator_raw,
      ACE_Dynamic_Cached_Allocator<ACE_Null_Mutex>
        (100 + 1, block_size),
      -1);
+  std::unique_ptr<ACE_Allocator> const allocator {allocator_raw};
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n# of live objects %d\n"),
               DataElement::numOfActiveObjects ()));
 
-  ACE_TEST_ASSERT (this->runUnboundedStack (allocator) != -1);
+  ACE_TEST_ASSERT (this->runUnboundedStack (allocator.get ()) != -1);
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n# of live objects %d\n"),
               DataElement::numOfActiveObjects ()));
 
-  delete allocator;
   return 0;
 }
 // Listing 1
@@ -61,10 +62,8 @@ int StackExample::runUnboundedStack (ACE_Allocator* allocator)
         }
     }
 
-  void* furtherMemory = nullptr;
-  furtherMemory = allocator->malloc
-    (sizeof(ACE_Node<DataElement>));
-  ACE_TEST_ASSERT (furtherMemory == nullptr);
+  void *further_memory = allocator->malloc (sizeof (ACE_Node<DataElement>));
+  ACE_TEST_ASSERT (further_memory == nullptr);
 
   // No memory left..
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%p\n"),
@@ -77,9 +76,8 @@ int StackExample::runUnboundedStack (ACE_Allocator* allocator)
       ustack.pop (e);
     }
 
-  furtherMemory =
-    allocator->malloc (sizeof (ACE_Node<DataElement>));
-  ACE_TEST_ASSERT (furtherMemory != nullptr);
+  further_memory = allocator->malloc (sizeof (ACE_Node<DataElement>));
+  ACE_TEST_ASSERT (further_memory != nullptr);
 
   return 0;
 }

@@ -119,9 +119,14 @@ public:
 
     ~ACE_QtReactor () override;
 
+    ACE_QtReactor (ACE_QtReactor const &) = delete;
+    ACE_QtReactor (ACE_QtReactor &&) = delete;
+    ACE_QtReactor &operator = (ACE_QtReactor const &) = delete;
+    ACE_QtReactor &operator = (ACE_QtReactor &&) = delete;
     void qapplication (QApplication *qapp);
 
-    // = Timer operations.
+    /// @name Timer operations
+    /// @{
     long schedule_timer (ACE_Event_Handler *handler,
         void const *arg,
         ACE_Time_Value const &delay_time,
@@ -130,6 +135,7 @@ public:
     int cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close = 1) override;
 
     int cancel_timer (long timer_id, void const **arg = nullptr, int dont_call_handle_close = 1) override;
+    /// @}
 
 protected:
     /// Register a single @a handler.
@@ -163,13 +169,11 @@ protected:
         ACE_Select_Reactor_Handle_Set &handle_set,
         int ops) override;
 
-    int set_enable_flag_by_mask (int flag_value, ACE_HANDLE handle, ACE_Reactor_Mask mask);
+    int set_enable_flag_by_mask (bool enabled, ACE_HANDLE handle, ACE_Reactor_Mask mask);
     void create_notifiers_for_handle (ACE_HANDLE handle);
     void destroy_notifiers_for_handle (ACE_HANDLE handle);
 
-    // Wait for Qt events to occur
-
-    /// Some Qt stuff that we need to have
+    /// Borrowed from the application owner.
     QApplication *qapp_ {};
 
     /// Typedef of a map.
@@ -185,6 +189,7 @@ protected:
     MAP exception_notifier_;
 
     /// The timer class that would provide timer-signals & single-shot timers
+    /// Owned timer, recreated when the next timeout changes.
     QTimer *qtime_ {};
 
 private:
@@ -199,10 +204,6 @@ private:
     /// Must be called from a Qt slot method.
     ACE_HANDLE handle_from_sender () const;
 #endif
-
-    /// Deny access since member-wise won't work...
-    ACE_QtReactor (const ACE_QtReactor &);
-    ACE_QtReactor &operator= (const ACE_QtReactor &);
 
 private slots:
     /// @name Qt signal callbacks

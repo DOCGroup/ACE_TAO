@@ -9,15 +9,11 @@
 #include "ace/Process_Semaphore.h"
 #include "ace/OS_NS_unistd.h"
 
+#include <cstdio>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // TAO_AV_Endpoint_Reactive_Strategy
-// ----------------------------------------------------------------------
-
-template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
-TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::
-  TAO_AV_Endpoint_Reactive_Strategy () = default;
 
 template <class T_StreamEndpoint, class T_VDev, class T_MediaCtrl>
 TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::~TAO_AV_Endpoint_Reactive_Strategy ()
@@ -323,10 +319,7 @@ TAO_AV_Endpoint_Reactive_Strategy_B<T_StreamEndpoint, T_VDev, T_MediaCtrl>::crea
 template <class T_StreamEndpoint_B, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process ()
   : stream_endpoint_name_ (0),
-    pid_ (-1),
-    stream_endpoint_(0),
-    vdev_ (0),
-    media_ctrl_ (0)
+    pid_ (-1)
 {
   this->pid_ = ACE_OS::getpid ();
   if (this->pid_ == 0)
@@ -423,20 +416,29 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activate_objects 
 
       // activate the stream_endpoint
       CORBA::String_var stream_endpoint_ior = this->activate_with_poa (this->stream_endpoint_);
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-                                           "(%P|%t)TAO_AV_Child_Process::activate_objects,stream_endpoint_ior :%s\n",
-                                           stream_endpoint_ior.in ()));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                          "(%P|%t)TAO_AV_Child_Process::activate_objects,stream_endpoint_ior :%C\n",
+                          stream_endpoint_ior.in ()));
+        }
 
       // activate the vdev
       CORBA::String_var vdev_ior = this->activate_with_poa (this->vdev_);
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-                                           "(%P|%t)TAO_AV_Child_Process::activate_objects, vdev ior is :%s\n",
-                                           vdev_ior.in ()));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)TAO_AV_Child_Process::activate_objects, vdev ior is "
+                                    ":%C\n", vdev_ior.in ()));
+        }
 
       // activate the media controller
       CORBA::String_var media_ctrl_ior = this->activate_with_poa (this->media_ctrl_);
 
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)TAO_AV_Child_Process::activate_objects,media_ctrl_ior is: %s\n",media_ctrl_ior.in ()));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG (
+            (LM_DEBUG, "(%P|%t)TAO_AV_Child_Process::activate_objects,media_ctrl_ior is: %C\n", media_ctrl_ior.in ()));
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -480,13 +482,12 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::register_vdev ()
   try
     {
       char vdev_name [BUFSIZ];
-      ACE_OS::sprintf (vdev_name,
-                       "%s:%s:%ld",
-                       "VDev",
-                       this->host_,
-                       static_cast<long> (this->pid_));
+      std::sprintf (vdev_name, "%s:%s:%ld", "VDev", this->host_, static_cast<long> (this->pid_));
 
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",vdev_name));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)%C\n", vdev_name));
+        }
       // create the name
       this->vdev_name_.length (1);
       this->vdev_name_ [0].id = CORBA::string_dup (vdev_name);
@@ -555,15 +556,12 @@ TAO_AV_Child_Process  <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::release_semapho
   char sem_str [BUFSIZ];
 
   long pid = this->pid_;
-  ACE_OS::sprintf (sem_str,
-                   "%s:%s:%ld",
-                   "TAO_AV_Process_Semaphore",
-                   this->host_,
-                   pid);
+  std::sprintf (sem_str, "%s:%s:%ld", "TAO_AV_Process_Semaphore", this->host_, pid);
 
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-              "(%P|%t) semaphore is %s\n",
-              sem_str));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) semaphore is %C\n", sem_str));
+    }
 
   // Release the lock on which the server is waiting
   ACE_Process_Semaphore semaphore (0, // 0 means that the semaphore is
@@ -572,11 +570,8 @@ TAO_AV_Child_Process  <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::release_semapho
 
   if (semaphore.release () == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) Error releasing semaphore %s: %p\n",
-                         sem_str,
-                         "semaphore.release ()"),
-                        -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Error releasing semaphore %C: %p\n",
+                            sem_str, ACE_TEXT ("semaphore.release ()")), -1);
     }
 
   return 0;
@@ -693,13 +688,12 @@ template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process_A<T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process_A ()
 {
   char stream_endpoint_name[BUFSIZ];
-  ACE_OS::sprintf (stream_endpoint_name,
-                   "%s:%s:%ld",
-                   "Stream_Endpoint_A",
-                   this->host_,
-                   static_cast<long> (this->pid_));
+  std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_A", this->host_, static_cast<long> (this->pid_));
 
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)%C\n", stream_endpoint_name));
+    }
   this->stream_endpoint_name_.length (1);
   this->stream_endpoint_name_ [0].id = CORBA::string_dup (stream_endpoint_name);
 }
@@ -715,13 +709,12 @@ template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process_B<T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process_B ()
 {
   char stream_endpoint_name[BUFSIZ];
-  ACE_OS::sprintf (stream_endpoint_name,
-                   "%s:%s:%ld",
-                   "Stream_Endpoint_B",
-                   this->host_,
-                   static_cast<long> (this->pid_));
+  std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_B", this->host_, static_cast<long> (this->pid_));
 
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)%s\n",stream_endpoint_name));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)%C\n", stream_endpoint_name));
+    }
   this->stream_endpoint_name_.length (1);
   this->stream_endpoint_name_ [0].id = CORBA::string_dup (stream_endpoint_name);
 }

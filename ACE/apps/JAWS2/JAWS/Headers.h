@@ -8,19 +8,12 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-// Use scenario --
-
-// Parse_Headers will parse out a header name and then will want to
-// update "last header data" in Header_Info.  At this point, only the
-// header name is strdup'd.
-
-// Parse_Headers will then append additional data to the header value
-// until the header value of "last header data" is done.
-
-// Parse_Headers will notify Header_Info that "last header data" is
-// done and is ready to be inserted into the Headers data structure.
-// At this point, the header value is strdup'd.
-
+/**
+ * Owns a parsed HTTP header's name and value.
+ *
+ * Parse_Headers builds the name and value in Header_Info, then inserts the
+ * completed header into the header table.
+ */
 class JAWS_Export JAWS_Header_Data
 {
 public:
@@ -41,8 +34,9 @@ public:
   void header_type (int type);
 
 private:
-  const char * header_name_;
-  const char * header_value_;
+  /// Owns the buffers returned by ACE_OS::strdup.
+  char *header_name_;
+  char *header_value_;
   int header_type_;
 };
 

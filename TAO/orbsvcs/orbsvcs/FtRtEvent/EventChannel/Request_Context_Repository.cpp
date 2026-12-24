@@ -64,7 +64,7 @@ get_object_id(CORBA::Any_var a)
 {
   FtRtecEventChannelAdmin::ObjectId const *object_id {};
 
-  if ((a.in() >>= object_id) == 0)
+  if (!(a.in () >>= object_id))
   {
     throw CORBA::NO_MEMORY();
   }

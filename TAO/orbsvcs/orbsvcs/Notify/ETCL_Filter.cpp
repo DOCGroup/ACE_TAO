@@ -1,10 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstdlib>
 #include "orbsvcs/Notify/ETCL_Filter.h"
 #include "tao/debug.h"
 #include "orbsvcs/Notify/Notify_Constraint_Visitors.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
+#include <cstdlib>
 #include <memory>
+#include <vector>
 
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
@@ -84,8 +85,7 @@ TAO_Notify_Constraint_Expr::release ()
 TAO_Notify_ETCL_Filter::TAO_Notify_ETCL_Filter (PortableServer::POA_ptr poa,
                                                 char const *constraint_grammar,
                                                 TAO_Notify_Object::ID const& id)
-  :constraint_expr_ids_ (0),
-   poa_ (PortableServer::POA::_duplicate (poa)),
+  : poa_ (PortableServer::POA::_duplicate (poa)),
    id_ (id),
    grammar_ (constraint_grammar)
 {
@@ -215,7 +215,7 @@ TAO_Notify_ETCL_Filter::add_constraints (
   if (TAO_debug_level > 0)
   {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("constraint_length = %d\n"),
+                  ACE_TEXT ("constraint_length = %u\n"),
                   constraint_length));
   }
 
@@ -277,7 +277,7 @@ TAO_Notify_ETCL_Filter::modify_constraints (
     }
 
   // Remove previous entries and save them in case we need to reinstate them.
-  ACE_Array<TAO_Notify_Constraint_Expr*> constr_saved (modify_list.length ());
+  std::vector<TAO_Notify_Constraint_Expr*> constr_saved (modify_list.length (), nullptr);
   TAO_Notify_Constraint_Expr* constr_expr {};
 
   for (index = 0; index < modify_list.length (); ++index)
@@ -324,7 +324,7 @@ TAO_Notify_ETCL_Filter::modify_constraints (
     }
 
   // Delete the old constraints.
-  for (index = 0; index < constr_saved.max_size (); ++index)
+  for (index = 0; index < constr_saved.size (); ++index)
     {
       delete constr_saved[index];
     }
@@ -529,7 +529,7 @@ TAO_Notify_ETCL_Filter::save_persistent (TAO_Notify::Topology_Saver &saver)
     int index {};
     CONSTRAINT_EXPR_LIST::ITERATOR iterator (this->constraint_expr_list_);
 
-    for (CONSTRAINT_EXPR_LIST::ENTRY *entry = nullptr;
+    for (CONSTRAINT_EXPR_LIST::ENTRY *entry {};
       iterator.next (entry) != 0;
       iterator.advance (), ++index)
     {

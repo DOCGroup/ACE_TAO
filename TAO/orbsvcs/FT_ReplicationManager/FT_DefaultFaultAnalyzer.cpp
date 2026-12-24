@@ -5,7 +5,6 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "FT_DefaultFaultAnalyzer.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/FT_NotifierC.h"
@@ -13,11 +12,10 @@
 #include "orbsvcs/FT_ReplicationManagerC.h"
 #include "orbsvcs/FT_ReplicationManager/FT_FaultEventDescriptor.h"
 #include "tao/debug.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO::FT_DefaultFaultAnalyzer::FT_DefaultFaultAnalyzer () = default;
 
 TAO::FT_DefaultFaultAnalyzer::~FT_DefaultFaultAnalyzer () = default;
 

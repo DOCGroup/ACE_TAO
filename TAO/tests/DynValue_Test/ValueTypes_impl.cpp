@@ -1,10 +1,6 @@
 #include "ValueTypes_impl.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 
-//============= "BaseValue" Value Type implimentation =======
-
-BaseValue_impl::~BaseValue_impl () = default;
-
 CORBA::ValueBase *
 BaseValue_impl::_copy_value ()
 {
@@ -36,10 +32,6 @@ CORBA::ValueBase * BaseValue_Factory::create_for_unmarshal ()
   return vb;
 }
 
-//============= "Nested" Value Type implimentation =======
-
-NestedValue_impl::~NestedValue_impl () = default;
-
 CORBA::ValueBase * NestedValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
@@ -62,10 +54,6 @@ CORBA::ValueBase * NestedValue_Factory::create_for_unmarshal ()
   return vb;
 }
 
-//============= "Null" Value Type implimentation =======
-
-NullValue_impl::~NullValue_impl () = default;
-
 CORBA::ValueBase * NullValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
@@ -84,10 +72,6 @@ CORBA::ValueBase * NullValue_Factory::create_for_unmarshal ()
   ACE_NEW_THROW_EX (vb, NullValue_impl (), CORBA::NO_MEMORY ());
   return vb;
 }
-
-//============= "Trunc" Value Type implimentation =======
-
-Trunc_impl::~Trunc_impl () = default;
 
 CORBA::ValueBase * Trunc_impl::_copy_value ()
 {
@@ -118,15 +102,15 @@ Trunc_impl::print ()
               ACE_TEXT ("BaseValue (Base_us1 %u, Base_us2 %u) ")
               ACE_TEXT ("Trunc (Trunc_bl (long %d), ")
               ACE_TEXT ("Trunc_nested (Nested_s1 %d, Nested_s2 %d), ")
-              ACE_TEXT ("3xTrunc_null (%x %x %x))\n"),
+              ACE_TEXT ("3xTrunc_null (%d %d %d))\n"),
               this->Base_us1 (),
               this->Base_us2 (),
               this->Trunc_bl ()->_value (),
               this->Trunc_nested ()->Nested_s1 (),
               this->Trunc_nested ()->Nested_s2 (),
-              (void *) this->Trunc_null1(),
-              (void *) this->Trunc_null2(),
-              (void *) this->Trunc_null3()  ));
+              this->Trunc_null1 () != nullptr,
+              this->Trunc_null2 () != nullptr,
+              this->Trunc_null3 () != nullptr));
 }
 
 char const * Trunc_Factory::id () const

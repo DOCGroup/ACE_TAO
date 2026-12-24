@@ -17,7 +17,7 @@
 void
 sleep_with_reactor (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now ()
+  std::chrono::steady_clock::time_point const deadline = std::chrono::steady_clock::now ()
     + std::chrono::seconds (seconds);
   while (std::chrono::steady_clock::now () < deadline)
     {
@@ -163,7 +163,7 @@ tc3_activity_on_reuse (CORBA::ORB_ptr orb, Test::Echo_ptr echo, Test::Echo_ptr e
   bool ok = true;
 
   // Spaced reuse crosses scan intervals; check before the next invocation.
-  for (int i = 0; i < loop_count; ++i)
+  for (int i {}; i < loop_count; ++i)
     {
       ok &= echo->ping (0, 2, echo2, 0, 2, 1);
       if (i + 1 < loop_count)

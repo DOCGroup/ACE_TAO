@@ -49,9 +49,8 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
   int ace_sched_policy = ACE_SCHED_OTHER;
   long sched_policy = THR_SCHED_DEFAULT;
   long scope_policy = THR_SCOPE_PROCESS;
-  int curarg = 0;
   ACE_Time_Value dynamic_thread_time {};
-  TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_INFINITIVE;
+  TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan {TAO_RT_ORBInitializer::TAO_RTCORBA_DT_INFINITIVE};
 
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
@@ -59,8 +58,8 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
   while (arg_shifter.is_anything_left ())
     {
       ACE_TCHAR const *current_arg {};
-      if (0 != (current_arg = arg_shifter.get_the_parameter
-                  (ACE_TEXT("-ORBPriorityMapping"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ORBPriorityMapping"));
+      if (current_arg != nullptr)
         {
           ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
@@ -89,9 +88,10 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
                         name));
             }
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter
-                                 (ACE_TEXT("-ORBSchedPolicy"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ORBSchedPolicy"));
+      if (current_arg != nullptr)
         {
           ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
@@ -120,9 +120,10 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
                         name));
             }
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter
-                                 (ACE_TEXT("-ORBScopePolicy"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ORBScopePolicy"));
+      if (current_arg != nullptr)
         {
           ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
@@ -143,9 +144,10 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
                         name));
             }
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter
-                                 (ACE_TEXT("-RTORBNetworkPriorityMapping"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-RTORBNetworkPriorityMapping"));
+      if (current_arg != nullptr)
         {
           ACE_TCHAR const * const name = current_arg;
           if (ACE_OS::strcasecmp (name,
@@ -155,18 +157,20 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
                 TAO_RT_ORBInitializer::TAO_NETWORK_PRIORITY_MAPPING_LINEAR;
             }
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter
-                                   (ACE_TEXT("-RTORBDynamicThreadIdleTimeout"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-RTORBDynamicThreadIdleTimeout"));
+      if (current_arg != nullptr)
         {
           ACE_TCHAR const * const name = current_arg;
           int const timeout = ACE_OS::atoi (name);
           dynamic_thread_time = ACE_Time_Value (0, timeout);
           lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_IDLE;
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter
-                                   (ACE_TEXT("-RTORBDynamicThreadRunTime"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-RTORBDynamicThreadRunTime"));
+      if (current_arg != nullptr)
         {
           ACE_TCHAR const * const name = current_arg;
           int const timeout = ACE_OS::atoi (name);
@@ -174,17 +178,18 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
           lifespan = TAO_RT_ORBInitializer::TAO_RTCORBA_DT_FIXED;
           arg_shifter.consume_arg ();
         }
-    else
-      {
-        arg_shifter.ignore_arg ();
-        if (TAO_debug_level > 0)
+      else
         {
-          TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT("RT_ORB_Loader: Unknown option ")
-                      ACE_TEXT("<%s>.\n"),
-                      argv[curarg]));
+          ACE_TCHAR const * const unknown_arg = arg_shifter.get_current ();
+          arg_shifter.ignore_arg ();
+          if (TAO_debug_level > 0)
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                             ACE_TEXT("RT_ORB_Loader: Unknown option ")
+                             ACE_TEXT("<%s>.\n"),
+                             unknown_arg));
+            }
         }
-      }
     }
 
   // Register the ORB initializer.

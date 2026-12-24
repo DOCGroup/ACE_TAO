@@ -6,8 +6,8 @@
 #include "tao/PortableServer/Root_POA.h"
 #include <iostream>
 
-PortableServer::POA_ptr
-createPOA (PortableServer::POA_ptr root_poa, char const * poa_name)
+PortableServer::POA_var
+create_poa (PortableServer::POA_ptr root_poa, char const *poa_name)
 {
   PortableServer::LifespanPolicy_var life =
     root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
@@ -20,14 +20,13 @@ createPOA (PortableServer::POA_ptr root_poa, char const * poa_name)
   pols[0] = PortableServer::LifespanPolicy::_duplicate (life.in ());
   pols[1] = PortableServer::IdAssignmentPolicy::_duplicate (assign.in ());
 
-  PortableServer::POAManager_var mgr = root_poa->the_POAManager();
-  PortableServer::POA_var poa =
-    root_poa->create_POA(poa_name, mgr.in(), pols);
+  PortableServer::POAManager_var const manager = root_poa->the_POAManager ();
+  PortableServer::POA_var poa = root_poa->create_POA (poa_name, manager.in (), pols);
 
   life->destroy ();
   assign->destroy ();
 
-  return poa._retn();
+  return poa;
 }
 
 int
@@ -40,11 +39,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-    PortableServer::POAManager_var mgr = root_poa->the_POAManager();
+    PortableServer::POAManager_var const manager = root_poa->the_POAManager ();
 
-    char const * poa_name = "MessengerService";
+    constexpr char poa_name[] = "MessengerService";
 
-    PortableServer::POA_var const messenger_poa = createPOA(root_poa.in(), poa_name);
+    PortableServer::POA_var const messenger_poa = create_poa (root_poa.in (), poa_name);
 
     PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
@@ -81,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     //
     // Stop discarding requests.
     //
-    mgr->activate();
+    manager->activate ();
 
     std::cout << "Messenger server ready." << std::endl;
 
@@ -89,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     std::cout << "Messenger server shutting down." << std::endl;
 
-    root_poa->destroy(1,1);
+    root_poa->destroy (true, true);
     orb->destroy ();
   }
   catch (CORBA::Exception const &ex)

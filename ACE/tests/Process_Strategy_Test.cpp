@@ -27,8 +27,8 @@
  */
 
 #include "test_config.h"
-#include "ace/OS_NS_string.h"
 #include <cstring>
+#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Acceptor.h"
 #include "ace/Handle_Set.h"
@@ -69,8 +69,10 @@ connection_completed ()
 
   // If all connections have been serviced.
   if (connections == ACE_MAX_ITERATIONS + 1)
-    // Make sure that the event loop is interrupted.
-    ACE_Reactor::instance()->wakeup_all_threads ();
+    {
+      // Make sure that the event loop is interrupted.
+      ACE_Reactor::instance()->wakeup_all_threads ();
+    }
 }
 
 Process_Strategy::Process_Strategy (size_t n_processes,
@@ -157,45 +159,44 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_OS::strcat (this->filename_, ACE_TEXT ("process_strategy_test_temp"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
-      {
-      case 'c':
-        if (ACE_OS::strcmp (get_opt.opt_arg (),
-                            ACE_TEXT ("REACTIVE")) == 0)
-          {
-            OPTIONS::instance ()->concurrency_type (Options::REACTIVE);
-          }
+    {
+      switch (c)
+        {
+        case 'c':
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("REACTIVE")) == 0)
+            {
+              OPTIONS::instance ()->concurrency_type (Options::REACTIVE);
+            }
 #if !defined (ACE_LACKS_FORK)
-        else if (ACE_OS::strcmp (get_opt.opt_arg (),
-                                 ACE_TEXT ("PROCESS")) == 0)
-          {
-            OPTIONS::instance ()->concurrency_type (Options::PROCESS);
-          }
+          else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("PROCESS")) == 0)
+            {
+              OPTIONS::instance ()->concurrency_type (Options::PROCESS);
+            }
 #endif /* !ACE_LACKS_FORK */
 #if defined (ACE_HAS_THREADS)
-        else if (ACE_OS::strcmp (get_opt.opt_arg (),
-                                 ACE_TEXT ("THREAD")) == 0)
-          {
-            OPTIONS::instance ()->concurrency_type (Options::THREAD);
-          }
+          else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("THREAD")) == 0)
+            {
+              OPTIONS::instance ()->concurrency_type (Options::THREAD);
+            }
 #endif /* ACE_HAS_THREADS */
-        else
-          {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("WARNING: concurrency strategy \"%s\" ")
-                        ACE_TEXT ("is not supported\n"),
-                        get_opt.opt_arg ()));
-          }
-        break;
-      case 'f':
-        ACE_OS::strcpy (this->filename_, get_opt.opt_arg ());
-        break;
-      default:
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("usage: %n [-f (filename)] ")
-                    ACE_TEXT ("[-c (concurrency strategy)]\n%a"), 1));
+          else
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("WARNING: concurrency strategy \"%s\" ")
+                          ACE_TEXT ("is not supported\n"),
+                          get_opt.opt_arg ()));
+            }
+          break;
+        case 'f':
+          ACE_OS::strcpy (this->filename_, get_opt.opt_arg ());
+          break;
+        default:
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("usage: %n [-f (filename)] ")
+                      ACE_TEXT ("[-c (concurrency strategy)]\n%a"), 1));
           /* NOTREACHED */
-      }
+        }
+    }
 
   // Initialize the file lock.  Note that this object lives beyond the
   // lifetime of the Acceptor.
@@ -214,12 +215,10 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
               this->filename_,
               this->file_lock_.get_handle ()));
 
-  int count = 0;
+  int count {};
 
   // Store the initial value of the count in the file.
-  if (ACE_OS::write (this->file_lock_.get_handle (),
-                     &count,
-                     sizeof count) != static_cast<ssize_t> (sizeof count))
+  if (ACE_OS::write (this->file_lock_.get_handle (), &count, sizeof count) != static_cast<ssize_t> (sizeof count))
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
@@ -240,6 +239,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       break;
 #else
       ACE_TEST_ASSERT ("PROCESS invalid on this platform" == 0);
+      [[fallthrough]];
 #endif /* !defined (ACE_LACKS_FORK) */
     case Options::THREAD:
 #if defined (ACE_HAS_THREADS)
@@ -252,6 +252,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       break;
 #else
       ACE_TEST_ASSERT (!"THREAD invalid on this platform");
+      [[fallthrough]];
 #endif /* !ACE_HAS_THREADS */
     case Options::REACTIVE:
       // Settle for the purely Reactive strategy.
@@ -482,9 +483,11 @@ Counting_Service::open (void *)
       ACE_OS::exit (0);
     }
   else if (OPTIONS::instance ()->concurrency_type () == Options::THREAD)
-    // We need to set this to 0 so that our <shutdown> method doesn't
-    // try to deregister <this> from the Reactor.
-    this->reactor (nullptr);
+    {
+      // We need to set this to 0 so that our <shutdown> method doesn't
+      // try to deregister <this> from the Reactor.
+      this->reactor (nullptr);
+    }
   return 0;
 }
 
@@ -492,13 +495,11 @@ Counting_Service::open (void *)
 
 // Execute the client tests.
 
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr =
-    reinterpret_cast<ACE_INET_Addr *> (arg);
-  ACE_INET_Addr server_addr (remote_addr->get_port_number (),
-                             ACE_DEFAULT_SERVER_HOST);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr server_addr (remote_addr->get_port_number (), ACE_DEFAULT_SERVER_HOST);
   ACE_SOCK_Stream stream;
   ACE_SOCK_Connector connector;
 
@@ -510,10 +511,9 @@ client (void *arg)
   for (i = 0; i < ACE_MAX_ITERATIONS; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) client iteration %d\n"),
+                  ACE_TEXT ("(%P|%t) client iteration %B\n"),
                   i));
-      if (connector.connect (stream,
-                             server_addr) == -1)
+      if (connector.connect (stream, server_addr) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p\n"),
@@ -606,13 +606,13 @@ client (void *arg)
       size_t const count = ACE_OS::atoi (ACE_OS::strrchr (ACE_TEXT_CHAR_TO_TCHAR (buf), ACE_TEXT (' ')));
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) count = %d\n"),
+                  ACE_TEXT ("(%P|%t) count = %B\n"),
                   count));
       // Make sure that the count is correct.
       if (count != ACE_MAX_ITERATIONS)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Error: Count invalid, has %d expected %d\n"),
+                             ACE_TEXT ("Error: Count invalid, has %B expected %d\n"),
                              count, ACE_MAX_ITERATIONS),
                             0);
         }
@@ -629,7 +629,7 @@ client (void *arg)
   // Remove the filename.
   ACE_OS::unlink (OPTIONS::instance ()->filename ());
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Performs the server activities.
@@ -645,12 +645,14 @@ done ()
 ACE_THR_FUNC_RETURN
 server (void *)
 {
-  int result = 0;
+  int result {};
   ACE_Reactor::instance ()->owner (ACE_Thread::self ());
 
   while (!done () && result != -1)
-    // Run the main event loop.
-    result = ACE_Reactor::instance ()->handle_events ();
+    {
+      // Run the main event loop.
+      result = ACE_Reactor::instance ()->handle_events ();
+    }
 
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -698,7 +700,8 @@ run_main (int argc, ACE_TCHAR *argv[])
 
 #if !defined (ACE_LACKS_FORK)
       // We're running the client and serve as separate processes.
-      pid_t const pid = ACE::fork (ACE_TEXT ("child"), 1); // Avoid zombies.
+      pid_t const pid = ACE::fork (ACE_TEXT ("child"),
+                                   1); // Avoid zombies.
 
       switch (pid)
         {
@@ -719,15 +722,15 @@ run_main (int argc, ACE_TCHAR *argv[])
         }
 #elif defined (ACE_HAS_THREADS)
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           (void *) 0,
+          (server,
+           nullptr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed")));
 
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
+          (client,
            &server_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,

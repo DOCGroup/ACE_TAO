@@ -303,7 +303,7 @@ void
 TAO_CosNotify_Service::set_threads (CosNotification::QoSProperties &qos, int threads)
 {
   NotifyExt::ThreadPoolParams tp_params =
-    {NotifyExt::CLIENT_PROPAGATED, 0, 0, (unsigned)threads, 0, 0, 0, 0, 0 };
+    {NotifyExt::CLIENT_PROPAGATED, 0, 0, (unsigned)threads, 0, 0, false, 0, 0 };
 
   qos.length (1);
   qos[0].name = CORBA::string_dup (NotifyExt::ThreadPool);
@@ -381,7 +381,7 @@ TAO_CosNotify_Service::finalize_service (
   CosNotifyChannelAdmin::ChannelIDSeq_var channels =
     ecf->get_all_channels ();
   CORBA::ULong length = channels->length ();
-  for(CORBA::ULong i {}; i < length; i++)
+  for(CORBA::ULong i {}; i < length; ++i)
     {
       try
         {
@@ -435,11 +435,11 @@ TAO_CosNotify_Service::init_i (CORBA::ORB_ptr orb)
 
   // Init the factory
   this->factory_.reset (this->create_factory ());
-  ACE_ASSERT( this->factory_.get() != 0 );
+  ACE_ASSERT (this->factory_);
   TAO_Notify_PROPERTIES::instance()->factory (this->factory_.get());
 
   this->builder_.reset (this->create_builder ());
-  ACE_ASSERT( this->builder_.get() != 0 );
+  ACE_ASSERT (this->builder_);
   TAO_Notify_PROPERTIES::instance()->builder (this->builder_.get());
 }
 
@@ -468,11 +468,11 @@ TAO_CosNotify_Service::init_i2 (CORBA::ORB_ptr orb, CORBA::ORB_ptr dispatching_o
 
   // Init the factory and builder
   this->factory_.reset (this->create_factory ());
-  ACE_ASSERT( this->factory_.get() != 0 );
+  ACE_ASSERT (this->factory_);
   TAO_Notify_PROPERTIES::instance()->factory (this->factory_.get());
 
   this->builder_.reset (this->create_builder ());
-  ACE_ASSERT( this->builder_.get() != 0 );
+  ACE_ASSERT (this->builder_);
   TAO_Notify_PROPERTIES::instance()->builder (this->builder_.get());
 }
 
@@ -516,14 +516,14 @@ TAO_CosNotify_Service::remove (TAO_Notify_EventChannelFactory* /*ecf*/)
 TAO_Notify_Factory&
 TAO_CosNotify_Service::factory ()
 {
-  ACE_ASSERT( this->factory_.get() != 0 );
+  ACE_ASSERT (this->factory_);
   return *this->factory_;
 }
 
 TAO_Notify_Builder&
 TAO_CosNotify_Service::builder ()
 {
-  ACE_ASSERT( this->builder_.get() != 0 );
+  ACE_ASSERT (this->builder_);
   return *this->builder_;
 }
 

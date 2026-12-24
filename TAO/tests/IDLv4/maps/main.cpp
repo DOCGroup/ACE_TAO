@@ -8,7 +8,7 @@
 template <typename T>
 int check (T const &map)
 {
-  typedef typename T::const_iterator iter_t;
+  using iter_t = typename T::const_iterator;
   iter_t const i = map.find ("abc");
   if (i != map.begin ())
     {

@@ -30,7 +30,12 @@
 class Async_Timer_Handler : public ACE_Event_Handler
 {
 public:
-  /// Callback hook invoked by the <Timer_Queue>.
+  Async_Timer_Handler () = default;
+  Async_Timer_Handler (Async_Timer_Handler const &) = delete;
+  Async_Timer_Handler (Async_Timer_Handler &&) = delete;
+  Async_Timer_Handler &operator= (Async_Timer_Handler const &) = delete;
+  Async_Timer_Handler &operator= (Async_Timer_Handler &&) = delete;
+  /// Callback hook invoked by the @c Timer_Queue.
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg) override;
 };
@@ -83,10 +88,7 @@ public:
 
 private:
   /// Private constructor enforces the Singleton.
-  Async_Timer_Queue (ACE_Sig_Set *);
-
-  /// Pointer to the timer queue.
-  static Async_Timer_Queue *instance_;
+  explicit Async_Timer_Queue (ACE_Sig_Set *);
 
   /// The adapter is instantiated by an @c ACE_Timer_Heap.
   ACE_Async_Timer_Queue_Adapter<ACE_Timer_Heap> tq_;
@@ -107,7 +109,7 @@ class ACE_Svc_Export Async_Timer_Queue_Test_Driver
   : public Timer_Queue_Test_Driver<Async_Timer_Queue *, Async_Timer_Queue, Async_Timer_Queue::ACTION>
 {
 public:
-  Async_Timer_Queue_Test_Driver ();
+  Async_Timer_Queue_Test_Driver () = default;
 
   /// Print menu of options.
   int display_menu () override;

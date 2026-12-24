@@ -5,10 +5,11 @@
 // test driver can set -ORBTransportIdleTimeout to a small value.
 
 #include "Echo_i.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Log_Msg.h"
+
+#include <memory>
 
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
@@ -69,11 +70,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Write IOR to file so the test driver and client can find it
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-          ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), &ACE_OS::fclose);
-        if (!ior_file)
-          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file '%s'\n"), ior_output_file), 1);
-        ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
+        std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open output file '%s'\n"),
+                             ior_output_file), 1);
+        ACE_OS::fprintf (file.get (), "%s", ior.in ());
       }
 
       mgr->activate ();

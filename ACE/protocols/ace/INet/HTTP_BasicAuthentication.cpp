@@ -1,6 +1,7 @@
 #include "ace/INet/HTTP_BasicAuthentication.h"
 #include "ace/Codecs.h"
 #include <memory>
+#include <new>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/INet/HTTP_BasicAuthentication.inl"
@@ -32,9 +33,14 @@ namespace ACE
           request.get_credentials (scheme, info);
           if (scheme == SCHEME)
             {
-              size_t out_len = 0;
-              std::unique_ptr<ACE_Byte[]> safe_buf (ACE_Base64::decode (reinterpret_cast<ACE_Byte const *> (info.c_str ()),
-                                                                         std::addressof (out_len)));
+              size_t out_len {};
+              ACE_Base64::Buffer const safe_buf (ACE_Base64::decode (
+                reinterpret_cast<ACE_Byte const *> (info.c_str ()),
+                std::addressof (out_len)));
+              if (!safe_buf)
+                {
+                  return;
+                }
               ACE_CString const credentials (reinterpret_cast<char const *> (safe_buf.get ()), out_len);
               ACE_CString::size_type const pos = credentials.find (':');
               if (pos != ACE_CString::npos)
@@ -53,12 +59,16 @@ namespace ACE
         ACE_CString credentials (this->user_);
         credentials += ':';
         credentials += this->passwd_;
-        size_t out_len = 0;
-        std::unique_ptr<ACE_Byte[]> safe_buf (
+        size_t out_len {};
+        ACE_Base64::Buffer const safe_buf (
             ACE_Base64::encode (reinterpret_cast<ACE_Byte const *> (credentials.c_str ()),
                                 credentials.length (),
                                 std::addressof (out_len),
                                 false));
+        if (!safe_buf)
+          {
+            throw std::bad_alloc ();
+          }
         ACE_CString const enc_cred (reinterpret_cast<char const *> (safe_buf.get ()), out_len);
         request.set_credentials (SCHEME, enc_cred);
       }

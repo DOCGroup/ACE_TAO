@@ -32,7 +32,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
-                     "This test is not ported to Win32 (yet)\n"),
+                     ACE_TEXT ("This test is not ported to Win32 (yet)\n")),
                     -1);
 }
 #endif /* !ACE_WIN32 */

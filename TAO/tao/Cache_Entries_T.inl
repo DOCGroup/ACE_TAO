@@ -7,18 +7,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   template <typename TRANSPORT_TYPE> ACE_INLINE
-  Cache_IntId_T<TRANSPORT_TYPE>::Cache_IntId_T ()
-    : transport_ (nullptr),
-      recycle_state_ (ENTRY_UNKNOWN),
-      is_connected_ (false)
-  {
-  }
+  Cache_IntId_T<TRANSPORT_TYPE>::Cache_IntId_T () = default;
 
   template <typename TRANSPORT_TYPE> ACE_INLINE
   Cache_IntId_T<TRANSPORT_TYPE>::Cache_IntId_T (Cache_IntId_T const &rhs)
-    : transport_ (nullptr),
-      recycle_state_ (ENTRY_UNKNOWN),
-      is_connected_ (false)
   {
     *this = rhs;
   }
@@ -102,9 +94,7 @@ namespace TAO
   template <typename TRANSPORT_DESCRIPTOR_TYPE> ACE_INLINE
   Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::Cache_ExtId_T (
     typename Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::transport_descriptor_type *prop)
-    : transport_property_ (prop),
-      is_delete_ (false),
-      index_ (0)
+    : transport_property_ (prop)
   {
   }
 
@@ -143,9 +133,6 @@ namespace TAO
 
   template <typename TRANSPORT_DESCRIPTOR_TYPE> ACE_INLINE
   Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::Cache_ExtId_T (Cache_ExtId_T const &rhs)
-    : transport_property_ (0),
-      is_delete_ (false),
-      index_ (0)
   {
     *this = rhs;
   }
