@@ -30,7 +30,7 @@ namespace ACE
 
     Monitor_Base::~Monitor_Base ()
     {
-      ACE_GUARD (ACE_SYNCH_MUTEX, guard, this->mutex_);
+      ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_);
 
       if (this->data_.type_ == Monitor_Control_Types::MC_LIST)
         {
@@ -63,7 +63,7 @@ namespace ACE
           return;
         }
 
-      ACE_GUARD (ACE_SYNCH_MUTEX, guard, this->mutex_);
+      ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_);
       this->data_.timestamp_ = ACE_OS::gettimeofday ();
       this->data_.value_ = data;
 
@@ -118,7 +118,7 @@ namespace ACE
           return;
         }
 
-      ACE_GUARD (ACE_SYNCH_MUTEX, guard, this->mutex_);
+      ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_);
 
       for (size_t i = 0UL; i < this->data_.index_; ++i)
         {
@@ -151,7 +151,7 @@ namespace ACE
       action->add_ref ();
 
       {
-        ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1);
+        ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, -1);
 
         /// Since we know external key is unique,
         /// we don't check for failure.
@@ -167,9 +167,9 @@ namespace ACE
       Control_Action* retval {};
 
       {
-        ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, nullptr);
+        ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, nullptr);
 
-        CONSTRAINT_ITERATOR i = this->constraints_.find (constraint_id);
+        CONSTRAINT_ITERATOR const i = this->constraints_.find (constraint_id);
 
         if (i != this->constraints_.end ())
           {
@@ -184,7 +184,7 @@ namespace ACE
     void
     Monitor_Base::retrieve (Monitor_Control_Types::Data& data) const
     {
-      ACE_GUARD (ACE_SYNCH_MUTEX, guard, this->mutex_);
+      ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_);
 
       data = this->data_;
     }
@@ -192,7 +192,7 @@ namespace ACE
     void
     Monitor_Base::clear ()
     {
-      ACE_GUARD (ACE_SYNCH_MUTEX, guard, this->mutex_);
+      ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_);
 
       this->clear_i ();
     }
@@ -200,7 +200,7 @@ namespace ACE
     void
     Monitor_Base::retrieve_and_clear (Monitor_Control_Types::Data& data)
     {
-      ACE_GUARD (ACE_SYNCH_MUTEX, guard, this->mutex_);
+      ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_);
 
       data = this->data_;
       this->clear_i ();
@@ -250,7 +250,7 @@ namespace ACE
                             0);
         }
 
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
 
       return (this->data_.index_== 0UL
               ? 0.0
@@ -271,7 +271,7 @@ namespace ACE
                             0);
         }
 
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
 
       return this->data_.sum_of_squares_;
     }
@@ -287,7 +287,7 @@ namespace ACE
                             0UL);
         }
 
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, 0UL);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, 0UL);
 
       return (this->data_.type_ == Monitor_Control_Types::MC_COUNTER
               ? static_cast<size_t> (this->data_.last_)
@@ -307,7 +307,7 @@ namespace ACE
                             0);
         }
 
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
 
       return this->data_.minimum_;
     }
@@ -325,7 +325,7 @@ namespace ACE
                             0);
         }
 
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
 
       return this->data_.maximum_;
     }
@@ -343,7 +343,7 @@ namespace ACE
                             0);
         }
 
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, 0.0);
 
       return this->data_.last_;
     }
@@ -363,7 +363,7 @@ namespace ACE
           return retval;
         }
 
-      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, retval);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->mutex_, retval);
 
       for (size_t i = 0UL; i < this->data_.index_; ++i)
         {
