@@ -153,8 +153,7 @@ client (void *arg)
 ACE_THR_FUNC_RETURN
 server (void *arg)
 {
-  ACE_SOCK_Acceptor *peer_acceptor =
-    static_cast<ACE_SOCK_Acceptor *> (arg);
+  ACE_SOCK_Acceptor *peer_acceptor = static_cast<ACE_SOCK_Acceptor *> (arg);
 
   if (peer_acceptor->enable (ACE_NONBLOCK) == -1)
     {

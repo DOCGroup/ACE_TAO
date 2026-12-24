@@ -281,8 +281,7 @@ server (void *arg = 0)
   ACE_SOCK_IOStream client_handler;
 
   ACE_INET_Addr server_addr;
-  ACE_SOCK_Acceptor *acceptor =
-    reinterpret_cast<ACE_SOCK_Acceptor *> (arg);
+  ACE_SOCK_Acceptor *acceptor = reinterpret_cast<ACE_SOCK_Acceptor *> (arg);
 
   if (acceptor->get_local_addr (server_addr) == -1)
     {

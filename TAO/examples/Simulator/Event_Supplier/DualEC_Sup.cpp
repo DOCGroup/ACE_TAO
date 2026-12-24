@@ -285,8 +285,7 @@ DualEC_Supplier::run_orb (void *)
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_nav_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {
@@ -367,8 +366,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_weap_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {

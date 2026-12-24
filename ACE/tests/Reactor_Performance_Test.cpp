@@ -177,8 +177,7 @@ client (void *arg)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) running client\n")));
 
-  ACE_INET_Addr *connection_addr =
-    reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *connection_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
   CONNECTOR connector;
 
   int i;

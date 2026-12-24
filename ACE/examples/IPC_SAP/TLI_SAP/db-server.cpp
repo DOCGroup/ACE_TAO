@@ -14,8 +14,7 @@ ACE_Thread_Manager thr_mgr;
 ACE_THR_FUNC_RETURN
 lookup_name (void *arg)
 {
-  ACE_HANDLE const handle =
-    static_cast<ACE_HANDLE> (reinterpret_cast<std::intptr_t> (arg));
+  ACE_HANDLE const handle = static_cast<ACE_HANDLE> (reinterpret_cast<std::intptr_t> (arg));
 
   enum
   {
