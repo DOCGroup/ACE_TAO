@@ -672,7 +672,8 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::check_hin
   found = 0;
 
   // Get the recycling act for the svc_handler
-  CONNECTION_MAP_ENTRY *possible_entry = (CONNECTION_MAP_ENTRY *) sh->recycling_act ();
+  CONNECTION_MAP_ENTRY * const possible_entry =
+    static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (sh->recycling_act ()));
 
   // Check to see if the hint svc_handler has been closed down
   if (possible_entry->ext_id_.recycle_state () == ACE_RECYCLABLE_CLOSED)
@@ -1061,7 +1062,7 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> int
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cache_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as not being <in_use>.
   // Therefore recyclable is IDLE.
@@ -1088,7 +1089,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_s
                                                                                         ACE_Recyclable_State new_state)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as not being <in_use>.
   // Therefore recyclable is IDLE.
@@ -1100,11 +1101,8 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_s
 template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Recyclable_State
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_state (void const *recycling_act) const
 {
-  // Const cast.
-  SELF *fake_this = const_cast<SELF *> (this);
-
   // Synchronization is required here.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *fake_this->lock_, ACE_RECYCLABLE_UNKNOWN);
+  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, ACE_RECYCLABLE_UNKNOWN);
 
   return this->recycle_state_i (recycling_act);
 }
@@ -1113,10 +1111,8 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Recyclable_St
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_state_i (void const *recycling_act) const
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY const * const entry = static_cast<CONNECTION_MAP_ENTRY const *> (recycling_act);
 
-  // Mark the <svc_handler> in the cache as not being <in_use>.
-  // Therefore recyclable is IDLE.
   return entry->ext_id_.recycle_state ();
 }
 
@@ -1134,7 +1130,7 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> int
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::purge_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   return this->connection_map_.unbind (entry);
 }
@@ -1153,7 +1149,7 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> int
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::mark_as_closed_i (void const *recycling_act)
 {
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Mark the <svc_handler> in the cache as CLOSED.
   entry->ext_id_.recycle_state (ACE_RECYCLABLE_CLOSED);
@@ -1185,7 +1181,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cleanup_h
     }
 
   // The wonders and perils of ACT
-  CONNECTION_MAP_ENTRY *entry = (CONNECTION_MAP_ENTRY *) recycling_act;
+  CONNECTION_MAP_ENTRY * const entry = static_cast<CONNECTION_MAP_ENTRY *> (const_cast<void *> (recycling_act));
 
   // Decrement the refcount on the <svc_handler>.
   int refcount = entry->ext_id_.decrement ();

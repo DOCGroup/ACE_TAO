@@ -566,8 +566,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       if ((*iter).second () != nullptr)
         {
           // save entry for future use
-          CONNECTION_CACHE_ENTRY *entry = (CONNECTION_CACHE_ENTRY *)
-            (*iter).second ()->recycling_act ();
+          CONNECTION_CACHE_ENTRY * const entry =
+            static_cast<CONNECTION_CACHE_ENTRY *> (const_cast<void *> ((*iter).second ()->recycling_act ()));
 
           // close handler
           (*iter).second ()->recycler (nullptr, nullptr);
