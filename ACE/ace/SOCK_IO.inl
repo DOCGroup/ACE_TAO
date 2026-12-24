@@ -52,10 +52,7 @@ ACE_SOCK_IO::recv (void *buf,
                    ACE_OVERLAPPED *overlapped) const
 {
   ACE_TRACE ("ACE_SOCK_IO::recv");
-  return ACE_OS::read (this->get_handle (),
-                       (char *) buf,
-                       n,
-                       overlapped);
+  return ACE_OS::read (this->get_handle (), buf, n, overlapped);
 }
 
 /// Send an n byte message to the connected socket.

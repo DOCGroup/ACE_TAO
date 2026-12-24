@@ -27,13 +27,13 @@ ACE_SOCK_Dgram::send (void const *buf,
                       int flags) const
 {
   ACE_TRACE ("ACE_SOCK_Dgram::send");
-  sockaddr *saddr = (sockaddr *) addr.get_addr ();
-  int len = addr.get_size ();
+  sockaddr const * const saddr = static_cast<sockaddr *> (addr.get_addr ());
+  int const len = addr.get_size ();
   return ACE_OS::sendto (this->get_handle (),
-                         (char const *) buf,
+                         static_cast<char const *> (buf),
                          n,
                          flags,
-                         (struct sockaddr *) saddr,
+                         saddr,
                          len);
 }
 
@@ -46,14 +46,14 @@ ACE_SOCK_Dgram::recv (void *buf,
                       int flags) const
 {
   ACE_TRACE ("ACE_SOCK_Dgram::recv");
-  sockaddr *saddr = (sockaddr *) addr.get_addr ();
+  sockaddr * const saddr = static_cast<sockaddr *> (addr.get_addr ());
   int addr_len = addr.get_size ();
 
   ssize_t const status = ACE_OS::recvfrom (this->get_handle (),
-                                           (char *) buf,
+                                           static_cast<char *> (buf),
                                            n,
                                            flags,
-                                           (sockaddr *) saddr,
+                                           saddr,
                                            &addr_len);
   addr.set_size (addr_len);
   addr.set_type (saddr->sa_family);
@@ -124,7 +124,7 @@ ACE_SOCK_Dgram::send (void const *buf,
 
   iovec buffer[1];
   buffer[0].iov_len = static_cast<u_long> (n);  // Betting on < 4G
-  buffer[0].iov_base = (char *) const_cast<void *> (buf);
+  buffer[0].iov_base = static_cast<char *> (const_cast<void *> (buf));
   size_t number_of_bytes_sent {};
   return this->send (buffer,
                      1,
@@ -149,7 +149,7 @@ ACE_SOCK_Dgram::recv (void *buf,
 
   iovec buffer[1];
   buffer[0].iov_len = static_cast<u_long> (n);  // Betting on < 4G
-  buffer[0].iov_base = (char *) buf;
+  buffer[0].iov_base = static_cast<char *> (buf);
   size_t number_of_bytes_recvd {};
   return this->recv (buffer,
                      1,
