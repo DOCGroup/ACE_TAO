@@ -5,6 +5,7 @@
  */
 
 #include "ace/Netlink_Addr.h"
+#include <cstring>
 
 #ifdef ACE_HAS_NETLINK
 
