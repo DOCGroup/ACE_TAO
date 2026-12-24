@@ -79,8 +79,8 @@ struct icmp
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-int const ICMP_MIN = 8;  // Minimal size of ICMP packet, header only
-int const ICMP_DATA_LENGTH = 56;  // For ICMP data with Echo request
+constexpr int ICMP_MIN = 8;  // Minimal size of ICMP packet, header only
+constexpr int ICMP_DATA_LENGTH = 56;  // For ICMP data with Echo request
 ACE_Time_Value const ACE_Ping_Socket::time_default_ (0, 500000);
 
 void

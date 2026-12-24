@@ -335,7 +335,7 @@ ACE_ATM_QoS::set_cbr_rate (int rate,
   ACE_OS::memcpy(ie_ptr->IE, &ie_qos, sizeof(ATM_QOS_CLASS_IE));
   */
 
-  const int BYTES_PER_ATM_CELL = 53;
+  constexpr int BYTES_PER_ATM_CELL = 53;
   ACE_OS::memset(&qos_, 0, sizeof(ATM_QoS));
   // Setting the token rate sets the minimum rate. 3 Mbits/sec seems too high.
   //  Certainly for Vaudeville audio, we only need about 1000 c/s which is

@@ -2434,9 +2434,9 @@ ACE::format_hexdump (char const *buffer,
 {
   ACE_TRACE ("ACE::format_hexdump");
 
-  size_t const bytes_per_line = 16;
-  size_t const bytes_per_group = bytes_per_line / 2;
-  size_t const output_chars_per_line = 68;
+  constexpr size_t bytes_per_line = 16;
+  constexpr size_t bytes_per_group = bytes_per_line / 2;
+  constexpr size_t output_chars_per_line = 68;
 
   u_char c;
   ACE_TCHAR textver[bytes_per_line + 1];

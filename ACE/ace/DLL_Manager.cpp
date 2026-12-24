@@ -685,7 +685,7 @@ ACE_DLL_Manager::close ()
 {
   ACE_TRACE ("ACE_DLL_Manager::close");
 
-  int const force_close = 1;
+  constexpr int force_close = 1;
 
   if (this->handle_vector_ != nullptr)
     {

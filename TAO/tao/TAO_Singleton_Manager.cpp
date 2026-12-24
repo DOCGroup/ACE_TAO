@@ -140,7 +140,7 @@ TAO_Singleton_Manager::init ()
     {
       // Register the TAO_Singleton_Manager with the
       // ACE_Object_Manager.
-      int const register_with_object_manager = 1;
+      constexpr int register_with_object_manager = 1;
 
       return this->init (register_with_object_manager);
     }

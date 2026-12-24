@@ -192,7 +192,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::info (ACE_TCHAR **strp,
   // That makes the possible total length of the combined string (given the
   // size of the literal string constants) 3 + 12 + BUFSIZE + 19 + 1.
   //
-  size_t const additional = 35;
+  constexpr size_t additional = 35;
   ACE_TCHAR buf[BUFSIZ + additional];
   ACE_OS::snprintf (buf, sizeof buf,
                     ACE_TEXT ("%s\t %s %s"),

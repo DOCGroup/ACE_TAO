@@ -1284,7 +1284,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
   if (ns_port != 0)
     {
       static char const mcast_fmt[] = "mcast://:%d::";
-      static size_t const PORT_BUF_SIZE = 256;
+      static constexpr size_t PORT_BUF_SIZE = 256;
 
       char def_init_ref[PORT_BUF_SIZE] = { 0 };
 

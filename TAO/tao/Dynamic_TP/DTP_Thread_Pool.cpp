@@ -297,7 +297,7 @@ int
 TAO_DTP_Thread_Pool::create_threads_i (size_t count)
 {
   // Overwritten parameters.
-  int const force_active = 1;
+  constexpr int force_active = 1;
   long const thread_flags = THR_NEW_LWP | THR_DETACHED;
 
   // Default parameters.

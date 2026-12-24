@@ -928,7 +928,7 @@ return 0;
   // algorithm
 
   // Probably hard to put this many ifs in a unix box..
-  int const MAX_INTERFACES = 50;
+  constexpr int MAX_INTERFACES = 50;
 
   // HACK - set to an unreasonable number
   int const num_ifs = MAX_INTERFACES;

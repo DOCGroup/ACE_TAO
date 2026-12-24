@@ -129,9 +129,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::open_i
 
   // Rather than waste bits in our timer id, we might as well round up
   // the spoke count to the next power of two - 1 . (i.e 1,3,7,15,...127,etc.)
-  int const MIN_SPOKE_BITS = 3;  // Allow between 8 and 4096 spokes
-  int const MAX_SPOKE_BITS = 12;
-  int const MAX_RES_BITS = 20;   // 20 is plenty, even on 64 bit platforms.
+  constexpr int MIN_SPOKE_BITS = 3;  // Allow between 8 and 4096 spokes
+  constexpr int MAX_SPOKE_BITS = 12;
+  constexpr int MAX_RES_BITS = 20;   // 20 is plenty, even on 64 bit platforms.
 
   this->spoke_bits_ = power2bits (spokes, MIN_SPOKE_BITS, MAX_SPOKE_BITS);
   this->res_bits_ = power2bits (res, 1, MAX_RES_BITS);
