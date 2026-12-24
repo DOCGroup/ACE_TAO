@@ -12,7 +12,6 @@
 
 #include <cstring>
 #include <typeinfo>
-#include <cstring>
 
 namespace ACE_TMCast
 {

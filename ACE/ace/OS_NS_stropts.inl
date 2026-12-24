@@ -7,8 +7,6 @@
 #include "ace/Global_Macros.h"
 #include <cstring>
 
-#include <cstring>
-
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
