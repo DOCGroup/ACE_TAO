@@ -24,9 +24,8 @@ ACE_FIFO_Recv_Msg::recv (ACE_Str_Buf &recv_msg)
       return recv_msg.len;
     }
 #else /* Do the ol' 2-read trick... */
-  if (ACE_OS::read (this->get_handle (),
-                    &recv_msg.len,
-                    sizeof recv_msg.len) != (ssize_t) sizeof recv_msg.len)
+  if (ACE_OS::read (this->get_handle (), &recv_msg.len, sizeof recv_msg.len)
+      != static_cast<ssize_t> (sizeof recv_msg.len))
     {
       return -1;
     }

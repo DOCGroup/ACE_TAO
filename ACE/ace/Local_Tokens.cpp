@@ -684,14 +684,14 @@ int
 ACE_Mutex_Token::type () const
 {
   ACE_TRACE ("ACE_Mutex_Token::type");
-  return (int) ACE_Tokens::MUTEX;
+  return ACE_Tokens::MUTEX;
 }
 
 int
 ACE_RW_Token::type () const
 {
   ACE_TRACE ("ACE_RW_Token::type");
-  return (int) ACE_Tokens::RWLOCK;
+  return ACE_Tokens::RWLOCK;
 }
 
 void
@@ -1123,7 +1123,7 @@ ACE_Token_Proxy::dump () const
                         ACE_TEXT (" type = %d\n")
                         ACE_TEXT (" ignore_deadlock_ = %d\n")
                         ACE_TEXT (" debug_ = %d\n"),
-                        (int) this->type (), ignore_deadlock_, debug_));
+                        this->type (), ignore_deadlock_, debug_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("mutex_, and waiter_\n")));
 
   if (this->token_ != nullptr)

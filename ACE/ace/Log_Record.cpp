@@ -87,7 +87,7 @@ ACE_Log_Record::priority () const
   // Get the priority of the <Log_Record> <type_>.  This is computed
   // as the base 2 logarithm of <type_> (which must be a power of 2,
   // as defined by the enums in <ACE_Log_Priority>).
-  return ACE::log2 ((u_long) this->type_);
+  return ACE::log2 (this->type_);
 }
 
 void
