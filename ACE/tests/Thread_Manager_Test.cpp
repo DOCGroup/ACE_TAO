@@ -20,6 +20,24 @@
 #if defined (ACE_HAS_THREADS)
 #include "ace/Barrier.h"
 
+static ACE_THR_FUNC_RETURN
+return_thread_error (void *)
+{
+  return ACE_THR_FUNC_RETURN_ERROR;
+}
+
+static void
+test_thread_error_status ()
+{
+  ACE_Thread_Manager manager;
+  ACE_thread_t thread_id {};
+  ACE_TEST_ASSERT (manager.spawn (return_thread_error, nullptr, THR_JOINABLE, &thread_id) != -1);
+  ACE_THR_FUNC_RETURN exit_status {ACE_THR_FUNC_RETURN_NULL};
+  ACE_TEST_ASSERT (manager.join (thread_id, &exit_status) == 0);
+  ACE_TEST_ASSERT (exit_status == ACE_THR_FUNC_RETURN_ERROR);
+  ACE_TEST_ASSERT (exit_status != ACE_THR_FUNC_RETURN_NULL);
+}
+
 // Each thread keeps track of whether it has been signalled by using a
 // global array.  It must be dynamically allocated to allow sizing at
 // runtime, based on the number of threads.
@@ -271,6 +289,7 @@ run_main (int, ACE_TCHAR *[])
 
 #if defined (ACE_HAS_THREADS)
   int n_iterations = DEFAULT_ITERATIONS;
+  test_thread_error_status ();
 
   u_int i;
 
