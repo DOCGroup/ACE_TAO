@@ -8,16 +8,13 @@ template <class STREAM> ACE_INLINE int
 ACE_IOStream<STREAM>::eof () const
 {
   // Get the timeout value of the streambuf
-  ACE_Time_Value *timeout = this->streambuf_->recv_timeout (0);
+  ACE_Time_Value * const timeout = this->streambuf_->recv_timeout (nullptr);
 
   // Reset the timeout value of the streambuf.
-  (void) this->streambuf_->recv_timeout (timeout);
+  static_cast<void> (this->streambuf_->recv_timeout (timeout));
 
   char c;
-  int rval = this->streambuf_->recv_n (&c,
-                                       sizeof c,
-                                       MSG_PEEK,
-                                       timeout);
+  int const rval = this->streambuf_->recv_n (&c, sizeof c, MSG_PEEK, timeout);
 
   // Timeout, not an eof
   if (this->streambuf_->timeout())
