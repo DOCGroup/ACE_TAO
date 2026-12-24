@@ -55,7 +55,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::~ACE_Locked_Free_List ()
 template <class T, class ACE_LOCK> void
 ACE_Locked_Free_List<T, ACE_LOCK>::add (T *element)
 {
-  ACE_MT (ACE_GUARD (ACE_LOCK, ace_mon, this->mutex_));
+  ACE_MT (ACE_GUARD_CONST (ACE_LOCK, ace_mon, this->mutex_));
 
   // A pure free list never owns its elements, so it must not delete them
   // when the high water mark is reached.
@@ -93,7 +93,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::delete_element (T *element)
 template <class T, class ACE_LOCK> T *
 ACE_Locked_Free_List<T, ACE_LOCK>::remove ()
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, nullptr));
 
   // If we are at the low water mark, add some nodes
   if (this->mode_ != ACE_PURE_FREE_LIST && this->size_ <= this->lwm_)
@@ -126,7 +126,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::size ()
 template <class T, class ACE_LOCK> void
 ACE_Locked_Free_List<T, ACE_LOCK>::resize (size_t newsize)
 {
-  ACE_MT (ACE_GUARD (ACE_LOCK, ace_mon, this->mutex_));
+  ACE_MT (ACE_GUARD_CONST (ACE_LOCK, ace_mon, this->mutex_));
 
   // Check if we are allowed to resize
   if (this->mode_ != ACE_PURE_FREE_LIST)
