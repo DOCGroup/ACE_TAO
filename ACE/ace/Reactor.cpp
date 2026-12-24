@@ -103,8 +103,8 @@ ACE_Reactor::instance ()
   if (ACE_Reactor::reactor_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Static_Object_Lock::instance (), nullptr));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                      *ACE_Static_Object_Lock::instance (), nullptr));
 
       if (ACE_Reactor::reactor_ == nullptr)
         {
@@ -123,8 +123,7 @@ ACE_Reactor::instance (ACE_Reactor *r, bool delete_reactor)
 {
   ACE_TRACE ("ACE_Reactor::instance");
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Static_Object_Lock::instance (), nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance (), nullptr));
   ACE_Reactor *t = ACE_Reactor::reactor_;
   ACE_Reactor::delete_reactor_ = delete_reactor;
 
@@ -146,8 +145,7 @@ ACE_Reactor::close_singleton ()
 {
   ACE_TRACE ("ACE_Reactor::close_singleton");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Static_Object_Lock::instance ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance ()));
 
   if (ACE_Reactor::delete_reactor_)
     {

@@ -21,7 +21,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_handler (ACE_Handle_Set c
   ACE_Handle_Set_Iterator handle_iter (handles);
   ACE_HANDLE h;
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     {
@@ -50,7 +50,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_handler (ACE_Handle_Set 
   ACE_Handle_Set_Iterator handle_iter (handles);
   ACE_HANDLE h;
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
     {
@@ -220,9 +220,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> ACE_INLINE void
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::deactivate (int do_stop)
 {
   {
-    ACE_MT (ACE_GUARD (ACE_SELECT_REACTOR_TOKEN,
-                       ace_mon,
-                       this->token_));
+    ACE_MT (ACE_GUARD_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_));
     this->deactivated_ = static_cast<sig_atomic_t> (do_stop);
   }
 

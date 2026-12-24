@@ -100,7 +100,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> bool
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::initialized ()
 {
   ACE_TRACE ("ACE_Select_Reactor_T::initialized");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, false));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, false));
   return this->initialized_;
 }
 
@@ -109,7 +109,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::owner (ACE_thread_t tid,
                                                        ACE_thread_t *o_id)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::owner");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (o_id)
     {
@@ -125,7 +125,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::owner (ACE_thread_t *t_id)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::owner");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   *t_id = this->owner_;
   return 0;
 }
@@ -133,14 +133,14 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::owner (ACE_thread_t *t_id)
 template <class ACE_SELECT_REACTOR_TOKEN> bool
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::restart ()
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, false));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, false));
   return this->restart_;
 }
 
 template <class ACE_SELECT_REACTOR_TOKEN> bool
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::restart (bool r)
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, false));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, false));
   bool const current_value = this->restart_;
   this->restart_ = r;
   return current_value;
@@ -150,7 +150,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> void
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::requeue_position (int rp)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::requeue_position");
-  ACE_MT (ACE_GUARD (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_));
+  ACE_MT (ACE_GUARD_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_));
 #if defined (ACE_WIN32)
   ACE_UNUSED_ARG (rp);
   // Must always requeue ourselves "next" on Win32.
@@ -164,7 +164,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::requeue_position ()
 {
   ACE_TRACE ("ACE_Select_Reactor_T::requeue_position");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->requeue_position_;
 }
 
@@ -172,7 +172,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> void
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::max_notify_iterations (int iterations)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::max_notify_iterations");
-  ACE_MT (ACE_GUARD (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_));
+  ACE_MT (ACE_GUARD_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_));
 
   this->notify_handler_->max_notify_iterations (iterations);
 }
@@ -181,7 +181,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::max_notify_iterations ()
 {
   ACE_TRACE ("ACE_Select_Reactor_T::max_notify_iterations");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->notify_handler_->max_notify_iterations ();
 }
 
@@ -220,7 +220,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_handler (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::resume_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->resume_i (handle);
 }
 
@@ -228,7 +228,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_handler (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::suspend_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->suspend_i (handle);
 }
 
@@ -236,7 +236,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_handlers ()
 {
   ACE_TRACE ("ACE_Select_Reactor_T::suspend_handlers");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   ACE_Event_Handler *eh {};
 
@@ -254,7 +254,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_handlers ()
 {
   ACE_TRACE ("ACE_Select_Reactor_T::resume_handlers");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   ACE_Event_Handler *eh {};
 
@@ -274,7 +274,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
    ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::register_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->register_handler_i (handler->get_handle (), handler, mask);
 }
 
@@ -285,7 +285,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
    ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::register_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->register_handler_i (handle, handler, mask);
 }
 
@@ -296,7 +296,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
    ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::register_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->register_handler_i (handles, handler, mask);
 }
 
@@ -305,7 +305,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::find_handler
   (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::find_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, nullptr));
   return this->find_handler_i (handle);
 }
 
@@ -316,7 +316,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler
    ACE_Event_Handler **handler)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->handler_i (handle, mask, handler);
 }
 
@@ -326,7 +326,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
    ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::remove_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->remove_handler_i (handles, mask);
 }
 
@@ -336,7 +336,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
    ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::remove_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->remove_handler_i (handler->get_handle (), mask);
 }
 
@@ -346,7 +346,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
    ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::remove_handler");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->remove_handler_i (handle, mask);
 }
 
@@ -359,7 +359,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ready_ops
    int ops)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::ready_ops");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
   return this->bit_ops (handle,
                         mask,
                         this->ready_set_,
@@ -376,7 +376,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::open
    ACE_Reactor_Notify *notify)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::open");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   // Can't initialize ourselves more than once.
   if (this->initialized_)
@@ -578,7 +578,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::close ()
 {
   ACE_TRACE ("ACE_Select_Reactor_T::close");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (this->delete_signal_handler_)
     {
@@ -731,7 +731,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::cancel_timer (ACE_Event_Handler 
                                                               int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::cancel_timer");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if ((this->timer_queue_ != nullptr) && (handler != nullptr))
     {
@@ -749,7 +749,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::cancel_timer (long timer_id,
                                                               int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::cancel_timer");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (this->timer_queue_ != nullptr)
   {
@@ -771,7 +771,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::schedule_timer
    ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::schedule_timer");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (nullptr != this->timer_queue_)
   {
@@ -792,7 +792,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::reset_timer_interval
    ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::reset_timer_interval");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (nullptr != this->timer_queue_)
     {
@@ -914,7 +914,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::mask_ops
    int ops)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::mask_ops");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   // If the handle is not suspended, then set the ops on the
   // <wait_set_>, otherwise set the <suspend_set_>.
@@ -1123,10 +1123,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::work_pending
   ACE_Time_Value mwt (max_wait_time);
   ACE_MT (ACE_Countdown_Time countdown (std::addressof (mwt)));
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN,
-                            ace_mon,
-                            this->token_,
-                            -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   if (this->deactivated_)
     {
@@ -1511,7 +1508,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handle_events
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 
-  ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1);
 
   if (ACE_OS::thr_equal (ACE_Thread::self (), this->owner_) == 0)
     {
