@@ -361,8 +361,7 @@ ACE_Object_Manager::init_tss ()
 int
 ACE_Object_Manager::init_tss_i ()
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-    *instance_->internal_lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *instance_->internal_lock_, -1));
 
   if (!ts_storage_initialized_)
     {
@@ -439,8 +438,7 @@ ACE_Object_Manager::instance ()
 int
 ACE_Object_Manager::at_exit_i (void *object, ACE_CLEANUP_FUNC cleanup_hook, void *param, char const * name)
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-    *instance_->internal_lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *instance_->internal_lock_, -1));
 
   if (shutting_down_i ())
     {
@@ -461,8 +459,7 @@ ACE_Object_Manager::at_exit_i (void *object, ACE_CLEANUP_FUNC cleanup_hook, void
 int
 ACE_Object_Manager::remove_at_exit_i (void *object)
 {
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-    *instance_->internal_lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *instance_->internal_lock_, -1));
 
   if (shutting_down_i ())
     {
@@ -535,11 +532,8 @@ ACE_Object_Manager::get_singleton_lock (ACE_Thread_Mutex *&lock)
         {
           // Allocate a new lock, but use double-checked locking to
           // ensure that only one thread allocates it.
-          ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex,
-                                    ace_mon,
-                                    *ACE_Object_Manager::instance ()->
-                                    internal_lock_,
-                                    -1));
+          ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                          *ACE_Object_Manager::instance ()->internal_lock_, -1));
 
           if (lock == nullptr)
             {
@@ -585,11 +579,8 @@ ACE_Object_Manager::get_singleton_lock (ACE_Mutex *&lock)
         {
           // Allocate a new lock, but use double-checked locking to
           // ensure that only one thread allocates it.
-          ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex,
-                                    ace_mon,
-                                    *ACE_Object_Manager::instance ()->
-                                      internal_lock_,
-                                    -1));
+          ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                          *ACE_Object_Manager::instance ()->internal_lock_, -1));
 
           if (lock == nullptr)
             {
@@ -673,11 +664,8 @@ ACE_Object_Manager::get_singleton_lock (ACE_RW_Thread_Mutex *&lock)
         {
           // Allocate a new lock, but use double-checked locking to
           // ensure that only one thread allocates it.
-          ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex,
-                                    ace_mon,
-                                    *ACE_Object_Manager::instance ()->
-                                    internal_lock_,
-                                    -1));
+          ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                          *ACE_Object_Manager::instance ()->internal_lock_, -1));
 
           if (lock == nullptr)
             {
