@@ -51,7 +51,7 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
                       ERROR_STACK *errors)
 {
   ACE_TRACE ("ACE_DLL_Handle::open");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
 
   if (this->dll_name_)
     {
@@ -174,7 +174,7 @@ ACE_DLL_Handle::close (int unload)
   // the DLL can cause further shutdowns as DLLs and their dependents are
   // unloaded.
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
 
     // Since we don't actually unload the dll as soon as the refcount
     // reaches zero, we need to make sure we don't decrement it below
@@ -257,7 +257,7 @@ void *
 ACE_DLL_Handle::symbol (ACE_TCHAR const *sym_name, bool ignore_errors, ACE_TString &error)
 {
   ACE_TRACE ("ACE_DLL_Handle::symbol");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
 
   std::unique_ptr <ACE_TCHAR[]> const auto_name (ACE::ldname (sym_name));
   // handle_ can be invalid especially when ACE_DLL_Handle resigned ownership
@@ -294,7 +294,7 @@ ACE_SHLIB_HANDLE
 ACE_DLL_Handle::get_handle (bool become_owner)
 {
   ACE_TRACE ("ACE_DLL_Handle::get_handle");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
 
   if (this->refcount_ == 0 && become_owner)
     {
@@ -492,7 +492,7 @@ ACE_DLL_Manager::instance (int size)
   if (ACE_DLL_Manager::instance_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                                 *ACE_Static_Object_Lock::instance (), nullptr));
       if (ACE_DLL_Manager::instance_ == nullptr)
         {
@@ -510,7 +510,7 @@ ACE_DLL_Manager::close_singleton ()
 {
   ACE_TRACE ("ACE_DLL_Manager::close_singleton");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                      *ACE_Static_Object_Lock::instance ()));
 
   delete ACE_DLL_Manager::instance_;
@@ -555,7 +555,7 @@ ACE_DLL_Manager::open_dll (ACE_TCHAR const *dll_name,
   std::unique_ptr<ACE_DLL_Handle> temp_handle;
   ACE_DLL_Handle *dll_handle {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
     dll_handle = this->find_dll (dll_name);
     if (!dll_handle)
       {
@@ -590,7 +590,7 @@ ACE_DLL_Manager::open_dll (ACE_TCHAR const *dll_name,
       // opened.
       if (temp_handle)
         {
-          ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
+          ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
           this->handle_vector_[this->current_size_] = dll_handle;
           ++this->current_size_;
           temp_handle.release ();
@@ -607,7 +607,7 @@ ACE_DLL_Manager::close_dll (ACE_TCHAR const *dll_name)
   ACE_DLL_Handle *handle {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, 0));
     handle = this->find_dll (dll_name);
   }
 
@@ -630,7 +630,7 @@ void
 ACE_DLL_Manager::unload_policy (u_long unload_policy)
 {
   ACE_TRACE ("ACE_DLL_Manager::unload_policy");
-  ACE_MT (ACE_GUARD (ACE_Thread_Mutex, ace_mon, this->lock_));
+  ACE_MT (ACE_GUARD_CONST (ACE_Thread_Mutex, ace_mon, this->lock_));
 
   u_long const old_policy = this->unload_policy_;
   this->unload_policy_ = unload_policy;

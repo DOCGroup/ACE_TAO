@@ -202,7 +202,7 @@ ACE_Filecache::instance ()
       ACE_SYNCH_RW_MUTEX &lock =
         *ACE_Managed_Object<ACE_SYNCH_RW_MUTEX>::get_preallocated_object
           (ACE_Object_Manager::ACE_FILECACHE_LOCK);
-      ACE_GUARD_RETURN (ACE_SYNCH_RW_MUTEX, ace_mon, lock, nullptr);
+      ACE_GUARD_RETURN_CONST (ACE_SYNCH_RW_MUTEX, ace_mon, lock, nullptr);
 
       // @@ James, please check each of the ACE_NEW_RETURN calls to
       // make sure that it is safe to return if allocation fails.

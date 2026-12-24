@@ -20,7 +20,7 @@ ACE_Allocator::instance ()
   if (ACE_Allocator::allocator_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                                 *ACE_Static_Object_Lock::instance (), nullptr));
 
       if (ACE_Allocator::allocator_ == nullptr)
@@ -63,7 +63,7 @@ ACE_Allocator *
 ACE_Allocator::instance (ACE_Allocator *r)
 {
   ACE_TRACE ("ACE_Allocator::instance");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
                             *ACE_Static_Object_Lock::instance (), nullptr));
   ACE_Allocator *t = ACE_Allocator::allocator_;
 
