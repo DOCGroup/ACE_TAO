@@ -1572,6 +1572,6 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info &
   return 0;
 }
 
-#endif /* TAO_RECONFIG_SCHED_UTILS_C */
-
 TAO_END_VERSIONED_NAMESPACE_DECL
+
+#endif /* TAO_RECONFIG_SCHED_UTILS_C */

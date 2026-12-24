@@ -91,6 +91,6 @@ ACE_MEM_SAP::close_shm_malloc ()
   return retv;
 }
 
-#endif /* ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1 */
-
 ACE_END_VERSIONED_NAMESPACE_DECL
+
+#endif /* ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1 */
