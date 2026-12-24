@@ -97,7 +97,7 @@ ACE_Log_Record::priority (u_long p)
 
   // Set the priority of the <Log_Record> <type_> (which must be a
   // power of 2, as defined by the enums in <ACE_Log_Priority>).
-  this->type_ = (ACE_UINT32) p;
+  this->type_ = static_cast<ACE_UINT32> (p);
 }
 
 void
@@ -145,7 +145,7 @@ ACE_Log_Record::msg_data (ACE_TCHAR const *data)
 ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
                                 time_t ts_sec,
                                 long p)
-  : type_ (ACE_UINT32 (lp)),
+  : type_ (static_cast<ACE_UINT32> (lp)),
     secs_ (ts_sec),
     pid_ (ACE_UINT32 (p))
 {
@@ -167,8 +167,8 @@ ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
                                 long p)
   : type_ (ACE_UINT32 (lp)),
     secs_ (ts.sec ()),
-    usecs_ ((ACE_UINT32) ts.usec ()),
-    pid_ (ACE_UINT32 (p))
+    usecs_ (static_cast<ACE_UINT32> (ts.usec ())),
+    pid_ (static_cast<ACE_UINT32> (p))
 {
   // ACE_TRACE ("ACE_Log_Record::ACE_Log_Record");
 #if defined (ACE_HAS_ALLOC_HOOKS)

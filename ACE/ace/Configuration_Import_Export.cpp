@@ -175,7 +175,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               ACE_TCHAR* endptr {};
               while (remaining)
                 {
-                  u_char const charin = (u_char) ACE_OS::strtoul (inb, &endptr, 16);
+                  u_char const charin = static_cast<u_char> (ACE_OS::strtoul (inb, &endptr, 16));
                   *out = charin;
                   ++out;
                   --remaining;

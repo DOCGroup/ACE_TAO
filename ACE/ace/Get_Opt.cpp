@@ -583,7 +583,7 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
       else
         {
           // Didn't find short option, so add it...
-          *this->optstring_ += (ACE_TCHAR) short_option;
+          *this->optstring_ += static_cast<ACE_TCHAR> (short_option);
           if (has_arg == ARG_REQUIRED)
             {
               *this->optstring_ += ACE_TEXT (":");

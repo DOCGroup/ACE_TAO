@@ -2459,7 +2459,7 @@ ACE::format_hexdump (char const *buffer,
 
       for (j = 0 ; j < bytes_per_line; ++j)
         {
-          c = (u_char) buffer[(i * bytes_per_line) + j];
+          c = static_cast<u_char> (buffer[(i * bytes_per_line) + j]);
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
                            ACE_TEXT ("%02x "),
                            c);
@@ -2487,7 +2487,7 @@ ACE::format_hexdump (char const *buffer,
     {
       for (i = 0 ; i < size % bytes_per_line; ++i)
         {
-          c = (u_char) buffer[size - size % bytes_per_line + i];
+          c = static_cast<u_char> (buffer[size - size % bytes_per_line + i]);
           ACE_OS::snprintf (obuf, obuf_sz - (obuf - obuf_start),
                            ACE_TEXT ("%02x "),
                            c);

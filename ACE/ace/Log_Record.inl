@@ -68,7 +68,7 @@ ACE_INLINE ACE_Time_Value
 ACE_Log_Record::time_stamp () const
 {
   ACE_TRACE ("ACE_Log_Record::time_stamp");
-  return ACE_Time_Value (this->secs_, (long) this->usecs_);
+  return ACE_Time_Value (this->secs_, static_cast<long> (this->usecs_));
 }
 
 ACE_INLINE void
@@ -76,21 +76,21 @@ ACE_Log_Record::time_stamp (ACE_Time_Value const &ts)
 {
   ACE_TRACE ("ACE_Log_Record::time_stamp");
   this->secs_ = ts.sec ();
-  this->usecs_ = (ACE_UINT32) ts.usec ();
+  this->usecs_ = static_cast<ACE_UINT32> (ts.usec ());
 }
 
 ACE_INLINE long
 ACE_Log_Record::pid () const
 {
   ACE_TRACE ("ACE_Log_Record::pid");
-  return (long) this->pid_;
+  return static_cast<long> (this->pid_);
 }
 
 ACE_INLINE void
 ACE_Log_Record::pid (long p)
 {
   ACE_TRACE ("ACE_Log_Record::pid");
-  this->pid_ = (ACE_UINT32) p;
+  this->pid_ = static_cast<ACE_UINT32> (p);
 }
 
 ACE_INLINE ACE_TCHAR const *
