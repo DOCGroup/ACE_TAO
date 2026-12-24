@@ -410,19 +410,20 @@ ACE_High_Res_Timer::print_ave (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs = static_cast<u_long> (total_nanoseconds / static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
+  ACE_UINT32 const extra_nsecs =
+    static_cast<ACE_UINT32> (total_nanoseconds % static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
 
   ACE_TCHAR buf[100];
   if (count > 1)
     {
-      ACE_hrtime_t const avg_nsecs = total_nanoseconds / (ACE_UINT32) count;
+      ACE_hrtime_t const avg_nsecs = total_nanoseconds / static_cast<ACE_UINT32> (count);
       ACE_OS::snprintf (buf, 100,
                         ACE_TEXT (" count = %d, total (secs %lu, usecs %u), avg usecs = %lu\n"),
                         count,
                         total_secs,
                         (extra_nsecs + 500u) / 1000u,
-                        (u_long) ((avg_nsecs + 500u) / 1000u));
+                        static_cast<u_long> ((avg_nsecs + 500u) / 1000u));
     }
   else
     {
@@ -452,20 +453,21 @@ ACE_High_Res_Timer::print_total (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs = static_cast<u_long> (total_nanoseconds / static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
+  ACE_UINT32 const extra_nsecs =
+    static_cast<ACE_UINT32> (total_nanoseconds % static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_NSECS));
 
   ACE_TCHAR buf[100];
   if (count > 1)
     {
-      ACE_hrtime_t const avg_nsecs = this->total_ / (ACE_UINT32) count;
+      ACE_hrtime_t const avg_nsecs = this->total_ / static_cast<ACE_UINT32> (count);
 
       ACE_OS::snprintf (buf, 100,
                         ACE_TEXT (" count = %d, total (secs %lu, usecs %u), avg usecs = %lu\n"),
                         count,
                         total_secs,
                         (extra_nsecs + 500u) / 1000u,
-                        (u_long) ((avg_nsecs + 500u) / 1000u));
+                        static_cast<u_long> ((avg_nsecs + 500u) / 1000u));
     }
   else
     {
