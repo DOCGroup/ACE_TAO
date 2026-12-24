@@ -66,7 +66,7 @@ TAO_Transport::cache_map_entry (
     TAO::Transport_Cache_Manager::HASH_MAP_ENTRY *entry)
 {
   // Sync with TAO_Transport::purge_entry()
-  ACE_GUARD (ACE_Lock, ace_mon, *this->handler_lock_);
+  ACE_GUARD_CONST (ACE_Lock, ace_mon, *this->handler_lock_);
   this->cache_map_entry_ = entry;
 }
 
@@ -101,10 +101,7 @@ TAO_Transport::id (size_t id)
 ACE_INLINE bool
 TAO_Transport::queue_is_empty ()
 {
-  ACE_GUARD_RETURN (ACE_Lock,
-                    ace_mon,
-                    *this->handler_lock_,
-                    false);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->handler_lock_, false);
   return this->queue_is_empty_i ();
 }
 
@@ -177,7 +174,7 @@ TAO_Transport::first_request () const
 ACE_INLINE bool
 TAO_Transport::is_connected () const
 {
-  ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->handler_lock_, false);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->handler_lock_, false);
   return this->is_connected_;
 }
 
@@ -218,7 +215,7 @@ TAO::Transport::Stats::Stats ()
 ACE_INLINE void
 TAO::Transport::Stats::messages_sent (size_t message_length)
 {
-  ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_);
 
   ++this->messages_sent_;
   this->bytes_sent_.sample (message_length);
@@ -227,7 +224,7 @@ TAO::Transport::Stats::messages_sent (size_t message_length)
 ACE_INLINE CORBA::LongLong
 TAO::Transport::Stats::messages_sent () const
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
 
   return this->messages_sent_;
 }
@@ -235,7 +232,7 @@ TAO::Transport::Stats::messages_sent () const
 ACE_INLINE CORBA::LongLong
 TAO::Transport::Stats::bytes_sent () const
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
 
   return static_cast<CORBA::LongLong> (this->bytes_sent_.sum_);
 }
@@ -243,7 +240,7 @@ TAO::Transport::Stats::bytes_sent () const
 ACE_INLINE void
 TAO::Transport::Stats::messages_received (size_t message_length)
 {
-  ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_);
 
   ++this->messages_rcvd_;
   this->bytes_rcvd_.sample (message_length);
@@ -252,7 +249,7 @@ TAO::Transport::Stats::messages_received (size_t message_length)
 ACE_INLINE CORBA::LongLong
 TAO::Transport::Stats::messages_received () const
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
 
   return this->messages_rcvd_;
 }
@@ -260,7 +257,7 @@ TAO::Transport::Stats::messages_received () const
 ACE_INLINE CORBA::LongLong
 TAO::Transport::Stats::bytes_received () const
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, 0);
 
   return static_cast<CORBA::LongLong> (this->bytes_rcvd_.sum_);
 }
@@ -268,7 +265,7 @@ TAO::Transport::Stats::bytes_received () const
 ACE_INLINE void
 TAO::Transport::Stats::opened_since (ACE_Time_Value const& tv)
 {
-  ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_);
 
   this->opened_since_ = tv;
 }
@@ -276,7 +273,7 @@ TAO::Transport::Stats::opened_since (ACE_Time_Value const& tv)
 ACE_INLINE ACE_Time_Value const&
 TAO::Transport::Stats::opened_since () const
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, ACE_Time_Value::zero);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->stat_mutex_, ACE_Time_Value::zero);
 
   return this->opened_since_;
 }

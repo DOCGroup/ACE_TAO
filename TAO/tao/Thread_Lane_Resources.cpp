@@ -77,10 +77,7 @@ TAO_Thread_Lane_Resources::acceptor_registry ()
     {
       // @todo: Wouldnt this crash big time if you happen to
       // dereference a null-pointer? Needs fixing.
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        *this->acceptor_registry_);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, *this->acceptor_registry_);
 
       if (this->acceptor_registry_ == nullptr)
         {
@@ -103,10 +100,7 @@ TAO_Thread_Lane_Resources::connector_registry ()
   // Double check.
   if (this->connector_registry_ == nullptr)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->connector_registry_ == nullptr)
         {
@@ -148,10 +142,7 @@ TAO_Thread_Lane_Resources::leader_follower ()
   // Double check.
   if (this->leader_follower_ == nullptr)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        *this->leader_follower_);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, *this->leader_follower_);
 
       if (this->leader_follower_ == nullptr)
         {
@@ -175,7 +166,7 @@ TAO_Thread_Lane_Resources::input_cdr_dblock_allocator ()
   if (this->input_cdr_dblock_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->input_cdr_dblock_allocator_ == nullptr)
         {
@@ -192,7 +183,7 @@ TAO_Thread_Lane_Resources::input_cdr_buffer_allocator ()
   if (this->input_cdr_buffer_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->input_cdr_buffer_allocator_ == nullptr)
         {
@@ -209,7 +200,7 @@ TAO_Thread_Lane_Resources::input_cdr_msgblock_allocator ()
   if (this->input_cdr_msgblock_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->input_cdr_msgblock_allocator_ == nullptr)
         {
@@ -226,7 +217,7 @@ TAO_Thread_Lane_Resources::transport_message_buffer_allocator ()
   if (this->transport_message_buffer_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->transport_message_buffer_allocator_ == nullptr)
         {
@@ -243,7 +234,7 @@ TAO_Thread_Lane_Resources::output_cdr_dblock_allocator ()
   if (this->output_cdr_dblock_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->output_cdr_dblock_allocator_ == nullptr)
         {
@@ -260,7 +251,7 @@ TAO_Thread_Lane_Resources::output_cdr_buffer_allocator ()
   if (this->output_cdr_buffer_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->output_cdr_buffer_allocator_ == nullptr)
         {
@@ -277,7 +268,7 @@ TAO_Thread_Lane_Resources::output_cdr_msgblock_allocator ()
   if (this->output_cdr_msgblock_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->output_cdr_msgblock_allocator_ == nullptr)
         {
@@ -294,7 +285,7 @@ TAO_Thread_Lane_Resources::amh_response_handler_allocator ()
   if (this->amh_response_handler_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->amh_response_handler_allocator_ == nullptr)
         {
@@ -311,7 +302,7 @@ TAO_Thread_Lane_Resources::ami_response_handler_allocator ()
   if (this->ami_response_handler_allocator_ == nullptr)
     {
       // Double checked locking
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->ami_response_handler_allocator_ == nullptr)
         {
@@ -394,7 +385,7 @@ TAO_Thread_Lane_Resources::shutdown_reactor ()
 {
   TAO_Leader_Follower &leader_follower = this->leader_follower ();
 
-  ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, leader_follower.lock ());
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, leader_follower.lock ());
 
   ACE_Reactor *reactor = leader_follower.reactor ();
 
