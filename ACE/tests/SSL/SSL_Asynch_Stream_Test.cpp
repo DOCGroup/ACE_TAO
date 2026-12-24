@@ -500,7 +500,7 @@ start_clients (void *)
         }
 
       Client_Handler *new_handler {};
-      ACE_NEW_RETURN (new_handler, Client_Handler, ACE_THR_FUNC_RETURN_NULL);
+      ACE_NEW_RETURN (new_handler, Client_Handler, ACE_THR_FUNC_RETURN_ERROR);
       if (new_handler->open (stream.get_handle ()) != 0)
         {
           delete new_handler;

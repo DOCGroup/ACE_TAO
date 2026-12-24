@@ -76,7 +76,7 @@ run_thread (void *vp)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p acquire failed\n"),
                       ACE_TEXT ("run_thread")));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_TEST_ASSERT ((TOKEN_INVARIANTS::instance ()->acquired (tp->token1_) == 1) ||
@@ -99,7 +99,7 @@ run_thread (void *vp)
             }
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p renew failed\n"),
                       ACE_TEXT ("run_thread")));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_TEST_ASSERT (TOKEN_INVARIANTS::instance ()->acquired (tp->token1_) == 1 ||
@@ -119,7 +119,7 @@ run_thread (void *vp)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p release failed\n"),
                       ACE_TEXT ("run_thread")));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG,

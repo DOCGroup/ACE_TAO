@@ -559,6 +559,9 @@ using ACE_THR_FUNC_RETURN = int;
 using ACE_THR_FUNC_RETURN = void *;
 #define ACE_THR_FUNC_RETURN_NULL nullptr
 #endif /* ACE_VXWORKS */
+// Preserve the native thread error status for both integer and pointer returns.
+#define ACE_THR_FUNC_RETURN_ERROR ((ACE_THR_FUNC_RETURN) -1)
+
 using ACE_THR_FUNC = ACE_THR_FUNC_RETURN (*)(void *);
 
 #ifdef __cplusplus

@@ -400,7 +400,7 @@ receiver (void *arg)
   User_Class **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN_NULL);
+                  ACE_THR_FUNC_RETURN_ERROR);
 
   for (i = 0; i < max_messages; ++i)
     {
@@ -561,7 +561,7 @@ MQ_Ex_N_Tester::receiver (void *args)
   User_Class **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN_NULL);
+                  ACE_THR_FUNC_RETURN_ERROR);
 
   int i;
   tester_barrier.wait ();
@@ -572,7 +572,7 @@ MQ_Ex_N_Tester::receiver (void *args)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("dequeue_head")));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
   timer->stop ();
@@ -592,7 +592,7 @@ MQ_Ex_N_Tester::sender (void *args)
   Send_Messages messages (max_messages, chain_limit);
   if (-1 == messages.create_messages (test_message))
     {
-      return ACE_THR_FUNC_RETURN_NULL;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
   int const limit = max_messages / chain_limit;
   tester_barrier.wait ();
@@ -607,7 +607,7 @@ MQ_Ex_N_Tester::sender (void *args)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("enqueue_tail_n")));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
   return ACE_THR_FUNC_RETURN_NULL;
