@@ -833,14 +833,12 @@ namespace TAO
         return;
       }
 
-    struct Purging_Order_Less
-    {
-      bool operator() (HASH_MAP_ENTRY const *left, HASH_MAP_ENTRY const *right) const
+    std::sort (entries.get (), entries.get () + current_size,
+      [] (HASH_MAP_ENTRY const *left, HASH_MAP_ENTRY const *right)
       {
-        return left->int_id_.transport ()->purging_order () < right->int_id_.transport ()->purging_order ();
-      }
-    };
-    std::sort (entries.get (), entries.get () + current_size, Purging_Order_Less {});
+        return left->int_id_.transport ()->purging_order () <
+          right->int_id_.transport ()->purging_order ();
+      });
   }
 
   template <typename TT, typename TRDT, typename PSTRAT>

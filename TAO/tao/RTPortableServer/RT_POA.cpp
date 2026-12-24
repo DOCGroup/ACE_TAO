@@ -21,7 +21,9 @@
 #include "tao/PortableServer/Default_Acceptor_Filter.h"
 #include "tao/RTPortableServer/RT_Policy_Validator.h"
 
+#include <algorithm>
 #include <memory>
+#include <numeric>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/RTPortableServer/RT_POA.inl"
@@ -122,12 +124,17 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
   // when the POA was created, the bands had to match the lanes.
   if (this->thread_pool_ != nullptr && this->thread_pool_->with_lanes ())
     {
-      for (TAO_Thread_Lanes::value_type const &lane : this->thread_pool_->lanes ())
+      bool const priority_found =
+        std::any_of (this->thread_pool_->lanes ().begin (),
+                     this->thread_pool_->lanes ().end (),
+                     [priority] (std::unique_ptr<TAO_Thread_Lane> const &lane)
+                     {
+                       return lane->lane_priority () == priority;
+                     });
+
+      if (priority_found)
         {
-          if (lane->lane_priority () == priority)
-            {
-              return;
-            }
+          return;
         }
 
       throw ::CORBA::BAD_PARAM ();
@@ -262,14 +269,21 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
       TAO::Portable_Server::Cached_Policies::SERVER_DECLARED)
     {
       TAO_Thread_Lanes const &lanes = this->thread_pool_->lanes ();
-      for (TAO_Thread_Lanes::value_type const &lane : lanes)
+      TAO_Thread_Lanes::const_iterator const lane = std::find_if (lanes.begin (),
+                                      lanes.end (),
+                                      [priority] (std::unique_ptr<TAO_Thread_Lane> const &candidate)
+                                      {
+                                        return candidate->lane_priority () == priority;
+                                      });
+
+      if (lane != lanes.end ())
         {
-          if (lane->lane_priority () == priority)
-            {
-              TAO_Acceptor_Registry &registry = lane->resources ().acceptor_registry ();
-              return this->TAO_Regular_POA::create_stub_object (
-                object_key, type_id, client_exposed_policies._retn (), &filter, registry);
-            }
+          TAO_Acceptor_Registry &registry = (*lane)->resources ().acceptor_registry ();
+          return this->TAO_Regular_POA::create_stub_object (object_key,
+                                                            type_id,
+                                                            client_exposed_policies._retn (),
+                                                            &filter,
+                                                            registry);
         }
 
       ACE_ASSERT (false);
@@ -327,12 +341,14 @@ size_t
 TAO_RT_POA::endpoint_count ()
 {
   TAO_Thread_Lanes const &lanes = this->thread_pool_->lanes ();
-  size_t count {};
-  for (TAO_Thread_Lanes::value_type const &lane : lanes)
-    {
-      count += lane->resources ().acceptor_registry ().endpoint_count ();
-    }
-  return count;
+  return std::accumulate (lanes.begin (),
+                          lanes.end (),
+                          size_t {},
+                          [] (size_t count, std::unique_ptr<TAO_Thread_Lane> const &lane)
+                          {
+                            return count +
+                              lane->resources ().acceptor_registry ().endpoint_count ();
+                          });
 }
 
 bool
