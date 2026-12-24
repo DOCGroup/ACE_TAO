@@ -136,7 +136,7 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
   , last_activity_ (monotonic_milliseconds ())
   , transport_timer_ (this)
   , handler_lock_ (orb_core->resource_factory ()->create_cached_connection_lock ())
-  , id_ ((size_t) this)
+  , id_ (reinterpret_cast<size_t> (this))
   , purging_order_ (0)
   , recv_buffer_size_ (0)
   , sent_byte_count_ (0)

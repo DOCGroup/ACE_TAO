@@ -175,7 +175,7 @@ bool
 TAO_DTP_Thread_Pool::above_minimum ()
 {
   return this->definition_.min_threads_ > 0 &&
-    (int)this->active_count_ > this->definition_.min_threads_;
+    static_cast<int> (this->active_count_) > this->definition_.min_threads_;
 }
 
 CORBA::ULong
@@ -220,7 +220,7 @@ TAO_DTP_Thread_Pool::create_initial_threads ()
   // first, create the minimum number of threads as static
   // if the min threads count is -1 that means all threads are static
 
-  size_t const count = (size_t)this->definition_.init_threads_;
+  size_t const count = static_cast<size_t> (this->definition_.init_threads_);
 
   if (TAO_debug_level > 7)
     {
@@ -247,15 +247,15 @@ TAO_DTP_Thread_Pool::new_dynamic_thread ()
     {
       TAOLIB_DEBUG ((LM_DEBUG,
                      ACE_TEXT ("TAO (%P|%t) DTP Pool %u new_dynamic_thread, ")
-                     ACE_TEXT ("max = %d, current = %d\n"),
+                     ACE_TEXT ("max = %d, current = %B\n"),
                      static_cast<unsigned int> (this->id_),
                      this->definition_.max_threads_,
-                     (int)this->threads_.thr_count ()));
+                     this->threads_.thr_count ()));
     }
 
   if (this->manager_.orb_core ().has_shutdown () || this->shutdown_ ||
       (this->definition_.max_threads_ > 0 &&
-       (int)this->active_count_ >= this->definition_.max_threads_))
+       static_cast<int> (this->active_count_) >= this->definition_.max_threads_))
     {
       return false;
     }
@@ -266,7 +266,7 @@ TAO_DTP_Thread_Pool::new_dynamic_thread ()
                     false);
 
   if (this->definition_.max_threads_ == -1 ||
-      (int)this->active_count_ < this->definition_.max_threads_)
+      static_cast<int> (this->active_count_) < this->definition_.max_threads_)
     {
       if (TAO_debug_level > 7)
         {

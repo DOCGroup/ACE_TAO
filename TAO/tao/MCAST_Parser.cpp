@@ -287,7 +287,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                                           sizeof ior_len,
                                           0,
                                           std::addressof (tv));
-                  if (result != (ssize_t)sizeof (ior_len))
+                  if (result != static_cast<ssize_t> (sizeof (ior_len)))
                     {
                       if (TAO_debug_level > 0)
                         {
