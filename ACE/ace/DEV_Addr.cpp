@@ -62,9 +62,7 @@ ACE_DEV_Addr::set (ACE_DEV_Addr const &sa)
 
   if (sa.get_type () == AF_ANY)
     {
-      (void) std::memset (&this->devname_,
-                          0,
-                          sizeof this->devname_);
+      std::memset (&this->devname_, 0, sizeof this->devname_);
     }
   else
     {
