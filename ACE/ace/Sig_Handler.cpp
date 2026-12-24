@@ -72,7 +72,7 @@ ACE_Sig_Handler::sig_pending ()
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
           ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-          ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, 0));
+          ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, 0));
   return ACE_Sig_Handler::sig_pending_ != 0;
 }
 
@@ -84,7 +84,7 @@ ACE_Sig_Handler::sig_pending (int pending)
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
           ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-          ACE_GUARD (ACE_Recursive_Thread_Mutex, m, *lock));
+          ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, m, *lock));
   ACE_Sig_Handler::sig_pending_ = pending;
 }
 
@@ -95,7 +95,7 @@ ACE_Sig_Handler::handler (int signum)
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
 
   if (ACE_Sig_Handler::in_range (signum))
     {
@@ -134,7 +134,7 @@ ACE_Sig_Handler::handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, nullptr));
 
   return ACE_Sig_Handler::handler_i (signum, new_sh);
 }
@@ -194,7 +194,7 @@ ACE_Sig_Handler::register_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   return ACE_Sig_Handler::register_handler_i (signum,
                                               new_sh,
@@ -243,7 +243,7 @@ ACE_Sig_Handler::remove_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
   {
@@ -365,7 +365,7 @@ ACE_Sig_Handlers::register_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
     {
@@ -497,7 +497,7 @@ ACE_Sig_Handlers::remove_handler (int signum,
   ACE_MT (ACE_Recursive_Thread_Mutex *lock =
     ACE_Managed_Object<ACE_Recursive_Thread_Mutex>::get_preallocated_object
       (ACE_Object_Manager::ACE_SIG_HANDLER_LOCK);
-    ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, m, *lock, -1));
+    ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, m, *lock, -1));
 
   if (ACE_Sig_Handler::in_range (signum))
     {
