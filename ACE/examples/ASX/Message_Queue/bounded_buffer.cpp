@@ -21,6 +21,8 @@
 static ACE_THR_FUNC_RETURN
 producer (void *arg)
 {
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue =
+    static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
   // Keep reading stdin, until we reach EOF.
 
   for (int n; ; )
@@ -28,8 +30,7 @@ producer (void *arg)
       // Allocate a new message.
       ACE_Message_Block *mb {};
 
-      ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), ACE_THR_FUNC_RETURN_NULL);
-      ACE_Message_Block_Unique_Ptr message {mb};
+      ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), 0);
 
       n = ACE_OS::read (ACE_STDIN, mb->wr_ptr (), mb->size ());
 
@@ -70,6 +71,8 @@ producer (void *arg)
 static ACE_THR_FUNC_RETURN
 consumer (void *arg)
 {
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue =
+    static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
   int result {};
 
   // Keep looping, reading a message out of the queue, until we timeout

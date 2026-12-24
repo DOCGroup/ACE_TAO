@@ -142,9 +142,9 @@ consumer (void *)
                 ACE_TEXT ("within %: seconds\n"),
                 cnt, msiz, secs));
 
-  ACE_OS::sleep (2);
-  cout << "consumer terminating " << endl;
-  return ACE_THR_FUNC_RETURN_NULL;
+    ACE_OS::sleep (2);
+    cout << "consumer terminating " << endl;
+    return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static ACE_THR_FUNC_RETURN
@@ -171,16 +171,8 @@ supplier (void *dummy)
 
   while (n < iter)
     {
-      ACE_Message_Block *mb_p {};
-      ACE_NEW_RETURN (mb_p, ACE_Message_Block (msiz), ACE_THR_FUNC_RETURN_NULL);
-      UPIPE_Event_Server::Message_Block_Owner message_block {mb_p};
-      if (msiz != 0)
-        {
-          std::memset (mb_p->rd_ptr (), 0, msiz);
-          size_t const message_length =
-            (std::min) (std::strlen (message), msiz - 1);
-          std::memcpy (mb_p->rd_ptr (), message, message_length);
-        }
+      mb_p = new ACE_Message_Block (msiz);
+      ACE_OS::strcpy (mb_p->rd_ptr (), (char *) dummy);
       mb_p->length (msiz);
       if (verb)
       {
@@ -194,10 +186,7 @@ supplier (void *dummy)
       ++n;
     }
 
-  last_message_block.release ();
-
-  ACE_NEW_RETURN (mb_p, ACE_Message_Block (10), ACE_THR_FUNC_RETURN_NULL);
-  UPIPE_Event_Server::Message_Block_Owner very_last_message_block {mb_p};
+  mb_p = new ACE_Message_Block (10);
   mb_p->length (1);
   *mb_p->rd_ptr () = 'g';
 
@@ -208,9 +197,7 @@ supplier (void *dummy)
       cout << "supplier send last mb failed" << endl;
       return ACE_THR_FUNC_RETURN_NULL;
     }
-  ACE_Message_Block *mb_p {};
-  ACE_NEW_RETURN (mb_p, ACE_Message_Block (10), ACE_THR_FUNC_RETURN_NULL);
-  UPIPE_Event_Server::Message_Block_Owner last_message_block {mb_p};
+  mb_p = new ACE_Message_Block (10);
   mb_p->length (0);
 
   if (verb)

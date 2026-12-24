@@ -101,8 +101,9 @@ worker (void *)
       ACE_DEBUG ((LM_DEBUG, "(%t) Thread removing temporary file\n"));
       stop_test = 1;
       ACE_OS::unlink (temp_file);
-  return ACE_THR_FUNC_RETURN_NULL;
     }
+
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

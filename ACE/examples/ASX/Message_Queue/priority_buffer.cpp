@@ -28,7 +28,6 @@ consumer (void *arg)
 {
   ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue =
     static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
-
   // Keep looping, reading a message out of the queue, until we
   // timeout or get a message with a length == 0, which signals us to
   // quit.
@@ -73,7 +72,6 @@ producer (void *arg)
 {
   ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue =
     static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
-
   ACE_Read_Buffer rb (ACE_STDIN);
 
   // Keep reading stdin, until we reach EOF.
@@ -90,7 +88,7 @@ producer (void *arg)
           // Send a 0-sized shutdown message to the other thread and
           // exit.
 
-          ACE_NEW_RETURN (mb, ACE_Message_Block (size_t {}), ACE_THR_FUNC_RETURN_NULL);
+          ACE_NEW_RETURN (mb, ACE_Message_Block ((size_t) 0), nullptr);
 
           if (msg_queue->enqueue_tail (mb) == -1)
           {
@@ -106,10 +104,10 @@ producer (void *arg)
           // from the buffer.
           ACE_NEW_RETURN (mb,
                           ACE_Message_Block (rb.size (),
-                                             ACE_Message_Block::MB_DATA,
-                                             nullptr,
-                                             buffer),
-                          ACE_THR_FUNC_RETURN_NULL);
+                          ACE_Message_Block::MB_DATA,
+                          nullptr,
+                          buffer),
+                          nullptr);
           mb->msg_priority (ACE_Utils::truncate_cast<unsigned long> (rb.size ()));
           mb->wr_ptr (rb.size ());
 

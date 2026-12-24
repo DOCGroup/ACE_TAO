@@ -38,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 
 static ACE_THR_FUNC_RETURN run_test (void *data)
 {
-    Test_Interceptors::Visual_ptr const server = static_cast<Test_Interceptors::Visual_ptr>(pData);
+    Test_Interceptors::Visual_ptr const server = static_cast<Test_Interceptors::Visual_ptr> (data);
 
   try
     {
@@ -49,7 +49,7 @@ static ACE_THR_FUNC_RETURN run_test (void *data)
       ex._tao_print_exception ("Exception thrown in run_test()\n");
     }
 
-  return {};
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
