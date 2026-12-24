@@ -20,6 +20,7 @@
 #if defined (ACE_HAS_THREADS)
 #include "ace/Barrier.h"
 
+#if !defined (ACE_LACKS_PTHREAD_JOIN)
 static ACE_THR_FUNC_RETURN
 return_thread_error (void *)
 {
@@ -37,6 +38,7 @@ test_thread_error_status ()
   ACE_TEST_ASSERT (exit_status == ACE_THR_FUNC_RETURN_ERROR);
   ACE_TEST_ASSERT (exit_status != ACE_THR_FUNC_RETURN_NULL);
 }
+#endif /* !ACE_LACKS_PTHREAD_JOIN */
 
 // Each thread keeps track of whether it has been signalled by using a
 // global array.  It must be dynamically allocated to allow sizing at
@@ -284,7 +286,9 @@ run_main (int, ACE_TCHAR *[])
 
 #if defined (ACE_HAS_THREADS)
   int n_iterations = DEFAULT_ITERATIONS;
+#if !defined (ACE_LACKS_PTHREAD_JOIN)
   test_thread_error_status ();
+#endif /* !ACE_LACKS_PTHREAD_JOIN */
 
   u_int i;
 
