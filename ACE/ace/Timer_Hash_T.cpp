@@ -332,7 +332,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::~ACE_Timer_Hash_T ()
 {
   ACE_TRACE ("ACE_Timer_Hash_T::~ACE_Timer_Hash_T");
-  ACE_MT (ACE_GUARD (ACE_LOCK, ace_mon, this->mutex_));
+  ACE_MT (ACE_GUARD_CONST (ACE_LOCK, ace_mon, this->mutex_));
 
   delete iterator_;
 
@@ -352,7 +352,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::close ()
 {
   ACE_TRACE ("ACE_Timer_Hash_T::close");
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   // Remove all remaining items from the queue.
   while (!this->is_empty())
@@ -530,7 +530,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::reset_interval (
   unsigned long const timer_offset =
     static_cast<unsigned long> (timer_id);
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   Hash_Token<TYPE> * const h =
     reinterpret_cast<Hash_Token<TYPE> *> (this->pointer_base_ + timer_offset);
@@ -540,7 +540,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::reset_interval (
 
   // Grab the lock before accessing the table.  We don't need to do so
   // before this point since no members are accessed until now.
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 #endif /* ACE_WIN64 */
 
   return this->table_[h->pos_]->reset_interval (h->orig_id_,
@@ -569,7 +569,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
   unsigned long const timer_offset =
     static_cast<unsigned long> (timer_id);
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   Hash_Token<TYPE> * const h =
     reinterpret_cast<Hash_Token<TYPE> *> (this->pointer_base_ + timer_offset);
@@ -579,7 +579,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
 
   // Grab the lock before accessing the table.  We don't need to do so
   // before this point since no members are accessed until now.
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 #endif /* ACE_WIN64 */
 
   int const result = this->table_[h->pos_]->cancel (h->orig_id_,
@@ -638,7 +638,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
   Hash_Token<TYPE> **raw_timer_ids {};
   size_t pos {};
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   ACE_NEW_RETURN (raw_timer_ids, Hash_Token<TYPE> *[this->size_], -1);
   std::unique_ptr<Hash_Token<TYPE> *[]> const timer_ids (raw_timer_ids);
@@ -805,7 +805,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (ACE_Time
 
   ACE_Timer_Node_T<TYPE> *expired {};
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_LOCK, ace_mon, this->mutex_, -1));
 
   // Go through the table and expire anything that can be expired
 
