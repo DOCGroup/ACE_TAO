@@ -15,6 +15,33 @@
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Timeprobe.h"
+#include <type_traits>
+
+#if defined (ACE_COMPILE_TIMEPROBES)
+using Probe = ACE_Timeprobe_Ex<ACE_Null_Mutex, ACE_New_Allocator>;
+static_assert (!std::is_copy_constructible_v<Probe> && !std::is_copy_assignable_v<Probe>
+               && !std::is_move_constructible_v<Probe> && !std::is_move_assignable_v<Probe>);
+
+static void
+test_probe_growth ()
+{
+  Probe probe (2);
+  probe.timeprobe (7UL);
+  probe.increase_size (8);
+  ACE_TEST_ASSERT (probe.max_size () == 8);
+  ACE_TEST_ASSERT (probe.current_size () == 1);
+  ACE_TEST_ASSERT (probe.timeprobes ()[0].event_.event_number_ == 7);
+  probe.timeprobe (9UL);
+  ACE_TEST_ASSERT (probe.current_size () == 2);
+  ACE_TEST_ASSERT (probe.timeprobes ()[1].event_.event_number_ == 9);
+
+  ACE_New_Allocator allocator;
+  Probe allocated_probe (&allocator, 2);
+  allocated_probe.timeprobe (3UL);
+  ACE_TEST_ASSERT (allocated_probe.current_size () == 1);
+  ACE_TEST_ASSERT (allocated_probe.timeprobes ()[0].event_.event_number_ == 3);
+}
+#endif /* ACE_COMPILE_TIMEPROBES */
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
@@ -90,6 +117,10 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Timeprobe_Test"));
+
+#if defined (ACE_COMPILE_TIMEPROBES)
+  test_probe_growth ();
+#endif /* ACE_COMPILE_TIMEPROBES */
 
   ACE_TIMEPROBE ("Starting Test");
 
