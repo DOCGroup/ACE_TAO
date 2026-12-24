@@ -43,7 +43,7 @@ run_main (int, ACE_TCHAR *[])
 
   // test results near limits
   tv1.set ((max_time_t >> 1), 499999);
-  tv2.set ((-(max_time_t >> 1) << 1), -999998);
+  tv2.set (-(max_time_t >> 1) * 2, -999998);
   tv1 *= -2.0;
   ACE_TEST_ASSERT (tv1 == tv2);
   tv1.set (max_time_t >> 1, 499999);
