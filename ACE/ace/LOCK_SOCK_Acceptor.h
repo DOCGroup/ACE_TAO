@@ -42,7 +42,7 @@ public:
 
 protected:
   /// Type of locking mechanism.
-  ACE_LOCK lock_;
+  mutable ACE_LOCK lock_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

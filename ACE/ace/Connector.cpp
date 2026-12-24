@@ -96,10 +96,7 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::close (SVC_HANDLER *&sh)
 
   {
     // Exclusive access to the Reactor.
-    ACE_GUARD_RETURN (ACE_Lock,
-                      ace_mon,
-                      this->reactor ()->lock (),
-                      0);
+    ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, this->reactor ()->lock (), false);
 
     // Double check.
     if (!this->svc_handler_)
@@ -602,7 +599,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
 
   ACE_HANDLE handle = sh->get_handle ();
   long timer_id = -1;
-  ACE_Time_Value *tv {};
+  ACE_Time_Value const *tv {};
   NBCH *nbch {};
 
   ACE_NEW_RETURN (nbch,
@@ -614,7 +611,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
   ACE_Event_Handler_var safe_nbch (nbch);
 
   // Exclusive access to the Reactor.
-  ACE_GUARD_RETURN (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
 
   // Register handle with the reactor for connection events.
   ACE_Reactor_Mask const mask = ACE_Event_Handler::CONNECT_MASK;
@@ -630,7 +627,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
 
   // If we're starting connection under timer control then we need to
   // schedule a timeout with the ACE_Reactor.
-  tv = const_cast<ACE_Time_Value *> (synch_options.time_value ());
+  tv = synch_options.time_value ();
   if (tv != nullptr)
     {
       timer_id =
@@ -749,7 +746,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::close ()
     }
 
   // Exclusive access to the Reactor.
-  ACE_GUARD_RETURN (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, this->reactor ()->lock (), -1);
 
   // Go through all the non-blocking handles.  It is necessary to
   // create a new iterator each time because we remove from the handle
