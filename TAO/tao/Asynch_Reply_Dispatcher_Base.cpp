@@ -51,10 +51,7 @@ TAO_Asynch_Reply_Dispatcher_Base::try_dispatch_reply ()
     }
   else
     {
-      ACE_GUARD_RETURN (ACE_Lock,
-                        mutex,
-                        *this->lock_,
-                        false);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, mutex, *this->lock_, false);
 
       if (!this->is_reply_dispatched_)
         {

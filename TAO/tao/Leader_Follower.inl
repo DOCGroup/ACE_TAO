@@ -139,7 +139,7 @@ TAO_Leader_Follower::set_upcall_thread ()
 
   if (tss->event_loop_thread_ > 0)
     {
-      ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
+      ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
       this->reset_event_loop_thread_i (tss);
 
       this->elect_new_leader ();
@@ -150,7 +150,7 @@ TAO_Leader_Follower::set_upcall_thread ()
       // now always be the case since we implement leadership
       // abdication here) we can now give up leadership to allow a
       // waiting event thread to take over leaderpship
-      ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
+      ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock ());
       this->reset_client_leader_thread ();
 
       this->elect_new_leader ();

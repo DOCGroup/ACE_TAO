@@ -24,10 +24,7 @@ CORBA::ULong
 TAO_Muxed_TMS::request_id ()
 {
   // @@ What is a good error return value?
-  ACE_GUARD_RETURN (ACE_Lock,
-                    ace_mon,
-                    *this->lock_,
-                    0);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->lock_, 0);
 
   ++this->request_id_generator_;
 
@@ -61,10 +58,7 @@ int
 TAO_Muxed_TMS::bind_dispatcher (CORBA::ULong request_id,
                                 ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd)
 {
-  ACE_GUARD_RETURN (ACE_Lock,
-                    ace_mon,
-                    *this->lock_,
-                    -1);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->lock_, -1);
 
   if (!rd)
     {
@@ -98,10 +92,7 @@ TAO_Muxed_TMS::bind_dispatcher (CORBA::ULong request_id,
 int
 TAO_Muxed_TMS::unbind_dispatcher (CORBA::ULong request_id)
 {
-  ACE_GUARD_RETURN (ACE_Lock,
-                    ace_mon,
-                    *this->lock_,
-                    -1);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->lock_, -1);
 
   return this->dispatcher_table_.unbind (request_id);
 }
@@ -109,10 +100,7 @@ TAO_Muxed_TMS::unbind_dispatcher (CORBA::ULong request_id)
 bool
 TAO_Muxed_TMS::has_request ()
 {
-  ACE_GUARD_RETURN (ACE_Lock,
-                    ace_mon,
-                    *this->lock_,
-                    false);
+  ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->lock_, false);
 
   return this->dispatcher_table_.current_size () > 0;
 }
@@ -125,10 +113,7 @@ TAO_Muxed_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
 
   // Grab the reply dispatcher for this id.
   {
-    ACE_GUARD_RETURN (ACE_Lock,
-                      ace_mon,
-                      *this->lock_,
-                      -1);
+    ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->lock_, -1);
     result = this->dispatcher_table_.unbind (params.request_id_, rd);
   }
 
@@ -175,10 +160,7 @@ TAO_Muxed_TMS::reply_timed_out (CORBA::ULong request_id)
 
   // Grab the reply dispatcher for this id.
   {
-    ACE_GUARD_RETURN (ACE_Lock,
-                      ace_mon,
-                      *this->lock_,
-                      -1);
+    ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->lock_, -1);
 
     result = this->dispatcher_table_.unbind (request_id, rd);
   }
@@ -246,9 +228,7 @@ TAO_Muxed_TMS::idle_after_reply ()
 void
 TAO_Muxed_TMS::connection_closed ()
 {
-  ACE_GUARD (ACE_Lock,
-             ace_mon,
-             *this->lock_);
+  ACE_GUARD_CONST (ACE_Lock, ace_mon, *this->lock_);
 
   int retval {};
   do

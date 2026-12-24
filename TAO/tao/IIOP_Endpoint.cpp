@@ -259,10 +259,7 @@ TAO_IIOP_Endpoint::object_addr () const
   // Double checked locking optimization.
   if (!this->object_addr_set_)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        guard,
-                        this->addr_lookup_lock_,
-                        this->object_addr_);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->addr_lookup_lock_, this->object_addr_);
 
       if (!this->object_addr_set_)
         {
@@ -534,10 +531,7 @@ TAO_IIOP_Endpoint::hash ()
   }
 
   {
-    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                      guard,
-                      this->addr_lookup_lock_,
-                      this->hash_val_);
+    ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->addr_lookup_lock_, this->hash_val_);
     // .. DCL
     if (this->hash_val_ != 0)
     {

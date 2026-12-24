@@ -102,8 +102,7 @@ namespace TAO
 
     Invocation_Status s = TAO_INVOKE_FAILURE;
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon,
-                        transport->output_cdr_lock (), TAO_INVOKE_FAILURE);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, transport->output_cdr_lock (), TAO_INVOKE_FAILURE);
       TAO_OutputCDR &cdr = transport->out_stream ();
 
       // This must restore first_request flag after message is sent.
