@@ -171,7 +171,7 @@ ACE_Token::ACE_Token_Queue::insert_entry (ACE_Token::ACE_Token_Queue_Entry &entr
 }
 
 ACE_Token::ACE_Token (ACE_TCHAR const *name, void *any)
-  : lock_ (name, (ACE_mutexattr_t *) any),
+  : lock_ (name, static_cast<ACE_mutexattr_t *> (any)),
     owner_ (ACE_OS::NULL_thread),
     attributes_ (USYNC_THREAD),
     queueing_strategy_ (FIFO)
@@ -191,7 +191,7 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
                            ACE_Token_Op_Type op_type)
 {
   ACE_TRACE ("ACE_Token::shared_acquire");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();
@@ -366,7 +366,7 @@ ACE_Token::renew (int requeue_position,
                   ACE_Time_Value *timeout)
 {
   ACE_TRACE ("ACE_Token::renew");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();
@@ -495,7 +495,7 @@ int
 ACE_Token::release ()
 {
   ACE_TRACE ("ACE_Token::release");
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->lock_, -1);
 
 #if defined (ACE_TOKEN_DEBUGGING)
   this->dump ();
