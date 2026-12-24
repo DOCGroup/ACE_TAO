@@ -40,6 +40,7 @@ static_assert (std::is_copy_constructible_v<ACE_Timer_List_Iterator>
 #include "ace/Event_Handler.h"
 
 #include <memory>
+#include <limits>
 #include <new>
 
 // Number of iterations for the performance tests.  Some platforms
@@ -590,6 +591,27 @@ test_unique_timer_heap_ids ()
   return;
 }
 
+static void
+test_invalid_timer_heap_ids ()
+{
+  Example_Handler handler;
+  ACE_Timer_Heap timer_heap (4);
+  ACE_Time_Value const expiration (1);
+  long const timer_id = timer_heap.schedule (&handler, nullptr, expiration);
+  ACE_TEST_ASSERT (timer_id >= 0);
+
+  ACE_TEST_ASSERT (timer_heap.cancel (-1) == 0);
+  ACE_TEST_ASSERT (timer_heap.reset_interval (-1, expiration) == -1);
+  ACE_TEST_ASSERT (timer_heap.cancel (4) == 0);
+  ACE_TEST_ASSERT (timer_heap.reset_interval (4, expiration) == -1);
+  ACE_TEST_ASSERT (timer_heap.cancel ((std::numeric_limits<long>::max) ()) == 0);
+  ACE_TEST_ASSERT (timer_heap.reset_interval ((std::numeric_limits<long>::max) (), expiration) == -1);
+
+  ACE_TEST_ASSERT (timer_heap.reset_interval (timer_id, expiration) == 0);
+  ACE_TEST_ASSERT (timer_heap.cancel (timer_id) == 1);
+  ACE_TEST_ASSERT (timer_heap.is_empty ());
+}
+
 /**
  * @class Timer_Queue_Stack
  *
@@ -735,6 +757,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     ((LM_DEBUG,
       ACE_TEXT ("**** starting unique IDs test for ACE_Timer_Heap\n")));
   test_unique_timer_heap_ids ();
+  test_invalid_timer_heap_ids ();
 
   ACE_END_TEST;
   return 0;

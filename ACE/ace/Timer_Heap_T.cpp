@@ -436,7 +436,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::copy (
   this->heap_[slot] = moved_node;
 
   ACE_ASSERT (moved_node->get_timer_id () >= 0
-              && moved_node->get_timer_id () < (int) this->max_size_);
+              && static_cast<size_t> (moved_node->get_timer_id ()) < this->max_size_);
 
   // Update the corresponding slot in the parallel <timer_ids_> array.
   this->timer_ids_[moved_node->get_timer_id ()] = static_cast<ssize_t> (slot);
@@ -817,8 +817,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
   // Locate the ACE_Timer_Node that corresponds to the timer_id.
 
   // Check to see if the timer_id is out of range
-  if (timer_id < 0
-      || (size_t) timer_id > this->max_size_)
+  if (timer_id < 0 || static_cast<size_t> (timer_id) >= this->max_size_)
     {
       return 0;
     }
@@ -879,8 +878,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reset_interval (long tim
   // Locate the ACE_Timer_Node that corresponds to the timer_id.
 
   // Check to see if the timer_id is out of range
-  if (timer_id < 0
-      || (size_t) timer_id > this->max_size_)
+  if (timer_id < 0 || static_cast<size_t> (timer_id) >= this->max_size_)
     {
       return -1;
     }
