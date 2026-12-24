@@ -3,6 +3,7 @@
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_time.h"
+#include <cstring>
 #include <ctime>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -306,7 +307,7 @@ ACE_OS::strftime (char *s, size_t maxsize, char const *format,
 ACE_INLINE char *
 ACE_OS::strptime (char const *buf, char const *format, struct tm *tm)
 {
-  ACE_OS::memset (tm, 0, sizeof (struct tm));
+  std::memset (tm, 0, sizeof (struct tm));
 #if defined (ACE_LACKS_STRPTIME)
   return ACE_OS::strptime_emulation (buf, format, tm);
 #else

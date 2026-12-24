@@ -1,7 +1,7 @@
 #include "ace/OS_NS_errno.h"
+#include <cstring>
 #if !defined (ACE_HAS_WINSOCK2) || (ACE_HAS_WINSOCK2 == 0)
 # if !defined (ACE_HAS_MSG) || defined (ACE_LACKS_SENDMSG)
-#  include <cstring>
 #  include <limits>
 #  include <memory>
 #  include <new>
@@ -14,11 +14,6 @@
 #include "ace/OS_QoS.h"
 #include "ace/Global_Macros.h"
 #include "ace/os_include/netinet/os_in.h"
-
-#if defined (ACE_GETNAME_RETURNS_RANDOM_SIN_ZERO) \
-         && (ACE_GETNAME_RETURNS_RANDOM_SIN_ZERO == 1)
-#include "ace/OS_NS_string.h"
-#endif
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -226,9 +221,8 @@ ACE_OS::getpeername (ACE_HANDLE handle, struct sockaddr *addr,
   // consistent value, e.g. zero.
   if (result != -1 && addr->sa_family == AF_INET)
     {
-      ACE_OS::memset (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero,
-                      0,
-                      sizeof (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero));
+      sockaddr_in * const inet_addr = reinterpret_cast<sockaddr_in *> (addr);
+      std::memset (inet_addr->sin_zero, 0, sizeof inet_addr->sin_zero);
     }
 
   return result;
@@ -272,9 +266,8 @@ ACE_OS::getsockname (ACE_HANDLE handle,
   // consistent value, e.g. zero.
   if (result != -1 && addr->sa_family == AF_INET)
     {
-      ACE_OS::memset (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero,
-                      0,
-                      sizeof (reinterpret_cast<struct sockaddr_in *> (addr)->sin_zero));
+      sockaddr_in * const inet_addr = reinterpret_cast<sockaddr_in *> (addr);
+      std::memset (inet_addr->sin_zero, 0, sizeof inet_addr->sin_zero);
     }
 
   return result;

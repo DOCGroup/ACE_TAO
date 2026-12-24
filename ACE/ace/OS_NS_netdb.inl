@@ -113,7 +113,7 @@ ACE_OS::gethostbyaddr_r (char const *addr,
 
 #   if defined (__GLIBC__)
   // GNU C library has a different signature
-  ACE_OS::memset (buffer, 0, sizeof (ACE_HOSTENT_DATA));
+  std::memset (buffer, 0, sizeof (ACE_HOSTENT_DATA));
 
   //FUZZ: disable check_for_lack_ACE_OS
   if (::gethostbyaddr_r (addr,
@@ -289,7 +289,7 @@ ACE_OS::gethostbyname_r (char const *name,
 
 #   if defined (__GLIBC__)
   // GNU C library has a different signature
-  ACE_OS::memset (buffer, 0, sizeof (ACE_HOSTENT_DATA));
+  std::memset (buffer, 0, sizeof (ACE_HOSTENT_DATA));
 
   //FUZZ: disable check_for_lack_ACE_OS
   if (::gethostbyname_r (name,
@@ -667,7 +667,7 @@ ACE_OS::getservbyname_r (char const *svc,
 #elif defined (ACE_HAS_REENTRANT_FUNCTIONS)
 # if defined (__GLIBC__)
   // GNU C library has a different signature
-  ACE_OS::memset (buf, 0, sizeof (ACE_SERVENT_DATA));
+  std::memset (buf, 0, sizeof (ACE_SERVENT_DATA));
 
   //FUZZ: disable check_for_lack_ACE_OS
   if (::getservbyname_r (svc,
