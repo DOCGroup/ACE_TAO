@@ -384,7 +384,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open (void *a,
                                  ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *tail)
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *h1 {}, *h2 {};
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *t1 {}, *t2 {};
@@ -454,7 +454,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::close (int flags)
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::close");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   if (this->stream_head_ != nullptr
       && this->stream_tail_ != nullptr)
@@ -608,7 +608,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::link (ACE_Stream<ACE_SYNCH_USE, TIME_POL
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::link");
 
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
 
   return this->link_i (us);
 }
@@ -669,7 +669,7 @@ template <ACE_SYNCH_DECL, class TIME_POLICY> int
 ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::unlink ()
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::unlink");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX_T, ace_mon, this->lock_, -1);
   return this->unlink_i ();
 }
 
