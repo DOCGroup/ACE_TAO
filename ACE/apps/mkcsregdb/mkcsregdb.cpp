@@ -21,7 +21,6 @@
 #include "ace/OS_NS_unistd.h"
 #include <array>
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <memory>

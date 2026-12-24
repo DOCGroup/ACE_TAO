@@ -3,8 +3,6 @@
 #include "ace/Handle_Set.h"
 #include <cstring>
 
-#include <cstring>
-
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 
 #if !defined (__ACE_INLINE__)

@@ -1,8 +1,6 @@
 #include "ace/UTF8_Encoding_Converter.h"
 #include <cstring>
 
-#include <cstring>
-
 #if defined (ACE_USES_WCHAR)
 #include "ace/UTF16_Encoding_Converter.h"
 #include "ace/UTF32_Encoding_Converter.h"

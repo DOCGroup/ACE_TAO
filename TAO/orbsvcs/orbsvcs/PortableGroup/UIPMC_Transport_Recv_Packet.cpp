@@ -5,8 +5,6 @@
 #include "ace/OS_NS_sys_time.h"
 #include <cstring>
 
-#include <cstring>
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_PG

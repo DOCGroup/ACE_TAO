@@ -15,7 +15,6 @@
 #include "ace/Log_Msg.h"
 #include "tao/debug.h"
 
-#include <cstdlib>
 #include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

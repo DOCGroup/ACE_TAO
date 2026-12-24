@@ -14,8 +14,6 @@
 #include "ace/OS_NS_ctype.h"
 #include <cstring>
 
-#include <cstring>
-
 #if !defined (__ACE_INLINE__)
 #include "tao/Profile.inl"
 #endif /* __ACE_INLINE__ */
