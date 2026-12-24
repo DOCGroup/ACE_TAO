@@ -377,18 +377,14 @@ ACE_TSS_Guard<ACE_LOCK>::ACE_TSS_Guard ()
 template <class ACE_LOCK> int
 ACE_TSS_Guard<ACE_LOCK>::release ()
 {
-  Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Guard_Type * const guard = static_cast<Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Guard_Type *> (temp);
+  Guard_Type * const guard = static_cast<Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->release ();
@@ -397,18 +393,14 @@ ACE_TSS_Guard<ACE_LOCK>::release ()
 template <class ACE_LOCK> int
 ACE_TSS_Guard<ACE_LOCK>::remove ()
 {
-  Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Guard_Type * const guard = static_cast<Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Guard_Type *> (temp);
+  Guard_Type * const guard = static_cast<Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->remove ();
@@ -417,18 +409,14 @@ ACE_TSS_Guard<ACE_LOCK>::remove ()
 template <class ACE_LOCK>
 ACE_TSS_Guard<ACE_LOCK>::~ACE_TSS_Guard ()
 {
-  Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Guard_Type * const guard = static_cast<Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Guard_Type *> (temp);
+  Guard_Type * const guard = static_cast<Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   // Make sure that this pointer is NULL when we shut down...
@@ -469,18 +457,14 @@ ACE_TSS_Guard<ACE_LOCK>::ACE_TSS_Guard (ACE_LOCK &lock, bool block)
 template <class ACE_LOCK> int
 ACE_TSS_Guard<ACE_LOCK>::acquire ()
 {
-  Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Guard_Type * const guard = static_cast<Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Guard_Type *> (temp);
+  Guard_Type * const guard = static_cast<Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->acquire ();
@@ -489,18 +473,14 @@ ACE_TSS_Guard<ACE_LOCK>::acquire ()
 template <class ACE_LOCK> int
 ACE_TSS_Guard<ACE_LOCK>::tryacquire ()
 {
-  Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Guard_Type * const guard = static_cast<Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Guard_Type *> (temp);
+  Guard_Type * const guard = static_cast<Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->tryacquire ();
@@ -529,18 +509,14 @@ ACE_TSS_Write_Guard<ACE_LOCK>::ACE_TSS_Write_Guard (ACE_LOCK &lock,
 template <class ACE_LOCK> int
 ACE_TSS_Write_Guard<ACE_LOCK>::acquire ()
 {
-  Write_Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Write_Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Write_Guard_Type * const guard = static_cast<Write_Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Write_Guard_Type *> (temp);
+  Write_Guard_Type * const guard = static_cast<Write_Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->acquire_write ();
@@ -549,18 +525,14 @@ ACE_TSS_Write_Guard<ACE_LOCK>::acquire ()
 template <class ACE_LOCK> int
 ACE_TSS_Write_Guard<ACE_LOCK>::tryacquire ()
 {
-  Write_Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Write_Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Write_Guard_Type * const guard = static_cast<Write_Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Write_Guard_Type *> (temp);
+  Write_Guard_Type * const guard = static_cast<Write_Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->tryacquire_write ();
@@ -609,18 +581,14 @@ ACE_TSS_Read_Guard<ACE_LOCK>::ACE_TSS_Read_Guard (ACE_LOCK &lock, bool block)
 template <class ACE_LOCK> int
 ACE_TSS_Read_Guard<ACE_LOCK>::acquire ()
 {
-  Read_Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Read_Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Read_Guard_Type * const guard = static_cast<Read_Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Read_Guard_Type *> (temp);
+  Read_Guard_Type * const guard = static_cast<Read_Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->acquire_read ();
@@ -629,18 +597,14 @@ ACE_TSS_Read_Guard<ACE_LOCK>::acquire ()
 template <class ACE_LOCK> int
 ACE_TSS_Read_Guard<ACE_LOCK>::tryacquire ()
 {
-  Read_Guard_Type *guard {};
+  void *stored_guard {};
+  ACE_Thread::getspecific (this->key_, &stored_guard);
 
 #if defined (ACE_HAS_THR_C_DEST)
-  ACE_TSS_Adapter *tss_adapter {};
-  void *temp = tss_adapter; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  tss_adapter = static_cast <ACE_TSS_Adapter *> (temp);
-  guard = static_cast <Read_Guard_Type *> (tss_adapter->ts_obj_);
+  ACE_TSS_Adapter const * const adapter = static_cast<ACE_TSS_Adapter const *> (stored_guard);
+  Read_Guard_Type * const guard = static_cast<Read_Guard_Type *> (adapter->ts_obj_);
 #else
-  void *temp = guard; // Need this temp to keep G++ from complaining.
-  ACE_Thread::getspecific (this->key_, &temp);
-  guard = static_cast <Read_Guard_Type *> (temp);
+  Read_Guard_Type * const guard = static_cast<Read_Guard_Type *> (stored_guard);
 #endif /* ACE_HAS_THR_C_DEST */
 
   return guard->tryacquire_read ();

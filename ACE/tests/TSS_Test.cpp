@@ -15,6 +15,7 @@
 #include "ace/Guard_T.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Thread_Mutex.h"
+#include "ace/RW_Thread_Mutex.h"
 #include "ace/Signal.h"
 #include "TSS_Test_Errno.h"
 
@@ -237,6 +238,49 @@ worker (void *c)
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
+static void
+test_tss_guards ()
+{
+  ACE_Thread_Mutex mutex;
+  {
+    ACE_TSS_Guard<ACE_Thread_Mutex> guard (mutex, false);
+    ACE_TEST_ASSERT (guard.release () == 0);
+    ACE_TEST_ASSERT (guard.acquire () == 0);
+    ACE_TEST_ASSERT (guard.release () == 0);
+    ACE_TEST_ASSERT (guard.tryacquire () == 0);
+  }
+  ACE_TEST_ASSERT (mutex.tryacquire () == 0);
+  ACE_TEST_ASSERT (mutex.release () == 0);
+
+  ACE_Thread_Mutex removable_mutex;
+  {
+    ACE_TSS_Guard<ACE_Thread_Mutex> guard (removable_mutex);
+    ACE_TEST_ASSERT (guard.release () == 0);
+    ACE_TEST_ASSERT (guard.remove () == 0);
+  }
+
+  ACE_RW_Thread_Mutex rw_mutex;
+  {
+    ACE_TSS_Write_Guard<ACE_RW_Thread_Mutex> guard (rw_mutex, false);
+    ACE_TEST_ASSERT (guard.release () == 0);
+    ACE_TEST_ASSERT (guard.acquire_write () == 0);
+    ACE_TEST_ASSERT (guard.release () == 0);
+    ACE_TEST_ASSERT (guard.tryacquire_write () == 0);
+  }
+  ACE_TEST_ASSERT (rw_mutex.tryacquire_write () == 0);
+  ACE_TEST_ASSERT (rw_mutex.release () == 0);
+
+  {
+    ACE_TSS_Read_Guard<ACE_RW_Thread_Mutex> guard (rw_mutex, false);
+    ACE_TEST_ASSERT (guard.release () == 0);
+    ACE_TEST_ASSERT (guard.acquire_read () == 0);
+    ACE_TEST_ASSERT (guard.release () == 0);
+    ACE_TEST_ASSERT (guard.tryacquire_read () == 0);
+  }
+  ACE_TEST_ASSERT (rw_mutex.tryacquire_write () == 0);
+  ACE_TEST_ASSERT (rw_mutex.release () == 0);
+}
+
 #endif /* ACE_HAS_THREADS */
 
 int
@@ -245,6 +289,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("TSS_Test"));
 
 #if defined (ACE_HAS_THREADS)
+  test_tss_guards ();
   Errno::allocate_lock ();
 
   const u_int threads = ACE_MAX_THREADS;
