@@ -294,10 +294,8 @@ DualEC_Supplier::run_nav_thread (void *arg)
     {
       if (sup->navigation_data_.empty ())
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "DualEC_Supplier::run_event_thread: "
-                             "there is no navigation data\n"),
-                            0);
+          ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: there is no navigation data\n"),
+                            ACE_THR_FUNC_RETURN_NULL);
         }
 
       CORBA::Any any;
@@ -374,9 +372,8 @@ DualEC_Supplier::run_weap_thread (void *arg)
     {
       if (sup->weapons_data_.empty ())
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "DualEC_Supplier::run_event_thread: "
-                             "there is no navigation data\n"), 0);
+          ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: there is no navigation data\n"),
+                            ACE_THR_FUNC_RETURN_NULL);
         }
 
       CORBA::Any any;
