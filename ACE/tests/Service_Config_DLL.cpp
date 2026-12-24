@@ -246,7 +246,7 @@ Refuses_Init::info (ACE_TCHAR **info_string, size_t length) const
   }
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("Refuses_Init::info() called - shouldn't be\n")));
-  return ACE_OS::strlen (*info_string);
+  return static_cast<int> (ACE_OS::strlen (*info_string));
 }
 
 ACE_FACTORY_DEFINE (Service_Config_DLL, Refuses_Init)

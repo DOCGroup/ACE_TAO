@@ -41,8 +41,8 @@ ACE_Service_Repository::instance (size_t size)
   if (ACE_Service_Repository::svc_rep_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Static_Object_Lock::instance (), nullptr));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                      *ACE_Static_Object_Lock::instance (), nullptr));
       if (ACE_Service_Repository::svc_rep_ == nullptr)
         {
           if (ACE_Object_Manager::starting_up () || !ACE_Object_Manager::shutting_down ())
@@ -62,8 +62,7 @@ ACE_Service_Repository *
 ACE_Service_Repository::instance (ACE_Service_Repository *s)
 {
   ACE_TRACE ("ACE_Service_Repository::instance");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                            *ACE_Static_Object_Lock::instance (), nullptr));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance (), nullptr));
 
   ACE_Service_Repository * const t = ACE_Service_Repository::svc_rep_;
   // We can't safely delete it since we don't know who created it!
@@ -78,8 +77,7 @@ ACE_Service_Repository::close_singleton ()
 {
   ACE_TRACE ("ACE_Service_Repository::close_singleton");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Static_Object_Lock::instance ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance ()));
 
   if (ACE_Service_Repository::delete_svc_rep_)
     {
@@ -114,7 +112,7 @@ int
 ACE_Service_Repository::fini ()
 {
   ACE_TRACE ("ACE_Service_Repository::fini");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
   int retval {};
   // Do not be tempted to use the prefix decrement operator.  Use
@@ -207,7 +205,7 @@ int
 ACE_Service_Repository::close ()
 {
   ACE_TRACE ("ACE_Service_Repository::close");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
 #ifndef ACE_NLOGGING
   if(ACE::debug ())
@@ -393,7 +391,7 @@ ACE_Service_Repository::find (ACE_TCHAR const name[],
                               bool ignore_suspended) const
 {
   ACE_TRACE ("ACE_Service_Repository::find");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
   size_t ignore_location {};
   return this->find_i (name, ignore_location, srp, ignore_suspended);
 }
@@ -416,8 +414,7 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
   // storage
   {
     // @TODO: Do we need a recursive mutex here?
-    ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX,
-                      ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
     return_value = find_i (sr->name (), i, &s, false);
 
@@ -477,7 +474,7 @@ ACE_Service_Repository::resume (ACE_TCHAR const name[],
                                 ACE_Service_Type const **srp)
 {
   ACE_TRACE ("ACE_Service_Repository::resume");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
   size_t i {};
   if (-1 == this->find_i (name, i, srp, false))
@@ -495,7 +492,7 @@ ACE_Service_Repository::suspend (ACE_TCHAR const name[],
                                  ACE_Service_Type const **srp)
 {
   ACE_TRACE ("ACE_Service_Repository::suspend");
-  ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
   size_t i {};
   if (-1 == this->find_i (name, i, srp, false))
     {
@@ -515,7 +512,7 @@ ACE_Service_Repository::remove (ACE_TCHAR const name[], ACE_Service_Type **ps)
   ACE_TRACE ("ACE_Service_Repository::remove");
   ACE_Service_Type *removed_service {};
   {
-    ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
     // Not found!?
     if (this->remove_i (name, &removed_service) == -1)

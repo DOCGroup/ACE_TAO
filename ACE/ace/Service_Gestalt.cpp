@@ -996,7 +996,7 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
   // other static services registered. Thus this instance will own both the
   // DLL and those static services, which implies that their finalization
   // will be performed in the correct order, i.e. prior to finalizing the DLL
-  ACE_Service_Config_Guard guard (this);
+  ACE_Service_Config_Guard const guard (this);
 
   return xml_svc_conf->parse_string (directive);
 #endif /* ACE_USES_CLASSIC_SVC_CONF == 1 */

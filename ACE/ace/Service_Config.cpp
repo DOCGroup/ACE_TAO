@@ -224,7 +224,7 @@ ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
                             bool )
 {
   ACE_TRACE ("ACE_Service_Config::open_i");
-  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
   ACE_Log_Msg *log_msg = ACE_LOG_MSG;
 

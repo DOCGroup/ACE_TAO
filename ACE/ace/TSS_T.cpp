@@ -113,7 +113,7 @@ template <class TYPE> int
 ACE_TSS<TYPE>::ts_init ()
 {
   // Ensure that we are serialized!
-  ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->keylock_, 0);
+  ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->keylock_, 0);
 
   // Use the Double-Check pattern to make sure we only create the key
   // once!
