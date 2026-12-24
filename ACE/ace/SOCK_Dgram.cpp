@@ -757,7 +757,7 @@ ACE_SOCK_Dgram::make_multicast_ifaddr6 (ipv6_mreq *ret_mreq,
       ACE_NEW_RETURN (buf, char[bufLen], -1);
       DWORD dwRetVal {};
       ULONG iterations {};
-      ULONG const maxTries = 3;
+      constexpr ULONG maxTries = 3;
       PIP_ADAPTER_ADDRESSES pAddrs;
       do
         {

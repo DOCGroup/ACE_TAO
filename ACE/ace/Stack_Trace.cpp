@@ -72,7 +72,7 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frames)
 {
   constexpr size_t MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 3;
+  constexpr ssize_t INITIAL_FRAME = 3;
 
   void* stack[MAX_FRAMES];
   size_t stack_size {};
@@ -186,7 +186,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
   constexpr size_t MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 3;
+  constexpr ssize_t INITIAL_FRAME = 3;
 
   if (num_frames == 0)
     {
@@ -223,7 +223,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
   constexpr size_t MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 2;
+  constexpr ssize_t INITIAL_FRAME = 2;
 
   if (num_frames == 0)
     {
@@ -612,7 +612,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
   constexpr size_t MAX_FRAMES = 128;
-  ssize_t const INITIAL_FRAME = 3;
+  constexpr ssize_t INITIAL_FRAME = 3;
 
   if (num_frames == 0)
     {

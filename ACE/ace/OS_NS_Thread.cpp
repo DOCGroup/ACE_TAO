@@ -5196,8 +5196,8 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
 int
 spae (FUNCPTR entry, ...)
 {
-  static int const WINDSH_ARGS = 10;
-  static ACE_VX_USR_ARG_T const ACE_MAX_ARGS = 128;
+  static constexpr int WINDSH_ARGS = 10;
+  static constexpr ACE_VX_USR_ARG_T ACE_MAX_ARGS = 128;
   static char* argv[ACE_MAX_ARGS]  = { const_cast<char*> ("ace_main"), 0 };
   va_list pvar;
   ACE_VX_USR_ARG_T argc = 1;
@@ -5250,8 +5250,8 @@ spae (FUNCPTR entry, ...)
 int
 spaef (FUNCPTR entry, ...)
 {
-  static int const WINDSH_ARGS = 10;
-  static ACE_VX_USR_ARG_T const ACE_MAX_ARGS    = 128;
+  static constexpr int WINDSH_ARGS = 10;
+  static constexpr ACE_VX_USR_ARG_T ACE_MAX_ARGS = 128;
   static char* argv[ACE_MAX_ARGS]  = { const_cast<char*> ("ace_main"), 0 };
   va_list pvar;
   ACE_VX_USR_ARG_T argc = 1;
@@ -5303,7 +5303,7 @@ _vx_call_entry(FUNCPTR entry, int argc, char* argv[])
 int
 vx_execae (FUNCPTR entry, char* arg, int prio, int opt, size_t stacksz, ...)
 {
-  static ACE_VX_USR_ARG_T const ACE_MAX_ARGS = 128;
+  static constexpr ACE_VX_USR_ARG_T ACE_MAX_ARGS = 128;
   static char* argv[ACE_MAX_ARGS]  = { const_cast<char*> ("ace_main"), 0 };
   ACE_VX_USR_ARG_T argc = 1;
 

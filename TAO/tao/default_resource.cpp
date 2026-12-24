@@ -1202,7 +1202,7 @@ TAO_Default_Resource_Factory::create_fragmentation_strategy (
   // +  8   Smallest payload, including padding.
   //  ---
   //   24
-  static CORBA::ULong const min_message_size = 24;
+  static constexpr CORBA::ULong min_message_size = 24;
 
   // GIOP fragments are supported in GIOP 1.1 and better, but TAO only
   // supports them in 1.2 or better since GIOP 1.1 fragments do not
