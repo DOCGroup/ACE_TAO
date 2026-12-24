@@ -42,7 +42,7 @@ run_thread (void *vp)
               continue;
             }
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "run_thread"));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s acquired.\n", collection->name ()));
@@ -55,7 +55,7 @@ run_thread (void *vp)
               goto deadlock;
             }
           ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n", "run_thread"));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
     deadlock:
