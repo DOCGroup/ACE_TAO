@@ -1029,7 +1029,6 @@ public:
                         int signal_number) override;
 
 protected:
-  /// Do-nothing constructor.
   ACE_POSIX_Asynch_Read_Dgram ();
 };
 
@@ -1149,7 +1148,6 @@ public:
                         int signal_number) override;
 
 protected:
-  /// Do-nothing constructor.
   ACE_POSIX_Asynch_Write_Dgram ();
 };
 

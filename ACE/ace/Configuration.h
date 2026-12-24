@@ -527,15 +527,9 @@ using HEAP_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_Local_Memory_Pool, A
 class ACE_Export ACE_Configuration_ExtId
 {
 public:
-  /// Defeault ctor
   ACE_Configuration_ExtId () = default;
-
-  /// Named constructor
   explicit ACE_Configuration_ExtId (ACE_TCHAR const * name);
-
-  /// Copy ctor
   ACE_Configuration_ExtId (ACE_Configuration_ExtId const & rhs);
-
   ~ACE_Configuration_ExtId () = default;
   ACE_Configuration_ExtId& operator= (ACE_Configuration_ExtId const & rhs);
 
@@ -589,11 +583,8 @@ public:
   /// Binary constructor, takes ownership of data
   ACE_Configuration_Value_IntId (void* data, size_t length);
 
-  /// Copy ctor
   ACE_Configuration_Value_IntId (ACE_Configuration_Value_IntId const & rhs);
-
   ~ACE_Configuration_Value_IntId () = default;
-
   ACE_Configuration_Value_IntId& operator= (
     ACE_Configuration_Value_IntId const & rhs);
 
@@ -632,16 +623,10 @@ class ACE_Export ACE_Configuration_Section_IntId
 {
 public:
   ACE_Configuration_Section_IntId ();
-
-  /// Named ctor
   ACE_Configuration_Section_IntId (VALUE_MAP* value_hash_map,
                                    SUBSECTION_MAP* section_hash_map);
-
-  /// Copy ctor
   ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const & rhs);
-
   ~ACE_Configuration_Section_IntId () = default;
-
   ACE_Configuration_Section_IntId& operator= (
     ACE_Configuration_Section_IntId const & rhs);
 

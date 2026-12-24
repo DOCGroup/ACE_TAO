@@ -100,8 +100,6 @@ ACE_UNIX_Addr::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Do nothing constructor.
-
 ACE_UNIX_Addr::ACE_UNIX_Addr ()
   : ACE_Addr (AF_UNIX,
               sizeof this->unix_addr_ - sizeof (this->unix_addr_.sun_path))

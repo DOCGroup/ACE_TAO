@@ -1711,7 +1711,6 @@ public:
   ACE_Proactor* proactor () const;
 
 protected:
-  /// Do-nothing constructor.
   ACE_WIN32_Asynch_Read_Dgram ();
 };
 
@@ -1896,7 +1895,6 @@ public:
   /// @}
 
 protected:
-  /// Do-nothing constructor.
   ACE_WIN32_Asynch_Write_Dgram ();
 };
 

@@ -35,7 +35,6 @@ ACE_SPIPE_Addr::get_addr () const
   return const_cast<void *> (static_cast<void const *> (std::addressof (this->SPIPE_addr_)));
 }
 
-// Do nothing constructor.
 ACE_SPIPE_Addr::ACE_SPIPE_Addr ()
   : ACE_Addr (AF_SPIPE, sizeof this->SPIPE_addr_)
 {
