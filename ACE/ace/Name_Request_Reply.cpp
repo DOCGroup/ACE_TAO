@@ -8,8 +8,6 @@
 #include "ace/os_include/arpa/os_inet.h"
 #include <cstring>
 
-#include <cstring>
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Default "do nothing" constructor.
@@ -52,7 +50,7 @@ ACE_Name_Request::ACE_Name_Request (
   // Set up pointers and copy name value and type into request.
   this->name_ = this->transfer_.data_;
   this->value_  = &this->name_[name_length / sizeof (ACE_WCHAR_T) ];
-  this->type_  = (char *)(&this->value_[value_length / sizeof (ACE_WCHAR_T)]); //
+  this->type_ = reinterpret_cast<char *> (&this->value_[value_length / sizeof (ACE_WCHAR_T)]);
 
   std::memcpy (this->name_, name, name_length);
   std::memcpy (this->value_, value, value_length);
@@ -245,7 +243,7 @@ ACE_Name_Request::encode (void *&buf)
   this->transfer_.usec_timeout_  = ACE_HTONL (this->transfer_.usec_timeout_);
 #if defined (ACE_LITTLE_ENDIAN)
   ACE_UINT64 secs = this->transfer_.sec_timeout_;
-  ACE_CDR::swap_8 ((char const *)&secs, (char *)&this->transfer_.sec_timeout_);
+  ACE_CDR::swap_8 (reinterpret_cast<char const *> (&secs), reinterpret_cast<char *> (&this->transfer_.sec_timeout_));
 #endif
   this->transfer_.length_ = ACE_HTONL (this->transfer_.length_);
   this->transfer_.msg_type_ = ACE_HTONL (this->transfer_.msg_type_);
@@ -268,7 +266,7 @@ ACE_Name_Request::decode ()
   this->transfer_.usec_timeout_  = ACE_NTOHL (this->transfer_.usec_timeout_);
 #if defined (ACE_LITTLE_ENDIAN)
   ACE_UINT64 secs = this->transfer_.sec_timeout_;
-  ACE_CDR::swap_8 ((char const *)&secs, (char *)&this->transfer_.sec_timeout_);
+  ACE_CDR::swap_8 (reinterpret_cast<char const *> (&secs), reinterpret_cast<char *> (&this->transfer_.sec_timeout_));
 #endif
   this->transfer_.length_ = ACE_NTOHL (this->transfer_.length_);
   this->transfer_.msg_type_ = ACE_NTOHL (this->transfer_.msg_type_);
@@ -286,7 +284,7 @@ ACE_Name_Request::decode ()
 
   this->name_ = this->transfer_.data_;
   this->value_ = &this->name_[this->transfer_.name_len_ / sizeof (ACE_WCHAR_T)];
-  this->type_ = (char *)(&this->value_[this->transfer_.value_len_ / sizeof (ACE_WCHAR_T)]);
+  this->type_ = reinterpret_cast<char *> (&this->value_[this->transfer_.value_len_ / sizeof (ACE_WCHAR_T)]);
   this->type_[this->transfer_.type_len_] = '\0';
 
   // Decode the variable-sized portion.
