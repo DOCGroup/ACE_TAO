@@ -177,8 +177,13 @@ ACE_TSS_TPQ_Entry::dump () const
 
 ACE_TSS_TPQ_Entry::ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,
                                       ACE_TCHAR const *client_id)
-: proxy_ (proxy),
-  client_id_ (client_id)
+#if defined (ACE_NO_TSS_TOKENS)
+  : ACE_TPQ_ENTRY (proxy, client_id),
+#else
+  :
+#endif /* ACE_NO_TSS_TOKENS */
+    proxy_ (proxy),
+    client_id_ (client_id)
 {
   ACE_TRACE ("ACE_TSS_TPQ_Entry::ACE_TSS_TPQ_Entry");
 }
@@ -201,12 +206,6 @@ ACE_TSS_TPQ_Entry::operator ACE_TPQ_Entry * ()
 #if !defined (ACE_NO_TSS_TOKENS)
   return *static_cast<ACE_TSS<ACE_TPQ_Entry> *> (this);
 #else
-  // Not sure this is the right thing to do, but it seems to work.
-  // The base class ALSO has a proxy_ and client_id_ members (weird?)
-  // which don't get initialised.  The following two lines make this
-  // the same as the subclass, so that the slicing works .
-  ACE_TPQ_ENTRY::proxy (const_cast<ACE_Token_Proxy *> (this->proxy_));
-  ACE_TPQ_ENTRY::client_id (this->client_id_);
   return this;
 #endif /* !ACE_NO_TSS_TOKENS */
 }
@@ -457,11 +456,11 @@ ACE_Mutex_Token::acquire (ACE_TPQ_Entry *caller,
   ACE_TRACE ("ACE_Mutex_Token::acquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   // Does _anyone_ own the token?
   if (this->owner () == nullptr)
@@ -508,11 +507,11 @@ ACE_Mutex_Token::tryacquire (ACE_TPQ_Entry *caller)
   ACE_TRACE ("ACE_Mutex_Token::tryacquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   // Does _anyone_ own the token?
   if (this->owner () == nullptr)
@@ -542,7 +541,7 @@ ACE_Mutex_Token::renew (ACE_TPQ_Entry *caller,
                         int requeue_position)
 {
   ACE_TRACE ("ACE_Mutex_Token::renew");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Verify that the caller is the owner.
   if (!this->is_owner (caller->client_id ()))
@@ -584,7 +583,7 @@ int
 ACE_Mutex_Token::release (ACE_TPQ_Entry *caller)
 {
   ACE_TRACE ("ACE_Mutex_Token::release");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Does anyone own the token?
   if (this->owner () == nullptr)
@@ -733,11 +732,11 @@ ACE_RW_Token::acquire (ACE_TPQ_Entry *caller,
   ACE_TRACE ("ACE_RW_Token::acquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
@@ -822,11 +821,11 @@ ACE_RW_Token::tryacquire (ACE_TPQ_Entry *caller)
   ACE_TRACE ("ACE_RW_Token::tryacquire");
   // We need to acquire two locks. This one to ensure that only one
   // thread uses this token at a time.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon1, this->lock_, -1);
   // This one to ensure an atomic transaction across all tokens.  Note
   // that this order is crucial too.  It's resource coloring for other
   // threads which may be calling this same token.
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon2, ACE_Token_Manager::instance ()->mutex (), -1);
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
@@ -877,7 +876,7 @@ ACE_RW_Token::renew (ACE_TPQ_Entry *caller,
                      int requeue_position)
 {
   ACE_TRACE ("ACE_RW_Token::renew");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Werify that the caller is the owner
   if (!this->is_owner (caller->client_id ()))
@@ -926,7 +925,7 @@ int
 ACE_RW_Token::release (ACE_TPQ_Entry *caller)
 {
   ACE_TRACE ("ACE_RW_Token::release");
-  ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Check for errors.
   if ((this->owner () == nullptr) ||

@@ -214,7 +214,11 @@ public:
   ACE_TSS_TPQ_Entry &operator= (ACE_TSS_TPQ_Entry &&) = delete;
 
   /// Allows us to pass args to the construction of the TSS object.
+#if defined (ACE_NO_TSS_TOKENS)
+  ACE_TPQ_Entry *make_TSS_TYPE () const;
+#else
   ACE_TPQ_Entry *make_TSS_TYPE () const override;
+#endif /* ACE_NO_TSS_TOKENS */
 
   /// Operator overloading and inheritance don't mix.
   operator ACE_TPQ_Entry *();
@@ -225,7 +229,11 @@ public:
 #if defined (ACE_NO_TSS_TOKENS)
   ACE_TPQ_Entry *operator-> ()
     {
-      return (ACE_TPQ_Entry *) this;
+      return this;
+    }
+  ACE_TPQ_Entry const *operator-> () const
+    {
+      return this;
     }
 #endif /* ACE_NO_TSS_TOKENS */
 

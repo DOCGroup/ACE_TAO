@@ -197,6 +197,16 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("Tokens_Test"));
 #if defined (ACE_HAS_THREADS)
 #if defined (ACE_HAS_TOKENS_LIBRARY)
+#if defined (ACE_NO_TSS_TOKENS)
+  ACE_TSS_TPQ_Entry entry (nullptr, ACE_TEXT ("direct-entry-client"));
+  ACE_TSS_TPQ_Entry const &const_entry = entry;
+  ACE_TEST_ASSERT (ACE_OS::strcmp (const_entry->client_id (), ACE_TEXT ("direct-entry-client")) == 0);
+  ACE_TEST_ASSERT (const_entry->proxy () == nullptr);
+  ACE_TSS_TPQ_Entry generated_entry (nullptr, nullptr);
+  ACE_TPQ_Entry const * const generated = generated_entry.operator ACE_TPQ_Entry * ();
+  ACE_TEST_ASSERT (generated->client_id ()[0] != '\0');
+#endif /* ACE_NO_TSS_TOKENS */
+
   ACE_Token_Request request (0, 0, 0, ACE_TEXT ("token"), ACE_TEXT ("client"), ACE_Synch_Options::defaults);
   ACE_Token_Request received (0, 0, 0, ACE_TEXT (""), ACE_TEXT (""), ACE_Synch_Options::defaults);
   void *request_buffer {};
