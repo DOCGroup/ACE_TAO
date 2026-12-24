@@ -696,8 +696,7 @@ public:
    *                       the exit value of the thread.
    * Should _not_ be called by main thread.
    */
-  ACE_THR_FUNC_RETURN exit (ACE_THR_FUNC_RETURN status = ACE_THR_FUNC_RETURN_NULL,
-                            bool do_thread_exit = true);
+  ACE_THR_FUNC_RETURN exit (ACE_THR_FUNC_RETURN status = ACE_THR_FUNC_RETURN_NULL, bool do_thread_exit = true);
 
   /**
    * Block until there are no more threads running in this thread

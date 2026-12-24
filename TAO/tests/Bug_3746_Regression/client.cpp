@@ -42,8 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
-      Test::BoundSequences_var const test_this =
-        Test::BoundSequences::_narrow (tmp.in ());
+      Test::BoundSequences_var const test_this = Test::BoundSequences::_narrow (tmp.in ());
 
       if (CORBA::is_nil (test_this.in ()))
         {

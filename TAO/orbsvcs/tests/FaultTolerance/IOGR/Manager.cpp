@@ -122,20 +122,15 @@ int
 Manager::make_merged_iors (IOGR_Options const& options)
 {
   // First  server
-  this->object_primary_ =
-    this->orb_->string_to_object (options.first_ior);
+  this->object_primary_ = this->orb_->string_to_object (options.first_ior);
 
   // Second server
-  this->object_secondary_ =
-    this->orb_->string_to_object (options.second_ior);
+  this->object_secondary_ = this->orb_->string_to_object (options.second_ior);
 
   // Get an object reference for the ORB's IORManipulation object!
-  CORBA::Object_var iorm_object =
-    this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                            nullptr);
+  CORBA::Object_var iorm_object = this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-  TAO_IOP::TAO_IOR_Manipulation_var iorm =
-    TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+  TAO_IOP::TAO_IOR_Manipulation_var iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
   iors.length (2);
@@ -143,8 +138,7 @@ Manager::make_merged_iors (IOGR_Options const& options)
   iors [1] = CORBA::Object::_duplicate (this->object_secondary_.in ());
 
   // Create a merged set.
-  this->merged_set_ =
-    iorm->merge_iors (iors);
+  this->merged_set_ = iorm->merge_iors (iors);
 
   return 0;
 }
@@ -155,8 +149,7 @@ Manager::set_properties ()
   CORBA::Object_var iorm_object =
     this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
                                             nullptr);
-  TAO_IOP::TAO_IOR_Manipulation_var iorm =
-    TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+  TAO_IOP::TAO_IOR_Manipulation_var iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
   FT::TagFTGroupTaggedComponent ft_tag_component {};
 
@@ -201,14 +194,10 @@ Manager::write_to_file (ACE_TCHAR const* output_file_name)
   CORBA::String_var iorref =
     this->orb_->object_to_string (this->merged_set_.in ());
 
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (output_file_name, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (output_file_name, "w"), ACE_OS::fclose);
   if (!output_file)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                         output_file_name),
-                        1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), output_file_name), 1);
     }
   ACE_OS::fprintf (output_file.get (), "%s", iorref.in ());
 
@@ -249,12 +238,10 @@ Client_i::init (ACE_TCHAR const* ior_file)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to read IOR from %s\n"), ior_file), -1);
   }
 
-  CORBA::Object_var object =
-    this->orb_->string_to_object (data.get ());
+  CORBA::Object_var object = this->orb_->string_to_object (data.get ());
 
   // Combined IOR stuff
-  Simple_Server_var server =
-    Simple_Server::_narrow (object.in ());
+  Simple_Server_var server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))
     {

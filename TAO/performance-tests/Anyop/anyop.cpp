@@ -444,9 +444,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           {
             CORBA::Any any;
             Param_Test::Fixed_Struct *raw_i {};
-            ACE_NEW_RETURN (raw_i,
-                            Param_Test::Fixed_Struct,
-                            -1);
+            ACE_NEW_RETURN (raw_i, Param_Test::Fixed_Struct, -1);
             std::unique_ptr<Param_Test::Fixed_Struct> i (raw_i);
             i->l = -7;
             i->c = 'c';
@@ -605,9 +603,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           {
             CORBA::Any any;
             Param_Test::Long_Seq *raw_i {};
-            ACE_NEW_RETURN (raw_i,
-                            Param_Test::Long_Seq (len),
-                            -1);
+            ACE_NEW_RETURN (raw_i, Param_Test::Long_Seq (len), -1);
             std::unique_ptr<Param_Test::Long_Seq> i (raw_i);
             i->length (len);
 
@@ -763,9 +759,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           {
             CORBA::Any any;
             CORBA::Any *raw_i {};
-            ACE_NEW_RETURN (raw_i,
-                            CORBA::Any,
-                            -1);
+            ACE_NEW_RETURN (raw_i, CORBA::Any, -1);
             std::unique_ptr<CORBA::Any> i (raw_i);
             *i <<= CORBA::Short (123);
 

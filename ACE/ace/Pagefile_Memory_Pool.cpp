@@ -73,9 +73,7 @@ ACE_Pagefile_Memory_Pool::ACE_Pagefile_Memory_Pool (ACE_TCHAR const *backing_sto
       backing_store_name = ACE_DEFAULT_PAGEFILE_POOL_NAME;
     }
 
-  ACE_OS::strsncpy (this->backing_store_name_,
-                    backing_store_name,
-                    std::size (this->backing_store_name_));
+  ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, std::size (this->backing_store_name_));
 
   if (update_backing_store_name
       && ACE_OS::strlen (this->backing_store_name_) < sizeof this->backing_store_name_)
@@ -363,10 +361,7 @@ ACE_Pagefile_Memory_Pool::map (int &first_time,
       map_addr = reinterpret_cast<char *> (this->shared_cb_)
         + this->local_cb_.sh_.mapped_size_;
 
-      if (::VirtualAlloc (map_addr,
-                          map_size,
-                          MEM_COMMIT,
-                          PAGE_READWRITE) == 0)
+      if (::VirtualAlloc (map_addr, map_size, MEM_COMMIT, PAGE_READWRITE) == 0)
         {
           return -1;
         }

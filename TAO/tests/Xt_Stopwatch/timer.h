@@ -12,9 +12,7 @@
 class Timer_imp
 {
  public:
-  Timer_imp (XtAppContext,
-             CORBA::Long,
-             Stopwatch_display *);
+  Timer_imp (XtAppContext, CORBA::Long, Stopwatch_display *);
   virtual ~Timer_imp () = default;
   Timer_imp (Timer_imp const &) = delete;
   Timer_imp &operator= (Timer_imp const &) = delete;

@@ -60,17 +60,14 @@ TAO_CosEventChannelFactory_i::create (char const *channel_id, CORBA::Boolean sto
       TAO_CEC_EventChannel_Attributes const attr (default_poa, default_poa);
 
       TAO_CEC_EventChannel *impl {};
-      ACE_NEW_THROW_EX (impl,
-                        TAO_CEC_EventChannel (attr, nullptr, false),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (impl, TAO_CEC_EventChannel (attr, nullptr, false), CORBA::NO_MEMORY ());
 
       // Use TAO's reference-counted servant ownership while activating the channel.
       PortableServer::ServantBase_var const event_channel_owner (impl);
 
       impl->activate ();
 
-      this->poa_->activate_object_with_id (oid.in (),
-                                           event_channel_owner.in ());
+      this->poa_->activate_object_with_id (oid.in (), event_channel_owner.in ());
 
       CORBA::Object_var const obj = this->poa_->id_to_reference (oid.in ());
 

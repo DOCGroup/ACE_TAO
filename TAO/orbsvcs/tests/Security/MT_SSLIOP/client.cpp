@@ -70,8 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       another_ior[another_ior.length () - 1] = '1';
 
       // Get Object Reference using IOR file
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var object = orb->string_to_object (options.ior.c_str ());
 
       // Cast to Appropriate Type
       Simple_Server_var server =
@@ -85,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               1);
         }
 
-      object =
-        orb->string_to_object (another_ior.c_str ());
+      object = orb->string_to_object (another_ior.c_str ());
 
       // Cast to Appropriate Type
       Another_One_var another =

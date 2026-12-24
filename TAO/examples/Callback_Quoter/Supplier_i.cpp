@@ -248,11 +248,7 @@ Supplier::init (int argc, ACE_TCHAR **argv)
 
       // Create the Timer_Handler.
       Supplier_Timer_Handler *timer_handler {};
-      ACE_NEW_RETURN (timer_handler,
-                      Supplier_Timer_Handler (this,
-                                              this->reactor_used (),
-                                              this->f_ptr_.get ()),
-                      -1);
+      ACE_NEW_RETURN (timer_handler, Supplier_Timer_Handler (this, this->reactor_used (), this->f_ptr_.get ()), -1);
       this->supplier_timer_handler_.reset (timer_handler);
 
       if (this->use_naming_service_)
@@ -267,8 +263,7 @@ Supplier::init (int argc, ACE_TCHAR **argv)
                              this->argv_[0]),
                             -1);
         }
-      CORBA::Object_var notifier_object =
-        this->orb_->string_to_object (this->ior_.c_str ());
+      CORBA::Object_var notifier_object = this->orb_->string_to_object (this->ior_.c_str ());
 
       if (CORBA::is_nil (notifier_object.in ()))
         {

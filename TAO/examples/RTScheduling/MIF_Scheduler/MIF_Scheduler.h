@@ -16,8 +16,7 @@
 class DT : public ACE_Message_Block
 {
  public:
-  DT (TAO_SYNCH_MUTEX &lock,
-      size_t guid);
+  DT (TAO_SYNCH_MUTEX &lock, size_t guid);
 
   void suspend ();
   void resume ();

@@ -19,8 +19,7 @@ namespace
 #undef max_columns
 
   // Symbols which form the Base64 alphabet (Defined as per RFC 2045)
-  constexpr ACE_Byte alphabet[] =
-     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  constexpr ACE_Byte alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
   // The padding character used in the encoding
   constexpr ACE_Byte pad = '=';

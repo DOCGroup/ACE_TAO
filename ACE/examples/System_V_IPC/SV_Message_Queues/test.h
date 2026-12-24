@@ -12,9 +12,7 @@
 class Message_Data
 {
 public:
-  explicit Message_Data (long p = -1,
-                         char const user[] = "",
-                         char const text[] = ""): pid_ (p)
+  explicit Message_Data (long p = -1, char const user[] = "", char const text[] = ""): pid_ (p)
   {
     // These fixed buffers are the System V message layout.
     std::strncpy (this->username_, user, sizeof this->username_);

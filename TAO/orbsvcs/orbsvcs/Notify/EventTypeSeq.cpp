@@ -95,8 +95,7 @@ TAO_Notify_EventTypeSeq::add (TAO_Notify_EventType const & event_type)
 int
 TAO_Notify_EventTypeSeq::erase (TAO_Notify_EventType const & event_type)
 {
-  Storage::iterator const position =
-    std::find (this->event_types_.begin (), this->event_types_.end (), event_type);
+  Storage::iterator const position = std::find (this->event_types_.begin (), this->event_types_.end (), event_type);
   if (position == this->event_types_.end ())
   {
     return -1;

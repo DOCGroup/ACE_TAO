@@ -122,16 +122,12 @@ struct Send_Messages
     for (i = 0; i < limit; ++i)
       {
         User_Class *&temp1 = this->send_block_[i];
-        ACE_NEW_RETURN (temp1,
-                        User_Class (message_text),
-                        -1);
+        ACE_NEW_RETURN (temp1, User_Class (message_text), -1);
         User_Class *tail = temp1;
         for (j = 1; j < this->chain_limit_; ++j)
           {
             User_Class *temp2 {};
-            ACE_NEW_RETURN (temp2,
-                            User_Class (message_text),
-                            -1);
+            ACE_NEW_RETURN (temp2, User_Class (message_text), -1);
             tail->next (temp2);
             tail = temp2;
           }
@@ -218,9 +214,7 @@ single_thread_performance_test ()
 
   for (i = 0; i < max_messages; ++i)
     {
-      ACE_NEW_RETURN (send_block[i],
-                      User_Class (test_message),
-                      -1);
+      ACE_NEW_RETURN (send_block[i], User_Class (test_message), -1);
     }
 
   User_Class **receive_block_p {};
@@ -398,9 +392,7 @@ receiver (void *arg)
   int i;
 
   User_Class **receive_block_p {};
-  ACE_NEW_RETURN (receive_block_p,
-                  User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN_ERROR);
+  ACE_NEW_RETURN (receive_block_p, User_Class *[max_messages], ACE_THR_FUNC_RETURN_ERROR);
 
   for (i = 0; i < max_messages; ++i)
     {
@@ -446,8 +438,7 @@ static int
 performance_test ()
 {
   Queue_Wrapper queue_wrapper;
-  ACE_TCHAR const *message =
-    ACE_TEXT ("ACE_Message_Queue_Ex<ACE_SYNCH>");
+  ACE_TCHAR const *message = ACE_TEXT ("ACE_Message_Queue_Ex<ACE_SYNCH>");
   int i {};
 
   // Create the messages.  Allocate off the heap in case messages is
@@ -455,9 +446,7 @@ performance_test ()
   // it here instead of in the sender, so that we can delete it after
   // the _receiver_ is done.
   User_Class **send_block {};
-  ACE_NEW_RETURN (send_block,
-                  User_Class *[max_messages],
-                  -1);
+  ACE_NEW_RETURN (send_block, User_Class *[max_messages], -1);
 
   for (i = 0; i < max_messages; ++i)
     {
@@ -559,9 +548,7 @@ MQ_Ex_N_Tester::receiver (void *args)
   MQ_Ex_N_Tester *tester = reinterpret_cast<MQ_Ex_N_Tester *> (args);
 
   User_Class **receive_block_p {};
-  ACE_NEW_RETURN (receive_block_p,
-                  User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN_ERROR);
+  ACE_NEW_RETURN (receive_block_p, User_Class *[max_messages], ACE_THR_FUNC_RETURN_ERROR);
 
   int i;
   tester_barrier.wait ();
@@ -585,8 +572,7 @@ MQ_Ex_N_Tester::receiver (void *args)
 ACE_THR_FUNC_RETURN
 MQ_Ex_N_Tester::sender (void *args)
 {
-  MQ_Ex_N_Tester_Wrapper *tester_wrapper =
-    reinterpret_cast<MQ_Ex_N_Tester_Wrapper *> (args);
+  MQ_Ex_N_Tester_Wrapper *tester_wrapper = reinterpret_cast<MQ_Ex_N_Tester_Wrapper *> (args);
   MQ_Ex_N_Tester *tester = tester_wrapper->tester_;
 
   Send_Messages messages (max_messages, chain_limit);

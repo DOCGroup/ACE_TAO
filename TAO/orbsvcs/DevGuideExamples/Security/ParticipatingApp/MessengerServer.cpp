@@ -47,8 +47,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
-      CORBA::Object_var const ssliop_current_object =
-        orb->resolve_initial_references ("SSLIOPCurrent");
+      CORBA::Object_var const ssliop_current_object = orb->resolve_initial_references ("SSLIOPCurrent");
       SSLIOP::Current_var const ssliop_current = SSLIOP::Current::_narrow (ssliop_current_object.in ());
       PortableServer::Servant_var<Messenger_i> const messenger_servant =
         new Messenger_i (orb.in (), ssliop_current.in ());

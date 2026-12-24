@@ -106,8 +106,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   char msg[] = "Hello sent on a QoS enabled session !!\n";
   iovec iov[1];
   iov[0].iov_base = msg;
-  iov[0].iov_len =
-    ACE_Utils::truncate_cast<u_long> (std::strlen (msg));
+  iov[0].iov_len = ACE_Utils::truncate_cast<u_long> (std::strlen (msg));
 
   size_t bytes_sent {};
 
@@ -127,9 +126,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "Using ACE_OS::sendto () : Bytes sent : %B",
-                  bytes_sent));
+      ACE_DEBUG ((LM_DEBUG, "Using ACE_OS::sendto () : Bytes sent : %B", bytes_sent));
     }
 
   ACE_CString const flow_id ("flow_id");
@@ -162,8 +159,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   // set up the new qos
   //
   ACE_QoS another_qos_sender;
-  if (this->flow_spec_list_.fill_simplex_sender_qos (another_qos_sender,
-                                                    flow_id) != 0)
+  if (this->flow_spec_list_.fill_simplex_sender_qos (another_qos_sender, flow_id) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Unable to fill handler-simplex sender qos\n"),

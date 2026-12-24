@@ -57,11 +57,7 @@ ACE_MEM_SAP::create_shm_malloc (ACE_TCHAR const *name,
   }
 
   MALLOC_TYPE *shm_malloc {};
-  ACE_NEW_RETURN (shm_malloc,
-                  MALLOC_TYPE (name,
-                               nullptr,
-                               options),
-                  -1);
+  ACE_NEW_RETURN (shm_malloc, MALLOC_TYPE (name, nullptr, options), -1);
   this->shm_malloc_.reset (shm_malloc);
 
   if (this->shm_malloc_->bad () != 0)

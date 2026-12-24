@@ -357,9 +357,7 @@ TAO_ClientRequestInfo::request_id ()
   else if (sizeof (this) == 8
            && sizeof (*(this->invocation_)) > 256 /* 2 << 8 */)
     {
-      id =
-        (static_cast<CORBA::ULong> (
-           reinterpret_cast<ptrdiff_t> (this->invocation_)) >> 8) & 0xFFFFFFFFu;
+      id = (static_cast<CORBA::ULong> (reinterpret_cast<ptrdiff_t> (this->invocation_)) >> 8) & 0xFFFFFFFFu;
     }
 
   // 64 bit address -- lower 32 bits

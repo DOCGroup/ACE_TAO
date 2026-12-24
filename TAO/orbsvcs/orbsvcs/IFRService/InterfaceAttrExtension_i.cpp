@@ -42,23 +42,15 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
 
   ACE_TString holder;
 
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("name"),
-                                            holder);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), holder);
   fifd->name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("id"),
-                                            holder);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("id"), holder);
   fifd->id = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("container_id"),
-                                            holder);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("container_id"), holder);
 
   fifd->defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("version"),
-                                            holder);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("version"), holder);
   fifd->version = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 
   CORBA::ULong i {};
@@ -79,28 +71,18 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
   this->section_key (key_holder);
 
   ACE_Configuration_Section_Key ops_key, op_key;
-  int status =
-    this->repo_->config ()->open_section (this->section_key_,
-                                          ACE_TEXT ("ops"),
-                                          false,
-                                          ops_key);
+  int status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("ops"), false, ops_key);
 
   CORBA::ULong count {};
 
   if (status == 0)
     {
-      this->repo_->config ()->get_integer_value (ops_key,
-                                                 ACE_TEXT ("count"),
-                                                 count);
+      this->repo_->config ()->get_integer_value (ops_key, ACE_TEXT ("count"), count);
 
       for (j = 0; j < count; ++j)
         {
           ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (j);
-          status =
-            this->repo_->config ()->open_section (ops_key,
-                                                  stringified,
-                                                  false,
-                                                  op_key);
+          status = this->repo_->config ()->open_section (ops_key, stringified, false, op_key);
 
           if (status == 0)
             {
@@ -137,29 +119,19 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
   this->section_key (key_holder);
 
   ACE_Configuration_Section_Key attrs_key;
-  status =
-    this->repo_->config ()->open_section (this->section_key_,
-                                          ACE_TEXT ("attrs"),
-                                          false,
-                                          attrs_key);
+  status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("attrs"), false, attrs_key);
 
   count = 0;
 
   if (status == 0)
     {
-      this->repo_->config ()->get_integer_value (attrs_key,
-                                                 ACE_TEXT ("count"),
-                                                 count);
+      this->repo_->config ()->get_integer_value (attrs_key, ACE_TEXT ("count"), count);
 
       for (j = 0; j < count; ++j)
         {
           ACE_Configuration_Section_Key attr_key;
           ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (j);
-          status =
-            this->repo_->config ()->open_section (attrs_key,
-                                                  stringified,
-                                                  false,
-                                                  attr_key);
+          status = this->repo_->config ()->open_section (attrs_key, stringified, false, attr_key);
 
           if (status == 0)
             {
@@ -206,9 +178,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
                                            ACE_TEXT_CHAR_TO_TCHAR (base_path),
                                            base_key,
                                            false);
-      this->repo_->config ()->get_string_value (base_key,
-                                                ACE_TEXT ("id"),
-                                                holder);
+      this->repo_->config ()->get_string_value (base_key, ACE_TEXT ("id"), holder);
       repo_ids[i] = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
     }
 
@@ -233,13 +203,7 @@ TAO_InterfaceAttrExtension_i::create_ext_attribute (
 
   this->update_key ();
 
-  return this->create_ext_attribute_i (id,
-                                       name,
-                                       version,
-                                       type,
-                                       mode,
-                                       get_exceptions,
-                                       set_exceptions);
+  return this->create_ext_attribute_i (id, name, version, type, mode, get_exceptions, set_exceptions);
 }
 
 CORBA::ExtAttributeDef_ptr
@@ -271,14 +235,10 @@ TAO_InterfaceAttrExtension_i::create_ext_attribute_i (
   // Store the path to the attribute's type definition.
   char *type_path = TAO_IFR_Service_Utils::reference_to_path (type);
 
-  this->repo_->config ()->set_string_value (new_key,
-                                            ACE_TEXT ("type_path"),
-                                            ACE_TEXT_CHAR_TO_TCHAR (type_path));
+  this->repo_->config ()->set_string_value (new_key, ACE_TEXT ("type_path"), ACE_TEXT_CHAR_TO_TCHAR (type_path));
 
   // Store the attribute's mode.
-  this->repo_->config ()->set_integer_value (new_key,
-                                             ACE_TEXT ("mode"),
-                                             mode);
+  this->repo_->config ()->set_integer_value (new_key, ACE_TEXT ("mode"), mode);
 
   TAO_IFR_Service_Utils::set_exceptions (this->repo_->config (),
                                          new_key,

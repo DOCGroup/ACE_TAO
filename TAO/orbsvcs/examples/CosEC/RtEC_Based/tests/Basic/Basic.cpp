@@ -49,8 +49,7 @@ Basic::init_ORB (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")));
     }
 
-  this->root_poa_ =
-    PortableServer::POA::_narrow (poa_object.in ());
+  this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
   PortableServer::POAManager_var const poa_manager = this->root_poa_->the_POAManager ();
 

@@ -144,8 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const server_object =
-        orb->string_to_object (options.server_ior);
+      CORBA::Object_var const server_object = orb->string_to_object (options.server_ior);
 
       Test::AMI_Buffering_var const ami_buffering = Test::AMI_Buffering::_narrow (server_object.in ());
 
@@ -157,8 +156,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Object_var const admin_object =
-        orb->string_to_object (options.admin_ior);
+      CORBA::Object_var const admin_object = orb->string_to_object (options.admin_ior);
 
       Test::AMI_Buffering_Admin_var const ami_buffering_admin = Test::AMI_Buffering_Admin::_narrow (admin_object.in ());
 
@@ -346,8 +344,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
   int depth {};
   for (int i {}; i != liveness_test_iterations; ++i)
     {
-      ami_buffering->sendc_receive_data (reply_handler,
-                                         payload);
+      ami_buffering->sendc_receive_data (reply_handler, payload);
       ++send_count;
 
       CORBA::ULong const receive_count = ami_buffering_admin->request_count ();
@@ -397,9 +394,7 @@ run_message_count (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = 0;
 
   Test::AMI_Buffering_var flusher;
-  int const policy_setup_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
   if (policy_setup_failed != 0)
   {
@@ -415,9 +410,7 @@ run_message_count (CORBA::ORB_ptr orb,
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
-  ACE_NEW_RETURN (reply_handler_impl,
-                  Reply_Handler,
-                  1);
+  ACE_NEW_RETURN (reply_handler_impl, Reply_Handler, 1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
   PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);
@@ -511,9 +504,7 @@ run_timeout (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = TIMEOUT_MILLISECONDS * 10000;
 
   Test::AMI_Buffering_var flusher;
-  int const policy_setup_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
   if (policy_setup_failed != 0)
   {
@@ -529,9 +520,7 @@ run_timeout (CORBA::ORB_ptr orb,
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
-  ACE_NEW_RETURN (reply_handler_impl,
-                  Reply_Handler,
-                  1);
+  ACE_NEW_RETURN (reply_handler_impl, Reply_Handler, 1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
   PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);
@@ -636,9 +625,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = TIMEOUT_MILLISECONDS * 10000;
 
   Test::AMI_Buffering_var flusher;
-  int const policy_setup_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
   if (policy_setup_failed != 0)
   {
@@ -654,9 +641,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
-  ACE_NEW_RETURN (reply_handler_impl,
-                  Reply_Handler,
-                  1);
+  ACE_NEW_RETURN (reply_handler_impl, Reply_Handler, 1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
   PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);
@@ -683,8 +668,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
       ACE_Time_Value const start = ACE_OS::gettimeofday ();
       for (int j {}; j != 20; ++j)
         {
-          ami_buffering->sendc_receive_data (reply_handler.in (),
-                                             payload);
+          ami_buffering->sendc_receive_data (reply_handler.in (), payload);
           ++send_count;
         }
       while (true)
@@ -762,9 +746,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = 0;
 
   Test::AMI_Buffering_var flusher;
-  int const policy_setup_failed =
-    configure_policies (orb, buffering_constraint,
-                        ami_buffering, flusher.out ());
+  int const policy_setup_failed = configure_policies (orb, buffering_constraint, ami_buffering, flusher.out ());
 
   if (policy_setup_failed != 0)
   {
@@ -778,9 +760,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
-  ACE_NEW_RETURN (reply_handler_impl,
-                  Reply_Handler,
-                  1);
+  ACE_NEW_RETURN (reply_handler_impl, Reply_Handler, 1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
   PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);

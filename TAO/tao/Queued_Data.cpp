@@ -96,8 +96,7 @@ TAO_Queued_Data::make_queued_data (ACE_Allocator *message_buffer_alloc,
                       nullptr);
     }
 
-  std::unique_ptr<TAO_Queued_Data, void (*) (TAO_Queued_Data *)> qd_guard (
-    qd, &TAO_Queued_Data::release);
+  std::unique_ptr<TAO_Queued_Data, void (*) (TAO_Queued_Data *)> qd_guard (qd, &TAO_Queued_Data::release);
 
   // Providing an ACE_Data_Block indicates that the caller wants
   // an aligned ACE_Message_Block added to the TAO_Queued_Data.
@@ -106,11 +105,7 @@ TAO_Queued_Data::make_queued_data (ACE_Allocator *message_buffer_alloc,
       ACE_Message_Block *mb {};
       if (input_cdr_alloc == nullptr)
         {
-          ACE_NEW_RETURN (mb,
-                          ACE_Message_Block (db,
-                                             0,
-                                             input_cdr_alloc),
-                          nullptr);
+          ACE_NEW_RETURN (mb, ACE_Message_Block (db, 0, input_cdr_alloc), nullptr);
         }
       else
         {
@@ -202,9 +197,7 @@ TAO_Queued_Data::duplicate (TAO_Queued_Data &sqd)
                      "Using global pool for allocation\n"));
     }
 
-  ACE_NEW_RETURN (qd,
-                  TAO_Queued_Data (sqd),
-                  nullptr);
+  ACE_NEW_RETURN (qd, TAO_Queued_Data (sqd), nullptr);
 
   return qd;
 }

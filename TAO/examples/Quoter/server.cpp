@@ -107,8 +107,7 @@ Quoter_Server::init (int argc,
         PortableServer::string_to_ObjectId ("Quoter_Factory");
 
       exception_message = "While activating quoter factory";
-      root_poa->activate_object_with_id (quoter_Factory_oid.in (),
-                                         this->quoter_Factory_i_ptr_.get ());
+      root_poa->activate_object_with_id (quoter_Factory_oid.in (), this->quoter_Factory_i_ptr_.get ());
 
       // Get Object reference for first_foo_impl object.
       exception_message = "While quoter_Factor::_this";

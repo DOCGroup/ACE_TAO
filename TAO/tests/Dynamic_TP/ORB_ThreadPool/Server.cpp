@@ -82,8 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      TAO_ORB_Core_TSS_Resources const &tss =
-        *orb->orb_core ()->get_tss_resources ();
+      TAO_ORB_Core_TSS_Resources const &tss = *orb->orb_core ()->get_tss_resources ();
 
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.

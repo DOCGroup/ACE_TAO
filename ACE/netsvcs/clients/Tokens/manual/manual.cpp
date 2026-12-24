@@ -62,9 +62,7 @@ private:
   void display_menu ();
 
   /// Get or make a proxy to @a token with a @a tid client ID.
-  ACE_Token_Proxy *get_proxy (std::string const &tid,
-                              std::string const &token,
-                              char type);
+  ACE_Token_Proxy *get_proxy (std::string const &tid, std::string const &token, char type);
 
   /// Create a proxy to @a token.
   std::unique_ptr<ACE_Token_Proxy> create_proxy (std::string const &token, char type);
@@ -276,9 +274,7 @@ STDIN_Token::handle_exception (ACE_HANDLE fd)
 }
 
 ACE_Token_Proxy *
-STDIN_Token::get_proxy (std::string const &client_id,
-                        std::string const &token,
-                        char type)
+STDIN_Token::get_proxy (std::string const &client_id, std::string const &token, char type)
 {
   ACE_Token_Collection *proxy_collection; // Borrowed from owned_collections_.
 

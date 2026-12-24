@@ -31,9 +31,7 @@ class test_i :
   public POA_test
 {
 public:
-  test_i (CORBA::ORB_ptr orb,
-          PortableServer::POA_ptr poa,
-          int debug);
+  test_i (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa, int debug);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -150,20 +148,13 @@ parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 }
 
 static void
-write_iors_to_file (CORBA::Object_ptr object,
-                    CORBA::ORB_ptr orb,
-                    Server_Options &options)
+write_iors_to_file (CORBA::Object_ptr object, CORBA::ORB_ptr orb, Server_Options &options)
 {
   ACE_TCHAR filename[BUFSIZ] {};
-  ACE_OS::sprintf (filename,
-                   ACE_TEXT ("%s_%d"),
-                   options.ior_file_base,
-                   options.ior_file_count);
+  ACE_OS::sprintf (filename, ACE_TEXT ("%s_%d"), options.ior_file_base, options.ior_file_count);
   ++options.ior_file_count;
 
-  std::unique_ptr<FILE, int (*) (FILE *)> file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")),
-    ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   ACE_ASSERT (file != nullptr);
 
   CORBA::String_var const ior = orb->object_to_string (object);
@@ -186,8 +177,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
     root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    implicit_activation_policy;
+  policies[policies.length () - 1] = implicit_activation_policy;
 
   PortableServer::POA_var const poa =
     root_poa->create_POA ("child",
@@ -196,11 +186,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
 
   test_i *servant {};
   // ServantBase_var assumes ownership immediately below.
-  ACE_NEW_THROW_EX (servant,
-                    test_i (orb,
-                            poa.in (),
-                            options.debug),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (servant, test_i (orb, poa.in (), options.debug), CORBA::NO_MEMORY ());
 
   PortableServer::ServantBase_var safe_servant (servant);
 
@@ -210,9 +196,7 @@ vanilla_poa (CORBA::ORB_ptr orb,
 
   test_var const test = test::_narrow (object.in ());
 
-  write_iors_to_file (test.in (),
-                      orb,
-                      options);
+  write_iors_to_file (test.in (), orb, options);
 }
 
 void
@@ -224,12 +208,7 @@ rt_poa (CORBA::ORB_ptr orb,
 {
   CORBA::PolicyList policies;
 
-  int result =
-    get_priority_bands ("server",
-                        options.bands_file,
-                        rt_orb,
-                        policies,
-                        options.debug);
+  int result = get_priority_bands ("server", options.bands_file, rt_orb, policies, options.debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -266,25 +245,16 @@ rt_poa (CORBA::ORB_ptr orb,
     root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    priority_model_policy;
+  policies[policies.length () - 1] = priority_model_policy;
 
   policies.length (policies.length () + 1);
-  policies[policies.length () - 1] =
-    implicit_activation_policy;
+  policies[policies.length () - 1] = implicit_activation_policy;
 
-  PortableServer::POA_var const poa =
-    root_poa->create_POA ("rt_poa",
-                          poa_manager,
-                          policies);
+  PortableServer::POA_var const poa = root_poa->create_POA ("rt_poa", poa_manager, policies);
 
   test_i *servant {};
   // ServantBase_var assumes ownership immediately below.
-  ACE_NEW_THROW_EX (servant,
-                    test_i (orb,
-                            poa.in (),
-                            options.debug),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (servant, test_i (orb, poa.in (), options.debug), CORBA::NO_MEMORY ());
 
   PortableServer::ServantBase_var safe_servant (servant);
 
@@ -294,17 +264,13 @@ rt_poa (CORBA::ORB_ptr orb,
 
   test_var const test = test::_narrow (object.in ());
 
-  write_iors_to_file (test.in (),
-                      orb,
-                      options);
+  write_iors_to_file (test.in (), orb, options);
 }
 
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -330,8 +296,7 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RTORB");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("RTORB");
 
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
@@ -342,16 +307,9 @@ Task::svc ()
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      vanilla_poa (this->orb_.in (),
-                   root_poa.in (),
-                   poa_manager.in (),
-                   this->options_);
+      vanilla_poa (this->orb_.in (), root_poa.in (), poa_manager.in (), this->options_);
 
-      rt_poa (this->orb_.in (),
-              rt_orb.in (),
-              root_poa.in (),
-              poa_manager.in (),
-              this->options_);
+      rt_poa (this->orb_.in (), rt_orb.in (), root_poa.in (), poa_manager.in (), this->options_);
 
       poa_manager->activate ();
 
@@ -394,9 +352,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (),
-                 options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

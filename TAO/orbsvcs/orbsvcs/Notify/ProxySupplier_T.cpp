@@ -33,7 +33,8 @@ TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_structured (CosNotification::S
 }
 
 template <class SERVANT_TYPE> void
-TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_structured_no_filtering (CosNotification::StructuredEvent const &notification)
+TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_structured_no_filtering (
+  CosNotification::StructuredEvent const &notification)
 {
   TAO_Notify_StructuredEvent_No_Copy event(notification);
   TAO_Notify_Method_Request_Event event_request (&event);

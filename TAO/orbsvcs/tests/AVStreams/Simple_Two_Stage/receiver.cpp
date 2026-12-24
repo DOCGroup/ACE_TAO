@@ -45,8 +45,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
     }
   else
     {
-      ACE_Time_Value const elapsed_time =
-        ACE_OS::gettimeofday () - this->previous_sample_time_;
+      ACE_Time_Value const elapsed_time = ACE_OS::gettimeofday () - this->previous_sample_time_;
       if (this->samples_count_ == this->samples_.size ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -82,8 +81,7 @@ Receiver_Callback::dump_samples (ACE_TCHAR const *file)
   ACE_DEBUG ((LM_DEBUG,
               "Dumping Stats.....\n"));
 
-  std::unique_ptr<FILE, int (*) (FILE *)> stats_file (
-    ACE_OS::fopen (file, ACE_TEXT ("wb")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> stats_file (ACE_OS::fopen (file, ACE_TEXT ("wb")), ACE_OS::fclose);
 
   if (!stats_file)
     {
@@ -97,8 +95,7 @@ Receiver_Callback::dump_samples (ACE_TCHAR const *file)
       this->stats_.sample (static_cast<ACE_UINT64> (this->samples_ [i]));
     }
 
-  this->stats_.dump_results (
-    ACE_TEXT ("Inter Frame Arrival Time Statistics "), stats_file.get (), 1);
+  this->stats_.dump_results (ACE_TEXT ("Inter Frame Arrival Time Statistics "), stats_file.get (), 1);
 
   for (size_t i {}; i < this->samples_count_; ++i)
     {
@@ -212,9 +209,7 @@ parse_args (int argc,
           receiver_options.stats_file_name = opts.opt_arg ();
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Usage: receiver -f filename"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: receiver -f filename"), -1);
         }
     }
 
@@ -247,9 +242,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                       root_poa.in ());
 
       int result {};
-      result =
-        parse_args (argc,
-                    argv);
+      result = parse_args (argc, argv);
 
       if (result == -1)
       {
@@ -273,9 +266,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "File Opened Successfully\n"));
 
       Receiver receiver;
-      result =
-        receiver.init (argc,
-                       argv);
+      result = receiver.init (argc, argv);
 
       if (result != 0)
       {

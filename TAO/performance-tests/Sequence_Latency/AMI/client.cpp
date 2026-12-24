@@ -72,8 +72,7 @@ test_sequence (Test::Roundtrip_ptr roundtrip,
 {
   Load load (options.size);
   load.length (options.size);
-  Test::AMI_RoundtripHandler_var handler =
-    Test::AMI_RoundtripHandler::_duplicate (roundtrip_handler);
+  Test::AMI_RoundtripHandler_var handler = Test::AMI_RoundtripHandler::_duplicate (roundtrip_handler);
 
   ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i < options.iterations; ++i)
@@ -159,9 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Roundtrip_Handler *roundtrip_handler_impl {};
-      ACE_NEW_RETURN (roundtrip_handler_impl,
-                      Roundtrip_Handler (options.iterations),
-                      1);
+      ACE_NEW_RETURN (roundtrip_handler_impl, Roundtrip_Handler (options.iterations), 1);
       PortableServer::ServantBase_var owner_transfer (roundtrip_handler_impl);
       Test::AMI_RoundtripHandler_var roundtrip_handler = roundtrip_handler_impl->_this ();
       poa_manager->activate ();

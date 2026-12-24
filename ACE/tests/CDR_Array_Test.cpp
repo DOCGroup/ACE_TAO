@@ -179,8 +179,7 @@ CDR_Test<T, H>::CDR_Test (int total, int niter, int use_array)
       return;
     }
 
-  size_t const stotal =
-    (total + 10) * H::size () + sizeof(ACE_UINT32) + ACE_CDR::MAX_ALIGNMENT;
+  size_t const stotal = (total + 10) * H::size () + sizeof(ACE_UINT32) + ACE_CDR::MAX_ALIGNMENT;
   std::unique_ptr<char[]> const srcbuf (new (std::nothrow) char[stotal]);
   if (!srcbuf)
     {
@@ -221,9 +220,7 @@ CDR_Test<T, H>::CDR_Test (int total, int niter, int use_array)
                 {
                   int const tdelta = t - mymax(sk, dk);
 
-                  CDR_Test<T, H>::do_test(tdelta, niter, 1,
-                                          srcbuf.get (), dstbuf.get (),
-                                          sk, dk);
+                  CDR_Test<T, H>::do_test(tdelta, niter, 1, srcbuf.get (), dstbuf.get (), sk, dk);
                 }
             }
         }

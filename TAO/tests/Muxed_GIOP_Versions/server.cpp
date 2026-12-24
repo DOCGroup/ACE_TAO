@@ -93,9 +93,7 @@ public:
   SelfClient (SelfClient &&) = delete;
   SelfClient &operator= (SelfClient const &) = delete;
   SelfClient &operator= (SelfClient &&) = delete;
-  SelfClient (CORBA::ORB_ptr orb,
-              Simple_Server_ptr server,
-              Server_Options const &options);
+  SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server, Server_Options const &options);
 
   int svc () override;
 
@@ -115,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Server_Options options {};
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -269,8 +266,7 @@ SelfClient::svc ()
                 }
               else
                 {
-                  Simple_Server_var const new_server =
-                    Simple_Server::_narrow (probably_not_exist.in ());
+                  Simple_Server_var const new_server = Simple_Server::_narrow (probably_not_exist.in ());
 
                   // should throw an exception
                   if (CORBA::is_nil (new_server.in ()))

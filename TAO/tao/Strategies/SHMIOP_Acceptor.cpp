@@ -243,21 +243,15 @@ TAO_SHMIOP_Acceptor::open_i (TAO_ORB_Core* orb_core, ACE_Reactor *reactor)
   this->orb_core_ = orb_core;
 
   TAO_SHMIOP_CREATION_STRATEGY *creation_strategy {};
-  ACE_NEW_RETURN (creation_strategy,
-                  TAO_SHMIOP_CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (creation_strategy, TAO_SHMIOP_CREATION_STRATEGY (this->orb_core_), -1);
   this->creation_strategy_.reset (creation_strategy);
 
   TAO_SHMIOP_CONCURRENCY_STRATEGY *concurrency_strategy {};
-  ACE_NEW_RETURN (concurrency_strategy,
-                  TAO_SHMIOP_CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, TAO_SHMIOP_CONCURRENCY_STRATEGY (this->orb_core_), -1);
   this->concurrency_strategy_.reset (concurrency_strategy);
 
   TAO_SHMIOP_ACCEPT_STRATEGY *accept_strategy {};
-  ACE_NEW_RETURN (accept_strategy,
-                  TAO_SHMIOP_ACCEPT_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (accept_strategy, TAO_SHMIOP_ACCEPT_STRATEGY (this->orb_core_), -1);
   this->accept_strategy_.reset (accept_strategy);
 
   // We only accept connection on localhost.

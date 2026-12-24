@@ -139,8 +139,7 @@ Supplier::parse_args (int argc, ACE_TCHAR *argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *const parameter =
-        arg_shifter.get_the_parameter (ACE_TEXT ("-e"));
+      ACE_TCHAR const *const parameter = arg_shifter.get_the_parameter (ACE_TEXT ("-e"));
       if (parameter != nullptr)
         {
           this->event_channel_name_ = parameter;

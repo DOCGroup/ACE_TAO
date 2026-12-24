@@ -102,13 +102,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get a ref to the IORManipulation object
-      CORBA::Object_var const iorm_object =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                         nullptr);
+      CORBA::Object_var const iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
       // Narrow
-      TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       std::vector<Test::Hello_var> servers (options.number_of_servers);
 
@@ -119,8 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::Object_var const tmp = orb->string_to_object (ior_file.c_str ());
 
-          servers[i] =
-            Test::Hello::_narrow (tmp.in ());
+          servers[i] = Test::Hello::_narrow (tmp.in ());
 
           if (CORBA::is_nil (servers[i].in ()))
             {

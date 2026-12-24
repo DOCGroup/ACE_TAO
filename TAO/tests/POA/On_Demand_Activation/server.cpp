@@ -47,9 +47,7 @@ parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 }
 
 static int
-write_iors_to_file (ACE_TCHAR const *ior_output_file,
-                    char const *first_ior,
-                    char const *second_ior)
+write_iors_to_file (ACE_TCHAR const *ior_output_file, char const *first_ior, char const *second_ior)
 {
   std::basic_string<ACE_TCHAR> ior_output_file_1 (ior_output_file);
   std::basic_string<ACE_TCHAR> ior_output_file_2 (ior_output_file);
@@ -142,9 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         // Create firstPOA as the child of RootPOA with the above policies
         // firstPOA will use SERVANT_ACTIVATOR because of RETAIN policy.
-        first_poa = root_poa->create_POA ("firstPOA",
-                                          poa_manager.in (),
-                                          policies);
+        first_poa = root_poa->create_POA ("firstPOA", poa_manager.in (), policies);
       }
 
       PortableServer::POA_var second_poa;
@@ -156,9 +152,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Create secondPOA as child of RootPOA with the above policies
         // secondPOA will use a SERVANT_LOCATOR because of NON_RETAIN
         // policy.
-        second_poa = root_poa->create_POA ("secondPOA",
-                                           poa_manager.in (),
-                                           policies);
+        second_poa = root_poa->create_POA ("secondPOA", poa_manager.in (), policies);
       }
 
       // Destroy the policy objects as they have been passed to

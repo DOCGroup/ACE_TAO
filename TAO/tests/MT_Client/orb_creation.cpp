@@ -114,10 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Client::Client (int niterations,
-                ACE_TString const &ior)
-  : niterations_ (niterations),
-    ior_ (ior)
+Client::Client (int niterations, ACE_TString const &ior) : niterations_ (niterations), ior_ (ior)
 {
 }
 

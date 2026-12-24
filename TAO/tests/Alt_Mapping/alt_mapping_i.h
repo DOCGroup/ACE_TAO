@@ -27,9 +27,7 @@ public:
   Alt_Mapping_i (Alt_Mapping_i &&) = delete;
   Alt_Mapping_i &operator= (Alt_Mapping_i &&) = delete;
 
-  std::string test_unbounded_string (std::string s1,
-                                     std::string &s2,
-                                     std::string &s3) override;
+  std::string test_unbounded_string (std::string s1, std::string &s2, std::string &s3) override;
 
   Alt_Mapping::StructSeq test_struct_sequence (
     Alt_Mapping::StructSeq const &s1,

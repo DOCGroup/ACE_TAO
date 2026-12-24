@@ -401,21 +401,18 @@ Options::save_registry_options ()
                                           ACE_TEXT_CHAR_TO_TCHAR (this->cmdline_.c_str ()));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
-  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("IORFile"),
-                                          this->ior_output_file_.c_str ());
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("IORFile"), this->ior_output_file_.c_str ());
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   err = ACE_TEXT_RegSetValueEx (key, ACE_TEXT ("DebugLevel"), 0, REG_DWORD,
     (LPBYTE) &debug_ , sizeof (debug_));
   ACE_ASSERT(err == ERROR_SUCCESS);
 
-  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("PersistFile"),
-                                          this->persist_file_name_.c_str ());
+  err = ImR_Registry_Options::set_string (key, ACE_TEXT ("PersistFile"), this->persist_file_name_.c_str ());
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   DWORD tmp = this->ping_external_ ? 1 : 0;
-  err = ACE_TEXT_RegSetValueEx (key, ping_externals_key, 0, REG_DWORD,
-    (LPBYTE) &tmp, sizeof (DWORD));
+  err = ACE_TEXT_RegSetValueEx (key, ping_externals_key, 0, REG_DWORD, (LPBYTE) &tmp, sizeof (DWORD));
   ACE_ASSERT (err == ERROR_SUCCESS);
 
   tmp = this->ping_interval_.msec ();
@@ -478,12 +475,7 @@ Options::load_registry_options ()
 #if defined (ACE_WIN32)
   HKEY key {};
   // Create or open the parameters key
-  LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT,
-                             SERVICE_REG_PATH,
-                             0,
-                             KEY_READ,
-                             &key
-                             );
+  LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT, SERVICE_REG_PATH, 0, KEY_READ, &key );
   if (err != ERROR_SUCCESS)
     {
       // If there aren't any saved parameters, then that's ok.
@@ -502,8 +494,7 @@ Options::load_registry_options ()
 
   DWORD type {};
   DWORD sz = sizeof (this->debug_);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("DebugLevel"), 0, &type,
-    (LPBYTE) &this->debug_ , &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("DebugLevel"), 0, &type, (LPBYTE) &this->debug_ , &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
@@ -511,13 +502,11 @@ Options::load_registry_options ()
 
   DWORD tmp {};
   sz = sizeof(tmp);
-  err = ACE_TEXT_RegQueryValueEx (key, ping_externals_key, 0, &type,
-                                  reinterpret_cast<LPBYTE> (&tmp), &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ping_externals_key, 0, &type, reinterpret_cast<LPBYTE> (&tmp), &sz);
   if (err == ERROR_FILE_NOT_FOUND)
     {
       sz = sizeof (tmp);
-      err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingExternal"), 0, &type,
-                                      reinterpret_cast<LPBYTE> (&tmp), &sz);
+      err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingExternal"), 0, &type, reinterpret_cast<LPBYTE> (&tmp), &sz);
     }
   if (err == ERROR_SUCCESS && type == REG_DWORD && sz == sizeof (tmp))
     {
@@ -526,8 +515,7 @@ Options::load_registry_options ()
 
   tmp = 0;
   sz = sizeof(tmp);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingInterval"), 0, &type,
-    (LPBYTE) &tmp, &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("PingInterval"), 0, &type, (LPBYTE) &tmp, &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
@@ -598,8 +586,7 @@ Options::load_registry_options ()
     }
 
   sz = sizeof(imr_type_);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("ImrType"), 0, &type,
-    (LPBYTE) &this->imr_type_ , &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("ImrType"), 0, &type, (LPBYTE) &this->imr_type_ , &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);
@@ -612,8 +599,7 @@ Options::load_registry_options ()
 
   tmp = 0;
   sz = sizeof(tmp);
-  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("FtUpdateDelay"), 0, &type,
-    (LPBYTE) &tmp, &sz);
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("FtUpdateDelay"), 0, &type, (LPBYTE) &tmp, &sz);
   if (err == ERROR_SUCCESS)
     {
       ACE_ASSERT (type == REG_DWORD);

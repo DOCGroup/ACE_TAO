@@ -115,9 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   num_tasks = argc > 1 ? ACE_OS::atoi (argv[1]) : MAX_TASKS;
 
   std::unique_ptr<Test_Task> *task_array_storage {};
-  ACE_NEW_RETURN (task_array_storage,
-                  std::unique_ptr<Test_Task>[num_tasks],
-                  -1);
+  ACE_NEW_RETURN (task_array_storage, std::unique_ptr<Test_Task>[num_tasks], -1);
   std::unique_ptr<std::unique_ptr<Test_Task>[]> task_arr {task_array_storage};
 
   for (int i {}; i < MAX_ITERATIONS; ++i)

@@ -28,8 +28,7 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any const *any)
   CORBA::Any const &any_ref = *any;
   CORBA::TypeCode_var const type = any_ref.type ();
   CORBA::TCKind corba_type = CORBA::tk_null;
-  Literal_Type const literal_type =
-    TAO_ETCL_Literal_Constraint::comparable_type (type.in ());
+  Literal_Type const literal_type = TAO_ETCL_Literal_Constraint::comparable_type (type.in ());
 
   try
     {
@@ -439,8 +438,7 @@ TAO_ETCL_Literal_Constraint::operator- ()
     case ACE_ETCL_SIGNED:
       return TAO_ETCL_Literal_Constraint (- std::get<CORBA::Long> (this->op_));
     case ACE_ETCL_UNSIGNED:
-      return TAO_ETCL_Literal_Constraint (
-        - static_cast<CORBA::Long> (std::get<CORBA::ULong> (this->op_)));
+      return TAO_ETCL_Literal_Constraint (- static_cast<CORBA::Long> (std::get<CORBA::ULong> (this->op_)));
     default:
       return TAO_ETCL_Literal_Constraint (CORBA::Long {});
   }

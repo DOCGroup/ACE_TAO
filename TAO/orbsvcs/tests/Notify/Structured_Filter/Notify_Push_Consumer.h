@@ -22,8 +22,7 @@ public:
   Notify_Push_Consumer& operator= (Notify_Push_Consumer const&) = delete;
   Notify_Push_Consumer& operator= (Notify_Push_Consumer&&) = delete;
 
-  void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-                 CosNotifyChannelAdmin::EventChannel_ptr ec);
+  void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin, CosNotifyChannelAdmin::EventChannel_ptr ec);
 
   void push_structured_event (CosNotification::StructuredEvent const&) override;
 

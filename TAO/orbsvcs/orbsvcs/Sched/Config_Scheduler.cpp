@@ -396,13 +396,11 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   // return the set of scheduled Config_Infos
   if (configs.ptr () == nullptr)
     {
-      configs =
-        new RtecScheduler::Config_Info_Set(impl_->minimum_priority_queue () + 1);
+      configs = new RtecScheduler::Config_Info_Set(impl_->minimum_priority_queue () + 1);
     }
   configs->length (impl_->minimum_priority_queue () + 1);
   for (RtecScheduler::Preemption_Priority_t priority {};
-       priority <=
-         static_cast<RtecScheduler::Preemption_Priority_t> (impl_->minimum_priority_queue ());
+       priority <= static_cast<RtecScheduler::Preemption_Priority_t> (impl_->minimum_priority_queue ());
        ++priority)
     {
       RtecScheduler::Config_Info* config_info {};

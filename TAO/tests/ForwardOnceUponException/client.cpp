@@ -62,9 +62,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                           -1);
       }
 
-  if (ACE_OS::strncmp (options.ior.c_str (),
-                       corbaloc_prefix,
-                       ACE_OS::strlen (corbaloc_prefix)) != 0)
+  if (ACE_OS::strncmp (options.ior.c_str (), corbaloc_prefix, ACE_OS::strlen (corbaloc_prefix)) != 0)
   {
     return 1;
   }

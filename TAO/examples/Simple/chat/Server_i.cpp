@@ -99,9 +99,7 @@ Server_i::write_IOR (char const *ior)
 
   if (ior_output_file_ != nullptr)
     {
-      ACE_OS::fprintf (ior_output_file_.get (),
-                       ACE_TEXT ("%s"),
-                       ior);
+      ACE_OS::fprintf (ior_output_file_.get (), ACE_TEXT ("%s"), ior);
     }
 
   return 0;

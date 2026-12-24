@@ -54,11 +54,7 @@ CM_Client::receive (int timeout)
           return -1;
         }
 
-      if (ACE_OS::select (select_width,
-                          this->read_handles_.fdset (),
-                          nullptr,
-                          nullptr,
-                          this->top_) <= 0)
+      if (ACE_OS::select (select_width, this->read_handles_.fdset (), nullptr, nullptr, this->top_) <= 0)
         {
           break;
         }

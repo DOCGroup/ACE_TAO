@@ -92,9 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   parse_args (argc, argv);
   ACE_Recursive_Thread_Mutex rm;
 
-  ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-                                            worker,
-                                            &rm);
+  ACE_Thread_Manager::instance ()->spawn_n (n_threads, worker, &rm);
 
   ACE_Thread_Manager::instance ()->wait ();
   return 0;

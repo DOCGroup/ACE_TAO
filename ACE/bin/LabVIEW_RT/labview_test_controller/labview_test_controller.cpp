@@ -59,11 +59,7 @@ BOOL APIENTRY DllMain( HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 class Test
 {
 public:
-  Test () : dll_handle_ (nullptr),
-            thr_handle_ (nullptr),
-            entry_ (nullptr),
-            running_ (false),
-            status_ (-1)
+  Test () : dll_handle_ (nullptr), thr_handle_ (nullptr), entry_ (nullptr), running_ (false), status_ (-1)
     {}
   ~Test ();
 

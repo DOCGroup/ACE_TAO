@@ -185,8 +185,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Bug_3647_Regression::Middle_var const middle =
-        Bug_3647_Regression::Middle::_narrow (object.in ());
+      Bug_3647_Regression::Middle_var const middle = Bug_3647_Regression::Middle::_narrow (object.in ());
 
       CORBA::String_var const ior_string = orb->object_to_string (middle.in ());
 

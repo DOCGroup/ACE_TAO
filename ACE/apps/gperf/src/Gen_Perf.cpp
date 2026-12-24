@@ -314,9 +314,7 @@ Gen_Perf::open ()
     * option.max_keysig_size ();
 
   char *union_set_buffer {};
-  ACE_NEW_RETURN (union_set_buffer,
-                  char[2 * option.max_keysig_size () + 1],
-                  -1);
+  ACE_NEW_RETURN (union_set_buffer, char[2 * option.max_keysig_size () + 1], -1);
   this->union_set.reset (union_set_buffer);
   ACE_OS::printf ("/* ");
 

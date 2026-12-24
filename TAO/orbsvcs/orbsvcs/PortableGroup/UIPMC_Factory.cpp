@@ -59,8 +59,7 @@ TAO_UIPMC_Protocol_Factory::init (int argc, ACE_TCHAR *argv [])
   while (arg_shifter.is_anything_left ())
     {
       // This option lets you override the default
-      ACE_TCHAR const *current_arg =
-        arg_shifter.get_the_parameter (ACE_TEXT ("-ORBListenOnAll"));
+      ACE_TCHAR const *current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-ORBListenOnAll"));
       if (current_arg != nullptr)
         {
           this->listen_on_all_ = ACE_OS::atoi (current_arg) != 0;

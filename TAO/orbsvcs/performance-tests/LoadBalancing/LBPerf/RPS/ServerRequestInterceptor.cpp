@@ -47,8 +47,7 @@ ServerRequestInterceptor::send_other (
 CORBA::Long
 ServerRequestInterceptor::request_count ()
 {
-  CORBA::Long const r = static_cast<CORBA::Long> (
-    this->request_count_.exchange (0, std::memory_order_relaxed));
+  CORBA::Long const r = static_cast<CORBA::Long> (this->request_count_.exchange (0, std::memory_order_relaxed));
 
   return r;
 }

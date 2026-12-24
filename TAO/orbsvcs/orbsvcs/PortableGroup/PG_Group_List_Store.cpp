@@ -257,8 +257,7 @@ TAO::PG_Group_List_Store::create_stream (char const *mode)
 {
   std::string const file_name ("ObjectGroup_global");
 
-  return this->storable_factory_.create_stream (
-    file_name, mode);
+  return this->storable_factory_.create_stream (file_name, mode);
 }
 
 bool

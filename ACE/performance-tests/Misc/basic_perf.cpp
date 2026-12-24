@@ -307,14 +307,10 @@ class Inline_Member_With_Virtual_Call_Test : public Basic_Test
 {
 public:
   // Require the timer reference.
-  Inline_Member_With_Virtual_Call_Test (
-    Inline_Member_With_Virtual_Call_Test const &) = delete;
-  Inline_Member_With_Virtual_Call_Test &operator= (
-    Inline_Member_With_Virtual_Call_Test const &) = delete;
-  Inline_Member_With_Virtual_Call_Test (
-    Inline_Member_With_Virtual_Call_Test &&) = delete;
-  Inline_Member_With_Virtual_Call_Test &operator= (
-    Inline_Member_With_Virtual_Call_Test &&) = delete;
+  Inline_Member_With_Virtual_Call_Test (Inline_Member_With_Virtual_Call_Test const &) = delete;
+  Inline_Member_With_Virtual_Call_Test &operator= (Inline_Member_With_Virtual_Call_Test const &) = delete;
+  Inline_Member_With_Virtual_Call_Test (Inline_Member_With_Virtual_Call_Test &&) = delete;
+  Inline_Member_With_Virtual_Call_Test &operator= (Inline_Member_With_Virtual_Call_Test &&) = delete;
   Inline_Member_With_Virtual_Call_Test () = delete;
   Inline_Member_With_Virtual_Call_Test (ACE_High_Res_Timer &timer,
                                         ACE_hrtime_t empty_iteration_time)
@@ -344,14 +340,10 @@ class Noninline_Member_With_Virtual_Call_Test : public Basic_Test
 {
 public:
   // Require the timer reference.
-  Noninline_Member_With_Virtual_Call_Test (
-    Noninline_Member_With_Virtual_Call_Test const &) = delete;
-  Noninline_Member_With_Virtual_Call_Test &operator= (
-    Noninline_Member_With_Virtual_Call_Test const &) = delete;
-  Noninline_Member_With_Virtual_Call_Test (
-    Noninline_Member_With_Virtual_Call_Test &&) = delete;
-  Noninline_Member_With_Virtual_Call_Test &operator= (
-    Noninline_Member_With_Virtual_Call_Test &&) = delete;
+  Noninline_Member_With_Virtual_Call_Test (Noninline_Member_With_Virtual_Call_Test const &) = delete;
+  Noninline_Member_With_Virtual_Call_Test &operator= (Noninline_Member_With_Virtual_Call_Test const &) = delete;
+  Noninline_Member_With_Virtual_Call_Test (Noninline_Member_With_Virtual_Call_Test &&) = delete;
+  Noninline_Member_With_Virtual_Call_Test &operator= (Noninline_Member_With_Virtual_Call_Test &&) = delete;
   Noninline_Member_With_Virtual_Call_Test () = delete;
   Noninline_Member_With_Virtual_Call_Test (ACE_High_Res_Timer &timer,
                                            ACE_hrtime_t empty_iteration_time)
@@ -381,14 +373,10 @@ class Virtual_Member_Optimizable_Call_Test : public Basic_Test
 {
 public:
   // Require the timer reference.
-  Virtual_Member_Optimizable_Call_Test (
-    Virtual_Member_Optimizable_Call_Test const &) = delete;
-  Virtual_Member_Optimizable_Call_Test &operator= (
-    Virtual_Member_Optimizable_Call_Test const &) = delete;
-  Virtual_Member_Optimizable_Call_Test (
-    Virtual_Member_Optimizable_Call_Test &&) = delete;
-  Virtual_Member_Optimizable_Call_Test &operator= (
-    Virtual_Member_Optimizable_Call_Test &&) = delete;
+  Virtual_Member_Optimizable_Call_Test (Virtual_Member_Optimizable_Call_Test const &) = delete;
+  Virtual_Member_Optimizable_Call_Test &operator= (Virtual_Member_Optimizable_Call_Test const &) = delete;
+  Virtual_Member_Optimizable_Call_Test (Virtual_Member_Optimizable_Call_Test &&) = delete;
+  Virtual_Member_Optimizable_Call_Test &operator= (Virtual_Member_Optimizable_Call_Test &&) = delete;
   Virtual_Member_Optimizable_Call_Test () = delete;
   Virtual_Member_Optimizable_Call_Test (ACE_High_Res_Timer &timer,
                                         ACE_hrtime_t empty_iteration_time)

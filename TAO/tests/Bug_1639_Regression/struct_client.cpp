@@ -23,8 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = orb->resolve_initial_references ("DynAnyFactory");
 
-      DynAnyFactory_var const factory =
-        DynAnyFactory::_narrow (object.in ());
+      DynAnyFactory_var const factory = DynAnyFactory::_narrow (object.in ());
 
       MyStruct my_struct {};
       MyStructAlias my_struct_alias {};
@@ -77,13 +76,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           std::cout << "Type Codes are not equivalent" << std::endl;
         }
 
-      DynAny_var const dynany_struct =
-        factory->create_dyn_any_from_type_code (tc_struct.in ());
+      DynAny_var const dynany_struct = factory->create_dyn_any_from_type_code (tc_struct.in ());
 
       try
         {
-          DynAny_var const dynany_struct_alias =
-            factory->create_dyn_any_from_type_code (tc_struct_alias.in ());
+          DynAny_var const dynany_struct_alias = factory->create_dyn_any_from_type_code (tc_struct_alias.in ());
         }
       catch (CORBA::UNKNOWN const &)
         {
@@ -93,8 +90,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       try
         {
-          DynAny_var const dynany_struct_alias =
-            factory->create_dyn_any (any_struct_alias);
+          DynAny_var const dynany_struct_alias = factory->create_dyn_any (any_struct_alias);
         }
       catch (CORBA::UNKNOWN const &)
         {
@@ -102,13 +98,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     << "create_dyn_any (any_struct_alias)" << std::endl;
         }
 
-      DynAny_var const dynany_union =
-        factory->create_dyn_any_from_type_code (tc_union.in ());
+      DynAny_var const dynany_union = factory->create_dyn_any_from_type_code (tc_union.in ());
 
       try
         {
-          DynAny_var const dynany_union_alias =
-            factory->create_dyn_any_from_type_code (tc_union_alias.in ());
+          DynAny_var const dynany_union_alias = factory->create_dyn_any_from_type_code (tc_union_alias.in ());
         }
       catch (CORBA::UNKNOWN const &)
         {
@@ -118,8 +112,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       try
         {
-          DynAny_var const dynany_union_alias =
-            factory->create_dyn_any (any_union_alias);
+          DynAny_var const dynany_union_alias = factory->create_dyn_any (any_union_alias);
         }
       catch (CORBA::UNKNOWN const &)
         {

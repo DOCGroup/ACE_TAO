@@ -10,10 +10,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const ifr_object =
-        orb->resolve_initial_references ("InterfaceRepository");
-      CORBA::Repository_var const repository =
-        CORBA::Repository::_narrow (ifr_object.in ());
+      CORBA::Object_var const ifr_object = orb->resolve_initial_references ("InterfaceRepository");
+      CORBA::Repository_var const repository = CORBA::Repository::_narrow (ifr_object.in ());
 
       if (CORBA::is_nil (repository.in ()))
       {
@@ -27,34 +25,27 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                       "1.0",
                                       base_interfaces);
 
-      CORBA::PrimitiveDef_var const void_primitive =
-        repository->get_primitive (CORBA::pk_void);
-      CORBA::PrimitiveDef_var const char_primitive =
-        repository->get_primitive (CORBA::pk_char);
-      CORBA::PrimitiveDef_var const long_primitive =
-        repository->get_primitive (CORBA::pk_long);
-      CORBA::PrimitiveDef_var const short_primitive =
-        repository->get_primitive (CORBA::pk_short);
+      CORBA::PrimitiveDef_var const void_primitive = repository->get_primitive (CORBA::pk_void);
+      CORBA::PrimitiveDef_var const char_primitive = repository->get_primitive (CORBA::pk_char);
+      CORBA::PrimitiveDef_var const long_primitive = repository->get_primitive (CORBA::pk_long);
+      CORBA::PrimitiveDef_var const short_primitive = repository->get_primitive (CORBA::pk_short);
 
       constexpr CORBA::ULong parameter_count {3};
       CORBA::ParDescriptionSeq parameters (parameter_count);
       parameters.length (parameter_count);
 
       parameters[0].name = CORBA::string_dup ("p1");
-      parameters[0].type_def =
-        CORBA::PrimitiveDef::_duplicate (char_primitive.in ());
+      parameters[0].type_def = CORBA::PrimitiveDef::_duplicate (char_primitive.in ());
       parameters[0].type = char_primitive->type ();
       parameters[0].mode = CORBA::PARAM_IN;
 
       parameters[1].name = CORBA::string_dup ("p2");
-      parameters[1].type_def =
-        CORBA::PrimitiveDef::_duplicate (long_primitive.in ());
+      parameters[1].type_def = CORBA::PrimitiveDef::_duplicate (long_primitive.in ());
       parameters[1].type = long_primitive->type ();
       parameters[1].mode = CORBA::PARAM_OUT;
 
       parameters[2].name = CORBA::string_dup ("p3");
-      parameters[2].type_def =
-        CORBA::PrimitiveDef::_duplicate (short_primitive.in ());
+      parameters[2].type_def = CORBA::PrimitiveDef::_duplicate (short_primitive.in ());
       parameters[2].type = short_primitive->type ();
       parameters[2].mode = CORBA::PARAM_INOUT;
 

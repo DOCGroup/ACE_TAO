@@ -89,8 +89,7 @@ Airplane_Client_i::init (int argc, ACE_TCHAR **argv)
         return -1;
       }
 
-      CORBA::Object_var const server_object =
-        this->orb_->string_to_object (this->server_key_.c_str ());
+      CORBA::Object_var const server_object = this->orb_->string_to_object (this->server_key_.c_str ());
 
       this->server_ = Paper_Airplane_Server::_narrow (server_object.in ());
 

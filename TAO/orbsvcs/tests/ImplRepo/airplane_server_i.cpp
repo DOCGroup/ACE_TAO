@@ -122,8 +122,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       PortableServer::ObjectId_var server_id =
         PortableServer::string_to_ObjectId ("server");
 
-      this->airplane_poa_->activate_object_with_id (server_id.in (),
-                                                    this->server_impl_.in ());
+      this->airplane_poa_->activate_object_with_id (server_id.in (), this->server_impl_.in ());
 
       obj = this->airplane_poa_->id_to_reference (server_id.in ());
       CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());

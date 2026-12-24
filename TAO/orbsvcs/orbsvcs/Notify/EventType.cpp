@@ -109,10 +109,7 @@ TAO_Notify_EventType::is_special () const
 void
 TAO_Notify_EventType::dump () const
 {
-  ORBSVCS_DEBUG ((LM_DEBUG,
-              "(%C,%C)",
-              this->event_type_.domain_name.in (),
-              this->event_type_.type_name.in ()));
+  ORBSVCS_DEBUG ((LM_DEBUG, "(%C,%C)", this->event_type_.domain_name.in (), this->event_type_.type_name.in ()));
 }
 
 /// Initialize from an NVPList, return false on failure

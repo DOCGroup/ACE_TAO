@@ -138,8 +138,7 @@ int StackExample::runUnboundedStack ()
       DataElement **elem {};
       iter.next (elem);
       std::unique_ptr<DataElement> element_owner {*elem};
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"),
-                  element_owner->getData ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), element_owner->getData ()));
     }
 
   return 0;

@@ -80,8 +80,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       child_poa->set_servant_manager (locator.in ());
 
       // Get the object id for the user-created ID in the childPOA.
-      PortableServer::ObjectId_var const child_oid =
-        PortableServer::string_to_ObjectId ("Messenger");
+      PortableServer::ObjectId_var const child_oid = PortableServer::string_to_ObjectId ("Messenger");
 
       // Create the object without creating a servant.
       CORBA::Object_var const messenger_obj =

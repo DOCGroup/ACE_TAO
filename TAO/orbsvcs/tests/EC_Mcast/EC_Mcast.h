@@ -385,14 +385,10 @@ private:
   int parse_config_file ();
 
   /// Parses one list of names in the federation definition.
-  int parse_name_list (FILE *file,
-                       size_t count,
-                       std::vector<std::string> &names,
-                       char const *error_msg);
+  int parse_name_list (FILE *file, size_t count, std::vector<std::string> &names, char const *error_msg);
 
   /// Skips blank characters in the file.
-  int skip_blanks (FILE* file,
-                   char const* error_msg);
+  int skip_blanks (FILE* file, char const* error_msg);
 
   /// Dumps results to standard output.
   void dump_results ();

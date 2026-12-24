@@ -15,11 +15,7 @@
 #include <string>
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior,
-            bool &shutdown_flag,
-            bool &debug)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior, bool &shutdown_flag, bool &debug)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("dk:x"));
   int option {};

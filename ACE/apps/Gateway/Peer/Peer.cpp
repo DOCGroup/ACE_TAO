@@ -124,9 +124,7 @@ Peer_Handler::transmit_stdin ()
     {
       ACE_Message_Block *message_block {};
 
-      ACE_NEW_RETURN (message_block,
-                      ACE_Message_Block (sizeof (Event)),
-                      -1);
+      ACE_NEW_RETURN (message_block, ACE_Message_Block (sizeof (Event)), -1);
       ACE_Message_Block_Unique_Ptr message (message_block);
 
       // Cast the message block payload into an <Event> pointer.
@@ -349,9 +347,7 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
     {
       // No existing fragment...
       ACE_Message_Block *fragment {};
-      ACE_NEW_RETURN (fragment,
-                      ACE_Message_Block (sizeof (Event)),
-                      -1);
+      ACE_NEW_RETURN (fragment, ACE_Message_Block (sizeof (Event)), -1);
       this->msg_frag_.reset (fragment);
     }
 
@@ -575,16 +571,12 @@ Peer_Handler::subscribe ()
 {
   ACE_Message_Block *message_block {};
 
-  ACE_NEW_RETURN (message_block,
-                  ACE_Message_Block (sizeof (Event)),
-                  -1);
+  ACE_NEW_RETURN (message_block, ACE_Message_Block (sizeof (Event)), -1);
   ACE_Message_Block_Unique_Ptr message (message_block);
 
   Event * const event = reinterpret_cast<Event *> (message->rd_ptr ());
-  Subscription * const subscription =
-    reinterpret_cast<Subscription *> (event->data_);
-  subscription->connection_id_ =
-    Options::instance ()->connection_id ();
+  Subscription * const subscription = reinterpret_cast<Subscription *> (event->data_);
+  subscription->connection_id_ = Options::instance ()->connection_id ();
 
   return this->transmit (message.release (), sizeof *subscription, SUBSCRIPTION_EVENT);
 }

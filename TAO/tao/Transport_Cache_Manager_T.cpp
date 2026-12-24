@@ -50,13 +50,11 @@ namespace TAO
   {
     if (locked)
       {
-        this->cache_lock_.reset (
-          new (std::nothrow) ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (this->cache_map_mutex_));
+        this->cache_lock_.reset (new (std::nothrow) ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (this->cache_map_mutex_));
       }
     else
       {
-        this->cache_lock_.reset (
-          new (std::nothrow) ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX>);
+        this->cache_lock_.reset (new (std::nothrow) ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX>);
       }
     if (!this->cache_lock_)
       {

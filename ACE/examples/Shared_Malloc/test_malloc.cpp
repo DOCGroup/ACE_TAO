@@ -112,8 +112,7 @@ spawn ()
   if (options->spawn_threads ())
     {
 #if defined (ACE_HAS_THREADS)
-      int const iteration_count =
-        ACE_Utils::truncate_cast<int> (options->iteration_count ());
+      int const iteration_count = ACE_Utils::truncate_cast<int> (options->iteration_count ());
       if (ACE_Thread_Manager::instance ()->spawn (
             &worker,
             reinterpret_cast<void *> (static_cast<intptr_t> (iteration_count)),
@@ -140,8 +139,7 @@ spawn ()
 
           std::snprintf (iterations, sizeof (iterations), "%lu",
                          static_cast<unsigned long> (options->iteration_count ()));
-          std::snprintf (msg_size, sizeof (msg_size), "%lu",
-                         static_cast<unsigned long> (options->max_msg_size ()));
+          std::snprintf (msg_size, sizeof (msg_size), "%lu", static_cast<unsigned long> (options->max_msg_size ()));
           char const *const debug_option = options->debug () ? "-d" : "";
 
           char const *const argv[] =
@@ -156,8 +154,7 @@ spawn ()
             nullptr
           };
 
-          if (ACE_OS::execv (options->program_name ().c_str (),
-                             const_cast<char *const *> (argv)) == -1)
+          if (ACE_OS::execv (options->program_name ().c_str (), const_cast<char *const *> (argv)) == -1)
           {
             ACE_ERROR ((LM_ERROR, "%p\n", "exec failed"));
           }

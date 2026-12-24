@@ -134,8 +134,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
       // @@ We need a unique name for each timeout, assigned by the
       //    application?
       char buf[64];
-      std::sprintf (buf, "TIMEOUT:%u",
-                       static_cast<u_int> ((e.header.creation_time / 10000)));
+      std::sprintf (buf, "TIMEOUT:%u", static_cast<u_int> ((e.header.creation_time / 10000)));
       ACE_CString name = buf;
 
       TAO_EC_QOS_Info qos_info;
@@ -267,8 +266,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
       ++pos;
 
       char buf[64];
-      std::sprintf (buf, "TIMEOUT:%u",
-                       static_cast<u_int> ((e.header.creation_time / 10000)));
+      std::sprintf (buf, "TIMEOUT:%u", static_cast<u_int> ((e.header.creation_time / 10000)));
       name = buf;
 
       return;

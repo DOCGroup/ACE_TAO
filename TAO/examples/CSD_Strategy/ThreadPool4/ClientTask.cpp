@@ -116,10 +116,7 @@ ClientTask::svc ()
           CORBA::String_var buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
           Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size (100);
           CORBA::ULong const buffer2_length = std::strlen (buffer2.in ()) + 1;
-          ub_var_size_string->replace (buffer2_length,
-                                       buffer2_length,
-                                       buffer2._retn (),
-                                       true);
+          ub_var_size_string->replace (buffer2_length, buffer2_length, buffer2._retn (), true);
           this->foo_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
           TimeOfDay t {};

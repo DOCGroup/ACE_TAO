@@ -18,9 +18,7 @@ TAO_Constraint_Interpreter::TAO_Constraint_Interpreter (
   if (TAO_Interpreter::is_empty_string (constraints))
     {
       TAO_Constraint* root {};
-      ACE_NEW_THROW_EX (root,
-                        TAO_Literal_Constraint (true),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (root, TAO_Literal_Constraint (true), CORBA::NO_MEMORY ());
       this->root_.reset (root);
     }
   else
@@ -43,9 +41,7 @@ TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator, char const *con
   if (TAO_Interpreter::is_empty_string (constraints))
     {
       TAO_Constraint* root {};
-      ACE_NEW_THROW_EX (root,
-                        TAO_Literal_Constraint (true),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (root, TAO_Literal_Constraint (true), CORBA::NO_MEMORY ());
       this->root_.reset (root);
     }
   else
@@ -87,9 +83,7 @@ TAO_Preference_Interpreter::TAO_Preference_Interpreter (
   if (TAO_Interpreter::is_empty_string (preference))
     {
       TAO_Constraint* root {};
-      ACE_NEW_THROW_EX (root,
-                        TAO_Noop_Constraint (TAO_FIRST),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (root, TAO_Noop_Constraint (TAO_FIRST), CORBA::NO_MEMORY ());
       this->root_.reset (root);
     }
   else
@@ -113,9 +107,7 @@ TAO_Preference_Interpreter (TAO_Constraint_Validator& validator, char const *pre
   if (TAO_Interpreter::is_empty_string (preference))
     {
       TAO_Constraint* root {};
-      ACE_NEW_THROW_EX (root,
-                        TAO_Noop_Constraint (TAO_FIRST),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (root, TAO_Noop_Constraint (TAO_FIRST), CORBA::NO_MEMORY ());
       this->root_.reset (root);
     }
   else
@@ -213,8 +205,7 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
 
 int
 TAO_Preference_Interpreter::
-remove_offer (CosTrading::Offer*& offer,
-              CosTrading::OfferId& offer_id)
+remove_offer (CosTrading::Offer*& offer, CosTrading::OfferId& offer_id)
 {
   int return_value = -1;
   Preference_Info pref_info;

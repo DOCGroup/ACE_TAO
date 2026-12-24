@@ -161,9 +161,7 @@ TAO_Multi_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
         int priority_ndx {};
         while (current_priority != native_priority && current_priority != this->min_)
           {
-            current_priority = ACE_Sched_Params::previous_priority (this->policy_,
-                                                                    current_priority,
-                                                                    ACE_SCOPE_THREAD);
+            current_priority = ACE_Sched_Params::previous_priority (this->policy_, current_priority, ACE_SCOPE_THREAD);
             ++priority_ndx;
           }
 

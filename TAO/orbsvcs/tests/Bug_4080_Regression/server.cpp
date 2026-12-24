@@ -113,9 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var const id = root_goa->create_id_for_reference (obj.in ());
 
       UIPMC_Object_Impl *uipmc_impl {};
-      ACE_NEW_RETURN (uipmc_impl,
-                      UIPMC_Object_Impl (orb.in (), options.threads),
-                      -1);
+      ACE_NEW_RETURN (uipmc_impl, UIPMC_Object_Impl (orb.in (), options.threads), -1);
       // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner_transfer (uipmc_impl);
       root_goa->activate_object_with_id (id.in (), uipmc_impl);

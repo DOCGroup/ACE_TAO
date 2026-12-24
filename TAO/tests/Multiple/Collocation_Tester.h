@@ -60,9 +60,7 @@ private:
    * is no match (actually 1 is returned if there is
    * no match.
    */
-  static int match_answer (char const *actual_answer,
-                           char const *right_answer,
-                           char const *method_name);
+  static int match_answer (char const *actual_answer, char const *right_answer, char const *method_name);
 
   void shutdown () const;
 private:

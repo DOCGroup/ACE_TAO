@@ -26,12 +26,9 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 static void
-write_ior_file (CORBA::ORB_ptr orb,
-                ACE_TCHAR const *filename,
-                CORBA::Object_ptr object)
+write_ior_file (CORBA::ORB_ptr orb, ACE_TCHAR const *filename, CORBA::Object_ptr object)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   if (file)
     {
       CORBA::String_var const ior = orb->object_to_string (object);
@@ -42,8 +39,7 @@ write_ior_file (CORBA::ORB_ptr orb,
 static void
 write_pid_file (ACE_TCHAR const *filename)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   if (file)
   {
     std::fprintf (file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
@@ -190,9 +186,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
       // Create and activate the event service
-      this->attributes_ = std::make_unique<TAO_CEC_EventChannel_Attributes> (
-        poa.in (),
-        poa.in ());
+      this->attributes_ = std::make_unique<TAO_CEC_EventChannel_Attributes> (poa.in (), poa.in ());
 
       this->attributes_->disconnect_callbacks = disconnect_callbacks;
 
@@ -205,8 +199,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
       this->ec_impl_->activate ();
 
-      CosEventChannelAdmin::EventChannel_var const event_channel =
-        this->ec_impl_->_this ();
+      CosEventChannelAdmin::EventChannel_var const event_channel = this->ec_impl_->_this ();
 
       if (ior_file != nullptr)
       {
@@ -222,8 +215,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
       if (this->bind_to_naming_service_)
         {
-          CORBA::Object_var const obj =
-            orb->resolve_initial_references ("NameService");
+          CORBA::Object_var const obj = orb->resolve_initial_references ("NameService");
 
           this->naming_context_ =
             CosNaming::NamingContext::_narrow (obj.in ());
@@ -334,8 +326,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
             {
               CORBA::Object_var const obj = orb->resolve_initial_references ("NameService");
 
-              this->naming_context_ =
-                CosNaming::NamingContext::_narrow (obj.in ());
+              this->naming_context_ = CosNaming::NamingContext::_narrow (obj.in ());
 
               this->channel_name_.length (1);
               this->channel_name_[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(service_name));

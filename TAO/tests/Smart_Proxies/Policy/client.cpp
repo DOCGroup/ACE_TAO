@@ -46,8 +46,7 @@ parse_args (Options &options, int argc, ACE_TCHAR *argv[])
 }
 
 int
-run_test (CORBA::ORB_ptr orb_ptr,
-          ACE_TCHAR const *ior)
+run_test (CORBA::ORB_ptr orb_ptr, ACE_TCHAR const *ior)
 {
   CORBA::ORB_var orb = CORBA::ORB::_duplicate (orb_ptr);
   try
@@ -81,9 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Options options;
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (options, argc, argv) != 0)
       {

@@ -128,15 +128,13 @@ public:
 
   /// Cast with static_cast while sharing the source's reference count.
   template <class Y>
-  static ACE_Strong_Bound_Ptr static_pointer_cast (
-    ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
+  static ACE_Strong_Bound_Ptr static_pointer_cast (ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
   {
     return ACE_Strong_Bound_Ptr (r, static_cast<X *> (r.ptr_));
   }
 
   template <class Y>
-  static ACE_Strong_Bound_Ptr dynamic_pointer_cast (
-    ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
+  static ACE_Strong_Bound_Ptr dynamic_pointer_cast (ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
   {
     X * const p = dynamic_cast<X *> (r.ptr_);
     if (p != nullptr)

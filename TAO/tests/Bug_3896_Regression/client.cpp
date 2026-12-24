@@ -8,10 +8,7 @@
 #include <string>
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior,
-            bool &shutdown_server)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior, bool &shutdown_server)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:x"));
   int option {};

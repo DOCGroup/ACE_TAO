@@ -288,8 +288,7 @@ TAO_Notify_ETCL_FilterFactory::find_filter (TAO_Notify_Object::ID const& id)
     }
   else
   {
-    CORBA::Object_var obj =
-      this->filter_poa_->servant_to_reference (filter_servant);
+    CORBA::Object_var obj = this->filter_poa_->servant_to_reference (filter_servant);
 
     CosNotifyFilter::Filter_var filter_ref
       = CosNotifyFilter::Filter::_narrow (obj.in ());

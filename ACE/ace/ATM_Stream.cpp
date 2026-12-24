@@ -126,9 +126,7 @@ ACE_ATM_Stream::get_peer_name () const
     }
 
   static ACE_TCHAR buffer[MAX_ATM_ADDR_LEN + 1];
-  if (atm2text (buffer, sizeof buffer,
-                (struct sockaddr *) & (name.sockaddratmsvc),
-                A2T_PRETTY | A2T_NAME) < 0)
+  if (atm2text (buffer, sizeof buffer, (struct sockaddr *) & (name.sockaddratmsvc), A2T_PRETTY | A2T_NAME) < 0)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("ACE_ATM_Stream (get_peer_name) :%d"), errno));
       return nullptr;
@@ -213,9 +211,7 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
   opt_ret.opt.maxlen  = info.options;
   opt_ret.opt.buf = (char *) popt_ret;
 
-  if (ACE_OS::t_optmgmt (stream_.get_handle (),
-                         &opt_req,
-                         &opt_ret) < 0)
+  if (ACE_OS::t_optmgmt (stream_.get_handle (), &opt_req, &opt_ret) < 0)
     {
       ACE_OS::t_error ("t_optmgmt");
       ACE_OS::free (buf_ret);

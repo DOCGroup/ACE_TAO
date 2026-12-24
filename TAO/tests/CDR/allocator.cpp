@@ -36,8 +36,7 @@ class Application_Simulator
 public:
   /// Constructor, limits the amount of fragmentation and memory this
   /// class takes.
-  Application_Simulator (int const max_fragments,
-                         int const max_fragment_size);
+  Application_Simulator (int const max_fragments, int const max_fragment_size);
 
   Application_Simulator (Application_Simulator const&) = delete;
   Application_Simulator (Application_Simulator&&) = delete;
@@ -146,8 +145,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Application_Simulator simulator (max_fragments,
                                       max_fragment_size);
-      std::unique_ptr<char[]> argument_buffer (
-        new (std::nothrow) char[max_argument_size]);
+      std::unique_ptr<char[]> argument_buffer (new (std::nothrow) char[max_argument_size]);
       if (!argument_buffer)
       {
         return 1;
@@ -174,15 +172,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               cdr_encoding.start_incr ();
 
               char buffer[default_buffer_size];
-              ACE_OutputCDR cdr (buffer, sizeof (buffer),
-                                TAO_ENCAP_BYTE_ORDER,
-                                buffer_allocator,
-                                dblock_allocator);
+              ACE_OutputCDR cdr (buffer, sizeof (buffer), TAO_ENCAP_BYTE_ORDER, buffer_allocator, dblock_allocator);
 
           for (int k {}; k < n; ++k)
                 {
-                  cdr.write_char_array (argument_buffer.get (),
-                                        argument_sizes[k]);
+                  cdr.write_char_array (argument_buffer.get (), argument_sizes[k]);
                 }
 
               cdr_encoding.stop_incr ();

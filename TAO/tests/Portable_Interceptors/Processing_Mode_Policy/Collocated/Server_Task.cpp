@@ -57,10 +57,7 @@ Server_Task::svc ()
             ACE_OS::fopen (this->output_.c_str (), "w"), ACE_OS::fclose);
           if (!output_file)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 this->output_.c_str ()),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_.c_str ()), 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }

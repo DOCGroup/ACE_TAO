@@ -125,9 +125,7 @@ get_if_index (char const *const interface, int &if_index)
   struct ifreq if_req;
   ACE_OS::memset (std::addressof (if_req), 0, sizeof (struct ifreq));
 
-  ACE_OS::strsncpy (if_req.ifr_name,
-                    static_cast<char const *> (interface),
-                    std::size (if_req.ifr_name));
+  ACE_OS::strsncpy (if_req.ifr_name, static_cast<char const *> (interface), std::size (if_req.ifr_name));
 
   ACE_HANDLE const s = ACE_OS::socket (AF_INET,SOCK_DGRAM,0);
 

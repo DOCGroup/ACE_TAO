@@ -63,9 +63,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         break;
 
       case 'p':
-        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                              "%u",
-                              &options.protocol_type);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -279,10 +277,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RTCORBA::ProtocolList protocols;
       protocols.length (1);
       protocols[0].protocol_type = options.protocol_type;
-      protocols[0].transport_protocol_properties =
-        RTCORBA::ProtocolProperties::_nil ();
-      protocols[0].orb_protocol_properties =
-        RTCORBA::ProtocolProperties::_nil ();
+      protocols[0].transport_protocol_properties = RTCORBA::ProtocolProperties::_nil ();
+      protocols[0].orb_protocol_properties = RTCORBA::ProtocolProperties::_nil ();
 
       CORBA::PolicyList poa_policy_list;
       poa_policy_list.length (1);
@@ -293,10 +289,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (options.protocol_chosen)
         {
-          poa =
-            root_poa->create_POA ("Child_POA",
-                                  poa_manager.in (),
-                                  poa_policy_list);
+          poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
         }
 
       else
@@ -320,10 +313,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               options.ior_output_file),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), -1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

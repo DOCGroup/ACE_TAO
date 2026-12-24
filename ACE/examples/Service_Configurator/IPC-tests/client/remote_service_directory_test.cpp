@@ -87,12 +87,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Next, read the response.
 
-  while ((n = sc.recv (response,
-                       sizeof response)) > 0)
+  while ((n = sc.recv (response, sizeof response)) > 0)
     {
-      if (ACE_OS::write (ACE_STDOUT,
-                         response,
-                         n) != n)
+      if (ACE_OS::write (ACE_STDOUT, response, n) != n)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n%a",

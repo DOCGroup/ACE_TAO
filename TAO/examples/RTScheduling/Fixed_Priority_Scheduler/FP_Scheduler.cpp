@@ -144,8 +144,7 @@ Fixed_Priority_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_p
   srv_con.context_id = Client_Interceptor::SchedulingInfo;
   srv_con.context_data.length (sizeof (size_t));
   std::memcpy (srv_con.context_data.get_buffer (), guid->get_buffer (), sizeof (size_t));
-  request_info->add_request_service_context (srv_con,
-                                             false);
+  request_info->add_request_service_context (srv_con, false);
 }
 
 void
@@ -175,9 +174,7 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
       DT_TEST::instance ()->dt_creator ()->log_msg (ACE_TEXT_ALWAYS_CHAR(msg));
 
       RTScheduling::Current::IdType *guid_ptr {};
-      ACE_NEW_THROW_EX (guid_ptr,
-                        RTScheduling::Current::IdType,
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (guid_ptr, RTScheduling::Current::IdType, CORBA::NO_MEMORY ());
       RTScheduling::Current::IdType_var guid = guid_ptr;
 
       // Generate GUID.

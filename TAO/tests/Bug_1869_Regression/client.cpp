@@ -81,18 +81,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const root_poa_object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (root_poa_object.in ());
-      PortableServer::POAManager_var const manager =
-        root_poa->the_POAManager ();
+      CORBA::Object_var const root_poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (root_poa_object.in ());
+      PortableServer::POAManager_var const manager = root_poa->the_POAManager ();
       manager->activate ();
 
       ACE_OS::sprintf (address_servant, ACE_TEXT ("corbaloc:iiop:%s:%s/Adder"), hostname, port);
 
-      CORBA::Object_var const object =
-        orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (address_servant));
+      CORBA::Object_var const object = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (address_servant));
       AMI_test::adder_var const adder = AMI_test::adder::_narrow (object.in ());
       AdderCallback callback (orb.in ());
 

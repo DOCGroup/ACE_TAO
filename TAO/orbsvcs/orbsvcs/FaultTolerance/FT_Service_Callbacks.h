@@ -56,8 +56,7 @@ public:
     TAO_Profile const* const,
     TAO_Profile const* const) override;
   /// Calculate the hash
-  CORBA::ULong hash_ft (TAO_Profile * const p,
-                        CORBA::ULong const m) override;
+  CORBA::ULong hash_ft (TAO_Profile * const p, CORBA::ULong const m) override;
 
   /// Verify condition for  permanent forward is given,
   /// both parameters must provide group attributes.

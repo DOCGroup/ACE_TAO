@@ -392,8 +392,7 @@ run_main (int, ACE_TCHAR *[])
     bool caught {};
     try
       {
-        ACE_Strong_Bound_Ptr<Construction_Probe, Throwing_Lock> ptr (
-          new Construction_Probe (destroyed));
+        ACE_Strong_Bound_Ptr<Construction_Probe, Throwing_Lock> ptr (new Construction_Probe (destroyed));
       }
     catch (std::bad_alloc const &)
       {
@@ -407,8 +406,7 @@ run_main (int, ACE_TCHAR *[])
   {
     int destroyed {};
     Throwing_Lock::fail_ = false;
-    ACE_Strong_Bound_Ptr<Construction_Probe, Throwing_Lock> ptr (
-      new Construction_Probe (destroyed));
+    ACE_Strong_Bound_Ptr<Construction_Probe, Throwing_Lock> ptr (new Construction_Probe (destroyed));
     Construction_Probe * const original = ptr.get ();
     ptr.reset (original);
     Throwing_Lock::fail_ = true;
@@ -445,8 +443,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_TEST_ASSERT (empty_downcast == nullptr);
     Child_Ptr downcast;
     {
-      ACE_Strong_Bound_Ptr<Child, ACE_Null_Mutex> const derived (
-        new Child (parent1->weak_self_));
+      ACE_Strong_Bound_Ptr<Child, ACE_Null_Mutex> const derived (new Child (parent1->weak_self_));
       ACE_Strong_Bound_Ptr<Child_Base, ACE_Null_Mutex> const converted (derived);
       ACE_Strong_Bound_Ptr<Child_Base, ACE_Null_Mutex> &result = (base = derived);
       ACE_TEST_ASSERT (std::addressof (result) == std::addressof (base));

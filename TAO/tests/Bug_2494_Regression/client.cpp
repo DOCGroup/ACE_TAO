@@ -5,11 +5,7 @@
 #include <cstring>
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            ACE_TCHAR const *&ior,
-            int &nthreads,
-            bool &do_shutdown)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior, int &nthreads, bool &do_shutdown)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:n:"));
   int c {};
@@ -135,8 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           Worker worker (server.in ());
-          if (worker.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
-                               nthreads) != 0)
+          if (worker.activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, nthreads) != 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "Cannot activate client threads\n"), 1);
           }

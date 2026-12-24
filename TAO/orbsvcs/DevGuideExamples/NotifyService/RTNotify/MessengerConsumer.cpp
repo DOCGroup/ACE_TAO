@@ -54,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNotifyChannelAdmin::AdminID admin_id {};
       CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::AND_OP;
-      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
-        event_channel->new_for_consumers (ifgop, admin_id);
+      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin = event_channel->new_for_consumers (ifgop, admin_id);
 
       CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_object.in ());

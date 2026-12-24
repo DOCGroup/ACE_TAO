@@ -296,9 +296,7 @@ server (void *arg)
     }
 
 #if defined (ACE_HAS_THREADS)
-  if (ACE_Thread_Manager::instance ()->spawn (client,
-                                              &server_addr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT (" (%t) %p\n"),
@@ -309,8 +307,7 @@ server (void *arg)
 
   if (acceptor->accept (client_handler) == -1)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT (" (%P|%t) Failed to accept new client_handler")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%P|%t) Failed to accept new client_handler")));
       return ACE_THR_FUNC_RETURN_NULL;
     }
 
@@ -415,9 +412,7 @@ spawn ()
                         -1);
     }
 #if defined (ACE_HAS_THREADS)
-  else if (ACE_Thread_Manager::instance ()->spawn (server,
-                                                  &acceptor,
-                                                  THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (server, &acceptor, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

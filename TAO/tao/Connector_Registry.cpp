@@ -115,20 +115,14 @@ TAO_Connector_Registry::make_mprofile (char const *ior,
   if (!ior)
     {
       // Failure: Null IOR string pointer
-      throw ::CORBA::INV_OBJREF (
-        CORBA::SystemException::_tao_minor_code (
-          0,
-          EINVAL),
-        CORBA::COMPLETED_NO);
+      throw ::CORBA::INV_OBJREF (CORBA::SystemException::_tao_minor_code (0, EINVAL), CORBA::COMPLETED_NO);
     }
 
   for (std::unique_ptr<TAO_Connector> const& connector : this->connectors_)
     {
       if (connector != nullptr)
         {
-          int const mp_result =
-            connector->make_mprofile (ior,
-                                      mprofile);
+          int const mp_result = connector->make_mprofile (ior, mprofile);
 
           if (mp_result == 0)
             {
@@ -138,11 +132,7 @@ TAO_Connector_Registry::make_mprofile (char const *ior,
       else
         {
           // Failure: Null pointer to connector in connector registry.
-          throw ::CORBA::INV_OBJREF (
-            CORBA::SystemException::_tao_minor_code (
-              0,
-              EINVAL),
-            CORBA::COMPLETED_NO);
+          throw ::CORBA::INV_OBJREF (CORBA::SystemException::_tao_minor_code (0, EINVAL), CORBA::COMPLETED_NO);
         }
     }
 

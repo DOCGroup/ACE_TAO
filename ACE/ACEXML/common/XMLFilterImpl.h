@@ -95,9 +95,7 @@ public:
   void setErrorHandler (ACEXML_ErrorHandler *handler) override;
 
   /// Receive notification of character data.
-  void characters (ACEXML_Char const *ch,
-                   size_t start,
-                   size_t length) override;
+  void characters (ACEXML_Char const *ch, size_t start, size_t length) override;
 
   /// Receive notification of the end of a document.
   void endDocument () override;
@@ -135,13 +133,10 @@ public:
                      ACEXML_Attributes *atts) override;
 
   /// Begin the scope of a prefix-URI Namespace mapping.
-  void startPrefixMapping (ACEXML_Char const *prefix,
-                           ACEXML_Char const *uri) override;
+  void startPrefixMapping (ACEXML_Char const *prefix, ACEXML_Char const *uri) override;
 
   /// Receive notification of a notation declaration event.
-  void notationDecl (ACEXML_Char const *name,
-                     ACEXML_Char const *publicId,
-                     ACEXML_Char const *systemId) override;
+  void notationDecl (ACEXML_Char const *name, ACEXML_Char const *publicId, ACEXML_Char const *systemId) override;
 
   /// Receive notification of an unparsed entity declaration event.
   void unparsedEntityDecl (ACEXML_Char const *name,

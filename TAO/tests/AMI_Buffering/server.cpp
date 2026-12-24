@@ -66,11 +66,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      Test::AMI_Buffering_Admin_var const admin =
-        Test::AMI_Buffering_Admin::_narrow (object.in ());
+      Test::AMI_Buffering_Admin_var const admin = Test::AMI_Buffering_Admin::_narrow (object.in ());
 
       if (CORBA::is_nil (admin.in ()))
         {
@@ -81,10 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       AMI_Buffering *ami_buffering_impl {};
-      ACE_NEW_RETURN (ami_buffering_impl,
-                      AMI_Buffering (orb.in (),
-                                        admin.in ()),
-                      1);
+      ACE_NEW_RETURN (ami_buffering_impl, AMI_Buffering (orb.in (), admin.in ()), 1);
       // The servant var takes ownership of this newly allocated servant.
       PortableServer::ServantBase_var owner_transfer (ami_buffering_impl);
 
@@ -92,8 +87,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_ref = root_poa->id_to_reference (id.in ());
 
-      Test::AMI_Buffering_var const ami_buffering =
-        Test::AMI_Buffering::_narrow (object_ref.in ());
+      Test::AMI_Buffering_var const ami_buffering = Test::AMI_Buffering::_narrow (object_ref.in ());
 
       CORBA::String_var const ior = orb->object_to_string (ami_buffering.in ());
 

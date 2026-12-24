@@ -155,11 +155,7 @@ int handle_child ()
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
 
-  ACE_NEW_RETURN (allocator,
-                  ALLOCATOR (BACKING_STORE,
-                             BACKING_STORE,
-                             &options),
-                  -1);
+  ACE_NEW_RETURN (allocator, ALLOCATOR (BACKING_STORE, BACKING_STORE, &options), -1);
   std::unique_ptr<ALLOCATOR> shmem_allocator (allocator);
 
   HASH_MAP *map = smap (shmem_allocator.get ());
@@ -203,8 +199,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
   args[2] = nullptr;
   poptions.command_line (args);
   {
-    ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon,
-                      coordMutex, -1);
+    ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%P|%t) Map has %B entries\n"),
                 map->current_size ()));
@@ -220,8 +215,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
   }
 
   {
-    ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon,
-                      coordMutex, -1);
+    ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
 
     // Add a few more records..
     addRecords (map, shmem_allocator.get ());

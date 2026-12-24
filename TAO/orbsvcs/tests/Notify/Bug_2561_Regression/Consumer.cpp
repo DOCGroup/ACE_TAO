@@ -76,13 +76,10 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static Notify_Sequence_Push_Consumer*
-create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
-                  Notify_Test_Client& client)
+create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin, Notify_Test_Client& client)
 {
   Notify_Sequence_Push_Consumer* consumer {};
-  ACE_NEW_THROW_EX (consumer,
-                    Notify_Sequence_Push_Consumer (client),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (consumer, Notify_Sequence_Push_Consumer (client), CORBA::NO_MEMORY ());
   consumer->init (client.root_poa ());
 
   consumer->_connect (admin);
@@ -106,8 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           CosNotifyChannelAdmin::EventChannel_var ec =
             client.create_event_channel ("MyEventChannel", true);
 
-          CORBA::Object_var object =
-            client.orb ()->string_to_object (client.options ().ior);
+          CORBA::Object_var object = client.orb ()->string_to_object (client.options ().ior);
 
           sig_var sig = sig::_narrow (object.in ());
 
@@ -119,13 +115,11 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                                 1);
             }
 
-          CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-            create_consumeradmin (ec.in ());
+          CosNotifyChannelAdmin::ConsumerAdmin_var admin = create_consumeradmin (ec.in ());
 
           if (!CORBA::is_nil (admin.in ()))
             {
-              Notify_Sequence_Push_Consumer* consumer =
-                create_consumers (admin.in (), client);
+              Notify_Sequence_Push_Consumer* consumer = create_consumers (admin.in (), client);
               if (client.options ().wait_for_supplier)
                 {
                   // Tell the supplier to go

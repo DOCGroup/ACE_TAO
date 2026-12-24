@@ -106,11 +106,7 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
     }
 
   ACE::HTBP::Environment *ht_env {};
-  ACE_NEW_RETURN (ht_env,
-                  ACE::HTBP::Environment(0,
-                                       use_registry,
-                                       persist_file),
-                  -1);
+  ACE_NEW_RETURN (ht_env, ACE::HTBP::Environment(0, use_registry, persist_file), -1);
   this->ht_env_.reset (ht_env);
 
   if (config_file != nullptr)
@@ -136,10 +132,7 @@ TAO::HTIOP::Protocol_Factory::make_acceptor ()
 {
   TAO_Acceptor *acceptor {};
 
-  ACE_NEW_RETURN (acceptor,
-                  TAO::HTIOP::Acceptor (this->ht_env_.get (),
-                                        this->inside_),
-                  nullptr);
+  ACE_NEW_RETURN (acceptor, TAO::HTIOP::Acceptor (this->ht_env_.get (), this->inside_), nullptr);
   return acceptor;
 }
 
@@ -147,9 +140,7 @@ TAO_Connector *
 TAO::HTIOP::Protocol_Factory::make_connector ()
 {
   TAO_Connector *connector {};
-  ACE_NEW_RETURN (connector,
-                  TAO::HTIOP::Connector (this->ht_env_.get ()),
-                  nullptr);
+  ACE_NEW_RETURN (connector, TAO::HTIOP::Connector (this->ht_env_.get ()), nullptr);
   return connector;
 }
 

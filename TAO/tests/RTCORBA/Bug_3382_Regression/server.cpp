@@ -106,9 +106,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        ACE_TCHAR const *ior_output_file);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, ACE_TCHAR const *ior_output_file);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;

@@ -46,8 +46,7 @@ struct Stream_Deleter
   }
 };
 
-using Stream_Ptr = std::unique_ptr<ACE_SOCK_Stream,
-                                   Stream_Deleter<ACE_SOCK_Stream>>;
+using Stream_Ptr = std::unique_ptr<ACE_SOCK_Stream, Stream_Deleter<ACE_SOCK_Stream>>;
 
 // structure to bundle arguments for thread functions
 struct ArgStruct
@@ -88,8 +87,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
 
     {
       // allocate the buffer for the message payload
-      std::unique_ptr<ACE_CDR::Octet[]> msgBuf (
-        new (std::nothrow) ACE_CDR::Octet[msgBufSize]);
+      std::unique_ptr<ACE_CDR::Octet[]> msgBuf (new (std::nothrow) ACE_CDR::Octet[msgBufSize]);
       if (!msgBuf)
         {
           errno = ENOMEM;
@@ -187,8 +185,7 @@ static void run_server (ACE_HANDLE handle)
   ACE_CDR::ULong const hdrBufSize = 8;
   // allocate a raw buffer large enough to receive the header and be
   // properly aligned for the CDR decoding.
-  std::unique_ptr<ACE_CDR::Char[]> hdrBuf =
-    std::make_unique<ACE_CDR::Char[]> (hdrBufSize + ACE_CDR::MAX_ALIGNMENT);
+  std::unique_ptr<ACE_CDR::Char[]> hdrBuf = std::make_unique<ACE_CDR::Char[]> (hdrBufSize + ACE_CDR::MAX_ALIGNMENT);
   // align the raw buffer before reading data into it.
   char * hdrBuf_a = ACE_ptr_align_binary(hdrBuf.get (), ACE_CDR::MAX_ALIGNMENT);
 
@@ -243,9 +240,7 @@ static void run_server (ACE_HANDLE handle)
 #if defined (ACE_HAS_THREADS)
   // Spawn a new thread and run the new connection in that thread of
   // control using the <server> function as the entry point.
-  if (ACE_Thread_Manager::instance ()->spawn (unmarshalledOctetServer,
-                                              args.get (),
-                                              THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (unmarshalledOctetServer, args.get (), THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),

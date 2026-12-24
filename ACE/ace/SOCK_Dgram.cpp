@@ -527,9 +527,7 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
       ACE_INET_Addr addr;
       addr.set (static_cast<u_short> (0), ACE_IPV6_ANY);
       ipv6_mreq send_mreq;
-      int const ipv6_lookup = this->make_multicast_ifaddr6 (&send_mreq,
-                                                              addr,
-                                                              net_if);
+      int const ipv6_lookup = this->make_multicast_ifaddr6 (&send_mreq, addr, net_if);
       if (ipv6_lookup == -1 && addr_family == AF_INET6)
         {
           return -1;
@@ -679,9 +677,7 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
 #else
       ifreq if_address;
       ACE_OS::strsncpy (if_address.ifr_name, ACE_TEXT_ALWAYS_CHAR (net_if), (sizeof if_address.ifr_name));
-      int lookup_result = ACE_OS::ioctl (this->get_handle (),
-                                         SIOCGIFADDR,
-                                         &if_address);
+      int lookup_result = ACE_OS::ioctl (this->get_handle (), SIOCGIFADDR, &if_address);
 #if defined (ACE_HAS_IPV6)
       if (lookup_result == -1)
         {
@@ -708,8 +704,7 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
           {
             return -1;  // Still doesn't work, unknown device specified.
           }
-          lmreq.imr_interface.s_addr =
-            ACE_HTONL (interface_addr.get_ip_address ());
+          lmreq.imr_interface.s_addr = ACE_HTONL (interface_addr.get_ip_address ());
         }
       else
         {

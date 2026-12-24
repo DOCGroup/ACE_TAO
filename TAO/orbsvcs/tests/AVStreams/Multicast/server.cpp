@@ -34,8 +34,7 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
   ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::receive_frame\n"));
   while (frame != nullptr)
     {
-      size_t const written = FTP_SERVER::instance ()->write_output (
-        frame->rd_ptr (), frame->length ());
+      size_t const written = FTP_SERVER::instance ()->write_output (frame->rd_ptr (), frame->length ());
       if (written != frame->length ())
       {
         ACE_ERROR_RETURN ((LM_ERROR,"FTP_Server_Flow_Handler::fwrite failed\n"),-1);
@@ -77,8 +76,7 @@ Server::init (int argc,
         ACE_ERROR_RETURN ((LM_ERROR, "Unable to open output file\n"), -1);
       }
 
-      result = this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                                              TAO_AV_CORE::instance ()->poa ());
+      result = this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
       if (result != 0)
       {
         return result;
@@ -95,9 +93,7 @@ Server::init (int argc,
 
       // Register the video mmdevice object with the ORB
       TAO_MMDevice *mmdevice {};
-      ACE_NEW_RETURN (mmdevice,
-                      TAO_MMDevice (std::addressof (this->reactive_strategy_)),
-                      -1);
+      ACE_NEW_RETURN (mmdevice, TAO_MMDevice (std::addressof (this->reactive_strategy_)), -1);
       PortableServer::ServantBase_var safe_mmdevice = mmdevice;
 
       // Register the mmdevice with the naming service.
@@ -109,14 +105,12 @@ Server::init (int argc,
       try
         {
           // Register the video control object with the naming server.
-          this->my_naming_client_->bind (server_mmdevice_name,
-                                         mmdevice_ref.in ());
+          this->my_naming_client_->bind (server_mmdevice_name, mmdevice_ref.in ());
         }
       catch (CosNaming::NamingContext::AlreadyBound const &)
         {
           server_mmdevice_name [0].id = CORBA::string_dup ("Server_MMDevice2");
-          this->my_naming_client_->bind (server_mmdevice_name,
-                                         mmdevice_ref.in ());
+          this->my_naming_client_->bind (server_mmdevice_name, mmdevice_ref.in ());
         }
     }
   catch (CORBA::Exception const &ex)

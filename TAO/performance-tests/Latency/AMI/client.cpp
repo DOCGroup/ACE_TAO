@@ -110,9 +110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       Roundtrip_Handler *roundtrip_handler_impl {};
-      ACE_NEW_RETURN (roundtrip_handler_impl,
-                      Roundtrip_Handler (options.iterations),
-                      1);
+      ACE_NEW_RETURN (roundtrip_handler_impl, Roundtrip_Handler (options.iterations), 1);
       PortableServer::ServantBase_var owner_transfer (roundtrip_handler_impl);
 
       Test::AMI_RoundtripHandler_var roundtrip_handler =
@@ -124,8 +122,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       for (int i = 0; i != options.iterations; ++i)
         {
-          roundtrip->sendc_test_method (roundtrip_handler.in (),
-                                        ACE_OS::gethrtime ());
+          roundtrip->sendc_test_method (roundtrip_handler.in (), ACE_OS::gethrtime ());
           if (orb->work_pending ())
           {
             orb->perform_work ();
@@ -147,9 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       roundtrip_handler_impl->dump_results (gsf);
 
-      ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
-                                             test_end - test_start,
-                                             options.iterations);
+      ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf, test_end - test_start, options.iterations);
 
       roundtrip->shutdown ();
 

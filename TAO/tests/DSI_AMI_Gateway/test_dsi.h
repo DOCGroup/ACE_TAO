@@ -41,8 +41,7 @@ public:
   /// we need this because it is a pure virtual method in
   /// its parent class
   void invoke (CORBA::ServerRequest_ptr request) override;
-  void invoke (CORBA::ServerRequest_ptr request,
-               TAO_AMH_DSI_Response_Handler_ptr rh);
+  void invoke (CORBA::ServerRequest_ptr request, TAO_AMH_DSI_Response_Handler_ptr rh);
 
   CORBA::RepositoryId _primary_interface (
       PortableServer::ObjectId const &oid,

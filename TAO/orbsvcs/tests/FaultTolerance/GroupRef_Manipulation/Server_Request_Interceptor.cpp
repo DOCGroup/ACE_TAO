@@ -10,8 +10,7 @@ static constexpr CORBA::ULong expected_version {5};
 static void
 check_group_version (PortableInterceptor::ServerRequestInfo_ptr request_info)
 {
-  IOP::ServiceContext_var const service_context =
-    request_info->get_request_service_context (IOP::FT_GROUP_VERSION);
+  IOP::ServiceContext_var const service_context = request_info->get_request_service_context (IOP::FT_GROUP_VERSION);
   TAO_InputCDR cdr (
     reinterpret_cast<char const *> (service_context->context_data.get_buffer ()),
     service_context->context_data.length ());

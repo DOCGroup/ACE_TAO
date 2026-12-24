@@ -613,22 +613,15 @@ TAO_IIOP_Connection_Handler::set_tos (int tos)
             }
           return 0;
 # else /* !IPV6_TCLASS */
-          result = this->peer ().set_option (IPPROTO_IPV6,
-                                             IPV6_TCLASS, &tos, static_cast<int> (sizeof (tos)));
+          result = this->peer ().set_option (IPPROTO_IPV6, IPV6_TCLASS, &tos, static_cast<int> (sizeof (tos)));
 # endif /* IPV6_TCLASS */
         }
       else
         {
-          result = this->peer ().set_option (IPPROTO_IP,
-                                             IP_TOS,
-                                             &tos,
-                                             static_cast<int> (sizeof (tos)));
+          result = this->peer ().set_option (IPPROTO_IP, IP_TOS, &tos, static_cast<int> (sizeof (tos)));
         }
 #else
-      result = this->peer ().set_option (IPPROTO_IP,
-                                         IP_TOS,
-                                         &tos,
-                                         static_cast<int> (sizeof (tos)));
+      result = this->peer ().set_option (IPPROTO_IP, IP_TOS, &tos, static_cast<int> (sizeof (tos)));
 #endif /* ACE_HAS_IPV6 */
 
       if (TAO_debug_level)
@@ -683,10 +676,7 @@ TAO_IIOP_Connection_Handler::abort ()
   struct linger lval {};
   lval.l_onoff = 1;
 
-  if (this->peer ().set_option(SOL_SOCKET,
-                               SO_LINGER,
-                               std::addressof (lval),
-                               sizeof (lval)) == -1)
+  if (this->peer ().set_option(SOL_SOCKET, SO_LINGER, std::addressof (lval), sizeof (lval)) == -1)
     {
       if (TAO_debug_level)
         {

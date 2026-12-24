@@ -67,8 +67,7 @@ int
 ACE_Naming_Context::open (Context_Scope_Type scope_in, int lite)
 {
   ACE_TRACE ("ACE_Naming_Context::open");
-  ACE_OS::hostname (this->hostname_,
-                    std::size (this->hostname_));
+  ACE_OS::hostname (this->hostname_, std::size (this->hostname_));
 
   this->netnameserver_host_ =
     this->name_options_->nameserver_host ();
@@ -84,9 +83,7 @@ ACE_Naming_Context::open (Context_Scope_Type scope_in, int lite)
   if (this->name_options_->use_registry ())
     {
       // Use ACE_Registry
-      ACE_NEW_RETURN (this->name_space_,
-                      ACE_Registry_Name_Space (this->name_options_),
-                      -1);
+      ACE_NEW_RETURN (this->name_space_, ACE_Registry_Name_Space (this->name_options_), -1);
     }
 #endif /* ACE_WIN32 && ACE_USES_WCHAR */
   if (!this->name_options_->use_registry ())

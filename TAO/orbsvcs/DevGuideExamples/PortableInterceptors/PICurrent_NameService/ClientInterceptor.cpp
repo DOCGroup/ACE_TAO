@@ -50,8 +50,7 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
   CORBA::ULong const string_len = sizeof (user_name);
-  std::unique_ptr<CORBA::Octet[]> buffer =
-    std::make_unique<CORBA::Octet[]> (string_len);
+  std::unique_ptr<CORBA::Octet[]> buffer = std::make_unique<CORBA::Octet[]> (string_len);
 
   std::memcpy (buffer.get (), user_name, string_len);
 

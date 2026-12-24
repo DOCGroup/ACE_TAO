@@ -616,8 +616,7 @@ ACE_NT_Service::wait_for_service_state (DWORD desired_state,
   // Poll until the service reaches the desired state.
   for (;;)
     {
-      int service_ok = 0 != QueryServiceStatus (this->svc_sc_handle_,
-                                                &this->svc_status_);
+      int service_ok = 0 != QueryServiceStatus (this->svc_sc_handle_, &this->svc_status_);
 
       // If we cannot query the service, we are done.
       if (!service_ok)

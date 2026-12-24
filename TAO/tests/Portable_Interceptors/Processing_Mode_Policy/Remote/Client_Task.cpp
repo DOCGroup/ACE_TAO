@@ -16,8 +16,7 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        corb_->string_to_object (this->input_.c_str ());
+      CORBA::Object_var object = corb_->string_to_object (this->input_.c_str ());
 
       Test_Interceptors::Visual_var server =
         Test_Interceptors::Visual::_narrow (object.in ());

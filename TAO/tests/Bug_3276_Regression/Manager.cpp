@@ -9,8 +9,7 @@
 #include "ace/OS_NS_stdio.h"
 
 int
-parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&control_ior,
-            ACE_TCHAR const *&proxy_ior)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&control_ior, ACE_TCHAR const *&proxy_ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("c:p:"));
   int option {};
@@ -50,22 +49,17 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::ORB_var const orb = manager.orb ();
       CORBA::Object_var const server_ref = manager.server ();
 
-      CORBA::String_var const proxy_ref_ior =
-        orb->object_to_string (server_ref.in ());
+      CORBA::String_var const proxy_ref_ior = orb->object_to_string (server_ref.in ());
 
       if (proxy_ior != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Writing the servant locator object ref out to file %s\n",
                       proxy_ior));
-          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-            ACE_OS::fopen (proxy_ior, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (proxy_ior, "w"), ACE_OS::fclose);
           if (!output_file)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 proxy_ior),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", proxy_ior), 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", proxy_ref_ior.in ());
         }
@@ -75,8 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       Simple_Server_var const server = server_impl._this ();
 
-      CORBA::String_var const control_ref_ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const control_ref_ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", control_ref_ior.in ()));
 
@@ -90,10 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
             ACE_OS::fopen (control_ior, "w"), ACE_OS::fclose);
           if (!output_file)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 control_ior),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", control_ior), 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", control_ref_ior.in ());
         }
@@ -152,8 +142,7 @@ Manager::init (int argc, ACE_TCHAR * argv[])
     root_poa_var->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Lifespan policy
-  policies[1] =
-    root_poa_var->create_lifespan_policy (PortableServer::PERSISTENT);
+  policies[1] = root_poa_var->create_lifespan_policy (PortableServer::PERSISTENT);
 
   // Tell the POA to use a servant manager
   policies[2] =
@@ -165,10 +154,7 @@ Manager::init (int argc, ACE_TCHAR * argv[])
 
   std::string const name = "newPOA";
 
-  this->new_poa_var_ =
-    root_poa_var->create_POA (name.c_str (),
-                              poa_manager_var.in (),
-                              policies);
+  this->new_poa_var_ = root_poa_var->create_POA (name.c_str (), poa_manager_var.in (), policies);
 
   return 0;
 }
@@ -193,9 +179,7 @@ Manager::activate_servant ()
   // which uses ServantLocator.
   PortableServer::ObjectId_var const oid_var = PortableServer::string_to_ObjectId ("Simple_Server");
 
-  this->server_ =
-    new_poa_var_->create_reference_with_id (oid_var.in (),
-                                            "IDL:Simple_Server:1.0");
+  this->server_ = new_poa_var_->create_reference_with_id (oid_var.in (), "IDL:Simple_Server:1.0");
 
   return 0;
 }

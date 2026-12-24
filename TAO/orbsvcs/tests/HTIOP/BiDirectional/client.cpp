@@ -56,8 +56,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();

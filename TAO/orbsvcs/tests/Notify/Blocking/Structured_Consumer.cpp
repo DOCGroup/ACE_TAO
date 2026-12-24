@@ -118,12 +118,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR, "Error: Client init failed.\n"), 1);
       }
 
-      CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", true);
+      CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("MyEventChannel", true);
 
       CORBA::ORB_ptr orb = client.orb ();
-      CORBA::Object_var object =
-        orb->string_to_object (client.options ().ior);
+      CORBA::Object_var object = orb->string_to_object (client.options ().ior);
 
       sig_var sig = sig::_narrow (object.in ());
 
@@ -132,8 +130,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR, "Error: Narrow failed.\n"), 1);
       }
 
-      CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-        create_consumeradmin (ec.in ());
+      CosNotifyChannelAdmin::ConsumerAdmin_var admin = create_consumeradmin (ec.in ());
 
       if (CORBA::is_nil (admin.in ()))
       {

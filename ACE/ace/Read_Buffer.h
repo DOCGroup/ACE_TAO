@@ -35,8 +35,7 @@ struct ACE_Export ACE_Read_Buffer_Unique_Ptr_Deleter
 };
 
 /// Owns a buffer returned by ACE_Read_Buffer::read ().
-using ACE_Read_Buffer_Unique_Ptr =
-  std::unique_ptr<char, ACE_Read_Buffer_Unique_Ptr_Deleter>;
+using ACE_Read_Buffer_Unique_Ptr = std::unique_ptr<char, ACE_Read_Buffer_Unique_Ptr_Deleter>;
 
 /**
  * @class ACE_Read_Buffer
@@ -67,9 +66,7 @@ public:
 
   /// Read from an open handle. Where supported, a borrowed handle is duplicated
   /// for the stream.
-  ACE_Read_Buffer (ACE_HANDLE handle,
-                   bool close_on_delete = false,
-                   ACE_Allocator * = nullptr);
+  ACE_Read_Buffer (ACE_HANDLE handle, bool close_on_delete = false, ACE_Allocator * = nullptr);
 
   /// Closes an owned stream and leaves a borrowed FILE or handle open.
   ~ACE_Read_Buffer ();

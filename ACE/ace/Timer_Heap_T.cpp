@@ -663,8 +663,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
       // Link new array to the end of the existling list.
       if (this->preallocated_nodes_freelist_ == nullptr)
         {
-          this->preallocated_nodes_freelist_ =
-            std::addressof (this->preallocated_nodes_[0]);
+          this->preallocated_nodes_freelist_ = std::addressof (this->preallocated_nodes_[0]);
         }
       else
         {

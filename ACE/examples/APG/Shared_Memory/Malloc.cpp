@@ -94,9 +94,7 @@ int addRecords ()
 int ACE_TMAIN (int argc, ACE_TCHAR *[])
 {
   ALLOCATOR *allocator {};
-  ACE_NEW_RETURN (allocator,
-                  ALLOCATOR (BACKING_STORE),
-                  -1);
+  ACE_NEW_RETURN (allocator, ALLOCATOR (BACKING_STORE), -1);
   g_allocator.reset (allocator);
   if (argc > 1)
     {

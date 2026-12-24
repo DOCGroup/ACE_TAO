@@ -50,10 +50,8 @@ public:
   void reconnected (TAO_EC_ProxyPushSupplier* supplier) override;
   void disconnected (TAO_EC_ProxyPushSupplier* supplier) override;
   void shutdown () override;
-  void push (RtecEventComm::EventSet const &event,
-             TAO_EC_ProxyPushConsumer *consumer) override;
-  void push_scheduled_event (RtecEventComm::EventSet const &event,
-                             TAO_EC_QOS_Info const &event_info) override;
+  void push (RtecEventComm::EventSet const &event, TAO_EC_ProxyPushConsumer *consumer) override;
+  void push_scheduled_event (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info const &event_info) override;
   CORBA::ULong _decr_refcnt () override;
   CORBA::ULong _incr_refcnt () override;
   /// @}

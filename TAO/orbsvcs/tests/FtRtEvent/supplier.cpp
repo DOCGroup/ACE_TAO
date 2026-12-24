@@ -89,8 +89,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      PortableServer::POA_var const poa =
-        resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
+      PortableServer::POA_var const poa = resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 

@@ -133,9 +133,7 @@ Manager::init (int argc, ACE_TCHAR *argv[])
 int
 Manager::activate_servant ()
 {
-  ACE_NEW_THROW_EX (this->servant_locator_,
-                    Servant_Locator (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (this->servant_locator_, Servant_Locator (), CORBA::NO_MEMORY ());
 
   this->servant_locator_var_ = this->servant_locator_;
 
@@ -163,8 +161,7 @@ Manager::make_iors_register (Manager_Options const &options)
   CORBA::Object_var const object_primary = this->orb_->string_to_object (options.first_ior.c_str ());
 
   // Second server
-  CORBA::Object_var const object_secondary =
-    this->orb_->string_to_object (options.second_ior.c_str ());
+  CORBA::Object_var const object_secondary = this->orb_->string_to_object (options.second_ior.c_str ());
 
   if (options.third_ior.empty ())
     {
@@ -179,8 +176,7 @@ Manager::make_iors_register (Manager_Options const &options)
     this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
                                             {});
 
-  TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-    TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+  TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (3);

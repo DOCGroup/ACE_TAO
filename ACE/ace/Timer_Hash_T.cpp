@@ -640,9 +640,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 
-  ACE_NEW_RETURN (raw_timer_ids,
-                  Hash_Token<TYPE> *[this->size_],
-                  -1);
+  ACE_NEW_RETURN (raw_timer_ids, Hash_Token<TYPE> *[this->size_], -1);
   std::unique_ptr<Hash_Token<TYPE> *[]> const timer_ids (raw_timer_ids);
 
   for (i = 0;
@@ -658,9 +656,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
         {
           if (iter.item ()->get_type () == type)
             {
-              timer_ids[pos++] =
-                reinterpret_cast<Hash_Token<TYPE> *> (
-                  const_cast<void *> (iter.item ()->get_act ()));
+              timer_ids[pos++] = reinterpret_cast<Hash_Token<TYPE> *> (const_cast<void *> (iter.item ()->get_act ()));
             }
         }
     }
@@ -692,10 +688,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
   int cookie {};
 
   // cancel_type() called once per <type>.
-  this->upcall_functor ().cancel_type (*this,
-                                       type,
-                                       dont_call,
-                                       cookie);
+  this->upcall_functor ().cancel_type (*this, type, dont_call, cookie);
 
   for (i = 0;
        i < pos;

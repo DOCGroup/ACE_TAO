@@ -205,7 +205,8 @@ TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])
           arg_shifter.consume_arg ();
           continue;
         }
-      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Skip_Priority_Levels_Check")) == 0) // Skip the check for multiple priority levels.
+      // Skip the check for multiple priority levels.
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Skip_Priority_Levels_Check")) == 0)
         {
           this->skip_priority_levels_check_ = 1;
 

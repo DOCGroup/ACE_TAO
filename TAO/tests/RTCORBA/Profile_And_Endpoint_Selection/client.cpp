@@ -349,9 +349,7 @@ Client::reset_policies ()
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -394,18 +392,11 @@ Task::svc ()
 
       current->the_priority (0);
 
-      object =
-        this->orb_->string_to_object (this->options_.ior);
+      object = this->orb_->string_to_object (this->options_.ior);
 
-      test_var test =
-        test::_narrow (object.in ());
+      test_var test = test::_narrow (object.in ());
 
-      Client client (test.in (),
-                     this->orb_.in (),
-                     current.in (),
-                     rt_orb.in (),
-                     policy_manager.in (),
-                     this->options_);
+      Client client (test.in (), this->orb_.in (), current.in (), rt_orb.in (), policy_manager.in (), this->options_);
 
       client.vanilla_invocations ();
 
@@ -492,9 +483,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (),
-                 options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

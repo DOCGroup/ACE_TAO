@@ -86,8 +86,7 @@ TLS_Client::run_tests ()
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Querying the Log: %C\n"), query_1));
   DsLogAdmin::Iterator_var iter_out;
-  DsLogAdmin::RecordList_var const rec_list =
-    basic_log->query (query_lang, query_1, iter_out);
+  DsLogAdmin::RecordList_var const rec_list = basic_log->query (query_lang, query_1, iter_out);
 
   for (CORBA::ULong j {}; j < rec_list->length (); ++j)
     ACE_DEBUG ((LM_DEBUG,

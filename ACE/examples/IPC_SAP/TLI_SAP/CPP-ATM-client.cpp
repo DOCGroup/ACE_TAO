@@ -147,9 +147,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        (r_bytes = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0;
        )
     {
-      if (cli_stream.send_n (buf,
-                             r_bytes,
-                             0) == -1)
+      if (cli_stream.send_n (buf, r_bytes, 0) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",

@@ -237,9 +237,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
           return result;
         }
       ACE_Time_Value const remaining = deadline - now;
-      ssize_t const received = stream.recv (ior + byte_read,
-                                            IOR_BUFFER_SIZE - byte_read,
-                                            std::addressof (remaining));
+      ssize_t const received = stream.recv (ior + byte_read, IOR_BUFFER_SIZE - byte_read, std::addressof (remaining));
       if (received < 0)
         {
           return result;

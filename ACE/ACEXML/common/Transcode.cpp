@@ -283,9 +283,7 @@ ACEXML_Transcoder::utf8s2utf16s (ACEXML_UTF8 const *src,
 
   while (src_len > 0)
     {
-      int forward = ACEXML_Transcoder::utf82ucs4 (src,
-                                                  src_len,
-                                                  temp);
+      int forward = ACEXML_Transcoder::utf82ucs4 (src, src_len, temp);
       if (forward <= 0)
       {
         return forward;
@@ -294,9 +292,7 @@ ACEXML_Transcoder::utf8s2utf16s (ACEXML_UTF8 const *src,
       src += forward;
       src_len -= forward;
 
-      forward = ACEXML_Transcoder::ucs42utf16 (temp,
-                                               dst,
-                                               len);
+      forward = ACEXML_Transcoder::ucs42utf16 (temp, dst, len);
       if (forward <= 0)
       {
         return forward;
@@ -331,9 +327,7 @@ ACEXML_Transcoder::utf16s2utf8s (ACEXML_UTF16 const *src,
 
   while (src_len > 0)
     {
-      int forward = ACEXML_Transcoder::utf162ucs4 (src,
-                                                   src_len,
-                                                   temp);
+      int forward = ACEXML_Transcoder::utf162ucs4 (src, src_len, temp);
       if (forward <= 0)
       {
         return forward;
@@ -342,9 +336,7 @@ ACEXML_Transcoder::utf16s2utf8s (ACEXML_UTF16 const *src,
       src += forward;
       src_len -= forward;
 
-      forward = ACEXML_Transcoder::ucs42utf8 (temp,
-                                              dst,
-                                              len);
+      forward = ACEXML_Transcoder::ucs42utf8 (temp, dst, len);
       if (forward <= 0)
       {
         return forward;

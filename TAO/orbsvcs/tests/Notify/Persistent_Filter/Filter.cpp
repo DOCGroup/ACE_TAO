@@ -666,8 +666,7 @@ Filter_StructuredPushConsumer::push_structured_event
                 ACE_TEXT ("event count %d\n"),
                 g_result_count.load (std::memory_order_relaxed)));
 
-    if (g_result_count.fetch_add (1, std::memory_order_relaxed) + 1 ==
-        EVENTS_EXPECTED_TO_RECEIVE)
+    if (g_result_count.fetch_add (1, std::memory_order_relaxed) + 1 == EVENTS_EXPECTED_TO_RECEIVE)
     {
       this->filter_->done (); // all events received, we're done.
     }

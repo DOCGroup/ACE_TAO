@@ -118,9 +118,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
         {
           // Create a local scheduler instance
           ACE_Config_Scheduler *sched_impl {};
-          ACE_NEW_RETURN (sched_impl,
-                          ACE_Config_Scheduler,
-                          1);
+          ACE_NEW_RETURN (sched_impl, ACE_Config_Scheduler, 1);
           // Transfer the ACE_NEW_RETURN result to the owning member.
           this->sched_impl_.reset (sched_impl);
 

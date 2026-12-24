@@ -56,8 +56,7 @@ int parse_args (
       /// we should get the ftec from Naming Service
       name[0].id = CORBA::string_dup (options.name.c_str ());
 
-      CosNaming::NamingContext_var naming_context =
-        resolve_init<CosNaming::NamingContext> (orb, "NameService");
+      CosNaming::NamingContext_var naming_context = resolve_init<CosNaming::NamingContext> (orb, "NameService");
 
       ftec = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
 

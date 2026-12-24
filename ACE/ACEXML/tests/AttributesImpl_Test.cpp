@@ -60,8 +60,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACEXML_AttributesImpl copy (attributes);
   if (copy.getLength () != 2 ||
-      ACE_OS::strcmp (copy.getValue (ACE_TEXT ("p:two")),
-                      ACE_TEXT ("second")) != 0)
+      ACE_OS::strcmp (copy.getValue (ACE_TEXT ("p:two")), ACE_TEXT ("second")) != 0)
     {
       return 1;
     }

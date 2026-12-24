@@ -98,8 +98,7 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec, bool filter_en
           ec->default_filter_factory ();
 
       // One Filter
-      CosNotifyFilter::Filter_var filter =
-          ffact->create_filter (grammar);
+      CosNotifyFilter::Filter_var filter = ffact->create_filter (grammar);
 
       CosNotifyFilter::ConstraintExpSeq constraint_list (1);
       constraint_list.length (1);
@@ -167,8 +166,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
-          CORBA::Object_var object =
-                              orb->string_to_object (options.ior.c_str ());
+          CORBA::Object_var object = orb->string_to_object (options.ior.c_str ());
 
           sig_var sig = sig::_narrow (object.in ());
 
@@ -180,8 +178,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-            create_consumeradmin (ec.in (), options.filter);
+          CosNotifyChannelAdmin::ConsumerAdmin_var admin = create_consumeradmin (ec.in (), options.filter);
 
           if (!CORBA::is_nil (admin.in ()))
             {

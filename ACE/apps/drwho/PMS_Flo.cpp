@@ -26,9 +26,7 @@ PMS_Flo::encode (char *packet, int &packet_length)
 
   char *buf_ptr = packet;
 
-  std::sprintf (buf_ptr,
-                   "Users   %d",
-                   this->get_total_users ());
+  std::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
   buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on friends that we actually see logged in.
@@ -37,9 +35,7 @@ PMS_Flo::encode (char *packet, int &packet_length)
        prp != nullptr;
        prp = this->get_next_friend ())
     {
-      buf_ptr = this->handle_protocol_entries (ACE_OS::strecpy (buf_ptr,
-                                                                prp->get_login ()),
-                                               prp->get_drwho_list ());
+      buf_ptr = this->handle_protocol_entries (ACE_OS::strecpy (buf_ptr, prp->get_login ()), prp->get_drwho_list ());
       *buf_ptr++ = '\t';
     }
   *buf_ptr++ = '\n';

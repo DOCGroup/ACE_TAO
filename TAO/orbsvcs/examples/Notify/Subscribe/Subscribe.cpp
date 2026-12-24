@@ -63,8 +63,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var const poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
     {
@@ -72,8 +71,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
                   ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")));
       return;
     }
-  this->root_poa_ =
-    PortableServer::POA::_narrow (poa_object.in ());
+  this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
   PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
 
@@ -210,10 +208,8 @@ Subscribe::send_events ()
   // Create the events - one of each type
   // Event 1
   CosNotification::StructuredEvent event1 {};
-  event1.header.fixed_header.event_type.domain_name =
-    CORBA::string_dup (domain_a);
-  event1.header.fixed_header.event_type.type_name =
-    CORBA::string_dup (type_a);
+  event1.header.fixed_header.event_type.domain_name = CORBA::string_dup (domain_a);
+  event1.header.fixed_header.event_type.type_name = CORBA::string_dup (type_a);
   event1.header.fixed_header.event_name = CORBA::string_dup ("");
   event1.header.variable_header.length (0); // put nothing here
   event1.filterable_data.length (0);
@@ -221,10 +217,8 @@ Subscribe::send_events ()
 
   // Event 2
   CosNotification::StructuredEvent event2 {};
-  event2.header.fixed_header.event_type.domain_name =
-    CORBA::string_dup (domain_b);
-  event2.header.fixed_header.event_type.type_name =
-    CORBA::string_dup (type_b);
+  event2.header.fixed_header.event_type.domain_name = CORBA::string_dup (domain_b);
+  event2.header.fixed_header.event_type.type_name = CORBA::string_dup (type_b);
   event2.header.fixed_header.event_name = CORBA::string_dup ("");
   event2.header.variable_header.length (0); // put nothing here
   event2.filterable_data.length (0);
@@ -232,10 +226,8 @@ Subscribe::send_events ()
 
   // event 3
   CosNotification::StructuredEvent event3 {};
-  event3.header.fixed_header.event_type.domain_name =
-    CORBA::string_dup (domain_c);
-  event3.header.fixed_header.event_type.type_name =
-    CORBA::string_dup (type_c);
+  event3.header.fixed_header.event_type.domain_name = CORBA::string_dup (domain_c);
+  event3.header.fixed_header.event_type.type_name = CORBA::string_dup (type_c);
   event3.header.fixed_header.event_name = CORBA::string_dup ("");
   event3.header.variable_header.length (0); // put nothing here
   event3.filterable_data.length (0);

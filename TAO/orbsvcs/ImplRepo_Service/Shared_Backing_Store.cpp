@@ -31,9 +31,7 @@ namespace {
   public:
     Lockable_File () = default;
 
-    Lockable_File (ACE_TString const &file,
-                   int flags,
-                   bool unlink_in_destructor = false)
+    Lockable_File (ACE_TString const &file, int flags, bool unlink_in_destructor = false)
     {
       this->init_fl (file, flags, unlink_in_destructor);
     }
@@ -105,8 +103,7 @@ namespace {
 #if defined (ACE_WIN32)
       this->file_.reset (ACE_OS::fopen (file.c_str (), flags_str));
 #else
-      this->file_lock_ = std::make_unique<ACE_File_Lock> (file.c_str (),
-                                                          flags_, 0666, unlink_in_destructor);
+      this->file_lock_ = std::make_unique<ACE_File_Lock> (file.c_str (), flags_, 0666, unlink_in_destructor);
 
 #if defined (ACE_LACKS_DUP)
       this->file_.reset (ACE_OS::fdopen (this->file_lock_->get_handle (), flags_str));
@@ -361,8 +358,7 @@ Shared_Backing_Store::verify_unique_id (ACE_CString const& key,
         (extra_params[Shared_Backing_Store::REPO_ID].first ==
          this->repo_values_[Shared_Backing_Store::REPO_ID].first))
       {
-        repo_id =
-          std::atoi (extra_params[Shared_Backing_Store::REPO_ID].second.c_str ());
+        repo_id = std::atoi (extra_params[Shared_Backing_Store::REPO_ID].second.c_str ());
       }
     else
       {
@@ -477,8 +473,7 @@ Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
     }
 
   // Copy the current file to a backup.
-  File_Ptr bfp (
-    ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+  File_Ptr bfp (ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
   if (!bfp)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -561,8 +556,7 @@ Shared_Backing_Store::persistent_update(const Activator_Info_Ptr& info, bool add
     }
 
   // Copy the current file to a backup.
-  File_Ptr bfp (
-    ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w+")), ACE_OS::fclose);
+  File_Ptr bfp (ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w+")), ACE_OS::fclose);
   if (!bfp)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -755,9 +749,7 @@ Shared_Backing_Store::get_listings (Lockable_File& listing_lf,
     }
   else
     {
-      ACE_NEW_RETURN (raw_xml,
-                      LocatorListings_XMLHandler (this->filename_),
-                      nullptr);
+      ACE_NEW_RETURN (raw_xml, LocatorListings_XMLHandler (this->filename_), nullptr);
     }
 
   XMLHandler_Ptr listings_handler (raw_xml);

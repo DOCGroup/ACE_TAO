@@ -54,8 +54,7 @@ TAO_SCIOP_Connector::open (TAO_ORB_Core *orb_core)
                       (orb_core->thr_mgr (),
                        orb_core),
                   -1);
-  std::unique_ptr<TAO_SCIOP_CONNECT_CREATION_STRATEGY> creation_strategy_owner (
-    connect_creation_strategy);
+  std::unique_ptr<TAO_SCIOP_CONNECT_CREATION_STRATEGY> creation_strategy_owner (connect_creation_strategy);
 
   /// Our activation strategy
   TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
@@ -63,8 +62,7 @@ TAO_SCIOP_Connector::open (TAO_ORB_Core *orb_core)
   ACE_NEW_RETURN (concurrency_strategy,
                   TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
-  std::unique_ptr<TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_owner (
-    concurrency_strategy);
+  std::unique_ptr<TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_owner (concurrency_strategy);
 
   int const result = this->base_connector_.open (this->orb_core ()->reactor (),
                                                  creation_strategy_owner.get (),

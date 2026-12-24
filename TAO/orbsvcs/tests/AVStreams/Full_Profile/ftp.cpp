@@ -17,8 +17,7 @@ FTP_Client_Callback::handle_timeout (void *)
     {
       ACE_Message_Block mb (BUFSIZ);
       ACE_DEBUG ((LM_DEBUG, "FTP_Client_Callback::handle_timeout\n"));
-      size_t const bytes_read =
-        std::fread (mb.wr_ptr (), 1, mb.size (), CLIENT::instance ()->file ());
+      size_t const bytes_read = std::fread (mb.wr_ptr (), 1, mb.size (), CLIENT::instance ()->file ());
 
       if (bytes_read == 0)
         {
@@ -112,8 +111,7 @@ Client::parse_args (int argc,
   if (!local_address_set)
     {
       char buf [BUFSIZ] {};
-      ACE_OS::hostname (buf,
-                        BUFSIZ);
+      ACE_OS::hostname (buf, BUFSIZ);
       this->options_.address = buf;
       this->options_.address += ":5000";
     }
@@ -121,8 +119,7 @@ Client::parse_args (int argc,
   if (!peer_address_set)
     {
       char buf [BUFSIZ] {};
-      ACE_OS::hostname (buf,
-                        BUFSIZ);
+      ACE_OS::hostname (buf, BUFSIZ);
       this->options_.peer_addr = buf;
       this->options_.peer_addr += ":5050";
     }
@@ -168,8 +165,7 @@ Client::Client ()
   : file_ (nullptr, std::fclose),
     orb_ (CORBA::ORB::_duplicate (TAO_AV_CORE::instance ()->orb ()))
 {
-  endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                           TAO_AV_CORE::instance ()->poa ());
+  endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
 }
 
 int

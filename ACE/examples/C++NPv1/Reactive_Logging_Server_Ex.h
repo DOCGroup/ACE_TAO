@@ -64,8 +64,7 @@ protected:
     while (acceptor ().accept (logging_peer) != -1) {
       ACE_HANDLE const handle = logging_peer.get_handle ();
 
-      std::unique_ptr<ACE_FILE_IO> log_file (
-        new (std::nothrow) ACE_FILE_IO);
+      std::unique_ptr<ACE_FILE_IO> log_file (new (std::nothrow) ACE_FILE_IO);
       if (!log_file)
         {
           errno = ENOMEM;

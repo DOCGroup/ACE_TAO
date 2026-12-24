@@ -388,16 +388,10 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       // Get required output buffer and retrieve info for real.
       PIP_ADAPTER_ADDRESSES pAddrs;
       char *buf_raw {};
-      ACE_NEW_RETURN (buf_raw,
-                      char[bufLen],
-                      -1);
+      ACE_NEW_RETURN (buf_raw, char[bufLen], -1);
       std::unique_ptr<char[]> buf (buf_raw);
       pAddrs = reinterpret_cast<PIP_ADAPTER_ADDRESSES> (buf.get ());
-      if ((dwRetVal = ::GetAdaptersAddresses (family,
-                                              flags,
-                                              0,
-                                              pAddrs,
-                                              &bufLen)) != NO_ERROR)
+      if ((dwRetVal = ::GetAdaptersAddresses (family, flags, 0, pAddrs, &bufLen)) != NO_ERROR)
         {
           errno = dwRetVal;
           return -1;
@@ -446,10 +440,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
 
       if (if_cnt < 2)
         {
-          if (this->join (mcast_addr,
-                          reuse_addr,
-                          ACE_TEXT ("0.0.0.0")) == 0)
-            ++nr_subscribed;
+          if (this->join (mcast_addr, reuse_addr, ACE_TEXT ("0.0.0.0")) == 0) ++nr_subscribed;
         }
       else
         {
@@ -577,8 +568,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
       // (should not fail)
       if (this->make_multicast_ifaddr (pmreq.get (), subscribe_addr, net_if) != -1)
         {
-          ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,
-                                    this->subscription_list_lock_, -1));
+          ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard, this->subscription_list_lock_, -1));
           this->subscription_list_.insert_tail (pmreq.release ());
           return 0;
         }
@@ -706,16 +696,10 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           // Get required output buffer and retrieve info for real.
           PIP_ADAPTER_ADDRESSES pAddrs;
           char *buf_raw {};
-          ACE_NEW_RETURN (buf_raw,
-                          char[bufLen],
-                          -1);
+          ACE_NEW_RETURN (buf_raw, char[bufLen], -1);
           std::unique_ptr<char[]> buf (buf_raw);
           pAddrs = reinterpret_cast<PIP_ADAPTER_ADDRESSES> (buf.get ());
-          if ((dwRetVal = ::GetAdaptersAddresses (AF_INET6,
-                                                  0,
-                                                  0,
-                                                  pAddrs,
-                                                  &bufLen)) != NO_ERROR)
+          if ((dwRetVal = ::GetAdaptersAddresses (AF_INET6, 0, 0, pAddrs, &bufLen)) != NO_ERROR)
             {
               return -1;
             }
@@ -974,8 +958,7 @@ ACE_SOCK_Dgram_Mcast::clear_subs_list ()
   int const result {};
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
-  ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,
-                            this->subscription_list_lock_, -1));
+  ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard, this->subscription_list_lock_, -1));
   subscription_list_iter_t iter (this->subscription_list_);
   for (; !iter.done (); /*Hack: Do _not_ ::advance after remove*/)
     {

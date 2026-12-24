@@ -94,8 +94,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_list[0] = CORBA::Policy::_duplicate (policy.in ());
       policy_list[1] = CORBA::Policy::_duplicate (policy2.in ());
 
-      CORBA::Object_var const object_with_policy =
-        object->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
+      CORBA::Object_var const object_with_policy = object->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
       Messenger_var const secure_messenger = Messenger::_narrow (object_with_policy.in ());
       message = CORBA::string_dup ("Terminating messenger service!");
       secure_messenger->send_message ("Chief of Security", "New Directive", message.inout ());

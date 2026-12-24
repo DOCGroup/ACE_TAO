@@ -10,9 +10,7 @@
 #include <iostream>
 
 CORBA::Boolean
-Messenger_i::send_message (char const *user_name,
-                           char const *subject,
-                           char *&message)
+Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   std::cerr << "Message from: " << user_name << std::endl;
   std::cerr << "Subject:      " << subject << std::endl;

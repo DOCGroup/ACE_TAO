@@ -30,8 +30,7 @@ FTP_Server_Callback::handle_destroy ()
 }
 
 int
-Server::parse_args (int argc,
-                    ACE_TCHAR *argv[])
+Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:"));
   int option {};
@@ -50,8 +49,7 @@ Server::parse_args (int argc,
 }
 
 int
-Server::init (int argc,
-              ACE_TCHAR *argv[])
+Server::init (int argc, ACE_TCHAR *argv[])
 {
   if (this->parse_args (argc, argv) != 0)
   {
@@ -67,8 +65,7 @@ Server::init (int argc,
                         -1);
     }
 
-  if (this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                                     TAO_AV_CORE::instance ()->poa ()) != 0)
+  if (this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ()) != 0)
   {
     return -1;
   }
@@ -104,10 +101,7 @@ Server::write_frame (ACE_Message_Block *frame)
   while (frame != nullptr)
     {
       size_t const bytes_to_write = frame->length ();
-      size_t const bytes_written = std::fwrite (frame->rd_ptr (),
-                                                     1,
-                                                     bytes_to_write,
-                                                     this->output_file_.get ());
+      size_t const bytes_written = std::fwrite (frame->rd_ptr (), 1, bytes_to_write, this->output_file_.get ());
       if (bytes_written != bytes_to_write)
       {
         ACE_ERROR_RETURN ((LM_ERROR, "Writing received frame failed\n"), -1);

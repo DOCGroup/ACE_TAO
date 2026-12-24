@@ -65,8 +65,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy (
-    new TAO::CSD::TP_Strategy ());
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy (new TAO::CSD::TP_Strategy ());
 
   // Tell the strategy to apply itself to the child poa.
   if (!csd_tp_strategy->apply_to (child_poa.in ()))
@@ -106,9 +105,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       ACE_OS::fopen (this->ior_filename_.c_str (), "w"), ACE_OS::fclose);
     if (!ior_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                    "(%P|%t) Cannot open output file for writing IOR: %s",
-                    this->ior_filename_.c_str ()));
+        ACE_ERROR ((LM_ERROR, "(%P|%t) Cannot open output file for writing IOR: %s", this->ior_filename_.c_str ()));
         throw TestException ();
       }
 

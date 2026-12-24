@@ -34,15 +34,12 @@ Factory::create_object (
 
   PortableGroup::GenericFactory::FactoryCreationId_var my_fcid;
   PortableGroup::GenericFactory::FactoryCreationId *my_fcid_ptr {};
-  ACE_NEW_THROW_EX (my_fcid_ptr,
-                    PortableGroup::GenericFactory::FactoryCreationId,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (my_fcid_ptr, PortableGroup::GenericFactory::FactoryCreationId, CORBA::NO_MEMORY ());
   my_fcid = my_fcid_ptr;
   *my_fcid <<= tmp_fcid;
   fcid = my_fcid._retn ();
 
-  this->poa_ =
-    servant->_default_POA ();
+  this->poa_ = servant->_default_POA ();
 
   this->oid_ = this->poa_->servant_to_id (servant);
 

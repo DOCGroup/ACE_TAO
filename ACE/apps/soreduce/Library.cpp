@@ -221,8 +221,7 @@ Library::load_modules ()
   ACE_CString const subdir = path_ + "/.shobj";
 
   struct dirent **dent {};
-  int const num_modules = ACE_OS::scandir (ACE_TEXT_CHAR_TO_TCHAR (subdir.c_str ()),
-                                           &dent, selector, comparator);
+  int const num_modules = ACE_OS::scandir (ACE_TEXT_CHAR_TO_TCHAR (subdir.c_str ()), &dent, selector, comparator);
 
   if (num_modules < 0)
   {

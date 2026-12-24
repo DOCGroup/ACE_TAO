@@ -130,12 +130,7 @@ TAO_Synch_Queued_Message::clone (ACE_Allocator *alloc)
     }
   else
     {
-      ACE_NEW_RETURN (qm,
-                      TAO_Synch_Queued_Message (message_block.get (),
-                                                this->orb_core_,
-                                                nullptr,
-                                                true),
-                      nullptr);
+      ACE_NEW_RETURN (qm, TAO_Synch_Queued_Message (message_block.get (), this->orb_core_, nullptr, true), nullptr);
       message_block.release ();
     }
 

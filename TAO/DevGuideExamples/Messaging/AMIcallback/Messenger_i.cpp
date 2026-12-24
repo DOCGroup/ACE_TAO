@@ -17,10 +17,7 @@ Messenger_i::Messenger_i (unsigned int seconds_to_wait,
 }
 
 CORBA::Boolean
-Messenger_i::send_message (char const *user_name,
-                           char const *subject,
-                           char *&message,
-                           CORBA::Long_out time_sent)
+Messenger_i::send_message (char const *user_name, char const *subject, char *&message, CORBA::Long_out time_sent)
 {
   if (throw_exception_)
   {

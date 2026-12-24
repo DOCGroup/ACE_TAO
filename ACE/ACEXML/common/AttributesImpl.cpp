@@ -132,8 +132,7 @@ ACEXML_AttributesImpl::getIndex (ACEXML_Char const *qName)
 }
 
 size_t
-ACEXML_AttributesImpl::find_index (ACEXML_Char const *uri,
-                                   ACEXML_Char const *localPart) const
+ACEXML_AttributesImpl::find_index (ACEXML_Char const *uri, ACEXML_Char const *localPart) const
 {
   for (size_t i = 0; i < this->attrs_.size (); ++i)
     {

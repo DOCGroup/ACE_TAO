@@ -170,12 +170,10 @@ SendBatch (TAO_Notify_Tests_SequencePushSupplier* supplier, int batch_id)
       event.header.variable_header[0].name = CORBA::string_dup ("Id");
       event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
 
-      event.header.variable_header[1].name =
-        CORBA::string_dup (CosNotification::Priority);
+      event.header.variable_header[1].name = CORBA::string_dup (CosNotification::Priority);
       event.header.variable_header[1].value <<= static_cast<CORBA::Short> (id);
 
-      event.header.variable_header[2].name =
-        CORBA::string_dup (CosNotification::Timeout);
+      event.header.variable_header[2].name = CORBA::string_dup (CosNotification::Timeout);
       event.header.variable_header[2].value <<= static_cast<TimeBase::TimeT> (id * 10000);
 
       events[i] = event;
@@ -184,13 +182,10 @@ SendBatch (TAO_Notify_Tests_SequencePushSupplier* supplier, int batch_id)
 }
 
 static TAO_Notify_Tests_SequencePushSupplier*
-create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
-                  PortableServer::POA_ptr poa)
+create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, PortableServer::POA_ptr poa)
 {
   TAO_Notify_Tests_SequencePushSupplier* supplier {};
-  ACE_NEW_THROW_EX (supplier,
-                    TAO_Notify_Tests_SequencePushSupplier (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_SequencePushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
 
@@ -213,8 +208,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (status == 0)
         {
-          CosNotifyChannelAdmin::EventChannel_var ec =
-            client.create_event_channel ("MyEventChannel", false);
+          CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("MyEventChannel", false);
 
           if (client.options ().use_deadline_ordering)
             {
@@ -240,11 +234,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
           }
 
-          CosNotifyChannelAdmin::SupplierAdmin_var admin =
-            create_supplieradmin (ec.in ());
+          CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
           ACE_ASSERT (!CORBA::is_nil (admin.in ()));
-          TAO_Notify_Tests_SequencePushSupplier* const supplier =
-            create_suppliers (admin.in (), client.root_poa ());
+          TAO_Notify_Tests_SequencePushSupplier* const supplier = create_suppliers (admin.in (), client.root_poa ());
 
           sig_impl->wait_for_startup ();
 

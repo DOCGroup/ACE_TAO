@@ -52,9 +52,7 @@ public:
         return nullptr;
       }
 
-    return std::make_unique<Name_Binding> (ACE_NS_WString (name),
-                                           value,
-                                           type_owner.get ());
+    return std::make_unique<Name_Binding> (ACE_NS_WString (name), value, type_owner.get ());
   }
 // Listing 2
 };

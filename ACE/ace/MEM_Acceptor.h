@@ -75,9 +75,7 @@ public:
 
   /// Perform operations that must occur after @c ACE_OS::accept is
   /// called.
-  int shared_accept_finish (ACE_MEM_Stream const &new_stream,
-                            int in_blocking_mode,
-                            bool reset_new_handle) const;
+  int shared_accept_finish (ACE_MEM_Stream const &new_stream, int in_blocking_mode, bool reset_new_handle) const;
 
   /**
    * Accessor/mutator of mmap filename prefix.  By default, the

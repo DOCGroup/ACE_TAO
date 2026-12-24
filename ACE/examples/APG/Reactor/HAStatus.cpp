@@ -228,8 +228,7 @@ ClientService::handle_output (ACE_HANDLE)
   while (this->output_queue_.dequeue_head (raw_message_block, &nowait) != -1)
     {
       ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
-      ssize_t const send_cnt =
-        this->sock_.send (message_block->rd_ptr (), message_block->length ());
+      ssize_t const send_cnt = this->sock_.send (message_block->rd_ptr (), message_block->length ());
       if (send_cnt == -1)
         {
           ACE_ERROR ((LM_ERROR,

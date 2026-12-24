@@ -72,9 +72,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Server_Options options;
-  ACE_HANDLE const handle = ACE_OS::open (ACE_TEXT ("big.txt"),
-                                          O_RDWR | O_CREAT,
-                                          ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const handle = ACE_OS::open (ACE_TEXT ("big.txt"), O_RDWR | O_CREAT, ACE_DEFAULT_FILE_PERMS);
   if (handle == ACE_INVALID_HANDLE)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

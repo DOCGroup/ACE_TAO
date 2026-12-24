@@ -71,8 +71,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 static int
 write_iors_to_file (ACE_TCHAR const *filename, char const *ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
 
   if (!output_file)
     {

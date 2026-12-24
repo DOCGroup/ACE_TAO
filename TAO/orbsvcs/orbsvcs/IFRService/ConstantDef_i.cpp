@@ -155,12 +155,7 @@ TAO_ConstantDef_i::value_i ()
   void *ref {};
   size_t length {};
 
-  this->repo_->config ()->get_binary_value (
-                              this->section_key_,
-                              ACE_TEXT ("value"),
-                              ref,
-                              length
-                            );
+  this->repo_->config ()->get_binary_value (this->section_key_, ACE_TEXT ("value"), ref, length );
 
   char *data = static_cast<char *> (ref);
   std::unique_ptr<char[]> safety (data);
@@ -248,10 +243,7 @@ TAO_ConstantDef_i::value_i (CORBA::Any const &value)
   }
 
   mb->crunch ();
-  this->repo_->config ()->set_binary_value (this->section_key_,
-                                            ACE_TEXT ("value"),
-                                            mb->base (),
-                                            mb->length ());
+  this->repo_->config ()->set_binary_value (this->section_key_, ACE_TEXT ("value"), mb->base (), mb->length ());
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -93,18 +93,12 @@ write_ior (ACE_TCHAR const *filename, char const *ior)
   File_Ptr output_file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   if (!output_file)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                         filename),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
     }
 
   if (std::fprintf (output_file.get (), "%s", ior) < 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Cannot write output file for IOR: %s"),
-                         filename),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot write output file for IOR: %s"), filename), -1);
     }
 
   return 0;
@@ -145,8 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[0] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      policies[1] =
-        root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+      policies[1] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
       PortableServer::POA_var const my_poa = root_poa->create_POA ("my_poa", poa_manager.in (), policies);
 
@@ -157,16 +150,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in ()), 1);
       // The ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var owner (hello_impl);
 
       PortableServer::ObjectId_var const server_id = PortableServer::string_to_ObjectId ("server_id");
 
-      my_poa->activate_object_with_id (server_id.in (),
-                                       hello_impl);
+      my_poa->activate_object_with_id (server_id.in (), hello_impl);
 
       CORBA::Object_var const hello = my_poa->id_to_reference (server_id.in ());
 
@@ -178,12 +168,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get a ref to the IORManipulation object
-      CORBA::Object_var const iorm_object =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                         nullptr);
+      CORBA::Object_var const iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-      TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       CORBA::Object_var const server = orb->string_to_object (ior.in ());
 

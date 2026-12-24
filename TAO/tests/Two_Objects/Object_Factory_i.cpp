@@ -16,9 +16,7 @@ Object_Factory_i::create_first ()
 {
   First_i *first_impl {};
 
-  ACE_NEW_THROW_EX (first_impl,
-                    First_i (two_way_done_),
-                    CORBA::NO_MEMORY());
+  ACE_NEW_THROW_EX (first_impl, First_i (two_way_done_), CORBA::NO_MEMORY());
   // Ownership is transfered to the POA.
   PortableServer::ServantBase_var safe (first_impl);
 

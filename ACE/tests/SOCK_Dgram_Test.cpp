@@ -394,8 +394,7 @@ test_dual_stack_multicast_interface ()
   for (ACE_TCHAR const * const interface_name : interfaces)
     {
       int const set_result = socket.set_nic (interface_name);
-      int const get_result = socket.get_option (IPPROTO_IP, IP_MULTICAST_IF,
-                                                &multicast_interface, &option_length);
+      int const get_result = socket.get_option (IPPROTO_IP, IP_MULTICAST_IF, &multicast_interface, &option_length);
       if (set_result == -1 || get_result == -1
           || multicast_interface.s_addr != ACE_HTONL (INADDR_LOOPBACK))
         {

@@ -239,8 +239,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         throw std::invalid_argument ("No event channel factory");
       }
 
-      CORBA::Object_var const event_channel_object =
-        orb->string_to_object (options.event_channel_ior);
+      CORBA::Object_var const event_channel_object = orb->string_to_object (options.event_channel_ior);
       CosNotifyChannelAdmin::EventChannel_var const event_channel =
         CosNotifyChannelAdmin::EventChannel::_unchecked_narrow (event_channel_object.in ());
       if (CORBA::is_nil (event_channel.in ()))
@@ -256,11 +255,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
       {
-        TestSupplier supplier (options,
-                              event_channel.in (),
-                              orb.in (),
-                              poa.in (),
-                              event);
+        TestSupplier supplier (options, event_channel.in (), orb.in (), poa.in (), event);
         orb->run ();
       }
 

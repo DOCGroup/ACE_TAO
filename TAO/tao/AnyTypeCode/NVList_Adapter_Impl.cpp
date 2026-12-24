@@ -42,9 +42,7 @@ TAO_NVList_Adapter_Impl::create_list (
 
           if (list->values_.enqueue_tail (nv_owner.in ()) == -1)
             {
-              throw CORBA::NO_MEMORY (
-                CORBA::SystemException::_tao_minor_code (0, ENOMEM),
-                CORBA::COMPLETED_NO);
+              throw CORBA::NO_MEMORY (CORBA::SystemException::_tao_minor_code (0, ENOMEM), CORBA::COMPLETED_NO);
             }
 
           (void) nv_owner._retn ();

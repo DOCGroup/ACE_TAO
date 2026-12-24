@@ -141,8 +141,7 @@ OctetStr::OctetStr (OctetStr const &octet)
     }
 
   // get the mem needed
-  copy_octet_smi (smival, octet.smival.value.string.len,
-                  octet.smival.value.string.ptr, validity);
+  copy_octet_smi (smival, octet.smival.value.string.len, octet.smival.value.string.ptr, validity);
 }
 
 OctetStr::OctetStr (OctetStr &&octet) noexcept
@@ -206,8 +205,7 @@ OctetStr &OctetStr::operator= (OctetStr const &octet)
    }
 
    // get some memory
-   copy_octet_smi (smival, octet.smival.value.string.len,
-                   octet.smival.value.string.ptr, validity);
+   copy_octet_smi (smival, octet.smival.value.string.len, octet.smival.value.string.ptr, validity);
    return *this;                       // return self reference
 }
 

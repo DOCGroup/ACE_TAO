@@ -194,12 +194,8 @@ struct string_sequence_tester
 
     character_type const * t = y[4];
 
-    FAIL_RETURN_IF_NOT(helper::equal (text, x[4]),
-        "Mismatched values expected=" << text
-        << ", got=" << x[4]);
-    FAIL_RETURN_IF_NOT(helper::equal (text, y[4]),
-        "Mismatched values expected=" << text
-        << ", got=" << y[4]);
+    FAIL_RETURN_IF_NOT(helper::equal (text, x[4]), "Mismatched values expected=" << text << ", got=" << x[4]);
+    FAIL_RETURN_IF_NOT(helper::equal (text, y[4]), "Mismatched values expected=" << text << ", got=" << y[4]);
     CHECK(text != t);
     return 0;
   }
@@ -317,8 +313,7 @@ struct string_sequence_tester
       CHECK_EQUAL(a.release(), b.release());
       for(CORBA::ULong i = 0; i != a.length(); ++i)
       {
-        FAIL_RETURN_IF_NOT(helper::equal (a[i], b[i]),
-            "Mismatched elements at index " << i);
+        FAIL_RETURN_IF_NOT(helper::equal (a[i], b[i]), "Mismatched elements at index " << i);
       }
       r.reset();
     }

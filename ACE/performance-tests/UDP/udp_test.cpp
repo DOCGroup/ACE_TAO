@@ -432,9 +432,7 @@ Client::run ()
                        "Command executed:\n");
       for (ACE_TCHAR *const *arg = cmd; *arg; ++arg)
         {
-          ACE_OS::fprintf (sumfp.get (),
-                           "%s ",
-                           ACE_TEXT_ALWAYS_CHAR (*arg));
+          ACE_OS::fprintf (sumfp.get (), "%s ", ACE_TEXT_ALWAYS_CHAR (*arg));
         }
       ACE_OS::fprintf (sumfp.get (),
                        "\n");

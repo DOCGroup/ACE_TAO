@@ -54,8 +54,7 @@ ACE_Activation_Queue::ACE_Activation_Queue (
   else
     {
       ACE_Message_Queue<ACE_SYNCH> *queue {};
-      ACE_NEW (queue,
-               ACE_Message_Queue<ACE_SYNCH>);
+      ACE_NEW (queue, ACE_Message_Queue<ACE_SYNCH>);
       this->owned_queue_.reset (queue);
       this->queue_ = this->owned_queue_.get ();
     }

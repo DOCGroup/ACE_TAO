@@ -36,10 +36,7 @@ Server_Task::svc ()
       PortableServer::POAManager_var const poa_manager {root_poa->the_POAManager ()};
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (this->sorb_.in (),
-                             ACE_Thread::self ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (this->sorb_.in (), ACE_Thread::self ()), 1);
 
       // The servant var takes ownership of the ACE_NEW allocated servant.
       PortableServer::ServantBase_var const owner_transfer {hello_impl};

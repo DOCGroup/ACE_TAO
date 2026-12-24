@@ -133,8 +133,7 @@ Server::init (int argc,
       server_sep_b_name [0].id = CORBA::string_dup ("Server_StreamEndPoint_b");
 
       // Register the video control object with the naming server.
-      this->my_naming_client_->rebind (server_sep_b_name,
-                                       this->sep_b_.in ());
+      this->my_naming_client_->rebind (server_sep_b_name, this->sep_b_.in ());
     }
   catch (CORBA::Exception const &ex)
     {

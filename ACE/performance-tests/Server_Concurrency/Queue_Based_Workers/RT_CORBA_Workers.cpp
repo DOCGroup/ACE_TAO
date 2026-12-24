@@ -183,8 +183,7 @@ Worker_Task::svc ()
       ACE_Message_Block::Message_Flags const flag = mb->self_flags ();
 
       // Check for the stop flag
-      bool const stop_flag = ACE_BIT_ENABLED (flag,
-                                              Synchronisers::MB_STOP_FLAG);
+      bool const stop_flag = ACE_BIT_ENABLED (flag, Synchronisers::MB_STOP_FLAG);
       if (stop_flag)
         {
           if (debug != DEBUGGING_RANGE::DEBUG_NONE)

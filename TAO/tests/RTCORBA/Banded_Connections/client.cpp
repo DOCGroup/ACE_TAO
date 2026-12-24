@@ -100,8 +100,7 @@ public:
   Task &operator= (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task &&) = delete;
-  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb,
-        Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
 
   int svc () override;
 
@@ -230,8 +229,7 @@ Task::svc ()
            ++i)
         {
           // Select a priority in the middle of the band.
-          CORBA::Short const band_priority =
-            (bands[i].low + bands[i].high) / 2;
+          CORBA::Short const band_priority = (bands[i].low + bands[i].high) / 2;
 
           // Reset the current thread's priority.
           current->the_priority (band_priority);

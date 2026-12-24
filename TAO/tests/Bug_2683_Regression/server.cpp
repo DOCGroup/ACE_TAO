@@ -95,8 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -150,8 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Output the IOR to the <ior_output_file> - to signal readiness.
       {
         // The IOR file signals readiness to the test harness.
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

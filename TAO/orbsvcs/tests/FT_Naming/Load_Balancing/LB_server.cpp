@@ -55,9 +55,7 @@ int
 LB_server::write_ior_to_file (char const *ior)
 {
   using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
-  File_Ptr output_file (ACE_OS::fopen (this->options_.ior_output_file.c_str (),
-                                       ACE_TEXT ("w")),
-                        ACE_OS::fclose);
+  File_Ptr output_file (ACE_OS::fopen (this->options_.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
 
   if (!output_file)
     {

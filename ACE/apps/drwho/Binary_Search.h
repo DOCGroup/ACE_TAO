@@ -48,8 +48,7 @@ public:
    * @c host_name into the sorted list of userids kept on the client's
    * side.
    */
-  Protocol_Record *insert (char const *key_name,
-                                   int max_len = MAXUSERIDNAMELEN) override = 0;
+  Protocol_Record *insert (char const *key_name, int max_len = MAXUSERIDNAMELEN) override = 0;
 
 protected:
   /// Borrowed iterator into sorted_record_.

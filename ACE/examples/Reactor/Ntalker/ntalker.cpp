@@ -22,10 +22,7 @@ static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 class Handler : public ACE_Event_Handler
 {
 public:
-  Handler (u_short const udp_port,
-           char const *ip_addr,
-           ACE_TCHAR const *a_interface,
-           ACE_Reactor & );
+  Handler (u_short const udp_port, char const *ip_addr, ACE_TCHAR const *a_interface, ACE_Reactor & );
   ~Handler () override;
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;
@@ -147,10 +144,7 @@ Handler::~Handler ()
     }
 }
 
-Handler::Handler (u_short const udp_port,
-                  char const *ip_addr,
-                  ACE_TCHAR const *a_interface,
-                  ACE_Reactor &reactor)
+Handler::Handler (u_short const udp_port, char const *ip_addr, ACE_TCHAR const *a_interface, ACE_Reactor &reactor)
 {
   // Create multicast address to listen on.
 

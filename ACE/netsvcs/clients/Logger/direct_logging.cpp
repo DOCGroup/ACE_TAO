@@ -23,9 +23,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_SOCK_Stream logger;
   ACE_SOCK_Connector connector;
   ACE_INET_Addr const addr (logger_port, logger_host);
-  ACE_Log_Record log_record (LM_DEBUG,
-                             ACE_OS::time (nullptr),
-                             ACE_OS::getpid ());
+  ACE_Log_Record log_record (LM_DEBUG, ACE_OS::time (nullptr), ACE_OS::getpid ());
 
   if (connector.connect (logger, addr) == -1)
   {

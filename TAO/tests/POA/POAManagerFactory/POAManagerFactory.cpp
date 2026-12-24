@@ -232,9 +232,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             CORBA::String_var const name = managers[i]->get_id ();
             if (verbose)
               {
-                ACE_DEBUG ((LM_DEBUG,
-                            ACE_TEXT("Validate listed POAManager [%C]: "),
-                            name.in()));
+                ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Validate listed POAManager [%C]: "), name.in()));
               }
             pretest = fail;
 

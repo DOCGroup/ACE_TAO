@@ -139,9 +139,7 @@ server_main (int argc,
         return -1;
       }
 
-      Current_Test_Impl server_impl (orb.in (),
-                                     root_poa.in (),
-                                     options.use_collocated_calls);
+      Current_Test_Impl server_impl (orb.in (), root_poa.in (), options.use_collocated_calls);
 
       obj = server_impl._this ();
 

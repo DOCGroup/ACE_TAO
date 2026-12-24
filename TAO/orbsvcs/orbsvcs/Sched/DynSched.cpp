@@ -25,11 +25,9 @@ using Scheduler_File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
 namespace
 {
   ACE_DynScheduler::Scheduling_Anomaly *
-  add_anomaly (ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set,
-               ACE_DynScheduler::status_t status)
+  add_anomaly (ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set, ACE_DynScheduler::status_t status)
   {
-    std::unique_ptr<ACE_DynScheduler::Scheduling_Anomaly> anomaly (
-      ACE_DynScheduler::create_anomaly (status));
+    std::unique_ptr<ACE_DynScheduler::Scheduling_Anomaly> anomaly (ACE_DynScheduler::create_anomaly (status));
     if (anomaly == nullptr || anomaly_set.insert (anomaly.get ()) != 0)
       {
         return nullptr;
@@ -800,8 +798,7 @@ ACE_DynScheduler::schedule (
                             "unresolved local dependencies:\n");
         temp_str += unresolved_locals;
 
-        detail_anomaly->severity =
-          anomaly_severity (ST_UNRESOLVED_LOCAL_DEPENDENCIES);
+        detail_anomaly->severity = anomaly_severity (ST_UNRESOLVED_LOCAL_DEPENDENCIES);
         detail_anomaly->description = temp_str.c_str ();
         if (anomaly_set.insert (detail_anomaly) != 0)
         {
@@ -828,8 +825,7 @@ ACE_DynScheduler::schedule (
                               "unresolved remote dependencies:\n");
         temp_str += unresolved_remotes;
 
-        detail_anomaly->severity =
-          anomaly_severity (ST_UNRESOLVED_REMOTE_DEPENDENCIES);
+        detail_anomaly->severity = anomaly_severity (ST_UNRESOLVED_REMOTE_DEPENDENCIES);
         detail_anomaly->description = temp_str.c_str ();
         if (anomaly_set.insert (detail_anomaly) != 0)
         {
@@ -1049,9 +1045,7 @@ ACE_DynScheduler::propagate_dispatches (
   // the dispatches propagate top down through the call DAG
   for (u_long i {}; i < tasks (); ++i)
   {
-    switch (ordered_task_entries_ [i]->merge_dispatches (*dispatch_entries_,
-                                                         unresolved_locals,
-                                                         unresolved_remotes))
+    switch (ordered_task_entries_ [i]->merge_dispatches (*dispatch_entries_, unresolved_locals, unresolved_remotes))
     {
       case Task_Entry::INTERNAL_ERROR :
         // Create an anomaly, add it to anomaly set
@@ -1213,8 +1207,7 @@ ACE_DynScheduler::setup_task_entries ()
 
   // allocate new unbounded set for pointers to
   // task entries that delineate threads
-  ACE_NEW_RETURN (thread_delineators_, ACE_Unbounded_Set <Dispatch_Entry *>,
-                  ST_VIRTUAL_MEMORY_EXHAUSTED);
+  ACE_NEW_RETURN (thread_delineators_, ACE_Unbounded_Set <Dispatch_Entry *>, ST_VIRTUAL_MEMORY_EXHAUSTED);
 
   // allocate new unbounded set for pointers to dispatch entries
   ACE_NEW_RETURN (dispatch_entries_,
@@ -1346,8 +1339,7 @@ ACE_DynScheduler::relate_task_entries_recurse (long &time, Task_Entry &entry)
       }
       // The caller entry owns the link; the called entry stores a borrowed link.
       link_owner.release ();
-      int const caller_insert_status =
-        dependency_entry_ptr->callers ().insert (link);
+      int const caller_insert_status = dependency_entry_ptr->callers ().insert (link);
       if (caller_insert_status != 0)
       {
         return caller_insert_status < 0
@@ -1355,8 +1347,7 @@ ACE_DynScheduler::relate_task_entries_recurse (long &time, Task_Entry &entry)
       }
 
       // Depth-first recursion on the newly identified entry.
-      status_t const status =
-        relate_task_entries_recurse (time, *dependency_entry_ptr);
+      status_t const status = relate_task_entries_recurse (time, *dependency_entry_ptr);
       if (status != SUCCEEDED)
         {
           return status;
@@ -1402,8 +1393,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
         for (u_int j {}; j < thread_count; ++j)
         {
           Dispatch_Entry *dispatch_ptr {};
-          const TimeBase::TimeT effective_period =
-            task_entries_ [i].effective_period ();
+          const TimeBase::TimeT effective_period = task_entries_ [i].effective_period ();
           ACE_NEW_RETURN(dispatch_ptr,
                          Dispatch_Entry (zero,
                                          effective_period,
@@ -1450,8 +1440,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
           std::sprintf (string_buffer, "// %s\n",
                            static_cast<char const *> (task_entries_ [i].rt_info ()->
                                                                entry_point));
-          unresolved_remotes +=
-            ACE_CString (string_buffer);
+          unresolved_remotes += ACE_CString (string_buffer);
         }
       else
         {
@@ -1471,8 +1460,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
           std::sprintf (string_buffer, "// %s\n",
                            static_cast<char const *> (task_entries_ [i].rt_info ()->
                                                                entry_point));
-          unresolved_locals +=
-            ACE_CString (string_buffer);
+          unresolved_locals += ACE_CString (string_buffer);
         }
     }
   }
@@ -1515,8 +1503,7 @@ ACE_DynScheduler::check_dependency_cycles ()
   // recurse on each entry, saving most recent status if it is not SUCCEEDED
   for (u_int i {}; i < tasks (); ++i)
   {
-    status_t status =
-      check_dependency_cycles_recurse (*ordered_task_entries_ [i]);
+    status_t status = check_dependency_cycles_recurse (*ordered_task_entries_ [i]);
 
     if (status != SUCCEEDED)
     {
@@ -1666,8 +1653,7 @@ ACE_DynScheduler::store_assigned_info ()
 
   // set OS priority and Scheduler preemption priority and static
   // preemption subpriority in underlying RT_Info
-  ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->priority =
-    ordered_dispatch_entries_ [i]->OS_priority ();
+  ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->priority = ordered_dispatch_entries_ [i]->OS_priority ();
   ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->preemption_priority =
     ordered_dispatch_entries_ [i]->priority ();
   ordered_dispatch_entries_ [i]->task_entry ().rt_info ()->preemption_subpriority =
@@ -2255,9 +2241,7 @@ ACE_DynScheduler::output_timeline (char const *filename, char const *heading)
   if (!up_to_date_ || timeline_ == nullptr)
   {
     status = NOT_SCHEDULED;
-    ORBSVCS_ERROR ((LM_ERROR,
-                ACE_TEXT("ACE_DynScheduler::output_timeline: ")
-                ACE_TEXT("Schedule not generated")));
+    ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT("ACE_DynScheduler::output_timeline: ") ACE_TEXT("Schedule not generated")));
   }
 
   if (status == SUCCEEDED)

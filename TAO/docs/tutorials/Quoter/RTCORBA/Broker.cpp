@@ -144,8 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       obj = get_distributor_reference (orb.in ());
 
       // Narrow the IOR to a Stock_Distributor object reference.
-      Stock::StockDistributor_var stock_distributor (
-        Stock::StockDistributor::_narrow (obj.in ()));
+      Stock::StockDistributor_var stock_distributor (Stock::StockDistributor::_narrow (obj.in ()));
 
       if (CORBA::is_nil (stock_distributor.in ()))
         {
@@ -159,9 +158,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create the factory object. Create a <Stock::StockBroker>.
       Stock_StockBrokerHome_i stock_broker_home (orb.in ());
-      Stock::StockBroker_var stock_broker (
-        stock_broker_home.create (stock_distributor.in (),
-                                  stock_name.c_str ()));
+      Stock::StockBroker_var stock_broker (stock_broker_home.create (stock_distributor.in (), stock_name.c_str ()));
 
       if (CORBA::is_nil (stock_broker.in ()))
         {
@@ -182,8 +179,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Get the object reference to a StockQuoter that's been
       // activated at the appropriate priority.
-      Stock::StockQuoter_var stock_quoter (
-        stock_distributor->provide_quoter_info (cookie.in ()));
+      Stock::StockQuoter_var stock_quoter (stock_distributor->provide_quoter_info (cookie.in ()));
 
       if (CORBA::is_nil (stock_quoter.in ()))
         {

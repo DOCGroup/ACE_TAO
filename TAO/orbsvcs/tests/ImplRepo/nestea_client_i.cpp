@@ -89,8 +89,7 @@ Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
         return -1;
       }
 
-      CORBA::Object_var server_object =
-        this->orb_->string_to_object (this->server_key_.c_str ());
+      CORBA::Object_var server_object = this->orb_->string_to_object (this->server_key_.c_str ());
 
       this->server_ = Nestea_Bookshelf::_narrow (server_object.in ());
 

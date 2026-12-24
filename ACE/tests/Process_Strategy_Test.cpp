@@ -163,21 +163,18 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 'c':
-          if (ACE_OS::strcmp (get_opt.opt_arg (),
-                              ACE_TEXT ("REACTIVE")) == 0)
+          if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("REACTIVE")) == 0)
             {
               OPTIONS::instance ()->concurrency_type (Options::REACTIVE);
             }
 #if !defined (ACE_LACKS_FORK)
-          else if (ACE_OS::strcmp (get_opt.opt_arg (),
-                                   ACE_TEXT ("PROCESS")) == 0)
+          else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("PROCESS")) == 0)
             {
               OPTIONS::instance ()->concurrency_type (Options::PROCESS);
             }
 #endif /* !ACE_LACKS_FORK */
 #if defined (ACE_HAS_THREADS)
-          else if (ACE_OS::strcmp (get_opt.opt_arg (),
-                                   ACE_TEXT ("THREAD")) == 0)
+          else if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("THREAD")) == 0)
             {
               OPTIONS::instance ()->concurrency_type (Options::THREAD);
             }
@@ -221,9 +218,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   int count {};
 
   // Store the initial value of the count in the file.
-  if (ACE_OS::write (this->file_lock_.get_handle (),
-                     &count,
-                     sizeof count) != static_cast<ssize_t> (sizeof count))
+  if (ACE_OS::write (this->file_lock_.get_handle (), &count, sizeof count) != static_cast<ssize_t> (sizeof count))
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
@@ -504,8 +499,7 @@ ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
-  ACE_INET_Addr server_addr (remote_addr->get_port_number (),
-                             ACE_DEFAULT_SERVER_HOST);
+  ACE_INET_Addr server_addr (remote_addr->get_port_number (), ACE_DEFAULT_SERVER_HOST);
   ACE_SOCK_Stream stream;
   ACE_SOCK_Connector connector;
 
@@ -519,8 +513,7 @@ client (void *arg)
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) client iteration %B\n"),
                   i));
-      if (connector.connect (stream,
-                             server_addr) == -1)
+      if (connector.connect (stream, server_addr) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p\n"),

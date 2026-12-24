@@ -194,9 +194,7 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::acceptor_open (TAO_AV_SCTP_SEQ_Acceptor *acceptor
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %C",
-                  buf));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_SCTP_SEQ_Base_Acceptor::open: %C", buf));
     }
 
   if (this->open (multi_addr,reactor) < 0)
@@ -287,9 +285,7 @@ TAO_AV_SCTP_SEQ_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_SCTP_SEQ_Acceptor::open: %C",
-                  buf));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_SCTP_SEQ_Acceptor::open: %C", buf));
     }
 
   //Add code for reading multihomed addresses and pass the multihomed
@@ -898,12 +894,8 @@ TAO_AV_SCTP_SEQ_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
     }
 
   TAO_AV_SCTP_SEQ_Object *object {};
-  ACE_NEW_RETURN (object,
-                  TAO_AV_SCTP_SEQ_Object (callback,
-                                          transport),
-                  nullptr);
-  callback->open (object,
-                  handler);
+  ACE_NEW_RETURN (object, TAO_AV_SCTP_SEQ_Object (callback, transport), nullptr);
+  callback->open (object, handler);
   endpoint->set_protocol_object (entry->flowname (),
                                  object);
 

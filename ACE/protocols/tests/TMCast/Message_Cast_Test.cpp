@@ -109,8 +109,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
             {
               ACE_TMCast::MessagePtr const packet (incoming.front ());
               incoming.pop ();
-              ACE_TMCast::LinkData const *link_data =
-                dynamic_cast<ACE_TMCast::LinkData const *> (packet.get ());
+              ACE_TMCast::LinkData const *link_data = dynamic_cast<ACE_TMCast::LinkData const *> (packet.get ());
               if (link_data == nullptr || !link_data->valid ()
                   || link_data->header ().current.id != 42)
                 {

@@ -21,11 +21,7 @@ usage (ACE_TCHAR const *cmd,
 }
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior,
-            bool &verbose,
-            long &timeout)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior, bool &verbose, long &timeout)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("vk:t:"));
   int option {};

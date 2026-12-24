@@ -66,8 +66,7 @@ public:
 
   void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_other (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
   /// @}
 
 protected:

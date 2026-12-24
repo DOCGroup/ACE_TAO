@@ -288,8 +288,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Try to narrow the object reference to a <test> reference.
       test_var const test_object = test::_narrow (base.in ());
 
-      Reply_Handler reply_handler_servant (options.iterations,
-                                           options.invoke_ami_style);
+      Reply_Handler reply_handler_servant (options.iterations, options.invoke_ami_style);
       AMI_testHandler_var const reply_handler_object = reply_handler_servant._this ();
 
       if (options.setup_buffering)

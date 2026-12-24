@@ -8,15 +8,9 @@ Control::Control (Widget parent)
                                 nullptr,
                                 0);
 
-  this->rowcolumn_ = XmCreateRowColumn (this->frame_,
-                                         (char *)"rwc",
-                                         nullptr,
-                                         0);
+  this->rowcolumn_ = XmCreateRowColumn (this->frame_, (char *)"rwc", nullptr, 0);
 
-  this->startwidget_ = XmCreatePushButton (this->rowcolumn_,
-                                           (char *) "Start",
-                                           nullptr,
-                                           0);
+  this->startwidget_ = XmCreatePushButton (this->rowcolumn_, (char *) "Start", nullptr, 0);
 
   this->stopwidget_ = XmCreatePushButton (this->rowcolumn_,
                                           (char *) "Stop",

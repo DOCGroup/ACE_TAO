@@ -31,9 +31,7 @@ TAO::SSLIOP_Credentials::SSLIOP_Credentials (::X509 *cert, ::EVP_PKEY *evp)
         {
           char * id = BN_bn2hex (bn);
 
-          ACE_CString s =
-            ACE_CString ("X509: ")
-            + ACE_CString (id);
+          ACE_CString s = ACE_CString ("X509: ") + ACE_CString (id);
 
           this->id_ = CORBA::string_dup (s.c_str ());
 

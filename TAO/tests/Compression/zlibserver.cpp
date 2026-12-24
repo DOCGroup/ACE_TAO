@@ -58,8 +58,7 @@ test_duplicate_compression_factory (
 }
 
 bool
-test_register_nil_compression_factory (
-  Compression::CompressionManager_ptr const cm)
+test_register_nil_compression_factory (Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
   try
@@ -88,8 +87,7 @@ test_register_nil_compression_factory (
 }
 
 bool
-test_compressor_factories (Compression::CompressionManager_ptr const cm,
-                           CORBA::ULong const expected_count)
+test_compressor_factories (Compression::CompressionManager_ptr const cm, CORBA::ULong const expected_count)
 {
   Compression::CompressorFactorySeq_var const factories = cm->get_factories ();
   if (factories->length () != expected_count)
@@ -115,8 +113,7 @@ test_compressor_factories (Compression::CompressionManager_ptr const cm,
 }
 
 bool
-test_compression (CORBA::ULong const nelements,
-                  Compression::CompressionManager_ptr const cm)
+test_compression (CORBA::ULong const nelements, Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
 

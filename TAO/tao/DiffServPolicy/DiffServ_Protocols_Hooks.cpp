@@ -77,17 +77,13 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, COR
         {
           return 0;
         }
-      TAO::NetworkPriorityPolicy_var const npp =
-        TAO::NetworkPriorityPolicy::_narrow (
-          server_nw_priority_policy.in ());
+      TAO::NetworkPriorityPolicy_var const npp = TAO::NetworkPriorityPolicy::_narrow (server_nw_priority_policy.in ());
 
       if (!CORBA::is_nil (npp.in ()))
         {
-          TAO::NetworkPriorityModel const network_priority_model =
-            npp->network_priority_model ();
+          TAO::NetworkPriorityModel const network_priority_model = npp->network_priority_model ();
 
-          if (network_priority_model ==
-              TAO::SERVER_DECLARED_NETWORK_PRIORITY)
+          if (network_priority_model == TAO::SERVER_DECLARED_NETWORK_PRIORITY)
             {
               return npp->request_diffserv_codepoint ();
             }

@@ -69,10 +69,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       manager->rtscheduler (std::addressof (scheduler));
 
-      CORBA::Object_var current_object =
-        orb->resolve_initial_references ("RTScheduler_Current");
-      TAO_RTScheduler_Current *current =
-        dynamic_cast<TAO_RTScheduler_Current *> (current_object.in ());
+      CORBA::Object_var current_object = orb->resolve_initial_references ("RTScheduler_Current");
+      TAO_RTScheduler_Current *current = dynamic_cast<TAO_RTScheduler_Current *> (current_object.in ());
       if (current == nullptr)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "RTScheduler_Current has the wrong type\n"), 1);

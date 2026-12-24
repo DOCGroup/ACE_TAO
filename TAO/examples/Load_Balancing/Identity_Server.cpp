@@ -108,15 +108,13 @@ Identity_Server::init (int argc,
                   ACE_TEXT ("Identity_Server: Registering %B object(s) with ")
                   ACE_TEXT ("<Identity, Random> Object Group\n"),
                   this->random_objects_));
-      this->create_objects (this->random_objects_,
-                            random_group.in ());
+      this->create_objects (this->random_objects_, random_group.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Identity_Server: Registering %B object(s) with ")
                   ACE_TEXT ("<Identity, Round Robin> Object Group\n"),
                   this->rr_objects_));
-      this->create_objects (this->rr_objects_,
-                            rr_group.in ());
+      this->create_objects (this->rr_objects_, rr_group.in ());
     }
   catch (CORBA::Exception const &ex)
     {

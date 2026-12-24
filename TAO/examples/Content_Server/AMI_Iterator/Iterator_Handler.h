@@ -58,8 +58,7 @@ public:
    * incremented when file retrieval begins, and decremented when file
    * retrieval completes.
    */
-  void run (char const *pathname,
-            Web_Server::Iterator_Factory_ptr factory);
+  void run (char const *pathname, Web_Server::Iterator_Factory_ptr factory);
 
 private:
   /// Destructor (private to ensure that Iterator_Handler is allocated

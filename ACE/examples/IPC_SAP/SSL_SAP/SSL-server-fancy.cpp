@@ -168,9 +168,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           this->verbose_ = 1;
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) usage: %n [-p <port>] [-v]")),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) usage: %n [-p <port>] [-v]")), -1);
         }
     }
 
@@ -582,15 +580,11 @@ Handler_Factory::handle_events ()
         {
           if (temp.is_set_checked (twoway_handle) == 1)
             {
-              this->create_handler (this->twoway_acceptor_,
-                                    &Handler_Factory::make_twoway_handler,
-                                    "twoway");
+              this->create_handler (this->twoway_acceptor_, &Handler_Factory::make_twoway_handler, "twoway");
             }
           if (temp.is_set_checked (oneway_handle) == 1)
             {
-              this->create_handler (this->oneway_acceptor_,
-                                    &Handler_Factory::make_oneway_handler,
-                                    "oneway");
+              this->create_handler (this->oneway_acceptor_, &Handler_Factory::make_oneway_handler, "oneway");
             }
         }
     }

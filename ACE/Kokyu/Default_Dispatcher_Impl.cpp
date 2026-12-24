@@ -37,10 +37,7 @@ Default_Dispatcher_Impl::init_i (Dispatcher_Attributes const &attrs)
   for (size_t i {}; i < size; ++i, ++iter)
     {
       Dispatcher_Task *task {};
-      ACE_NEW_RETURN (task,
-                      Dispatcher_Task (*iter,
-                                       ACE_Thread_Manager::instance()),
-                      -1);
+      ACE_NEW_RETURN (task, Dispatcher_Task (*iter, ACE_Thread_Manager::instance()), -1);
       std::unique_ptr<Dispatcher_Task> task_owner (task);
       if (!task_owner->initialized ())
         {
@@ -90,13 +87,10 @@ Default_Dispatcher_Impl::activate_i ()
   // workers that were activated successfully.
   while (this->activated_task_count_ < this->tasks_.size ())
     {
-      Dispatcher_Task_Auto_Ptr const &task =
-        this->tasks_[this->activated_task_count_];
-      Priority_t const priority =
-        task->get_curr_config_info ().thread_priority_;
+      Dispatcher_Task_Auto_Ptr const &task = this->tasks_[this->activated_task_count_];
+      Priority_t const priority = task->get_curr_config_info ().thread_priority_;
 
-      if (task->activate (this->thr_creation_flags_,
-                          1, 1, priority) == -1)
+      if (task->activate (this->thr_creation_flags_, 1, 1, priority) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
              ACE_TEXT ("EC (%P|%t) cannot activate queue.")
@@ -135,8 +129,7 @@ Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const *cmd, QoSDescriptor 
       return -1;
     }
 
-  Dispatcher_Task *task =
-    this->find_task_with_preemption_prio (qos_info.preemption_priority_);
+  Dispatcher_Task *task = this->find_task_with_preemption_prio (qos_info.preemption_priority_);
 
   //@@VS - We should insert this into the lowest prio queue.
   //How do we know that the last queue is the lowest prio queue.

@@ -193,8 +193,7 @@ public:
    * Updates the profile in use to be the first profile of
    * the newly set forward target.
    */
-  void add_forward_profiles (TAO_MProfile const &mprofiles,
-                             CORBA::Boolean permanent_forward = false);
+  void add_forward_profiles (TAO_MProfile const &mprofiles, CORBA::Boolean permanent_forward = false);
 
   /**
    * THREAD SAFE

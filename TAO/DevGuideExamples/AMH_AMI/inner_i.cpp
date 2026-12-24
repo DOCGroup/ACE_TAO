@@ -13,8 +13,7 @@ Inner_i::answer (char const *question)
 {
   ACE_UNUSED_ARG (question);
 
-  CORBA::String_var answer (
-    CORBA::string_dup ("I didn't know dogs could talk!"));
+  CORBA::String_var answer (CORBA::string_dup ("I didn't know dogs could talk!"));
 
   int const delay = 5 / this->divisor_;
 

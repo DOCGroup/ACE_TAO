@@ -57,9 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       std::vector<std::string> ior_strs;
 
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc,
-                                                  argv,
-                                                  "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
       if (::parse_args (argc, argv, ior_strs) != 0)
       {
@@ -89,16 +87,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IOR: %C\n"), ior.c_str ()));
         }
 
-        CORBA::Object_var const object_primary =
-          orb->string_to_object (ior_strs.front ().c_str ());
+        CORBA::Object_var const object_primary = orb->string_to_object (ior_strs.front ().c_str ());
 
         // Get an object reference for the ORBs IORManipultion object!
-        CORBA::Object_var const iorm_object =
-          orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                           0);
+        CORBA::Object_var const iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, 0);
 
-        TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-          TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+        TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
         // Create the list
         CORBA::ULong const ior_count = static_cast<CORBA::ULong> (ior_strs.size ());
@@ -109,8 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         for (size_t cntr {1}; cntr < ior_strs.size (); ++cntr)
           {
             ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IOR%B: %C\n"), cntr, ior_strs[cntr].c_str ()));
-            iors [static_cast<CORBA::ULong> (cntr)] =
-              orb->string_to_object (ior_strs[cntr].c_str ());
+            iors [static_cast<CORBA::ULong> (cntr)] = orb->string_to_object (ior_strs[cntr].c_str ());
           }
 
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Prepare to merge IORs.\n")));
@@ -141,9 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Set the property
         iorm->set_property (&iogr_prop, object.in ());
 
-        iorm->set_primary (&iogr_prop,
-                           object_primary.in (),
-                           object.in ());
+        iorm->set_primary (&iogr_prop, object_primary.in (), object.in ());
       }
       else
       {

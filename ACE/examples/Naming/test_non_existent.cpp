@@ -39,9 +39,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     return -1;
   }
 
-  int const bind_result = ns.bind ("Key_Value",
-                                   "Val_Value",
-                                   "-");
+  int const bind_result = ns.bind ("Key_Value", "Val_Value", "-");
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P) bound with %d\n",

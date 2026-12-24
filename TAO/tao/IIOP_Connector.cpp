@@ -50,17 +50,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IIOP_Connection_Handler_Array_Guard
 {
 public:
-  TAO_IIOP_Connection_Handler_Array_Guard (
-    TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
-  TAO_IIOP_Connection_Handler_Array_Guard &operator= (
-    TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
-  TAO_IIOP_Connection_Handler_Array_Guard (
-    TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
-  TAO_IIOP_Connection_Handler_Array_Guard &operator= (
-    TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
-  TAO_IIOP_Connection_Handler_Array_Guard (
-    std::vector<TAO_IIOP_Connection_Handler *> const &handlers,
-    unsigned count);
+  TAO_IIOP_Connection_Handler_Array_Guard (TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard &operator= (TAO_IIOP_Connection_Handler_Array_Guard const &) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard (TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard &operator= (TAO_IIOP_Connection_Handler_Array_Guard &&) = delete;
+  TAO_IIOP_Connection_Handler_Array_Guard (std::vector<TAO_IIOP_Connection_Handler *> const &handlers, unsigned count);
   ~TAO_IIOP_Connection_Handler_Array_Guard ();
 
 private:
@@ -120,18 +114,14 @@ TAO_IIOP_Connector::open (TAO_ORB_Core *orb_core)
                       (orb_core->thr_mgr (),
                        orb_core),
                   -1);
-  std::unique_ptr<TAO_IIOP_CONNECT_CREATION_STRATEGY> creation_strategy_owner (
-    connect_creation_strategy);
+  std::unique_ptr<TAO_IIOP_CONNECT_CREATION_STRATEGY> creation_strategy_owner (connect_creation_strategy);
 
   /// Our activation strategy
   TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
 
-  ACE_NEW_RETURN (concurrency_strategy,
-                  TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core), -1);
 
-  std::unique_ptr<TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_owner (
-    concurrency_strategy);
+  std::unique_ptr<TAO_IIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_owner (concurrency_strategy);
 
   int const result = this->base_connector_.open (this->orb_core ()->reactor (),
                                                  creation_strategy_owner.get (),
@@ -510,12 +500,7 @@ TAO_IIOP_Connector::complete_connection (int result,
         }
       else
         {
-          if (!this->wait_for_connection_completion (r,
-                                                     transport,
-                                                     tlist.data (),
-                                                     count,
-                                                     mev,
-                                                     timeout))
+          if (!this->wait_for_connection_completion (r, transport, tlist.data (), count, mev, timeout))
             {
               if (TAO_debug_level > 2)
                 {

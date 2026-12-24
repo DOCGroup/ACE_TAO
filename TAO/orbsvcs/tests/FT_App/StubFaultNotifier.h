@@ -71,8 +71,7 @@ public:
   ////////////////////////////////
   // CORBA interface FaultNotifier
 
-  void push_structured_fault (
-    CosNotification::StructuredEvent const &event) override;
+  void push_structured_fault (CosNotification::StructuredEvent const &event) override;
 
   void push_sequence_fault (CosNotification::EventBatch const &events) override;
 

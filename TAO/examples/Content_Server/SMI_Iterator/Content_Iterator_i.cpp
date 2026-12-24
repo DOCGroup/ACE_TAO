@@ -21,14 +21,11 @@ Content_Iterator_i::~Content_Iterator_i ()
 }
 
 CORBA::Boolean
-Content_Iterator_i::next_chunk (CORBA::ULongLong const offset,
-                                Web_Server::Chunk_Type_out chunk)
+Content_Iterator_i::next_chunk (CORBA::ULongLong const offset, Web_Server::Chunk_Type_out chunk)
 {
   // Initialize/allocate the Chunk_Type sequence
   Web_Server::Chunk_Type *chunk_ptr {};
-  ACE_NEW_THROW_EX (chunk_ptr,
-                    Web_Server::Chunk_Type,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (chunk_ptr, Web_Server::Chunk_Type, CORBA::NO_MEMORY ());
   Web_Server::Chunk_Type_var chunk_owner (chunk_ptr);
   chunk = chunk_owner._retn ();
 
@@ -78,8 +75,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong const offset,
                         false);
     }
 
-  ssize_t const bytes_read = this->file_io_.recv (buf.get (),
-                                                  BUFSIZ);
+  ssize_t const bytes_read = this->file_io_.recv (buf.get (), BUFSIZ);
 
   if (bytes_read == -1)
     {

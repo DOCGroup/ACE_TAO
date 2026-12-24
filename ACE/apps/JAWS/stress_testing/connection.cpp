@@ -42,10 +42,7 @@ int connection::connect (char const *hostname_opt_port, int tcp_nodelay, int soc
       struct protoent const * const p = ACE_OS::getprotobyname ("tcp");
       int one {1};
 
-      if (p && stream_.set_option (p->p_proto,
-                                   TCP_NODELAY,
-                                   &one,
-                                   sizeof (one)))
+      if (p && stream_.set_option (p->p_proto, TCP_NODELAY, &one, sizeof (one)))
         {
           ACE_OS::perror ("tcp_nodelay");
           return 1;

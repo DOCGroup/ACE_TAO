@@ -14,8 +14,7 @@
 class Simple_Window : public Fl_Gl_Window
 {
 public:
-  Simple_Window (int x, int y, int w, int h,
-                 char const *label = nullptr);
+  Simple_Window (int x, int y, int w, int h, char const *label = nullptr);
   Simple_Window (Simple_Window const &) = delete;
   Simple_Window (Simple_Window &&) = delete;
   Simple_Window &operator= (Simple_Window const &) = delete;

@@ -134,8 +134,7 @@ Gateway::parse_args (int argc, ACE_TCHAR *argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *const supplier_parameter =
-        arg_shifter.get_the_parameter (ACE_TEXT ("-s"));
+      ACE_TCHAR const *const supplier_parameter = arg_shifter.get_the_parameter (ACE_TEXT ("-s"));
       if (supplier_parameter != nullptr)
         {
           this->supplier_event_channel_name_ = supplier_parameter;
@@ -143,8 +142,7 @@ Gateway::parse_args (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          ACE_TCHAR const *const consumer_parameter =
-            arg_shifter.get_the_parameter (ACE_TEXT ("-c"));
+          ACE_TCHAR const *const consumer_parameter = arg_shifter.get_the_parameter (ACE_TEXT ("-c"));
           if (consumer_parameter != nullptr)
             {
               this->consumer_event_channel_name_ = consumer_parameter;

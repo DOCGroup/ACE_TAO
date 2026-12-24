@@ -114,9 +114,7 @@ ACE_INET_Addr::operator == (ACE_INET_Addr const &sap) const
       return false;
     }
 
-  return (std::memcmp (std::addressof (this->inet_addr_),
-                       &sap.inet_addr_,
-                       this->get_size ()) == 0);
+  return (std::memcmp (std::addressof (this->inet_addr_), &sap.inet_addr_, this->get_size ()) == 0);
 }
 
 bool
@@ -670,9 +668,7 @@ ACE_INET_Addr::set_addr (void const *addr, int /* len */, int map)
           this->set_type (AF_INET);
         }
       this->set_port_number (getfamily->sin_port, 0);
-      this->set_address (reinterpret_cast<char const *> (&getfamily->sin_addr),
-                         sizeof (getfamily->sin_addr),
-                         0, map);
+      this->set_address (reinterpret_cast<char const *> (&getfamily->sin_addr), sizeof (getfamily->sin_addr), 0, map);
     }
 #if defined (ACE_HAS_IPV6)
   else if (getfamily->sin_family == AF_INET6)

@@ -132,9 +132,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 1);
             }
 
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           str.in ());
+          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
         }
 
       // Explicit Event Loop.

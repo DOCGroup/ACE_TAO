@@ -284,7 +284,8 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
           if (host_name != nullptr)
             {
               ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%p [%C]\n"),
-                             ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Broadcast is not enabled for this interface."),
+                             ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Broadcast is not enabled for this "
+                                      "interface."),
                              flags.ifr_name));
             }
         }

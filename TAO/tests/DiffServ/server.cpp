@@ -45,9 +45,7 @@ Test_i::shutdown ()
 }
 
 static int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            ACE_TString &simple_servant_ior_file)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &simple_servant_ior_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int option {};
@@ -64,14 +62,10 @@ parse_args (int argc,
 }
 
 int
-create_object (PortableServer::POA_ptr const poa,
-               CORBA::ORB_ptr const orb,
-               Test_i &servant,
-               ACE_TCHAR const *filename)
+create_object (PortableServer::POA_ptr const poa, CORBA::ORB_ptr const orb, Test_i &servant, ACE_TCHAR const *filename)
 {
   // Register with poa.
-  PortableServer::ObjectId_var id =
-    poa->activate_object (std::addressof (servant));
+  PortableServer::ObjectId_var id = poa->activate_object (std::addressof (servant));
 
   CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
@@ -79,8 +73,7 @@ create_object (PortableServer::POA_ptr const poa,
 
   ACE_DEBUG ((LM_DEBUG, "<%C>\n\n", ior.in ()));
 
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   if (!output_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -140,10 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test_i servant (orb.in ());
 
       // Create the first object in Root POA
-      if (create_object (child_poa.in (),
-                         orb.in (),
-                         servant,
-                         simple_servant_ior_file.c_str ()) != 0)
+      if (create_object (child_poa.in (), orb.in (), servant, simple_servant_ior_file.c_str ()) != 0)
       {
         return 1;
       }

@@ -60,9 +60,7 @@ public:
   enum Logging_Flags {NO_LOGGING = 0,
                       LOG_MSGS_CREATED = 1};
 
-  Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr,
-                             std::string const &text,
-                             int logging = 0);
+  Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr, std::string const &text, int logging = 0);
   ~Text_Input_Device_Wrapper () override = default;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;

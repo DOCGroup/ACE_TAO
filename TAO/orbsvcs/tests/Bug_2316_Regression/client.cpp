@@ -7,8 +7,7 @@ struct Client_Options
   ACE_TString ior { ACE_TEXT ("file://server.ior") };
 };
 
-constexpr ACE_TCHAR uipmc_ior[] =
-  ACE_TEXT ("corbaloc:miop:1.0@1.0-domain-1/127.0.0.1:23232");
+constexpr ACE_TCHAR uipmc_ior[] = ACE_TEXT ("corbaloc:miop:1.0@1.0-domain-1/127.0.0.1:23232");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)

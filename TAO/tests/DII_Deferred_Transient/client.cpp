@@ -92,9 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          received_comm_failure =
-            req->response_received () &&
-            ex.completed () == CORBA::COMPLETED_MAYBE;
+          received_comm_failure = req->response_received () && ex.completed () == CORBA::COMPLETED_MAYBE;
         }
 
       if (!received_comm_failure)

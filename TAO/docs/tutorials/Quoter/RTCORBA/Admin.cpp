@@ -117,8 +117,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj (get_distributor_reference (orb.in ()));
 
       // Narrow the IOR to a Stock_Distributor object reference.
-      Stock::StockDistributor_var stock_distributor (
-        Stock::StockDistributor::_narrow (obj.in ()));
+      Stock::StockDistributor_var stock_distributor (Stock::StockDistributor::_narrow (obj.in ()));
 
       if (CORBA::is_nil (stock_distributor.in ()))
         {

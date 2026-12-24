@@ -85,9 +85,7 @@ namespace ACE
             putback = 4;
           }
 
-        std::memmove (this->buffer_.get () + (4 - putback),
-                      this->gptr () - putback,
-                      putback * sizeof (char_type));
+        std::memmove (this->buffer_.get () + (4 - putback), this->gptr () - putback, putback * sizeof (char_type));
 
         if (this->interceptor_)
           {
@@ -208,8 +206,7 @@ namespace ACE
         }
         if (n_out > 0 && n_out < n)
           {
-            std::memmove (this->pbase (), this->pbase () + n_out,
-                          (n - n_out) * sizeof (char_type));
+            std::memmove (this->pbase (), this->pbase () + n_out, (n - n_out) * sizeof (char_type));
             this->pbump (-n_out);
           }
         return -1;

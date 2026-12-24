@@ -75,15 +75,12 @@ Quoter_Generic_Factory_Server::init (int argc,
       }
 
       Quoter_Generic_Factory_i *factory {};
-      ACE_NEW_RETURN (factory,
-                      Quoter_Generic_Factory_i (this->options_.debug_level),
-                      -1);
+      ACE_NEW_RETURN (factory, Quoter_Generic_Factory_i (this->options_.debug_level), -1);
       this->quoter_Generic_Factory_i_ptr_.reset (factory);
 
       // Activate the object.
       exception_message = "While activating the Generic Factory";
-      CORBA::String_var str  =
-        this->orb_manager_.activate (this->quoter_Generic_Factory_i_ptr_.get ());
+      CORBA::String_var str  = this->orb_manager_.activate (this->quoter_Generic_Factory_i_ptr_.get ());
 
       // Print the IOR.
       if (this->options_.debug_level >= 2)

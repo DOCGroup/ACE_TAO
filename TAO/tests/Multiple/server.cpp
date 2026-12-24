@@ -5,9 +5,7 @@
 #include <string>
 
 static int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior_output_file)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int option {};
@@ -58,8 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // with the "real" servant.
       PortableServer::ObjectId_var id = poa->activate_object (std::addressof (servant));
       CORBA::Object_var object_act = poa->id_to_reference (id.in ());
-      Delegated_Bottom_Impl delegated_servant (
-        Multiple::Bottom::_narrow (object_act.in ()));
+      Delegated_Bottom_Impl delegated_servant (Multiple::Bottom::_narrow (object_act.in ()));
 
       // Create the CORBA Object that is incarnated by the
       // delegated servant.

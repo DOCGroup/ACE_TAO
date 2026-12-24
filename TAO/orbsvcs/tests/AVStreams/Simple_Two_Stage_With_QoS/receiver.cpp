@@ -39,8 +39,7 @@ Receiver_Callback::handle_destroy ()
 }
 
 int
-Receiver::parse_args (int argc,
-                      ACE_TCHAR *argv[])
+Receiver::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opts (argc, argv, ACE_TEXT ("f:"));
   int option {};
@@ -59,8 +58,7 @@ Receiver::parse_args (int argc,
 }
 
 int
-Receiver::init (int argc,
-                ACE_TCHAR *argv[])
+Receiver::init (int argc, ACE_TCHAR *argv[])
 {
   if (this->parse_args (argc, argv) != 0)
   {
@@ -76,8 +74,7 @@ Receiver::init (int argc,
                         -1);
     }
 
-  if (this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                                     TAO_AV_CORE::instance ()->poa ()) != 0)
+  if (this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ()) != 0)
   {
     return -1;
   }
@@ -112,10 +109,7 @@ Receiver::receive_frame (ACE_Message_Block *frame)
   for (ACE_Message_Block *block = frame; block != nullptr; block = block->cont ())
     {
       size_t const frame_length = block->length ();
-      size_t const bytes_written = ACE_OS::fwrite (block->rd_ptr (),
-                                                   1,
-                                                   frame_length,
-                                                   this->output_file_.get ());
+      size_t const bytes_written = ACE_OS::fwrite (block->rd_ptr (), 1, frame_length, this->output_file_.get ());
       if (bytes_written != frame_length)
       {
         ACE_ERROR_RETURN ((LM_ERROR, "Receiver_Callback::fwrite failed\n"), -1);

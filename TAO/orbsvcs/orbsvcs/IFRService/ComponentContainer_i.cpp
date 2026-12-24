@@ -98,14 +98,9 @@ TAO_ComponentContainer_i::create_component_i (
   if (count > 0)
     {
       ACE_Configuration_Section_Key supports_key;
-      this->repo_->config ()->open_section (new_key,
-                                            ACE_TEXT ("supported"),
-                                            true,
-                                            supports_key);
+      this->repo_->config ()->open_section (new_key, ACE_TEXT ("supported"), true, supports_key);
 
-      this->repo_->config ()->set_integer_value (supports_key,
-                                                 ACE_TEXT ("count"),
-                                                 count);
+      this->repo_->config ()->set_integer_value (supports_key, ACE_TEXT ("count"), count);
 
       for (i = 0; i < count; ++i)
         {
@@ -114,9 +109,7 @@ TAO_ComponentContainer_i::create_component_i (
             TAO_IFR_Service_Utils::reference_to_path (
                 supports_interfaces[i]
               );
-          this->repo_->config ()->set_string_value (supports_key,
-                                                    stringified,
-                                                    ACE_TEXT_CHAR_TO_TCHAR (supported_path));
+          this->repo_->config ()->set_string_value (supports_key, stringified, ACE_TEXT_CHAR_TO_TCHAR (supported_path));
         }
     }
 
@@ -183,18 +176,14 @@ TAO_ComponentContainer_i::create_home_i (
   if (! CORBA::is_nil (base_home))
     {
       base_path = TAO_IFR_Service_Utils::reference_to_path (base_home);
-      this->repo_->config ()->set_string_value (new_key,
-                                                ACE_TEXT ("base_home"),
-                                                ACE_TEXT_CHAR_TO_TCHAR (base_path));
+      this->repo_->config ()->set_string_value (new_key, ACE_TEXT ("base_home"), ACE_TEXT_CHAR_TO_TCHAR (base_path));
     }
 
   if (! CORBA::is_nil (managed_component))
     {
       base_path =
         TAO_IFR_Service_Utils::reference_to_path (managed_component);
-      this->repo_->config ()->set_string_value (new_key,
-                                                ACE_TEXT ("managed"),
-                                                ACE_TEXT_CHAR_TO_TCHAR (base_path));
+      this->repo_->config ()->set_string_value (new_key, ACE_TEXT ("managed"), ACE_TEXT_CHAR_TO_TCHAR (base_path));
     }
 
   CORBA::ULong length = supports_interfaces.length ();
@@ -203,31 +192,20 @@ TAO_ComponentContainer_i::create_home_i (
   if (length > 0)
     {
       ACE_Configuration_Section_Key supports_key;
-      this->repo_->config ()->open_section (new_key,
-                                            ACE_TEXT ("supported"),
-                                            true,
-                                            supports_key);
-      this->repo_->config ()->set_integer_value (supports_key,
-                                                 ACE_TEXT ("count"),
-                                                 length);
+      this->repo_->config ()->open_section (new_key, ACE_TEXT ("supported"), true, supports_key);
+      this->repo_->config ()->set_integer_value (supports_key, ACE_TEXT ("count"), length);
 
       for (i = 0; i < length; ++i)
         {
-          char * const supported_path =
-            TAO_IFR_Service_Utils::reference_to_path (
-                supports_interfaces[i]
-              );
+          char * const supported_path = TAO_IFR_Service_Utils::reference_to_path (supports_interfaces[i] );
           ACE_TCHAR * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->set_string_value (supports_key,
-                                                    stringified,
-                                                    ACE_TEXT_CHAR_TO_TCHAR (supported_path));
+          this->repo_->config ()->set_string_value (supports_key, stringified, ACE_TEXT_CHAR_TO_TCHAR (supported_path));
         }
     }
 
   if (! CORBA::is_nil (primary_key))
     {
-      char *primary_key_path =
-        TAO_IFR_Service_Utils::reference_to_path (primary_key);
+      char *primary_key_path = TAO_IFR_Service_Utils::reference_to_path (primary_key);
         this->repo_->config ()->set_string_value (new_key,
                                                   ACE_TEXT ("primary_key"),
                                                   ACE_TEXT_CHAR_TO_TCHAR (primary_key_path));
@@ -300,17 +278,11 @@ TAO_ComponentContainer_i::create_event_i (
         "defns"
       );
 
-  this->repo_->config ()->set_integer_value (new_key,
-                                             ACE_TEXT ("is_custom"),
-                                             (CORBA::ULong) is_custom);
+  this->repo_->config ()->set_integer_value (new_key, ACE_TEXT ("is_custom"), (CORBA::ULong) is_custom);
 
-  this->repo_->config ()->set_integer_value (new_key,
-                                             ACE_TEXT ("is_abstract"),
-                                             (CORBA::ULong) is_abstract);
+  this->repo_->config ()->set_integer_value (new_key, ACE_TEXT ("is_abstract"), (CORBA::ULong) is_abstract);
 
-  this->repo_->config ()->set_integer_value (new_key,
-                                             ACE_TEXT ("is_truncatable"),
-                                             (CORBA::ULong) is_truncatable);
+  this->repo_->config ()->set_integer_value (new_key, ACE_TEXT ("is_truncatable"), (CORBA::ULong) is_truncatable);
 
   if (!CORBA::is_nil (base_value))
     {
@@ -326,14 +298,9 @@ TAO_ComponentContainer_i::create_event_i (
                                   TAO_IFR_Service_Utils::tmp_key_,
                                   false
                                 );
-      TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash,
-                                          new_key,
-                                          this->repo_,
-                                          CORBA::dk_Value);
+      TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash, new_key, this->repo_, CORBA::dk_Value);
 
-      this->repo_->config ()->set_string_value (new_key,
-                                                ACE_TEXT ("base_value"),
-                                                ACE_TEXT_CHAR_TO_TCHAR (base_path));
+      this->repo_->config ()->set_string_value (new_key, ACE_TEXT ("base_value"), ACE_TEXT_CHAR_TO_TCHAR (base_path));
     }
 
   CORBA::ULong length = abstract_base_values.length ();
@@ -342,21 +309,13 @@ TAO_ComponentContainer_i::create_event_i (
   if (length > 0)
     {
       ACE_Configuration_Section_Key bases_key;
-      this->repo_->config ()->open_section (new_key,
-                                            ACE_TEXT ("abstract_bases"),
-                                            true,
-                                            bases_key);
+      this->repo_->config ()->open_section (new_key, ACE_TEXT ("abstract_bases"), true, bases_key);
 
       for (i = 0; i < length; ++i)
         {
-          char * const base_path =
-            TAO_IFR_Service_Utils::reference_to_path (
-                abstract_base_values[i]
-              );
+          char * const base_path = TAO_IFR_Service_Utils::reference_to_path (abstract_base_values[i] );
           ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->set_string_value (bases_key,
-                                                    stringified,
-                                                    ACE_TEXT_CHAR_TO_TCHAR (base_path));
+          this->repo_->config ()->set_string_value (bases_key, stringified, ACE_TEXT_CHAR_TO_TCHAR (base_path));
         }
     }
 
@@ -365,20 +324,12 @@ TAO_ComponentContainer_i::create_event_i (
   if (length > 0)
     {
       ACE_Configuration_Section_Key supported_key;
-      this->repo_->config ()->open_section (new_key,
-                                            ACE_TEXT ("supported"),
-                                            true,
-                                            supported_key);
+      this->repo_->config ()->open_section (new_key, ACE_TEXT ("supported"), true, supported_key);
 
-      this->repo_->config ()->set_integer_value (supported_key,
-                                                 ACE_TEXT ("count"),
-                                                 length);
+      this->repo_->config ()->set_integer_value (supported_key, ACE_TEXT ("count"), length);
       for (i = 0; i < length; ++i)
         {
-          char * const supported_path =
-            TAO_IFR_Service_Utils::reference_to_path (
-                supported_interfaces[i]
-              );
+          char * const supported_path = TAO_IFR_Service_Utils::reference_to_path (supported_interfaces[i] );
           ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->set_string_value (supported_key,
                                                     stringified,
@@ -391,10 +342,7 @@ TAO_ComponentContainer_i::create_event_i (
   if (length > 0)
     {
       ACE_Configuration_Section_Key initializers_key;
-      this->repo_->config ()->open_section (new_key,
-                                            ACE_TEXT ("initializers"),
-                                            true,
-                                            initializers_key);
+      this->repo_->config ()->open_section (new_key, ACE_TEXT ("initializers"), true, initializers_key);
 
       CORBA::ULong count {};
       ACE_Configuration_Section_Key initializer_key;
@@ -405,10 +353,7 @@ TAO_ComponentContainer_i::create_event_i (
       for (i = 0; i < length; ++i)
         {
           ACE_TCHAR * const stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          this->repo_->config ()->open_section (initializers_key,
-                                                stringified,
-                                                true,
-                                                initializer_key);
+          this->repo_->config ()->open_section (initializers_key, stringified, true, initializer_key);
           this->repo_->config ()->set_string_value (
                                       initializer_key,
                                       ACE_TEXT ("name"),
@@ -419,22 +364,14 @@ TAO_ComponentContainer_i::create_event_i (
 
           if (count > 0)
             {
-              this->repo_->config ()->open_section (initializer_key,
-                                                    ACE_TEXT ("params"),
-                                                    true,
-                                                    outer_key);
+              this->repo_->config ()->open_section (initializer_key, ACE_TEXT ("params"), true, outer_key);
 
-              this->repo_->config ()->set_integer_value (outer_key,
-                                                         ACE_TEXT ("count"),
-                                                         count);
+              this->repo_->config ()->set_integer_value (outer_key, ACE_TEXT ("count"), count);
 
               for (CORBA::ULong j {}; j < count; ++j)
                 {
                   ACE_TCHAR * const stringified = TAO_IFR_Service_Utils::int_to_string (j);
-                  this->repo_->config ()->open_section (outer_key,
-                                                        stringified,
-                                                        true,
-                                                        inner_key);
+                  this->repo_->config ()->open_section (outer_key, stringified, true, inner_key);
 
                   this->repo_->config ()->set_string_value (
                       inner_key,
@@ -457,14 +394,9 @@ TAO_ComponentContainer_i::create_event_i (
 
           if (count > 0)
             {
-              this->repo_->config ()->open_section (initializer_key,
-                                                    ACE_TEXT ("excepts"),
-                                                    true,
-                                                    outer_key);
+              this->repo_->config ()->open_section (initializer_key, ACE_TEXT ("excepts"), true, outer_key);
 
-              this->repo_->config ()->set_integer_value (outer_key,
-                                                         ACE_TEXT ("count"),
-                                                         count);
+              this->repo_->config ()->set_integer_value (outer_key, ACE_TEXT ("count"), count);
 
               for (CORBA::ULong k {}; k < count; ++k)
                 {
@@ -475,9 +407,7 @@ TAO_ComponentContainer_i::create_event_i (
                     );
 
                   ACE_TCHAR * const stringified = TAO_IFR_Service_Utils::int_to_string (k);
-                  this->repo_->config ()->set_string_value (outer_key,
-                                                            stringified,
-                                                            excep_path);
+                  this->repo_->config ()->set_string_value (outer_key, stringified, excep_path);
                 }
             }
         }

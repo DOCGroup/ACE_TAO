@@ -39,9 +39,7 @@ public:
              char const *timeline_filename = nullptr) override;
 
   /// Registers a task.
-  status_t register_task (RT_Info *[],
-                          u_int number_of_modes,
-                          handle_t &handle) override;
+  status_t register_task (RT_Info *[], u_int number_of_modes, handle_t &handle) override;
 
   /// Obtains an RT_Info based on its "handle".
   status_t lookup_rt_info (handle_t handle,

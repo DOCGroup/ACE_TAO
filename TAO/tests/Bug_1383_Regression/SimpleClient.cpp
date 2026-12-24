@@ -68,15 +68,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Note that he iormanip is being used since it is not practical
       // to have a test case that depends on a VPN being present.
       //
-      CORBA::Object_var const name1 =
-        client_orb->string_to_object ("c_orbaloc:iiop:10.0.2.3:6060/xyz");
-      CORBA::Object_var const name2 =
-        client_orb->string_to_object ("c_orbaloc:iiop:daisnot:7070/xyz");
+      CORBA::Object_var const name1 = client_orb->string_to_object ("c_orbaloc:iiop:10.0.2.3:6060/xyz");
+      CORBA::Object_var const name2 = client_orb->string_to_object ("c_orbaloc:iiop:daisnot:7070/xyz");
       // create a callback object
       PortableServer::ServantBase_var callee_i = new Callee_i;
       // get the CORBA reference
-      PortableServer::ObjectId_var id =
-        poa->activate_object (callee_i.in ());
+      PortableServer::ObjectId_var id = poa->activate_object (callee_i.in ());
 
       CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 

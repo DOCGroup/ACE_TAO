@@ -237,10 +237,7 @@ prof_ace_os_thread (size_t iteration)
 
           for (size_t j = 0; j < multiply_factor; ++j)
             {
-              if (ACE_OS::thr_create (ace_empty,
-                                      nullptr,
-                                      THR_SUSPENDED,
-                                      nullptr) == -1)
+              if (ACE_OS::thr_create (ace_empty, nullptr, THR_SUSPENDED, nullptr) == -1)
                 {
                   ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
                 }
@@ -278,10 +275,7 @@ prof_tm_thread (size_t iteration)
           ACE_STOP_SIGN;
           ptimer.start ();
 
-          if (ACE_Thread_Manager::instance ()->spawn_n (multiply_factor,
-                                                        ace_empty,
-                                                        nullptr,
-                                                        THR_SUSPENDED) == -1)
+          if (ACE_Thread_Manager::instance ()->spawn_n (multiply_factor, ace_empty, nullptr, THR_SUSPENDED) == -1)
           {
             ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "CreateThread"), -1);
           }

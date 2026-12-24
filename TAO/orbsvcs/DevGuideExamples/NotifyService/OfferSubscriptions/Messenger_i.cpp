@@ -77,8 +77,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
-  PortableServer::Servant_var<StructuredEventSupplier_i> servant =
-    new StructuredEventSupplier_i (orb_.in ());
+  PortableServer::Servant_var<StructuredEventSupplier_i> servant = new StructuredEventSupplier_i (orb_.in ());
 
   CosNotifyComm::StructuredPushSupplier_var supplier = servant->_this ();
 

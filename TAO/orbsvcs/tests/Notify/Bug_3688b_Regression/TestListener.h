@@ -13,10 +13,7 @@ struct bug3688_Export TestListener
 :
   public POA_CosNotifyComm::StructuredPushConsumer
 {
-  TestListener(
-    CORBA::ORB* orb,
-    std::string const& channel_ior,
-    std::string const& filter_expression = "");
+  TestListener(CORBA::ORB* orb, std::string const& channel_ior, std::string const& filter_expression = "");
   ~TestListener () override;
   TestListener (TestListener const&) = delete;
   TestListener (TestListener&&) = delete;

@@ -343,9 +343,7 @@ TAO::PG_Group_Factory::set_object_group_storable_factory (
     this->storable_factory_.reset (factory);
   }
   PG_Group_List_Store *list_store {};
-  ACE_NEW_THROW_EX (list_store,
-                    TAO::PG_Group_List_Store (*this->storable_factory_),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (list_store, TAO::PG_Group_List_Store (*this->storable_factory_), CORBA::NO_MEMORY ());
   this->list_store_.reset (list_store);
 }
 

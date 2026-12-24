@@ -104,8 +104,7 @@ Test_Aio::do_aio ()
   this->aiocb_write_.aio_reqprio = 0;
   this->aiocb_write_.aio_sigevent.sigev_notify = SIGEV_NONE;
   //this->this->aiocb_.aio_sigevent.sigev_signo = SIGRTMAX;
-  this->aiocb_write_.aio_sigevent.sigev_value.sival_ptr =
-    std::addressof (this->aiocb_write_);
+  this->aiocb_write_.aio_sigevent.sigev_value.sival_ptr = std::addressof (this->aiocb_write_);
 
   // Fire off the aio write.
   if (aio_write (std::addressof (this->aiocb_write_)) != 0)
@@ -124,8 +123,7 @@ Test_Aio::do_aio ()
   this->aiocb_read_.aio_reqprio = 0;
   this->aiocb_read_.aio_sigevent.sigev_notify = SIGEV_NONE;
   //this->this->aiocb_.aio_sigevent.sigev_signo = SIGRTMAX;
-  this->aiocb_read_.aio_sigevent.sigev_value.sival_ptr =
-    std::addressof (this->aiocb_read_);
+  this->aiocb_read_.aio_sigevent.sigev_value.sival_ptr = std::addressof (this->aiocb_read_);
 
   // Fire off the aio write. If it doesnt get queued, carry on to get
   // the completion for the first one.
@@ -143,9 +141,7 @@ Test_Aio::do_aio ()
   bool done {false};
   while (!done)
     {
-      int const return_val = aio_suspend (list_aiocb,
-                                          2,
-                                          nullptr);
+      int const return_val = aio_suspend (list_aiocb, 2, nullptr);
       std::cerr << "Return value :" << return_val << std::endl;
 
       // Analyze return and error values.

@@ -133,28 +133,22 @@ Manager::options () const
 int
 Manager::make_merged_iors ()
 {
-  this->object_primary_ =
-    this->orb_->string_to_object (this->options_.first_ior);
+  this->object_primary_ = this->orb_->string_to_object (this->options_.first_ior);
 
   if (this->options_.merged_test)
     {
-      this->object_secondary_ =
-        this->orb_->string_to_object (this->options_.second_ior);
+      this->object_secondary_ = this->orb_->string_to_object (this->options_.second_ior);
 
-      CORBA::Object_var const iorm_object =
-        this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                                nullptr);
+      CORBA::Object_var const iorm_object = this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-      this->iorm_ =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+      this->iorm_ = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length (2);
       iors[0] = CORBA::Object::_duplicate (this->object_primary_.in ());
       iors[1] = CORBA::Object::_duplicate (this->object_secondary_.in ());
 
-      merged_set_ =
-        this->iorm_->merge_iors (iors);
+      merged_set_ = this->iorm_->merge_iors (iors);
     }
   else
     {
@@ -264,9 +258,7 @@ int run_remote_test (Simple_Server_ptr server, Test_Options const &options, ACE_
       received = "CORBA::COMM_FAILURE";
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("CLIENT> REMOTE   expected: '%C'"),
-              expected.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CLIENT> REMOTE   expected: '%C'"), expected.c_str ()));
 
   if (expected != received)
     {
@@ -318,9 +310,7 @@ run_abort_test (Simple_Server_ptr server,
       received = "CORBA::COMM_FAILURE";
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("CLIENT> ABORT    expected: '%C'"),
-              expected.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CLIENT> ABORT    expected: '%C'"), expected.c_str ()));
   if (expected != received)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -360,9 +350,7 @@ int run_shutdown_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, A
       received = "CORBA::TRANSIENT";
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("CLIENT> SHUTDOWN expected: '%C'"),
-              expected.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CLIENT> SHUTDOWN expected: '%C'"), expected.c_str ()));
   if (expected != received)
     {
       ACE_DEBUG ((LM_DEBUG,

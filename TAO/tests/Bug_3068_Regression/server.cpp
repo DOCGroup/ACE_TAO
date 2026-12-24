@@ -67,8 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         CORBA::Any pol;
         pol <<= BiDirPolicy::BOTH;
-        policies[0] =
-          orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, pol);
+        policies[0] = orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, pol);
 
         // Create the child POA so callbacks use their existing connection.
         child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
@@ -98,14 +97,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-            ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
           if (output_file == nullptr)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %C",
-                                 ior_output_file),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %C", ior_output_file), 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }

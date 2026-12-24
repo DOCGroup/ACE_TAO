@@ -244,8 +244,7 @@ Worker::Worker (CORBA::ORB_ptr orb,
   this->session_id_ = ACE_OS::rand ();
 
   // Interval is inverse of rate.
-  this->interval_between_calls_ =
-    to_hrtime (1 / double (options.invocation_rate), options.gsf);
+  this->interval_between_calls_ = to_hrtime (1 / double (options.invocation_rate), options.gsf);
 
   // Base protocol is used for setting up and tearing down the test.
   this->base_protocol_policy_.length (1);
@@ -340,8 +339,7 @@ Worker::print_stats ()
   CORBA::ULong missed_total_deadlines =
     this->missed_start_deadlines_ + this->missed_end_deadlines_;
 
-  CORBA::ULong made_total_deadlines =
-    options.iterations - missed_total_deadlines;
+  CORBA::ULong made_total_deadlines = options.iterations - missed_total_deadlines;
 
   ACE_DEBUG ((LM_DEBUG,
               "\n************ Statistics ************\n\n"));
@@ -352,10 +350,7 @@ Worker::print_stats ()
   //
   if (options.test_type == Test_Type::paced)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "Rate = %d/sec; Iterations = %d; ",
-                  options.invocation_rate,
-                  options.iterations));
+      ACE_DEBUG ((LM_DEBUG, "Rate = %d/sec; Iterations = %d; ", options.invocation_rate, options.iterations));
 
       if (options.count_missed_end_deadlines)
         {
@@ -470,8 +465,7 @@ Worker::missed_end_deadline (CORBA::ULong invocation)
 {
   if (options.count_missed_end_deadlines)
     {
-      this->missed_end_invocations_[this->missed_end_deadlines_++] =
-        invocation;
+      this->missed_end_invocations_[this->missed_end_deadlines_++] = invocation;
     }
 }
 
@@ -517,8 +511,7 @@ Worker::setup ()
 
   // Use IIOP for setting up the test since the test protocol maybe
   // unreliable.
-  this->policy_manager_->set_policy_overrides (this->base_protocol_policy_,
-                                               CORBA::SET_OVERRIDE);
+  this->policy_manager_->set_policy_overrides (this->base_protocol_policy_, CORBA::SET_OVERRIDE);
 
   // Since the network maybe unavailable temporarily, make sure to try
   // for a few times before giving up.
@@ -570,17 +563,13 @@ Worker::run ()
   ::test::octets_var payload (new ::test::octets);
   payload->length (options.message_size);
 
-  CORBA::Octet * const buffer =
-    payload->get_buffer ();
+  CORBA::Octet * const buffer = payload->get_buffer ();
 
   // Not necessary but good for debugging.
-  ACE_OS::memset (buffer,
-                  1,
-                  options.message_size * sizeof (CORBA::Octet));
+  ACE_OS::memset (buffer, 1, options.message_size * sizeof (CORBA::Octet));
 
   // Record the start time of the test.
-  this->test_start_ =
-    ACE_OS::gethrtime ();
+  this->test_start_ = ACE_OS::gethrtime ();
 
   // Test with several iterations.
   for (CORBA::ULong i = 0;
@@ -595,14 +584,12 @@ Worker::run ()
       if (options.test_type == Test_Type::paced ||
           options.test_type == Test_Type::latency)
         {
-          time_before_call =
-            ACE_OS::gethrtime ();
+          time_before_call = ACE_OS::gethrtime ();
 
           // Pacing code.
           if (options.test_type == Test_Type::paced)
             {
-              call_deadline =
-                this->deadline_for_current_call (i);
+              call_deadline = this->deadline_for_current_call (i);
 
               if (time_before_call > call_deadline)
                 {
@@ -616,16 +603,12 @@ Worker::run ()
       if (options.test_type == Test_Type::paced ||
           options.test_type == Test_Type::throughput)
         {
-          this->test_->oneway_method (this->session_id_,
-                                      i,
-                                      payload.in ());
+          this->test_->oneway_method (this->session_id_, i, payload.in ());
         }
       else
         {
           // Use twoway calls for LATENCY.
-          this->test_->twoway_method (this->session_id_,
-                                      i,
-                                      payload.inout ());
+          this->test_->twoway_method (this->session_id_, i, payload.inout ());
         }
 
       // For PACED and LATENCY, each sender call is individually
@@ -652,12 +635,9 @@ Worker::run ()
                   continue;
                 }
 
-              ACE_hrtime_t sleep_time =
-                call_deadline - time_after_call;
+              ACE_hrtime_t sleep_time = call_deadline - time_after_call;
 
-              ACE_OS::sleep (ACE_Time_Value (0,
-                                             long (to_seconds (sleep_time, options.gsf) *
-                                                   ACE_ONE_SECOND_IN_USECS)));
+              ACE_OS::sleep (ACE_Time_Value (0, long (to_seconds (sleep_time, options.gsf) * ACE_ONE_SECOND_IN_USECS)));
             }
         }
     }
@@ -688,8 +668,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
@@ -697,8 +676,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       RTCORBA::RTORB_var rtorb =
         RTCORBA::RTORB::_narrow (object.in ());
 
-      object =
-        orb->resolve_initial_references ("ORBPolicyManager");
+      object = orb->resolve_initial_references ("ORBPolicyManager");
 
       CORBA::PolicyManager_var policy_manager =
         CORBA::PolicyManager::_narrow (object.in ());
@@ -733,16 +711,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The mapping manager takes ownership of the custom mapping.
       cnpm.release ();
 
-      object =
-        orb->string_to_object (options.ior);
+      object = orb->string_to_object (options.ior);
 
-      test_var test =
-        test::_narrow (object.in ());
+      test_var test = test::_narrow (object.in ());
 
-      Worker worker (orb.in (),
-                     rtorb.in (),
-                     policy_manager.in (),
-                     test.in ());
+      Worker worker (orb.in (), rtorb.in (), policy_manager.in (), test.in ());
 
       worker.setup ();
 

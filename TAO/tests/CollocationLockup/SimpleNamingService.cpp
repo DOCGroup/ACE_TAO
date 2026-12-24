@@ -81,9 +81,7 @@ private:
 };
 
 static int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior_file)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c {};
@@ -131,8 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const str {orb->object_to_string (obj.in ())};
 
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_file.c_str (), "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

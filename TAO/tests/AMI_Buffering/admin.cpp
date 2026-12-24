@@ -62,9 +62,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       AMI_Buffering_Admin *ami_buffering_admin_impl {};
-      ACE_NEW_RETURN (ami_buffering_admin_impl,
-                      AMI_Buffering_Admin (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (ami_buffering_admin_impl, AMI_Buffering_Admin (orb.in ()), 1);
       // The servant var takes ownership of this newly allocated servant.
       PortableServer::ServantBase_var owner_transfer (ami_buffering_admin_impl);
 
@@ -72,8 +70,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::AMI_Buffering_Admin_var const ami_buffering_admin =
-        Test::AMI_Buffering_Admin::_narrow (object.in ());
+      Test::AMI_Buffering_Admin_var const ami_buffering_admin = Test::AMI_Buffering_Admin::_narrow (object.in ());
 
       CORBA::String_var const ior = orb->object_to_string (ami_buffering_admin.in ());
 

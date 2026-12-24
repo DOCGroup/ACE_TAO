@@ -161,8 +161,7 @@ namespace TAO
         return false;
       }
 
-    for (typename vector_type::const_iterator i =
-           source.begin ();
+    for (typename vector_type::const_iterator i = source.begin ();
          i != source.end ();
          ++i)
       {

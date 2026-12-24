@@ -140,9 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bool duplicate_key_rejected {};
       try
         {
-          database_agent->create_entry ("irfan",
-                                        "Employee",
-                                        employee_attributes);
+          database_agent->create_entry ("irfan", "Employee", employee_attributes);
         }
       catch (Database::Duplicate_Key const &)
         {
@@ -165,12 +163,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #endif /* 0 */
 
       current_operation = "Database::Entry::find";
-      entry = database_agent->find_entry ("irfan",
-                                          "Employee");
+      entry = database_agent->find_entry ("irfan", "Employee");
 
       current_operation = "Database::Entry::destroy";
-      database_agent->destroy_entry ("irfan",
-                                     "Employee");
+      database_agent->destroy_entry ("irfan", "Employee");
 
       current_operation = "Shutdown server";
       if (options.shutdown_server)

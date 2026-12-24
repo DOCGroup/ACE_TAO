@@ -90,8 +90,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
 
       Simple_Server_var server =
         Simple_Server::_narrow (object.in ());
@@ -159,8 +158,7 @@ Client::svc ()
       ACE_Time_Value measured {};
       timer.elapsed_time (measured);
 
-      ACE_INT64 const duration =
-        static_cast<ACE_INT64> (measured.sec ()) * 1000000 + measured.usec ();
+      ACE_INT64 const duration = static_cast<ACE_INT64> (measured.sec ()) * 1000000 + measured.usec ();
       if (duration == 0 || this->niterations_ == 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Time not measurable, calculation skipped\n"));
@@ -168,8 +166,7 @@ Client::svc ()
       else
         {
           ACE_INT64 const usec_per_call = duration / this->niterations_;
-          ACE_INT64 const calls_per_second =
-            usec_per_call == 0 ? 0 : 1000000 / usec_per_call;
+          ACE_INT64 const calls_per_second = usec_per_call == 0 ? 0 : 1000000 / usec_per_call;
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Time for %u Msgs: %q usec\n"),
                       this->niterations_,

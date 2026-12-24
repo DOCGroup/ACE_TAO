@@ -15,8 +15,7 @@ namespace
         return 0;
       }
 
-    std::string const text (
-      reinterpret_cast<char const *> (data.get_buffer ()), data.length ());
+    std::string const text (reinterpret_cast<char const *> (data.get_buffer ()), data.length ());
     return ACE_OS::atoi (text.c_str ());
   }
 

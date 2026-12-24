@@ -102,9 +102,7 @@ ServantManager_i::obtain_servant (ACE_TCHAR const *str,
 // to be parsed and separated into tokens to be used.
 
 bool
-ServantManager_i::parse_string (ACE_TCHAR const *s,
-                                ACE_TString &dllname,
-                                ACE_TString &create_symbol) const
+ServantManager_i::parse_string (ACE_TCHAR const *s, ACE_TString &dllname, ACE_TString &create_symbol) const
 {
   if (s == nullptr)
   {

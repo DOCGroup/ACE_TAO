@@ -66,27 +66,21 @@ ServerServant::ServerServant (PortableServer::POA_ptr poa,
 }
 
 void
-ServerServant::CreateExtra (CORBA::ULong length,
-                            ServerSequence_out seq)
+ServerServant::CreateExtra (CORBA::ULong length, ServerSequence_out seq)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Create extra called with length [%u]\n",
               length));
 
-  ACE_NEW_THROW_EX (seq,
-                    ServerSequence (length),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (seq, ServerSequence (length), CORBA::NO_MEMORY ());
   seq->length (length);
 
   for (CORBA::ULong count {}; count < length; ++count)
     {
       ServerServant *new_servant {};
-      ACE_NEW_THROW_EX (new_servant,
-                        ServerServant (this->root_poa_.in (), this->orb_.in ()),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (new_servant, ServerServant (this->root_poa_.in (), this->orb_.in ()), CORBA::NO_MEMORY ());
       std::unique_ptr<ServerServant> servant (new_servant);
-      PortableServer::ObjectId_var const id =
-        this->root_poa_->activate_object (servant.get ());
+      PortableServer::ObjectId_var const id = this->root_poa_->activate_object (servant.get ());
       // The POA owns the servant's initial reference after activation.
       servant.release ();
       CORBA::Object_var const object = this->root_poa_->id_to_reference (id.in ());
@@ -106,10 +100,8 @@ ServerServant::DeleteExtra (ServerSequence const &seq)
 
   for (CORBA::ULong count {}; count < seq.length (); ++count)
     {
-      PortableServer::ObjectId_var oid =
-        this->root_poa_->reference_to_id (seq[count]);
-      PortableServer::ServantBase *servant =
-        this->root_poa_->reference_to_servant (seq[count]);
+      PortableServer::ObjectId_var oid = this->root_poa_->reference_to_id (seq[count]);
+      PortableServer::ServantBase *servant = this->root_poa_->reference_to_servant (seq[count]);
       this->root_poa_->deactivate_object (oid.in ());
       servant->_remove_ref ();
       servant->_remove_ref ();
@@ -138,10 +130,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const root_poa_object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (root_poa_object.in ());
+      CORBA::Object_var const root_poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (root_poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {

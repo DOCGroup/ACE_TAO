@@ -106,14 +106,11 @@ test_i::create_POA ()
       policies[i]->destroy ();
     }
 
-  PortableServer::ServantBase_var safe_servant (
-    new test_i (this->orb_.in (),
-                this->child_poa_.in ()));
+  PortableServer::ServantBase_var safe_servant (new test_i (this->orb_.in (), this->child_poa_.in ()));
 
   if (this->oid_.ptr () == nullptr)
     {
-      this->oid_ =
-        this->child_poa_->activate_object (safe_servant.in ());
+      this->oid_ = this->child_poa_->activate_object (safe_servant.in ());
     }
   else
     {
@@ -163,8 +160,7 @@ parse_args (int argc, ACE_TCHAR **argv, ACE_TCHAR const *&ior_file)
 static int
 write_ior_to_file (ACE_TCHAR const *ior_file, char const *ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (ior_file, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (ior_file, "w"), ACE_OS::fclose);
   if (!output_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",

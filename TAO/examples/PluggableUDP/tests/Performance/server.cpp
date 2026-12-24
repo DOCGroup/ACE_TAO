@@ -157,9 +157,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (options.orb_threads > 1)
         {
-          ACE_Thread_Manager::instance ()->spawn_n (options.orb_threads - 1,
-                                                    svc,
-                                                    orb.in ());
+          ACE_Thread_Manager::instance ()->spawn_n (options.orb_threads - 1, svc, orb.in ());
         }
 
       orb->run ();

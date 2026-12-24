@@ -71,11 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int const h = 30 * options.n_peers + 20;
       Fl_Window window(w, h);
 
-      Progress_Window sw (options.n_peers, options.n_iterations,
-                          10,
-                          10,
-                          window.w () - 20,
-                          window.h () - 20);
+      Progress_Window sw (options.n_peers, options.n_iterations, 10, 10, window.w () - 20, window.h () - 20);
       window.resizable (std::addressof (sw));
 
       window.end ();
@@ -120,10 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
           if (!output_file)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 options.ior_output_file),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }

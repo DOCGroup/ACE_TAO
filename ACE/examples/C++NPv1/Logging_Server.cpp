@@ -54,8 +54,7 @@ int Logging_Server::open (u_short logger_port)
   return acceptor_.open (server_addr, 1);
 }
 
-int Logging_Server::make_log_file (ACE_FILE_IO &logging_file,
-                                   ACE_SOCK_Stream const *logging_peer)
+int Logging_Server::make_log_file (ACE_FILE_IO &logging_file, ACE_SOCK_Stream const *logging_peer)
 {
   std::string filename ("logging_server.log");
 

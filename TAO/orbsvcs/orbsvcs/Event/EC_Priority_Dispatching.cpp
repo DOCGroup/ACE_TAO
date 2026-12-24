@@ -70,8 +70,7 @@ TAO_EC_Priority_Dispatching::activate ()
           // Ignore exceptions..
         }
 
-      this->tasks_[i] = std::make_unique<TAO_EC_Dispatching_Task> (
-        std::addressof (this->thread_manager_));
+      this->tasks_[i] = std::make_unique<TAO_EC_Dispatching_Task> (std::addressof (this->thread_manager_));
 
       // @@ Query the scheduler to obtain the priority...
       long flags = THR_BOUND | THR_SCHED_FIFO;

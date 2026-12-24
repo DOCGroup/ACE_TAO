@@ -654,8 +654,7 @@ public:
   /// destination offer.
   void filter_offer (CosTrading::Offer* source,
                      CosTrading::Offer& destination);
-  void filter_offer (CosTrading::Offer const* source,
-                     CosTrading::Offer& destination);
+  void filter_offer (CosTrading::Offer const* source, CosTrading::Offer& destination);
 
 private:
   using Prop_Queue = std::vector<CosTrading::Property const*>;

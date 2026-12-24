@@ -52,36 +52,28 @@ create_poas (PortableServer::POA_ptr root_poa,
   policies[2] = root_poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
 
   // Creation of the firstPOA
-  first_poa = root_poa->create_POA ("firstPOA",
-                                    PortableServer::POAManager::_nil (),
-                                    policies);
+  first_poa = root_poa->create_POA ("firstPOA", PortableServer::POAManager::_nil (), policies);
 
   policies[1]->destroy ();
 
   policies[1] = root_poa->create_id_uniqueness_policy (PortableServer::UNIQUE_ID);
 
   // Creation of the secondPOA
-  second_poa = root_poa->create_POA ("secondPOA",
-                                     PortableServer::POAManager::_nil (),
-                                     policies);
+  second_poa = root_poa->create_POA ("secondPOA", PortableServer::POAManager::_nil (), policies);
 
   policies[2]->destroy ();
 
   policies[2] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Creation of the thirdPOA
-  third_poa = root_poa->create_POA ("thirdPOA",
-                                    PortableServer::POAManager::_nil (),
-                                    policies);
+  third_poa = root_poa->create_POA ("thirdPOA", PortableServer::POAManager::_nil (), policies);
 
   policies[1]->destroy ();
 
   policies[1] = root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
   // Creation of the forthPOA
-  forth_poa = root_poa->create_POA ("forthPOA",
-                                    PortableServer::POAManager::_nil (),
-                                    policies);
+  forth_poa = root_poa->create_POA ("forthPOA", PortableServer::POAManager::_nil (), policies);
 
   // Creation of the new POAs over, so destroy the policies
   for (CORBA::ULong i {};
@@ -479,15 +471,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      PortableServer::ObjectId_var const empty_id =
-        PortableServer::string_to_ObjectId ("");
-      CORBA::String_var const empty_string =
-        PortableServer::ObjectId_to_string (empty_id.in ());
+      PortableServer::ObjectId_var const empty_id = PortableServer::string_to_ObjectId ("");
+      CORBA::String_var const empty_string = PortableServer::ObjectId_to_string (empty_id.in ());
       CORBA::WChar const empty_wide[] = {0};
-      PortableServer::ObjectId_var const empty_wide_id =
-        PortableServer::wstring_to_ObjectId (empty_wide);
-      CORBA::WString_var const empty_wide_string =
-        PortableServer::ObjectId_to_wstring (empty_wide_id.in ());
+      PortableServer::ObjectId_var const empty_wide_id = PortableServer::wstring_to_ObjectId (empty_wide);
+      CORBA::WString_var const empty_wide_string = PortableServer::ObjectId_to_wstring (empty_wide_id.in ());
       if (empty_id->length () != 0 || empty_string[0] != '\0'
           || empty_wide_id->length () != 0 || empty_wide_string[0] != 0)
         {

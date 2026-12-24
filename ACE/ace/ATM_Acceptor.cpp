@@ -263,9 +263,7 @@ ACE_ATM_Acceptor::accept (ACE_ATM_Stream &new_sap,
 
   do
     {
-      n_handle = ACE_OS::accept (s_handle,
-                                 reinterpret_cast<struct sockaddr *> (cli_addr),
-                                 caddr_len_ptr);
+      n_handle = ACE_OS::accept (s_handle, reinterpret_cast<struct sockaddr *> (cli_addr), caddr_len_ptr);
     }
   while (n_handle == ACE_INVALID_HANDLE && errno == EINTR);
   if (n_handle == ACE_INVALID_HANDLE)

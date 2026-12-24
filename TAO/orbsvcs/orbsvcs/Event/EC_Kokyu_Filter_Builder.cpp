@@ -440,8 +440,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
       ++pos;
 
       char buf[64];
-      std::sprintf (buf, "TIMEOUT:%umsec",
-                       static_cast<u_int> ((e.header.creation_time / 10000)));
+      std::sprintf (buf, "TIMEOUT:%umsec", static_cast<u_int> ((e.header.creation_time / 10000)));
       name = buf;
 
       return;

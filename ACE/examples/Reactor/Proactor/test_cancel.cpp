@@ -211,9 +211,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Asynch_Acceptor<Receiver> acceptor;
 
   // Listening passively.
-  if (acceptor.open (ACE_INET_Addr (port),
-                     read_size,
-                     true) == -1)
+  if (acceptor.open (ACE_INET_Addr (port), read_size, true) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "ACE:acceptor::open failed\n"),

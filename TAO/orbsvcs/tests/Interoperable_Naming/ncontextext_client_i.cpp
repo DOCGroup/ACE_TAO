@@ -148,8 +148,7 @@ NContextExt_Client_i::run ()
 
       // Convert the stringified name back as CosNaming::Name and print
       // them out.
-      CosNaming::Name_var const nam =
-        this->naming_context_->to_name (str_name.in ());
+      CosNaming::Name_var const nam = this->naming_context_->to_name (str_name.in ());
 
       // Keep the converted name for printing.
       CosNaming::Name const nm = nam.in ();

@@ -119,8 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // An object with a policy set uses a different allocation path.
       CORBA::PolicyList empty_policies;
-      CORBA::Object_var policy_object =
-        server->_set_policy_overrides (empty_policies, CORBA::SET_OVERRIDE);
+      CORBA::Object_var policy_object = server->_set_policy_overrides (empty_policies, CORBA::SET_OVERRIDE);
       policies = policy_object->_get_policy_overrides (types);
       if (policies.ptr () == nullptr || policies->length () != 0)
         {

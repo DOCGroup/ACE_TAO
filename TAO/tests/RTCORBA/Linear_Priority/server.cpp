@@ -122,16 +122,12 @@ write_iors_to_file (CORBA::Object_ptr object,
                     CORBA::ORB_ptr orb,
                     ACE_TCHAR const *filename)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   ACE_ASSERT (file != nullptr);
 
   CORBA::String_var const ior = orb->object_to_string (object);
 
-  int const result =
-    ACE_OS::fprintf (file.get (),
-                     "%s",
-                     ior.in ());
+  int const result = ACE_OS::fprintf (file.get (), "%s", ior.in ());
 
   ACE_ASSERT (result >= 0 && static_cast<size_t> (result) == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
@@ -140,9 +136,7 @@ write_iors_to_file (CORBA::Object_ptr object,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -246,9 +240,7 @@ Task::svc ()
 
       test_var const test = test::_narrow (object_act.in ());
 
-      write_iors_to_file (test.in (),
-                          this->orb_.in (),
-                          this->options_.ior);
+      write_iors_to_file (test.in (), this->orb_.in (), this->options_.ior);
 
       poa_manager->activate ();
 
@@ -290,9 +282,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (),
-                 options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

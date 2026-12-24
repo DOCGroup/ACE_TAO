@@ -128,8 +128,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static void
-SendEvent (TAO_Notify_Tests_StructuredPushSupplier* supplier,
-           ACE_TCHAR const* domain)
+SendEvent (TAO_Notify_Tests_StructuredPushSupplier* supplier, ACE_TCHAR const* domain)
 {
   static char const* const types[] = { "good", "bad", "ugly" };
 
@@ -170,13 +169,10 @@ SendEvent (TAO_Notify_Tests_StructuredPushSupplier* supplier,
 }
 
 static TAO_Notify_Tests_StructuredPushSupplier*
-create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
-                  PortableServer::POA_ptr poa)
+create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, PortableServer::POA_ptr poa)
 {
   TAO_Notify_Tests_StructuredPushSupplier* supplier {};
-  ACE_NEW_THROW_EX (supplier,
-    TAO_Notify_Tests_StructuredPushSupplier (),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
   supplier->connect (admin);
@@ -206,8 +202,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var servant_owner (sig_impl);
       sig_var sig = sig_impl->_this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (sig.in ());
+      CORBA::String_var ior = orb->object_to_string (sig.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE *)> output_file (
@@ -223,8 +218,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
         {
           TAO_Notify_Tests_StructuredPushSupplier* const event_supplier =

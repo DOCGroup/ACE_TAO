@@ -16,10 +16,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "%N:%l Creating DynValue_Test::BoxedLong\n"));
       DynValue_Test::BoxedLong_var myBoxedLong {};
-      ACE_NEW_THROW_EX (
-        myBoxedLong,
-        DynValue_Test::BoxedLong (l1),
-        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (myBoxedLong, DynValue_Test::BoxedLong (l1), CORBA::NO_MEMORY ());
       ACE_DEBUG ((LM_DEBUG,
                   "..%N:%l checking value, long is %d\n",
                   myBoxedLong->_value ()           ));
@@ -263,10 +260,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "\n%N:%l Creating DynValue_Test::NestedValue\n"));
       DynValue_Test::NestedValue_var myNestedValue {};
-      ACE_NEW_THROW_EX (
-        myNestedValue,
-        NestedValue_impl (s1, s2),
-        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (myNestedValue, NestedValue_impl (s1, s2), CORBA::NO_MEMORY ());
       ACE_DEBUG ((LM_DEBUG,
                   "..%N:%l checking value, shorts are %d, %d\n",
                   myNestedValue->Nested_s1 (),
@@ -531,9 +525,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
         "..%N:%l Attempting to get_val from dynamic any (now with factory)\n"));
-      myNestedValueExtracted=
-        dynamic_cast<DynValue_Test::NestedValue*> (
-          dany_nested->get_val ());
+      myNestedValueExtracted= dynamic_cast<DynValue_Test::NestedValue*> (dany_nested->get_val ());
       if (!myNestedValueExtracted)
         {
           ACE_DEBUG ((LM_DEBUG,

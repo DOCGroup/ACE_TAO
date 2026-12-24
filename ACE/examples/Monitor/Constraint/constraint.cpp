@@ -17,8 +17,7 @@ struct Control_Action_Releaser
   }
 };
 
-using Control_Action_Reference = std::unique_ptr<Control_Action,
-                                                Control_Action_Releaser>;
+using Control_Action_Reference = std::unique_ptr<Control_Action, Control_Action_Releaser>;
 
 /// Two control actions that will be associated with two different
 /// constraints on the same monitor.
@@ -68,16 +67,14 @@ public:
   int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER * const mgr =
-      ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
     if (mgr == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Monitor service is unavailable\n"), -1);
     }
 
     /// Call on the administrator class to look up the desired monitors.
-    Monitor_Base_Unique_Ptr const bytes_monitor (
-      mgr->admin ().monitor_point ("OS/Network/BytesReceived"));
+    Monitor_Base_Unique_Ptr const bytes_monitor (mgr->admin ().monitor_point ("OS/Network/BytesReceived"));
 
     if (bytes_monitor != nullptr)
       {
@@ -104,15 +101,13 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */[])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
   /// Set the timer for # of threads check at 2 sec.
-  MC_ADMINMANAGER * const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
   if (mgr == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Monitor service is unavailable\n"), 1);
   }
 
-  Monitor_Base_Unique_Ptr const bytes_monitor (
-    create_os_monitor<BYTES_RECEIVED_MONITOR> (nullptr, ACE_Time_Value (2)));
+  Monitor_Base_Unique_Ptr const bytes_monitor (create_os_monitor<BYTES_RECEIVED_MONITOR> (nullptr, ACE_Time_Value (2)));
   if (bytes_monitor == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Unable to create bytes-received monitor\n"), 1);
@@ -132,10 +127,8 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */[])
 
   /// Create a query and register it to be called periodically.
   Monitor_Query query ("OS/Network/BytesReceived");
-  ACE_Event_Handler_var const auto_query =
-    ACE::make_event_handler<Monitor_Point_Auto_Query> ();
-  auto_query->reference_counting_policy ().value (
-    ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
+  ACE_Event_Handler_var const auto_query = ACE::make_event_handler<Monitor_Point_Auto_Query> ();
+  auto_query->reference_counting_policy ().value (ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
   ADD_PERIODIC_QUERY (auto_query.handler (), &query, ACE_Time_Value (2));
 
   /// Runs the reactor's event loop in a separate thread so the timer(s)
@@ -156,8 +149,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */[])
   ACE_OS::sleep (20);
 
   /// Removing the constraint transfers its reference to this smart pointer.
-  Control_Action_Reference const removed_action (
-    bytes_monitor->remove_constraint (id8));
+  Control_Action_Reference const removed_action (bytes_monitor->remove_constraint (id8));
   ACE_DEBUG ((LM_DEBUG, "8k trigger removed\n"));
 
   ACE_OS::sleep (5);

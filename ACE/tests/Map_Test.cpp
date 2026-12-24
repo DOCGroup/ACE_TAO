@@ -96,11 +96,7 @@ functionality_test (TEST_MAP &map,
         std::memcpy (&original_value, std::addressof (original_key[0]), sizeof original_value);
 
         // Debugging info.
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%B|%B|%B)"),
-                    counter,
-                    original_value,
-                    entry.second ()));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B|%B)"), counter, original_value, entry.second ()));
       }
 
     ACE_DEBUG ((LM_DEBUG,
@@ -133,11 +129,7 @@ functionality_test (TEST_MAP &map,
         std::memcpy (&original_value, std::addressof (original_key[0]), sizeof original_value);
 
         // Debugging info.
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%B|%B|%B)"),
-                    counter,
-                    original_value,
-                    entry.second ()));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B|%B)"), counter, original_value, entry.second ()));
       }
 
     ACE_DEBUG ((LM_DEBUG,
@@ -193,9 +185,7 @@ find_test (TEST_MAP &map,
 }
 
 static void
-unbind_test (TEST_MAP &map,
-             size_t iterations,
-             KEY *keys)
+unbind_test (TEST_MAP &map, size_t iterations, KEY *keys)
 {
   // Remove system generated keys.
   size_t counter = iterations;
@@ -291,24 +281,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   std::vector<KEY> keys (iterations);
 
   // Map Manager
-  performance_test (&insert_test,
-                    map1,
-                    iterations,
-                    keys.data (),
-                    table_size,
-                    ACE_TEXT ("Map Manager (insert test)"));
-  performance_test (&find_test,
-                    map1,
-                    iterations,
-                    keys.data (),
-                    table_size,
-                    ACE_TEXT ("Map Manager (find test)"));
-  performance_test (&unbind_test,
-                    map1,
-                    iterations,
-                    keys.data (),
-                    table_size,
-                    ACE_TEXT ("Map Manager (unbind test)"));
+  performance_test (&insert_test, map1, iterations, keys.data (), table_size, ACE_TEXT ("Map Manager (insert test)"));
+  performance_test (&find_test, map1, iterations, keys.data (), table_size, ACE_TEXT ("Map Manager (find test)"));
+  performance_test (&unbind_test, map1, iterations, keys.data (), table_size, ACE_TEXT ("Map Manager (unbind test)"));
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 
@@ -319,12 +294,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                     keys.data (),
                     table_size,
                     ACE_TEXT ("Hash Map Manager (insert test)"));
-  performance_test (&find_test,
-                    map2,
-                    iterations,
-                    keys.data (),
-                    table_size,
-                    ACE_TEXT ("Hash Map Manager (find test)"));
+  performance_test (&find_test, map2, iterations, keys.data (), table_size, ACE_TEXT ("Hash Map Manager (find test)"));
   performance_test (&unbind_test,
                     map2,
                     iterations,

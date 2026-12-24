@@ -86,8 +86,7 @@ JAWS_Synch_IO::receive_file (char const *filename,
 
       int bytes_to_read = entire_length - bytes_to_memcpy;
 
-      int bytes = stream.recv_n (static_cast<char *> (cache_handle.address ()) + initial_data_length,
-                                 bytes_to_read);
+      int bytes = stream.recv_n (static_cast<char *> (cache_handle.address ()) + initial_data_length, bytes_to_read);
       if (bytes == bytes_to_read)
         {
           this->handler_->receive_file_complete ();

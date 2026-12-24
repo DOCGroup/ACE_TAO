@@ -48,9 +48,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   // ACE_NEW_THROW_EX needs a writable raw pointer; servant_owner adopts it below.
   StructuredEventSupplier_i *servant {};
-  ACE_NEW_THROW_EX (servant,
-                    StructuredEventSupplier_i (orb_.in ()),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (servant, StructuredEventSupplier_i (orb_.in ()), CORBA::NO_MEMORY ());
   PortableServer::ServantBase_var const servant_owner (servant);
 
   CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");

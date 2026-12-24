@@ -360,14 +360,10 @@ run_main (int argc, ACE_TCHAR *argv[])
     (rm.get_nesting_level () != -1 || errno != ENOTSUP);
 #endif  /* !ACE_HAS_WTHREADS */
 
-  ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-                                            recursion_worker,
-                                            &rm);
+  ACE_Thread_Manager::instance ()->spawn_n (n_threads, recursion_worker, &rm);
   ACE_Thread_Manager::instance ()->wait ();
 
-  ACE_Thread_Manager::instance ()->spawn_n (n_threads,
-                                            timed_worker,
-                                            &rm);
+  ACE_Thread_Manager::instance ()->spawn_n (n_threads, timed_worker, &rm);
   ACE_Thread_Manager::instance ()->wait ();
 #else
   ACE_UNUSED_ARG (argc);

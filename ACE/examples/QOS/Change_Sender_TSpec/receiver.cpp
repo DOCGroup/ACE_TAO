@@ -95,20 +95,14 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       // Fill the ACE_QoS_Params to be passed to the <ACE_OS::join_leaf>
       // through subscribe.
 
-      ACE_QoS_Params const qos_params (nullptr,
-                                       nullptr,
-                                       &ace_qos_receiver,
-                                       nullptr,
-                                       ACE_JL_BOTH);
+      ACE_QoS_Params const qos_params (nullptr, nullptr, &ace_qos_receiver, nullptr, ACE_JL_BOTH);
 
       // Create a QoS Session Factory.
       ACE_QoS_Session_Factory session_factory;
 
       // Ask the factory to create a QoS session. This could be RAPI or
       // GQoS based on the parameter passed.
-      QoS_Session_Ptr qos_session (
-        session_factory.create_session (),
-        QoS_Session_Deleter (session_factory));
+      QoS_Session_Ptr qos_session (session_factory.create_session (), QoS_Session_Deleter (session_factory));
       if (qos_session == nullptr)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -118,8 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       // A QoS session is defined by the 3-tuple [DestAddr, DestPort,
       // Protocol]. Initialize the QoS session.
-      if (qos_session->open (mult_addr,
-                             IPPROTO_UDP) == -1)
+      if (qos_session->open (mult_addr, IPPROTO_UDP) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Error in opening the QoS session\n"),
@@ -255,12 +248,10 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         }
 
       // Handler to process QoS and Data events for the reciever.
-      Receiver_QoS_Event_Handler qos_event_handler (dgram_mcast_qos,
-                                                    qos_session.get ());
+      Receiver_QoS_Event_Handler qos_event_handler (dgram_mcast_qos, qos_session.get ());
 
       // Decorate the above handler with QoS functionality.
-      ACE_QoS_Decorator qos_decorator (&qos_event_handler,
-                                       qos_session.get ());
+      ACE_QoS_Decorator qos_decorator (&qos_event_handler, qos_session.get ());
 
       // Initialize the Decorator.
       if (qos_decorator.init () != 0)

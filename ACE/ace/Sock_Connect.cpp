@@ -511,9 +511,7 @@ get_ip_interfaces_win32 (size_t &count,
   LPSOCKET_ADDRESS_LIST v6info {};
   char *buffer_raw {};
   DWORD buflen = sizeof (SOCKET_ADDRESS_LIST) + (63 * sizeof (SOCKET_ADDRESS));
-  ACE_NEW_RETURN (buffer_raw,
-                  char[buflen],
-                  -1);
+  ACE_NEW_RETURN (buffer_raw, char[buflen], -1);
   std::unique_ptr<char[]> buffer (buffer_raw);
   v6info = reinterpret_cast<LPSOCKET_ADDRESS_LIST> (buffer.get ());
 
@@ -540,9 +538,7 @@ get_ip_interfaces_win32 (size_t &count,
 # endif /* ACE_HAS_IPV6 */
 
   ACE_INET_Addr *addr_array {};
-  ACE_NEW_RETURN (addr_array,
-                  ACE_INET_Addr[n_interfaces + n_v6_interfaces],
-                  -1);
+  ACE_NEW_RETURN (addr_array, ACE_INET_Addr[n_interfaces + n_v6_interfaces], -1);
   std::unique_ptr<ACE_INET_Addr[]> safe_addr_array (addr_array);
 
   // Now go through the list and transfer the good ones to the list of
@@ -619,8 +615,7 @@ get_ip_interfaces_getifaddrs (size_t &count,
     {
       return -1;
     }
-  std::unique_ptr<struct ifaddrs, decltype (&::freeifaddrs)> const safe_ifap (
-    ifap, ::freeifaddrs);
+  std::unique_ptr<struct ifaddrs, decltype (&::freeifaddrs)> const safe_ifap (ifap, ::freeifaddrs);
 
   // Count number of interfaces.
   size_t num_ifs {};
@@ -665,9 +660,7 @@ get_ip_interfaces_getifaddrs (size_t &count,
           // address, skip those...
           if (addr->sin_addr.s_addr != INADDR_ANY)
             {
-              addr_array[count].set ((u_short) 0,
-                                addr->sin_addr.s_addr,
-                                0);
+              addr_array[count].set ((u_short) 0, addr->sin_addr.s_addr, 0);
               ++count;
             }
         }
@@ -679,8 +672,7 @@ get_ip_interfaces_getifaddrs (size_t &count,
           // Skip the ANY address
           if (!IN6_IS_ADDR_UNSPECIFIED(&addr->sin6_addr))
             {
-              addr_array[count].set(reinterpret_cast<struct sockaddr_in *> (addr),
-                               sizeof(sockaddr_in6));
+              addr_array[count].set(reinterpret_cast<struct sockaddr_in *> (addr), sizeof(sockaddr_in6));
               ++count;
             }
         }
@@ -920,8 +912,7 @@ ACE::count_interfaces (ACE_HANDLE handle, size_t &how_many)
       ACELIB_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("%p\n"),
                            ACE_TEXT ("ACE::count_interfaces:")
-                           ACE_TEXT ("ioctl - SIOCGLIFNUM failed")),
-                          -1);
+                           ACE_TEXT ("ioctl - SIOCGLIFNUM failed")), -1);
     }
 # if defined (SIOCGLIFNUM)
   how_many = if_num.lifn_count;

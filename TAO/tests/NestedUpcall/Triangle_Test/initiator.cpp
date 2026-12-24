@@ -177,9 +177,7 @@ Initiator_Server::init (int argc,
       return -1;
     }
 
-  this->initiator_i_ptr_.reset (
-    new (std::nothrow) Initiator_i (this->object_A_var_.in (),
-                                    this->object_B_var_.in ()));
+  this->initiator_i_ptr_.reset (new (std::nothrow) Initiator_i (this->object_A_var_.in (), this->object_B_var_.in ()));
   if (!this->initiator_i_ptr_)
   {
     return -1;

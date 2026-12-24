@@ -530,14 +530,10 @@ TAO_AV_RTCP_Callback::~TAO_AV_RTCP_Callback ()
 }
 
 int
-TAO_AV_RTCP_Callback::add_input_channel (ACE_UINT32 ssrc,
-                                         ACE_Addr const *peer_address,
-                                         RTCP_Channel_In *&channel)
+TAO_AV_RTCP_Callback::add_input_channel (ACE_UINT32 ssrc, ACE_Addr const *peer_address, RTCP_Channel_In *&channel)
 {
   RTCP_Channel_In *raw_channel {};
-  ACE_NEW_RETURN (raw_channel,
-                  RTCP_Channel_In (ssrc, peer_address),
-                  -1);
+  ACE_NEW_RETURN (raw_channel, RTCP_Channel_In (ssrc, peer_address), -1);
   std::unique_ptr<RTCP_Channel_In> channel_owner (raw_channel);
 
   if (this->inputs_.bind (ssrc, channel_owner.get ()) == -1)
@@ -643,10 +639,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
     }
   else
     {
-      ACE_NEW_RETURN(raw_cp,
-                     RTCP_RR_Packet (my_ssrc,
-                                     std::move (blocks)),
-                     -1);
+      ACE_NEW_RETURN(raw_cp, RTCP_RR_Packet (my_ssrc, std::move (blocks)), -1);
       cp.reset (raw_cp);
     }
 
@@ -713,11 +706,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
       ssrc_list[0] = rtcp_prot_obj->ssrc ();
 
       RTCP_BYE_Packet *raw_bye_packet {};
-      ACE_NEW_RETURN (raw_bye_packet,
-                      RTCP_BYE_Packet(ssrc_list,
-                                      std::size (ssrc_list),
-                                      "Got bored."),
-                      -1);
+      ACE_NEW_RETURN (raw_bye_packet, RTCP_BYE_Packet(ssrc_list, std::size (ssrc_list), "Got bored."), -1);
       bye_packet.reset (raw_bye_packet);
     }
   else

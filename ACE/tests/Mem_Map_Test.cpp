@@ -60,8 +60,7 @@ reverse_file (ACE_HANDLE file_handle,
 static int
 create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
 {
-  std::unique_ptr<char[]> const mybuf (
-    new (std::nothrow) char[line_length + 1]);
+  std::unique_ptr<char[]> const mybuf (new (std::nothrow) char[line_length + 1]);
   if (!mybuf)
     {
       errno = ENOMEM;

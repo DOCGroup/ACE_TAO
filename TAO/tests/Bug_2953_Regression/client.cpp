@@ -22,10 +22,7 @@ void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 }
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            ACE_TCHAR const *&orbid_a_file,
-            ACE_TCHAR const *&orbid_b_file)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&orbid_a_file, ACE_TCHAR const *&orbid_b_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:"));
   int option {};
@@ -73,9 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Hello_var const hello_b (Test::Hello::_narrow (obj_b.in ()));
       CORBA::String_var const result_b = hello_b->get_string ();
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "got resA: <%C> and resB: <%C>",
-                  result_a.in (), result_b.in ()));
+      ACE_DEBUG ((LM_DEBUG, "got resA: <%C> and resB: <%C>", result_a.in (), result_b.in ()));
 
       hello_a->shutdown ();
       hello_b->shutdown ();

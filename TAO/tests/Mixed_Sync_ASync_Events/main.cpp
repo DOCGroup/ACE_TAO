@@ -100,8 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // create, activate and initialize AMI reply handler
       Test_Reply_i test_i_rh_srv (orb.in (), options.max_count, options.mode);
-      PortableServer::ObjectId_var const handler_id =
-        root_poa->activate_object (std::addressof (test_i_rh_srv));
+      PortableServer::ObjectId_var const handler_id = root_poa->activate_object (std::addressof (test_i_rh_srv));
 
       CORBA::Object_var const handler_object = root_poa->id_to_reference (handler_id.in ());
 
@@ -148,18 +147,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           // Get object reference for opponent.
-          CORBA::Object_var const object =
-            orb->string_to_object (options.input_ior.c_str ());
+          CORBA::Object_var const object = orb->string_to_object (options.input_ior.c_str ());
           opponent = A::Test::_narrow (object.in ());
         }
       while (options.mode == A::RM_SLAVE && CORBA::is_nil (opponent.in ()));
 
       if (CORBA::is_nil (opponent.in ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Cannot resolve opponent IOR: %s"),
-                             options.input_ior.c_str ()),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot resolve opponent IOR: %s"), options.input_ior.c_str ()), 1);
         }
 
       // register opponent

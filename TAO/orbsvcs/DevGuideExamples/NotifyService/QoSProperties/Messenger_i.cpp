@@ -61,8 +61,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
-  PortableServer::Servant_var<StructuredEventSupplier_i> servant =
-    new StructuredEventSupplier_i (orb_.in ());
+  PortableServer::Servant_var<StructuredEventSupplier_i> servant = new StructuredEventSupplier_i (orb_.in ());
 
   CORBA::Object_var poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in ());

@@ -296,8 +296,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (debug_)
           {
-            CORBA::TCKind const value_typecode_kind =
-              da->get_typecode ()->kind ();
+            CORBA::TCKind const value_typecode_kind = da->get_typecode ()->kind ();
 
             ACE_DEBUG ((LM_DEBUG,
                         "  Value (TypeCode) = %d\n",
@@ -312,8 +311,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (debug_)
           {
-            CORBA::TCKind const unhandled_typecode_kind =
-              tc->kind ();
+            CORBA::TCKind const unhandled_typecode_kind = tc->kind ();
 
             ACE_DEBUG ((LM_DEBUG,
                         "  unhandled typecode = %d\n",

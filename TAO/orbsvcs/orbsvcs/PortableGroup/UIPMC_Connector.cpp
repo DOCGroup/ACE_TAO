@@ -51,8 +51,7 @@ TAO_UIPMC_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
     return -1;
   }
 
-  TAO_UIPMC_Endpoint const *uipmc_endpoint =
-    dynamic_cast<TAO_UIPMC_Endpoint const *> (endpoint);
+  TAO_UIPMC_Endpoint const *uipmc_endpoint = dynamic_cast<TAO_UIPMC_Endpoint const *> (endpoint);
 
   if (uipmc_endpoint == nullptr)
   {
@@ -166,15 +165,15 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
           char const *const preferred_if = uipmc_endpoint->preferred_if ();
           if (preferred_if != nullptr && preferred_if[0] != '\0')
             {
-              std::basic_string<ACE_TCHAR> const prefer_if (
-                ACE_TEXT_CHAR_TO_TCHAR (preferred_if));
+              std::basic_string<ACE_TCHAR> const prefer_if (ACE_TEXT_CHAR_TO_TCHAR (preferred_if));
               if (svc_handler->peer ().set_nic (prefer_if.c_str (), AF_INET6))
                 {
                   if (TAO_debug_level > 0)
                     {
                       ORBSVCS_ERROR ((LM_ERROR,
                                       ACE_TEXT ("TAO (%P|%t) - UIPMC_Connector::make_connection, ")
-                                      ACE_TEXT ("connection to <%C:%u> - failed to set requested local network interface <%s>\n"),
+                                      ACE_TEXT ("connection to <%C:%u> - failed to set requested local network "
+                                                "interface <%s>\n"),
                                       uipmc_endpoint->host (),
                                       uipmc_endpoint->port (),
                                       prefer_if.c_str ()));

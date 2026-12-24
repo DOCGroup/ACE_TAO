@@ -135,8 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // been closed and removed already, that is).
   for (int j {}; j != iteration_count; ++j)
     {
-      singleton->remove_handler (streams[j].get_handle (),
-                                 ACE_Event_Handler::READ_MASK);
+      singleton->remove_handler (streams[j].get_handle (), ACE_Event_Handler::READ_MASK);
     }
 
   if ((iteration_count - purged_handles) > 20)

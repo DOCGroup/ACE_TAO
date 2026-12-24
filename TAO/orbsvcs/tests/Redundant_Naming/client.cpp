@@ -199,8 +199,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNaming::Name level1 {};
     level1.length (1);
     level1[0].id = CORBA::string_dup ("level1_context");
-    CosNaming::NamingContext_var const level1_context =
-      root_context_1->bind_new_context (level1);
+    CosNaming::NamingContext_var const level1_context = root_context_1->bind_new_context (level1);
 
     for (int i = 0; i < options.object_breadth; ++i)
       {
@@ -233,8 +232,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       deep.length (1);
       std::string const deep_name = indexed_name ("deep_", i);
       deep[0].id = CORBA::string_dup (deep_name.c_str ());
-      CosNaming::NamingContext_var const deep_context =
-        next_context->bind_new_context (deep);
+      CosNaming::NamingContext_var const deep_context = next_context->bind_new_context (deep);
       next_context = deep_context;
       }
     }
@@ -254,8 +252,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       wide.length (1);
       std::string const wide_name = indexed_name ("wide_", i);
       wide[0].id = CORBA::string_dup (wide_name.c_str ());
-      CosNaming::NamingContext_var const wide_context =
-        root_context_1->bind_new_context (wide);
+      CosNaming::NamingContext_var const wide_context = root_context_1->bind_new_context (wide);
       }
     }
   catch (CORBA::Exception const &ex)
@@ -281,8 +278,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::string const wide_context_name = indexed_name ("wide_", options.context_breadth - 2);
     wide2[0].id = CORBA::string_dup (wide_context_name.c_str ());
     CORBA::Object_var const result_obj_ref = root_context_1->resolve (wide2);
-    CosNaming::NamingContext_var const result_object =
-      CosNaming::NamingContext::_narrow (result_obj_ref.in ());
+    CosNaming::NamingContext_var const result_object = CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -302,8 +298,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         deep[i].id = CORBA::string_dup (deep_name.c_str ());
       }
     CORBA::Object_var const deep_obj_ref = root_context_1->resolve (deep);
-    CosNaming::NamingContext_var const deep_object =
-      CosNaming::NamingContext::_narrow (deep_obj_ref.in ());
+    CosNaming::NamingContext_var const deep_object = CosNaming::NamingContext::_narrow (deep_obj_ref.in ());
     if (CORBA::is_nil (deep_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -373,8 +368,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::string const wide_name = indexed_name ("wide_", options.context_breadth - 1);
     wide[0].id = CORBA::string_dup (wide_name.c_str ());
     CORBA::Object_var const result_obj_ref = root_context_2->resolve (wide);
-    CosNaming::NamingContext_var const result_object =
-      CosNaming::NamingContext::_narrow (result_obj_ref.in ());
+    CosNaming::NamingContext_var const result_object = CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -463,8 +457,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNaming::Name level1 {};
     level1.length (1);
     level1[0].id = CORBA::string_dup ("perf_context");
-    CosNaming::NamingContext_var const perf_context =
-      root_context_1->bind_new_context (level1);
+    CosNaming::NamingContext_var const perf_context = root_context_1->bind_new_context (level1);
 
     // Instantiate a dummy object and bind it under the new context.
     My_Test_Object * const impl1 = new My_Test_Object (1);

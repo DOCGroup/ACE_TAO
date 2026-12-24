@@ -36,8 +36,7 @@ TestBroadcaster::connect (CORBA::ORB_ptr orb, std::string const& channel_ior)
 
       this->sequence_proxy_push_consumer =
         CosNotifyChannelAdmin::SequenceProxyPushConsumer::_narrow (proxy_consumer.in ());
-      this->sequence_proxy_push_consumer->connect_sequence_push_supplier (
-        CosNotifyComm::SequencePushSupplier::_nil ());
+      this->sequence_proxy_push_consumer->connect_sequence_push_supplier (CosNotifyComm::SequencePushSupplier::_nil ());
     }
   catch (CORBA::Exception const& ex)
     {
@@ -59,8 +58,7 @@ bool TestBroadcaster::disconnect ()
       if (this->is_connected ())
         {
           this->sequence_proxy_push_consumer->disconnect_sequence_push_consumer ();
-          this->sequence_proxy_push_consumer =
-            CosNotifyChannelAdmin::SequenceProxyPushConsumer_var ();
+          this->sequence_proxy_push_consumer = CosNotifyChannelAdmin::SequenceProxyPushConsumer_var ();
         }
     }
   catch (CORBA::Exception const& ex)

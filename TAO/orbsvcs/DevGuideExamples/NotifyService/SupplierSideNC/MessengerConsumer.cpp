@@ -31,8 +31,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CosNaming::NamingContext_var const naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
       CosNaming::Name name {};
       name.length (1);
       name[0].id = CORBA::string_dup ("MyEventChannel");
@@ -55,8 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CosNotifyFilter::FilterFactory_var const filter_factory =
-        event_channel->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var const filter_factory = event_channel->default_filter_factory ();
       CosNotifyFilter::Filter_var const consumer_filter = filter_factory->create_filter (TCL_GRAMMAR);
       if (CORBA::is_nil (consumer_filter.in ()))
         {
@@ -86,8 +84,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
-      PortableServer::Servant_var<StructuredEventConsumer_i> const servant =
-        new StructuredEventConsumer_i (orb.in ());
+      PortableServer::Servant_var<StructuredEventConsumer_i> const servant = new StructuredEventConsumer_i (orb.in ());
       PortableServer::ObjectId_var const object_id = poa->activate_object (servant.in ());
       CORBA::Object_var const consumer_object = poa->id_to_reference (object_id.in ());
       CosNotifyComm::StructuredPushConsumer_var const consumer =
@@ -110,9 +107,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> ready (
-          ACE_OS::fopen (readiness_file, ACE_TEXT ("w")),
-          ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> ready (ACE_OS::fopen (readiness_file, ACE_TEXT ("w")), ACE_OS::fclose);
         if (!ready)
           {
             std::cerr << "Could not create readiness file" << std::endl;

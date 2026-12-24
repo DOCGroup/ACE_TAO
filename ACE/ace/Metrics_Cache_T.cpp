@@ -33,8 +33,7 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
                                                                    char const *name,
                                                                    u_long size)
   :
-    ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> (size),
-    id_ (id)
+    ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> (size), id_ (id)
 {
   if (name == nullptr)
     {
@@ -43,16 +42,11 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
 
   size_t const name_size = std::strlen (name) + 1;
   char * name_tmp {};
-  ACE_NEW_MALLOC_ARRAY (name_tmp,
-                        static_cast<char *> (
-                          this->allocator ()->malloc (name_size)),
-                        char,
-                        name_size);
+  ACE_NEW_MALLOC_ARRAY (name_tmp, static_cast<char *> (this->allocator ()->malloc (name_size)), char, name_size);
   std::memcpy (name_tmp, name, name_size);
   name_ = name_tmp;
 
-  this->event_descriptions (event_description_strings,
-                            std::size (event_description_strings));
+  this->event_descriptions (event_description_strings, std::size (event_description_strings));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
@@ -71,16 +65,11 @@ ACE_Metrics_Timeprobe (ALLOCATOR *alloc,
 
   size_t const name_size = std::strlen (name) + 1;
   char * name_tmp {};
-  ACE_NEW_MALLOC_ARRAY (name_tmp,
-                        static_cast<char *> (
-                          alloc->malloc (name_size)),
-                        char,
-                        name_size);
+  ACE_NEW_MALLOC_ARRAY (name_tmp, static_cast<char *> (alloc->malloc (name_size)), char, name_size);
   std::memcpy (name_tmp, name, name_size);
   name_ = name_tmp;
 
-  this->event_descriptions (event_description_strings,
-                            std::size (event_description_strings));
+  this->event_descriptions (event_description_strings, std::size (event_description_strings));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
@@ -119,11 +108,7 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name (char const *name)
 {
   size_t const name_size = std::strlen (name) + 1;
   char * name_tmp {};
-  ACE_NEW_MALLOC_ARRAY (name_tmp,
-                        static_cast<char *> (
-                          this->allocator ()->malloc (name_size)),
-                        char,
-                        name_size);
+  ACE_NEW_MALLOC_ARRAY (name_tmp, static_cast<char *> (this->allocator ()->malloc (name_size)), char, name_size);
   std::memcpy (name_tmp, name, name_size);
 
   if (name_ != nullptr)

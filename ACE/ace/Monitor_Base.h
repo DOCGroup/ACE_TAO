@@ -142,8 +142,7 @@ namespace ACE
       }
     };
 
-    using Monitor_Base_Unique_Ptr =
-      std::unique_ptr<Monitor_Base, Monitor_Base_Deleter>;
+    using Monitor_Base_Unique_Ptr = std::unique_ptr<Monitor_Base, Monitor_Base_Deleter>;
   }
 }
 

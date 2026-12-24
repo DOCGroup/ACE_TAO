@@ -14,8 +14,7 @@ void
 Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  bool const client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
   {
@@ -71,8 +70,7 @@ void
 Client_Request_Interceptor::send_poll (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  bool const client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
   {
@@ -90,8 +88,7 @@ void
 Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  bool const client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
   {
@@ -147,8 +144,7 @@ void
 Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  bool const client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
   {
@@ -157,9 +153,7 @@ Client_Request_Interceptor::receive_exception (
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.receive_exception",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.receive_exception", this->name_.in ()));
 
   if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
@@ -226,8 +220,7 @@ void
 Client_Request_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  bool const client_side =
-    this->client_side_test (ri);
+  bool const client_side = this->client_side_test (ri);
 
   if (!client_side)
   {

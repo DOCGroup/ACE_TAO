@@ -79,8 +79,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n"));
 
   attrs.config_info_set_ = config_info;
-  std::unique_ptr<Kokyu::Dispatcher> disp (
-    Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
+  std::unique_ptr<Kokyu::Dispatcher> disp (Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
   if (!disp)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Unable to create dispatcher\n"), 1);

@@ -423,8 +423,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
     }
 
-  std::unique_ptr<High_Priority_Task[]> high_priority_task (
-    new (std::nothrow) High_Priority_Task[high_priority_tasks]);
+  std::unique_ptr<High_Priority_Task[]> high_priority_task (new (std::nothrow) High_Priority_Task[high_priority_tasks]);
   if (!high_priority_task)
     {
       errno = ENOMEM;

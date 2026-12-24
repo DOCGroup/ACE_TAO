@@ -269,8 +269,7 @@ Invocation::dump_rel_time (ostream &strm, const ACE_Time_Value &tv, const ACE_Ti
   int subsec = (int)(reltime.usec()/1000);
 
   char buffer[20];
-  std::snprintf (buffer, 20, "%d:%02d:%02d.%03d",
-              hours, min, sec, subsec);
+  std::snprintf (buffer, 20, "%d:%02d:%02d.%03d", hours, min, sec, subsec);
 
   strm << buffer << ' ';
 }

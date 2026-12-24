@@ -90,8 +90,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
 
       Test::Factory_var factory =
         Test::Factory::_narrow (object.in ());

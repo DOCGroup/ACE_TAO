@@ -31,8 +31,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   std::unique_ptr<Widget> const w2 = Widget_Factory::create_widget ();
   w2->add_part (Widget_Part_Factory::create_widget_part (w2.get(), "part4", 4));
-  std::unique_ptr<Widget_Part> part = Widget_Part_Factory::create_widget_part (
-    w2.get (), "part5", 5);
+  std::unique_ptr<Widget_Part> part = Widget_Part_Factory::create_widget_part (w2.get (), "part5", 5);
   Widget_Part * const part_observer = part.get ();
   w2->add_part (std::move (part));
   part = part_observer->remove_from_owner ();

@@ -87,8 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   iov[0].iov_base = file_name_prefix;
   iov[0].iov_len  = 11;
   iov[1].iov_base = file_name_bytes.data ();
-  iov[1].iov_len  =
-    ACE_Utils::truncate_cast<u_long> (file_name_bytes.size ());
+  iov[1].iov_len  = ACE_Utils::truncate_cast<u_long> (file_name_bytes.size ());
 
   if (dc.send (iov, 2) == -1)
     {

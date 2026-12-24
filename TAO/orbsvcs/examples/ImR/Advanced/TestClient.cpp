@@ -211,8 +211,7 @@ int TestClient::svc ()
                         {
                           try
                             {
-                              test->send_message (
-                                thread_num, i, static_cast<CORBA::Long> (obj_iter), request_iter);
+                              test->send_message (thread_num, i, static_cast<CORBA::Long> (obj_iter), request_iter);
                             }
                           catch (CORBA::SystemException const &ex)
                             {

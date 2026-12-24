@@ -32,8 +32,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Obtain the event channel.
-      CORBA::Object_var const naming_obj =
-        this->orb_->resolve_initial_references (naming_service_name);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))

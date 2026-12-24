@@ -113,8 +113,7 @@ DOVE_Supplier::connect (char const *MIB_name,
   MIB_name_ = (MIB_name == nullptr) ? "MIB_unknown" : MIB_name;
 
   // Create a new connection parameters structure.
-  std::unique_ptr<Connection_Params> cp_temp (
-    new (std::nothrow) Connection_Params);
+  std::unique_ptr<Connection_Params> cp_temp (new (std::nothrow) Connection_Params);
   if (cp_temp == nullptr)
   {
     return -1;
@@ -131,10 +130,7 @@ DOVE_Supplier::connect (char const *MIB_name,
   }
   catch (std::bad_alloc const &)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       " (%P|%t) DOVE_Supplier::connect could not "
-                       "reallocate connection params list"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) DOVE_Supplier::connect could not " "reallocate connection params list"), -1);
   }
 
   current_connection_index_ = connection_params_list_.size () - 1;
@@ -233,8 +229,7 @@ DOVE_Supplier::use_next_connection ()
         (current_connection_index_ == connection_params_list_.size () - 1)
         ? 0 : current_connection_index_ + 1;
 
-      current_connection_params_ =
-        connection_params_list_ [current_connection_index_].get ();
+      current_connection_params_ = connection_params_list_ [current_connection_index_].get ();
     }
 }
 
@@ -250,8 +245,7 @@ DOVE_Supplier::use_prev_connection ()
         ? connection_params_list_.size () - 1
         : current_connection_index_ - 1;
 
-      current_connection_params_ =
-        connection_params_list_ [current_connection_index_].get ();
+      current_connection_params_ = connection_params_list_ [current_connection_index_].get ();
     }
 }
 

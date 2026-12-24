@@ -58,10 +58,8 @@ Server_i::add_IOR_to_table (char const *ior, std::string const &ins)
                       ior));
         }
 
-      CORBA::Object_var const table_object (
-        this->orb_manager_.orb ()->resolve_initial_references ("IORTable"));
-      IORTable::Table_var const adapter (
-        IORTable::Table::_narrow (table_object.in ()));
+      CORBA::Object_var const table_object (this->orb_manager_.orb ()->resolve_initial_references ("IORTable"));
+      IORTable::Table_var const adapter (IORTable::Table::_narrow (table_object.in ()));
 
       adapter->bind (ins.c_str (), ior);
     }

@@ -93,8 +93,7 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
                                {
                                  TAO_Acceptor_Registry const &acceptor_registry =
                                    lane->resources ().acceptor_registry ();
-                                 TAO_AcceptorSet const &acceptors =
-                                   acceptor_registry.acceptors ();
+                                 TAO_AcceptorSet const &acceptors = acceptor_registry.acceptors ();
                                  return std::any_of (acceptors.begin (),
                                                      acceptors.end (),
                                                      [protocol_type] (std::unique_ptr<TAO_Acceptor> const &acceptor)
@@ -111,8 +110,7 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
           TAO_Thread_Lane_Resources &resources =
             thread_lane_resources_manager.default_lane_resources ();
 
-          TAO_Acceptor_Registry const &acceptor_registry =
-            resources.acceptor_registry ();
+          TAO_Acceptor_Registry const &acceptor_registry = resources.acceptor_registry ();
 
           TAO_AcceptorSet const &acceptors = acceptor_registry.acceptors ();
           found = std::any_of (acceptors.begin (),
@@ -272,8 +270,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
           bool match {};
           for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->thread_pool_->lanes ())
             {
-              CORBA::Short const lane_priority =
-                lane->lane_priority ();
+              CORBA::Short const lane_priority = lane->lane_priority ();
 
               if (lane_priority <= bands[band].high &&
                   lane_priority >= bands[band].low)
@@ -313,8 +310,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       bool match {};
       for (std::unique_ptr<TAO_Thread_Lane> const &lane : this->thread_pool_->lanes ())
         {
-          CORBA::Short const lane_priority =
-            lane->lane_priority ();
+          CORBA::Short const lane_priority = lane->lane_priority ();
 
           if (lane_priority == priority)
             {
@@ -408,11 +404,9 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_thread_pool (TAO_Thread
     {
       for (std::unique_ptr<TAO_Thread_Lane> const &lane : thread_pool->lanes ())
         {
-          TAO_Thread_Lane_Resources &resources =
-            lane->resources ();
+          TAO_Thread_Lane_Resources &resources = lane->resources ();
 
-          TAO_Acceptor_Registry &acceptor_registry =
-            resources.acceptor_registry ();
+          TAO_Acceptor_Registry &acceptor_registry = resources.acceptor_registry ();
 
           TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (protocols,
                                                                                       acceptor_registry,
@@ -479,8 +473,7 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
 
       protocols.length (current_length + 1);
 
-      protocols[current_length].protocol_type =
-        acceptor->tag ();
+      protocols[current_length].protocol_type = acceptor->tag ();
 
       protocols[current_length].orb_protocol_properties =
         RTCORBA::ProtocolProperties::_nil ();
@@ -493,8 +486,7 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
 
 /* static */
 TAO_Thread_Pool *
-TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
-                                                  TAO_Policy_Set &policies)
+TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core, TAO_Policy_Set &policies)
 {
   CORBA::Policy_var const policy = policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
 
@@ -522,8 +514,7 @@ TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
 
   TAO_Thread_Pool_Manager & tp_manager = tao_rt_orb->tp_manager ();
 
-  TAO_Thread_Pool * const thread_pool =
-    tp_manager.get_threadpool (thread_pool_id);
+  TAO_Thread_Pool * const thread_pool = tp_manager.get_threadpool (thread_pool_id);
 
   if (thread_pool == nullptr)
     {

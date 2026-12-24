@@ -623,8 +623,7 @@ ACE_Process_Manager::remove_proc (size_t i)
     {
       // Compact the table by moving the last item into the slot vacated
       // by the index being removed (this is a structure assignment).
-      this->process_table_[i] =
-        this->process_table_[this->current_count_];
+      this->process_table_[i] = this->process_table_[this->current_count_];
     }
 
   return 0;
@@ -866,8 +865,7 @@ ACE_Process_Manager::wait (pid_t pid,
       for (size_t i {};
            i < this->current_count_;
            ++i)
-        handles_owner[i] =
-          process_table_[i].process_->gethandle ();
+        handles_owner[i] = process_table_[i].process_->gethandle ();
 
       DWORD handle_count = static_cast<DWORD> (this->current_count_);
       DWORD result = ::WaitForMultipleObjects (handle_count,

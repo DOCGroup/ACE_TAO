@@ -80,10 +80,7 @@ class Handler;
 class Client : public ACE_Task_Base
 {
 public:
-  Client (A::AMI_Test_ptr server,
-          int niterations,
-          bool debug,
-          Handler &handler);
+  Client (A::AMI_Test_ptr server, int niterations, bool debug, Handler &handler);
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;

@@ -70,9 +70,7 @@ Client_Task::make_iogr (char const *domain_id, CORBA::ULongLong group_id, CORBA:
 
   // Set the primary
   // See we are setting the second ior as the primary
-  this->iorm_->set_primary (&iogr_prop,
-                            remote_server.in (),
-                            new_ref.in ());
+  this->iorm_->set_primary (&iogr_prop, remote_server.in (), new_ref.in ());
 
   return new_ref._retn ();
 }
@@ -82,12 +80,10 @@ int Client_Task::svc ()
   try
     {
       // Get a ref to the IORManipulation object
-      CORBA::Object_var iorm_obj (
-        corb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION));
+      CORBA::Object_var iorm_obj (corb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION));
 
       // Narrow
-      this->iorm_ =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_obj.in ());
+      this->iorm_ = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_obj.in ());
 
       CORBA::Object_var iogr (make_iogr ("Domain_1", 1, 1));
 

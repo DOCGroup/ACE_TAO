@@ -35,9 +35,7 @@ TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (
   this->consumer_admin_->subscription_change (added, removed);
 
   TAO_NotifyLogNotification *notifier {};
-  ACE_NEW_THROW_EX (notifier,
-                    TAO_NotifyLogNotification (this->event_channel_.in ()),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (notifier, TAO_NotifyLogNotification (this->event_channel_.in ()), CORBA::NO_MEMORY ());
   this->notifier_.reset (notifier);
 }
 

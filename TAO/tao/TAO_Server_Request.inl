@@ -34,9 +34,7 @@ TAO_ServerRequest::operation () const
 }
 
 ACE_INLINE void
-TAO_ServerRequest::operation (char const *operation,
-                              size_t length,
-                              bool release)
+TAO_ServerRequest::operation (char const *operation, size_t length, bool release)
 {
   if (this->release_operation_)
     {

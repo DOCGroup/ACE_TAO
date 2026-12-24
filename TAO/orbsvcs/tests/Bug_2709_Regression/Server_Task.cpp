@@ -21,16 +21,14 @@ Server_Task::svc ()
 {
   try
     {
-      CORBA::Object_var poa_object (
-        sorb_->resolve_initial_references ("RootPOA"));
+      CORBA::Object_var poa_object (sorb_->resolve_initial_references ("RootPOA"));
 
       if (CORBA::is_nil (poa_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")), 1);
         }
 
-      PortableServer::POA_var root_poa (
-        PortableServer::POA::_narrow (poa_object.in ()));
+      PortableServer::POA_var root_poa (PortableServer::POA::_narrow (poa_object.in ()));
 
       PortableServer::POAManager_var poa_manager (root_poa->the_POAManager ());
 

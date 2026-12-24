@@ -26,10 +26,7 @@ Simple_Server_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-Simple_Window::Simple_Window (int x, int y,
-                              int w, int h,
-                              char const *label)
-  : Fl_Gl_Window (x, y, w, h, label)
+Simple_Window::Simple_Window (int x, int y, int w, int h, char const *label) : Fl_Gl_Window (x, y, w, h, label)
 {
 }
 

@@ -95,9 +95,7 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -223,16 +221,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (),
-                 options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      int const activate_result =
-        task.activate (flags);
+      int const activate_result = task.activate (flags);
       if (activate_result == -1)
         {
           if (errno == EPERM)
@@ -252,8 +247,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       // Wait for task to exit.
-      int const wait_result =
-        thread_manager.wait ();
+      int const wait_result = thread_manager.wait ();
       ACE_TEST_ASSERT (wait_result != -1);
     }
   catch (CORBA::Exception const &ex)

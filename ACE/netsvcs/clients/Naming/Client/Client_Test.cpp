@@ -92,8 +92,7 @@ Client_Test::handle_input (ACE_HANDLE)
     }
 
   int result {-1};
-  char const command = static_cast<char> (
-    std::tolower (static_cast<unsigned char> (option.front ())));
+  char const command = static_cast<char> (std::tolower (static_cast<unsigned char> (option.front ())));
 
   switch (command)
     {
@@ -305,9 +304,7 @@ Client_Test::set_host (std::string const &hostname, int port)
 }
 
 int
-Client_Test::bind (std::string const &key,
-                   std::string const &value,
-                   std::string const &type)
+Client_Test::bind (std::string const &key, std::string const &value, std::string const &type)
 {
   if (NAMING_CONTEXT ()->bind (key.c_str (), value.c_str (), type.c_str ()) != 0)
     {
@@ -335,9 +332,7 @@ Client_Test::unbind (std::string const &key)
 }
 
 int
-Client_Test::rebind (std::string const &key,
-                     std::string const &value,
-                     std::string const &type)
+Client_Test::rebind (std::string const &key, std::string const &value, std::string const &type)
 {
   int const result = NAMING_CONTEXT ()->rebind (key.c_str (), value.c_str (), type.c_str ());
   return result == 1 ? 0 : result;

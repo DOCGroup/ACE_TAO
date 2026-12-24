@@ -97,9 +97,7 @@ Simple_Server_i::test_method (CORBA::Long exec_duration)
                 current_->scheduling_parameter();
 
               CORBA::Policy_ptr implicit_sched_param {};
-              current_->update_scheduling_segment (nullptr,
-                                                   sched_param_policy.in (),
-                                                   implicit_sched_param);
+              current_->update_scheduling_segment (nullptr, sched_param_policy.in (), implicit_sched_param);
               yield_count_down_time = yield_interval;
               yield_count_down.start ();
             }

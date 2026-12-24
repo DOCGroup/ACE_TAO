@@ -120,8 +120,7 @@ Manager::init (int& argc,
 int
 Manager::make_merged_iors (Client_Options const &options)
 {
-  CORBA::Object_var const iorm_object =
-    this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+  CORBA::Object_var const iorm_object = this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
   if (CORBA::is_nil (iorm_object.in ()))
   {
@@ -153,8 +152,7 @@ Manager::make_merged_iors (Client_Options const &options)
       return -1;
     }
 
-  if (this->set_properties (iorm.in (), merged_set_10_.in (),
-                            first.in (), 10) == -1)
+  if (this->set_properties (iorm.in (), merged_set_10_.in (), first.in (), 10) == -1)
     {
       return -1;
     }
@@ -183,8 +181,7 @@ Manager::make_merged_iors (Client_Options const &options)
       return -1;
     }
 
-  if (this->set_properties (iorm.in (), merged_set_11_.in (),
-                            first.in (), 11) == -1)
+  if (this->set_properties (iorm.in (), merged_set_11_.in (), first.in (), 11) == -1)
     {
       return -1;
     }
@@ -228,8 +225,7 @@ Manager::set_properties (TAO_IOP::TAO_IOR_Manipulation_ptr iorm,
   // See we are setting the second ior as the primary
   if (retval)
     {
-      retval = iorm->set_property (&iogr_prop,
-                                    merged_set);
+      retval = iorm->set_property (&iogr_prop, merged_set);
     }
 
   return 0;
@@ -257,10 +253,7 @@ Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
         ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
       if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                             ior_output_file),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), ior_output_file), 1);
         }
       if (std::fprintf (output_file.get (), "%s", iorref.in ()) < 0)
       {
@@ -312,9 +305,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
       received = "CORBA::COMM_FAILURE";
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("CLIENT> REMOTE   expected: '%C'"),
-              expected.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CLIENT> REMOTE   expected: '%C'"), expected.c_str ()));
   if (expected != received)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -358,9 +349,7 @@ int run_abort_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_
       received = "CORBA::COMM_FAILURE";
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("CLIENT> ABORT    expected: '%C'"),
-              expected.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CLIENT> ABORT    expected: '%C'"), expected.c_str ()));
 
   if (expected != received)
   {
@@ -402,8 +391,7 @@ Client_i::init (Client_Options const &options)
   std::string iogrstr {"file://"};
   iogrstr += ACE_TEXT_ALWAYS_CHAR (options.first_iogr_file);
 
-  CORBA::Object_var const object =
-    this->orb_->string_to_object (iogrstr.c_str ());
+  CORBA::Object_var const object = this->orb_->string_to_object (iogrstr.c_str ());
 
   Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 

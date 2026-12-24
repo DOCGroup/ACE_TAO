@@ -67,9 +67,7 @@ class SyncLocatorTask
     public virtual CORBA::LocalObject
 {
 public:
-  explicit SyncLocatorTask (CORBA::ORB_ptr orb,
-                            std::string const &test_ior,
-                            IORTable::Table_ptr table);
+  explicit SyncLocatorTask (CORBA::ORB_ptr orb, std::string const &test_ior, IORTable::Table_ptr table);
   SyncLocatorTask (SyncLocatorTask const &) = delete;
   SyncLocatorTask (SyncLocatorTask &&) = delete;
   SyncLocatorTask &operator= (SyncLocatorTask const &) = delete;
@@ -168,18 +166,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      simple::SimpleTest_T_var const the_server =
-        simple::SimpleTest_T::_narrow (object.in ());
+      simple::SimpleTest_T_var const the_server = simple::SimpleTest_T::_narrow (object.in ());
 
       CORBA::String_var const test_ior = orb->object_to_string (the_server.in ());
 
       // Resolve the IORTable before creating a locator so the synchronous
       // locator can verify that it is called without the table lock held.
-      CORBA::Object_var const ior_table_object =
-        orb->resolve_initial_references (options.ior_table_name.c_str ());
+      CORBA::Object_var const ior_table_object = orb->resolve_initial_references (options.ior_table_name.c_str ());
 
-      IORTable::Table_var const local_ior_table =
-        IORTable::Table::_narrow (ior_table_object.in ());
+      IORTable::Table_var const local_ior_table = IORTable::Table::_narrow (ior_table_object.in ());
 
       poa_manager->activate ();
 
@@ -193,9 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          ACE_NEW_RETURN (iorloc_ptr,
-                          SyncLocatorTask (orb.in (), test_ior.in (), local_ior_table.in ()),
-                          1);
+          ACE_NEW_RETURN (iorloc_ptr, SyncLocatorTask (orb.in (), test_ior.in (), local_ior_table.in ()), 1);
         }
       IORTable::Locator_var const iorloc (iorloc_ptr);
 

@@ -167,8 +167,7 @@ int CC_Lock_Cmd::execute()
 
   try
     {
-      CosConcurrencyControl::LockSet_var ccls =
-        GetLockSet (name_.c_str ());
+      CosConcurrencyControl::LockSet_var ccls = GetLockSet (name_.c_str ());
       ccls->lock (mode_);
     }
   catch (CORBA::Exception const & ex)

@@ -92,21 +92,15 @@ Receiver::init ()
 
   // Register the receiver mmdevice object with the ORB
   TAO_MMDevice *mmdevice_servant {};
-  ACE_NEW_RETURN (mmdevice_servant,
-                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
-                  -1);
+  ACE_NEW_RETURN (mmdevice_servant, TAO_MMDevice (std::addressof (this->reactive_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_mmdevice =
-    mmdevice_servant;
+  PortableServer::ServantBase_var safe_mmdevice = mmdevice_servant;
 
-  AVStreams::MMDevice_var mmdevice =
-    mmdevice_servant->_this ();
+  AVStreams::MMDevice_var mmdevice = mmdevice_servant->_this ();
 
   // Bind to sender.
-  this->connection_manager_.bind_to_sender (this->options_.sender_name,
-                                            this->options_.receiver_name,
-                                            mmdevice.in ());
+  this->connection_manager_.bind_to_sender (this->options_.sender_name, this->options_.receiver_name, mmdevice.in ());
 
   // Connect to the sender.
   this->connection_manager_.connect_to_sender ();
@@ -138,9 +132,7 @@ Receiver::parse_args (int argc, ACE_TCHAR *argv[])
           this->options_.receiver_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Usage: receiver -f filename"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: receiver -f filename"), -1);
         }
     }
 
@@ -162,8 +154,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");

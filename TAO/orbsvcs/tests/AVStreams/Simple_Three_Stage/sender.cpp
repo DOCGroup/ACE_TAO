@@ -133,8 +133,7 @@ Sender::init (int argc,
   }
 
   // Open file to read.
-  this->input_file_.reset (
-    ACE_OS::fopen (this->options_.filename.c_str (), ACE_TEXT ("rb")));
+  this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (), ACE_TEXT ("rb")));
 
   if (!this->input_file_)
     {

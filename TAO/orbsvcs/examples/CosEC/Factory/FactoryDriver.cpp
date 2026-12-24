@@ -77,17 +77,13 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
       CosNaming::NamingContext_var const context = naming_client_.get_context ();
 
       TAO_CosEventChannelFactory_i *factory_servant {};
-      ACE_NEW_RETURN (factory_servant,
-                      TAO_CosEventChannelFactory_i,
-                      -1);
+      ACE_NEW_RETURN (factory_servant, TAO_CosEventChannelFactory_i, -1);
 
       {
         // Keep the initial servant reference owned through POA activation.
         PortableServer::ServantBase_var const factory_servant_owner (factory_servant);
 
-        if (factory_servant->init (root_poa_.in (),
-                                   child_poa_name_,
-                                   context.in ()) != 0)
+        if (factory_servant->init (root_poa_.in (), child_poa_name_, context.in ()) != 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("(%P|%t) Unable to initialize ")

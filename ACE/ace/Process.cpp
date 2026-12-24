@@ -115,21 +115,15 @@ ACE_Process::spawn (ACE_Process_Options &options)
 #   pragma GCC diagnostic ignored "-Wformat"
 #   pragma GCC diagnostic ignored "-Wformat-extra-args"
 #  endif /* __GNUC__ */
-          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len,
-                                       ACE_TEXT (" +H %I64p"),
-                                       h);
+          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len, ACE_TEXT (" +H %I64p"), h);
 #  if defined (__GNUC__)
 #   pragma GCC diagnostic pop
 #  endif /* __GNUC__ */
 # else
-          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len,
-                                       ACE_TEXT (" +H %p"),
-                                       h);
+          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len, ACE_TEXT (" +H %p"), h);
 # endif  /* ACE_WIN64 */
 #else
-          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len,
-                                       ACE_TEXT (" +H %d"),
-                                       h);
+          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len, ACE_TEXT (" +H %d"), h);
 #endif /* ACE_WIN32 */
         }
     }
@@ -242,8 +236,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
     {
       ++vcount;
     }
-  std::unique_ptr<char *[]> procargv_owner =
-    std::make_unique<char *[]> (vcount + 1);
+  std::unique_ptr<char *[]> procargv_owner = std::make_unique<char *[]> (vcount + 1);
   char **procargv = procargv_owner.get ();
   std::vector<std::unique_ptr<char[]>> procargv_strings;
   procargv_strings.reserve (vcount);
@@ -364,8 +357,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
       if (options.getrgid () != (gid_t) -1
           || options.getegid () != (gid_t) -1)
         {
-          if (ACE_OS::setregid (options.getrgid (),
-                                options.getegid ()) == -1)
+          if (ACE_OS::setregid (options.getrgid (), options.getegid ()) == -1)
             {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
@@ -384,8 +376,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
       if (options.getruid () != (uid_t) -1
           || options.geteuid () != (uid_t) -1)
         {
-          if (ACE_OS::setreuid (options.getruid (),
-                                options.geteuid ()) == -1)
+          if (ACE_OS::setreuid (options.getruid (), options.geteuid ()) == -1)
             {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
@@ -482,8 +473,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
           {
             ++vcount;
           }
-        std::unique_ptr<char *[]> procargv_owner =
-          std::make_unique<char *[]> (vcount + 1);
+        std::unique_ptr<char *[]> procargv_owner = std::make_unique<char *[]> (vcount + 1);
         char **procargv = procargv_owner.get ();
         std::vector<std::unique_ptr<char[]>> procargv_strings;
         procargv_strings.reserve (vcount);
@@ -501,8 +491,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
           {
             ++env_count;
           }
-        std::unique_ptr<char *[]> procenv_owner =
-          std::make_unique<char *[]> (env_count + 1);
+        std::unique_ptr<char *[]> procenv_owner = std::make_unique<char *[]> (env_count + 1);
         char **procenv = procenv_owner.get ();
         std::vector<std::unique_ptr<char[]>> procenv_strings;
         procenv_strings.reserve (env_count);
@@ -664,9 +653,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
   ACE_Time_Value tmo (tv);       // Need one we can change
   for (ACE_Countdown_Time time_left (std::addressof (tmo)); tmo > ACE_Time_Value::zero ; time_left.update ())
     {
-      pid = ACE_OS::waitpid (this->getpid (),
-                             &this->exit_code_,
-                             WNOHANG);
+      pid = ACE_OS::waitpid (this->getpid (), &this->exit_code_, WNOHANG);
       if (status != 0)
         {
           *status = this->exit_code_;
@@ -850,8 +837,7 @@ ACE_Process_Options::ACE_Process_Options (bool inherit_environment,
   ACE_ALLOCATOR (command_line_buf_,
                  static_cast<ACE_TCHAR*>(ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * command_line_buf_len)));
 #else
-  ACE_NEW (command_line_buf_,
-           ACE_TCHAR[command_line_buf_len]);
+  ACE_NEW (command_line_buf_, ACE_TCHAR[command_line_buf_len]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
   command_line_buf_[0] = '\0';
   process_name_[0] = '\0';
@@ -1097,8 +1083,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
     }
 
   // Append the string to our environment buffer.
-  if (this->setenv_i (safe_stack_buf.get (),
-                      ACE_OS::strlen (safe_stack_buf.get ())) == -1)
+  if (this->setenv_i (safe_stack_buf.get (), ACE_OS::strlen (safe_stack_buf.get ())) == -1)
   {
     return -1;
   }

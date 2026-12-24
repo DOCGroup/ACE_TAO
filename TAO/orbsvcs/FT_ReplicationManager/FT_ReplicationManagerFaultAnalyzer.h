@@ -49,8 +49,7 @@ namespace TAO
     * Constructor.
     * @param replication_manager Pointer to TAO::FT_ReplicationManager.
     */
-    explicit FT_ReplicationManagerFaultAnalyzer (
-      TAO::FT_ReplicationManager * replication_manager);
+    explicit FT_ReplicationManagerFaultAnalyzer (TAO::FT_ReplicationManager * replication_manager);
     ~FT_ReplicationManagerFaultAnalyzer () override;
 
   public:

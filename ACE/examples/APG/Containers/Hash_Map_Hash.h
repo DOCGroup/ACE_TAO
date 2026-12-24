@@ -36,8 +36,7 @@ template<>
 class ACE_Equal_To<KeyType>
 {
 public:
-  int operator() (KeyType const &key1,
-                  KeyType const &key2) const
+  int operator() (KeyType const &key1, KeyType const &key2) const
   {
     return static_cast<int> (key1) == static_cast<int> (key2);
   }

@@ -69,8 +69,7 @@ bool parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file
 bool
 read_ior (ACE_TCHAR const *file_name, std::string &ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> input_file (
-    ACE_OS::fopen (file_name, "r"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> input_file (ACE_OS::fopen (file_name, "r"), ACE_OS::fclose);
   if (!input_file)
   {
     return false;
@@ -114,10 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::string input_ior;
       if (!read_ior (ior_input_file, input_ior))
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot read input IOR file: %s",
-                             ior_input_file),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot read input IOR file: %s", ior_input_file), -1);
         }
 
       // Convert the IOR to an object reference.
@@ -146,20 +142,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const servant_object = root_poa->id_to_reference (id.in ());
 
-      ThreeTier_var const server =
-        ThreeTier::_narrow (servant_object.in ());
+      ThreeTier_var const server = ThreeTier::_narrow (servant_object.in ());
 
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), -1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

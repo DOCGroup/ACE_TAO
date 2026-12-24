@@ -185,8 +185,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   }
   handler.written_data_.clear ();
   {
-    ACE::IOS::BasicBidirStreamBuffer<char, Test_Handler> output (
-      std::addressof (handler), 8, std::ios::out);
+    ACE::IOS::BasicBidirStreamBuffer<char, Test_Handler> output (std::addressof (handler), 8, std::ios::out);
     if (output.sputn ("abcd", 4) != 4 || output.pubsync () != -1
         || output.pubsync () != 0 || handler.written_data_ != "abcd")
       {
@@ -213,8 +212,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   handler.max_write_ = 2;
   handler.written_data_.clear ();
   {
-    ACE::IOS::BasicBidirStreamBuffer<char, Test_Handler> output (
-      std::addressof (handler), 8, std::ios::out);
+    ACE::IOS::BasicBidirStreamBuffer<char, Test_Handler> output (std::addressof (handler), 8, std::ios::out);
     if (output.sputn ("abcdefg", 7) != 7
         || output.overflow ('x') != std::char_traits<char>::eof ())
       {
@@ -252,8 +250,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   }
   handler.written_data_.clear ();
   {
-    ACE::IOS::BasicBidirStreamBuffer<char, Test_Handler> output (
-      std::addressof (handler), 8, std::ios::out);
+    ACE::IOS::BasicBidirStreamBuffer<char, Test_Handler> output (std::addressof (handler), 8, std::ios::out);
     if (output.sputn ("abcdefg", 7) != 7)
       {
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not fill bidirectional stream\n")), 1);
@@ -284,8 +281,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   }
   wide_handler.written_.clear ();
   {
-    ACE::IOS::BasicBidirStreamBuffer<wchar_t, Wide_Handler> output (
-      std::addressof (wide_handler), 8, std::ios::out);
+    ACE::IOS::BasicBidirStreamBuffer<wchar_t, Wide_Handler> output (std::addressof (wide_handler), 8, std::ios::out);
     if (output.sputn (L"abcd", 4) != 4 || output.pubsync () != -1
         || output.pubsync () != 0 || wide_handler.written_ != L"abcd")
       {

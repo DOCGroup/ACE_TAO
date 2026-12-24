@@ -246,8 +246,7 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
 }
 
 int
-Event_Channel::initiate_connection_connection (Connection_Handler *connection_handler,
-                                               bool sync_directly)
+Event_Channel::initiate_connection_connection (Connection_Handler *connection_handler, bool sync_directly)
 {
   ACE_Synch_Options synch_options;
 
@@ -279,10 +278,7 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
 
   if (socket_queue_size > 0)
     {
-      if (connection_handler->peer ().set_option (SOL_SOCKET,
-                                                  option,
-                                                  &socket_queue_size,
-                                                  sizeof (int)) == -1)
+      if (connection_handler->peer ().set_option (SOL_SOCKET, option, &socket_queue_size, sizeof (int)) == -1)
         {
           ACE_ERROR ((LM_ERROR,
                       "(%t) %p\n",
@@ -560,8 +556,7 @@ Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 }
 
 int
-Event_Channel::subscribe (Event_Key const &event_addr,
-                          std::unique_ptr<Consumer_Dispatch_Set> cds)
+Event_Channel::subscribe (Event_Key const &event_addr, std::unique_ptr<Consumer_Dispatch_Set> cds)
 {
   int const result = this->efd_.bind (event_addr, cds.get ());
 

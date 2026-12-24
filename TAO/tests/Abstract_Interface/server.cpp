@@ -46,22 +46,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ValueFactory_var bn_factory;
       ACE_NEW_RETURN (bn_factory.inout (), BaseNode_init, 1);
 
-      orb->register_value_factory (BaseNode::_tao_obv_static_repository_id (),
-                                   bn_factory.in ());
+      orb->register_value_factory (BaseNode::_tao_obv_static_repository_id (), bn_factory.in ());
 
       // Create and register factory for TreeController.
       CORBA::ValueFactory_var tc_factory;
       ACE_NEW_RETURN (tc_factory.inout (), TreeController_init, 1);
 
-      orb->register_value_factory (TreeController::_tao_obv_static_repository_id (),
-                                   tc_factory.in ());
+      orb->register_value_factory (TreeController::_tao_obv_static_repository_id (), tc_factory.in ());
 
       // Create and register factory for StringNode.
       CORBA::ValueFactory_var sn_factory;
       ACE_NEW_RETURN (sn_factory.inout (), StringNode_init, 1);
 
-      orb->register_value_factory (StringNode::_tao_obv_static_repository_id (),
-                                   sn_factory.in ());
+      orb->register_value_factory (StringNode::_tao_obv_static_repository_id (), sn_factory.in ());
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -109,9 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           ior.in ());
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();

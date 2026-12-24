@@ -153,8 +153,7 @@ HTTP_Handler::svc ()
               value_end = value + std::strlen (value);
             }
 
-          std::from_chars_result const parsed =
-            std::from_chars (value, value_end, response_size);
+          std::from_chars_result const parsed = std::from_chars (value, value_end, response_size);
           if (parsed.ec == std::errc {} && parsed.ptr != value)
             {
               char const *trailing = parsed.ptr;
@@ -182,8 +181,7 @@ HTTP_Handler::svc ()
         }
 
       this->response_size_ = response_size;
-      ACE_Filecache_Handle afh (ACE_TEXT_CHAR_TO_TCHAR (this->filename_.c_str ()),
-                                this->response_size_);
+      ACE_Filecache_Handle afh (ACE_TEXT_CHAR_TO_TCHAR (this->filename_.c_str ()), this->response_size_);
 
       if (this->peer ().recv_n (afh.address (), this->response_size_)
           != static_cast<ssize_t> (this->response_size_))
@@ -252,10 +250,7 @@ HTTP_Connector::connect (std::string const &url)
 
 // extract the main components of a URL
 int
-HTTP_Connector::parseurl (std::string const &url,
-                          std::string &host,
-                          u_short &port,
-                          std::string &path)
+HTTP_Connector::parseurl (std::string const &url, std::string &host, u_short &port, std::string &path)
 {
   constexpr char scheme[] = "http://";
   constexpr size_t scheme_length = sizeof (scheme) - 1;
@@ -266,8 +261,7 @@ HTTP_Connector::parseurl (std::string const &url,
 
   size_t const authority_start = scheme_length;
   size_t const path_start = url.find_first_of ("/?", authority_start);
-  std::string const authority = url.substr (authority_start,
-                                            path_start - authority_start);
+  std::string const authority = url.substr (authority_start, path_start - authority_start);
   size_t const port_separator = authority.find (':');
   host = authority.substr (0, port_separator);
   if (host.empty ())

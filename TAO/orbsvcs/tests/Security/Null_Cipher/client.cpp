@@ -8,9 +8,7 @@ struct Client_Options
 };
 
 void
-null_cipher_test (CORBA::ORB_ptr orb,
-                  CORBA::Object_ptr obj,
-                  ACE_TCHAR const *ior)
+null_cipher_test (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR const *ior)
 {
   Security::QOP const qop = Security::SecQOPIntegrity;
   CORBA::Any protection;
@@ -21,8 +19,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
   policy_list[0] = orb->create_policy (Security::SecQOPPolicy, protection);
 
   // Create an object reference that uses plain IIOP (i.e. no protection).
-  CORBA::Object_var object = obj->_set_policy_overrides (policy_list,
-                                                         CORBA::SET_OVERRIDE);
+  CORBA::Object_var object = obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
   Foo_var server = Foo::_narrow (object.in ());
   if (CORBA::is_nil (server.in ()))
     {

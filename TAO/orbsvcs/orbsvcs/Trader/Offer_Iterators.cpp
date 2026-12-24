@@ -47,8 +47,7 @@ CORBA::Boolean
 TAO_Query_Only_Offer_Iterator::next_n (CORBA::ULong n,
                                        CosTrading::OfferSeq_out offers)
 {
-  std::unique_ptr<CosTrading::OfferSeq> offer_sequence =
-    std::make_unique<CosTrading::OfferSeq> ();
+  std::unique_ptr<CosTrading::OfferSeq> offer_sequence = std::make_unique<CosTrading::OfferSeq> ();
 
   CORBA::ULong const sequence_size = static_cast<CORBA::ULong> (this->offers_.size ());
   CORBA::ULong const offers_in_sequence = (n < sequence_size) ? n : sequence_size;

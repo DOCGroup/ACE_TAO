@@ -21,10 +21,7 @@ namespace ACE_TMCast
   class LinkData : public virtual Message
   {
   public:
-    LinkData (void const* header,
-              void const* payload,
-              size_t size)
-        : size_ (size)
+    LinkData (void const* header, void const* payload, size_t size) : size_ (size)
     {
       std::memcpy (std::addressof (header_), header, sizeof (Protocol::MessageHeader));
       std::memcpy (payload_, payload, size_);
@@ -153,9 +150,7 @@ namespace ACE_TMCast
 
             MessageQueueAutoLock lock (out_);
 
-            out_.push (MessagePtr (new LinkData (msg,
-                                                 msg + header_size,
-                                                 n - header_size)));
+            out_.push (MessagePtr (new LinkData (msg, msg + header_size, n - header_size)));
           }
         }
       }

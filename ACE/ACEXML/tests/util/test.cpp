@@ -29,8 +29,7 @@ static bool is_escaped (ACEXML_String const &s)
   return true;
 }
 
-static int run_tests (std::array<ACEXML_String, NUM_TEST_STRS> const& test_strings,
-                      size_t const iterations)
+static int run_tests (std::array<ACEXML_String, NUM_TEST_STRS> const& test_strings, size_t const iterations)
 {
   // Test 1 - Escape the strings using a new temporary string each iteration.
   ACE_Time_Value start (ACE_OS::gettimeofday ());

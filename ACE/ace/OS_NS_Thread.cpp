@@ -1500,10 +1500,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
     {
       // This call will automatically release the mutex and wait on the
       // semaphore.
-      result = ::SignalObjectAndWait (external_mutex->proc_mutex_,
-                                      cv->sema_,
-                                      msec_timeout,
-                                      FALSE);
+      result = ::SignalObjectAndWait (external_mutex->proc_mutex_, cv->sema_, msec_timeout, FALSE);
     }
   else
 #     endif /* ACE_HAS_SIGNAL_OBJECT_AND_WAIT */
@@ -2680,8 +2677,7 @@ namespace {
       }
 
     return init_mutex ?
-      ACE_OS::mutex_init (&evtdata->lock_, type, name,
-                          static_cast<ACE_mutexattr_t *> (arg)) : 0;
+      ACE_OS::mutex_init (&evtdata->lock_, type, name, static_cast<ACE_mutexattr_t *> (arg)) : 0;
   }
 
   template <size_t N, size_t M>
@@ -2795,8 +2791,7 @@ ACE_OS::event_init (ACE_event_t *event,
 # if !ACE_EVENT_USE_COND_PSHARED
       char sem_name[128] {};
       format_name (sem_name, name, "._ACE_EVTSEM_");
-      result = ACE_OS::sema_init (&event->semaphore_, 0, type, attributes,
-                                  sem_name, arg);
+      result = ACE_OS::sema_init (&event->semaphore_, 0, type, attributes, sem_name, arg);
 # endif
 
 # if !ACE_EVENT_USE_MUTEX_PSHARED
@@ -3926,13 +3921,10 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
             }
           else // Default policy, whether set or not
             {
-              sparam.sched_priority =
-                (std::min) (ACE_THR_PRI_OTHER_MAX,
-                            (std::max) (ACE_THR_PRI_OTHER_MIN, priority));
+              sparam.sched_priority = (std::min) (ACE_THR_PRI_OTHER_MAX, (std::max) (ACE_THR_PRI_OTHER_MIN, priority));
             }
 #     elif defined (PRIORITY_MAX)
-          sparam.sched_priority = (std::min) (priority,
-                                           (long) PRIORITY_MAX);
+          sparam.sched_priority = (std::min) (priority, (long) PRIORITY_MAX);
 #     else
           sparam.sched_priority = priority;
 #     endif /*  PTHREAD_MAX_PRIORITY */

@@ -39,8 +39,7 @@ TAO_ECG_UDP_Request_Entry (CORBA::Boolean byte_order,
   if (this->received_fragments_size_ > ECG_DEFAULT_FRAGMENT_BUFSIZ)
     {
       CORBA::ULong* received_fragments {};
-      ACE_NEW (received_fragments,
-               CORBA::ULong[this->received_fragments_size_]);
+      ACE_NEW (received_fragments, CORBA::ULong[this->received_fragments_size_]);
       this->owned_received_fragments_.reset (received_fragments);
       this->received_fragments_ = this->owned_received_fragments_.get ();
     }
@@ -140,9 +139,7 @@ TAO_ECG_CDR_Message_Receiver::Requests::init (size_t size,
   }
 
   TAO_ECG_UDP_Request_Entry** fragmented_requests {};
-  ACE_NEW_RETURN (fragmented_requests,
-                  TAO_ECG_UDP_Request_Entry* [size],
-                  -1);
+  ACE_NEW_RETURN (fragmented_requests, TAO_ECG_UDP_Request_Entry* [size], -1);
   this->fragmented_requests_.reset (fragmented_requests);
 
   this->size_ = size;

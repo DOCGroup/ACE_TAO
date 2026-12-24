@@ -61,10 +61,7 @@ TAO_Repository_i::lookup_id_i (char const *search_id)
     }
 
   ACE_TString path;
-  if (this->config_->get_string_value (this->repo_ids_key_,
-                                       ACE_TEXT_CHAR_TO_TCHAR (search_id),
-                                       path)
-       != 0)
+  if (this->config_->get_string_value (this->repo_ids_key_, ACE_TEXT_CHAR_TO_TCHAR (search_id), path) != 0)
     {
       return CORBA::Contained::_nil ();
     }
@@ -75,12 +72,9 @@ TAO_Repository_i::lookup_id_i (char const *search_id)
                               key);
 
   u_int kind {};
-  this->config_->get_integer_value (key,
-                                    ACE_TEXT ("def_kind"),
-                                    kind);
+  this->config_->get_integer_value (key, ACE_TEXT ("def_kind"), kind);
 
-  CORBA::DefinitionKind def_kind =
-    static_cast<CORBA::DefinitionKind> (kind);
+  CORBA::DefinitionKind def_kind = static_cast<CORBA::DefinitionKind> (kind);
 
   CORBA::Object_var obj =
     TAO_IFR_Service_Utils::create_objref (def_kind,
@@ -150,10 +144,7 @@ TAO_Repository_i::get_canonical_typecode_i (CORBA::TypeCode_ptr tc)
       CORBA::String_var id = tc->id ();
 
       ACE_TString path;
-      int status =
-        this->config ()->get_string_value (this->repo_ids_key (),
-                                           ACE_TEXT_CHAR_TO_TCHAR (id.in ()),
-                                           path);
+      int status = this->config ()->get_string_value (this->repo_ids_key (), ACE_TEXT_CHAR_TO_TCHAR (id.in ()), path);
 
       // TODO - something in case the repo id is an empty string,
       //        or if it is not found in this repository
@@ -214,33 +205,20 @@ CORBA::StringDef_ptr
 TAO_Repository_i::create_string_i (CORBA::ULong bound)
 {
   u_int count {};
-  this->config_->get_integer_value (this->strings_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->get_integer_value (this->strings_key_, ACE_TEXT ("count"), count);
 
   ACE_TCHAR *name = TAO_IFR_Service_Utils::int_to_string (count++);
-  this->config_->set_integer_value (this->strings_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->set_integer_value (this->strings_key_, ACE_TEXT ("count"), count);
 
   // Make new database entry.
   ACE_Configuration_Section_Key new_key;
-  this->config_->open_section (this->strings_key_,
-                               name,
-                               true,
-                               new_key);
+  this->config_->open_section (this->strings_key_, name, true, new_key);
 
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("bound"),
-                                    bound);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("bound"), bound);
 
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("def_kind"),
-                                    CORBA::dk_String);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("def_kind"), CORBA::dk_String);
 
-  this->config_->set_string_value (new_key,
-                                   ACE_TEXT ("name"),
-                                   name);
+  this->config_->set_string_value (new_key, ACE_TEXT ("name"), name);
 
   // Create the object reference.
   ACE_TString obj_id (ACE_TEXT ("strings\\"));
@@ -266,14 +244,10 @@ CORBA::WstringDef_ptr
 TAO_Repository_i::create_wstring_i (CORBA::ULong bound)
 {
   u_int count {};
-  this->config_->get_integer_value (this->wstrings_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->get_integer_value (this->wstrings_key_, ACE_TEXT ("count"), count);
 
   ACE_TCHAR *name = TAO_IFR_Service_Utils::int_to_string (count++);
-  this->config_->set_integer_value (this->wstrings_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->set_integer_value (this->wstrings_key_, ACE_TEXT ("count"), count);
 
   // Make new database entry.
   ACE_Configuration_Section_Key new_key;
@@ -282,17 +256,11 @@ TAO_Repository_i::create_wstring_i (CORBA::ULong bound)
                                true,
                                new_key);
 
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("bound"),
-                                    bound);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("bound"), bound);
 
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("def_kind"),
-                                    CORBA::dk_Wstring);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("def_kind"), CORBA::dk_Wstring);
 
-  this->config_->set_string_value (new_key,
-                                   ACE_TEXT ("name"),
-                                   name);
+  this->config_->set_string_value (new_key, ACE_TEXT ("name"), name);
 
   // Create the object reference.
   ACE_TString obj_id (ACE_TEXT ("wstrings\\"));
@@ -321,44 +289,29 @@ TAO_Repository_i::create_sequence_i (CORBA::ULong bound,
                                      CORBA::IDLType_ptr element_type)
 {
   u_int count {};
-  this->config_->get_integer_value (this->sequences_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->get_integer_value (this->sequences_key_, ACE_TEXT ("count"), count);
 
   ACE_TCHAR *name = TAO_IFR_Service_Utils::int_to_string (count++);
-  this->config_->set_integer_value (this->sequences_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->set_integer_value (this->sequences_key_, ACE_TEXT ("count"), count);
 
   // Make new database entry.
   ACE_Configuration_Section_Key new_key;
-  this->config_->open_section (this->sequences_key_,
-                               name,
-                               true,
-                               new_key);
+  this->config_->open_section (this->sequences_key_, name, true, new_key);
 
   // Set the bound attribute.
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("bound"),
-                                    bound);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("bound"), bound);
 
   // Set the def_kind attribute.
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("def_kind"),
-                                    CORBA::dk_Sequence);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("def_kind"), CORBA::dk_Sequence);
 
   // Set the "name" for destroy to use.
-  this->config_->set_string_value (new_key,
-                                   ACE_TEXT ("name"),
-                                   name);
+  this->config_->set_string_value (new_key, ACE_TEXT ("name"), name);
 
   char *element_path =
     TAO_IFR_Service_Utils::reference_to_path (element_type);
 
   // To get key to element type.
-  this->config_->set_string_value (new_key,
-                                   ACE_TEXT ("element_path"),
-                                   ACE_TEXT_CHAR_TO_TCHAR (element_path));
+  this->config_->set_string_value (new_key, ACE_TEXT ("element_path"), ACE_TEXT_CHAR_TO_TCHAR (element_path));
 
   // Create the object reference.
   ACE_TString obj_id (ACE_TEXT ("sequences\\"));
@@ -373,58 +326,39 @@ TAO_Repository_i::create_sequence_i (CORBA::ULong bound,
 }
 
 CORBA::ArrayDef_ptr
-TAO_Repository_i::create_array (CORBA::ULong length,
-                                CORBA::IDLType_ptr element_type)
+TAO_Repository_i::create_array (CORBA::ULong length, CORBA::IDLType_ptr element_type)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::ArrayDef::_nil ());
 
-  return this->create_array_i (length,
-                               element_type);
+  return this->create_array_i (length, element_type);
 }
 
 CORBA::ArrayDef_ptr
-TAO_Repository_i::create_array_i (CORBA::ULong length,
-                                  CORBA::IDLType_ptr element_type)
+TAO_Repository_i::create_array_i (CORBA::ULong length, CORBA::IDLType_ptr element_type)
 {
   u_int count {};
-  this->config_->get_integer_value (this->arrays_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->get_integer_value (this->arrays_key_, ACE_TEXT ("count"), count);
 
   ACE_TCHAR *name = TAO_IFR_Service_Utils::int_to_string (count++);
-  this->config_->set_integer_value (this->arrays_key_,
-                                    ACE_TEXT ("count"),
-                                    count);
+  this->config_->set_integer_value (this->arrays_key_, ACE_TEXT ("count"), count);
 
   // Make new database entry.
   ACE_Configuration_Section_Key new_key;
-  this->config_->open_section (this->arrays_key_,
-                               name,
-                               true,
-                               new_key);
+  this->config_->open_section (this->arrays_key_, name, true, new_key);
 
   // Set the length attribute.
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("length"),
-                                    length);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("length"), length);
 
   // Set the def_kind attribute.
-  this->config_->set_integer_value (new_key,
-                                    ACE_TEXT ("def_kind"),
-                                    CORBA::dk_Array);
+  this->config_->set_integer_value (new_key, ACE_TEXT ("def_kind"), CORBA::dk_Array);
 
   // Set the "name" for destroy to use.
-  this->config_->set_string_value (new_key,
-                                   ACE_TEXT ("name"),
-                                   name);
+  this->config_->set_string_value (new_key, ACE_TEXT ("name"), name);
 
-  char *element_path =
-    TAO_IFR_Service_Utils::reference_to_path (element_type);
+  char *element_path = TAO_IFR_Service_Utils::reference_to_path (element_type);
 
   // To get key to element type.
-  this->config_->set_string_value (new_key,
-                                   ACE_TEXT ("element_path"),
-                                   ACE_TEXT_CHAR_TO_TCHAR (element_path));
+  this->config_->set_string_value (new_key, ACE_TEXT ("element_path"), ACE_TEXT_CHAR_TO_TCHAR (element_path));
 
   // Create the object reference.
   ACE_TString obj_id (ACE_TEXT ("arrays\\"));
@@ -439,13 +373,11 @@ TAO_Repository_i::create_array_i (CORBA::ULong length,
 }
 
 CORBA::FixedDef_ptr
-TAO_Repository_i::create_fixed (CORBA::UShort digits,
-                                CORBA::Short scale)
+TAO_Repository_i::create_fixed (CORBA::UShort digits, CORBA::Short scale)
 {
   TAO_IFR_WRITE_GUARD_RETURN (CORBA::FixedDef::_nil ());
 
-  return this->create_fixed_i (digits,
-                               scale);
+  return this->create_fixed_i (digits, scale);
 }
 
 CORBA::FixedDef_ptr
@@ -456,8 +388,7 @@ TAO_Repository_i::create_fixed_i (CORBA::UShort /* digits */,
 }
 
 int
-TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref,
-                             PortableServer::POA_ptr repo_poa)
+TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref, PortableServer::POA_ptr repo_poa)
 {
   this->repo_objref_ = repo_ref;
   this->repo_poa_ = repo_poa;
@@ -466,26 +397,20 @@ TAO_Repository_i::repo_init (CORBA::Repository_ptr repo_ref,
   ACE_Lock *lock {};
   if (OPTIONS::instance ()->enable_locking ())
     {
-      ACE_NEW_THROW_EX (lock,
-                        ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (lock, ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (), CORBA::NO_MEMORY ());
     }
   else
     {
-      ACE_NEW_THROW_EX (lock,
-                        ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX> (),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (lock, ACE_Lock_Adapter<ACE_SYNCH_NULL_MUTEX> (), CORBA::NO_MEMORY ());
     }
   this->lock_.reset (lock);
 
   // Resolve and narrow the TypeCodeFactory.
-  CORBA::Object_var object =
-    this->orb_->resolve_initial_references ("TypeCodeFactory");
+  CORBA::Object_var object = this->orb_->resolve_initial_references ("TypeCodeFactory");
 
   if (!CORBA::is_nil (object.in ()))
     {
-      this->tc_factory_ =
-        CORBA::TypeCodeFactory::_narrow (object.in ());
+      this->tc_factory_ = CORBA::TypeCodeFactory::_narrow (object.in ());
 
       if (CORBA::is_nil (this->tc_factory_.in ()))
         {
@@ -591,92 +516,54 @@ TAO_Repository_i::create_sections ()
                                        true,
                                        key);
 
-          this->config_->set_integer_value (key,
-                                            ACE_TEXT ("def_kind"),
-                                            CORBA::dk_Primitive);
+          this->config_->set_integer_value (key, ACE_TEXT ("def_kind"), CORBA::dk_Primitive);
 
-          this->config_->set_integer_value (key,
-                                            ACE_TEXT ("pkind"),
-                                            i);
+          this->config_->set_integer_value (key, ACE_TEXT ("pkind"), i);
         }
     }
 
-  this->config_->open_section (this->root_key_,
-                               ACE_TEXT ("strings"),
-                               true,
-                               this->strings_key_);
+  this->config_->open_section (this->root_key_, ACE_TEXT ("strings"), true, this->strings_key_);
 
-  this->config_->open_section (this->root_key_,
-                               ACE_TEXT ("wstrings"),
-                               true,
-                               this->wstrings_key_);
+  this->config_->open_section (this->root_key_, ACE_TEXT ("wstrings"), true, this->wstrings_key_);
 
-  this->config_->open_section (this->root_key_,
-                               ACE_TEXT ("fixeds"),
-                               true,
-                               this->fixeds_key_);
+  this->config_->open_section (this->root_key_, ACE_TEXT ("fixeds"), true, this->fixeds_key_);
 
-  this->config_->open_section (this->root_key_,
-                               ACE_TEXT ("arrays"),
-                               true,
-                               this->arrays_key_);
+  this->config_->open_section (this->root_key_, ACE_TEXT ("arrays"), true, this->arrays_key_);
 
-  this->config_->open_section (this->root_key_,
-                               ACE_TEXT ("sequences"),
-                               true,
-                               this->sequences_key_);
+  this->config_->open_section (this->root_key_, ACE_TEXT ("sequences"), true, this->sequences_key_);
 
   u_int count {};
 
   // If repository is not persistent, we need to set all
   // the "count" fields to 0. We test just one for existence.
-  status =
-    this->config_->get_integer_value (this->strings_key_,
-                                      ACE_TEXT ("count"),
-                                      count);
+  status = this->config_->get_integer_value (this->strings_key_, ACE_TEXT ("count"), count);
 
   if (status == -1) // Field "count" does not exist.
     {
-      this->config_->set_integer_value (this->strings_key_,
-                                        ACE_TEXT ("count"),
-                                        0);
+      this->config_->set_integer_value (this->strings_key_, ACE_TEXT ("count"), 0);
 
-      this->config_->set_integer_value (this->wstrings_key_,
-                                        ACE_TEXT ("count"),
-                                        0);
+      this->config_->set_integer_value (this->wstrings_key_, ACE_TEXT ("count"), 0);
 
-      this->config_->set_integer_value (this->fixeds_key_,
-                                        ACE_TEXT ("count"),
-                                        0);
+      this->config_->set_integer_value (this->fixeds_key_, ACE_TEXT ("count"), 0);
 
-      this->config_->set_integer_value (this->arrays_key_,
-                                        ACE_TEXT ("count"),
-                                        0);
+      this->config_->set_integer_value (this->arrays_key_, ACE_TEXT ("count"), 0);
 
-      this->config_->set_integer_value (this->sequences_key_,
-                                        ACE_TEXT ("count"),
-                                        0);
+      this->config_->set_integer_value (this->sequences_key_, ACE_TEXT ("count"), 0);
     }
 
   // The following are done because we are also a Container.
   this->repo_ = this;
   this->section_key_ = this->root_key_;
 
-  this->config_->set_string_value (this->section_key_,
-                                   ACE_TEXT ("absolute_name"),
-                                   ACE_TEXT (""));
+  this->config_->set_string_value (this->section_key_, ACE_TEXT ("absolute_name"), ACE_TEXT (""));
 
   this->config_->set_string_value (this->section_key_,
                                    ACE_TEXT ("id"),
                                    ACE_TEXT ("")); // required by spec
 
-  this->config_->set_string_value (this->section_key_,
-                                   ACE_TEXT ("name"),
-                                   ACE_TEXT (""));
+  this->config_->set_string_value (this->section_key_, ACE_TEXT ("name"), ACE_TEXT (""));
 
-  this->config_->set_integer_value (this->section_key_,
-                                    ACE_TEXT ("def_kind"),
-                                    CORBA::dk_Repository);
+  this->config_->set_integer_value (this->section_key_, ACE_TEXT ("def_kind"), CORBA::dk_Repository);
 
   return 0;
 }
@@ -688,33 +575,21 @@ TAO_Repository_i::create_servants_and_poas ()
   policies.length (5);
 
   // ID Assignment Policy.
-  policies[0] =
-    this->root_poa_->create_id_assignment_policy (PortableServer::USER_ID);
+  policies[0] = this->root_poa_->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Lifespan Policy.
-  policies[1] =
-    this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
+  policies[1] = this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
 
   // Request Processing Policy.
-  policies[2] =
-    this->root_poa_->create_request_processing_policy (
-        PortableServer::USE_DEFAULT_SERVANT
-      );
+  policies[2] = this->root_poa_->create_request_processing_policy (PortableServer::USE_DEFAULT_SERVANT );
 
   // Servant Retention Policy.
-  policies[3] =
-    this->root_poa_->create_servant_retention_policy (
-        PortableServer::NON_RETAIN
-      );
+  policies[3] = this->root_poa_->create_servant_retention_policy (PortableServer::NON_RETAIN );
 
   // Id Uniqueness Policy.
-  policies[4] =
-    this->root_poa_->create_id_uniqueness_policy (
-        PortableServer::MULTIPLE_ID
-      );
+  policies[4] = this->root_poa_->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID );
 
-  PortableServer::POAManager_var poa_manager =
-    this->root_poa_->the_POAManager ();
+  PortableServer::POAManager_var poa_manager = this->root_poa_->the_POAManager ();
 
 #define GEN_IR_OBJECT(name) \
   this-> name ## _poa_ = \

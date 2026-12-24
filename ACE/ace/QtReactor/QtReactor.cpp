@@ -245,9 +245,7 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
 }
 
 int
-ACE_QtReactor::set_enable_flag_by_mask (bool enabled,
-                                        ACE_HANDLE handle,
-                                        ACE_Reactor_Mask mask)
+ACE_QtReactor::set_enable_flag_by_mask (bool enabled, ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   QSocketNotifier *qs_not {};
 
@@ -358,8 +356,7 @@ ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
   // otherwise create a read notifier.
   if (this->read_notifier_.find (handle, qsock_notifier) == -1)
     {
-      ACE_NEW (qsock_notifier,
-               QSocketNotifier (static_cast<ACE_QT_HANDLE_TYPE> (handle), QSocketNotifier::Read, this));
+      ACE_NEW (qsock_notifier, QSocketNotifier (static_cast<ACE_QT_HANDLE_TYPE> (handle), QSocketNotifier::Read, this));
       this->read_notifier_.bind (handle, qsock_notifier);
 
 #ifdef ACE_HAS_QT5
@@ -430,22 +427,19 @@ ACE_QtReactor::destroy_notifiers_for_handle (ACE_HANDLE handle)
 
   if (this->read_notifier_.find (handle, qsock_notifier) != -1)
     {
-      this->read_notifier_.unbind (handle,
-                                   qsock_notifier);
+      this->read_notifier_.unbind (handle, qsock_notifier);
       delete qsock_notifier;
     }
 
   if (this->write_notifier_.find (handle, qsock_notifier) != -1)
     {
-      this->write_notifier_.unbind (handle,
-                                    qsock_notifier);
+      this->write_notifier_.unbind (handle, qsock_notifier);
       delete qsock_notifier;
     }
 
   if (this->exception_notifier_.find (handle, qsock_notifier) != -1)
     {
-      this->exception_notifier_.unbind (handle,
-                                        qsock_notifier);
+      this->exception_notifier_.unbind (handle, qsock_notifier);
       delete qsock_notifier;
     }
 }
@@ -457,9 +451,7 @@ ACE_QtReactor::register_handler_i (ACE_HANDLE handle, ACE_Event_Handler *handler
 
   this->create_notifiers_for_handle (handle);
 
-  int const result = ACE_Select_Reactor::register_handler_i (handle,
-                                                             handler,
-                                                             mask);
+  int const result = ACE_Select_Reactor::register_handler_i (handle, handler, mask);
   if (result == -1)
     {
       // Destroy notifiers only when there is no handler for the handle.
@@ -474,9 +466,7 @@ ACE_QtReactor::register_handler_i (ACE_HANDLE handle, ACE_Event_Handler *handler
 }
 
 int
-ACE_QtReactor::register_handler_i (ACE_Handle_Set const &handles,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+ACE_QtReactor::register_handler_i (ACE_Handle_Set const &handles, ACE_Event_Handler *handler, ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::register_handler_i (handles,
                                                  handler,
@@ -515,15 +505,11 @@ ACE_QtReactor::reset_timeout ()
       this->qtime_ = nullptr;
     }
 
-  ACE_Time_Value const *const max_wait_time =
-    this->timer_queue_->calculate_timeout (nullptr);
+  ACE_Time_Value const *const max_wait_time = this->timer_queue_->calculate_timeout (nullptr);
   if (max_wait_time != nullptr)
     {
       ACE_NEW (this->qtime_, QTimer);
-      QObject::connect (this->qtime_,
-                        SIGNAL (timeout ()),
-                        this,
-                        SLOT (timeout_event ()));
+      QObject::connect (this->qtime_, SIGNAL (timeout ()), this, SLOT (timeout_event ()));
 
 #if QT_VERSION >= 0x040000
       this->qtime_->setSingleShot (true);
@@ -541,15 +527,9 @@ ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
                                ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_QtReactor::schedule_timer");
-  ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token,
-                            ace_mon,
-                            this->token_,
-                            -1));
+  ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  long const result = ACE_Select_Reactor::schedule_timer (handler,
-                                                          arg,
-                                                          delay_time,
-                                                          interval);
+  long const result = ACE_Select_Reactor::schedule_timer (handler, arg, delay_time, interval);
   if (result == -1)
     {
       return -1;
@@ -560,13 +540,11 @@ ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
 }
 
 int
-ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_QtReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (handler,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (handler, dont_call_handle_close) == -1)
     {
       return -1;
     }
@@ -606,11 +584,7 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
 
   ACE_Time_Value const zero (ACE_Time_Value::zero);
-  if (ACE_OS::select (width,
-                      temp_set.rd_mask_,
-                      temp_set.wr_mask_,
-                      temp_set.ex_mask_,
-                      &zero) == -1)
+  if (ACE_OS::select (width, temp_set.rd_mask_, temp_set.wr_mask_, temp_set.ex_mask_, &zero) == -1)
     {
       return -1; // Bad file arguments...
     }
@@ -641,9 +615,7 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
 
 // mbrudka: who needs wait_for_multiple_events? It seems it's cargo load now!
 int
-ACE_QtReactor::wait_for_multiple_events (
-  ACE_Select_Reactor_Handle_Set &handle_set,
-  ACE_Time_Value *max_wait_time)
+ACE_QtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set, ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_QtReactor::wait_for_multiple_events");
 
@@ -657,9 +629,7 @@ ACE_QtReactor::wait_for_multiple_events (
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
     width = handle_set.select_width ();
 
-    nfound = QtWaitForMultipleEvents (width,
-                                      handle_set,
-                                      max_wait_time);
+    nfound = QtWaitForMultipleEvents (width, handle_set, max_wait_time);
   } while (nfound == -1 && this->handle_error () > 0);
 
   if (nfound > 0)

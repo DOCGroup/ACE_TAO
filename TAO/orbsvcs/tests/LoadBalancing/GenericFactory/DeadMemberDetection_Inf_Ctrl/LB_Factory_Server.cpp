@@ -146,16 +146,14 @@ LB_Factory_Server::init ()
                             -1);
         }
 
-      Factory *servant = new Factory (this->options_.server_id,
-                                      this->options_.pong_delay);
+      Factory *servant = new Factory (this->options_.server_id, this->options_.pong_delay);
       PortableServer::ServantBase_var owner_transfer (servant);
       obj = servant->_this ();
       PortableGroup::GenericFactory_var factory_obj = PortableGroup::GenericFactory::_narrow (obj.in ());
       CORBA::String_var ior =
         this->orb_->object_to_string (factory_obj.in ());
 
-      if (this->write_ior_to_file (ior.in (),
-                                   this->options_.factory_ior_file.c_str ()) != 0)
+      if (this->write_ior_to_file (ior.in (), this->options_.factory_ior_file.c_str ()) != 0)
       {
         return -1;
       }
@@ -171,10 +169,8 @@ LB_Factory_Server::init ()
           PortableServer::ServantBase_var simple_safe_servant = simple_servant;
 
           CORBA::Object_var direct_object = simple_servant->_this ();
-          CORBA::String_var direct_object_ior =
-            this->orb_->object_to_string (direct_object.in ());
-          if (this->write_ior_to_file (direct_object_ior.in (),
-                                       this->options_.direct_object_ior_file.c_str ()) != 0)
+          CORBA::String_var direct_object_ior = this->orb_->object_to_string (direct_object.in ());
+          if (this->write_ior_to_file (direct_object_ior.in (), this->options_.direct_object_ior_file.c_str ()) != 0)
           {
             return -1;
           }

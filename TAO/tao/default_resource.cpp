@@ -241,9 +241,7 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
         if (curarg < argc)
           {
             TAO_Protocol_Item *raw_item {};
-            ACE_NEW_RETURN (raw_item,
-                            TAO_Protocol_Item (ACE_TEXT_ALWAYS_CHAR(argv[curarg])),
-                            -1);
+            ACE_NEW_RETURN (raw_item, TAO_Protocol_Item (ACE_TEXT_ALWAYS_CHAR(argv[curarg])), -1);
             std::unique_ptr<TAO_Protocol_Item> item (raw_item);
             if (pset->insert (item.get ()) == -1)
               {
@@ -859,9 +857,7 @@ ACE_Reactor *
 TAO_Default_Resource_Factory::get_reactor ()
 {
   ACE_Reactor *raw_reactor {};
-  ACE_NEW_RETURN (raw_reactor,
-                  ACE_Reactor (this->allocate_reactor_impl (), true),
-                  nullptr);
+  ACE_NEW_RETURN (raw_reactor, ACE_Reactor (this->allocate_reactor_impl (), true), nullptr);
   std::unique_ptr<ACE_Reactor> reactor (raw_reactor);
 
   if (reactor->initialized () == 0)

@@ -24,33 +24,23 @@ ETCL_Literal_Constraint::String_Deleter::operator() (char *str) const noexcept
   ACE::strdelete (str);
 }
 
-ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    ACE_CDR::ULong uinteger)
-  : op_ (uinteger)
+ETCL_Literal_Constraint::ETCL_Literal_Constraint (ACE_CDR::ULong uinteger) : op_ (uinteger)
 {
 }
 
-ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    ACE_CDR::Long integer)
-  : op_ (integer)
+ETCL_Literal_Constraint::ETCL_Literal_Constraint (ACE_CDR::Long integer) : op_ (integer)
 {
 }
 
-ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    ACE_CDR::Boolean boolean)
-  : op_ (boolean)
+ETCL_Literal_Constraint::ETCL_Literal_Constraint (ACE_CDR::Boolean boolean) : op_ (boolean)
 {
 }
 
-ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    ACE_CDR::Double doub)
-  : op_ (doub)
+ETCL_Literal_Constraint::ETCL_Literal_Constraint (ACE_CDR::Double doub) : op_ (doub)
 {
 }
 
-ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    char const *str)
-  : op_ (String_Owner (ACE::strnew (str)))
+ETCL_Literal_Constraint::ETCL_Literal_Constraint (char const *str) : op_ (String_Owner (ACE::strnew (str)))
 {
 }
 

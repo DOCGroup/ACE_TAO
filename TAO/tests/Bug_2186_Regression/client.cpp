@@ -4,10 +4,7 @@
 #include <memory>
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            ACE_TCHAR const *&server_ior,
-            ACE_TCHAR const *&ior_output_file)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&server_ior, ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
   int c {};
@@ -43,8 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, server_ior, ior_output_file) != 0)
       {
@@ -81,14 +77,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), 1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

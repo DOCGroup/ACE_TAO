@@ -16,8 +16,7 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
-  Test_i (CORBA::ORB_ptr orb,
-          RTCORBA::PriorityBands const &bands);
+  Test_i (CORBA::ORB_ptr orb, RTCORBA::PriorityBands const &bands);
 
   void test_method (CORBA::Boolean client_propagated,
                     CORBA::Short priority) override;
@@ -172,8 +171,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands, ACE_TCHAR const *bands_file)
   //
   // Read bands from a file.
   //
-  FILE *file =
-    ACE_OS::fopen (bands_file, "r");
+  FILE *file = ACE_OS::fopen (bands_file, "r");
 
   if (file == nullptr)
   {
@@ -233,10 +231,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands, ACE_TCHAR const *bands_file)
 }
 
 int
-create_object (PortableServer::POA_ptr poa,
-               CORBA::ORB_ptr orb,
-               Test_i * const server_impl,
-               ACE_TCHAR const *filename)
+create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const server_impl, ACE_TCHAR const *filename)
 {
   // Register servant with the POA.
   PortableServer::ObjectId_var id;
@@ -253,27 +248,19 @@ create_object (PortableServer::POA_ptr poa,
   // Print ior to the file.
   if (filename != nullptr)
     {
-      std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-        ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
       if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             filename),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
         }
-      ACE_OS::fprintf (output_file.get (),
-                       "%s",
-                       ior.in ());
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
 
   return 0;
 }
 
 void
-object_activation_exception_test (RTPortableServer::POA_ptr poa,
-                                  Test_i * const server_impl,
-                                  CORBA::Short priority)
+object_activation_exception_test (RTPortableServer::POA_ptr poa, Test_i * const server_impl, CORBA::Short priority)
 {
   try
     {
@@ -345,8 +332,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Parse arguments.
       Server_Options options;
-      int result =
-        parse_args (argc, argv, options);
+      int result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -502,9 +488,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Activation with incorrect priority should fail.
       CORBA::Short const wrong_priority {10000};
-      object_activation_exception_test (rt_server_declared_poa.in (),
-                                        nullptr,
-                                        wrong_priority);
+      object_activation_exception_test (rt_server_declared_poa.in (), nullptr, wrong_priority);
 
       // Create first servant and register with <client_propagated_poa>.
       Test_i server_impl (orb.in (),
@@ -564,8 +548,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          exception._tao_print_exception (
-            "Unexpected exception caught in Banded_Connections test server:");
+          exception._tao_print_exception ("Unexpected exception caught in Banded_Connections test server:");
           return -1;
         }
     }

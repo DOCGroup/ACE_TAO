@@ -1664,9 +1664,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
                                                + this->terminated_thr_list_.size ()],
                     -1);
 #else
-    ACE_NEW_RETURN (copy_table_raw,
-                    ACE_Thread_Descriptor_Base [this->thr_list_.size ()],
-                    -1);
+    ACE_NEW_RETURN (copy_table_raw, ACE_Thread_Descriptor_Base [this->thr_list_.size ()], -1);
 #endif /* !ACE_HAS_VXTHREADS */
     copy_table.reset (copy_table_raw);
 
@@ -1970,9 +1968,7 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
                                                 + this->terminated_thr_list_.size ()],
                     -1);
 #else
-    ACE_NEW_RETURN (copy_table_raw,
-                    ACE_Thread_Descriptor_Base [this->thr_list_.size ()],
-                    -1);
+    ACE_NEW_RETURN (copy_table_raw, ACE_Thread_Descriptor_Base [this->thr_list_.size ()], -1);
 #endif /* !ACE_HAS_VXTHREADS */
     copy_table.reset (copy_table_raw);
 

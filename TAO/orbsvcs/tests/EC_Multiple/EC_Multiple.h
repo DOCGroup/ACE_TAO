@@ -254,10 +254,8 @@ private:
   bool short_circuit_;
 
   /// Servant owners; each cookie points to its stable slot in these arrays.
-  std::array<PortableServer::Servant_var<Test_Supplier>,
-             Test_ECG::MAX_SUPPLIERS> suppliers_;
-  std::array<PortableServer::Servant_var<Test_Consumer>,
-             Test_ECG::MAX_CONSUMERS> consumers_;
+  std::array<PortableServer::Servant_var<Test_Supplier>, Test_ECG::MAX_SUPPLIERS> suppliers_;
+  std::array<PortableServer::Servant_var<Test_Consumer>, Test_ECG::MAX_CONSUMERS> consumers_;
 
   /// @todo Group the high- and low-priority configuration into named structs.
   /// Number of high-priority suppliers.

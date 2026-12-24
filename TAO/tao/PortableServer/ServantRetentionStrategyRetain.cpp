@@ -865,15 +865,9 @@ namespace TAO
         }
 
       // Remember params for potentially invoking <key_to_object> later.
-      this->poa_->key_to_object_params_.set (system_id,
-                                             intf,
-                                             nullptr,
-                                             true,
-                                             priority,
-                                             true);
+      this->poa_->key_to_object_params_.set (system_id, intf, nullptr, true, priority, true);
 
-      return this->poa_->invoke_key_to_object_helper_i (intf,
-                                                        user_id);
+      return this->poa_->invoke_key_to_object_helper_i (intf, user_id);
     }
 
 #if !defined (CORBA_E_MICRO)

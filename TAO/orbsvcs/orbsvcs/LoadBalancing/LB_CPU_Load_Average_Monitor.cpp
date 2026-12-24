@@ -122,22 +122,13 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
   // defined.
 
   // Obtain the load average directly from the `/proc' filesystem.
-  std::unique_ptr<FILE, int (*) (FILE *)> s (
-    ACE_OS::fopen ("/proc/loadavg", "r"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> s (ACE_OS::fopen ("/proc/loadavg", "r"), ACE_OS::fclose);
 
   if (!s)
-    throw CORBA::NO_IMPLEMENT (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        errno),
-      CORBA::COMPLETED_NO);
+    throw CORBA::NO_IMPLEMENT (CORBA::SystemException::_tao_minor_code (TAO::VMCID, errno), CORBA::COMPLETED_NO);
 
   if (std::fscanf (s.get (), "%lf", loadavg) != 1)
-    throw CORBA::NO_IMPLEMENT (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        errno),
-      CORBA::COMPLETED_NO);
+    throw CORBA::NO_IMPLEMENT (CORBA::SystemException::_tao_minor_code (TAO::VMCID, errno), CORBA::COMPLETED_NO);
 
   int const samples = 1;
 

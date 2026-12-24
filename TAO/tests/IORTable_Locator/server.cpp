@@ -75,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      simple::SimpleTest_T_var const the_server =
-        simple::SimpleTest_T::_narrow (object.in ());
+      simple::SimpleTest_T_var const the_server = simple::SimpleTest_T::_narrow (object.in ());
 
       CORBA::String_var const test_ior = orb->object_to_string (the_server.in ());
 
@@ -84,9 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create task.
       Task *task {};
-      ACE_NEW_RETURN (task,
-                      Task (orb.in (), test_ior.in ()),
-                      1);
+      ACE_NEW_RETURN (task, Task (orb.in (), test_ior.in ()), 1);
       IORTable::Locator_var const iorloc_transfer (task);
 
       // Resolve the IORTable and set the locator

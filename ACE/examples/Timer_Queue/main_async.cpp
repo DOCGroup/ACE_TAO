@@ -21,8 +21,7 @@ using ASYNC_TIMER_QUEUE_TEST_DRIVER = Timer_Queue_Test_Driver<Async_Timer_Queue 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  std::unique_ptr<ASYNC_TIMER_QUEUE_TEST_DRIVER> driver (
-    new (std::nothrow) Async_Timer_Queue_Test_Driver);
+  std::unique_ptr<ASYNC_TIMER_QUEUE_TEST_DRIVER> driver (new (std::nothrow) Async_Timer_Queue_Test_Driver);
   if (!driver)
   {
     return -1;

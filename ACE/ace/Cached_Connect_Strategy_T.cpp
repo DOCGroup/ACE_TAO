@@ -34,7 +34,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),
-                     ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>\n")));
+                     ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, "
+                               "ATTRIBUTES, MUTEX>\n")));
     }
 }
 
@@ -53,7 +54,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
  bool reuse_addr,
  int flags,
  int perms,
- ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
+ ACE_Hash_Map_Entry<
+   ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+   std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   ACE_UNUSED_ARG (remote_addr);
@@ -147,7 +150,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
  bool reuse_addr,
  int flags,
  int perms,
- ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
+ ACE_Hash_Map_Entry<
+   ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+   std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   REFCOUNTED_HASH_RECYCLABLE_ADDRESS search_addr (remote_addr);
@@ -491,7 +496,9 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::find (ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR> &search_addr,
-                                              ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry)
+                                              ACE_Hash_Map_Entry<
+                                                ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
+                                                std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry)
 {
   using CONNECTION_CACHE_BUCKET_ITERATOR =
     ACE_Hash_Map_Bucket_Iterator<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,

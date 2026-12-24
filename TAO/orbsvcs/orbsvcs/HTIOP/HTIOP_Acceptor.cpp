@@ -404,15 +404,11 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   this->endpoint_count_ = 1;  // Only one hostname to store
 
   ACE::HTBP::Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE::HTBP::Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE::HTBP::Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
@@ -426,20 +422,14 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
                       this->hostname_in_ior_.c_str ()));
         }
 
-      if (this->hostname (orb_core,
-                          addr,
-                          this->hosts_[0],
-                          this->hostname_in_ior_.c_str ()) != 0)
+      if (this->hostname (orb_core, addr, this->hosts_[0], this->hostname_in_ior_.c_str ()) != 0)
       {
         return -1;
       }
     }
   else
     {
-      if (this->hostname (orb_core,
-                          addr,
-                          this->hosts_[0],
-                          specified_hostname) != 0)
+      if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname) != 0)
       {
         return -1;
       }
@@ -496,15 +486,11 @@ TAO::HTIOP::Acceptor::open_default (TAO_ORB_Core *orb_core,
     {
       this->endpoint_count_ = 1;
       ACE::HTBP::Addr *addrs {};
-      ACE_NEW_RETURN (addrs,
-                      ACE::HTBP::Addr[this->endpoint_count_],
-                      -1);
+      ACE_NEW_RETURN (addrs, ACE::HTBP::Addr[this->endpoint_count_], -1);
       this->addrs_.reset (addrs);
 
       char **hosts {};
-      ACE_NEW_RETURN (hosts,
-                      char *[this->endpoint_count_],
-                      -1);
+      ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
       this->hosts_.reset (hosts);
 
       std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
@@ -543,21 +529,15 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
                             ACE_Reactor *reactor)
 {
   CREATION_STRATEGY *creation_strategy {};
-  ACE_NEW_RETURN (creation_strategy,
-                  CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (creation_strategy, CREATION_STRATEGY (this->orb_core_), -1);
   this->creation_strategy_.reset (creation_strategy);
 
   CONCURRENCY_STRATEGY *concurrency_strategy {};
-  ACE_NEW_RETURN (concurrency_strategy,
-                  CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, CONCURRENCY_STRATEGY (this->orb_core_), -1);
   this->concurrency_strategy_.reset (concurrency_strategy);
 
   ACCEPT_STRATEGY *accept_strategy {};
-  ACE_NEW_RETURN (accept_strategy,
-                  ACCEPT_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (accept_strategy, ACCEPT_STRATEGY (this->orb_core_), -1);
   this->accept_strategy_.reset (accept_strategy);
 
   if (this->base_acceptor_.open (addr,
@@ -570,8 +550,7 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
-                          ACE_TEXT ("- %p"),
-                          ACE_TEXT ("cannot open acceptor")));
+                          ACE_TEXT ("- %p"), ACE_TEXT ("cannot open acceptor")));
         }
       return -1;
     }
@@ -714,8 +693,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
 
   ACE_INET_Addr *inet_addrs {};
 
-  int const result = ACE::get_ip_interfaces (if_cnt,
-                                             inet_addrs);
+  int const result = ACE::get_ip_interfaces (if_cnt, inet_addrs);
   std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs { inet_addrs };
 
   if (result != 0 && errno != ENOTSUP)
@@ -738,9 +716,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
       if_cnt = 1; // Force the network interface count to be one.
       safe_if_addrs.reset ();
       inet_addrs = nullptr;
-      ACE_NEW_RETURN (inet_addrs,
-                      ACE_INET_Addr[if_cnt],
-                      -1);
+      ACE_NEW_RETURN (inet_addrs, ACE_INET_Addr[if_cnt], -1);
       safe_if_addrs.reset (inet_addrs);
     }
 
@@ -766,15 +742,11 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
     }
 
   ACE::HTBP::Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE::HTBP::Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE::HTBP::Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
@@ -802,10 +774,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
                           ACE_TEXT ("Overriding address in IOR with %C\n"),
                           this->hostname_in_ior_.c_str ()));
             }
-          if (this->hostname (orb_core,
-                              inet_addrs[i],
-                              this->hosts_[host_cnt],
-                              this->hostname_in_ior_.c_str ()) != 0)
+          if (this->hostname (orb_core, inet_addrs[i], this->hosts_[host_cnt], this->hostname_in_ior_.c_str ()) != 0)
           {
             return -1;
           }

@@ -338,9 +338,11 @@ int run_main (int, ACE_TCHAR *[])
                     , (int)addr_port_in6->sin6_scope_id, (int)check_in6->sin6_scope_id));
 
                   ACE_ERROR((LM_DEBUG, ACE_TEXT ("  addr_port_in6->sin6_addr=")));
-                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const *>(&addr_port_in6->sin6_addr), sizeof(addr_port_in6->sin6_addr)));
+                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const *>(&addr_port_in6->sin6_addr),
+                                sizeof(addr_port_in6->sin6_addr)));
                   ACE_ERROR((LM_DEBUG, ACE_TEXT ("  check_in6->sin6_addr=")));
-                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const *>(&check_in6->sin6_addr), sizeof(check_in6->sin6_addr)));
+                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const *>(&check_in6->sin6_addr),
+                                sizeof(check_in6->sin6_addr)));
                 }
               }
 #endif

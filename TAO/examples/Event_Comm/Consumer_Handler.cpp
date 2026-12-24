@@ -2,9 +2,7 @@
 #include "tao/ORB_Core.h"
 
 int
-Consumer_Handler::init (int argc,
-                        ACE_TCHAR *argv[],
-                        ShutdownCallback *shutdown_callback)
+Consumer_Handler::init (int argc, ACE_TCHAR *argv[], ShutdownCallback *shutdown_callback)
 {
   char const *filtering_criteria = "";
 

@@ -135,10 +135,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   attrs.sched_policy (sched_policy);
 
   int const hi_prio = ACE_Sched_Params::priority_max (sched_policy);
-  int const me_prio = ACE_Sched_Params::previous_priority (sched_policy,
-                                                           hi_prio);
-  int const lo_prio = ACE_Sched_Params::previous_priority (sched_policy,
-                                                           me_prio);
+  int const me_prio = ACE_Sched_Params::previous_priority (sched_policy, hi_prio);
+  int const lo_prio = ACE_Sched_Params::previous_priority (sched_policy, me_prio);
 
   config_info[0].preemption_priority_ = 1;
   config_info[0].thread_priority_ = hi_prio;
@@ -155,8 +153,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
   attrs.config_info_set_ = config_info;
 
   ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n"));
-  std::unique_ptr<Kokyu::Dispatcher> disp (
-    Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
+  std::unique_ptr<Kokyu::Dispatcher> disp (Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
   if (!disp)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Unable to create dispatcher\n"), 1);

@@ -196,9 +196,7 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_FlReactor::register_handler_i");
 
-  if (ACE_Select_Reactor::register_handler_i (handle,
-                                               handler,
-                                               mask) == -1)
+  if (ACE_Select_Reactor::register_handler_i (handle, handler, mask) == -1)
     {
       return -1;
     }
@@ -229,10 +227,7 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
 
   if (condition != 0)
     {
-      Fl::add_fd (to_fl_fd (handle),
-                  condition,
-                  ACE_FlReactor::fl_io_proc,
-                  this);
+      Fl::add_fd (to_fl_fd (handle), condition, ACE_FlReactor::fl_io_proc, this);
     }
   return 0;
 }
@@ -261,8 +256,7 @@ ACE_FlReactor::remove_handler_i (ACE_HANDLE handle,
   Fl::remove_fd (to_fl_fd (handle));
 
   // Now let the reactor do its work.
-  return ACE_Select_Reactor::remove_handler_i (handle,
-                                               mask);
+  return ACE_Select_Reactor::remove_handler_i (handle, mask);
 }
 
 int
@@ -279,15 +273,12 @@ ACE_FlReactor::remove_handler_i (ACE_Handle_Set const &handles,
 void
 ACE_FlReactor::reset_timeout ()
 {
-  ACE_Time_Value const *const max_wait_time =
-    this->timer_queue_->calculate_timeout (nullptr);
+  ACE_Time_Value const *const max_wait_time = this->timer_queue_->calculate_timeout (nullptr);
   if (max_wait_time != nullptr)
     {
       float const timeout = max_wait_time->sec ()
         + max_wait_time->usec () / 1000000.0F;
-      Fl::add_timeout (timeout,
-                       ACE_FlReactor::fl_timeout_proc,
-                       this);
+      Fl::add_timeout (timeout, ACE_FlReactor::fl_timeout_proc, this);
     }
 }
 
@@ -332,13 +323,11 @@ ACE_FlReactor::schedule_timer (ACE_Event_Handler *event_handler,
 }
 
 int
-ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_FlReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (handler,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (handler, dont_call_handle_close) == -1)
     {
       return -1;
     }
@@ -348,15 +337,11 @@ ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler,
 }
 
 int
-ACE_FlReactor::cancel_timer (long timer_id,
-                             void const **arg,
-                             int dont_call_handle_close)
+ACE_FlReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_FlReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (timer_id,
-                                        arg,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (timer_id, arg, dont_call_handle_close) == -1)
     {
       return -1;
     }

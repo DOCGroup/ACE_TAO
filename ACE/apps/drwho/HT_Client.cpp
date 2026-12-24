@@ -15,8 +15,7 @@ HT_Client::insert (char const *key_name, int max_len)
 
   // This is tricky...
 
-  for (prpp = std::addressof (
-         this->hash_table[ACE::hash_pjw (key_name) % HASH_TABLE_SIZE]);
+  for (prpp = std::addressof (this->hash_table[ACE::hash_pjw (key_name) % HASH_TABLE_SIZE]);
        *prpp != nullptr
          && std::strncmp ((*prpp)->get_login (),
                           key_name, max_len) != 0;

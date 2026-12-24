@@ -96,9 +96,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   // startup the first consumer
   // _connect() transfers the servant's initial reference to its POA.
   Notify_Sequence_Push_Consumer* consumer_1 {};
-  ACE_NEW_THROW_EX (consumer_1,
-    Notify_Sequence_Push_Consumer (options.low, options.high, client),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (consumer_1, Notify_Sequence_Push_Consumer (options.low, options.high, client), CORBA::NO_MEMORY ());
   consumer_1->init (client.root_poa ());
 
   consumer_1->_connect (admin);
@@ -118,12 +116,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", true);
+    CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("MyEventChannel", true);
 
     CORBA::ORB_ptr const orb = client.orb ();
-    CORBA::Object_var object =
-      orb->string_to_object (client.options ().ior);
+    CORBA::Object_var object = orb->string_to_object (client.options ().ior);
 
     sig_var sig = sig::_narrow (object.in ());
 
@@ -134,11 +130,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (client.options ().filter)
     {
-      CosNotifyFilter::FilterFactory_var ffact =
-        ec->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var ffact = ec->default_filter_factory ();
 
-      CosNotifyFilter::Filter_var filter =
-        ffact->create_filter ("TCL");
+      CosNotifyFilter::Filter_var filter = ffact->create_filter ("TCL");
 
       ACE_ASSERT (!CORBA::is_nil (filter.in ()));
 

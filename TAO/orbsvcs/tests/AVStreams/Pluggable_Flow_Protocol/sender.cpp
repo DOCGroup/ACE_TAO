@@ -122,8 +122,7 @@ Sender::init (int argc,
   flow_spec.length (1);
   flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
 
-  TAO_MMDevice * const sender_mmdevice =
-    new (std::nothrow) TAO_MMDevice (std::addressof (this->endpoint_strategy_));
+  TAO_MMDevice * const sender_mmdevice = new (std::nothrow) TAO_MMDevice (std::addressof (this->endpoint_strategy_));
   if (sender_mmdevice == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Unable to allocate sender MMDevice\n"), -1);
@@ -174,10 +173,7 @@ Sender::pace_data ()
       for (;;)
         {
           this->mb_.reset ();
-          size_t const bytes_read = std::fread (this->mb_.wr_ptr (),
-                                                     1,
-                                                     this->mb_.size (),
-                                                     this->input_file_.get ());
+          size_t const bytes_read = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
           if (bytes_read == 0)
             {
               if (std::ferror (this->input_file_.get ()))

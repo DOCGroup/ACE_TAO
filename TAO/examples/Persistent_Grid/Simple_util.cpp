@@ -126,9 +126,7 @@ Server<Servant>::init (char const *servant_name,
 
       if (this->ior_output_file_)
         {
-          ACE_OS::fprintf (this->ior_output_file_.get (),
-                           "%s",
-                           str.in ());
+          ACE_OS::fprintf (this->ior_output_file_.get (), "%s", str.in ());
           this->ior_output_file_.reset ();
         }
     }

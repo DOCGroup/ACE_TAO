@@ -8,10 +8,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-RTCP_Channel_In::RTCP_Channel_In (ACE_UINT32 ssrc,
-                                  ACE_Addr const *peer_addr)
- : remote_ssrc_ (ssrc),
-   cname_ ("")
+RTCP_Channel_In::RTCP_Channel_In (ACE_UINT32 ssrc, ACE_Addr const *peer_addr) : remote_ssrc_ (ssrc), cname_ ("")
 {
   ACE_INET_Addr const *const_inet_addr = dynamic_cast<ACE_INET_Addr const *> (peer_addr);
 

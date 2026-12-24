@@ -271,8 +271,7 @@ RND_Driver::timer (RtecEventComm::Event const &e)
         ACE_SupplierQOS_Factory qos;
         qos.insert (0, base_type, 0, 1);
 
-        this->suppliers_[supplier_index]->connect (this->supplier_admin_.in (),
-                                      qos.get_SupplierQOS ());
+        this->suppliers_[supplier_index]->connect (this->supplier_admin_.in (), qos.get_SupplierQOS ());
       }
       break;
 
@@ -286,8 +285,7 @@ RND_Driver::timer (RtecEventComm::Event const &e)
         qos.start_disjunction_group ();
         qos.insert_type (base_type, 0);
 
-        this->consumers_[consumer_index]->connect (this->consumer_admin_.in (),
-                                      qos.get_ConsumerQOS ());
+        this->consumers_[consumer_index]->connect (this->consumer_admin_.in (), qos.get_ConsumerQOS ());
       }
       break;
 

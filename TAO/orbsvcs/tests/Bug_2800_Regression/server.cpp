@@ -101,8 +101,7 @@ int TestTask::svc ()
 
       CORBA::String_var const ior = orb_->object_to_string (obj.in ());
       {
-        File_Ptr const output_file (
-          ACE_OS::fopen (options_.ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        File_Ptr const output_file (ACE_OS::fopen (options_.ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

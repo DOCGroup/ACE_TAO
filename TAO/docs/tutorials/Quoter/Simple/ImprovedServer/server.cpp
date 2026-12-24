@@ -45,14 +45,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       cin >> price;
       cin.ignore (1, '\n');
 
-      PortableServer::ServantBase_var servant =
-        new Quoter_Stock_i (symbol.data (), full_name.data (), price);
+      PortableServer::ServantBase_var servant = new Quoter_Stock_i (symbol.data (), full_name.data (), price);
 
-      PortableServer::ObjectId_var oid =
-        PortableServer::string_to_ObjectId (symbol.data ());
+      PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId (symbol.data ());
 
-      stock_factory_poa->activate_object_with_id (oid.in (),
-                                                  servant.in ());
+      stock_factory_poa->activate_object_with_id (oid.in (), servant.in ());
     }
 
     // Create the servant

@@ -40,8 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // This path points to either the default literal or an argv entry.
       ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
-      CORBA::Object_var const obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 

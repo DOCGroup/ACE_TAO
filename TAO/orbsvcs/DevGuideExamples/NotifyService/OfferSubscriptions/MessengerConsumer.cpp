@@ -42,16 +42,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNotifyChannelAdmin::AdminID admin_id;
       CosNotifyChannelAdmin::InterFilterGroupOperator ifgop = CosNotifyChannelAdmin::AND_OP;
-      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
-        event_channel->new_for_consumers (ifgop, admin_id);
+      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin = event_channel->new_for_consumers (ifgop, admin_id);
       if (CORBA::is_nil (consumer_admin.in ()))
         {
           std::cerr << "Unable to find consumer admin" << std::endl;
           return 1;
         }
 
-      PortableServer::Servant_var<StructuredEventConsumer_i> servant =
-        new StructuredEventConsumer_i (orb.in ());
+      PortableServer::Servant_var<StructuredEventConsumer_i> servant = new StructuredEventConsumer_i (orb.in ());
       CosNotifyComm::StructuredPushConsumer_var consumer = servant->_this ();
 
       CosNotifyChannelAdmin::ProxyID proxy_id;

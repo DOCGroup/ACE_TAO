@@ -32,8 +32,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       std::unique_ptr<Foo_Bar> servant_owner {foobar_impl};
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (servant_owner.get ());
+      PortableServer::ObjectId_var id = root_poa->activate_object (servant_owner.get ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

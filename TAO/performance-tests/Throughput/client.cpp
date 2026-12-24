@@ -111,8 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           // convert to microseconds
           ACE_UINT32 const usecs = ACE_UINT32 (elapsed_time / gsf);
 
-          double bytes =
-            (1000000.0 * options.message_count * message_size) / usecs;
+          double bytes = (1000000.0 * options.message_count * message_size) / usecs;
           double kbytes = bytes / 1024;
           double mbytes = kbytes / 1024;
           double mbits  = bytes * 8 / 1000000;

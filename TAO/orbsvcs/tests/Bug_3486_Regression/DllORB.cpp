@@ -20,8 +20,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
       ACE_Arg_Shifter as (argc, argv);
       while (as.is_anything_left ())
         {
-          ACE_TCHAR const * const current_arg =
-            as.get_the_parameter (ACE_TEXT ("-NumThreads"));
+          ACE_TCHAR const * const current_arg = as.get_the_parameter (ACE_TEXT ("-NumThreads"));
           if (current_arg != nullptr)
             {
               int const num = ACE_OS::atoi (current_arg);

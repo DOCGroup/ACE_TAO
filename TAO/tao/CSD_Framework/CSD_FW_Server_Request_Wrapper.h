@@ -85,9 +85,7 @@ namespace TAO
       /// code to determine whether the arguments are in the operation_details_
       /// object or should be demarshalled from the incoming_ stream in the request_
       /// object.
-      bool clone (TAO_Operation_Details *& from,
-                  TAO_Operation_Details *& to,
-                  TAO_InputCDR* & cdr);
+      bool clone (TAO_Operation_Details *& from, TAO_Operation_Details *& to, TAO_InputCDR* & cdr);
 
       /// Clone the TAO_Tagged_Profile object.
       void clone (TAO_Tagged_Profile& from, TAO_Tagged_Profile& to);

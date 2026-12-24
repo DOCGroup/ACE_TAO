@@ -59,13 +59,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::Object_var object (orb->resolve_initial_references ("RootPOA"));
-      PortableServer::POA_var const poa (
-        PortableServer::POA::_narrow (object.in ()));
+      PortableServer::POA_var const poa (PortableServer::POA::_narrow (object.in ()));
       PortableServer::POAManager_var const manager (poa->the_POAManager ());
       manager->activate ();
 
-      object = orb->string_to_object (
-        ACE_TEXT_ALWAYS_CHAR (options.ior_input_file.c_str ()));
+      object = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (options.ior_input_file.c_str ()));
       Inner_var const peer (Inner::_narrow (object.in ()));
       if (CORBA::is_nil (peer.in ()))
         {
@@ -87,8 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       object = poa->id_to_reference (oid.in ());
       CORBA::String_var const ior (orb->object_to_string (object.in ()));
 
-      std::string const ior_name (
-        ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()));
+      std::string const ior_name (ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()));
       std::ofstream ior_file (ior_name);
       if (!ior_file)
         {

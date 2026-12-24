@@ -170,9 +170,7 @@ Worker_Thread::svc ()
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -215,8 +213,7 @@ Task::svc ()
 
       CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
-      object =
-        this->orb_->string_to_object (this->options_.ior);
+      object = this->orb_->string_to_object (this->options_.ior);
 
       test_var const test = test::_narrow (object.in ());
 
@@ -234,12 +231,7 @@ Task::svc ()
 
       CORBA::PolicyList policies;
 
-      result =
-        get_priority_bands ("client",
-                            this->options_.bands_file,
-                            rt_orb.in (),
-                            policies,
-                            this->options_.debug);
+      result = get_priority_bands ("client", this->options_.bands_file, rt_orb.in (), policies, this->options_.debug);
       if (result != 0)
       {
         return result;
@@ -264,10 +256,7 @@ Task::svc ()
                                this->options_.iterations));
         }
 
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
 
       for (std::unique_ptr<Worker_Thread> const &worker : workers)
         {
@@ -326,9 +315,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (),
-                 options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

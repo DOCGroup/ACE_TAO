@@ -87,8 +87,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::bind_i (EXT_ID const &ext_id,
 {
   // Try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id,
-                                            slot);
+  int result = this->find_and_return_index (ext_id, slot);
 
   if (result == 0)
     {
@@ -98,8 +97,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::bind_i (EXT_ID const &ext_id,
   else
     {
       // We didn't find the key.
-      return this->shared_bind (ext_id,
-                                int_id);
+      return this->shared_bind (ext_id, int_id);
     }
 }
 
@@ -284,8 +282,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
 {
   // First try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id,
-                                            slot);
+  int result = this->find_and_return_index (ext_id, slot);
   if (result == 0)
     {
       // We found it, so make copies of the old entries and rebind
@@ -304,20 +301,16 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
   else
     {
       // We didn't find it, so let's add it.
-      return this->shared_bind (ext_id,
-                                int_id);
+      return this->shared_bind (ext_id, int_id);
     }
 }
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> int
-ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
-                                                     INT_ID const &int_id,
-                                                     INT_ID &old_int_id)
+ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id, INT_ID const &int_id, INT_ID &old_int_id)
 {
   // First try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id,
-                                            slot);
+  int result = this->find_and_return_index (ext_id, slot);
   if (result == 0)
     {
       // We found it, so make copies of the old entries and rebind
@@ -335,19 +328,16 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
   else
     {
       // We didn't find it, so let's add it.
-      return this->shared_bind (ext_id,
-                                int_id);
+      return this->shared_bind (ext_id, int_id);
     }
 }
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> int
-ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
-                                                     INT_ID const &int_id)
+ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id, INT_ID const &int_id)
 {
   // First try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id,
-                                            slot);
+  int result = this->find_and_return_index (ext_id, slot);
   if (result == 0)
     {
       // We found it, so rebind current entries.
@@ -363,19 +353,16 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
   else
     {
       // We didn't find it, so let's add it.
-      return this->shared_bind (ext_id,
-                                int_id);
+      return this->shared_bind (ext_id, int_id);
     }
 }
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> int
-ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::trybind_i (EXT_ID const &ext_id,
-                                                      INT_ID &int_id)
+ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::trybind_i (EXT_ID const &ext_id, INT_ID &int_id)
 {
   // Try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id,
-                                            slot);
+  int result = this->find_and_return_index (ext_id, slot);
   if (result == 0)
     {
       // Key was found.  Make a copy of value, but *don't* update
@@ -386,8 +373,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::trybind_i (EXT_ID const &ext_id,
   else
     {
       // We didn't find it, so let's bind it!
-      return this->bind_i (ext_id,
-                           int_id);
+      return this->bind_i (ext_id, int_id);
     }
 }
 
@@ -462,8 +448,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::find_i (EXT_ID const &ext_id,
 {
   // Try to find the key.
   ACE_UINT32 slot {};
-  int result = this->find_and_return_index (ext_id,
-                                            slot);
+  int result = this->find_and_return_index (ext_id, slot);
   if (result == 0)
     {
       // Key was found.  Make a copy of value.
@@ -474,8 +459,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::find_i (EXT_ID const &ext_id,
 }
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> int
-ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::unbind_and_return_index (EXT_ID const &ext_id,
-                                                                    ACE_UINT32 &slot)
+ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::unbind_and_return_index (EXT_ID const &ext_id, ACE_UINT32 &slot)
 {
   // Try to find the key.
   int result = this->find_and_return_index (ext_id,
@@ -544,9 +528,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
     }
 
   // Allocate new memory.
-  ACE_ALLOCATOR_RETURN (temp,
-                        static_cast<ENTRY *> (this->allocator_->malloc (new_size * sizeof (ENTRY))),
-                        -1);
+  ACE_ALLOCATOR_RETURN (temp, static_cast<ENTRY *> (this->allocator_->malloc (new_size * sizeof (ENTRY))), -1);
 
   ACE_UINT32 copied_occupied {};
   ACE_UINT32 copied_free {};
@@ -663,8 +645,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::free_search_structure ()
           ENTRY *ss = std::addressof (this->search_structure_[i]);
           // The "if" second argument results in a no-op instead of
           // deallocation.
-          ACE_DES_FREE_TEMPLATE2 (ss, ACE_NOOP,
-                                  ACE_Map_Entry, EXT_ID, INT_ID);
+          ACE_DES_FREE_TEMPLATE2 (ss, ACE_NOOP, ACE_Map_Entry, EXT_ID, INT_ID);
         }
 
       // Actually free the memory.

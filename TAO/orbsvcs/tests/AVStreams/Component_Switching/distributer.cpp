@@ -343,16 +343,13 @@ Distributer::init (int argc,
   ACE_CString const distributer_name (this->options_.distributer_name.c_str ());
 
   // Bind to sender.
-  this->connection_manager_.bind_to_sender (sender_name,
-                                            distributer_name,
-                                            distributer_receiver_mmdevice.in ());
+  this->connection_manager_.bind_to_sender (sender_name, distributer_name, distributer_receiver_mmdevice.in ());
 
   // Connect to sender.
   this->connection_manager_.connect_to_sender ();
 
   // Bind to receivers.
-  this->connection_manager_.bind_to_receivers (distributer_name,
-                                               distributer_sender_mmdevice.in ());
+  this->connection_manager_.bind_to_receivers (distributer_name, distributer_sender_mmdevice.in ());
 
   // Connect to receivers
   this->connection_manager_.connect_to_receivers ();
@@ -379,11 +376,9 @@ Distributer::shut_down ()
       DISTRIBUTER::instance ()->connection_manager ().unbind_receiver (sender_name,
                                                                        distributer_name,
                                                                        receiver_mmdevice.in ());
-      AVStreams::MMDevice_var sender_mmdevice =
-        this->distributer_sender_mmdevice_->_this ();
+      AVStreams::MMDevice_var sender_mmdevice = this->distributer_sender_mmdevice_->_this ();
 
-      DISTRIBUTER::instance ()->connection_manager ().unbind_sender (distributer_name,
-                                                                     sender_mmdevice.in ());
+      DISTRIBUTER::instance ()->connection_manager ().unbind_sender (distributer_name, sender_mmdevice.in ());
     }
   catch (CORBA::Exception const &ex)
     {

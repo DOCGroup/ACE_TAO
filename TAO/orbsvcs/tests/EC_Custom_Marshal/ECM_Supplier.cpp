@@ -76,8 +76,7 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 
       if (this->pid_file_name_ != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> pid (
-            ACE_OS::fopen (this->pid_file_name_, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> pid (ACE_OS::fopen (this->pid_file_name_, "w"), ACE_OS::fclose);
           if (pid != nullptr)
             {
               ACE_OS::fprintf (pid.get (), "%ld\n",
@@ -299,10 +298,7 @@ ECMS_Driver::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr channel)
 
       this->suppliers_[i] = std::make_unique<Test_Supplier> (*this);
 
-      this->suppliers_[i]->connect (name.c_str (),
-                                    this->event_a_,
-                                    this->event_b_,
-                                    channel);
+      this->suppliers_[i]->connect (name.c_str (), this->event_a_, this->event_b_, channel);
     }
 }
 

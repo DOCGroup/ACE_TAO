@@ -61,8 +61,7 @@ public:
   {
     time_t const epoch = static_cast<timespec_t> (current_time).tv_sec;
 
-    TemperatureSensor const *const_sensor =
-      static_cast<TemperatureSensor const *> (arg);
+    TemperatureSensor const *const_sensor = static_cast<TemperatureSensor const *> (arg);
     TemperatureSensor *const sensor = const_cast<TemperatureSensor *> (const_sensor);
 
     int const query_count = sensor->querySensor ();
@@ -116,8 +115,7 @@ public:
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  std::unique_ptr<TemperatureQueryHandler> const temperatureMonitor =
-    std::make_unique<TemperatureQueryHandler> ();
+  std::unique_ptr<TemperatureQueryHandler> const temperatureMonitor = std::make_unique<TemperatureQueryHandler> ();
 
   // Listing 2 code/ch07
   // Listing 2
@@ -125,8 +123,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Time_Value const initialDelay {3};
   ACE_Time_Value const intervalOne {5};
   // Listing 3 code/ch07
-  std::unique_ptr<TemperatureSensor> const sensorOne =
-    std::make_unique<TemperatureSensor> ("Kitchen");
+  std::unique_ptr<TemperatureSensor> const sensorOne = std::make_unique<TemperatureSensor> ("Kitchen");
 
   long const timer_id_one = ACE_Reactor::instance ()->schedule_timer (
     temperatureMonitor.get (), sensorOne.get (), initialDelay, intervalOne);
@@ -134,15 +131,13 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACE_Time_Value const intervalTwo {4};
   // Listing 4 code/ch07
-  std::unique_ptr<TemperatureSensor> const sensorTwo =
-    std::make_unique<TemperatureSensor> ("Foyer");
+  std::unique_ptr<TemperatureSensor> const sensorTwo = std::make_unique<TemperatureSensor> ("Foyer");
 
   long const timer_id_two = ACE_Reactor::instance ()->schedule_timer (
     temperatureMonitor.get (), sensorTwo.get (), initialDelay, intervalTwo);
   // Listing 4
 
-  std::unique_ptr<SigintHandler> const handleExit =
-    std::make_unique<SigintHandler> ();
+  std::unique_ptr<SigintHandler> const handleExit = std::make_unique<SigintHandler> ();
 
   ACE_Reactor::instance ()->register_handler (SIGINT,
                                               handleExit.get ());

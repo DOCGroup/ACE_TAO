@@ -41,8 +41,7 @@ TAO_CEC_TypedProxyPushConsumer::TAO_CEC_TypedProxyPushConsumer
   try{
     // tempporary fix, should put this into some init function.
 
-    this->oid_ =
-      this->default_POA_->activate_object (this->dsi_impl_.get ());
+    this->oid_ = this->default_POA_->activate_object (this->dsi_impl_.get ());
   }
   catch (...){
   }

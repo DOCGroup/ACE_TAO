@@ -114,8 +114,7 @@ run_one_test (interop::WChar_Passer_ptr server,
     case ANY_WCHAR_FROM_SERVER:
       {
         CORBA::WChar wc {};
-        CORBA::Any_var const test = server->any_from_server (data_set,
-                                                             interop::is_wchar);
+        CORBA::Any_var const test = server->any_from_server (data_set, interop::is_wchar);
         if (test >>= CORBA::Any::to_wchar(wc))
           {
             return ref.match_wchar (data_set, wc);
@@ -131,8 +130,7 @@ run_one_test (interop::WChar_Passer_ptr server,
     case ANY_WSTRING_FROM_SERVER:
       {
         CORBA::WChar const *ws {};
-        CORBA::Any_var const test = server->any_from_server (data_set,
-                                                             interop::is_wstring);
+        CORBA::Any_var const test = server->any_from_server (data_set, interop::is_wstring);
         if (test >>= ws)
           {
             return ref.match_wstring (data_set, ws);
@@ -158,8 +156,7 @@ run_one_test (interop::WChar_Passer_ptr server,
         bool result = true;
 
         for (CORBA::ULong i = 0; i < wsList->length (); ++i)
-          result &= ref.match_wstring (data_set,
-                                       wsList[i].st_string.in ());
+          result &= ref.match_wstring (data_set, wsList[i].st_string.in ());
 
         return result;
       }

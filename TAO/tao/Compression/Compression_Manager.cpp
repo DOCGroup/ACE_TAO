@@ -118,8 +118,7 @@ namespace TAO
       result->length (length);
 
       for (CORBA::ULong i {}; i < length; ++i)
-        result[i] = ::Compression::CompressorFactory::_duplicate (
-          this->factories_[i]);
+        result[i] = ::Compression::CompressorFactory::_duplicate (this->factories_[i]);
     }
 
     return result._retn ();

@@ -111,11 +111,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (client.options ().use_filter)
       {
-        CosNotifyFilter::FilterFactory_var ffact =
-          ec->default_filter_factory ();
+        CosNotifyFilter::FilterFactory_var ffact = ec->default_filter_factory ();
 
-        CosNotifyFilter::Filter_var filter =
-          ffact->create_filter (grammar);
+        CosNotifyFilter::Filter_var filter = ffact->create_filter (grammar);
 
         if (CORBA::is_nil (filter.in ()))
           {
@@ -140,8 +138,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::ORB_ptr const orb = client.orb ();
 
-    CORBA::Object_var object =
-      orb->string_to_object (client.options ().ior);
+    CORBA::Object_var object = orb->string_to_object (client.options ().ior);
 
     sig_var sig = sig::_narrow (object.in ());
 

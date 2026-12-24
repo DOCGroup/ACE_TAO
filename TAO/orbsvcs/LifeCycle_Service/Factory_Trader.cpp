@@ -153,10 +153,7 @@ Factory_Trader::query (std::string const & constraint)
                          policySeq,         // Policy
                          specifiedProps,    // Specified Properties
                          1,                 // Number of wanted results
-                         offer_seq.out (),
-                         offer_iterator.out (),
-                         policy_names.out ()
-                         );
+                         offer_seq.out (), offer_iterator.out (), policy_names.out () );
 
       // Check if an offer was made
       if (offer_seq.ptr () != nullptr)

@@ -48,8 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // it. It uses the "RootPOA" for dispatching its calls. There are
       // a number of ways this can be done different. Refer to "Advanced
       // CORBA Programming with C++" chapter 11 for more information.
-      PortableServer::ObjectId_var id =
-        poa->activate_object (simple.in ());
+      PortableServer::ObjectId_var id = poa->activate_object (simple.in ());
 
       CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 

@@ -408,9 +408,7 @@ TAO_AV_UDP_QoS_Flow_Handler::change_qos (AVStreams::QoS new_qos)
 
       ACE_Flow_Spec *ace_flow_spec;
 
-      ACE_NEW_RETURN (ace_flow_spec,
-                      ACE_Flow_Spec,
-                      -1);
+      ACE_NEW_RETURN (ace_flow_spec, ACE_Flow_Spec, -1);
 
       this->translate (new_qos.QoSParams,
                        ace_flow_spec);
@@ -490,8 +488,7 @@ TAO_AV_UDP_QoS_Flow_Handler::set_remote_address (ACE_Addr *address)
 
   this->peer_addr_ = *inet_addr;
 
-  TAO_AV_UDP_QoS_Transport *transport =
-    dynamic_cast<TAO_AV_UDP_QoS_Transport*> (this->transport_.get ());
+  TAO_AV_UDP_QoS_Transport *transport = dynamic_cast<TAO_AV_UDP_QoS_Transport*> (this->transport_.get ());
 
   if (this->entry_->role () == TAO_FlowSpec_Entry::TAO_AV_PRODUCER)
     {
@@ -624,9 +621,7 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
                                   -1);
               else
                 if (TAO_debug_level > 0)
-                  ORBSVCS_DEBUG ((LM_DEBUG,
-                              "Using ACE_OS::sendto () : Bytes sent : %B",
-                              bytes_sent));
+                  ORBSVCS_DEBUG ((LM_DEBUG, "Using ACE_OS::sendto () : Bytes sent : %B", bytes_sent));
 
               if (n < 1)
                 {
@@ -656,9 +651,7 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
                           -1);
       else
         if( TAO_debug_level > 0)
-          ORBSVCS_DEBUG ((LM_DEBUG,
-                      "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %B",
-                      bytes_sent));
+          ORBSVCS_DEBUG ((LM_DEBUG, "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %B", bytes_sent));
 
       if (n < 1)
         {
@@ -714,18 +707,14 @@ TAO_AV_UDP_QoS_Transport::send (iovec const *iov,
   else
   {
     if( TAO_debug_level > 0)
-       ORBSVCS_DEBUG ((LM_DEBUG,
-                   "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %B",
-                   bytes_sent));
+       ORBSVCS_DEBUG ((LM_DEBUG, "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %B", bytes_sent));
   }
 
   return bytes_sent;
 }
 
 ssize_t
-TAO_AV_UDP_QoS_Transport::recv (char *buf,
-                                size_t len,
-                                ACE_Time_Value *)
+TAO_AV_UDP_QoS_Transport::recv (char *buf, size_t len, ACE_Time_Value *)
 {
   return this->handler_->get_socket ()->recv (buf, len,this->peer_addr_);
 }
@@ -768,8 +757,7 @@ TAO_AV_UDP_QoS_Acceptor::activate_svc_handler (TAO_AV_UDP_QoS_Flow_Handler *hand
 
   TAO_AV_UDP_QoS_Session_Helper helper;
 
-  result = helper.activate_qos_handler (handler->qos_session (),
-                                        handler);
+  result = helper.activate_qos_handler (handler->qos_session (), handler);
   if (result == -1)
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
                        "Error in registering the Decorator with the Reactor\n"),
@@ -865,9 +853,7 @@ TAO_AV_UDP_QoS_Acceptor::open_i (ACE_INET_Addr *inet_addr)
   //                                  callback);
   ACE_INET_Addr *local_addr;
 
-  ACE_NEW_RETURN (local_addr,
-                  ACE_INET_Addr (*inet_addr),
-                  -1);
+  ACE_NEW_RETURN (local_addr, ACE_INET_Addr (*inet_addr), -1);
 
   ACE_QoS_Params qos_params;
 
@@ -1083,9 +1069,7 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
       local_addr = dynamic_cast<ACE_INET_Addr*> (entry->get_peer_addr ());
     }
   else
-    ACE_NEW_RETURN (local_addr,
-                    ACE_INET_Addr ("0"),
-                    -1);
+    ACE_NEW_RETURN (local_addr, ACE_INET_Addr ("0"), -1);
 
   TAO_AV_Flow_Handler *flow_handler {};
 
@@ -1185,8 +1169,7 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
 
   handler->qos_session (this->qos_session_);
 
-  ACE_QoS_Manager const qos_manager =
-    handler->get_socket ()->qos_manager ();
+  ACE_QoS_Manager const qos_manager = handler->get_socket ()->qos_manager ();
   this->qos_manager_ = qos_manager;
 
   AVStreams::QoS qos;
@@ -1196,9 +1179,7 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
   if (qos_available == 0)
     {
       ACE_Flow_Spec* ace_flow_spec;
-      ACE_NEW_RETURN (ace_flow_spec,
-                      ACE_Flow_Spec,
-                      -1);
+      ACE_NEW_RETURN (ace_flow_spec, ACE_Flow_Spec, -1);
 
       handler->translate (qos.QoSParams,
                           ace_flow_spec);

@@ -72,9 +72,7 @@ Object_B_Server::init (int argc,
 
   if (this->ior_output_file_)
     {
-      ACE_OS::fprintf (this->ior_output_file_.get (),
-                       "%s",
-                       str.in ());
+      ACE_OS::fprintf (this->ior_output_file_.get (), "%s", str.in ());
       this->ior_output_file_.reset ();
     }
 

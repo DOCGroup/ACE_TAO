@@ -34,11 +34,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::ACE_Timeprobe_Ex (u_long size)
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::
-ACE_Timeprobe_Ex (ALLOCATOR *allocator,
-               u_long size)
-  : lock_ (),
-    max_size_ (size),
-    allocator_ (allocator)
+ACE_Timeprobe_Ex (ALLOCATOR *allocator, u_long size) : lock_ (), max_size_ (size), allocator_ (allocator)
 {
   ACE_timeprobe_t *temp {};
   //FUZZ: disable check_for_lack_ACE_OS

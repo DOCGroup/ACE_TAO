@@ -515,10 +515,7 @@ Controller_impl::find (CCS::Controller::SearchSeq& slist)
                 : slist[i].key.model_desc ();
 
             // Find first matching device (if any).
-            where = std::find_if (
-                        m_assets.cbegin (), m_assets.cend (),
-                        StrFinder (sc, search_str)
-                    );
+            where = std::find_if (m_assets.cbegin (), m_assets.cend (), StrFinder (sc, search_str) );
 
             // While there are matches...
             while (where != m_assets.cend ()) {
@@ -537,10 +534,7 @@ Controller_impl::find (CCS::Controller::SearchSeq& slist)
                 ++num_found;
 
                 // Find next matching device with this key.
-                where = std::find_if (
-                            ++where, m_assets.cend (),
-                            StrFinder (sc, search_str)
-                        );
+                where = std::find_if (++where, m_assets.cend (), StrFinder (sc, search_str) );
             }
         }
     }

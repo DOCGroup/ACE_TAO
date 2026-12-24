@@ -40,8 +40,7 @@ protected:
   /// The proxy supplier ID.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  void offer_change (CosNotification::EventTypeSeq const &added,
-                     CosNotification::EventTypeSeq const &removed) override;
+  void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
   void push (CORBA::Any const &event) override;
   void disconnect_push_consumer () override;

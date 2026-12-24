@@ -9,8 +9,7 @@
 class Temperature_Monitor
 {
 public:
-  Temperature_Monitor (Temperature_Monitor_Options const &opt,
-                       Naming_Context &naming_context);
+  Temperature_Monitor (Temperature_Monitor_Options const &opt, Naming_Context &naming_context);
   Temperature_Monitor (Temperature_Monitor const &) = delete;
   Temperature_Monitor &operator= (Temperature_Monitor const &) = delete;
   Temperature_Monitor (Temperature_Monitor &&) = delete;

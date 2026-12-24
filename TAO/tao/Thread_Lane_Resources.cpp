@@ -37,8 +37,7 @@ TAO_Thread_Lane_Resources::TAO_Thread_Lane_Resources (
 TAO_Thread_Lane_Resources::~TAO_Thread_Lane_Resources () = default;
 
 void
-TAO_Thread_Lane_Resources::Allocator_Deleter::operator() (
-    ACE_Allocator *allocator) const
+TAO_Thread_Lane_Resources::Allocator_Deleter::operator() (ACE_Allocator *allocator) const
 {
   if (allocator != nullptr)
     {
@@ -91,8 +90,7 @@ TAO_Thread_Lane_Resources::acceptor_registry ()
             *this->orb_core_.resource_factory ();
 
           // Ask it to create a new acceptor registry.
-          this->acceptor_registry_.reset (
-            resource_factory.get_acceptor_registry ());
+          this->acceptor_registry_.reset (resource_factory.get_acceptor_registry ());
         }
     }
 
@@ -181,8 +179,7 @@ TAO_Thread_Lane_Resources::input_cdr_dblock_allocator ()
 
       if (this->input_cdr_dblock_allocator_ == nullptr)
         {
-          this->input_cdr_dblock_allocator_.reset (
-            this->resource_factory ()->input_cdr_dblock_allocator ());
+          this->input_cdr_dblock_allocator_.reset (this->resource_factory ()->input_cdr_dblock_allocator ());
         }
     }
 
@@ -199,8 +196,7 @@ TAO_Thread_Lane_Resources::input_cdr_buffer_allocator ()
 
       if (this->input_cdr_buffer_allocator_ == nullptr)
         {
-          this->input_cdr_buffer_allocator_.reset (
-            this->resource_factory ()->input_cdr_buffer_allocator ());
+          this->input_cdr_buffer_allocator_.reset (this->resource_factory ()->input_cdr_buffer_allocator ());
         }
     }
 
@@ -217,8 +213,7 @@ TAO_Thread_Lane_Resources::input_cdr_msgblock_allocator ()
 
       if (this->input_cdr_msgblock_allocator_ == nullptr)
         {
-          this->input_cdr_msgblock_allocator_.reset (
-            this->resource_factory ()->input_cdr_msgblock_allocator ());
+          this->input_cdr_msgblock_allocator_.reset (this->resource_factory ()->input_cdr_msgblock_allocator ());
         }
     }
 
@@ -235,8 +230,7 @@ TAO_Thread_Lane_Resources::transport_message_buffer_allocator ()
 
       if (this->transport_message_buffer_allocator_ == nullptr)
         {
-          this->transport_message_buffer_allocator_.reset (
-            this->resource_factory ()->input_cdr_dblock_allocator ());
+          this->transport_message_buffer_allocator_.reset (this->resource_factory ()->input_cdr_dblock_allocator ());
         }
     }
 
@@ -253,8 +247,7 @@ TAO_Thread_Lane_Resources::output_cdr_dblock_allocator ()
 
       if (this->output_cdr_dblock_allocator_ == nullptr)
         {
-          this->output_cdr_dblock_allocator_.reset (
-            this->resource_factory ()->output_cdr_dblock_allocator ());
+          this->output_cdr_dblock_allocator_.reset (this->resource_factory ()->output_cdr_dblock_allocator ());
         }
     }
 
@@ -271,8 +264,7 @@ TAO_Thread_Lane_Resources::output_cdr_buffer_allocator ()
 
       if (this->output_cdr_buffer_allocator_ == nullptr)
         {
-          this->output_cdr_buffer_allocator_.reset (
-            this->resource_factory ()->output_cdr_buffer_allocator ());
+          this->output_cdr_buffer_allocator_.reset (this->resource_factory ()->output_cdr_buffer_allocator ());
         }
     }
 
@@ -289,8 +281,7 @@ TAO_Thread_Lane_Resources::output_cdr_msgblock_allocator ()
 
       if (this->output_cdr_msgblock_allocator_ == nullptr)
         {
-          this->output_cdr_msgblock_allocator_.reset (
-            this->resource_factory ()->output_cdr_msgblock_allocator ());
+          this->output_cdr_msgblock_allocator_.reset (this->resource_factory ()->output_cdr_msgblock_allocator ());
         }
     }
 
@@ -307,8 +298,7 @@ TAO_Thread_Lane_Resources::amh_response_handler_allocator ()
 
       if (this->amh_response_handler_allocator_ == nullptr)
         {
-          this->amh_response_handler_allocator_.reset (
-            this->resource_factory ()->amh_response_handler_allocator ());
+          this->amh_response_handler_allocator_.reset (this->resource_factory ()->amh_response_handler_allocator ());
         }
     }
 
@@ -325,8 +315,7 @@ TAO_Thread_Lane_Resources::ami_response_handler_allocator ()
 
       if (this->ami_response_handler_allocator_ == nullptr)
         {
-          this->ami_response_handler_allocator_.reset (
-            this->resource_factory ()->ami_response_handler_allocator ());
+          this->ami_response_handler_allocator_.reset (this->resource_factory ()->ami_response_handler_allocator ());
         }
     }
 
@@ -341,10 +330,7 @@ TAO_Thread_Lane_Resources::open_acceptor_registry (TAO_EndpointSet const &endpoi
   TAO_Acceptor_Registry &ar = this->acceptor_registry ();
 
   // Open it.
-  return ar.open (std::addressof (this->orb_core_),
-                  this->leader_follower ().reactor (),
-                  endpoint_set,
-                  ignore_address);
+  return ar.open (std::addressof (this->orb_core_), this->leader_follower ().reactor (), endpoint_set, ignore_address);
 }
 
 TAO_Resource_Factory *
@@ -408,9 +394,7 @@ TAO_Thread_Lane_Resources::shutdown_reactor ()
 {
   TAO_Leader_Follower &leader_follower = this->leader_follower ();
 
-  ACE_GUARD (TAO_SYNCH_MUTEX,
-             ace_mon,
-             leader_follower.lock ());
+  ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, leader_follower.lock ());
 
   ACE_Reactor *reactor = leader_follower.reactor ();
 

@@ -59,10 +59,8 @@ public:
 
   /// @name The RtecUDPAdmin::AddrServer methods
   /// @{
-  void get_addr (RtecEventComm::EventHeader const &header,
-                 RtecUDPAdmin::UDP_Addr_out addr) override;
-  void get_address (RtecEventComm::EventHeader const &header,
-                    RtecUDPAdmin::UDP_Address_out addr6) override;
+  void get_addr (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Addr_out addr) override;
+  void get_address (RtecEventComm::EventHeader const &header, RtecUDPAdmin::UDP_Address_out addr6) override;
 
   /// Prints out complete content of the address server. Useful for
   /// debugging.

@@ -183,28 +183,24 @@ Manipulation::perform_iteration (unsigned int *seed,
       TimeBase::TimeT value {};
           any <<= value;
 
-          policy_type =
-            Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE;
+          policy_type = Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE;
         }
       else if (type == 1)
         {
           TAO::BufferingConstraint value {};
           any <<= value;
 
-          policy_type =
-            TAO::BUFFERING_CONSTRAINT_POLICY_TYPE;
+          policy_type = TAO::BUFFERING_CONSTRAINT_POLICY_TYPE;
         }
       else // type == 2 (or something else)
         {
       Messaging::SyncScope value {};
           any <<= value;
 
-          policy_type =
-            Messaging::SYNC_SCOPE_POLICY_TYPE;
+          policy_type = Messaging::SYNC_SCOPE_POLICY_TYPE;
         }
 
-      policy = this->orb_->create_policy (policy_type,
-                                          any);
+      policy = this->orb_->create_policy (policy_type, any);
 
       CORBA::SetOverrideType override_type = CORBA::SET_OVERRIDE;
       if (operation == ADD_OBJECT_POLICY
@@ -221,51 +217,43 @@ Manipulation::perform_iteration (unsigned int *seed,
       if (operation == ADD_OBJECT_POLICY
           || operation == SET_OBJECT_POLICY)
         {
-          CORBA::Object_var tmp =
-            this->test_->_set_policy_overrides (policy_list,
-                                                override_type);
+          CORBA::Object_var tmp = this->test_->_set_policy_overrides (policy_list, override_type);
         }
       else if (operation == ADD_CURRENT_POLICY
                || operation == SET_CURRENT_POLICY)
         {
-          policy_current->set_policy_overrides (policy_list,
-                                                override_type);
+          policy_current->set_policy_overrides (policy_list, override_type);
         }
       else
         {
           // operation == ADD_CURRENT_POLICY
           // || operation == SET_CURRENT_POLICY)
-          policy_manager->set_policy_overrides (policy_list,
-                                                override_type);
+          policy_manager->set_policy_overrides (policy_list, override_type);
         }
       policy_list[0]->destroy ();
     }
   else if (operation == SAVE_CURRENT_POLICIES)
     {
       CORBA::PolicyTypeSeq types;
-      policies =
-        policy_current->get_policy_overrides (types);
+      policies = policy_current->get_policy_overrides (types);
     }
   else if (operation == SAVE_MANAGER_POLICIES)
     {
       CORBA::PolicyTypeSeq types;
-      policies =
-        policy_manager->get_policy_overrides (types);
+      policies = policy_manager->get_policy_overrides (types);
     }
   else if (operation == RESTORE_CURRENT_POLICIES)
     {
       if (policies.ptr () != nullptr)
         {
-          policy_current->set_policy_overrides (policies.in (),
-                                                CORBA::SET_OVERRIDE);
+          policy_current->set_policy_overrides (policies.in (), CORBA::SET_OVERRIDE);
         }
     }
   else // operation == RESTORE_MANAGER_POLICIES)
     {
       if (policies.ptr () != nullptr)
         {
-          policy_manager->set_policy_overrides (policies.in (),
-                                                CORBA::SET_OVERRIDE);
+          policy_manager->set_policy_overrides (policies.in (), CORBA::SET_OVERRIDE);
         }
     }
 }
@@ -275,13 +263,10 @@ Manipulation::svc ()
 {
   try
     {
-      unsigned int seed =
-        static_cast<unsigned int> (ACE_OS::gethrtime ());
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("ORBPolicyManager");
+      unsigned int seed = static_cast<unsigned int> (ACE_OS::gethrtime ());
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("PolicyCurrent");
@@ -292,10 +277,7 @@ Manipulation::svc ()
       CORBA::PolicyList_var policies;
       for (int i = 0; i < this->niterations_; ++i)
         {
-          this->perform_iteration (&seed,
-                                   policies,
-                                   policy_manager.in (),
-                                   policy_current.in ());
+          this->perform_iteration (&seed, policies, policy_manager.in (), policy_current.in ());
         }
     }
   catch (CORBA::Exception const& ex)

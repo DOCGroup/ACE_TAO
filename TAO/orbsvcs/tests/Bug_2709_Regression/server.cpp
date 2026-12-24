@@ -35,9 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb (
-        CORBA::ORB_init (satc.get_argc (),
-                         satc.get_TCHAR_argv ()));
+      CORBA::ORB_var sorb (CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv ()));
 
       if (parse_args (argc, argv, ior_output_file) != 0)
       {
@@ -46,10 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         ACE_Manual_Event me;
 
-        Server_Task server_task (ACE_TString (ior_output_file),
-                                 sorb.in (),
-                                 me,
-                                 ACE_Thread_Manager::instance ());
+        Server_Task server_task (ACE_TString (ior_output_file), sorb.in (), me, ACE_Thread_Manager::instance ());
 
         if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, true) == -1)
           {

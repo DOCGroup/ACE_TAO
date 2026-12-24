@@ -362,10 +362,7 @@ performance_consumer (void * args)
   timer.stop ();
   ACE_Time_Value tv;
   timer.elapsed_time (tv);
-  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6u, %6Lu, %f"),
-              local_count,
-              tv.msec (),
-              (ACE_timer_t) tv.msec () / local_count));
+  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6u, %6Lu, %f"), local_count, tv.msec (), (ACE_timer_t) tv.msec () / local_count));
 
   ACE_TEST_ASSERT (local_count == expected_count);
   return 0;
@@ -426,10 +423,7 @@ performance_producer (void *args)
   timer.stop ();
   ACE_Time_Value tv;
   timer.elapsed_time (tv);
-  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6d, %6Lu, %f, "),
-              local_count,
-              tv.msec (),
-              (ACE_timer_t) tv.msec () / local_count));
+  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6d, %6Lu, %f, "), local_count, tv.msec (), (ACE_timer_t) tv.msec () / local_count));
 
   ACE_TEST_ASSERT (local_count == expected_count);
   return 0;

@@ -59,9 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Transfer the servant pointer to its reference-counted owner below.
       Test_i *test_impl {};
-      ACE_NEW_RETURN (test_impl,
-                      Test_i (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (test_impl, Test_i (orb.in ()), 1);
 
       PortableServer::ServantBase_var const owner_transfer (test_impl);
 

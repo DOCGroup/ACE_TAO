@@ -85,9 +85,7 @@ Test_Unbounded_WString::run_sii_test (Param_Test_ptr objref)
     {
       CORBA::WString_out const str_out (this->out_);
 
-      this->ret_ = objref->test_unbounded_wstring (this->in_.in (),
-                                                   this->inout_.inout (),
-                                                   str_out);
+      this->ret_ = objref->test_unbounded_wstring (this->in_.in (), this->inout_.inout (), str_out);
 
       return 0;
     }

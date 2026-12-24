@@ -26,8 +26,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
   ACE_Message_Block_Unique_Ptr mb {raw_message_block};
 
   char const *command_sequence = "CommandSeq#14";
-  int const written = std::snprintf (mb->wr_ptr (), mb->space (), "%s",
-                                     command_sequence);
+  int const written = std::snprintf (mb->wr_ptr (), mb->space (), "%s", command_sequence);
   if (written < 0 || static_cast<size_t> (written) >= mb->space ())
   {
     return -1;

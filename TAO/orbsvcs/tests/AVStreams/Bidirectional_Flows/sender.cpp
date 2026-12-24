@@ -241,23 +241,16 @@ Sender::init (int argc,
 
   // Register the sender mmdevice object with the ORB
   TAO_MMDevice *sender_mmdevice {};
-  ACE_NEW_RETURN (sender_mmdevice,
-                  TAO_MMDevice (std::addressof (this->endpoint_strategy_)),
-                  -1);
+  ACE_NEW_RETURN (sender_mmdevice, TAO_MMDevice (std::addressof (this->endpoint_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_mmdevice =
-    sender_mmdevice;
+  PortableServer::ServantBase_var safe_mmdevice = sender_mmdevice;
 
-  AVStreams::MMDevice_var mmdevice =
-    sender_mmdevice->_this ();
+  AVStreams::MMDevice_var mmdevice = sender_mmdevice->_this ();
 
-  ACE_NEW_RETURN (this->streamctrl_,
-                  TAO_StreamCtrl,
-                  -1);
+  ACE_NEW_RETURN (this->streamctrl_, TAO_StreamCtrl, -1);
 
-  PortableServer::ServantBase_var safe_streamctrl =
-    this->streamctrl_;
+  PortableServer::ServantBase_var safe_streamctrl = this->streamctrl_;
 
   // Bind/Connect the sender and receiver MMDevices.
   CORBA::Boolean bind_result =
@@ -304,10 +297,7 @@ Sender::pace_data ()
       while (true)
         {
           // Read from the file into a message block.
-          size_t const n = std::fread (this->mb_.wr_ptr (),
-                                            1,
-                                            this->mb_.size (),
-                                            this->input_file_.get ());
+          size_t const n = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
           if (n == 0)
             {

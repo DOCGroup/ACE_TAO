@@ -96,9 +96,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   CosNotifyFilter::Filter_ptr filter)
 {
   Notify_Push_Consumer* consumer {};
-  ACE_NEW_THROW_EX (consumer,
-                    Notify_Push_Consumer (client),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (consumer, Notify_Push_Consumer (client), CORBA::NO_MEMORY ());
 
   consumer->init (client.root_poa ());
 
@@ -122,8 +120,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CosNotifyChannelAdmin::EventChannel_var ec =
             client.create_event_channel ("MyEventChannel", true);
 
-          CORBA::Object_var object =
-            client.orb ()->string_to_object (client.options ().ior);
+          CORBA::Object_var object = client.orb ()->string_to_object (client.options ().ior);
 
           sig_var sig = sig::_narrow (object.in ());
 

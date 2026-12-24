@@ -26,9 +26,7 @@
 class Custom_Handler
 {
     public:
-        Custom_Handler (
-          ACE_Time_Value const &expiration_time,
-          std::shared_ptr<std::atomic<long>> const &id);
+        Custom_Handler (ACE_Time_Value const &expiration_time, std::shared_ptr<std::atomic<long>> const &id);
         virtual ~Custom_Handler ();
         Custom_Handler (Custom_Handler const &) = delete;
         Custom_Handler (Custom_Handler &&) = delete;

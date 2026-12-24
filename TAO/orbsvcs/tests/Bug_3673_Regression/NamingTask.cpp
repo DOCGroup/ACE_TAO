@@ -56,14 +56,7 @@ int NamingTask::svc ()
 
       // We are not going to look for other naming servers.
       TAO_Naming_Server naming;
-      if (naming.init (this->orb_.in (),
-                       poa.in (),
-                       ACE_DEFAULT_MAP_SIZE,
-                       0,
-                       false,
-                       0,
-                       TAO_NAMING_BASE_ADDR,
-                       0) == 0)
+      if (naming.init (this->orb_.in (), poa.in (), ACE_DEFAULT_MAP_SIZE, 0, false, 0, TAO_NAMING_BASE_ADDR, 0) == 0)
         {
           ACE_DEBUG ((LM_DEBUG, "The Naming Service Task is ready.\n"));
           this->ior_ = naming.naming_service_ior ();

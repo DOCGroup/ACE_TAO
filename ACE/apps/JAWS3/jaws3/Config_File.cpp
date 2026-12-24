@@ -261,8 +261,7 @@ void
 JAWS_Config_File_Impl::reset ()
 {
   this->strings_ = std::make_unique<JAWS_strings> ();
-  this->symbols_ = std::make_unique<JAWS_Symbol_Table> (
-    JAWS_CONFIG_FILE_SYMBOL_TABLE_SIZE);
+  this->symbols_ = std::make_unique<JAWS_Symbol_Table> (JAWS_CONFIG_FILE_SYMBOL_TABLE_SIZE);
   this->parse_file ();
 }
 

@@ -505,8 +505,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
             {
               // cgi path next points to an ``absolute'' path
               extra_path_info = uri_string;
-              in_cgi_path =
-                (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
+              in_cgi_path = (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
             }
           else
             {
@@ -695,8 +694,7 @@ HTTP_Request::path (char const *uri_string)
             }
           else
             {
-              std::string const username_string (username,
-                                                 static_cast<size_t> (file_name - username));
+              std::string const username_string (username, static_cast<size_t> (file_name - username));
 #if !defined (ACE_WIN32) && !defined (VXWORKS)
               char pw_buf[BUFSIZ];
               struct passwd pw_struct;
@@ -728,8 +726,7 @@ HTTP_Request::path (char const *uri_string)
       else
         {
           // With a starting '/' but no '~'
-          char const *const document_root =
-            HTTP_Config::instance ()->document_root ();
+          char const *const document_root = HTTP_Config::instance ()->document_root ();
           if (document_root == nullptr)
             {
               return nullptr;

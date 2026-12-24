@@ -49,8 +49,7 @@ Latency_Stats::sample (ACE_hrtime_t const sample)
 }
 
 inline void
-Latency_Stats::dump_results (ACE_TCHAR const *test_name,
-                             ACE_TCHAR const *sub_test) const
+Latency_Stats::dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *sub_test) const
 {
   if (this->n_ < 1)
     {
@@ -156,8 +155,7 @@ Throughput_Stats::accumulate (Throughput_Stats const &rhs)
 }
 
 inline void
-Throughput_Stats::dump_results (ACE_TCHAR const *test_name,
-                                ACE_TCHAR const *subtest) const
+Throughput_Stats::dump_results (ACE_TCHAR const *test_name, ACE_TCHAR const *subtest) const
 {
   if (this->n_ == 0)
     {

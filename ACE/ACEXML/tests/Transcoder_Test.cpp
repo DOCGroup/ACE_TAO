@@ -99,7 +99,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   std::array<ACEXML_UTF8, 4> face {};
   if (ACEXML_Transcoder::utf162ucs4 (org.data (), 0, invalid_scalar) != ACEXML_Transcoder::ACEXML_END_OF_SOURCE ||
       ACEXML_Transcoder::surrogate2ucs4 (0xd800, 0x0041, invalid_scalar) != ACEXML_Transcoder::ACEXML_INVALID_ARGS ||
-      ACEXML_Transcoder::surrogate2utf8 (0xd83d, 0xde00, face.data (), 3) != ACEXML_Transcoder::ACEXML_DESTINATION_TOO_SHORT ||
+      ACEXML_Transcoder::surrogate2utf8 (0xd83d, 0xde00, face.data (), 3) !=
+        ACEXML_Transcoder::ACEXML_DESTINATION_TOO_SHORT ||
       ACEXML_Transcoder::surrogate2utf8 (0xd83d, 0xde00, face.data (), face.size ()) != 4 ||
       static_cast<unsigned char> (face[0]) != 0xf0 ||
       static_cast<unsigned char> (face[1]) != 0x9f ||
@@ -127,8 +128,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
           return 1;
         }
     }
-  if (ACEXML_Transcoder::utf82ucs4 (face.data (), 3, invalid_scalar) !=
-      ACEXML_Transcoder::ACEXML_END_OF_SOURCE)
+  if (ACEXML_Transcoder::utf82ucs4 (face.data (), 3, invalid_scalar) != ACEXML_Transcoder::ACEXML_END_OF_SOURCE)
     {
       return 1;
     }

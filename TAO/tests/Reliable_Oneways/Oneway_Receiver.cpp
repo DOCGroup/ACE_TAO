@@ -27,9 +27,7 @@ Test::Shutdown_Helper_ptr
 Oneway_Receiver::get_shutdown_helper ()
 {
   Shutdown_Helper *new_shutdown_helper {};
-  ACE_NEW_THROW_EX (new_shutdown_helper,
-                    Shutdown_Helper (this->orb_.in ()),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (new_shutdown_helper, Shutdown_Helper (this->orb_.in ()), CORBA::NO_MEMORY ());
   std::unique_ptr<Shutdown_Helper> servant (new_shutdown_helper);
   Shutdown_Helper *const shutdown_helper = servant.get ();
   PortableServer::ServantBase_var const transfer_ownership (servant.release ());

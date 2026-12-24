@@ -32,8 +32,7 @@
   };
 
 int
-parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior1, ACE_TCHAR const *&ior2,
-            int &debug_level)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior1, ACE_TCHAR const *&ior2, int &debug_level)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:l:d:"));
   int option {};
@@ -185,17 +184,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Thread_Argument first_thread {context, 1};
       Thread_Argument second_thread {context, 2};
 
-      if (ACE_Thread_Manager::instance ()->spawn (test_server,
-                                                   &first_thread,
-                                                   THR_NEW_LWP | THR_JOINABLE) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (test_server, &first_thread, THR_NEW_LWP | THR_JOINABLE) == -1)
       {
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Error spawning thread 1\n")), 1);
       }
 
       ACE_OS::sleep (2);
-      if (ACE_Thread_Manager::instance ()->spawn (test_server,
-                                                   &second_thread,
-                                                   THR_NEW_LWP | THR_JOINABLE) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (test_server, &second_thread, THR_NEW_LWP | THR_JOINABLE) == -1)
       {
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Error spawning thread 2\n")), 1);
       }

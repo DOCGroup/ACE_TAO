@@ -172,8 +172,7 @@ public:
           {
             ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
-            this->event_loop_timeout_so_far_ +=
-              this->options_.event_loop_timeout / this->options_.event_loop_threads;
+            this->event_loop_timeout_so_far_ += this->options_.event_loop_timeout / this->options_.event_loop_threads;
             event_loop_timeout_for_this_thread = this->event_loop_timeout_so_far_;
           }
 

@@ -500,8 +500,7 @@ bool
 ImR_Activator_i::still_running_i (char const *name, pid_t &pid)
 {
   std::string const server_name (name);
-  bool is_running =
-    this->running_server_list_.find (server_name) != this->running_server_list_.end ();
+  bool is_running = this->running_server_list_.find (server_name) != this->running_server_list_.end ();
 
   if (is_running)
     {

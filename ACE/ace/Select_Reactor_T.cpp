@@ -1141,8 +1141,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::work_pending
     this->timer_queue_->calculate_timeout (&mwt, &timer_buf);
 
   // Check if we have timers to fire.
-  bool const timers_pending =
-    this_timeout != nullptr && *this_timeout != mwt;
+  bool const timers_pending = this_timeout != nullptr && *this_timeout != mwt;
 
   int const width = this->wait_set_.select_width ();
 
@@ -1628,9 +1627,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
 
       int const select_width = rd_mask.select_width ();
 
-      if (ACE_OS::select (select_width,
-                          rd_mask, 0, 0,
-                          &time_poll) < 0)
+      if (ACE_OS::select (select_width, rd_mask, 0, 0, &time_poll) < 0)
         {
           result = 1;
           this->remove_handler_i (h, ACE_Event_Handler::ALL_EVENTS_MASK);

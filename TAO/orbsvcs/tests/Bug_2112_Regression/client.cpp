@@ -22,8 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any orb_timeout {};
       orb_timeout <<= timeout;
       policy_list.length (1);
-      policy_list[0] = orb->create_policy (
-        Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, orb_timeout);
+      policy_list[0] = orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, orb_timeout);
 
       policy_manager->set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 

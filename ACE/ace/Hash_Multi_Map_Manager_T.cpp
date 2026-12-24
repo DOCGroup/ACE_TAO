@@ -105,9 +105,7 @@ ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::cr
   for (size_t i {}; i < size; ++i)
     {
       new (std::addressof (this->table_[i]))
-        ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> (
-          std::addressof (this->table_[i]),
-          std::addressof (this->table_[i]));
+        ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> (std::addressof (this->table_[i]), std::addressof (this->table_[i]));
     }
   return 0;
 }

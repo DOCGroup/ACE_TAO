@@ -60,9 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (size_t i = 0; i < options.max_iterations; ++i)
     {
-      ACE_Log_Record log_record (LM_DEBUG,
-                                 ACE_OS::time (nullptr),
-                                 ACE_OS::getpid ());
+      ACE_Log_Record log_record (LM_DEBUG, ACE_OS::time (nullptr), ACE_OS::getpid ());
 
       std::array<ACE_TCHAR, BUFSIZ> buf {};
       ACE_OS::sprintf (buf.data (), ACE_TEXT ("message = %u\n"),

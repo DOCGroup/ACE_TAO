@@ -85,8 +85,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       std::cout << "Get event_channel now" << std::endl;
       CosNotifyChannelAdmin::EventChannel_var const event_channel = get_event_channel (orb.in ());
 
-      CosNotifyCommImpl::StructuredPushConsumer* const consumer_impl =
-        new CosNotifyCommImpl::StructuredPushConsumer;
+      CosNotifyCommImpl::StructuredPushConsumer* const consumer_impl = new CosNotifyCommImpl::StructuredPushConsumer;
       PortableServer::ServantBase_var consumer_servant (consumer_impl);
       CosNotifyComm::StructuredPushConsumer_var structured_consumer = consumer_impl->_this ();
 
@@ -116,8 +115,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       CosNotifyChannelAdmin::StructuredProxyPushSupplier_var const proxy_supplier =
         CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxy_supplier_object.in ());
 
-      CosNotifyFilter::FilterFactory_var const filter_factory =
-        event_channel->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var const filter_factory = event_channel->default_filter_factory ();
       ACE_ASSERT (!CORBA::is_nil (filter_factory.in ()));
       CosNotifyFilter::Filter_var const filter = filter_factory->create_filter ("EXTENDED_TCL");
 

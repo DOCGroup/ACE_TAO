@@ -180,43 +180,37 @@ Driver::run () const
     {
       case Test_Type::dynany:
         {
-          Test_Wrapper<Test_DynAny> wrapper (
-            std::make_unique<Test_DynAny> (this->orb_, debug_));
+          Test_Wrapper<Test_DynAny> wrapper (std::make_unique<Test_DynAny> (this->orb_, debug_));
           error_count = wrapper.run_test ();
         }
         break;
       case Test_Type::dynarray:
         {
-          Test_Wrapper<Test_DynArray> wrapper (
-            std::make_unique<Test_DynArray> (this->orb_, debug_));
+          Test_Wrapper<Test_DynArray> wrapper (std::make_unique<Test_DynArray> (this->orb_, debug_));
           error_count = wrapper.run_test ();
         }
         break;
       case Test_Type::dynenum:
         {
-          Test_Wrapper<Test_DynEnum> wrapper (
-            std::make_unique<Test_DynEnum> (this->orb_, debug_));
+          Test_Wrapper<Test_DynEnum> wrapper (std::make_unique<Test_DynEnum> (this->orb_, debug_));
           error_count = wrapper.run_test ();
         }
         break;
       case Test_Type::dynsequence:
         {
-          Test_Wrapper<Test_DynSequence> wrapper (
-            std::make_unique<Test_DynSequence> (this->orb_, debug_));
+          Test_Wrapper<Test_DynSequence> wrapper (std::make_unique<Test_DynSequence> (this->orb_, debug_));
           error_count = wrapper.run_test ();
         }
         break;
       case Test_Type::dynstruct:
         {
-          Test_Wrapper<Test_DynStruct> wrapper (
-            std::make_unique<Test_DynStruct> (this->orb_, debug_));
+          Test_Wrapper<Test_DynStruct> wrapper (std::make_unique<Test_DynStruct> (this->orb_, debug_));
           error_count = wrapper.run_test ();
         }
         break;
       case Test_Type::dynunion:
         {
-          Test_Wrapper<Test_DynUnion> wrapper (
-            std::make_unique<Test_DynUnion> (this->orb_, debug_));
+          Test_Wrapper<Test_DynUnion> wrapper (std::make_unique<Test_DynUnion> (this->orb_, debug_));
           error_count = wrapper.run_test ();
         }
         break;

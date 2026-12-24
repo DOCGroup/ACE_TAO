@@ -34,11 +34,7 @@ TAO_DynamicImplementation::_this ()
 
   // Create a object.
   CORBA::Object_ptr retval {};
-  ACE_NEW_RETURN (retval,
-                  CORBA::Object (stub.get (),
-                                 true,
-                                 this),
-                  CORBA::Object::_nil ());
+  ACE_NEW_RETURN (retval, CORBA::Object (stub.get (), true, this), CORBA::Object::_nil ());
   stub.release ();
 
   return retval;
@@ -136,8 +132,7 @@ TAO_DynamicImplementation::_dispatch (
 
   // Create DSI request object.
   CORBA::ServerRequest *dsi_request_ptr {};
-  ACE_NEW (dsi_request_ptr,
-           CORBA::ServerRequest (request));
+  ACE_NEW (dsi_request_ptr, CORBA::ServerRequest (request));
   CORBA::ServerRequest_var const dsi_request (dsi_request_ptr);
 
   try

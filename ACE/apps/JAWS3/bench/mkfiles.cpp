@@ -71,14 +71,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           seen_max = (size == (maximum * 1024));
         }
 
-      int const filename_length = std::snprintf (
-        filename.data (), filename.size (), "file%011ld.html", i);
+      int const filename_length = std::snprintf (filename.data (), filename.size (), "file%011ld.html", i);
       if (filename_length < 0
           || filename_length >= static_cast<int> (filename.size ()))
         ACE_ERROR_RETURN ((LM_ERROR, "Generated filename is too long\n"), 1);
 
-      std::unique_ptr<FILE, int (*) (FILE *)> const fp (
-        std::fopen (filename.data (), "w+b"), std::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> const fp (std::fopen (filename.data (), "w+b"), std::fclose);
       if (!fp)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file %s\n", filename.data ()), 1);

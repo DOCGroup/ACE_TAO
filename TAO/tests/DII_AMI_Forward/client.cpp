@@ -44,9 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 }
 
 void
-do_primary_test (CORBA::Object_var const &server,
-                 Messaging::ReplyHandler_var const &callback,
-                 ACE_TCHAR const *ior)
+do_primary_test (CORBA::Object_var const &server, Messaging::ReplyHandler_var const &callback, ACE_TCHAR const *ior)
 {
   if (CORBA::is_nil (server.in ()))
     {
@@ -104,8 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Client using ior source %s\n"),
                   options.ior.c_str ()));
-      CORBA::Object_var const server =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const server = orb->string_to_object (options.ior.c_str ());
 
       CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const root = PortableServer::POA::_narrow (obj.in ());

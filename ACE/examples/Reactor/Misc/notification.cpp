@@ -98,8 +98,7 @@ Thread_Handler::~Thread_Handler ()
   if (this->id_ == 0)
     {
       // Only the main handler registers stdin and a timer.
-      ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance (),
-                                               ACE_Thread_Manager::instance ());
+      ACE_Event_Handler::remove_stdin_handler (ACE_Reactor::instance (), ACE_Thread_Manager::instance ());
       ACE_Reactor::instance ()->cancel_timer (this);
     }
 }
@@ -153,8 +152,7 @@ Thread_Handler::Thread_Handler (
   for (size_t i = 0; i < n_threads; ++i)
     {
       Thread_Handler *thread_handler {};
-      ACE_NEW (thread_handler,
-               Thread_Handler (i + 1, this->iterations_));
+      ACE_NEW (thread_handler, Thread_Handler (i + 1, this->iterations_));
       std::unique_ptr<Thread_Handler> th (thread_handler);
 
       if (ACE_Thread::spawn (reinterpret_cast<ACE_THR_FUNC> (&Thread_Handler::svc_run),
@@ -215,18 +213,14 @@ Thread_Handler::handle_input (ACE_HANDLE handle)
 
   if (n > 0)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "input to (%t) %.*s",
-                  static_cast<int> (n),
-                  buf));
+      ACE_DEBUG ((LM_DEBUG, "input to (%t) %.*s", static_cast<int> (n), buf));
 
       ACE_DEBUG ((LM_DEBUG,
                   "%B more input to kill\n",
                   this->iterations_));
 
       // Only wait up to 10 milliseconds to notify the Reactor.
-      ACE_Time_Value timeout (0,
-                              10 * 1000);
+      ACE_Time_Value timeout (0, 10 * 1000);
 
       if (this->notify (std::addressof (timeout)) == -1)
         {
@@ -358,8 +352,7 @@ Thread_Handler::handle_output (ACE_HANDLE)
 void *
 Thread_Handler::svc_run (void *eh)
 {
-  std::unique_ptr<Thread_Handler> this_handler (
-    static_cast<Thread_Handler *> (eh));
+  std::unique_ptr<Thread_Handler> this_handler (static_cast<Thread_Handler *> (eh));
 
   if (this_handler->svc () == 0)
     {

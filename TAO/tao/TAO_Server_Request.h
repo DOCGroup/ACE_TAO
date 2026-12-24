@@ -113,9 +113,7 @@ public:
                      int &parse_error);
 
   /// Constructor used by thru-POA collocated invocation path.
-  TAO_ServerRequest (TAO_ORB_Core * orb_core,
-                     TAO_Operation_Details & details,
-                     CORBA::Object_ptr target);
+  TAO_ServerRequest (TAO_ORB_Core * orb_core, TAO_Operation_Details & details, CORBA::Object_ptr target);
 
   ~TAO_ServerRequest ();
 

@@ -105,8 +105,7 @@ private:
             CCS::Controller::SearchCriterion sc,
             char const *str
         ) : m_sc (sc), m_str (str) {}
-        bool operator() (
-            std::pair<CCS::AssetType const, Thermometer_impl *> const& p) const
+        bool operator() (std::pair<CCS::AssetType const, Thermometer_impl *> const& p) const
         {
             switch (m_sc) {
             case CCS::Controller::LOCATION:

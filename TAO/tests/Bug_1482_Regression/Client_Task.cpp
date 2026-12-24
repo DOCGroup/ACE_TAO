@@ -30,8 +30,7 @@ Client_Task::svc ()
           CORBA::Short repl {};
           while (repl != 25)
             {
-              bool const pending =
-                this->orb_->work_pending ();
+              bool const pending = this->orb_->work_pending ();
 
               if (pending)
                 {

@@ -63,8 +63,7 @@ using ACE_INIT_LOG_MSG_HOOK = void (*) (ACE_OS_Log_Msg_Attributes &attr
                                         , ACE_SEH_EXCEPT_HANDLER handler
 # endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
                                         );
-using ACE_INHERIT_LOG_MSG_HOOK = void (*) (ACE_OS_Thread_Descriptor*,
-                                           ACE_OS_Log_Msg_Attributes &);
+using ACE_INHERIT_LOG_MSG_HOOK = void (*) (ACE_OS_Thread_Descriptor*, ACE_OS_Log_Msg_Attributes &);
 
 using ACE_CLOSE_LOG_MSG_HOOK = void (*) ();
 

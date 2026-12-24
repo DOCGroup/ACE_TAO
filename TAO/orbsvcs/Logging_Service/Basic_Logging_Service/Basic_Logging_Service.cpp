@@ -88,11 +88,9 @@ Basic_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 
   CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
-  CORBA::Object_var const table_object =
-    this->orb_->resolve_initial_references ("IORTable");
+  CORBA::Object_var const table_object = this->orb_->resolve_initial_references ("IORTable");
 
-  IORTable::Table_var const adapter =
-    IORTable::Table::_narrow (table_object.in ());
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
   adapter->bind ("BasicLogService", ior.in ());
 

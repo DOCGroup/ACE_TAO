@@ -337,8 +337,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       else
       {
         ACE_Event_Handler *result_handler {};
-        ACE_Event_Handler::Reference_Count const count_before =
-          handler->reference_count ();
+        ACE_Event_Handler::Reference_Count const count_before = handler->reference_count ();
 
         result =
           reactor->handler (handler->pipe_.read_handle (),
@@ -367,10 +366,8 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       }
 
       {
-        ACE_Event_Handler::Reference_Count const count_before =
-          handler->reference_count ();
-        result = reactor->handler (handler->pipe_.read_handle (),
-                                   ACE_Event_Handler::READ_MASK);
+        ACE_Event_Handler::Reference_Count const count_before = handler->reference_count ();
+        result = reactor->handler (handler->pipe_.read_handle (), ACE_Event_Handler::READ_MASK);
         ACE_TEST_ASSERT (result == 0);
         ACE_TEST_ASSERT (handler->reference_count () == count_before);
       }

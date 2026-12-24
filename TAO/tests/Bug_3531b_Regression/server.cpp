@@ -243,8 +243,7 @@ ACE_STATIC_SVC_DEFINE (Test_Resource_Factory,
                        0)
 ACE_STATIC_SVC_REQUIRE (Test_Resource_Factory);
 
-int const load_test_resources =
-ACE_Service_Config::process_directive (ace_svc_desc_Test_Resource_Factory);
+int const load_test_resources = ACE_Service_Config::process_directive (ace_svc_desc_Test_Resource_Factory);
 
 class Test_LF_Event: public TAO_LF_Event
 {
@@ -289,9 +288,7 @@ protected:
 class Test_Transport : public TAO_Transport
 {
 public:
-  Test_Transport (CORBA::ULong const tag,
-                  TAO_ORB_Core *const orb_core)
-    : TAO_Transport (tag, orb_core)
+  Test_Transport (CORBA::ULong const tag, TAO_ORB_Core *const orb_core) : TAO_Transport (tag, orb_core)
   {}
 
   int send_message (TAO_OutputCDR &,

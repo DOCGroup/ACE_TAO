@@ -17,15 +17,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::Object_var factory_object (orb->string_to_object (argv[1]));
-      Quoter::Stock_Factory_var factory (
-        Quoter::Stock_Factory::_narrow (factory_object.in ()));
+      Quoter::Stock_Factory_var factory (Quoter::Stock_Factory::_narrow (factory_object.in ()));
 
       for (int i = 2; i < argc; ++i)
         {
           try
             {
-              Quoter::Stock_var stock (
-                factory->get_stock (ACE_TEXT_ALWAYS_CHAR (argv[i])));
+              Quoter::Stock_var stock (factory->get_stock (ACE_TEXT_ALWAYS_CHAR (argv[i])));
               CORBA::String_var const full_name (stock->full_name ());
               CORBA::Double const price = stock->price ();
 

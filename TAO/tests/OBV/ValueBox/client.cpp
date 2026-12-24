@@ -342,9 +342,7 @@ int test_basic_invocations (Test * test_object)
         p1->_value(67);
         p2->_value(93);
 
-        CORBA::Long const lresult =
-          test_object->basic_op3(p1->_boxed_in(), p2->_boxed_inout(),
-                                 p3->_boxed_out());
+        CORBA::Long const lresult = test_object->basic_op3(p1->_boxed_in(), p2->_boxed_inout(), p3->_boxed_out());
 
         OBV_VERITY (p2->_value () == (93*3));
         OBV_VERITY (p3->_value () == (93*5));
@@ -467,9 +465,7 @@ int test_boxed_string()
                   1);
   std::strcpy (carray3, string1);
   VBstring *vbstring4 {};
-  ACE_NEW_RETURN (vbstring4,
-                  VBstring(carray3),
-                  1);
+  ACE_NEW_RETURN (vbstring4, VBstring(carray3), 1);
   OBV_VERITY ((*vbstring4)[0] == 'F');
   vbstring4->_remove_ref ();
 
@@ -588,22 +584,16 @@ int test_boxed_sequence ()
 
       // Create a sequence
       TDseqlong *temp2 {};
-      ACE_NEW_RETURN (temp2,
-                      TDseqlong (10, 3, longarray, true),
-                      1);
+      ACE_NEW_RETURN (temp2, TDseqlong (10, 3, longarray, true), 1);
       TDseqlong_var seqlong1 (temp2);
       OBV_VERITY (seqlong1[0] == 101 && seqlong1[2] == 303);
 
       VBseqlong *vbseqlong3 {};
-      ACE_NEW_RETURN (vbseqlong3,
-                      VBseqlong(seqlong1.in()),
-                      1);
+      ACE_NEW_RETURN (vbseqlong3, VBseqlong(seqlong1.in()), 1);
 
       // Test sequence ctor.
       VBseqlong *vbseqlong4 {};
-      ACE_NEW_RETURN (vbseqlong4,
-                      VBseqlong (10, 3, longarray, false),
-                      1);
+      ACE_NEW_RETURN (vbseqlong4, VBseqlong (10, 3, longarray, false), 1);
 
       // Test assignment and subscript operators
       vbseqlong2 = vbseqlong3;
@@ -747,9 +737,7 @@ int test_boxed_struct ()
   int fail {};
 
   Fixed_Struct1 *fixed_struct_a_ptr {};
-  ACE_NEW_RETURN (fixed_struct_a_ptr,
-                  Fixed_Struct1,
-                  1);
+  ACE_NEW_RETURN (fixed_struct_a_ptr, Fixed_Struct1, 1);
   std::unique_ptr<Fixed_Struct1> const fixed_struct_a (fixed_struct_a_ptr);
   fixed_struct_a->l = 3233;
   fixed_struct_a->abstruct.s1 = 73;
@@ -757,15 +745,11 @@ int test_boxed_struct ()
 
   // Test the VBfixed_struct1 constructor
   VBfixed_struct1 *valuebox1 {};
-  ACE_NEW_RETURN (valuebox1,
-                  VBfixed_struct1 (*fixed_struct_a),
-                  1);
+  ACE_NEW_RETURN (valuebox1, VBfixed_struct1 (*fixed_struct_a), 1);
 
   // Test boxed copy ctor.
   VBfixed_struct1 *valuebox2_ptr {};
-  ACE_NEW_RETURN (valuebox2_ptr,
-                  VBfixed_struct1 (*valuebox1),
-                  1);
+  ACE_NEW_RETURN (valuebox2_ptr, VBfixed_struct1 (*valuebox1), 1);
   VBfixed_struct1_var valuebox2 = valuebox2_ptr;
 
   OBV_VERITY (valuebox1->l () == valuebox2->l ());
@@ -783,9 +767,7 @@ int test_boxed_struct ()
   OBV_VERITY ((valuebox1->abstruct ()).s2 != (valuebox2->abstruct ()).s2);
 
   Fixed_Struct1 *fixed_struct_b_ptr {};
-  ACE_NEW_RETURN (fixed_struct_b_ptr,
-                  Fixed_Struct1,
-                  1);
+  ACE_NEW_RETURN (fixed_struct_b_ptr, Fixed_Struct1, 1);
   std::unique_ptr<Fixed_Struct1> const fixed_struct_b (fixed_struct_b_ptr);
   fixed_struct_b->l = 7372;
   fixed_struct_b->abstruct.s1 = 11;
@@ -793,9 +775,7 @@ int test_boxed_struct ()
 
   // Make another VBfixed_struct1
   VBfixed_struct1 *valuebox3 {};
-  ACE_NEW_RETURN (valuebox3,
-                  VBfixed_struct1 (),
-                  1);
+  ACE_NEW_RETURN (valuebox3, VBfixed_struct1 (), 1);
 
   // Test assignment operator
   *valuebox3 = *fixed_struct_b;

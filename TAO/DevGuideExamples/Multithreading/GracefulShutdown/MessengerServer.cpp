@@ -137,8 +137,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Create a MessengerServer object.
-    std::unique_ptr<MessengerServer> server =
-      std::make_unique<MessengerServer> (orb.in ());
+    std::unique_ptr<MessengerServer> server = std::make_unique<MessengerServer> (orb.in ());
 
     // Parse arguments to determine how we should shutdown.
     MessengerServer::Options options;

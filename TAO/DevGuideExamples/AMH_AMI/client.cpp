@@ -45,8 +45,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         return 1;
       }
 
-      CORBA::Object_var const object (orb->string_to_object (
-        ACE_TEXT_ALWAYS_CHAR (options.ior_file.c_str ())));
+      CORBA::Object_var const object (orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (options.ior_file.c_str ())));
       if (CORBA::is_nil (object.in ()))
         {
           std::cerr << "Could not get middle IOR." << std::endl;

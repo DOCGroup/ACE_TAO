@@ -85,11 +85,7 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
   ACE_Time_Value const zero (ACE_Time_Value::zero);
 
-  if (ACE_OS::select (width,
-                      temp_set.rd_mask_,
-                      temp_set.wr_mask_,
-                      temp_set.ex_mask_,
-                      &zero) == -1)
+  if (ACE_OS::select (width, temp_set.rd_mask_, temp_set.wr_mask_, temp_set.ex_mask_, &zero) == -1)
     {
       return -1; // Bad file arguments...
     }
@@ -102,11 +98,7 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
-  return ACE_OS::select (width,
-                         wait_set.rd_mask_,
-                         wait_set.wr_mask_,
-                         wait_set.ex_mask_,
-                         &zero);
+  return ACE_OS::select (width, wait_set.rd_mask_, wait_set.wr_mask_, wait_set.ex_mask_, &zero);
 }
 
 long ACE_FoxReactor::onFileEvents (FXObject * /* ob */, FXSelector se, void *handle)
@@ -114,8 +106,7 @@ long ACE_FoxReactor::onFileEvents (FXObject * /* ob */, FXSelector se, void *han
   FXSelector const sel = FXSELTYPE (se);
   ACE_Select_Reactor_Handle_Set dispatch_set;
   bool recognized {};
-  ACE_HANDLE const ace_handle =
-    static_cast<ACE_HANDLE> (reinterpret_cast<FXival> (handle));
+  ACE_HANDLE const ace_handle = static_cast<ACE_HANDLE> (reinterpret_cast<FXival> (handle));
   if (sel == SEL_IO_READ)
     {
       recognized = dispatch_set.rd_mask_.set_bit_checked (ace_handle) == 0;
@@ -256,8 +247,7 @@ ACE_FoxReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mas
 void
 ACE_FoxReactor::reset_timeout ()
 {
-  ACE_Time_Value const *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
+  ACE_Time_Value const *max_wait_time = this->timer_queue_->calculate_timeout (0);
 
   if (max_wait_time != nullptr)
     {

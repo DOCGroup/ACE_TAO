@@ -32,8 +32,7 @@ public:
 static int
 test_throwing_value ()
 {
-  using Map = ACE_Hash_Map_Manager_Ex<int, Throwing_Value, ACE_Hash<int>,
-                                      ACE_Equal_To<int>, ACE_Null_Mutex>;
+  using Map = ACE_Hash_Map_Manager_Ex<int, Throwing_Value, ACE_Hash<int>, ACE_Equal_To<int>, ACE_Null_Mutex>;
   Map map;
   Throwing_Value value;
   bool bind_failed {};
@@ -87,8 +86,7 @@ int Throwing_Default_Value::live_ {};
 static int
 test_bucket_construction_failure ()
 {
-  using Map = ACE_Hash_Map_Manager_Ex<int, Throwing_Default_Value, ACE_Hash<int>,
-                                      ACE_Equal_To<int>, ACE_Null_Mutex>;
+  using Map = ACE_Hash_Map_Manager_Ex<int, Throwing_Default_Value, ACE_Hash<int>, ACE_Equal_To<int>, ACE_Null_Mutex>;
   Map map (4);
   Throwing_Default_Value::remaining_ = 2;
   bool caught {};
@@ -285,8 +283,7 @@ run_test ()
   // Check the <bind> operation.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
     {
-      if (hash.bind (string_table[i].key_,
-                     string_table[i].value_) == -1)
+      if (hash.bind (string_table[i].key_, string_table[i].value_) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p failed for %s\n"),
@@ -300,8 +297,7 @@ run_test ()
   // Check the <find> operation.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
     {
-      if (hash.find (string_table[i].key_,
-                     entry) == 0)
+      if (hash.find (string_table[i].key_, entry) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("`%s' found `%s'\n"),
@@ -375,8 +371,7 @@ run_test ()
   // Check the <find> operation again.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
     {
-      if (hash.find (string_table[i].key_,
-                     entry) == 0)
+      if (hash.find (string_table[i].key_, entry) == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("`%s' found `%s'\n"),
@@ -421,8 +416,7 @@ run_test ()
   // Redo the <bind> operations.
   for (i = 0; string_table[i].key_ != nullptr; ++i)
     {
-      if (hash.bind (string_table[i].key_,
-                     string_table[i].value_) != 0)
+      if (hash.bind (string_table[i].key_, string_table[i].value_) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p failed for %s\n"),

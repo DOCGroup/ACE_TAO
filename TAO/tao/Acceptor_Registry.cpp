@@ -200,8 +200,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
       // Now count the number of commas.  That number will be the
       // remaining number of endpoints in the current endpoint
       // specification.
-      char const *ep_end =
-        iop.c_str () + std::strlen (iop.c_str ());
+      char const *ep_end = iop.c_str () + std::strlen (iop.c_str ());
 
       for (char const *e = std::strchr (iop.c_str (), ',');
            e != nullptr && e != ep_end;
@@ -368,8 +367,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
           if (!(*i)->factory ()->requires_explicit_endpoint ())
             {
               // Make an acceptor
-              std::unique_ptr<TAO_Acceptor> acceptor (
-                (*i)->factory ()->make_acceptor ());
+              std::unique_ptr<TAO_Acceptor> acceptor ((*i)->factory ()->make_acceptor ());
 
               if (acceptor == nullptr)
                 {
@@ -391,8 +389,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                   // Open first acceptor on IPv4 ANY
                   ACE_INET_Addr addr(static_cast<unsigned short> (0));
 
-                  TAO_IIOP_Acceptor *iiop_acceptor =
-                    dynamic_cast<TAO_IIOP_Acceptor *> (acceptor.get ());
+                  TAO_IIOP_Acceptor *iiop_acceptor = dynamic_cast<TAO_IIOP_Acceptor *> (acceptor.get ());
 
                   if (!iiop_acceptor)
                     {
@@ -437,8 +434,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                   if (ACE::ipv6_enabled() &&
                       addr.set (port, ACE_IPV6_ANY, 1, AF_INET6) == 0)
                     {
-                      iiop_acceptor =
-                        dynamic_cast<TAO_IIOP_Acceptor *> (acceptor.get ());
+                      iiop_acceptor = dynamic_cast<TAO_IIOP_Acceptor *> (acceptor.get ());
 
                       if (!iiop_acceptor)
                         {

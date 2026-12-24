@@ -3,11 +3,7 @@
 #include <string>
 
 static int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior,
-            int &iterations,
-            int &threads)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior, int &iterations, int &threads)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:n:"));
   int c {};
@@ -71,8 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      Client_Task client_task (process_factory.in (),
-                               iterations);
+      Client_Task client_task (process_factory.in (), iterations);
 
       if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 threads, 1) == -1)

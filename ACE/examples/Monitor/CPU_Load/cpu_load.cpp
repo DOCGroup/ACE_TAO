@@ -23,8 +23,7 @@ public:
   int svc () override
   {
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER * const mgr =
-      ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
     if (mgr == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Monitor service is unavailable\n"), -1);
@@ -61,8 +60,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// passing a vanilla reactor to show how it works, but in real
   /// life it could be some specialized reactor.
   ACE_Reactor new_reactor;
-  MC_ADMINMANAGER * const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
   if (mgr == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Monitor service is unavailable\n"), 1);

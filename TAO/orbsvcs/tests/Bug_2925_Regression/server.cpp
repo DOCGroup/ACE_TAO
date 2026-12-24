@@ -78,9 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       Hello_Impl *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello_Impl (orb.in (), logger),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello_Impl (orb.in (), logger), 1);
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       Server_Options options;
@@ -89,12 +87,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 2;
       }
 
-      CORBA::Object_var miop_ref =
-        orb->string_to_object (options.uipmc_url.c_str ());
+      CORBA::Object_var miop_ref = orb->string_to_object (options.uipmc_url.c_str ());
 
       // create id
-      PortableServer::ObjectId_var id =
-        root_poa->create_id_for_reference (miop_ref.in ());
+      PortableServer::ObjectId_var id = root_poa->create_id_for_reference (miop_ref.in ());
 
       // activate Hello Object
       root_poa->activate_object_with_id (id.in (),
@@ -106,8 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 
       {
-        File_Ptr output_file (
-          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+        File_Ptr output_file (ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
 
         if (!output_file)
           {

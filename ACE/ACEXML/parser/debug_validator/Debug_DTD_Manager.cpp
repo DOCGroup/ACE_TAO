@@ -31,9 +31,7 @@ ACEXML_Attributes_Def_Builder *
 ACEXML_Debug_DTD_Manager::getAttribute_Def_Builder ()
 {
   ACEXML_Attributes_Def_Builder *builder {};
-  ACE_NEW_RETURN (builder,
-                  ACEXML_Debug_Attributes_Builder (),
-                  nullptr);
+  ACE_NEW_RETURN (builder, ACEXML_Debug_Attributes_Builder (), nullptr);
   return builder;
 }
 

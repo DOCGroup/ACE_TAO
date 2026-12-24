@@ -314,10 +314,7 @@ void
 TAO_MProfile::create_policy_list ()
 {
   CORBA::PolicyList *policy_list {};
-  ACE_NEW_THROW_EX (policy_list,
-                    CORBA::PolicyList,
-                    CORBA::NO_MEMORY (0,
-                                      CORBA::COMPLETED_NO));
+  ACE_NEW_THROW_EX (policy_list, CORBA::PolicyList, CORBA::NO_MEMORY (0, CORBA::COMPLETED_NO));
   this->policy_list_.reset (policy_list);
 }
 

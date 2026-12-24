@@ -143,9 +143,7 @@ FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  ssize_t const len = ACE_OS::write (file_descriptor,
-                                     buffer.get_buffer (),
-                                     buffer.length ());
+  ssize_t const len = ACE_OS::write (file_descriptor, buffer.get_buffer (), buffer.length ());
   if (len > 0)
   {
     return len;

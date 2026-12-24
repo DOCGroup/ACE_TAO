@@ -59,14 +59,10 @@ public:
 
   ~TAO_PortableGroup_Acceptor_Registry ();
 
-  TAO_PortableGroup_Acceptor_Registry (
-    TAO_PortableGroup_Acceptor_Registry const &) = delete;
-  TAO_PortableGroup_Acceptor_Registry (
-    TAO_PortableGroup_Acceptor_Registry &&) = delete;
-  TAO_PortableGroup_Acceptor_Registry &operator= (
-    TAO_PortableGroup_Acceptor_Registry const &) = delete;
-  TAO_PortableGroup_Acceptor_Registry &operator= (
-    TAO_PortableGroup_Acceptor_Registry &&) = delete;
+  TAO_PortableGroup_Acceptor_Registry (TAO_PortableGroup_Acceptor_Registry const &) = delete;
+  TAO_PortableGroup_Acceptor_Registry (TAO_PortableGroup_Acceptor_Registry &&) = delete;
+  TAO_PortableGroup_Acceptor_Registry &operator= (TAO_PortableGroup_Acceptor_Registry const &) = delete;
+  TAO_PortableGroup_Acceptor_Registry &operator= (TAO_PortableGroup_Acceptor_Registry &&) = delete;
   /// Open an acceptor based on a tagged profile.
   void open (TAO_Profile const *profile, TAO_ORB_Core &orb_core);
 

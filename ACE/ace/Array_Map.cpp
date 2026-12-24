@@ -59,8 +59,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::swap (
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 std::pair<typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::iterator, bool>
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::insert (
-  value_type const & x)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::insert (value_type const & x)
 {
   // Linear insertion due to linear duplicate key search.
 
@@ -100,8 +99,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::insert (InputIterator f, InputIterato
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 void
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (
-  iterator pos)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (iterator pos)
 {
   iterator const first = this->begin ();
   iterator const last = this->end ();
@@ -127,8 +125,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::size_type
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (
-  key_type const & k)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (key_type const & k)
 {
   iterator pos = this->find (k);
 
@@ -141,9 +138,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 void
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (
-  iterator first,
-  iterator last)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::erase (iterator first, iterator last)
 {
   if (this->begin () <= first && first < last && last < this->end ())
     {
@@ -163,8 +158,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::clear ()
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::iterator
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (
-  key_type const & k)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (key_type const & k)
 {
   iterator const the_end = this->end ();
 
@@ -183,8 +177,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::const_iterator
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (
-  key_type const & k) const
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (key_type const & k) const
 {
   const_iterator const the_end = this->end ();
 
@@ -203,8 +196,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::find (
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 void
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::grow (
-  size_type s)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::grow (size_type s)
 {
   if (this->size () + s > this->capacity_)
     {

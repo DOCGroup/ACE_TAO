@@ -173,10 +173,8 @@ ACE_URL_Locator_Request::encode ()
       total_length += this->offer_->encode (this->buffer_.get () + total_length);
     }
 
-  total_length += ACE_WString_Helper::encode (this->buffer_.get () + total_length,
-                                              this->id_);
-  total_length += ACE_WString_Helper::encode (this->buffer_.get () + total_length,
-                                              this->url_);
+  total_length += ACE_WString_Helper::encode (this->buffer_.get () + total_length, this->id_);
+  total_length += ACE_WString_Helper::encode (this->buffer_.get () + total_length, this->url_);
 
   if (total_length != buf_size)
     {

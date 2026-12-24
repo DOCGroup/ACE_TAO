@@ -56,18 +56,12 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Register a 3 second timer.
   ACE_Time_Value bar_tv (3);
   static char const bar[] = "Bar";
-  ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
-                                            bar,
-                                            bar_tv,
-                                            bar_tv);
+  ACE_Reactor::instance ()->schedule_timer (std::addressof (handler), bar, bar_tv, bar_tv);
 
   // Register a 2 second timer.
   ACE_Time_Value foo_tv (2);
   static char const foo[] = "Foo";
-  ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
-                                            foo,
-                                            foo_tv,
-                                            foo_tv);
+  ACE_Reactor::instance ()->schedule_timer (std::addressof (handler), foo, foo_tv, foo_tv);
   // Handle events for 12 seconds.
   ACE_Time_Value run_time (12);
   if (ACE_Reactor::run_event_loop (run_time) == -1)

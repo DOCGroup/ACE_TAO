@@ -512,9 +512,7 @@ TAO::PICurrent_Impl *
 TAO::ServerRequestInterceptor_Adapter_Impl::allocate_pi_current ()
 {
   TAO::PICurrent_Impl *pi {};
-  ACE_NEW_RETURN (pi,
-                  TAO::PICurrent_Impl,
-                  nullptr);
+  ACE_NEW_RETURN (pi, TAO::PICurrent_Impl, nullptr);
   return pi;
 }
 

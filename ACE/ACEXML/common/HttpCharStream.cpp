@@ -489,8 +489,7 @@ ACEXML_HttpCharStream::get_i (ACEXML_Char& ch)
       ch = (ACEXML_Char) this->stream_->get_char();
       return (ch == (ACEXML_Char)EOF ? -1 : 0);
     }
-  bool const BE = ACE_OS::strcmp (this->encoding_.get (),
-                                  ACE_TEXT ("UTF-16BE")) == 0;
+  bool const BE = ACE_OS::strcmp (this->encoding_.get (), ACE_TEXT ("UTF-16BE")) == 0;
   ACEXML_Char input[2] {};
   int i {};
   for (; i < 2 && (input[i] = this->stream_->get_char()) > 0; ++i)
@@ -514,8 +513,7 @@ ACEXML_HttpCharStream::peek_i ()
       return ch;
     }
 
-  bool const BE = ACE_OS::strcmp (this->encoding_.get (),
-                                  ACE_TEXT ("UTF-16BE")) == 0;
+  bool const BE = ACE_OS::strcmp (this->encoding_.get (), ACE_TEXT ("UTF-16BE")) == 0;
   // Peek into the stream.
   ACEXML_Char input[2];
   int i {};

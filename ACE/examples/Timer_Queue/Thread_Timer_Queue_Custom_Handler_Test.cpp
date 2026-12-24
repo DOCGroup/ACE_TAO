@@ -66,10 +66,8 @@ Custom_Handler_Input_Task::add_timer (void *argument)
   ACE_Time_Value const expire_at = ACE_OS::gettimeofday () + interval;
   // The callback may run before schedule returns and delete its handler.
   // Keep the ID state separately owned so it remains valid in either order.
-  std::shared_ptr<std::atomic<long>> timer_id (
-    std::make_shared<std::atomic<long>> (-1));
-  std::unique_ptr<Custom_Handler> handler (
-    new (std::nothrow) Custom_Handler (expire_at, timer_id));
+  std::shared_ptr<std::atomic<long>> timer_id (std::make_shared<std::atomic<long>> (-1));
+  std::unique_ptr<Custom_Handler> handler (new (std::nothrow) Custom_Handler (expire_at, timer_id));
   if (!handler)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "handler allocation failed"), -1);
@@ -81,9 +79,7 @@ Custom_Handler_Input_Task::add_timer (void *argument)
   if (id == -1)
     {
       delete raw_handler;
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "schedule failed"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "schedule failed"), -1);
     }
 
   // The ID is only used to produce nicer messages.
@@ -193,46 +189,32 @@ Thread_Timer_Queue_Custom_Handler_Test::init ()
   // initialize the <Command> objects with their corresponding
   // methods from <Custom_Handler_Input_Task>
   CMD *raw_schedule_cmd {};
-  ACE_NEW_RETURN (raw_schedule_cmd,
-                  CMD (input_task_, &Custom_Handler_Input_Task::add_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_schedule_cmd, CMD (input_task_, &Custom_Handler_Input_Task::add_timer), -1);
   schedule_cmd_.reset (raw_schedule_cmd);
 
   CMD *raw_cancel_cmd {};
-  ACE_NEW_RETURN (raw_cancel_cmd,
-                  CMD (input_task_, &Custom_Handler_Input_Task::cancel_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_cancel_cmd, CMD (input_task_, &Custom_Handler_Input_Task::cancel_timer), -1);
   cancel_cmd_.reset (raw_cancel_cmd);
 
   CMD *raw_list_cmd {};
-  ACE_NEW_RETURN (raw_list_cmd,
-                  CMD (input_task_, &Custom_Handler_Input_Task::list_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_list_cmd, CMD (input_task_, &Custom_Handler_Input_Task::list_timer), -1);
   list_cmd_.reset (raw_list_cmd);
 
   CMD *raw_shutdown_cmd {};
-  ACE_NEW_RETURN (raw_shutdown_cmd,
-                  CMD (input_task_, &Custom_Handler_Input_Task::shutdown_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_shutdown_cmd, CMD (input_task_, &Custom_Handler_Input_Task::shutdown_timer), -1);
   shutdown_cmd_.reset (raw_shutdown_cmd);
 
   if (this->input_task_.activate () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "cannot activate input task"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "cannot activate input task"), -1);
   }
   else if (this->timer_queue_.activate () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "cannot activate timer queue"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "cannot activate timer queue"), -1);
   }
   else if (ACE_Thread_Manager::instance ()->wait () == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "wait on Thread_Manager failed"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "wait on Thread_Manager failed"), -1);
   }
   return 0;
 }

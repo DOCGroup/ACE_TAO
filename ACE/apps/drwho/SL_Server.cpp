@@ -17,8 +17,6 @@ SL_Server::get_each_entry ()
 Protocol_Record *
 SL_Server::insert (char const *key_name, int max_len)
 {
-  return std::strncmp (key_name,
-                       this->prp_->get_login (),
-                       max_len) == 0 ? this->prp_.get () : nullptr;
+  return std::strncmp (key_name, this->prp_->get_login (), max_len) == 0 ? this->prp_.get () : nullptr;
 }
 

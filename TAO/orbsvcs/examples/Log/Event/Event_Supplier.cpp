@@ -32,8 +32,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
-      CORBA::Object_var const naming_obj =
-        this->orb_->resolve_initial_references (naming_service_name);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -106,8 +105,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Querying the Log: %C\n"), query_1));
       DsLogAdmin::Iterator_var iter_out;
-      DsLogAdmin::RecordList_var rec_list =
-        event_log->query (query_lang, query_1, iter_out);
+      DsLogAdmin::RecordList_var rec_list = event_log->query (query_lang, query_1, iter_out);
 
       for (CORBA::ULong j {}; j < rec_list->length (); ++j)
         ACE_DEBUG ((LM_DEBUG,

@@ -41,14 +41,7 @@ int NamingTask::svc ()
 
       // Initialize the naming service without searching for other naming servers.
       TAO_Naming_Server naming;
-      if (naming.init (this->orb_.in (),
-                       poa.in (),
-                       ACE_DEFAULT_MAP_SIZE,
-                       0,
-                       false,
-                       0,
-                       TAO_NAMING_BASE_ADDR,
-                       0) == 0)
+      if (naming.init (this->orb_.in (), poa.in (), ACE_DEFAULT_MAP_SIZE, 0, false, 0, TAO_NAMING_BASE_ADDR, 0) == 0)
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The Naming Service Task is ready.\n")));
           this->root_ = CosNaming::NamingContext::_duplicate (naming.operator-> ());

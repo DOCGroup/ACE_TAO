@@ -39,12 +39,10 @@ public:
   void Init (CORBA::ORB_ptr orb);
 
   /// Lookup a name in the naming service (context, name)
-  CORBA::Object_var get_obj_from_name (std::string const &context,
-                                       std::string const &name);
+  CORBA::Object_var get_obj_from_name (std::string const &context, std::string const &name);
 
   /// Bind a name in the concurrency context.
-  void bind_name (std::string const &name,
-                  CORBA::Object_ptr obj);
+  void bind_name (std::string const &name, CORBA::Object_ptr obj);
 
   /// Gets the cc lock set factory which is common for all tests.
   CosConcurrencyControl::LockSetFactory_var get_lock_set_factory () const;

@@ -22,9 +22,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace
 {
-  void pop_queue_front (
-    std::deque<TAO_ETCL_Literal_Constraint> &queue,
-    TAO_ETCL_Literal_Constraint &value)
+  void pop_queue_front (std::deque<TAO_ETCL_Literal_Constraint> &queue, TAO_ETCL_Literal_Constraint &value)
   {
     if (!queue.empty ())
       {
@@ -871,29 +869,25 @@ TAO_Log_Constraint_Visitor::visit_binary_op (
               break;
             case ETCL_PLUS:
               {
-                TAO_ETCL_Literal_Constraint literal_result =
-                  left_operand + right_operand;
+                TAO_ETCL_Literal_Constraint literal_result = left_operand + right_operand;
                 this->queue_.push_front (literal_result);
               }
               break;
             case ETCL_MINUS:
               {
-                TAO_ETCL_Literal_Constraint literal_result =
-                  left_operand - right_operand;
+                TAO_ETCL_Literal_Constraint literal_result = left_operand - right_operand;
                 this->queue_.push_front (literal_result);
               }
               break;
             case ETCL_MULT:
               {
-                TAO_ETCL_Literal_Constraint literal_result =
-                  left_operand * right_operand;
+                TAO_ETCL_Literal_Constraint literal_result = left_operand * right_operand;
                 this->queue_.push_front (literal_result);
               }
               break;
             case ETCL_DIV:
               {
-                TAO_ETCL_Literal_Constraint literal_result =
-                  left_operand / right_operand;
+                TAO_ETCL_Literal_Constraint literal_result = left_operand / right_operand;
                 this->queue_.push_front (literal_result);
               }
               break;
@@ -959,9 +953,7 @@ TAO_Log_Constraint_Visitor::visit_in (
           if (bag.expr_type () == ETCL_COMPONENT)
             {
               CORBA::Any_ptr any_ptr = nullptr;
-              ACE_NEW_RETURN (any_ptr,
-                              CORBA::Any,
-                              -1);
+              ACE_NEW_RETURN (any_ptr, CORBA::Any, -1);
 
               CORBA::Any_var component = any_ptr;
               component->replace (bag);
@@ -1212,8 +1204,7 @@ TAO_Log_Constraint_Visitor::any_does_contain (
 }
 
 CORBA::Boolean
-TAO_Log_Constraint_Visitor::simple_type_match (int expr_type,
-                                               CORBA::TCKind tc_kind)
+TAO_Log_Constraint_Visitor::simple_type_match (int expr_type, CORBA::TCKind tc_kind)
 {
   switch (expr_type)
   {

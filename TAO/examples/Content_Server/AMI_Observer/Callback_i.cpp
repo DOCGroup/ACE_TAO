@@ -216,9 +216,7 @@ Callback_i::spawn_viewer ()
   // Set up the command line that will be used when spawning the
   // external viewer.
   ACE_Process_Options opts;
-  opts.command_line (ACE_TEXT ("%s %s"),
-                     viewer.c_str (),
-                     this->file_.get_path_name ());
+  opts.command_line (ACE_TEXT ("%s %s"), viewer.c_str (), this->file_.get_path_name ());
 
   pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 

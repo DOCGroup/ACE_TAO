@@ -43,8 +43,7 @@ TAO_RT_Collocation_Resolver::is_collocated (CORBA::Object_ptr object) const
     }
 
   /// Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources const &tss =
-    *orb_core->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources const &tss = *orb_core->get_tss_resources ();
 
   // Get the lane for this thread.
   TAO_Thread_Lane * const current_thread_lane = static_cast <TAO_Thread_Lane *> (tss.lane_);

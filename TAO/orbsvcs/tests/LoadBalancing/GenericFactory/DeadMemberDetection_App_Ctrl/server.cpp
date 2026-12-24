@@ -90,8 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         "MyLocation 1", "MyLocation 2", "MyLocation 3",
         "MyLocation 4", "MyLocation 5", "MyLocation 6"
       };
-      std::string const &location =
-        locations[static_cast<size_t> (options.server_id - 1)];
+      std::string const &location = locations[static_cast<size_t> (options.server_id - 1)];
 
       Basic *basic_servant {};
       ACE_NEW_RETURN (basic_servant,
@@ -119,12 +118,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           direct_basic_owner = direct_basic_servant;
 
           Test::Basic_var direct_basic = direct_basic_servant->_this ();
-          CORBA::String_var ior =
-            lb_server.orb ()->object_to_string (direct_basic.in ());
+          CORBA::String_var ior = lb_server.orb ()->object_to_string (direct_basic.in ());
 
           using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
-          File_Ptr output_file (ACE_OS::fopen (options.direct_obj_file, "w"),
-                                ACE_OS::fclose);
+          File_Ptr output_file (ACE_OS::fopen (options.direct_obj_file, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR ((LM_ERROR,

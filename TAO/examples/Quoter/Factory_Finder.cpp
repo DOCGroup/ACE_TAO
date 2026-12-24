@@ -74,15 +74,12 @@ Quoter_Factory_Finder_Server::init (int argc,
       }
 
       Quoter_Factory_Finder_i *factory_finder {};
-      ACE_NEW_RETURN (factory_finder,
-                      Quoter_Factory_Finder_i (this->debug_level_),
-                      -1);
+      ACE_NEW_RETURN (factory_finder, Quoter_Factory_Finder_i (this->debug_level_), -1);
       this->quoter_Factory_Finder_i_ptr_.reset (factory_finder);
 
       // Activate the object.
       exception_message = "Failure while activating the Quoter Factory Finder Impl";
-      CORBA::String_var str  =
-        this->orb_manager_.activate (this->quoter_Factory_Finder_i_ptr_.get ());
+      CORBA::String_var str  = this->orb_manager_.activate (this->quoter_Factory_Finder_i_ptr_.get ());
 
       // Print the IOR.
       if (this->debug_level_ >= 2)

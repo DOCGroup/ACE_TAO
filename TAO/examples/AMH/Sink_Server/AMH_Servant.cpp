@@ -75,8 +75,7 @@ AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
     {
       // The reactor owns the callback after scheduling it; it self-deletes
       // from handle_close when the timeout finishes.
-      std::unique_ptr<Timer_Handler> handler =
-        std::make_unique<Timer_Handler> (_tao_rh, send_time);
+      std::unique_ptr<Timer_Handler> handler = std::make_unique<Timer_Handler> (_tao_rh, send_time);
 
       // We assume the schedule_timer method is thread-safe
       long const timer_id = this->reactor_->schedule_timer (

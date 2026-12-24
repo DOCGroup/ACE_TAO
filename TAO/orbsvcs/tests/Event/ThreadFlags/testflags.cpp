@@ -197,8 +197,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       size_t const test_number = static_cast<size_t> (parsed_test);
       ExpectedValues results;
       ThreadFlagsTest const &test = static_tests[test_number];
-      ACE_DEBUG ((LM_DEBUG, "Test #%B for %s...", test_number,
-                  test.sym_ == nullptr ? "(null)" : test.sym_));
+      ACE_DEBUG ((LM_DEBUG, "Test #%B for %s...", test_number, test.sym_ == nullptr ? "(null)" : test.sym_));
       int const result = test.runtest (results);
       if (result != 0)
         {

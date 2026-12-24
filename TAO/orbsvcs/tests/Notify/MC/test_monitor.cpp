@@ -245,18 +245,15 @@ MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
     case MonitorTestInterface::Supplier:
       {
         ACE_CString const consumer_count_name = this->base_ + NotifyMonitoringExt::EventChannelConsumerCount;
-        Monitor::Data_var const consumer_count_data =
-          this->nsm_->get_statistic (consumer_count_name.c_str ());
+        Monitor::Data_var const consumer_count_data = this->nsm_->get_statistic (consumer_count_name.c_str ());
         Monitor::Numeric const consumer_count_num = consumer_count_data->data_union.num ();
         if (!ACE::is_equal (consumer_count_num.last, 1.0))
           {
             ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should still be one Consumer\n"));
           }
 
-        ACE_CString const queue_element_name =
-          this->base_ + NotifyMonitoringExt::EventChannelQueueElementCount;
-        Monitor::Data_var const queue_element_data =
-          this->nsm_->get_statistic (queue_element_name.c_str ());
+        ACE_CString const queue_element_name = this->base_ + NotifyMonitoringExt::EventChannelQueueElementCount;
+        Monitor::Data_var const queue_element_data = this->nsm_->get_statistic (queue_element_name.c_str ());
         Monitor::Numeric const queue_element_num = queue_element_data->data_union.num ();
         if (ACE::is_equal (queue_element_num.last, 0.0))
           {
@@ -264,18 +261,15 @@ MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
                         "Monitor: ERROR: There should be at least one event queued\n"));
           }
 
-        ACE_CString const admin_names_name =
-          this->base_ + NotifyMonitoringExt::EventChannelConsumerAdminNames;
-        Monitor::Data_var const admin_names_data =
-          this->nsm_->get_statistic (admin_names_name.c_str ());
+        ACE_CString const admin_names_name = this->base_ + NotifyMonitoringExt::EventChannelConsumerAdminNames;
+        Monitor::Data_var const admin_names_data = this->nsm_->get_statistic (admin_names_name.c_str ());
         Monitor::NameList const name_list = admin_names_data->data_union.list ();
         for (CORBA::ULong i {}; i < name_list.length (); ++i)
           {
             ACE_CString queue_size_name = name_list[i].in ();
             queue_size_name += "/";
             queue_size_name += NotifyMonitoringExt::EventChannelQueueSize;
-            Monitor::Data_var const queue_size_data =
-              this->nsm_->get_statistic (queue_size_name.c_str ());
+            Monitor::Data_var const queue_size_data = this->nsm_->get_statistic (queue_size_name.c_str ());
             Monitor::Numeric const queue_size_num = queue_size_data->data_union.num ();
             ACE_DEBUG ((LM_DEBUG,
                         "Monitor: Queue Size: Average: %f, Maximum: %f, Most recent: %f\n",
@@ -410,8 +404,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           }
       }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
       poa_manager->activate ();
 
       orb->run ();

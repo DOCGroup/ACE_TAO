@@ -60,9 +60,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
 
   Task (Task const &) = delete;
   Task (Task &&) = delete;
@@ -95,21 +93,17 @@ Task::svc ()
       RTCORBA::Current_var current =
         RTCORBA::Current::_narrow (object.in ());
 
-      this->options_.default_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      this->options_.default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
-      object =
-        this->orb_->string_to_object (this->options_.ior);
+      object = this->orb_->string_to_object (this->options_.ior);
 
-      test_var test =
-        test::_narrow (object.in ());
+      test_var test = test::_narrow (object.in ());
 
       for (int i {}; i < this->options_.iterations; ++i)
         {
           current->the_priority (this->options_.default_thread_priority);
 
-          CORBA::Short priority =
-            test->method ();
+          CORBA::Short priority = test->method ();
 
           if (priority != TAO_INVALID_PRIORITY)
             {
@@ -171,16 +165,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  options);
 
       // Task activation flags.
-      long flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      result =
-        task.activate (flags,
-                       1, 0,
-                       minimum_priority);
+      result = task.activate (flags, 1, 0, minimum_priority);
       if (result == -1)
         {
           if (errno == EPERM)
@@ -200,8 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Wait for task to exit.
-      result =
-        thread_manager.wait ();
+      result = thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
   catch (CORBA::Exception const &ex)

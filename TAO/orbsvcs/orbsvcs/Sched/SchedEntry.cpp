@@ -344,9 +344,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
   // The ACE set holds non-owning pointers; this guard owns and deletes them.
   struct Proxy_Iterator_Set_Cleanup
   {
-    explicit Proxy_Iterator_Set_Cleanup (
-      ACE_Ordered_MultiSet<Dispatch_Proxy_Iterator *> &set)
-      : set_ (set)
+    explicit Proxy_Iterator_Set_Cleanup (ACE_Ordered_MultiSet<Dispatch_Proxy_Iterator *> &set) : set_ (set)
     {
     }
     ~Proxy_Iterator_Set_Cleanup ()

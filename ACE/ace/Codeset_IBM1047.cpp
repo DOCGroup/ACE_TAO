@@ -165,9 +165,7 @@ ACE_IBM1047_ISO8859::write_char (ACE_OutputCDR& out,
                                  ACE_CDR::Char x)
 {
   return
-    this->write_1 (out,
-                   reinterpret_cast<ACE_CDR::Octet const *> (
-                     from_IBM1047 + static_cast<unsigned char> (x)));
+    this->write_1 (out, reinterpret_cast<ACE_CDR::Octet const *> (from_IBM1047 + static_cast<unsigned char> (x)));
 }
 
 ACE_CDR::Boolean
@@ -303,9 +301,7 @@ ACE_ISO8859_IBM1047::write_char (ACE_OutputCDR &out,
                                  ACE_CDR::Char x)
 {
   return
-    this->write_1 (out,
-                   reinterpret_cast<ACE_CDR::Octet const *> (
-                     to_IBM1047 + static_cast<unsigned char> (x)));
+    this->write_1 (out, reinterpret_cast<ACE_CDR::Octet const *> (to_IBM1047 + static_cast<unsigned char> (x)));
 }
 
 ACE_CDR::Boolean

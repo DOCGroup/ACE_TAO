@@ -60,14 +60,12 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// of a thread pool for POAs is initiated from a svc.conf file.
   /// A configuration name is passed in such that the object can
   /// lookup a configuration in a pre-populated repository.
-  explicit TAO_DTP_POA_Strategy(std::string tp_config_name,
-                              bool     serialize_servants = true);
+  explicit TAO_DTP_POA_Strategy(std::string tp_config_name, bool     serialize_servants = true);
 
   /// This constructor supports situations where explicit instantiation
   /// of a thread pool for POAs is initiated from an application, such as
   /// the use of the apply_to() method.
-  explicit TAO_DTP_POA_Strategy(TAO_DTP_Definition * tp_config,
-                              bool     serialize_servants = true);
+  explicit TAO_DTP_POA_Strategy(TAO_DTP_Definition * tp_config, bool     serialize_servants = true);
   ~TAO_DTP_POA_Strategy () override = default;
 
   /// Turn on/off serialization of servants.

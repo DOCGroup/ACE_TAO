@@ -180,9 +180,7 @@ void
 CORBA::Request::send_deferred ()
 {
   {
-    ACE_GUARD (TAO_SYNCH_MUTEX,
-               ace_mon,
-               this->lock_);
+    ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
     this->response_received_ = false;
     this->deferred_exception_.reset ();
@@ -285,14 +283,11 @@ CORBA::Request::get_response ()
 
   std::unique_ptr<CORBA::Exception> exception;
   {
-    ACE_GUARD (TAO_SYNCH_MUTEX,
-               ace_mon,
-               this->lock_);
+    ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
     if (this->deferred_exception_)
       {
-        CORBA::Exception * const duplicate =
-          this->deferred_exception_->_tao_duplicate ();
+        CORBA::Exception * const duplicate = this->deferred_exception_->_tao_duplicate ();
         if (duplicate == nullptr)
           {
             throw CORBA::NO_MEMORY ();
@@ -332,16 +327,12 @@ CORBA::Request::poll_response ()
   ACE_Time_Value tv {};
   (void) this->orb_->perform_work (std::addressof (tv));
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    ace_mon,
-                    this->lock_,
-                    false);
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
   return this->response_received_;
 }
 
 void
-CORBA::Request::handle_response (TAO_InputCDR &incoming,
-                                 GIOP::ReplyStatusType reply_status)
+CORBA::Request::handle_response (TAO_InputCDR &incoming, GIOP::ReplyStatusType reply_status)
 {
   // If this request was created by a gateway, then result_
   // and/or args_ are shared by a CORBA::ServerRequest, whose
@@ -379,21 +370,16 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
             throw CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
           }
 
-        CORBA::SystemException *system_exception =
-          TAO::create_system_exception (type_id.in ());
+        CORBA::SystemException *system_exception = TAO::create_system_exception (type_id.in ());
         if (system_exception == nullptr)
           {
-            ACE_NEW_THROW_EX (system_exception,
-                              CORBA::UNKNOWN,
-                              CORBA::NO_MEMORY ());
+            ACE_NEW_THROW_EX (system_exception, CORBA::UNKNOWN, CORBA::NO_MEMORY ());
           }
 
         std::unique_ptr<CORBA::Exception> exception (system_exception);
         system_exception->_tao_decode (incoming);
 
-        ACE_GUARD (TAO_SYNCH_MUTEX,
-                   ace_mon,
-                   this->lock_);
+        ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
         this->deferred_exception_ = std::move (exception);
         this->response_received_ = true;

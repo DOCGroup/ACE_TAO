@@ -70,8 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb1->string_to_object (options.ior.c_str ());
+      CORBA::Object_var tmp = orb1->string_to_object (options.ior.c_str ());
 
       Test::Hello_var hello =
         Test::Hello::_narrow (tmp.in ());
@@ -95,11 +94,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           result = true;
         }
 
-      tmp =
-        orb2->string_to_object (options.ior.c_str ());
+      tmp = orb2->string_to_object (options.ior.c_str ());
 
-      hello =
-        Test::Hello::_narrow (tmp.in ());
+      hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {

@@ -33,8 +33,7 @@ Test_i::Test_i (CORBA::ORB_ptr const orb)
 {
 }
 
-void Test_i::do_something_FixedLength (
-  ::FixedLengthInfo_out info)
+void Test_i::do_something_FixedLength (::FixedLengthInfo_out info)
 {
   // Add your implementation here
   info.a = 1;
@@ -42,8 +41,7 @@ void Test_i::do_something_FixedLength (
   info.c = 3;
 }
 
-void Test_i::do_something_VariableLength (
-  ::VariableLengthInfo_out info)
+void Test_i::do_something_VariableLength (::VariableLengthInfo_out info)
 {
   ::VariableLengthInfo_var variable_info {new ::VariableLengthInfo};
   variable_info->a = 1;

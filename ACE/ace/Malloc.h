@@ -32,8 +32,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 /// shared memory, so the counter must be lock-free (and thereby address
 /// free) to be usable from multiple processes.
 using ACE_INT = std::atomic<int>;
-static_assert (ACE_INT::is_always_lock_free,
-               "ACE_Malloc_Stats requires a lock-free std::atomic<int>");
+static_assert (ACE_INT::is_always_lock_free, "ACE_Malloc_Stats requires a lock-free std::atomic<int>");
 
 /******************************************************************
 

@@ -146,8 +146,7 @@ namespace TAO
   {
   public:
     Storable_Read_Exception () = delete;
-    Storable_Read_Exception (Storable_Base::Storable_State state,
-                             std::string const &file_name);
+    Storable_Read_Exception (Storable_Base::Storable_State state, std::string const &file_name);
 
     Storable_Base::Storable_State get_state () const;
 
@@ -161,8 +160,7 @@ namespace TAO
   {
   public:
     Storable_Write_Exception () = delete;
-    Storable_Write_Exception (Storable_Base::Storable_State state,
-                              std::string const &file_name);
+    Storable_Write_Exception (Storable_Base::Storable_State state, std::string const &file_name);
 
     Storable_Base::Storable_State get_state () const;
 

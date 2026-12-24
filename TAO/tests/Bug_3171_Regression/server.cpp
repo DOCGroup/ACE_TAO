@@ -177,8 +177,7 @@ initORB (int thread_id, int argc, ACE_TCHAR *argv[], Test_Options const &options
       if (options.register_orb_initializer)
         {
           ACE_DEBUG ((LM_DEBUG, "Creating ORB initializer\n"));
-          PortableInterceptor::ORBInitializer_var const initializer (
-            new MyORBinitializer (orb_id));
+          PortableInterceptor::ORBInitializer_var const initializer (new MyORBinitializer (orb_id));
           PortableInterceptor::register_orb_initializer (initializer.in ());
         }
 

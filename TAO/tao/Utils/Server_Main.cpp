@@ -30,8 +30,7 @@ TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
   int result {};
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv, this->name_.c_str ());
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->name_.c_str ());
 
       if (!CORBA::is_nil (orb.in ()))
         {

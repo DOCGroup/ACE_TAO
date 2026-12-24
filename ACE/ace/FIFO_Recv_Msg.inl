@@ -15,10 +15,7 @@ ACE_FIFO_Recv_Msg::recv (ACE_Str_Buf &recv_msg)
   ACE_TRACE ("ACE_FIFO_Recv_Msg::recv");
 #if defined (ACE_HAS_STREAM_PIPES)
   int i {};
-  if (ACE_OS::getmsg (this->get_handle (),
-                      nullptr,
-                      &recv_msg,
-                      &i) == -1)
+  if (ACE_OS::getmsg (this->get_handle (), nullptr, &recv_msg, &i) == -1)
     {
       return -1;
     }
@@ -95,10 +92,7 @@ ACE_FIFO_Recv_Msg::recv (ACE_Str_Buf *data,
                          int *flags)
 {
   ACE_TRACE ("ACE_FIFO_Recv_Msg::recv");
-  if (ACE_OS::getmsg (this->get_handle (),
-                      cntl,
-                      data,
-                      flags) == -1)
+  if (ACE_OS::getmsg (this->get_handle (), cntl, data, flags) == -1)
     {
       return -1;
     }
@@ -116,11 +110,7 @@ ACE_FIFO_Recv_Msg::recv (int *band,
 {
   ACE_TRACE ("ACE_FIFO_Recv_Msg::recv");
 
-  if (ACE_OS::getpmsg (this->get_handle (),
-                       cntl,
-                       data,
-                       band,
-                       flags) == -1)
+  if (ACE_OS::getpmsg (this->get_handle (), cntl, data, band, flags) == -1)
     {
       return -1;
     }

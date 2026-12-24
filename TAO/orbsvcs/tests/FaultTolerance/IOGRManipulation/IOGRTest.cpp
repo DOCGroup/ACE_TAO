@@ -20,8 +20,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get an object reference for the ORBs IORManipulation object!
-      CORBA::Object_var const iorm_object =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+      CORBA::Object_var const iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
       TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 

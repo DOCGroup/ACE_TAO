@@ -230,9 +230,7 @@ ACE_Registry_ImpExp::export_config (ACE_TCHAR const * filename)
     ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose};
   if (out)
     {
-      result = this->export_section (config_.root_section (),
-                                     ACE_TEXT (""),
-                                     out.get ());
+      result = this->export_section (config_.root_section (), ACE_TEXT (""), out.get ());
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
       if (ACE_OS::fclose (out.release ()) < 0)
@@ -300,9 +298,7 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
             case ACE_Configuration::STRING:
               {
                 ACE_TString string_value;
-                if (config_.get_string_value (section,
-                                              name.fast_rep (),
-                                              string_value))
+                if (config_.get_string_value (section, name.fast_rep (), string_value))
                 {
                   return -2;
                 }
@@ -320,18 +316,14 @@ ACE_Registry_ImpExp::export_section (ACE_Configuration_Section_Key const & secti
                 ACE_TCHAR bin_value[3];
                 void* binary_data {};
                 size_t binary_length {};
-                if (config_.get_binary_value (section,
-                                              name.fast_rep (),
-                                              binary_data,
-                                              binary_length))
+                if (config_.get_binary_value (section, name.fast_rep (), binary_data, binary_length))
                 {
                   return -2;
                 }
                 std::unique_ptr<char[], ACE_Array_Deleter<char>> const binary_data_owner {
                   static_cast<char *> (binary_data)};
                 line += ACE_TEXT ("hex:");
-                unsigned char const * const data =
-                  reinterpret_cast<unsigned char const *> (binary_data_owner.get ());
+                unsigned char const * const data = reinterpret_cast<unsigned char const *> (binary_data_owner.get ());
                 unsigned char const *ptr = data;
                 while (binary_length)
                   {
@@ -540,9 +532,7 @@ ACE_Ini_ImpExp::export_config (ACE_TCHAR const * filename)
     ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose};
   if (out)
     {
-      result = this->export_section (config_.root_section (),
-                                     ACE_TEXT (""),
-                                     out.get ());
+      result = this->export_section (config_.root_section (), ACE_TEXT (""), out.get ());
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
       if (ACE_OS::fclose (out.release ()) < 0)
@@ -626,8 +616,7 @@ ACE_Ini_ImpExp::export_section (ACE_Configuration_Section_Key const & section, A
                 std::unique_ptr<char[], ACE_Array_Deleter<char>> const binary_data_owner {
                   static_cast<char *> (binary_data)};
                 line += ACE_TEXT ("\"");
-                unsigned char const * const data =
-                  reinterpret_cast<unsigned char const *> (binary_data_owner.get ());
+                unsigned char const * const data = reinterpret_cast<unsigned char const *> (binary_data_owner.get ());
                 unsigned char const *ptr = data;
                 while (binary_length)
                   {

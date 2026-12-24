@@ -42,9 +42,7 @@ TAO::SSLIOP::Connector::open (TAO_ORB_Core *orb_core)
   // than one handshake, such as SSL, force blocking connections for
   // SSLIOP.  This deficiency will be addressed soon.
   TAO_Connect_Strategy *connect_strategy {};
-  ACE_NEW_RETURN (connect_strategy,
-                  TAO_Blocked_Connect_Strategy (orb_core),
-                  -1);
+  ACE_NEW_RETURN (connect_strategy, TAO_Blocked_Connect_Strategy (orb_core), -1);
   this->active_connect_strategy_.reset (connect_strategy);
 
   if (this->TAO::IIOP_SSL_Connector::open (orb_core) == -1)

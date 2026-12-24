@@ -6,8 +6,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Synch_Traits.h"
 
-void producer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
-               int const iter)
+void producer (ACE_SYNCH_PROCESS_SEMAPHORE &sema, int const iter)
 {
   for (int i = iter; i > 0; --i)
     {
@@ -23,8 +22,7 @@ void producer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
     }
 }
 
-void consumer (ACE_SYNCH_PROCESS_SEMAPHORE &sema,
-               int const iter)
+void consumer (ACE_SYNCH_PROCESS_SEMAPHORE &sema, int const iter)
 {
   for (int i = iter; i > 0; --i)
     {

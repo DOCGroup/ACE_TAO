@@ -11,8 +11,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContext_var const naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name (1);
       name.length (1);

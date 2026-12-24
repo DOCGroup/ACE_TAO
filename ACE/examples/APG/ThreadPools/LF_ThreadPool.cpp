@@ -184,10 +184,7 @@ LF_ThreadPool::become_leader ()
             if (leader_active () && !done ())
               {
                 // Another follower became leader first; register again before waiting.
-                ACE_GUARD_RETURN (ACE_Thread_Mutex,
-                                  follower_mon,
-                                  this->followers_lock_,
-                                  -1);
+                ACE_GUARD_RETURN (ACE_Thread_Mutex, follower_mon, this->followers_lock_, -1);
                 if (this->followers_.enqueue_tail (fw.get ()) == -1)
                 {
                   return -1;

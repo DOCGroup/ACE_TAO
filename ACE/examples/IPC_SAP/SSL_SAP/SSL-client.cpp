@@ -66,9 +66,7 @@ Options::init ()
 
   std::memcpy (this->message_buf_, &length, sizeof length);
 
-  std::memset (this->message_buf_ + sizeof (ACE_UINT32),
-               'a',
-               this->message_len_ - sizeof (ACE_UINT32));
+  std::memset (this->message_buf_ + sizeof (ACE_UINT32), 'a', this->message_len_ - sizeof (ACE_UINT32));
 
   // Allocate the barrier with the correct count.
   ACE_MT (ACE_NEW_RETURN (this->barrier_,
@@ -139,9 +137,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         this->port_ = ACE_OS::atoi (getopt.opt_arg ());
         break;
       case 'q':
-        ACE_OS::strsncpy (this->quit_string_,
-                          ACE_TEXT_ALWAYS_CHAR (getopt.opt_arg ()),
-                          std::size (this->quit_string_));
+        ACE_OS::strsncpy (this->quit_string_, ACE_TEXT_ALWAYS_CHAR (getopt.opt_arg ()), std::size (this->quit_string_));
         break;
       case 's':
         this->io_source_ = ACE_STDIN;
@@ -268,8 +264,7 @@ Options::oneway_client_test (void *)
        // Transmit at the proper rate.
        ACE_OS::sleep (options->sleep_time ()))
     {
-      if (std::memcmp (request,
-                       options->quit_string (), std::strlen (options->quit_string ())) == 0)
+      if (std::memcmp (request, options->quit_string (), std::strlen (options->quit_string ())) == 0)
         {
           break;
         }
@@ -330,8 +325,7 @@ Options::twoway_client_test (void *)
        // Transmit at the proper rate.
        ACE_OS::sleep (options->sleep_time ()))
     {
-      if (std::memcmp (request,
-                       options->quit_string (), std::strlen (options->quit_string ())) == 0)
+      if (std::memcmp (request, options->quit_string (), std::strlen (options->quit_string ())) == 0)
         {
           break;
         }

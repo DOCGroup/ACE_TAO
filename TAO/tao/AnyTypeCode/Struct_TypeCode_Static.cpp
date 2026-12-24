@@ -57,8 +57,7 @@ TAO::TypeCode::Struct<char const *,
 
   for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
-      Struct_Field<char const *, CORBA::TypeCode_ptr const *> const & field =
-        this->fields_[i];
+      Struct_Field<char const *, CORBA::TypeCode_ptr const *> const & field = this->fields_[i];
 
       if (!(enc << TAO_OutputCDR::from_string (
                        Traits<char const *>::get_string (field.name), 0))
@@ -190,8 +189,7 @@ TAO::TypeCode::Struct<char const *,
                                                   CORBA::TypeCode_ptr const *> const *,
                       TAO::Null_RefCount_Policy>::get_compact_typecode_i () const
 {
-  std::vector<Struct_Field<CORBA::String_var,
-                           CORBA::TypeCode_var>> tc_fields (this->nfields_);
+  std::vector<Struct_Field<CORBA::String_var, CORBA::TypeCode_var>> tc_fields (this->nfields_);
 
   if (this->nfields_ > 0)
     {

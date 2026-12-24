@@ -42,8 +42,7 @@ Client_i::test_for_universal_time ()
               "[CLIENT] Process/Thread Id : (%P/%t) Testing universal_time()\n"));
   try
     {
-      CosTime::UTO_var const uto_server =
-        this->clerk_->universal_time ();
+      CosTime::UTO_var const uto_server = this->clerk_->universal_time ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "\nTime = %Q\nInaccuracy = %Q\nTimeDiff = %d\nstruct.time = %Q"
@@ -76,9 +75,7 @@ Client_i::test_for_new_universal_time ()
 
   try
     {
-      CosTime::UTO_var const uto_server = this->clerk_->new_universal_time (time,
-                                                                            inaccuracy,
-                                                                            tdf);
+      CosTime::UTO_var const uto_server = this->clerk_->new_universal_time (time, inaccuracy, tdf);
       TimeBase::UtcT const utc_time = uto_server->utc_time ();
 
       ACE_TEST_ASSERT (uto_server->time () == 999999999);
@@ -142,8 +139,7 @@ Client_i::test_for_new_interval ()
 
   try
     {
-      CosTime::TIO_var const tio_server = this->clerk_->new_interval (lower,
-                                                                      upper);
+      CosTime::TIO_var const tio_server = this->clerk_->new_interval (lower, upper);
       TimeBase::IntervalT const interval = tio_server->time_interval ();
 
       ACE_TEST_ASSERT (interval.lower_bound == 666666666);
@@ -344,8 +340,7 @@ Client_i::init (int argc, ACE_TCHAR **argv)
                                  this->ior_.c_str ()),
                                 -1);
             }
-          this->clerk_ =
-            CosTime::TimeService::_narrow (server_object.in ());
+          this->clerk_ = CosTime::TimeService::_narrow (server_object.in ());
 
           ACE_DEBUG ((LM_DEBUG,
                       "[CLIENT] Process/Thread Id : (%P/%t) Using the IOR provided\n"));

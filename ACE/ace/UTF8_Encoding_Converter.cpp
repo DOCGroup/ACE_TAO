@@ -54,8 +54,7 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
 {
   if (this->native_ != nullptr)
     {
-      return this->native_->from_utf8 (source, source_size,
-                                       target, target_size, strict);
+      return this->native_->from_utf8 (source, source_size, target, target_size, strict);
     }
 
   if (source_size >= target_size)
@@ -64,10 +63,7 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
     }
 
   ACE_TCHAR *target_start = static_cast<ACE_TCHAR *> (target);
-  ACE_OS::strncpy (target_start,
-                   ACE_TEXT_CHAR_TO_TCHAR (
-                     reinterpret_cast<char const *> (source)),
-                   source_size);
+  ACE_OS::strncpy (target_start, ACE_TEXT_CHAR_TO_TCHAR (reinterpret_cast<char const *> (source)), source_size);
   target_start[source_size] = 0;
   return CONVERSION_OK;
 }

@@ -1772,9 +1772,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     case SMI_COUNTER64:
       ACE_NEW_RETURN(vp->val.counter64, counter64, -1);
       vp->val_len = sizeof(struct counter64);
-      asn1::parse_unsigned_int64(var_val, &len, &vp->type,
-                               vp->val.counter64,
-                               sizeof(*vp->val.counter64));
+      asn1::parse_unsigned_int64(var_val, &len, &vp->type, vp->val.counter64, sizeof(*vp->val.counter64));
       break;
 
     case ASN_OCTET_STR:

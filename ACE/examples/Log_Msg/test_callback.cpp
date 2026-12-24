@@ -76,8 +76,7 @@ Logger::log (ACE_Log_Record &log_record)
         }
       else
         {
-          std::printf ("Recursive Logger callback = %s",
-                       ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
+          std::printf ("Recursive Logger callback = %s", ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
         }
     }
   else
@@ -97,8 +96,7 @@ Logger::log (ACE_Log_Record &log_record)
             }
           else
             {
-              std::printf ("Recursive Logger callback = %s",
-                           ACE_TEXT_ALWAYS_CHAR (verbose_msg));
+              std::printf ("Recursive Logger callback = %s", ACE_TEXT_ALWAYS_CHAR (verbose_msg));
             }
         }
     }

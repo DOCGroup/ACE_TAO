@@ -118,8 +118,7 @@ char const *TimeTicks::to_string ()
 
   if (days == 0)
     {
-      std::snprintf (output_buffer, sizeof output_buffer, "%lu:%02lu:%02lu.%02lu",
-                     hours, minutes, seconds, hseconds);
+      std::snprintf (output_buffer, sizeof output_buffer, "%lu:%02lu:%02lu.%02lu", hours, minutes, seconds, hseconds);
     }
   else if (days == 1)
     {

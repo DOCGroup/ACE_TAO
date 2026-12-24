@@ -35,9 +35,7 @@ Server_Task::svc ()
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (this->sorb_.in ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (this->sorb_.in ()), 1);
 
       // Transfer servant ownership to the reference-counted wrapper.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
@@ -52,14 +50,10 @@ Server_Task::svc ()
 
       // Output the IOR to the <this->output_>
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (this->output_, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (this->output_, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               this->output_),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_), 1);
           }
 
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());

@@ -104,9 +104,7 @@ peer2 (void *)
   ACE_UPIPE_Stream s_stream;
 
   // Spawn a peer1 thread.
-  if (ACE_Thread_Manager::instance ()->spawn (peer1,
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (peer1, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -159,8 +157,7 @@ peer2 (void *)
                   s_buf));
     }
 
-  std::strcpy (s_buf,
-               "this is the peer2 response!");
+  std::strcpy (s_buf, "this is the peer2 response!");
 
   if (s_stream.send (s_buf, 30) == -1)
     {
@@ -175,9 +172,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Spawn a peer2 thread.
-  if (ACE_Thread_Manager::instance ()->spawn (peer2,
-                                              nullptr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (peer2, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

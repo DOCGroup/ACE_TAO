@@ -85,9 +85,7 @@ run_test (u_short localport)
 
   Dgram_Endpoint *raw_endpoint {};
 
-  ACE_NEW_RETURN (raw_endpoint,
-                  Dgram_Endpoint (local_addr),
-                  -1);
+  ACE_NEW_RETURN (raw_endpoint, Dgram_Endpoint (local_addr), -1);
   std::unique_ptr<Dgram_Endpoint> endpoint (raw_endpoint);
 
   ACE_DEBUG ((LM_DEBUG, "Starting server on port %d\n", localport));

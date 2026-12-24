@@ -27,8 +27,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       catch (CORBA::Exception const &ex)
         {
-          ex._tao_print_exception (
-            ACE_TEXT ("Exception caught while initializing name service facade:"));
+          ex._tao_print_exception (ACE_TEXT ("Exception caught while initializing name service facade:"));
           return 1;
         }
 
@@ -104,8 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       catch (CORBA::Exception const &ex)
         {
-          ex._tao_print_exception (
-            ACE_TEXT ("Error shutting down server."));
+          ex._tao_print_exception (ACE_TEXT ("Error shutting down server."));
           return 1;
         }
       orb->destroy ();

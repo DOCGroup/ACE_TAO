@@ -372,15 +372,11 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   this->endpoint_count_ = 1;  // Only one hostname to store
 
   ACE_INET_Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
@@ -398,10 +394,7 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
       specified_hostname = this->hostname_in_ior_.c_str ();
     }
 
-  if (this->hostname (orb_core,
-                      addr,
-                      this->hosts_[0],
-                      specified_hostname.c_str()) != 0)
+  if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname.c_str()) != 0)
   {
     return -1;
   }
@@ -471,21 +464,15 @@ int
 TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
 {
   CREATION_STRATEGY *creation_strategy {};
-  ACE_NEW_RETURN (creation_strategy,
-                  CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (creation_strategy, CREATION_STRATEGY (this->orb_core_), -1);
   this->creation_strategy_.reset (creation_strategy);
 
   CONCURRENCY_STRATEGY *concurrency_strategy {};
-  ACE_NEW_RETURN (concurrency_strategy,
-                  CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, CONCURRENCY_STRATEGY (this->orb_core_), -1);
   this->concurrency_strategy_.reset (concurrency_strategy);
 
   ACCEPT_STRATEGY *accept_strategy {};
-  ACE_NEW_RETURN (accept_strategy,
-                  ACCEPT_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (accept_strategy, ACCEPT_STRATEGY (this->orb_core_), -1);
   this->accept_strategy_.reset (accept_strategy);
 
   unsigned short const requested_port = addr.get_port_number ();
@@ -816,9 +803,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
       unsigned short portno {};
       if (port_separator_loc != nullptr)
         {
-          portno =
-            static_cast<u_short> (std::atoi (port_separator_loc +
-                                             sizeof (':')));
+          portno = static_cast<u_short> (std::atoi (port_separator_loc + sizeof (':')));
         }
       this->default_address_.set_port_number (portno);
 
@@ -833,8 +818,7 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
       // The address is a hostname.  No port was specified, so assume
       // port zero (port will be chosen for us).
       specified_hostname = tmp_host[0] == '\0' ? address : tmp_host;
-      if (addr.set ((unsigned short) 0,
-                    specified_hostname.c_str()) != 0)
+      if (addr.set ((unsigned short) 0, specified_hostname.c_str()) != 0)
       {
         return -1;
       }
@@ -945,9 +929,7 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
 
       if_cnt = 1; // Force the network interface count to be one.
       safe_if_addrs.reset ();
-      ACE_NEW_RETURN (if_addrs,
-                      ACE_INET_Addr[if_cnt],
-                      -1);
+      ACE_NEW_RETURN (if_addrs, ACE_INET_Addr[if_cnt], -1);
       safe_if_addrs.reset (if_addrs);
     }
 
@@ -1098,15 +1080,11 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
     }
 
   ACE_INET_Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
@@ -1349,8 +1327,7 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
 }
 
 int
-TAO_IIOP_Acceptor::parse_options_i (int &argc,
-                                    ACE_CString **argv)
+TAO_IIOP_Acceptor::parse_options_i (int &argc, ACE_CString **argv)
 {
   int i {};
   while (i < argc)

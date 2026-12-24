@@ -30,8 +30,7 @@ TAO_MCAST_Parser::~TAO_MCAST_Parser () = default;
 bool
 TAO_MCAST_Parser::match_prefix (char const *ior_string) const
 {
-  return (std::strncmp (ior_string,
-                        ::mcast_prefix, sizeof (::mcast_prefix) - 1) == 0);
+  return (std::strncmp (ior_string, ::mcast_prefix, sizeof (::mcast_prefix) - 1) == 0);
 }
 
 CORBA::Object_ptr
@@ -438,15 +437,10 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
       else
 #endif  /* ACE_HAS_IPV6 */
         {
-          this->mcast_address_ =
-            mcast_name_cstring.substring (0,
-                                          pos_colon1).c_str ();
+          this->mcast_address_ = mcast_name_cstring.substring (0, pos_colon1).c_str ();
         }
     }
-  mcast_name_cstring =
-    mcast_name_cstring.substring (pos_colon1 + 1,
-                                  mcast_name_cstring.length() -
-                                  pos_colon1);
+  mcast_name_cstring = mcast_name_cstring.substring (pos_colon1 + 1, mcast_name_cstring.length() - pos_colon1);
 
   ACE_CString::size_type const pos_colon2 = mcast_name_cstring.find (':', 0);
 
@@ -469,8 +463,7 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
     }
   else
     {
-      int const the_port =
-        std::atoi (mcast_name_cstring.substring (0, pos_colon2).c_str ());
+      int const the_port = std::atoi (mcast_name_cstring.substring (0, pos_colon2).c_str ());
 
       if (the_port >= 0 && the_port <= ACE_MAX_DEFAULT_PORT)
       {
@@ -495,8 +488,7 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
   if (pos_colon4 != 0)
     {
       // Change TTL to non-default value.
-      int const the_ttl =
-        std::atoi (mcast_name_cstring.substring (0, pos_colon4).c_str ());
+      int const the_ttl = std::atoi (mcast_name_cstring.substring (0, pos_colon4).c_str ());
 
       if (the_ttl > 0 && the_ttl <= 255)  // Valid TTLs: (0, 255]
         {
@@ -504,12 +496,9 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
         }
     }
 
-  mcast_name_cstring =
-    mcast_name_cstring.substring (pos_colon4,
-                                  mcast_name_cstring.length() - pos_colon4);
+  mcast_name_cstring = mcast_name_cstring.substring (pos_colon4, mcast_name_cstring.length() - pos_colon4);
 
-  this->service_name_ =
-    mcast_name_cstring.substring (1, mcast_name_cstring.length() - 1).c_str ();
+  this->service_name_ = mcast_name_cstring.substring (1, mcast_name_cstring.length() - 1).c_str ();
 }
 
 ACE_STATIC_SVC_DEFINE (TAO_MCAST_Parser,

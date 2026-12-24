@@ -151,8 +151,7 @@ ACE_Service_Manager::fini ()
       this,
       ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL);
 
-  this->handle_close (ACE_INVALID_HANDLE,
-                      ACE_Event_Handler::NULL_MASK);
+  this->handle_close (ACE_INVALID_HANDLE, ACE_Event_Handler::NULL_MASK);
 
   return retv;
 }

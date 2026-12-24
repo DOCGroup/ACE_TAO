@@ -27,11 +27,7 @@ public:
   ::CORBA::ValueBase * _copy_value () override
   {
     ::CORBA::ValueBase *ret_val {};
-    ACE_NEW_THROW_EX (
-      ret_val,
-      MyEvent_i (this->name (), this->kind ()),
-      ::CORBA::NO_MEMORY ()
-    );
+    ACE_NEW_THROW_EX (ret_val, MyEvent_i (this->name (), this->kind ()), ::CORBA::NO_MEMORY () );
     return ret_val;
   }
 

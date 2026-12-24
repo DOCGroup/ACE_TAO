@@ -115,9 +115,7 @@ CORBA::ServerRequest::set_result (CORBA::Any const& value)
     }
 
   CORBA::Any *retval {};
-  ACE_NEW_THROW_EX (retval,
-                    CORBA::Any (value),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (retval, CORBA::Any (value), CORBA::NO_MEMORY ());
   this->retval_.reset (retval);
 }
 
@@ -144,9 +142,7 @@ CORBA::ServerRequest::set_exception (CORBA::Any const& value)
     }
 
   CORBA::Any *exception {};
-  ACE_NEW_THROW_EX (exception,
-                    CORBA::Any (value),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (exception, CORBA::Any (value), CORBA::NO_MEMORY ());
   this->exception_.reset (exception);
 
   this->orb_server_request_.reply_status (GIOP::USER_EXCEPTION);

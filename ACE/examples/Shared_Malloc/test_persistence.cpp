@@ -126,8 +126,7 @@ public:
           {
             break;
           }
-          result = insert_employee (name,
-                                    std::atoi (id.c_str ()));
+          result = insert_employee (name, std::atoi (id.c_str ()));
         }
         break;
       case 'F' :
@@ -194,16 +193,14 @@ public:
   }
 
 private:
-  int insert_employee (std::string const &name,
-                       u_long id);
+  int insert_employee (std::string const &name, u_long id);
   int find_employee (std::string const &name);
   int list_employees ();
   int delete_employee (std::string const &name);
 };
 
 int
-GUI_Handler::insert_employee (std::string const &name,
-                              u_long id)
+GUI_Handler::insert_employee (std::string const &name, u_long id)
 {
   if (find_employee (name) == 0)
   {
@@ -214,13 +211,10 @@ GUI_Handler::insert_employee (std::string const &name,
 
   Employee *new_employee {};
 
-  ACE_NEW_RETURN (new_employee,
-                  Employee (name.c_str (), id),
-                  -1);
+  ACE_NEW_RETURN (new_employee, Employee (name.c_str (), id), -1);
   std::unique_ptr<Employee> employee (new_employee);
 
-  if (shmem_allocator->bind (name.c_str (),
-                             employee.get ()) == -1)
+  if (shmem_allocator->bind (name.c_str (), employee.get ()) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
                        "bind failed\n"),
@@ -235,8 +229,7 @@ GUI_Handler::find_employee (std::string const &name)
 {
   void *temp {};
 
-  if (shmem_allocator->find (name.c_str (),
-                             temp) == 0)
+  if (shmem_allocator->find (name.c_str (), temp) == 0)
     {
       // find () leaves the allocator-owned record bound in the persistent pool.
       Employee const *const employee = static_cast<Employee const *> (temp);
@@ -300,8 +293,7 @@ GUI_Handler::delete_employee (std::string const &name)
 {
   void *temp {};
 
-  if (shmem_allocator->unbind (name.c_str (),
-                               temp) == 0)
+  if (shmem_allocator->unbind (name.c_str (), temp) == 0)
     {
       // unbind () transfers this allocator-owned record to this local owner.
       std::unique_ptr<Employee> employee (static_cast<Employee *> (temp));
@@ -317,9 +309,7 @@ GUI_Handler::delete_employee (std::string const &name)
       return 0;
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              "There is no employee with name %s",
-              name.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, "There is no employee with name %s", name.c_str ()));
   return -1;
 }
 
@@ -363,9 +353,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   TEST_MALLOC *raw_allocator {};
-  ACE_NEW_RETURN (raw_allocator,
-                  TEST_MALLOC (backing_store.c_str ()),
-                  -1);
+  ACE_NEW_RETURN (raw_allocator, TEST_MALLOC (backing_store.c_str ()), -1);
   shmem_allocator.reset (raw_allocator);
 
   GUI_Handler handler {};

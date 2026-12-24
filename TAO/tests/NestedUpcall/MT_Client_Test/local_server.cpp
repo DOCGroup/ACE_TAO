@@ -133,9 +133,7 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
     {
       // Call the init of TAO_ORB_Manager to create a child POA
       // under the root POA.
-      if (this->orb_manager_ptr_->init_child_poa (this->argc_,
-                                                  this->argv_.data (),
-                                                  "child_poa") == -1)
+      if (this->orb_manager_ptr_->init_child_poa (this->argc_, this->argv_.data (), "child_poa") == -1)
       {
         return -1;
       }
@@ -145,9 +143,7 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
         return -1;
       }
 
-      this->str_  =
-        this->orb_manager_ptr_->activate_under_child_poa ("MT",
-                                                          &this->mT_Object_i_);
+      this->str_  = this->orb_manager_ptr_->activate_under_child_poa ("MT", &this->mT_Object_i_);
 
       // retrieve the object reference to the distant mt object
       if (this->object_key_.empty ())
@@ -159,8 +155,7 @@ MT_Server::init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr)
 
       CORBA::ORB_var orb_var = this->orb_manager_ptr_->orb ();
 
-      CORBA::Object_var object_var =
-        orb_var->string_to_object (this->object_key_.c_str ());
+      CORBA::Object_var object_var = orb_var->string_to_object (this->object_key_.c_str ());
 
       if (CORBA::is_nil (object_var.in ()))
       {
@@ -229,14 +224,12 @@ MT_Server::run_ORB_briefly ()
           // The servant registered in the child POA is already active, so use
           // a separate servant for the nested upcall on the root POA.
           MT_Object_i nested_servant;
-          PortableServer::ObjectId_var id =
-            root_poa->activate_object (std::addressof (nested_servant));
+          PortableServer::ObjectId_var id = root_poa->activate_object (std::addressof (nested_servant));
 
           try
             {
               CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
-              MT_Object_var tmp =
-                MT_Object::_narrow (object_act.in ());
+              MT_Object_var tmp = MT_Object::_narrow (object_act.in ());
 
               for (unsigned int i = 0; i < this->iterations_; ++i)
               {

@@ -138,8 +138,7 @@ private:
    * the scope of a given ReplicationManager.  A value suitable for
    * use in a map association  ext_id  is also returned.
    */
-  void get_ObjectId (CORBA::ULong const fcid,
-                     PortableServer::ObjectId_out oid);
+  void get_ObjectId (CORBA::ULong const fcid, PortableServer::ObjectId_out oid);
 
   /// Process criteria to be applied to the object group being
   /// created.

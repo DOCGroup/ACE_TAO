@@ -182,9 +182,7 @@ HTML_Body_Validation_Strategy::execute ()
                           0);
           std::unique_ptr<HTTP_URL> http_url_ptr (http_url);
           URL_Command *url_command {};
-          ACE_NEW_RETURN (url_command,
-                          URL_Command (std::move (http_url_ptr)),
-                          0);
+          ACE_NEW_RETURN (url_command, URL_Command (std::move (http_url_ptr)), 0);
           Destroyable_Unique_Ptr<URL_Command> url_command_ptr (url_command);
 
           if (OPTIONS::instance ()->command_processor ()->insert (url_command) != 0)
@@ -254,8 +252,7 @@ URL_Visitor::~URL_Visitor () = default;
 
 URL_Validation_Visitor::URL_Validation_Visitor ()
 {
-  this->caching_connect_strategy_ =
-    std::make_unique<CACHED_CONNECT_STRATEGY> (this->caching_strategy_);
+  this->caching_connect_strategy_ = std::make_unique<CACHED_CONNECT_STRATEGY> (this->caching_strategy_);
   this->strat_connector_ =
     std::make_unique<STRATEGY_CONNECTOR> (nullptr,
                                           std::addressof (this->creation_strategy_),
@@ -303,8 +300,7 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
   // Since this is HTTP 1.1 we'll need to establish a connection
   // only once. Trying for relative paths.
 
-  if (url.stream ().open (this->strat_connector_.get (),
-                          url.url_addr ()) == -1)
+  if (url.stream ().open (this->strat_connector_.get (), url.url_addr ()) == -1)
   {
     return nullptr;
   }

@@ -15,9 +15,7 @@ Callback_Handler::Callback_Handler (char const *pathname,
     chunk_ ()
 {
   Web_Server::Chunk_Type *chunk {};
-  ACE_NEW_THROW_EX (chunk,
-                    Web_Server::Chunk_Type,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (chunk, Web_Server::Chunk_Type, CORBA::NO_MEMORY ());
   this->chunk_ = chunk;
 }
 

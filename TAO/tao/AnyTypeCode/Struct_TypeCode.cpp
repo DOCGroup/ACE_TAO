@@ -223,8 +223,7 @@ TAO::TypeCode::Struct<StringType,
                       FieldArrayType,
                       RefCountPolicy>::get_compact_typecode_i () const
 {
-  std::vector<Struct_Field<CORBA::String_var,
-                           CORBA::TypeCode_var>> tc_fields (this->nfields_);
+  std::vector<Struct_Field<CORBA::String_var, CORBA::TypeCode_var>> tc_fields (this->nfields_);
 
   if (this->nfields_ > 0)
     {

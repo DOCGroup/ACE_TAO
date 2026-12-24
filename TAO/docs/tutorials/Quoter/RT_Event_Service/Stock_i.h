@@ -11,9 +11,7 @@ class Quoter_Stock_i
   : public virtual POA_Quoter::Modify_Stock
 {
 public:
-  Quoter_Stock_i (std::string const &symbol,
-                  std::string const &full_name,
-                  CORBA::Double price);
+  Quoter_Stock_i (std::string const &symbol, std::string const &full_name, CORBA::Double price);
   ~Quoter_Stock_i () override;
   Quoter_Stock_i (Quoter_Stock_i const &) = delete;
   Quoter_Stock_i (Quoter_Stock_i &&) = delete;

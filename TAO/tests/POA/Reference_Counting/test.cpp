@@ -63,14 +63,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        *   it is finished with it.
        */
       {
-        CORBA::ULong const ref_count_before_id_to_servant =
-          servant->_refcount_value ();
+        CORBA::ULong const ref_count_before_id_to_servant = servant->_refcount_value ();
         ACE_DEBUG ((LM_DEBUG, "Before id_to_servant:  %d\n", ref_count_before_id_to_servant));
 
-        PortableServer::ServantBase_var const returned_servant =
-          poa->id_to_servant (oid.in ());
-        CORBA::ULong const ref_count_after_id_to_servant =
-          returned_servant->_refcount_value ();
+        PortableServer::ServantBase_var const returned_servant = poa->id_to_servant (oid.in ());
+        CORBA::ULong const ref_count_after_id_to_servant = returned_servant->_refcount_value ();
         ACE_DEBUG ((LM_DEBUG, "After id_to_servant:  %d\n", ref_count_after_id_to_servant));
 
         // According to the above quote, this assertion shall be true.

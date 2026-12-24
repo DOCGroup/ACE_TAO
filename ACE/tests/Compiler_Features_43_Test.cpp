@@ -23,7 +23,10 @@ struct TAO_DynAny_i : virtual TAO_DynCommon, virtual DynamicAny::DynAny {
     ~TAO_DynAny_i() override { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("~TAO_DynAny_i %@\n"), static_cast<void *> (this))); }
 };
 struct TAO_DynValueCommon_i : virtual TAO_DynAny_i, virtual DynamicAny::DynValueCommon {
-    ~TAO_DynValueCommon_i() override { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("~TAO_DynValueCommon_i %@\n"), static_cast<void *> (this))); }
+    ~TAO_DynValueCommon_i() override
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT("~TAO_DynValueCommon_i %@\n"), static_cast<void *> (this)));
+    }
 };
 // CreateDynAnyUtils<T>
 template<typename DA_IMPL>
@@ -46,7 +49,10 @@ struct CreateDynAnyUtils {
 // TAO_DynValue_i
 struct TAO_DynValue_i : virtual DynamicAny::DynValue, virtual TAO_DynValueCommon_i {
     TAO_DynValue_i() { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("TAO_DynValue_i ctor %@\n"), static_cast<void *> (this))); }
-    ~TAO_DynValue_i() override { ACE_DEBUG ((LM_DEBUG, ACE_TEXT("~TAO_DynValue_i dtor %@\n"), static_cast<void *> (this))); }
+    ~TAO_DynValue_i() override
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT("~TAO_DynValue_i dtor %@\n"), static_cast<void *> (this)));
+    }
     static TAO_DynValue_i* cached ;
     std::vector<void*> da_members_;
     void from_inputCDR(bool trigger_indirection, int depth) {
@@ -64,7 +70,8 @@ struct TAO_DynValue_i : virtual DynamicAny::DynValue, virtual TAO_DynValueCommon
             }
         }
         if (trigger_indirection && cached && depth >= 2) {
-            ACE_DEBUG ((LM_DEBUG,ACE_TEXT("*** INDIRECTION - THROWING CACHED POINTER %@ ***\n"), static_cast<void *> (cached)));
+            ACE_DEBUG ((LM_DEBUG,ACE_TEXT("*** INDIRECTION - THROWING CACHED POINTER %@ ***\n"),
+                        static_cast<void *> (cached)));
             cached->_add_ref();
             throw cached; // throw of the raw pointer
         }

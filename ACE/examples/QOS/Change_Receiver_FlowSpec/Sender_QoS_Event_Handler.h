@@ -20,8 +20,7 @@ class Sender_QoS_Event_Handler : public ACE_Event_Handler
 public:
   Sender_QoS_Event_Handler () = delete;
 
-  Sender_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
-                            ACE_QoS_Session *qos_session);
+  Sender_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos, ACE_QoS_Session *qos_session);
   ~Sender_QoS_Event_Handler () override = default;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler const &) = delete;
   Sender_QoS_Event_Handler (Sender_QoS_Event_Handler &&) = delete;

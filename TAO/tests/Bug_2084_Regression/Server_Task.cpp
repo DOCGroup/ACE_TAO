@@ -23,8 +23,7 @@ Server_Task::svc ()
   try
     {
       CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -33,12 +32,9 @@ Server_Task::svc ()
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
-      PortableServer::ServantBase_var const event_node_impl (
-        new EventNode (this->sorb_.in (), ACE_Thread::self ()));
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (event_node_impl.in ());
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
+      PortableServer::ServantBase_var const event_node_impl (new EventNode (this->sorb_.in (), ACE_Thread::self ()));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (event_node_impl.in ());
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
       Test::EventNode_var const event_node = Test::EventNode::_narrow (object.in ());
 
@@ -47,19 +43,14 @@ Server_Task::svc ()
                   this->sorb_->orb_core ()->optimize_collocation_objects (),
                   this->sorb_->orb_core ()->use_global_collocation ()));
 
-      CORBA::String_var const ior =
-        this->sorb_->object_to_string (event_node.in ());
+      CORBA::String_var const ior = this->sorb_->object_to_string (event_node.in ());
 
       // Write and close the IOR file before waking the main thread.
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-          ACE_OS::fopen (this->output_, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (this->output_, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               this->output_),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->output_), 1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

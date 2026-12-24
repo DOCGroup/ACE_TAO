@@ -63,9 +63,7 @@ CORBA::TypeCode_ptr
 TAO_UnionDef_i::type_i ()
 {
   ACE_TString id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("id"),
-                                            id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("id"), id);
 
   // Have we already seen this union definition at an outer scope?
   // If yes, return a recursive type code to signal the nesting.
@@ -85,9 +83,7 @@ TAO_UnionDef_i::type_i ()
   // refers to a union (which is the point of the above NowSeenThis stack).
 
   ACE_TString name;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("name"),
-                                            name);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), name);
 
   CORBA::TypeCode_var tc = this->discriminator_type_i ();
 
@@ -113,9 +109,7 @@ CORBA::TypeCode_ptr
 TAO_UnionDef_i::discriminator_type_i ()
 {
   ACE_TString disc_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("disc_path"),
-                                            disc_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("disc_path"), disc_path);
 
   TAO_IDLType_i *impl =
     TAO_IFR_Service_Utils::path_to_idltype (disc_path,
@@ -142,9 +136,7 @@ CORBA::IDLType_ptr
 TAO_UnionDef_i::discriminator_type_def_i ()
 {
   ACE_TString disc_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("disc_path"),
-                                            disc_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("disc_path"), disc_path);
 
   CORBA::Object_var obj =
     TAO_IFR_Service_Utils::path_to_ir_object (disc_path,
@@ -190,39 +182,24 @@ TAO_UnionDef_i::members_i ()
   std::deque<ACE_Configuration_Section_Key> key_queue;
 
   ACE_Configuration_Section_Key refs_key;
-  this->repo_->config ()->open_section (this->section_key_,
-                                        ACE_TEXT ("refs"),
-                                        false,
-                                        refs_key);
+  this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("refs"), false, refs_key);
 
   u_int count;
-  this->repo_->config ()->get_integer_value (refs_key,
-                                             ACE_TEXT ("count"),
-                                             count);
+  this->repo_->config ()->get_integer_value (refs_key, ACE_TEXT ("count"), count);
 
   for (u_int i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      if (this->repo_->config ()->open_section (refs_key,
-                                                stringified,
-                                                false,
-                                                member_key)
-           == 0)
+      if (this->repo_->config ()->open_section (refs_key, stringified, false, member_key) == 0)
         {
           ACE_TString path;
-          this->repo_->config ()->get_string_value (member_key,
-                                                    ACE_TEXT ("path"),
-                                                    path);
+          this->repo_->config ()->get_string_value (member_key, ACE_TEXT ("path"), path);
 
           ACE_Configuration_Section_Key entry_key;
 
           // This entry may have been removed.
-          if (this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                                   path,
-                                                   entry_key,
-                                                   false)
-               == 0)
+          if (this->repo_->config ()->expand_path (this->repo_->root_key (), path, entry_key, false) == 0)
             {
               key_queue.push_back (member_key);
             }
@@ -252,18 +229,14 @@ TAO_UnionDef_i::members_i ()
       next_key = key_queue.front ();
       key_queue.pop_front ();
 
-      this->repo_->config ()->get_string_value (next_key,
-                                                ACE_TEXT ("name"),
-                                                name);
+      this->repo_->config ()->get_string_value (next_key, ACE_TEXT ("name"), name);
 
       retval[k].name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (name.c_str ()));
 
       this->fetch_label (next_key,
                          retval[k]);
 
-      this->repo_->config ()->get_string_value (next_key,
-                                                ACE_TEXT ("path"),
-                                                path);
+      this->repo_->config ()->get_string_value (next_key, ACE_TEXT ("path"), path);
 
       obj = TAO_IFR_Service_Utils::path_to_ir_object (path,
                                                       this->repo_);
@@ -307,16 +280,11 @@ TAO_UnionDef_i::members_i (CORBA::UnionMemberSeq const &members)
   ACE_TString section_name;
   ACE_Configuration_Section_Key refs_key;
 
-  this->repo_->config ()->open_section (this->section_key_,
-                                        ACE_TEXT ("refs"),
-                                        true,
-                                        refs_key);
+  this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("refs"), true, refs_key);
 
   // Store the new member count of the union.
   CORBA::ULong count = members.length ();
-  this->repo_->config ()->set_integer_value (refs_key,
-                                             ACE_TEXT ("count"),
-                                             count);
+  this->repo_->config ()->set_integer_value (refs_key, ACE_TEXT ("count"), count);
   // Create a section for each member. We store the member
   // name, its label value, and the path to its database entry.
   for (CORBA::ULong i {}; i < count; ++i)
@@ -332,12 +300,9 @@ TAO_UnionDef_i::members_i (CORBA::UnionMemberSeq const &members)
                                                 ACE_TEXT ("name"),
                                                 ACE_TEXT_CHAR_TO_TCHAR (members[i].name.in ()));
 
-      char * const member_path =
-        TAO_IFR_Service_Utils::reference_to_path (members[i].type_def.in ());
+      char * const member_path = TAO_IFR_Service_Utils::reference_to_path (members[i].type_def.in ());
 
-      this->repo_->config ()->set_string_value (member_key,
-                                                ACE_TEXT ("path"),
-                                                ACE_TEXT_CHAR_TO_TCHAR (member_path));
+      this->repo_->config ()->set_string_value (member_key, ACE_TEXT ("path"), ACE_TEXT_CHAR_TO_TCHAR (member_path));
 
       this->store_label (member_key,
                          members[i].label);
@@ -349,9 +314,7 @@ TAO_UnionDef_i::fetch_label (ACE_Configuration_Section_Key const member_key,
                              CORBA::UnionMember &member)
 {
   ACE_Configuration::VALUETYPE vt;
-  this->repo_->config ()->find_value (member_key,
-                                      ACE_TEXT ("label"),
-                                      vt);
+  this->repo_->config ()->find_value (member_key, ACE_TEXT ("label"), vt);
 
   if (vt == ACE_Configuration::STRING)
     {
@@ -361,12 +324,9 @@ TAO_UnionDef_i::fetch_label (ACE_Configuration_Section_Key const member_key,
     }
 
   u_int value {};
-  this->repo_->config ()->get_integer_value (member_key,
-                                             ACE_TEXT ("label"),
-                                             value);
+  this->repo_->config ()->get_integer_value (member_key, ACE_TEXT ("label"), value);
 
-  CORBA::TypeCode_var tc =
-    this->discriminator_type_i ();
+  CORBA::TypeCode_var tc = this->discriminator_type_i ();
 
   CORBA::TCKind kind = tc->kind ();
 

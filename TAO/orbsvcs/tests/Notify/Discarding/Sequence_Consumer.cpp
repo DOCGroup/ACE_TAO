@@ -136,8 +136,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       status = client.init (argc, argv);
       if (status == 0)
         {
-          CosNotifyChannelAdmin::EventChannel_var ec =
-            client.create_event_channel ("MyEventChannel", true);
+          CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
           CORBA::Object_var object = orb->string_to_object (client.options ().ior);
@@ -145,12 +144,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           sig_var sig = sig::_narrow (object.in ());
           ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
-          CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-            create_consumeradmin (ec.in ());
+          CosNotifyChannelAdmin::ConsumerAdmin_var admin = create_consumeradmin (ec.in ());
           ACE_ASSERT (!CORBA::is_nil (admin.in ()));
 
-          Notify_Sequence_Push_Consumer* consumer =
-            create_consumers (admin.in (), &client, client.options ());
+          Notify_Sequence_Push_Consumer* consumer = create_consumers (admin.in (), &client, client.options ());
 
           sig->go ();
           ACE_DEBUG ((LM_DEBUG, "Consumer waiting for events...\n"));

@@ -127,8 +127,7 @@ TAO_Notify_ThreadPool_Supplier_Client::create_ec ()
     {
       NotifyExt::ThreadPoolParams tp_params {};
       tp_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
-      tp_params.static_threads =
-        static_cast<CORBA::ULong> (this->options_.event_channel_thread_count);
+      tp_params.static_threads = static_cast<CORBA::ULong> (this->options_.event_channel_thread_count);
 
       CosNotification::QoSProperties thread_pool_qos (1);
       thread_pool_qos.length (1);
@@ -168,9 +167,7 @@ TAO_Notify_ThreadPool_Supplier_Client::write_ior ()
       CORBA::String_var str =
         this->orb_objects_.orb_->object_to_string (objref.in ());
 
-      ACE_OS::fprintf (ior_output_file.get (),
-                       "%s",
-                       str.in ());
+      ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
     }
 }
 
@@ -219,8 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       long flags {THR_NEW_LWP | THR_JOINABLE};
 
-      flags |=
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      flags |= orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Both tasks initialize themselves at priority 0.
       if (orb_run_task.activate (flags) == -1 || client.activate (flags) == -1)

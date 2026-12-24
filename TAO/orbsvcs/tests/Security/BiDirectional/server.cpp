@@ -63,9 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Any policy_value;
       policy_value <<= BiDirPolicy::BOTH;
-      policies[0] =
-        orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
-                            policy_value);
+      policies[0] = orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, policy_value);
 
       PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
@@ -80,8 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Simple_Server_i server_impl (orb.in (), options.iterations);
-      PortableServer::ObjectId_var const id =
-        PortableServer::string_to_ObjectId ("simple_server");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("simple_server");
       child_poa->activate_object_with_id (id.in (), std::addressof (server_impl));
 
       CORBA::Object_var const object = child_poa->id_to_reference (id.in ());

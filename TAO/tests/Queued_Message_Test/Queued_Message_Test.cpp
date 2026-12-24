@@ -21,33 +21,24 @@ static TAO_Queued_Message *
 create_new_message (std::mt19937 &random_generator)
 {
   // First create a message block
-  std::uniform_int_distribution<size_t> block_size_distribution (
-    64, max_block_length - 1);
+  std::uniform_int_distribution<size_t> block_size_distribution (64, max_block_length - 1);
   size_t const block_size = block_size_distribution (random_generator);
   ACE_Message_Block mb (block_size);
   mb.wr_ptr (block_size);
 
   // The queue owns this intrusive node and releases it through destroy().
-  return new TAO_Asynch_Queued_Message (&mb,
-                                        TAO_ORB_Core_instance (),
-                                        nullptr,
-                                        nullptr,
-                                        true);
+  return new TAO_Asynch_Queued_Message (&mb, TAO_ORB_Core_instance (), nullptr, nullptr, true);
 }
 
 /// Add a new message at the tail of the queue.
-static void push_back_message (TAO_Queued_Message *&head,
-                               TAO_Queued_Message *&tail,
-                               std::mt19937 &random_generator)
+static void push_back_message (TAO_Queued_Message *&head, TAO_Queued_Message *&tail, std::mt19937 &random_generator)
 {
   TAO_Queued_Message *const msg = create_new_message (random_generator);
   msg->push_back (head, tail);
 }
 
 /// Add a new message at the head of the queue.
-static void push_front_message (TAO_Queued_Message *&head,
-                                TAO_Queued_Message *&tail,
-                                std::mt19937 &random_generator)
+static void push_front_message (TAO_Queued_Message *&head, TAO_Queued_Message *&tail, std::mt19937 &random_generator)
 {
   TAO_Queued_Message *const msg = create_new_message (random_generator);
   msg->push_front (head, tail);
@@ -55,9 +46,7 @@ static void push_front_message (TAO_Queued_Message *&head,
 
 /// Remove the message at the head of the queue, and simulate the
 /// behavior of the I/O subsystem when processing such messages.
-static void del_message (TAO_Queued_Message *&head,
-                         TAO_Queued_Message *&tail,
-                         std::mt19937 &random_generator)
+static void del_message (TAO_Queued_Message *&head, TAO_Queued_Message *&tail, std::mt19937 &random_generator)
 {
   // ACE_DEBUG ((LM_DEBUG, "Removing message\n"));
   TAO_Queued_Message *const current = head;
@@ -72,8 +61,7 @@ static void del_message (TAO_Queued_Message *&head,
   while (total_length > 0)
     {
       // select how many bytes we want to 'send' in this iteration.
-      size_t const bytes_to_send =
-        (std::min) (bytes_distribution (random_generator), total_length);
+      size_t const bytes_to_send = (std::min) (bytes_distribution (random_generator), total_length);
       size_t remaining_in_write = bytes_to_send;
       current->bytes_transferred (remaining_in_write);
       total_length -= bytes_to_send;

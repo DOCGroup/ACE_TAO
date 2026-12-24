@@ -21,21 +21,17 @@ Push_Iterator_Handler::run (std::atomic<int>& request_count,
                             Web_Server::Iterator_Factory_ptr factory)
 {
   Callback_i *callback_servant {};
-  ACE_NEW_THROW_EX (callback_servant,
-                    Callback_i (request_count),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (callback_servant, Callback_i (request_count), CORBA::NO_MEMORY ());
   this->callback_servant_ = callback_servant;
 
   // Pass ownership of the Callback servant to the POA.
   PortableServer::ServantBase_var tmp (callback_servant);
 
   // Activate the Callback.
-  this->callback_ =
-    callback_servant->_this ();
+  this->callback_ = callback_servant->_this ();
 
   // Activate this Reply Handler.
-  this->ami_handler_ =
-    this->_this ();
+  this->ami_handler_ = this->_this ();
 
   // Register the client callback with the server asynchronously.
   factory->sendc_register_callback (this->ami_handler_.in (),

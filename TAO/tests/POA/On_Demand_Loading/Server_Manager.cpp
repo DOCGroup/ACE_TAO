@@ -14,8 +14,7 @@ Server_i::Server_i ()
 Server_i::~Server_i () = default;
 
 int
-Server_i::parse_args (int argc,
-                      ACE_TCHAR *argv[])
+Server_i::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
   int option {};
@@ -133,8 +132,7 @@ Server_i::init (int argc, ACE_TCHAR *argv[])
 // Servant Locator would be used by the Servant Manager.
 
 PortableServer::POA_ptr
-Server_i::create_poa (char const *name,
-                      bool retain_servants)
+Server_i::create_poa (char const *name, bool retain_servants)
 {
   PortableServer::POA_var my_poa;
 
@@ -160,24 +158,18 @@ Server_i::create_poa (char const *name,
       // Servant Retention Policy.
       if (retain_servants)
         {
-          policies_[3] =
-            root_poa_->create_servant_retention_policy
-            (PortableServer::RETAIN);
+          policies_[3] = root_poa_->create_servant_retention_policy (PortableServer::RETAIN);
         }
       else
         {
-          policies_[3] =
-            root_poa_->create_servant_retention_policy
-            (PortableServer::NON_RETAIN);
+          policies_[3] = root_poa_->create_servant_retention_policy (PortableServer::NON_RETAIN);
         }
 
       // Create myPOA as the child of RootPOA with the above
       // policies_. myPOA will use SERVANT_ACTIVATOR or
       // SERVANT_LOCATOR depending upon the servant retention policy
       // being RETAIN or NONRETAIN respectively.
-      my_poa = root_poa_->create_POA (name,
-                                      poa_manager_.in (),
-                                      policies_);
+      my_poa = root_poa_->create_POA (name, poa_manager_.in (), policies_);
 
       // Destroy the policy objects as they have been passed to
       // create_POA and no longer needed.
@@ -231,8 +223,7 @@ Server_i::create_activator (PortableServer::POA_var const &first_poa)
         servant_activator_impl_->create_dll_object_id ("Generic_Servant",
                                                        "create_test_i");
 
-      this->first_test_ = first_poa->create_reference_with_id (first_test_oid.in (),
-                                                              "IDL:test:1.0");
+      this->first_test_ = first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
     }
   catch (CORBA::Exception const &ex)
     {

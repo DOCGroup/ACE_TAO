@@ -222,9 +222,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%N,%l) Parsed Address  %C\n", this->options_.address.c_str ()));
 
       FTP_Client_FDev *fdev {};
-      ACE_NEW_RETURN (fdev,
-                      FTP_Client_FDev,
-                      -1);
+      ACE_NEW_RETURN (fdev, FTP_Client_FDev, -1);
       PortableServer::ServantBase_var safe_fdev = fdev;
 
       fdev->flowname ("Data");

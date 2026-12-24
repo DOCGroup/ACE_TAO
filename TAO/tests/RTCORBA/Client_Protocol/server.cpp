@@ -75,9 +75,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         break;
 
       case 'p':
-        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                              "%u",
-                              &options.protocol_type);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -118,14 +116,10 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 }
 
 int
-create_object (PortableServer::POA_ptr poa,
-               CORBA::ORB_ptr orb,
-               Test_i * const server_impl,
-               ACE_TCHAR const *filename)
+create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const server_impl, ACE_TCHAR const *filename)
 {
   // Register with poa.
-  PortableServer::ObjectId_var id =
-    poa->activate_object (server_impl);
+  PortableServer::ObjectId_var id = poa->activate_object (server_impl);
 
   CORBA::Object_var server =
     poa->id_to_reference (id.in ());
@@ -139,14 +133,10 @@ create_object (PortableServer::POA_ptr poa,
   // Print ior to the file.
   if (filename != nullptr)
     {
-      std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-        ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
       if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             filename),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
         }
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }

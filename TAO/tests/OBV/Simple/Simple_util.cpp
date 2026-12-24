@@ -96,9 +96,7 @@ Server<Servant>::init (char const *servant_name,
       if (this->ior_output_file_)
         {
           IOR_File output_file (std::move (this->ior_output_file_));
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           str.in ());
+          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
         }
     }
   catch (CORBA::Exception const& ex)
@@ -210,8 +208,7 @@ Client<InterfaceObj, Var>::init (char const *name,
 
       if (!this->ior_.is_empty ())
         {
-          CORBA::Object_var const server_object =
-            this->orb_->string_to_object (this->ior_.c_str ());
+          CORBA::Object_var const server_object = this->orb_->string_to_object (this->ior_.c_str ());
 
           if (CORBA::is_nil (server_object.in ()))
             ACE_ERROR_RETURN ((LM_ERROR,

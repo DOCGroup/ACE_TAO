@@ -85,8 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa (
-        PortableServer::POA::_narrow (poa_object.in ()));
+      PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (poa_object.in ()));
 
       PortableServer::POAManager_var const poa_manager (root_poa->the_POAManager ());
 

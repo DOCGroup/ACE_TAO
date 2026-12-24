@@ -67,8 +67,7 @@ public:
   CosProperty_Hash_Value () = default;
 
   /// Constructs a value from a property value and mode.
-  CosProperty_Hash_Value (CORBA::Any const & any,
-                          CosPropertyService::PropertyModeType mode);
+  CosProperty_Hash_Value (CORBA::Any const & any, CosPropertyService::PropertyModeType mode);
 
   CosProperty_Hash_Value (CosProperty_Hash_Value const & hash_value);
 

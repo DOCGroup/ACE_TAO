@@ -19,8 +19,7 @@ struct Command_Line_Options
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   static constexpr ACE_TCHAR option_string[] = ACE_TEXT (":f:h:");
-  static constexpr ACE_TCHAR cmdline[] =
-    ACE_TEXT ("-f /home/managed.cfg -h $HOSTNAME");
+  static constexpr ACE_TCHAR cmdline[] = ACE_TEXT ("-f /home/managed.cfg -h $HOSTNAME");
   ACE_ARGV cmdline_args {cmdline};
   ACE_Get_Opt cmd_opts (cmdline_args.argc (),
                         cmdline_args.argv (),

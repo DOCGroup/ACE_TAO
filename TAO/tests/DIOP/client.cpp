@@ -113,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Instantiate client
       // The task must remain alive until its worker thread has been joined below.
-      UDP_Client_i client (orb.in (), udp_var.in (), udpHandler_var.in (),
-                           options.msec, options.iterations);
+      UDP_Client_i client (orb.in (), udp_var.in (), udpHandler_var.in (), options.msec, options.iterations);
 
       // let the client run in a separate thread
       if (client.activate () == -1)

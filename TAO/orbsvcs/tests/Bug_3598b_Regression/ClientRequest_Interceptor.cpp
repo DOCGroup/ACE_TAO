@@ -17,8 +17,7 @@ ClientRequest_Interceptor::destroy ()
 }
 
 void
-ClientRequest_Interceptor::send_poll (
-  PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientRequest_Interceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var const op = ri->operation ();
 
@@ -28,8 +27,7 @@ ClientRequest_Interceptor::send_poll (
 }
 
 void
-ClientRequest_Interceptor::send_request (
-  PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientRequest_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var const op = ri->operation ();
 
@@ -39,20 +37,17 @@ ClientRequest_Interceptor::send_request (
 }
 
 void
-ClientRequest_Interceptor::receive_reply (
-  PortableInterceptor::ClientRequestInfo_ptr)
+ClientRequest_Interceptor::receive_reply (PortableInterceptor::ClientRequestInfo_ptr)
 {
 }
 
 void
-ClientRequest_Interceptor::receive_other (
-  PortableInterceptor::ClientRequestInfo_ptr)
+ClientRequest_Interceptor::receive_other (PortableInterceptor::ClientRequestInfo_ptr)
 {
 }
 
 void
-ClientRequest_Interceptor::receive_exception (
-  PortableInterceptor::ClientRequestInfo_ptr ri)
+ClientRequest_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var const op = ri->operation ();
 

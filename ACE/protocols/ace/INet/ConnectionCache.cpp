@@ -196,16 +196,12 @@ namespace ACE
               {
                 try
                   {
-                    std::unique_ptr<connection_type> new_connection (
-                      connection_factory.create_connection (key));
+                    std::unique_ptr<connection_type> new_connection (connection_factory.create_connection (key));
                     if (new_connection != nullptr)
                       {
                         INET_DEBUG (9, (LM_INFO, DLINFO ACE_TEXT ("ConnectionCache::claim_connection - ")
                                                  ACE_TEXT ("successfully created new connection\n")));
-                        ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX,
-                                                  guard_,
-                                                  this->lock_,
-                                                  false));
+                        ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard_, this->lock_, false));
 
                         ConnectionCacheValue cacheval (new_connection.get ());
                         cacheval.state (ConnectionCacheValue::CST_BUSY);

@@ -17,9 +17,7 @@ TAO_Notify_Constraint_Interpreter::build_tree (
   if (ETCL_Interpreter::is_empty_string (constraints))
     {
       ETCL_Constraint *root {};
-      ACE_NEW_THROW_EX (root,
-                        ETCL_Literal_Constraint (true),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (root, ETCL_Literal_Constraint (true), CORBA::NO_MEMORY ());
       this->root_.reset (root);
     }
   else

@@ -48,10 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (i = 0; i < iterations; ++i)
     {
-      if (cli_stream.send (nullptr,
-                           &buffer,
-                           1,
-                           MSG_BAND) == -1)
+      if (cli_stream.send (nullptr, &buffer, 1, MSG_BAND) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "send"), 1);
         }

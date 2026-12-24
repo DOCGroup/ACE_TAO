@@ -258,10 +258,7 @@ ACEXML_Mem_Map_Stream::grow_file_and_remap ()
 //                           -1);
 
   // Grow the memory-mapping to encompass the entire temporary file.
-  if (this->mem_map_.map (static_cast<size_t> (-1),
-                          PROT_RDWR,
-                          ACE_MAP_PRIVATE,
-                          nullptr) == -1)
+  if (this->mem_map_.map (static_cast<size_t> (-1), PROT_RDWR, ACE_MAP_PRIVATE, nullptr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

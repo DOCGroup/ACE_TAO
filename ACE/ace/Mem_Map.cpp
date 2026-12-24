@@ -208,9 +208,7 @@ ACE_Mem_Map::open (ACE_TCHAR const *file_name,
       return -1;
     }
 
-  ACE_OS::strsncpy (this->filename_,
-                    file_name,
-                    MAXPATHLEN);
+  ACE_OS::strsncpy (this->filename_, file_name, MAXPATHLEN);
 
   this->close_handle_ = true;
   return 0;
@@ -238,13 +236,7 @@ ACE_Mem_Map::map (ACE_TCHAR const *file_name,
       return -1;
     }
 
-  return this->map_it (this->handle (),
-                       len,
-                       prot,
-                       share,
-                       addr,
-                       offset,
-                       sa);
+  return this->map_it (this->handle (), len, prot, share, addr, offset, sa);
 }
 
 ACE_Mem_Map::ACE_Mem_Map ()
@@ -271,15 +263,7 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_TCHAR const *file_name,
     file_mapping_ (ACE_INVALID_HANDLE)
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
-  if (this->map (file_name,
-                 len,
-                 flags,
-                 mode,
-                 prot,
-                 share,
-                 addr,
-                 offset,
-                 sa) < 0)
+  if (this->map (file_name, len, flags, mode, prot, share, addr, offset, sa) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),
@@ -302,16 +286,8 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_Mem_Map::ACE_Mem_Map");
 
-  std::memset (this->filename_,
-               0,
-               sizeof this->filename_);
-  if (this->map (handle,
-                 len,
-                 prot,
-                 share,
-                 addr,
-                 offset,
-                 sa) < 0)
+  std::memset (this->filename_, 0, sizeof this->filename_);
+  if (this->map (handle, len, prot, share, addr, offset, sa) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),

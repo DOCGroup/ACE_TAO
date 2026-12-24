@@ -400,8 +400,7 @@ namespace TAO
   }
 
   CORBA::Boolean
-  Objref_Traits<::CORBA::TypeCode>::marshal (::CORBA::TypeCode_ptr p,
-                                           TAO_OutputCDR & cdr)
+  Objref_Traits<::CORBA::TypeCode>::marshal (::CORBA::TypeCode_ptr p, TAO_OutputCDR & cdr)
   {
     return cdr << p;
   }

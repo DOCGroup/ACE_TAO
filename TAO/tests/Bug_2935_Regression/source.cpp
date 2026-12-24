@@ -51,8 +51,7 @@ bool parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_input_file)
 bool
 read_ior (ACE_TCHAR const *file_name, std::string &ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> input_file (
-    ACE_OS::fopen (file_name, "r"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> input_file (ACE_OS::fopen (file_name, "r"), ACE_OS::fclose);
   if (!input_file)
   {
     return false;
@@ -87,10 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::string input_ior;
       if (!read_ior (ior_input_file, input_ior))
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot read input IOR file: %s",
-                             ior_input_file),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot read input IOR file: %s", ior_input_file), -1);
         }
 
       // Convert the IOR to an object reference.

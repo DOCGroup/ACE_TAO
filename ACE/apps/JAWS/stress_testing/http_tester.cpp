@@ -234,8 +234,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fprintf (stderr,
                        "\tNow performing experiment:%s\n\tSending %d requests at %f requests/second\n",
                        id.c_str (), total_num, rate);
-      driver (id.c_str (), total_num, rate,
-              url1.c_str (), p1, url2.c_str (), p2, url3.c_str (), p3, tcp, sock);
+      driver (id.c_str (), total_num, rate, url1.c_str (), p1, url2.c_str (), p2, url3.c_str (), p3, tcp, sock);
     }
   std::cout.rdbuf (original_cout);
   return 0;

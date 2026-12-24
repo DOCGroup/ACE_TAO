@@ -60,8 +60,7 @@ namespace ACE
         bool reset_blocking_mode {};
         if (timeout != nullptr)
           {
-            reset_blocking_mode = ACE_BIT_DISABLED (ACE::get_flags (handle),
-                                                    ACE_NONBLOCK) != 0;
+            reset_blocking_mode = ACE_BIT_DISABLED (ACE::get_flags (handle), ACE_NONBLOCK) != 0;
             // Set the handle into non-blocking mode if it's not already
             // in it.
             if (reset_blocking_mode

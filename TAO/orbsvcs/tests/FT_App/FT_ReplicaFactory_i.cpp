@@ -516,8 +516,7 @@ int FT_ReplicaFactory_i::fini ()
       PortableGroup::Location factory_location(1);
       factory_location.length(1);
       factory_location[0].id = CORBA::string_dup(location_.c_str ());
-      this->factory_registry_->unregister_factory_by_location (
-              factory_location);
+      this->factory_registry_->unregister_factory_by_location (factory_location);
     }
     else
     {
@@ -534,9 +533,7 @@ int FT_ReplicaFactory_i::fini ()
         PortableGroup::Location factory_location(1);
         factory_location.length(1);
         factory_location[0].id = CORBA::string_dup(location_.c_str ());
-        this->factory_registry_->unregister_factory (
-                roleName,
-                factory_location);
+        this->factory_registry_->unregister_factory (roleName, factory_location);
       }
     }
   }

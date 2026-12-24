@@ -46,25 +46,17 @@ TAO_ValueMemberDef_i::describe_i ()
   vm.type = this->type_i ();
 
   ACE_TString holder;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("type_path"),
-                                            holder);
-  CORBA::Object_var obj =
-    TAO_IFR_Service_Utils::path_to_ir_object (holder,
-                                              this->repo_);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("type_path"), holder);
+  CORBA::Object_var obj = TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
   vm.type_def = CORBA::IDLType::_narrow (obj.in ());
 
   CORBA::ULong val {};
-  this->repo_->config ()->get_integer_value  (this->section_key_,
-                                              ACE_TEXT ("access"),
-                                              val);
+  this->repo_->config ()->get_integer_value  (this->section_key_, ACE_TEXT ("access"), val);
   vm.access = static_cast<CORBA::Visibility> (val);
 
   CORBA::Contained::Description *retval {};
-  ACE_NEW_RETURN (retval,
-                  CORBA::Contained::Description,
-                  0);
+  ACE_NEW_RETURN (retval, CORBA::Contained::Description, 0);
 
   retval->kind = CORBA::dk_ValueMember;
   retval->value <<= vm;
@@ -85,9 +77,7 @@ CORBA::TypeCode_ptr
 TAO_ValueMemberDef_i::type_i ()
 {
   ACE_TString holder;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("type_path"),
-                                            holder);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("type_path"), holder);
   TAO_IDLType_i *impl =
     TAO_IFR_Service_Utils::path_to_idltype (holder,
                                             this->repo_);
@@ -108,9 +98,7 @@ CORBA::IDLType_ptr
 TAO_ValueMemberDef_i::type_def_i ()
 {
   ACE_TString holder;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("type_path"),
-                                            holder);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("type_path"), holder);
   CORBA::Object_var obj =
     TAO_IFR_Service_Utils::path_to_ir_object (holder,
                                               this->repo_);
@@ -132,9 +120,7 @@ void
 TAO_ValueMemberDef_i::type_def_i (CORBA::IDLType_ptr type_def)
 {
   char const *path = TAO_IFR_Service_Utils::reference_to_path (type_def);
-  this->repo_->config ()->set_string_value (this->section_key_,
-                                            ACE_TEXT ("type_path"),
-                                            ACE_TEXT_CHAR_TO_TCHAR (path));
+  this->repo_->config ()->set_string_value (this->section_key_, ACE_TEXT ("type_path"), ACE_TEXT_CHAR_TO_TCHAR (path));
 }
 
 CORBA::Visibility
@@ -151,9 +137,7 @@ CORBA::Visibility
 TAO_ValueMemberDef_i::access_i ()
 {
   CORBA::ULong val {};
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             ACE_TEXT ("access"),
-                                             val);
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("access"), val);
   return static_cast<CORBA::Visibility> (val);
 }
 
@@ -170,9 +154,7 @@ TAO_ValueMemberDef_i::access (CORBA::Visibility access)
 void
 TAO_ValueMemberDef_i::access_i (CORBA::Visibility access)
 {
-  this->repo_->config ()->set_integer_value (this->section_key_,
-                                             ACE_TEXT ("access"),
-                                             access);
+  this->repo_->config ()->set_integer_value (this->section_key_, ACE_TEXT ("access"), access);
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,9 +1,6 @@
 #include "test_i.h"
 
-test_i::test_i (CORBA::Short const num,
-                CORBA::ORB_ptr const orb)
-  : number_ (num),
-    orb_ (CORBA::ORB::_duplicate (orb))
+test_i::test_i (CORBA::Short const num, CORBA::ORB_ptr const orb) : number_ (num), orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 

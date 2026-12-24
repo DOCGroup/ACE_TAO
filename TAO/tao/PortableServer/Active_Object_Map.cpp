@@ -324,9 +324,7 @@ TAO_Active_Object_Map::TAO_Active_Object_Map (
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
   ACE::Monitor_Control::Size_Monitor *monitor {};
-  ACE_NEW_THROW_EX (monitor,
-                    ACE::Monitor_Control::Size_Monitor,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (monitor, ACE::Monitor_Control::Size_Monitor, CORBA::NO_MEMORY ());
   this->monitor_.reset (monitor);
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
 }
@@ -419,8 +417,7 @@ TAO_Unique_Id_Strategy::bind_using_user_id (
   TAO_Active_Object_Map_Entry *&entry)
 {
   std::unique_ptr<TAO_Active_Object_Map_Entry> entry_owner;
-  int result =
-    this->active_object_map_->user_id_map_->find (user_id, entry);
+  int result = this->active_object_map_->user_id_map_->find (user_id, entry);
 
   if (result == 0)
     {
@@ -552,8 +549,7 @@ TAO_Unique_Id_Strategy::unbind_using_user_id (
             }
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
-          this->active_object_map_->monitor_->receive (
-            this->active_object_map_->servant_map_->current_size ());
+          this->active_object_map_->monitor_->receive (this->active_object_map_->servant_map_->current_size ());
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
         }
     }
@@ -678,8 +674,7 @@ TAO_Multiple_Id_Strategy::bind_using_user_id (
           else
             {
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
-              this->active_object_map_->monitor_->receive (
-                this->active_object_map_->user_id_map_->current_size ());
+              this->active_object_map_->monitor_->receive (this->active_object_map_->user_id_map_->current_size ());
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
             }
         }
@@ -723,8 +718,7 @@ TAO_Multiple_Id_Strategy::unbind_using_user_id (
 {
   std::unique_ptr<TAO_Active_Object_Map_Entry> entry_owner;
   TAO_Active_Object_Map_Entry *entry {};
-  int result = this->active_object_map_->user_id_map_->unbind (user_id,
-                                                               entry);
+  int result = this->active_object_map_->user_id_map_->unbind (user_id, entry);
   if (result == 0)
     {
       if (TAO_debug_level > 7)
@@ -942,9 +936,7 @@ TAO_System_Id_With_Unique_Id_Strategy::bind_using_system_id (
                   -1);
   std::unique_ptr<TAO_Active_Object_Map_Entry> entry_owner (entry);
 
-  int result =
-    this->active_object_map_->user_id_map_->bind_create_key (entry,
-                                                             entry->user_id_);
+  int result = this->active_object_map_->user_id_map_->bind_create_key (entry, entry->user_id_);
   if (result == 0)
     {
       entry->servant_ = servant;
@@ -1020,9 +1012,7 @@ TAO_System_Id_With_Multiple_Id_Strategy::bind_using_system_id (
                   TAO_Active_Object_Map_Entry,
                   -1);
   std::unique_ptr<TAO_Active_Object_Map_Entry> entry_owner (entry);
-  int result =
-    this->active_object_map_->user_id_map_->bind_create_key (entry,
-                                                             entry->user_id_);
+  int result = this->active_object_map_->user_id_map_->bind_create_key (entry, entry->user_id_);
   if (result == 0)
     {
       entry->servant_ = servant;

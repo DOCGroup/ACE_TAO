@@ -69,9 +69,7 @@ TAO_EventLogFactory_i::activate (CORBA::ORB_ptr orb,
     this->event_channel_->for_consumers ();
 
   TAO_EventLogNotification *notifier {};
-  ACE_NEW_THROW_EX (notifier,
-                    TAO_EventLogNotification(this->event_channel_.in ()),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (notifier, TAO_EventLogNotification(this->event_channel_.in ()), CORBA::NO_MEMORY ());
   this->notifier_.reset (notifier);
 
   PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);

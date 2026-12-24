@@ -216,9 +216,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
 
       CORBA::Any member_any;
       TAO::Unknown_IDL_Type *member_unk {};
-      ACE_NEW (member_unk,
-               TAO::Unknown_IDL_Type (member_tc.in (),
-                                      in));
+      ACE_NEW (member_unk, TAO::Unknown_IDL_Type (member_tc.in (), in));
       member_any.replace (member_unk);
 
       this->member_ =
@@ -252,9 +250,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
 
           CORBA::Any default_any;
           TAO::Unknown_IDL_Type *default_member_unk {};
-          ACE_NEW (default_member_unk,
-                   TAO::Unknown_IDL_Type (default_tc.in (),
-                                          in));
+          ACE_NEW (default_member_unk, TAO::Unknown_IDL_Type (default_tc.in (), in));
           default_any.replace (default_member_unk);
 
           this->member_ =
@@ -843,8 +839,7 @@ TAO_DynUnion_i::label_match (CORBA::Any const& my_any,
 
             if (other_impl->encoded ())
               {
-                TAO::Unknown_IDL_Type *other_unk =
-                  dynamic_cast<TAO::Unknown_IDL_Type *> (other_impl);
+                TAO::Unknown_IDL_Type *other_unk = dynamic_cast<TAO::Unknown_IDL_Type *> (other_impl);
 
                 if (other_unk == nullptr)
                   {

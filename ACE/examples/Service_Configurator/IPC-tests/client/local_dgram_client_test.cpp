@@ -66,8 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   parse_args (argc, argv);
 
-  std::unique_ptr<char, decltype (&ACE_OS::free)> sock_client (
-    ACE_OS::tempnam (), &ACE_OS::free);
+  std::unique_ptr<char, decltype (&ACE_OS::free)> sock_client (ACE_OS::tempnam (), &ACE_OS::free);
   if (!sock_client)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("tempnam")),

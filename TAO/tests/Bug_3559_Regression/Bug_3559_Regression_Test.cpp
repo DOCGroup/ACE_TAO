@@ -142,8 +142,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           extra.emplace_back (ACE_TEXT ("-ORBSvcConfDirective"));
           extra.emplace_back (ACE_TEXT ("\"static Client_Strategy_Factory '-ORBWaitStrategy mt_noupcall'\""));
           extra.emplace_back (ACE_TEXT ("-ORBVerboseLogging"));
-          std::basic_string<ACE_TCHAR> const verbose_arg (
-            1, static_cast<ACE_TCHAR> ('0' + verbose));
+          std::basic_string<ACE_TCHAR> const verbose_arg (1, static_cast<ACE_TCHAR> ('0' + verbose));
           extra.emplace_back (verbose_arg);
 
           std::vector<ACE_TCHAR *> largv;

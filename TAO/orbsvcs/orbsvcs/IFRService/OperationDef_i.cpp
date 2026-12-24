@@ -71,9 +71,7 @@ CORBA::TypeCode_ptr
 TAO_OperationDef_i::result_i ()
 {
   ACE_TString result_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("result"),
-                                            result_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("result"), result_path);
 
   TAO_IDLType_i *impl =
     TAO_IFR_Service_Utils::path_to_idltype (result_path,
@@ -96,13 +94,9 @@ CORBA::IDLType_ptr
 TAO_OperationDef_i::result_def_i ()
 {
   ACE_TString result_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("result"),
-                                            result_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("result"), result_path);
 
-  CORBA::Object_var obj =
-    TAO_IFR_Service_Utils::path_to_ir_object (result_path,
-                                              this->repo_);
+  CORBA::Object_var obj = TAO_IFR_Service_Utils::path_to_ir_object (result_path, this->repo_);
 
   return CORBA::IDLType::_narrow (obj.in ());
 }
@@ -143,11 +137,7 @@ TAO_OperationDef_i::params_i ()
 {
   CORBA::ULong i {};
   ACE_Configuration_Section_Key params_key;
-  int status =
-    this->repo_->config ()->open_section (this->section_key_,
-                                          ACE_TEXT ("params"),
-                                          false,
-                                          params_key);
+  int status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("params"), false, params_key);
 
   std::deque<ACE_Configuration_Section_Key> key_queue;
 
@@ -155,19 +145,13 @@ TAO_OperationDef_i::params_i ()
   if (status == 0)
     {
       u_int count {};
-      this->repo_->config ()->get_integer_value (params_key,
-                                                 ACE_TEXT ("count"),
-                                                 count);
+      this->repo_->config ()->get_integer_value (params_key, ACE_TEXT ("count"), count);
 
       for (i = 0; i < count; ++i)
         {
           ACE_Configuration_Section_Key param_key;
           ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          status =
-            this->repo_->config ()->open_section (params_key,
-                                                  stringified,
-                                                  false,
-                                                  param_key);
+          status = this->repo_->config ()->open_section (params_key, stringified, false, param_key);
 
           if (status == 0)
             {
@@ -199,27 +183,19 @@ TAO_OperationDef_i::params_i ()
       key_queue.pop_front ();
 
       ACE_TString name;
-      this->repo_->config ()->get_string_value (key,
-                                                ACE_TEXT ("name"),
-                                                name);
+      this->repo_->config ()->get_string_value (key, ACE_TEXT ("name"), name);
 
       retval[i].name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (name.c_str ()));
 
       u_int mode {};
-      this->repo_->config ()->get_integer_value (key,
-                                                 ACE_TEXT ("mode"),
-                                                 mode);
+      this->repo_->config ()->get_integer_value (key, ACE_TEXT ("mode"), mode);
 
       retval[i].mode = static_cast<CORBA::ParameterMode> (mode);
 
       ACE_TString type_path;
-      this->repo_->config ()->get_string_value (key,
-                                                ACE_TEXT ("type_path"),
-                                                type_path);
+      this->repo_->config ()->get_string_value (key, ACE_TEXT ("type_path"), type_path);
 
-      TAO_IDLType_i *impl =
-        TAO_IFR_Service_Utils::path_to_idltype (type_path,
-                                                this->repo_);
+      TAO_IDLType_i *impl = TAO_IFR_Service_Utils::path_to_idltype (type_path, this->repo_);
 
       // We have an undefined interface
       if (impl == nullptr)
@@ -257,9 +233,7 @@ TAO_OperationDef_i::params (CORBA::ParDescriptionSeq const &params)
 void
 TAO_OperationDef_i::params_i (CORBA::ParDescriptionSeq const &params)
 {
-  this->repo_->config ()->remove_section (this->section_key_,
-                                          ACE_TEXT ("params"),
-                                          true);
+  this->repo_->config ()->remove_section (this->section_key_, ACE_TEXT ("params"), true);
 
   CORBA::ULong length = params.length ();
 
@@ -269,22 +243,14 @@ TAO_OperationDef_i::params_i (CORBA::ParDescriptionSeq const &params)
     }
 
   ACE_Configuration_Section_Key params_key;
-  this->repo_->config ()->open_section (this->section_key_,
-                                        ACE_TEXT ("params"),
-                                        true,
-                                        params_key);
+  this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("params"), true, params_key);
 
-  this->repo_->config ()->set_integer_value (params_key,
-                                             ACE_TEXT ("count"),
-                                             length);
+  this->repo_->config ()->set_integer_value (params_key, ACE_TEXT ("count"), length);
   for (CORBA::ULong i {}; i < length; ++i)
     {
       ACE_Configuration_Section_Key param_key;
       ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->open_section (params_key,
-                                            stringified,
-                                            true,
-                                            param_key);
+      this->repo_->config ()->open_section (params_key, stringified, true, param_key);
 
       this->repo_->config ()->set_string_value (param_key,
                                                 ACE_TEXT ("name"),
@@ -292,13 +258,9 @@ TAO_OperationDef_i::params_i (CORBA::ParDescriptionSeq const &params)
       char * const type_path =
         TAO_IFR_Service_Utils::reference_to_path (params[i].type_def.in ());
 
-      this->repo_->config ()->set_string_value (param_key,
-                                                ACE_TEXT ("type_path"),
-                                                ACE_TEXT_CHAR_TO_TCHAR (type_path));
+      this->repo_->config ()->set_string_value (param_key, ACE_TEXT ("type_path"), ACE_TEXT_CHAR_TO_TCHAR (type_path));
 
-      this->repo_->config ()->set_integer_value (param_key,
-                                                 ACE_TEXT ("mode"),
-                                                 params[i].mode);
+      this->repo_->config ()->set_integer_value (param_key, ACE_TEXT ("mode"), params[i].mode);
     }
 }
 
@@ -316,9 +278,7 @@ CORBA::OperationMode
 TAO_OperationDef_i::mode_i ()
 {
   u_int mode;
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             ACE_TEXT ("mode"),
-                                             mode);
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("mode"), mode);
 
   return static_cast<CORBA::OperationMode> (mode);
 }
@@ -336,9 +296,7 @@ TAO_OperationDef_i::mode (CORBA::OperationMode mode)
 void
 TAO_OperationDef_i::mode_i (CORBA::OperationMode mode)
 {
-  this->repo_->config ()->set_integer_value (this->section_key_,
-                                             ACE_TEXT ("mode"),
-                                             mode);
+  this->repo_->config ()->set_integer_value (this->section_key_, ACE_TEXT ("mode"), mode);
 }
 
 CORBA::ContextIdSeq *
@@ -355,11 +313,7 @@ CORBA::ContextIdSeq *
 TAO_OperationDef_i::contexts_i ()
 {
   ACE_Configuration_Section_Key contexts_key;
-  int status =
-    this->repo_->config ()->open_section (this->section_key_,
-                                          ACE_TEXT ("contexts"),
-                                          false,
-                                          contexts_key);
+  int status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("contexts"), false, contexts_key);
 
   std::deque<ACE_TString> context_queue;
 
@@ -420,9 +374,7 @@ TAO_OperationDef_i::contexts (CORBA::ContextIdSeq const &contexts)
 void
 TAO_OperationDef_i::contexts_i (CORBA::ContextIdSeq const &contexts)
 {
-  this->repo_->config ()->remove_section (this->section_key_,
-                                          ACE_TEXT ("contexts"),
-                                          false);
+  this->repo_->config ()->remove_section (this->section_key_, ACE_TEXT ("contexts"), false);
 
   CORBA::ULong length = contexts.length ();
 
@@ -432,17 +384,12 @@ TAO_OperationDef_i::contexts_i (CORBA::ContextIdSeq const &contexts)
   }
 
   ACE_Configuration_Section_Key contexts_key;
-  this->repo_->config ()->open_section (this->section_key_,
-                                        ACE_TEXT ("contexts"),
-                                        true,
-                                        contexts_key);
+  this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("contexts"), true, contexts_key);
 
   for (CORBA::ULong i {}; i < length; ++i)
     {
       ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->set_string_value (contexts_key,
-                                                stringified,
-                                                ACE_TEXT_CHAR_TO_TCHAR (contexts[i].in ()));
+      this->repo_->config ()->set_string_value (contexts_key, stringified, ACE_TEXT_CHAR_TO_TCHAR (contexts[i].in ()));
     }
 }
 
@@ -460,11 +407,7 @@ CORBA::ExceptionDefSeq *
 TAO_OperationDef_i::exceptions_i ( )
 {
   ACE_Configuration_Section_Key excepts_key;
-  int status =
-    this->repo_->config ()->open_section (this->section_key_,
-                                          ACE_TEXT ("excepts"),
-                                          false,
-                                          excepts_key);
+  int status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("excepts"), false, excepts_key);
 
   int index {};
   std::deque<ACE_TString> path_queue;
@@ -475,15 +418,9 @@ TAO_OperationDef_i::exceptions_i ( )
       ACE_TString field_name, type_path;
       ACE_Configuration::VALUETYPE type;
 
-      while (this->repo_->config ()->enumerate_values (excepts_key,
-                                                       index++,
-                                                       field_name,
-                                                       type)
-              == 0)
+      while (this->repo_->config ()->enumerate_values (excepts_key, index++, field_name, type) == 0)
         {
-          this->repo_->config ()->get_string_value (excepts_key,
-                                                    field_name.c_str (),
-                                                    type_path);
+          this->repo_->config ()->get_string_value (excepts_key, field_name.c_str (), type_path);
 
           path_queue.push_back (type_path);
         }
@@ -492,9 +429,7 @@ TAO_OperationDef_i::exceptions_i ( )
   CORBA::ULong size = static_cast<CORBA::ULong> (path_queue.size ());
 
   CORBA::ExceptionDefSeq *ed_seq {};
-  ACE_NEW_THROW_EX (ed_seq,
-                    CORBA::ExceptionDefSeq (size),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (ed_seq, CORBA::ExceptionDefSeq (size), CORBA::NO_MEMORY ());
 
   ed_seq->length (size);
 
@@ -535,9 +470,7 @@ TAO_OperationDef_i::exceptions (CORBA::ExceptionDefSeq const &exceptions)
 void
 TAO_OperationDef_i::exceptions_i (CORBA::ExceptionDefSeq const &exceptions)
 {
-  this->repo_->config ()->remove_section (this->section_key_,
-                                          ACE_TEXT ("excepts"),
-                                          false);
+  this->repo_->config ()->remove_section (this->section_key_, ACE_TEXT ("excepts"), false);
 
   TAO_IFR_Service_Utils::set_exceptions (this->repo_->config (),
                                          this->section_key_,
@@ -554,9 +487,7 @@ TAO_OperationDef_i::make_description (
   od.id = this->id_i ();
 
   ACE_TString container_id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("container_id"),
-                                            container_id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("container_id"), container_id);
 
   od.defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (container_id.c_str ()));
 
@@ -577,11 +508,7 @@ TAO_OperationDef_i::make_description (
   od.parameters = pd_seq.in ();
 
   ACE_Configuration_Section_Key excepts_key;
-  int status =
-    this->repo_->config ()->open_section (this->section_key_,
-                                          ACE_TEXT ("excepts"),
-                                          false,
-                                          excepts_key);
+  int status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("excepts"), false, excepts_key);
 
   // This section may not have been created.
   if (status == 0)
@@ -626,30 +553,22 @@ TAO_OperationDef_i::make_description (
                                                false);
 
           ACE_TString name;
-          this->repo_->config ()->get_string_value (type_key,
-                                                    ACE_TEXT ("name"),
-                                                    name);
+          this->repo_->config ()->get_string_value (type_key, ACE_TEXT ("name"), name);
 
           od.exceptions[i].name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (name.c_str ()));
 
           ACE_TString id;
-          this->repo_->config ()->get_string_value (type_key,
-                                                    ACE_TEXT ("id"),
-                                                    id);
+          this->repo_->config ()->get_string_value (type_key, ACE_TEXT ("id"), id);
 
           od.exceptions[i].id = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (id.c_str ()));
 
           ACE_TString container_id;
-          this->repo_->config ()->get_string_value (type_key,
-                                                    ACE_TEXT ("container_id"),
-                                                    container_id);
+          this->repo_->config ()->get_string_value (type_key, ACE_TEXT ("container_id"), container_id);
 
           od.exceptions[i].defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (container_id.c_str ()));
 
           ACE_TString version;
-          this->repo_->config ()->get_string_value (type_key,
-                                                    ACE_TEXT ("version"),
-                                                    version);
+          this->repo_->config ()->get_string_value (type_key, ACE_TEXT ("version"), version);
 
           od.exceptions[i].version = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (version.c_str ()));
 

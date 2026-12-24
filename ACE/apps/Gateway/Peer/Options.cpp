@@ -109,8 +109,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
               {
                 if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
                   {
-                    ACE_SET_BITS (this->options_,
-                                  Options::CONSUMER_ACCEPTOR);
+                    ACE_SET_BITS (this->options_, Options::CONSUMER_ACCEPTOR);
                     if (ACE_OS::strlen (flag) > 1)
                       {
                         // Set the Consumer Acceptor port number.
@@ -119,8 +118,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                   }
                 else if (ACE_OS::strncasecmp (flag, ACE_TEXT ("S"), 1) == 0)
                   {
-                    ACE_SET_BITS (this->options_,
-                                  Options::SUPPLIER_ACCEPTOR);
+                    ACE_SET_BITS (this->options_, Options::SUPPLIER_ACCEPTOR);
                     if (ACE_OS::strlen (flag) > 1)
                       {
                         // Set the Supplier Acceptor port number.
@@ -141,8 +139,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
               {
                 if (ACE_OS::strncasecmp (flag, ACE_TEXT ("C"), 1) == 0)
                   {
-                    ACE_SET_BITS (this->options_,
-                                  Options::CONSUMER_CONNECTOR);
+                    ACE_SET_BITS (this->options_, Options::CONSUMER_CONNECTOR);
                     if (ACE_OS::strlen (flag) > 1)
                       {
                         // Set the Consumer Connector port number.
@@ -151,8 +148,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                   }
                 else if (ACE_OS::strncasecmp (flag, ACE_TEXT ("S"), 1) == 0)
                   {
-                    ACE_SET_BITS (this->options_,
-                                  Options::SUPPLIER_CONNECTOR);
+                    ACE_SET_BITS (this->options_, Options::SUPPLIER_CONNECTOR);
                     if (ACE_OS::strlen (flag) > 1)
                       {
                         // Set the Supplier Connector port number.

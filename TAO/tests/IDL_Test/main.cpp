@@ -55,15 +55,13 @@ static_assert (std::is_move_constructible_v<CORBA::Environment>
                && std::is_move_assignable_v<ETCL_Literal_Constraint>
                && std::is_move_constructible_v<TAO_Policy_Set>,
                "Copyable TAO classes accept rvalues through their copy operations");
-static_assert (!std::is_move_constructible_v<TAO_Queued_Data>,
-               "Queued nodes cannot be move constructed");
+static_assert (!std::is_move_constructible_v<TAO_Queued_Data>, "Queued nodes cannot be move constructed");
 static_assert (std::is_constructible_v<TAO_ETCL_Literal_Constraint,
                                        CORBA::Any const *>,
                "ETCL literals accept a const Any");
 static_assert (!std::is_abstract_v<OBV_Supports_Abstract_Operation>,
                "A directly supported abstract-interface operation uses its generated default");
-static_assert (!std::is_abstract_v<OBV_Copy_Derived>,
-               "A concrete derived valuetype gets its own copy implementation");
+static_assert (!std::is_abstract_v<OBV_Copy_Derived>, "A concrete derived valuetype gets its own copy implementation");
 static_assert (std::is_abstract_v<OBV_Copy_Operation_Derived>,
                "A derived operation-bearing valuetype requires its own copy");
 static_assert (std::is_abstract_v<OBV_Copy_Factory_Derived>,
@@ -1034,8 +1032,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       TAO_InputCDR input (output);
       array_vector target;
-      bool const decoded =
-        TAO::demarshal_array_vector<teststruct::_b_forany> (input, target);
+      bool const decoded = TAO::demarshal_array_vector<teststruct::_b_forany> (input, target);
       if (!decoded || target.size () != 1
           || std::memcmp (target[0], array, sizeof array) != 0)
         {
@@ -1090,16 +1087,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   partial_objects_output << hello::_nil ();
   TAO_InputCDR partial_objects_input (partial_objects_output);
   object_vector unchanged_objects {hello::_nil ()};
-  if (TAO::demarshal_objref_vector<hello> (partial_objects_input,
-                                            unchanged_objects)
-      || unchanged_objects.size () != 1)
+  if (TAO::demarshal_objref_vector<hello> (partial_objects_input, unchanged_objects) || unchanged_objects.size () != 1)
     {
       ++error_count;
       ACE_ERROR ((LM_ERROR, "Partial object vector changed the target\n"));
     }
 
-  ACE_CDR::ULongLong const test_ull =
-    ACE_UINT64_LITERAL (122192928000000000);
+  ACE_CDR::ULongLong const test_ull = ACE_UINT64_LITERAL (122192928000000000);
 
   if (test_ull != AAAX)
     {
@@ -1137,8 +1131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb = CORBA::ORB_init (argc,
                                             argv);
 
-      CORBA::Object_var object =
-        orb->string_to_object ("corbaloc:iiop:127.0.0.1:12345/vector-test");
+      CORBA::Object_var object = orb->string_to_object ("corbaloc:iiop:127.0.0.1:12345/vector-test");
       hello_var reference = hello::_unchecked_narrow (object.in ());
       TAO_OutputCDR partial_reference_output;
       partial_reference_output << CORBA::ULong (2);
@@ -1155,14 +1148,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "Partial object vector decoding failed\n"));
         }
 
-      Accessor_Optimized_Value_init * const opt_accessor_factory =
-        new Accessor_Optimized_Value_init;
-      orb->register_value_factory (
-        opt_accessor_factory->tao_repository_id (),
-        opt_accessor_factory);
+      Accessor_Optimized_Value_init * const opt_accessor_factory = new Accessor_Optimized_Value_init;
+      orb->register_value_factory (opt_accessor_factory->tao_repository_id (), opt_accessor_factory);
 
-      CORBA::ValueBase_var opt_accessor_value (
-        opt_accessor_factory->create_for_unmarshal ());
+      CORBA::ValueBase_var opt_accessor_value (opt_accessor_factory->create_for_unmarshal ());
       opt_accessor_factory->_remove_ref ();
       if (Accessor_Optimized_Value::_downcast (opt_accessor_value.in ())
           == nullptr)

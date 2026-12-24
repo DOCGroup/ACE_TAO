@@ -141,9 +141,7 @@ run_test (u_short localport,
 
   Dgram_Endpoint *endpoint_raw {};
 
-  ACE_NEW_RETURN (endpoint_raw,
-                  Dgram_Endpoint (local_addr),
-                  -1);
+  ACE_NEW_RETURN (endpoint_raw, Dgram_Endpoint (local_addr), -1);
   std::unique_ptr<Dgram_Endpoint> endpoint_owner (endpoint_raw);
 
   // Read data from other side.

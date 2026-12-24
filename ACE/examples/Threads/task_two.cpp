@@ -101,9 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int n_iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : default_iterations;
 
   std::unique_ptr<Task_Test> *task_array_storage {};
-  ACE_NEW_RETURN (task_array_storage,
-                  std::unique_ptr<Task_Test>[n_threads],
-                  -1);
+  ACE_NEW_RETURN (task_array_storage, std::unique_ptr<Task_Test>[n_threads], -1);
   std::unique_ptr<std::unique_ptr<Task_Test>[]> task_array {task_array_storage};
 
   for (int i = 1; i <= n_iterations; ++i)

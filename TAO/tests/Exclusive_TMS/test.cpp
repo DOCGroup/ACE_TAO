@@ -110,8 +110,7 @@ public:
 static ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher>
 make_reply_dispatcher ()
 {
-  return ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> (
-    new Test_Reply_Dispatcher, false);
+  return ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> (new Test_Reply_Dispatcher, false);
 }
 
 static void
@@ -120,8 +119,7 @@ test_reply_before_send (TAO_ORB_Core *orb_core)
   Test_Transport transport (orb_core);
   Test_Exclusive_TMS strategy (std::addressof (transport));
   CORBA::ULong const request_id = strategy.request_id ();
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd =
-    make_reply_dispatcher ();
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd = make_reply_dispatcher ();
   ACE_TEST_ASSERT (strategy.bind_dispatcher (request_id, rd) == 0);
   ACE_TEST_ASSERT (strategy.unbind_dispatcher (request_id) == 0);
   ACE_TEST_ASSERT (strategy.idle_after_reply ());
@@ -139,8 +137,7 @@ test_send_before_reply (TAO_ORB_Core *orb_core)
   Test_Transport transport (orb_core);
   Test_Exclusive_TMS strategy (std::addressof (transport));
   CORBA::ULong const request_id = strategy.request_id ();
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd =
-    make_reply_dispatcher ();
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd = make_reply_dispatcher ();
   ACE_TEST_ASSERT (strategy.bind_dispatcher (request_id, rd) == 0);
   ACE_TEST_ASSERT (!strategy.idle_after_send ());
   ACE_TEST_ASSERT (strategy.request_sent ());

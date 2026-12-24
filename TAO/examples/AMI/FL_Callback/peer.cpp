@@ -130,8 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var progress_object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var progress_object = orb->string_to_object (options.ior);
 
       Progress_var progress =
         Progress::_narrow (progress_object.in ());

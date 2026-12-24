@@ -48,8 +48,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
@@ -57,8 +56,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       // Obtain the event channel, we could use a naming service, a
       // command line argument or resolve_initial_references(), but
       // this is simpler...
-      CORBA::Object_var const event_channel_object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const event_channel_object = orb->string_to_object (ior);
 
       CosEventChannelAdmin::EventChannel_var const event_channel =
         CosEventChannelAdmin::EventChannel::_narrow (event_channel_object.in ());

@@ -103,8 +103,7 @@ TAO_UTF16_BOM_Factory::create_translator () const
 {
   if (!this->translator_)
     {
-      this->translator_.reset (
-        new (std::nothrow) TAO_UTF16_BOM_Translator (this->forceBE_));
+      this->translator_.reset (new (std::nothrow) TAO_UTF16_BOM_Translator (this->forceBE_));
       if (!this->translator_)
         {
           if (TAO_debug_level)

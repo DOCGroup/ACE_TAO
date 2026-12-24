@@ -94,8 +94,7 @@ void
 Lex_String_Input::reset (char const *input_string)
 {
   Lex_String_Input::current_ = input_string;
-  Lex_String_Input::end_ =
-    input_string + std::strlen (input_string);
+  Lex_String_Input::end_ = input_string + std::strlen (input_string);
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

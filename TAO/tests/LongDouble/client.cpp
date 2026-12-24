@@ -49,11 +49,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Test::LongDoubleTest_var const long_double_test =
-        Test::LongDoubleTest::_narrow (object.in ());
+      Test::LongDoubleTest_var const long_double_test = Test::LongDoubleTest::_narrow (object.in ());
 
       if (CORBA::is_nil (long_double_test.in ()))
         {

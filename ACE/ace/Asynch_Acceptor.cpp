@@ -270,9 +270,7 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
       (this->validate_new_connection_ || this->pass_addresses_))
     {
       // Parse the addresses.
-      this->parse_address (result,
-                           remote_address,
-                           local_address);
+      this->parse_address (result, remote_address, local_address);
     }
 
   // Validate remote address

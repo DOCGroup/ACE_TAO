@@ -127,9 +127,7 @@ Notifier_Input_Handler::init (int argc,
       this->argv_[i] = argv[i];
             }
 
-  if (this->orb_manager_.init_child_poa (this->argc_,
-                                         this->argv_.get (),
-                                         "child_poa") == -1)
+  if (this->orb_manager_.init_child_poa (this->argc_, this->argv_.get (), "child_poa") == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -174,9 +172,7 @@ Notifier_Input_Handler::init (int argc,
 
   if (this->ior_output_file_)
     {
-      ACE_OS::fprintf (this->ior_output_file_.get (),
-                       "%s",
-                       str.in ());
+      ACE_OS::fprintf (this->ior_output_file_.get (), "%s", str.in ());
       this->ior_output_file_.reset ();
     }
 

@@ -19,9 +19,7 @@
 #endif /* __ACEXML_INLINE__ */
 
 void
-ACEXML_Svcconf_Handler::characters (ACEXML_Char const *,
-                                    size_t,
-                                    size_t)
+ACEXML_Svcconf_Handler::characters (ACEXML_Char const *, size_t, size_t)
 {
 }
 
@@ -162,8 +160,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
 
               //               ACE_DEBUG ((LM_INFO, ACE_TEXT ("Apply dynamic %s\n"),
 //                           this->parsed_info_.name ()));
-              if (ACE_Service_Config::initialize (stype.get (),
-                                                  active_info->init_params ()) == -1)
+              if (ACE_Service_Config::initialize (stype.get (), active_info->init_params ()) == -1)
                 {
                   // If it did not initialize correctly, the
                   // ACE_Service_Config doesn't own this object

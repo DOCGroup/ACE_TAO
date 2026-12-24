@@ -55,10 +55,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      Monitor_Base_Unique_Ptr bytes_sent_monitor (
-        create_os_monitor<BYTES_SENT_MONITOR> (nullptr, ACE_Time_Value (1)));
-      Monitor_Base_Unique_Ptr cpu_load_monitor (
-        create_os_monitor<CPU_LOAD_MONITOR> (nullptr, ACE_Time_Value (1)));
+      Monitor_Base_Unique_Ptr bytes_sent_monitor (create_os_monitor<BYTES_SENT_MONITOR> (nullptr, ACE_Time_Value (1)));
+      Monitor_Base_Unique_Ptr cpu_load_monitor (create_os_monitor<CPU_LOAD_MONITOR> (nullptr, ACE_Time_Value (1)));
       Monitor_Base_Unique_Ptr memory_usage_monitor (
         create_os_monitor<MEMORY_USAGE_MONITOR> (nullptr, ACE_Time_Value (1)));
       Monitor_Base_Unique_Ptr num_threads_monitor (
@@ -77,20 +75,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var ior = orb->object_to_string (monitor.in ());
 
-      std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-        ACE_OS::fopen (monitor_output_file, "w"), ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (monitor_output_file, "w"), ACE_OS::fclose);
 
       if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Can't open output file for writing IOR: %s",
-                             monitor_output_file),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Can't open output file for writing IOR: %s", monitor_output_file), 1);
         }
 
-      ACE_OS::fprintf (output_file.get (),
-                       "%s",
-                       ior.in ());
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 
       /// Call orb->run() in a separate thread so the MC interface can
       /// get remote calls.

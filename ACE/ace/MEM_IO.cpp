@@ -219,23 +219,15 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
         }
 
       this->recv_channel_.queue_.init (mymq, this->shm_malloc_.get ());
-      ACE_NEW_RETURN (semaphore,
-                      ACE_SYNCH_PROCESS_SEMAPHORE (0, server_sema),
-                      -1);
+      ACE_NEW_RETURN (semaphore, ACE_SYNCH_PROCESS_SEMAPHORE (0, server_sema), -1);
       this->recv_channel_.sema_.reset (semaphore);
-      ACE_NEW_RETURN (mutex,
-                      ACE_SYNCH_PROCESS_MUTEX (server_lock),
-                      -1);
+      ACE_NEW_RETURN (mutex, ACE_SYNCH_PROCESS_MUTEX (server_lock), -1);
       this->recv_channel_.lock_.reset (mutex);
 
       this->send_channel_.queue_.init (mymq + 1, this->shm_malloc_.get ());
-      ACE_NEW_RETURN (semaphore,
-                      ACE_SYNCH_PROCESS_SEMAPHORE (0, client_sema),
-                      -1);
+      ACE_NEW_RETURN (semaphore, ACE_SYNCH_PROCESS_SEMAPHORE (0, client_sema), -1);
       this->send_channel_.sema_.reset (semaphore);
-      ACE_NEW_RETURN (mutex,
-                      ACE_SYNCH_PROCESS_MUTEX (client_lock),
-                      -1);
+      ACE_NEW_RETURN (mutex, ACE_SYNCH_PROCESS_MUTEX (client_lock), -1);
       this->send_channel_.lock_.reset (mutex);
     }
   else
@@ -243,23 +235,15 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
       // we are client.
       MQ_Struct *mymq = reinterpret_cast<MQ_Struct *> (to_server_ptr);
       this->recv_channel_.queue_.init (mymq +1, this->shm_malloc_.get ());
-      ACE_NEW_RETURN (semaphore,
-                      ACE_SYNCH_PROCESS_SEMAPHORE (0, client_sema),
-                      -1);
+      ACE_NEW_RETURN (semaphore, ACE_SYNCH_PROCESS_SEMAPHORE (0, client_sema), -1);
       this->recv_channel_.sema_.reset (semaphore);
-      ACE_NEW_RETURN (mutex,
-                      ACE_SYNCH_PROCESS_MUTEX (client_lock),
-                      -1);
+      ACE_NEW_RETURN (mutex, ACE_SYNCH_PROCESS_MUTEX (client_lock), -1);
       this->recv_channel_.lock_.reset (mutex);
 
       this->send_channel_.queue_.init (mymq, this->shm_malloc_.get ());
-      ACE_NEW_RETURN (semaphore,
-                      ACE_SYNCH_PROCESS_SEMAPHORE (0, server_sema),
-                      -1);
+      ACE_NEW_RETURN (semaphore, ACE_SYNCH_PROCESS_SEMAPHORE (0, server_sema), -1);
       this->send_channel_.sema_.reset (semaphore);
-      ACE_NEW_RETURN (mutex,
-                      ACE_SYNCH_PROCESS_MUTEX (server_lock),
-                      -1);
+      ACE_NEW_RETURN (mutex, ACE_SYNCH_PROCESS_MUTEX (server_lock), -1);
       this->send_channel_.lock_.reset (mutex);
     }
   return 0;
@@ -371,15 +355,11 @@ ACE_MEM_IO::init (ACE_TCHAR const *name,
   switch (type)
     {
     case ACE_MEM_IO::Reactive:
-      ACE_NEW_RETURN (strategy,
-                      ACE_Reactive_MEM_IO (),
-                      -1);
+      ACE_NEW_RETURN (strategy, ACE_Reactive_MEM_IO (), -1);
       break;
 #if defined (ACE_WIN32) || !defined (_ACE_USE_SV_SEM)
     case ACE_MEM_IO::MT:
-      ACE_NEW_RETURN (strategy,
-                      ACE_MT_MEM_IO (),
-                      -1);
+      ACE_NEW_RETURN (strategy, ACE_MT_MEM_IO (), -1);
       break;
 #endif /* ACE_WIN32 || !_ACE_USE_SV_SEM */
     default:
@@ -387,9 +367,7 @@ ACE_MEM_IO::init (ACE_TCHAR const *name,
     }
 
   this->deliver_strategy_.reset (strategy);
-  return this->deliver_strategy_->init (this->get_handle (),
-                                        name,
-                                        options);
+  return this->deliver_strategy_->init (this->get_handle (), name, options);
 }
 
 int

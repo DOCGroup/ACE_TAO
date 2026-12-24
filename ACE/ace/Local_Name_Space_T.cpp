@@ -176,9 +176,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
         {
           // Do a normal bind.  This will fail if there's already an
           // <new_internal> with the same name.
-          result = this->name_space_map_->bind (new_name,
-                                                new_internal,
-                                                this->allocator_.get ());
+          result = this->name_space_map_->bind (new_name, new_internal, this->allocator_.get ());
 
           if (result == 1)
             {
@@ -253,9 +251,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::unbind_i (
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
   ACE_NS_String ns_name (name);
   ACE_NS_Internal ns_internal;
-  if (this->name_space_map_->unbind (ns_name,
-                                     ns_internal,
-                                     this->allocator_.get ()) != 0)
+  if (this->name_space_map_->unbind (ns_name, ns_internal, this->allocator_.get ()) != 0)
     {
       return -1;
     }
@@ -325,9 +321,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::resolve_i (
   ACE_NS_Internal ns_internal;
   ACE_NS_String nbc_string; // Note the classy variable name! :)
 
-  if (this->name_space_map_->find (ns_name,
-                                   ns_internal,
-                                   this->allocator_.get ()) != 0)
+  if (this->name_space_map_->find (ns_name, ns_internal, this->allocator_.get ()) != 0)
     {
       return -1;
     }
@@ -454,25 +448,18 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
                    length - ACE_OS::strlen (lock_name_for_local_name_space) - 1);
 
   length = std::size (lock_name_for_backing_store);
-  ACE_OS::strsncpy (lock_name_for_backing_store,
-                    dir,
-                    length);
+  ACE_OS::strsncpy (lock_name_for_backing_store, dir, length);
   ACE_OS::strncat (lock_name_for_backing_store,
                    ACE_DIRECTORY_SEPARATOR_STR,
                    length - ACE_OS::strlen (lock_name_for_backing_store) - 1);
   ACE_OS::strncat (lock_name_for_backing_store,
                    ACE_TEXT ("backing_store_"),
                    length - ACE_OS::strlen (lock_name_for_backing_store) - 1);
-  ACE_OS::strncat (lock_name_for_backing_store,
-                   postfix,
-                   length - ACE_OS::strlen (lock_name_for_backing_store) - 1);
+  ACE_OS::strncat (lock_name_for_backing_store, postfix, length - ACE_OS::strlen (lock_name_for_backing_store) - 1);
 
   // Create the allocator with the appropriate options.
   ALLOCATOR *allocator {};
-  ACE_NEW_RETURN (allocator,
-                  ALLOCATOR (this->context_file_,
-                             lock_name_for_backing_store,
-                             &options), -1);
+  ACE_NEW_RETURN (allocator, ALLOCATOR (this->context_file_, lock_name_for_backing_store, &options), -1);
   this->allocator_.reset (allocator);
 
   if (ACE_LOG_MSG->op_status ())
@@ -483,9 +470,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
     }
 
   ACE_LOCK *lock {};
-  ACE_NEW_RETURN (lock,
-                  ACE_LOCK (lock_name_for_local_name_space),
-                  -1);
+  ACE_NEW_RETURN (lock, ACE_LOCK (lock_name_for_local_name_space), -1);
   this->lock_.reset (lock);
 
 #if !defined (ACE_LACKS_ACCESS)
@@ -537,8 +522,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
           ns_map = this->allocator_->malloc (map_size);
 
           // Initialize the map into its memory location (e.g., shared memory).
-          this->name_space_map_ =
-            new (ns_map) ACE_Name_Space_Map <ALLOCATOR> (this->allocator_.get ());
+          this->name_space_map_ = new (ns_map) ACE_Name_Space_Map <ALLOCATOR> (this->allocator_.get ());
 
           if (this->allocator_->bind (ACE_NAME_SERVER_MAP, ns_map) == -1)
             {

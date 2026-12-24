@@ -157,14 +157,11 @@ send_event (TAO_Notify_Tests_StructuredPushSupplier* supplier, int id)
 }
 
 static TAO_Notify_Tests_StructuredPushSupplier*
-create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr const admin,
-                  PortableServer::POA_ptr const poa)
+create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr const admin, PortableServer::POA_ptr const poa)
 {
   // The POA takes ownership of the servant after activation in connect().
   TAO_Notify_Tests_StructuredPushSupplier* supplier {};
-  ACE_NEW_THROW_EX (supplier,
-    TAO_Notify_Tests_StructuredPushSupplier (),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
 

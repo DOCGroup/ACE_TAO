@@ -26,8 +26,7 @@ Quoter_Stock_Factory_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
       if (std::strcmp (oid_str.in (), "Quoter/Stock_Factory") != 0)
         {
           // Create the required servant
-          PortableServer::ServantBase_var servant_owner =
-            new Quoter_Stock_Factory_i ();
+          PortableServer::ServantBase_var servant_owner = new Quoter_Stock_Factory_i ();
           PortableServer::Servant servant = servant_owner.in ();
           cookie = servant;
 

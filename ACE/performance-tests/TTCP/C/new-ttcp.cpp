@@ -793,8 +793,7 @@ read_timer (char *str, int len)
 }
 
 static void
-prusage (struct rusage *r0, struct rusage *r1,
-         struct timeval *e, struct timeval *b, char *outp)
+prusage (struct rusage *r0, struct rusage *r1, struct timeval *e, struct timeval *b, char *outp)
 {
   struct timeval tdiff;
   time_t t;

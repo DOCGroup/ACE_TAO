@@ -10,10 +10,7 @@
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 
 int
-test_with_bidir_poa (int argc,
-                     ACE_TCHAR *argv[],
-                     char const *orb_name,
-                     bool destroy_orb)
+test_with_bidir_poa (int argc, ACE_TCHAR *argv[], char const *orb_name, bool destroy_orb)
 {
   try
     {

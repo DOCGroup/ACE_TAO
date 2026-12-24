@@ -121,21 +121,16 @@ Sender::init (int argc, ACE_TCHAR *argv[])
 
   // Register the sender mmdevice object with the ORB
   TAO_MMDevice *sender_mmdevice {};
-  ACE_NEW_RETURN (sender_mmdevice,
-                  TAO_MMDevice (std::addressof (this->endpoint_strategy_)),
-                  -1);
+  ACE_NEW_RETURN (sender_mmdevice, TAO_MMDevice (std::addressof (this->endpoint_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_mmdevice =
-    sender_mmdevice;
+  PortableServer::ServantBase_var safe_mmdevice = sender_mmdevice;
 
-  AVStreams::MMDevice_var mmdevice =
-    sender_mmdevice->_this ();
+  AVStreams::MMDevice_var mmdevice = sender_mmdevice->_this ();
 
   // Register the object reference with the Naming Service and bind to
   // the receivers
-  this->connection_manager_.bind_to_receivers (this->options_.sender_name,
-                                               mmdevice.in ());
+  this->connection_manager_.bind_to_receivers (this->options_.sender_name, mmdevice.in ());
 
   // Connect to the receivers
   this->connection_manager_.connect_to_receivers (mmdevice.in ());
@@ -178,10 +173,7 @@ Sender::pace_data ()
       while (true)
         {
           // Read from the file into a message block.
-          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (),
-                                               1,
-                                               this->mb_.size (),
-                                               this->input_file_.get ());
+          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
           if (n == 0)
             {

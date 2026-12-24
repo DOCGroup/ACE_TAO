@@ -61,9 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Any policy_value;
       policy_value <<= BiDirPolicy::BOTH;
-      policies[0] =
-        orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
-                            policy_value);
+      policies[0] = orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, policy_value);
 
       PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
@@ -92,8 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (callback_impl, Callback_i (orb.in ()), 1);
       // ServantBase_var owns the initial reference; the POA retains its activated reference.
       PortableServer::ServantBase_var const callback_owner (callback_impl);
-      PortableServer::ObjectId_var const id =
-        PortableServer::string_to_ObjectId ("client_callback");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("client_callback");
       child_poa->activate_object_with_id (id.in (), callback_impl);
 
       CORBA::Object_var const callback_object = child_poa->id_to_reference (id.in ());
@@ -111,9 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (result != 0)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) unexpected result = %d "),
-                      result));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) unexpected result = %d "), result));
         }
 
       orb->run ();

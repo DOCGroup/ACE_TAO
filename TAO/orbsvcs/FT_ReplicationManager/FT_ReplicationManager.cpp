@@ -169,10 +169,8 @@ int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
   // notifier.
   if (!this->fault_notifier_ior_string_.empty ())
   {
-    CORBA::Object_var notifier_obj = this->orb_->string_to_object (
-      this->fault_notifier_ior_string_.c_str ());
-    FT::FaultNotifier_var notifier = FT::FaultNotifier::_narrow (
-      notifier_obj.in ());
+    CORBA::Object_var notifier_obj = this->orb_->string_to_object (this->fault_notifier_ior_string_.c_str ());
+    FT::FaultNotifier_var notifier = FT::FaultNotifier::_narrow (notifier_obj.in ());
     if (! CORBA::is_nil (notifier.in ()))
     {
       this->register_fault_notifier_i (notifier.in ());

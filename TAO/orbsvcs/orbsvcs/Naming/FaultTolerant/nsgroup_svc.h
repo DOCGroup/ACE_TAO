@@ -159,16 +159,12 @@ private:
    *  @param value The resulting load balancing strategy.
    *  @return true on success, false on failure.
    */
-  static bool determine_policy_string (
-    ACE_TCHAR const *policy,
-    FT_Naming::LoadBalancingStrategyValue& value);
+  static bool determine_policy_string (ACE_TCHAR const *policy, FT_Naming::LoadBalancingStrategyValue& value);
 
   /**
    *  @return 0 on success, -1 on failure.
    */
-  int display_load_policy_group (
-    FT_Naming::LoadBalancingStrategyValue strategy,
-    ACE_TCHAR const *display_label) const;
+  int display_load_policy_group (FT_Naming::LoadBalancingStrategyValue strategy, ACE_TCHAR const *display_label) const;
 
 private:
   FT_Naming::NamingManager_var naming_manager_;

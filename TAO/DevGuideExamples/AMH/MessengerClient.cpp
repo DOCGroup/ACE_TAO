@@ -48,8 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      DevGuide::Messenger_var const messenger (
-        DevGuide::Messenger::_narrow (object.in ()));
+      DevGuide::Messenger_var const messenger (DevGuide::Messenger::_narrow (object.in ()));
       if (CORBA::is_nil (messenger.in ()))
         {
           std::cerr << "IOR was not a Messenger object reference." << std::endl;

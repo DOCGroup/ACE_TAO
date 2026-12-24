@@ -40,7 +40,6 @@ test_i::method (CORBA::ULong request_number, test::data const&)
 void
 test_i::shutdown ()
 {
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) About to invoke shutdown... ")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) About to invoke shutdown... ")));
   this->orb_->shutdown (false);
 }

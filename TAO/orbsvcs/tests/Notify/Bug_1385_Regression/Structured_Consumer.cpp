@@ -109,8 +109,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotifyChannelAdmin::EventChannel_var ec =
         client.create_event_channel ("MyEventChannel", true);
 
-      CORBA::Object_var object =
-        client.orb ()->string_to_object (client.options ().ior);
+      CORBA::Object_var object = client.orb ()->string_to_object (client.options ().ior);
 
       sig_var sig = sig::_narrow (object.in ());
 

@@ -242,13 +242,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           case 0:   // A long option was found
             {
               ACE_TCHAR const *long_option = get_opts.long_option ();
-              if (ACE_OS::strcmp (long_option,
-                                  ACE_TEXT ("failover")) == 0)
+              if (ACE_OS::strcmp (long_option, ACE_TEXT ("failover")) == 0)
                 {
                   test_type = TT_FAILOVER;
                 }
-            else if (ACE_OS::strcmp (long_option,
-                                       ACE_TEXT ("persistence")) == 0)
+            else if (ACE_OS::strcmp (long_option, ACE_TEXT ("persistence")) == 0)
                 {
                   test_type = TT_PERSISTENCE;
                 }

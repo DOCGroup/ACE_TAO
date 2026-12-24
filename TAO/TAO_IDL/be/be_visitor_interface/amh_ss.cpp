@@ -129,9 +129,7 @@ class TAO_IDL_Downcast_Implementation_Worker
 public:
   TAO_IDL_Downcast_Implementation_Worker () = default;
 
-  int emit (be_interface *derived,
-            TAO_OutStream *os,
-            be_interface *base) override;
+  int emit (be_interface *derived, TAO_OutStream *os, be_interface *base) override;
 };
 
 int
@@ -159,15 +157,11 @@ class TAO_IDL_Copy_Ctor_Worker
 public:
   TAO_IDL_Copy_Ctor_Worker () = default;
 
-  int emit (be_interface *derived,
-            TAO_OutStream *os,
-            be_interface *base) override;
+  int emit (be_interface *derived, TAO_OutStream *os, be_interface *base) override;
 };
 
 int
-TAO_IDL_Copy_Ctor_Worker::emit (be_interface *derived,
-      TAO_OutStream *os,
-      be_interface *base)
+TAO_IDL_Copy_Ctor_Worker::emit (be_interface *derived, TAO_OutStream *os, be_interface *base)
 {
   if (derived == base || derived->nmembers () > 0)
     {

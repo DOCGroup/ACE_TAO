@@ -108,9 +108,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
         {
           // On Win32 the third parameter to <accept> must be a NULL
           // pointer if to ignore the client's address.
-          new_stream.set_handle (ACE_OS::accept (this->get_handle (),
-                                                 addr,
-                                                 len_ptr));
+          new_stream.set_handle (ACE_OS::accept (this->get_handle (), addr, len_ptr));
         }
       while (new_stream.get_handle () == ACE_INVALID_HANDLE
              && restart
@@ -147,8 +145,7 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
                                            ACE_TEXT ("%s_%d_"),
                                            this->mmap_prefix_,
                                            local_addr.get_port_number ());
-      if (result < 0 || static_cast<size_t> (result) >=
-          std::size (buf))
+      if (result < 0 || static_cast<size_t> (result) >= std::size (buf))
         {
           errno = ENAMETOOLONG;
           return -1;

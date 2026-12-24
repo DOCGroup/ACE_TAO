@@ -10,11 +10,7 @@ test_non_contiguous_priority_mapping ()
   int const policy = ACE_SCHED_FIFO;
   int const base_native_priority = ACE_Sched_Params::priority_max (policy);
   int const base_corba_priority = 100;
-  TAO_Multi_Priority_Mapping mapping (base_native_priority,
-                                      base_corba_priority,
-                                      1,
-                                      false,
-                                      policy);
+  TAO_Multi_Priority_Mapping mapping (base_native_priority, base_corba_priority, 1, false, policy);
 
   int expected_native_priority = base_native_priority;
   for (int distance {1}; distance <= 3; ++distance)
@@ -25,8 +21,7 @@ test_non_contiguous_priority_mapping ()
                                              ACE_SCOPE_THREAD);
       RTCORBA::NativePriority native_priority {-1};
       RTCORBA::Priority mapped_corba_priority {-1};
-      RTCORBA::Priority const expected_corba_priority =
-        base_corba_priority - distance;
+      RTCORBA::Priority const expected_corba_priority = base_corba_priority - distance;
 
       if (!mapping.to_native (expected_corba_priority, native_priority) ||
           native_priority != expected_native_priority ||

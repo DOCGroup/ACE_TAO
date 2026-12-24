@@ -181,9 +181,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Initialize the custom priority mapping
       Custom_Network_Priority_Mapping *raw_mapping {};
-      ACE_NEW_RETURN (raw_mapping,
-                       Custom_Network_Priority_Mapping,
-                       -1);
+      ACE_NEW_RETURN (raw_mapping, Custom_Network_Priority_Mapping, -1);
 
       std::unique_ptr<Custom_Network_Priority_Mapping> cnpm {raw_mapping};
 

@@ -13,9 +13,7 @@ public:
   MessengerShutdownTimer &operator= (MessengerShutdownTimer const &) = delete;
   MessengerShutdownTimer &operator= (MessengerShutdownTimer &&) = delete;
 
-  int handle_timeout (
-    ACE_Time_Value const &current_time,
-    void const *act) override;
+  int handle_timeout (ACE_Time_Value const &current_time, void const *act) override;
 
 private:
   CORBA::ORB_var orb_;

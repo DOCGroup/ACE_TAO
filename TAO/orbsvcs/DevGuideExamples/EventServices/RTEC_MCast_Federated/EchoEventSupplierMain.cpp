@@ -201,16 +201,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::unique_ptr<ACE_Event_Handler> event_handler {};
     if (options.multicast)
       {
-        std::unique_ptr<TAO_ECG_Mcast_EH> multicast_event_handler =
-          std::make_unique<TAO_ECG_Mcast_EH> (receiver.in ());
+        std::unique_ptr<TAO_ECG_Mcast_EH> multicast_event_handler = std::make_unique<TAO_ECG_Mcast_EH> (receiver.in ());
         multicast_event_handler->reactor (orb->orb_core ()->reactor ());
         multicast_event_handler->open (ec.in ());
         event_handler = std::move (multicast_event_handler);
       }
     else
       {
-        std::unique_ptr<TAO_ECG_UDP_EH> udp_event_handler =
-          std::make_unique<TAO_ECG_UDP_EH> (receiver.in ());
+        std::unique_ptr<TAO_ECG_UDP_EH> udp_event_handler = std::make_unique<TAO_ECG_UDP_EH> (receiver.in ());
         udp_event_handler->reactor (orb->orb_core ()->reactor ());
         ACE_INET_Addr local_addr (options.listen_port);
         if (udp_event_handler->open (local_addr) == -1)

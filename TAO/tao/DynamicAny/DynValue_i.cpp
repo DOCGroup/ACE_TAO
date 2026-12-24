@@ -62,8 +62,7 @@ TAO_DynValue_i::init (CORBA::TypeCode_ptr tc)
        ++i)
     {
       CORBA::TypeCode_var
-        const member_type (
-          get_member_type (this->da_base_types_, i));
+        const member_type (get_member_type (this->da_base_types_, i));
 
       this->da_members_[i] = TAO::MakeDynAnyUtils::
         make_dyn_any_t<CORBA::TypeCode_ptr>
@@ -406,10 +405,8 @@ TAO_DynValue_i::set_members_as_dyn_any (
        i < length;
        ++i)
     {
-      CORBA::TypeCode_var const my_member (
-        get_member_type (this->da_base_types_, i));
-      CORBA::TypeCode_var const value_member (
-        values[i].value->type ());
+      CORBA::TypeCode_var const my_member (get_member_type (this->da_base_types_, i));
+      CORBA::TypeCode_var const value_member (values[i].value->type ());
       if (!my_member->equivalent (value_member.in ()))
         {
           throw DynamicAny::DynAny::TypeMismatch ();
@@ -720,8 +717,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       CORBA::ULong trunc_ids {};
       for (; trunc_ids < num_ids - 1u; ++trunc_ids)
         {
-          if (CORBA::VM_TRUNCATABLE !=
-              this->da_base_types_[trunc_ids]->type_modifier ())
+          if (CORBA::VM_TRUNCATABLE != this->da_base_types_[trunc_ids]->type_modifier ())
             {
               break; // Found the first type that is not truncatable
             }
@@ -854,8 +850,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
             }
 
           // Recursive step - Add this member to the out_cdr
-          TAO_DynValue_i *member =
-            dynamic_cast<TAO_DynValue_i *> (this->da_members_[currentMember].in ());
+          TAO_DynValue_i *member = dynamic_cast<TAO_DynValue_i *> (this->da_members_[currentMember].in ());
           if (member != nullptr)
             {
               member->to_outputCDR (out_cdr);
@@ -1151,8 +1146,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
   // Now read in every member's value (reading further chunking
   // marks for each separate base-type's state we pass).
   CORBA::Boolean const need_first { true };
-  CORBA::ULong currentBase =
-    ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
+  CORBA::ULong currentBase = ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
   CORBA::ULong currentBaseMember {};
   for (CORBA::ULong currentMember {};
        currentMember < num_fields;

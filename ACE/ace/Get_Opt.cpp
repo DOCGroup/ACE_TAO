@@ -529,8 +529,7 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
     {
       // If the short_option already exists, make sure it matches, otherwise
       // add it.
-      ACE_TCHAR *s = const_cast<ACE_TCHAR*> (
-        ACE_OS::strchr (this->optstring_->c_str (), short_option));
+      ACE_TCHAR *s = const_cast<ACE_TCHAR*> (ACE_OS::strchr (this->optstring_->c_str (), short_option));
       if (s != nullptr)
         {
           // Short option exists, so verify the argument options
@@ -597,9 +596,7 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
     }
 
   ACE_Get_Opt_Long_Option *new_option {};
-  ACE_NEW_RETURN (new_option,
-                  ACE_Get_Opt_Long_Option (name, has_arg, short_option),
-                  -1);
+  ACE_NEW_RETURN (new_option, ACE_Get_Opt_Long_Option (name, has_arg, short_option), -1);
   std::unique_ptr<ACE_Get_Opt_Long_Option> option (new_option);
 
   // Add to array

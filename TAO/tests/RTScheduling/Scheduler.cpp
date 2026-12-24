@@ -120,8 +120,7 @@ TAO_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
               "The Guid is %B\n",
               gu_id));
 
-  std::unique_ptr<RTScheduling::Current::IdType> guid =
-    std::make_unique<RTScheduling::Current::IdType> ();
+  std::unique_ptr<RTScheduling::Current::IdType> guid = std::make_unique<RTScheduling::Current::IdType> ();
 
   guid->length (sizeof (size_t));
   std::memcpy (guid->get_buffer (), serv_cxt->context_data.get_buffer (), sizeof (size_t));

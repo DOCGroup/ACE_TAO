@@ -18,9 +18,7 @@ Server_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   // Install the Echo server request interceptor
   PortableInterceptor::ServerRequestInterceptor_ptr temp_interceptor {};
-  ACE_NEW_THROW_EX (temp_interceptor,
-                    Echo_Server_Request_Interceptor,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (temp_interceptor, Echo_Server_Request_Interceptor, CORBA::NO_MEMORY ());
 
   PortableInterceptor::ServerRequestInterceptor_var const interceptor (temp_interceptor);
 

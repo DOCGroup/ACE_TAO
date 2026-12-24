@@ -57,8 +57,7 @@ namespace
                        ACE_TEXT ("TAO_ImR_Client (%P|%t) - IMR partial IOR <%C>\n"),
                        profile_str.in ()));
       }
-    char * const pos = find_delimiter (profile_str.inout (),
-                                       profile.object_key_delimiter ());
+    char * const pos = find_delimiter (profile_str.inout (), profile.object_key_delimiter ());
     if (pos != nullptr)
       {
         pos[1] = '\0';  // Crop the string.
@@ -326,8 +325,7 @@ namespace TAO
                         full_ior.in (),
                         ior.in ()));
         }
-      char * const pos = find_delimiter (ior.inout (),
-                                         profile.object_key_delimiter ());
+      char * const pos = find_delimiter (ior.inout (), profile.object_key_delimiter ());
       if (pos == nullptr)
       {
         throw ::CORBA::INTERNAL ();
@@ -357,9 +355,7 @@ namespace TAO
           }
           name += poa->name ().c_str ();
 
-          imr_locator->server_is_running (name.c_str (),
-                                          partial_ior.c_str (),
-                                          svr.in ());
+          imr_locator->server_is_running (name.c_str (), partial_ior.c_str (), svr.in ());
         }
       catch (const ::CORBA::SystemException&)
         {

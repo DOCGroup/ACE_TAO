@@ -35,8 +35,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Monitor_Client_Options& options)
           {
             CORBA::ULong const length = options.monitor_points.length ();
             options.monitor_points.length (length + 1);
-            options.monitor_points[length] =
-              CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
+            options.monitor_points[length] = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
             break;
           }
         case 'c':

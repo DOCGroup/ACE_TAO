@@ -27,13 +27,11 @@ public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
-  int get_callback (char const *flowname,
-                    TAO_AV_Callback *&callback) override;
+  int get_callback (char const *flowname, TAO_AV_Callback *&callback) override;
 
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-  int set_protocol_object (char const *flowname,
-                           TAO_AV_Protocol_Object *object) override;
+  int set_protocol_object (char const *flowname, TAO_AV_Protocol_Object *object) override;
 
   /// The over-ridden modify_qos method to change the qos of the
   /// flows specified in the flow spec to that in the new_qos.

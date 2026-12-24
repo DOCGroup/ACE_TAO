@@ -113,16 +113,13 @@ publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
 
   CORBA::String_var ior = orb->object_to_string (o);
 
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")),
-    ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Cannot open output file %s for writing IOR\n"),
                   filename));
-      throw IORPublicationException (IORPublicationException::Why::io_failure,
-                                     errno);
+      throw IORPublicationException (IORPublicationException::Why::io_failure, errno);
     }
 
   ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -182,8 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       sl2ad->remove_object ("empty-key-test", empty_id, empty_id);
       sl2ad->remove_object ("empty-key-test", empty_id, nonempty_id);
       sl2ad->remove_object ("empty-key-test", nonempty_id, empty_id);
-      if (sl2ad->access_allowed_ex ("empty-key-test", empty_id, empty_id,
-                                    credentials, "test", false))
+      if (sl2ad->access_allowed_ex ("empty-key-test", empty_id, empty_id, credentials, "test", false))
         {
           ACE_ERROR_RETURN ((LM_ERROR, "mixed_security: access-map removal failed\n"), 1);
         }

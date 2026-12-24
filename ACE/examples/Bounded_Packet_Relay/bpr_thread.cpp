@@ -27,8 +27,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // The input wrapper and relay borrow this manager.
-  std::unique_ptr<ACE_Thread_Manager> const mgr (
-    new (std::nothrow) ACE_Thread_Manager);
+  std::unique_ptr<ACE_Thread_Manager> const mgr (new (std::nothrow) ACE_Thread_Manager);
   if (!mgr)
     {
       errno = ENOMEM;
@@ -43,8 +42,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       return -1;
     }
 
-  std::unique_ptr<Text_Output_Device_Wrapper> const output (
-    new (std::nothrow) Text_Output_Device_Wrapper);
+  std::unique_ptr<Text_Output_Device_Wrapper> const output (new (std::nothrow) Text_Output_Device_Wrapper);
   if (!output)
     {
       errno = ENOMEM;
@@ -70,9 +68,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     }
   if (input->set_send_input_msg_cmd (callback.get ()) < 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "failed to register input callback"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "failed to register input callback"), -1);
     }
 
   std::unique_ptr<THREAD_BOUNDED_PACKET_RELAY_DRIVER> driver (

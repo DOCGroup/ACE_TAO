@@ -92,8 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Service * const service_impl_alias = service_impl.get ();
       PortableServer::ServantBase_var owner_transfer (service_impl.release ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (owner_transfer.in ());
+      PortableServer::ObjectId_var id = root_poa->activate_object (owner_transfer.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -107,10 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (ior_output_file.c_str (), "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               ior_output_file.c_str ()),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file.c_str ()), 1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

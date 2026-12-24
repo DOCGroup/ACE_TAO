@@ -167,12 +167,7 @@ template <class EXT_ID,
           class COMPARE_KEYS,
           class ACE_LOCK>
 ACE_INLINE int
-ACE_Hash_Map_Manager_Ex<EXT_ID,
-                        INT_ID,
-                        HASH_KEY,
-                        COMPARE_KEYS,
-                        ACE_LOCK>::unbind (
-  iterator pos)
+ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::unbind (iterator pos)
 {
   return this->unbind (std::addressof (*pos));
 }

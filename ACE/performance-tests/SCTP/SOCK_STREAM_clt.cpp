@@ -75,8 +75,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   }
 
   // Create the address that we want the client to connect to
-  ACE_INET_Addr serverAddr(Options_Manager::server_port,
-                           Options_Manager::server_host.c_str ());
+  ACE_INET_Addr serverAddr(Options_Manager::server_port, Options_Manager::server_host.c_str ());
 
   // Create the address that we want the client to connect FROM
   ACE_INET_Addr clientAddr(Options_Manager::client_port,
@@ -159,10 +158,7 @@ int sendHeader(ACE_SOCK_Stream & stream) {
 
 // conduct the UnMarshalled Octet performance test using separate
 // send_n calls with Nagle's algorithm disabled
-ACE_SCTP::HIST runUnmarshalledOctetTest (
-  std::unique_ptr<ACE_CDR::Octet[]> buf,
-  size_t seqLen,
-  ACE_SOCK_Stream & stream)
+ACE_SCTP::HIST runUnmarshalledOctetTest (std::unique_ptr<ACE_CDR::Octet[]> buf, size_t seqLen, ACE_SOCK_Stream & stream)
 {
   ACE_CDR::ULong const testIterations = Options_Manager::test_iterations;
 
@@ -331,8 +327,7 @@ ACE_SCTP::HIST runTest(ACE_SOCK_Stream & stream)
   // create the forward message buffer
 
   ACE_CDR::ULong const seqLen = msgLen/ACE_CDR::OCTET_SIZE;
-  std::unique_ptr<ACE_CDR::Octet[]> o_arr (
-    new (std::nothrow) ACE_CDR::Octet[seqLen]);
+  std::unique_ptr<ACE_CDR::Octet[]> o_arr (new (std::nothrow) ACE_CDR::Octet[seqLen]);
   if (!o_arr)
   {
     return nullptr;

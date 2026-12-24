@@ -87,9 +87,7 @@ private:
   TAO_Profile *get_primary_profile (CORBA::Object_ptr const ior) const;
 
   /// An helper method for encoding the proeprties
-  CORBA::Boolean encode_properties (
-      TAO_OutputCDR &cdr,
-      IOP::TaggedComponent& tagged_components) const;
+  CORBA::Boolean encode_properties (TAO_OutputCDR &cdr, IOP::TaggedComponent& tagged_components) const;
   /// Hold the reference to the FT group tagged component
   FT::TagFTGroupTaggedComponent *ft_group_tagged_component_ {};
 };

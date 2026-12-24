@@ -24,8 +24,7 @@ int Sched_Ready_Queue<DSRT_Scheduler_Traits,
                       ACE_LOCK>::
 current_size ()
 {
-  return ACE_Utils::truncate_cast<int> (
-    this->dispatch_items_prio_queue_.current_size ());
+  return ACE_Utils::truncate_cast<int> (this->dispatch_items_prio_queue_.current_size ());
 }
 
 template <class DSRT_Scheduler_Traits,

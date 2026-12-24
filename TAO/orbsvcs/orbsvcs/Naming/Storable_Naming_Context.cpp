@@ -422,9 +422,7 @@ TAO_Storable_Naming_Context::~TAO_Storable_Naming_Context ()
 
       // Now delete the file
       std::unique_ptr<TAO::Storable_Base>
-        fl (
-          this->factory_->create_stream (file_name, "r")
-          );
+        fl (this->factory_->create_stream (file_name, "r") );
       if (fl)
         {
           if (TAO_debug_level > 5)
@@ -1070,9 +1068,7 @@ TAO_Storable_Naming_Context::list (CORBA::ULong how_many,
   else
     {
       // Create a BindingIterator for return.
-      ACE_NEW_THROW_EX (bind_iter,
-                        ITER_SERVANT (this, std::move (temp), this->poa_.in ()),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (bind_iter, ITER_SERVANT (this, std::move (temp), this->poa_.in ()), CORBA::NO_MEMORY ());
 
       // Start using reference counting to control our servant.
       PortableServer::ServantBase_var iter = bind_iter;
@@ -1138,8 +1134,7 @@ TAO_Storable_Naming_Context::recreate_all (
 
   // Now does this already exist on disk?
   std::string file_name = poa_id;
-  std::unique_ptr<TAO::Storable_Base> fl (
-    pers_factory->create_stream (file_name, "r"));
+  std::unique_ptr<TAO::Storable_Base> fl (pers_factory->create_stream (file_name, "r"));
   if (fl->exists ())
   {
     // Load the map from disk
@@ -1162,8 +1157,7 @@ TAO_Storable_Naming_Context::recreate_all (
   // Create the stream for the counter used to uniquely create context names
   // Pass false for use_backup since access to this file is not wrapped
   // around a Storable_File_Guard derived class.
-  gfl_.reset (pers_factory->create_stream (file_name,
-                                           "crw"));
+  gfl_.reset (pers_factory->create_stream (file_name, "crw"));
   if (gfl_->open () != 0)
     {
       gfl_.reset ();

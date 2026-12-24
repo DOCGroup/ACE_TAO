@@ -106,8 +106,7 @@ public:
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Test_Handler::handle_timeout\n")));
 
-    Test_Task *test_task =
-      static_cast<Test_Task *> (const_cast<void *> (arg));
+    Test_Task *test_task = static_cast<Test_Task *> (const_cast<void *> (arg));
     ACE_Message_Block *mb {};
     ACE_NEW_MALLOC_RETURN (mb,
                            static_cast<ACE_Message_Block *> (ACE_Allocator::instance()->malloc (sizeof (ACE_Message_Block))),

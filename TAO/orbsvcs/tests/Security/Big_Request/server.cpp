@@ -82,12 +82,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::putenv (env.c_str ());
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-      CORBA::Object_var const poa_obj =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_obj.in ());
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_obj.in ());
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 

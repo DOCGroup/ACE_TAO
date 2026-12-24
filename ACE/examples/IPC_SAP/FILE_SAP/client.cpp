@@ -18,10 +18,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         1);
     }
 
-  ssize_t const len =
-    ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (argv[2]) + 1);
-  std::unique_ptr<ACE_TCHAR[]> const readback =
-    std::make_unique<ACE_TCHAR[]> (ACE_OS::strlen (argv[2]) + 1);
+  ssize_t const len = ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (argv[2]) + 1);
+  std::unique_ptr<ACE_TCHAR[]> const readback = std::make_unique<ACE_TCHAR[]> (ACE_OS::strlen (argv[2]) + 1);
 
   ACE_FILE_Info fileinfo;
   ACE_FILE_IO cli_file;

@@ -112,9 +112,7 @@ public:
   JAWS_Synch_IO &operator= (JAWS_Synch_IO const &) = delete;
   JAWS_Synch_IO &operator= (JAWS_Synch_IO &&) = delete;
 
-  void accept (JAWS_IO_Handler *ioh,
-               ACE_Message_Block *mb = nullptr,
-               unsigned int size = 0) override;
+  void accept (JAWS_IO_Handler *ioh, ACE_Message_Block *mb = nullptr, unsigned int size = 0) override;
 
   void read (JAWS_IO_Handler *ioh,
              ACE_Message_Block *mb,
@@ -174,9 +172,7 @@ public:
   JAWS_Asynch_IO &operator= (JAWS_Asynch_IO const &) = delete;
   JAWS_Asynch_IO &operator= (JAWS_Asynch_IO &&) = delete;
 
-  void accept (JAWS_IO_Handler *ioh,
-               ACE_Message_Block *mb = nullptr,
-               unsigned int size = 0) override;
+  void accept (JAWS_IO_Handler *ioh, ACE_Message_Block *mb = nullptr, unsigned int size = 0) override;
 
   void read (JAWS_IO_Handler *ioh,
              ACE_Message_Block *mb,

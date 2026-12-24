@@ -115,8 +115,7 @@ static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
   CosNotifyChannelAdmin::AdminID admin_id {};
-  CosNotifyChannelAdmin::SupplierAdmin_var admin =
-    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, admin_id);
+  CosNotifyChannelAdmin::SupplierAdmin_var admin = ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, admin_id);
 
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
@@ -158,14 +157,11 @@ send_event (TAO_Notify_Tests_StructuredPushSupplier& supplier, int id)
 }
 
 static TAO_Notify_Tests_StructuredPushSupplier*
-create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
-                 PortableServer::POA_ptr poa)
+create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, PortableServer::POA_ptr poa)
 {
   // connect() transfers the servant's initial reference to its POA.
   TAO_Notify_Tests_StructuredPushSupplier* supplier {};
-  ACE_NEW_THROW_EX (supplier,
-                    TAO_Notify_Tests_StructuredPushSupplier (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
   supplier->connect (admin);
@@ -182,8 +178,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", false);
+      CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("MyEventChannel", false);
       ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
       CORBA::ORB_ptr const orb = client.orb ();
@@ -194,12 +189,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var sig_owner (sig_impl);
       sig_var sig = sig_impl->_this ();
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
       ACE_ASSERT (!CORBA::is_nil (admin.in ()));
 
-      TAO_Notify_Tests_StructuredPushSupplier* supplier =
-        create_supplier (admin.in (), client.root_poa ());
+      TAO_Notify_Tests_StructuredPushSupplier* supplier = create_supplier (admin.in (), client.root_poa ());
 
       CORBA::String_var ior = orb->object_to_string (sig.in ());
 

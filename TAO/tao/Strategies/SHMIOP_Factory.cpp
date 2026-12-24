@@ -54,8 +54,7 @@ TAO_SHMIOP_Protocol_Factory::make_acceptor ()
                   TAO_SHMIOP_Acceptor,
                   nullptr);
 
-  acceptor->set_mmap_options (this->mmap_prefix_.get (),
-                              this->min_bytes_);
+  acceptor->set_mmap_options (this->mmap_prefix_.get (), this->min_bytes_);
 
   return acceptor;
 }

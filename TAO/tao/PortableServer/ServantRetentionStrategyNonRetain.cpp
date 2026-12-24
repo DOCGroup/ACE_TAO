@@ -195,8 +195,7 @@ namespace TAO
       sys_id->length(8);
 
       // Only uniqueness is needed; this counter does not synchronize other state.
-      std::uint32_t const count =
-        this->sys_id_count_.fetch_add (1, std::memory_order_relaxed);
+      std::uint32_t const count = this->sys_id_count_.fetch_add (1, std::memory_order_relaxed);
       ACE_Time_Value const now = ACE_OS::gettimeofday();
       std::uint32_t const seconds = static_cast<std::uint32_t> (now.sec ());
       std::uint32_t const id_components[] {count, seconds};

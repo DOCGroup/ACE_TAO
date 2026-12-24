@@ -103,8 +103,7 @@ int run_receiver ()
   if (socket.open (ACE_INET_Addr (dgram_port)) != -1)
     {
       static char dgram_buffer[BUFSIZ];
-      if (socket.recv (dgram_buffer, sizeof (dgram_buffer),
-                       remote, 0, &dgram_recv_timeout) > 0)
+      if (socket.recv (dgram_buffer, sizeof (dgram_buffer), remote, 0, &dgram_recv_timeout) > 0)
         {
           ACE_DEBUG ((LM_INFO, ACE_TEXT ("%C received\n"), dgram_buffer));
           return 0;

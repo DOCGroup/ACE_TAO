@@ -127,10 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       token += fill_random;
                     }
                   CORBA::Double returned_token {};
-                  server->set (static_cast<Test::Index> (j),
-                               elements[j],
-                               token,
-                               returned_token);
+                  server->set (static_cast<Test::Index> (j), elements[j], token, returned_token);
 
                   if (!ACE::is_equal (token, returned_token))
                     {

@@ -22,8 +22,7 @@ public:
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i const&) = delete;
   StructuredPushConsumer_i& operator= (StructuredPushConsumer_i&&) = delete;
   StructuredPushConsumer_i () = default;
-  void offer_change (CosNotification::EventTypeSeq const& added,
-                     CosNotification::EventTypeSeq const& removed) override;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
@@ -58,8 +57,7 @@ public:
   SequencePushConsumer_i& operator= (SequencePushConsumer_i const&) = delete;
   SequencePushConsumer_i& operator= (SequencePushConsumer_i&&) = delete;
   SequencePushConsumer_i () = default;
-  void offer_change (CosNotification::EventTypeSeq const& added,
-                     CosNotification::EventTypeSeq const& removed) override;
+  void offer_change (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed) override;
 
   void push_structured_events (CosNotification::EventBatch const& notifications) override;
 

@@ -98,8 +98,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         {
         case 'f':
           this->options_.use_filter = true;
-          this->options_.use_or_operator =
-            ACE_OS::strcasecmp (ACE_TEXT ("OR"), get_opts.optarg) == 0;
+          this->options_.use_or_operator = ACE_OS::strcasecmp (ACE_TEXT ("OR"), get_opts.optarg) == 0;
           break;
 
         case 'e':
@@ -208,8 +207,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Supplier_Options const& options = client.options ();
-      CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("Struct_Multi_Filter", false);
+      CosNotifyChannelAdmin::EventChannel_var ec = client.create_event_channel ("Struct_Multi_Filter", false);
       ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
       CORBA::ORB_ptr const orb = client.orb ();
@@ -218,8 +216,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var sig_owner (sig_impl);
       sig_var const sig = sig_impl->_this ();
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in (), options);
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in (), options);
       ACE_ASSERT (!CORBA::is_nil (admin.in ()));
 
       if (options.use_filter)
@@ -227,8 +224,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         add_admin_filter (admin.in (), ec.in ());
       }
 
-      Notify_Push_Supplier* supplier =
-        create_supplier (admin.in (), ec.in (), client.root_poa (), options);
+      Notify_Push_Supplier* supplier = create_supplier (admin.in (), ec.in (), client.root_poa (), options);
 
       CORBA::String_var const ior = orb->object_to_string (sig.in ());
       FILE* const output_file = ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w"));

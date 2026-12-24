@@ -91,8 +91,7 @@ query (char const *type,
   // Retrieve the type description struct from the Service Type Repos.
   TAO_Support_Attributes_i const& support_attrs =
     this->trader_.support_attributes ();
-  CosTradingRepos::ServiceTypeRepository_ptr rep =
-    support_attrs.service_type_repos ();
+  CosTradingRepos::ServiceTypeRepository_ptr rep = support_attrs.service_type_repos ();
   CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
     rep->fully_describe_type (type);
 
@@ -816,10 +815,8 @@ _cxx_export (CORBA::Object_ptr reference,
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
 
   CosTrading::Offer* offer {};
-  TAO_Support_Attributes_i& support_attrs =
-    this->trader_.support_attributes ();
-  CosTradingRepos::ServiceTypeRepository_ptr rep =
-    support_attrs.service_type_repos ();
+  TAO_Support_Attributes_i& support_attrs = this->trader_.support_attributes ();
+  CosTradingRepos::ServiceTypeRepository_ptr rep = support_attrs.service_type_repos ();
 
   // Yank our friend, the type struct, and confirm that the given
   // properties match the type definition.
@@ -877,8 +874,7 @@ describe (char const *id)
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
 
   // Perform a lookup to find the offer.
-  CosTrading::Offer* offer =
-    offer_database.lookup_offer (id, type);
+  CosTrading::Offer* offer = offer_database.lookup_offer (id, type);
 
   CosTrading::Register::OfferInfo* offer_info {};
   ACE_NEW_THROW_EX (offer_info, CosTrading::Register::OfferInfo, CORBA::NO_MEMORY ());
@@ -911,8 +907,7 @@ modify (char const *id,
     }
 
   char const* type {};
-  TAO_Support_Attributes_i& support_attrs =
-    this->trader_.support_attributes ();
+  TAO_Support_Attributes_i& support_attrs = this->trader_.support_attributes ();
   CosTradingRepos::ServiceTypeRepository_ptr rep =
     support_attrs.service_type_repos ();
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
@@ -923,8 +918,7 @@ modify (char const *id,
   if (offer != nullptr)
     {
       // Yank our friend, the type struct.
-      CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
-        rep->fully_describe_type (type);
+      CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct = rep->fully_describe_type (type);
       TAO_Offer_Modifier offer_mod (type, type_struct.in (), offer);
 
       // Delete, add, and change properties of the offer.

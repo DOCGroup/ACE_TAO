@@ -34,17 +34,13 @@ ACEXML_Debug_Element_Builder::insertMixedElement (ACEXML_Char const *,
   ACEXML_Element_Tree_Name_Node *raw_node {};
 
   // @@ We should "throw" an exception here instead of returning -1.
-  ACE_NEW_RETURN (raw_node,
-                  ACEXML_Element_Tree_Name_Node (qName),
-                  -1);
+  ACE_NEW_RETURN (raw_node, ACEXML_Element_Tree_Name_Node (qName), -1);
   std::unique_ptr<ACEXML_Element_Tree_Name_Node> node (raw_node);
 
   if (this->root_ == nullptr)
     {
       ACEXML_Element_Tree_List_Node *raw_root {};
-      ACE_NEW_RETURN (raw_root,
-                      ACEXML_Element_Tree_List_Node (),
-                      -1);
+      ACE_NEW_RETURN (raw_root, ACEXML_Element_Tree_List_Node (), -1);
       this->root_.reset (raw_root);
     }
 
@@ -56,9 +52,7 @@ ACEXML_Debug_Element_Builder::startChildGroup ()
 {
   ACEXML_Element_Tree_List_Node *raw_lnode {};
 
-  ACE_NEW_RETURN (raw_lnode,
-                  ACEXML_Element_Tree_List_Node (),
-                  -1);
+  ACE_NEW_RETURN (raw_lnode, ACEXML_Element_Tree_List_Node (), -1);
   std::unique_ptr<ACEXML_Element_Tree_List_Node> lnode (raw_lnode);
   ACEXML_Element_Tree_List_Node * const lnode_ptr = lnode.get ();
 
@@ -103,9 +97,7 @@ ACEXML_Debug_Element_Builder::insertElement (ACEXML_Char const *, ACEXML_Char co
   ACEXML_Element_Tree_Name_Node *raw_node {};
 
   // @@ We should "throw" an exception here instead of returning -1.
-  ACE_NEW_RETURN (raw_node,
-                  ACEXML_Element_Tree_Name_Node (qName),
-                  -1);
+  ACE_NEW_RETURN (raw_node, ACEXML_Element_Tree_Name_Node (qName), -1);
   std::unique_ptr<ACEXML_Element_Tree_Name_Node> node (raw_node);
 
   return this->active_list_.top ()->insert (node.release ());

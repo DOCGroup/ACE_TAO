@@ -82,8 +82,7 @@ Process_Per_Connection_Logging_Server::handle_connections ()
     }
 
   ACE_Process_Options options;
-  pid_t const pid = ACE_Process_Manager::instance ()->spawn (logger.get (),
-                                                              options);
+  pid_t const pid = ACE_Process_Manager::instance ()->spawn (logger.get (), options);
   // If we came back with pid 0 from the spawn(), this is a
   // POSIX fork system - we are in the child process. Handle the
   // logging records, then exit.

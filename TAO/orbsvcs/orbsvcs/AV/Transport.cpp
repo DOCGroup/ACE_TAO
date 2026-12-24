@@ -86,8 +86,7 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
               // @@Naga:Instead of making a new connector every time we should try and see if a connector exists
               // for this transport already and hence we can reuse it.
 
-              std::unique_ptr<TAO_AV_Connector> connector_owner (
-                transport_factory->make_connector ());
+              std::unique_ptr<TAO_AV_Connector> connector_owner (transport_factory->make_connector ());
               TAO_AV_Connector * const connector = connector_owner.get ();
 
               if (connector != nullptr)
@@ -130,10 +129,8 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
               if (control_flow_factory != nullptr)
                 {
-                  std::unique_ptr<TAO_AV_Connector> control_connector_owner (
-                    transport_factory->make_connector ());
-                  TAO_AV_Connector * const control_connector =
-                    control_connector_owner.get ();
+                  std::unique_ptr<TAO_AV_Connector> control_connector_owner (transport_factory->make_connector ());
+                  TAO_AV_Connector * const control_connector = control_connector_owner.get ();
 
                   if (control_connector != nullptr)
                     {
@@ -144,9 +141,7 @@ TAO_AV_Connector_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                       }
                       control_connector_owner.release ();
 
-                      if (control_connector->open (endpoint,
-                                                   av_core,
-                                                   control_flow_factory) == -1)
+                      if (control_connector->open (endpoint, av_core, control_flow_factory) == -1)
                       {
                         return -1;
                       }
@@ -253,14 +248,13 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG (
-            (LM_DEBUG, "TAO_AV_Acceptor_Registry::protocol for flow %C is %C\n", entry->flowname (), transport_protocol));
+            (LM_DEBUG, "TAO_AV_Acceptor_Registry::protocol for flow %C is "
+                       "%C\n", entry->flowname (), transport_protocol));
         }
 
       if (address == nullptr)
         {
-          retv = this->open_default (endpoint,
-                                     av_core,
-                                     entry);
+          retv = this->open_default (endpoint, av_core, entry);
           if(retv < 0)
           {
             return retv;
@@ -279,8 +273,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
               if (transport_protocol != nullptr)
                 {
-                  std::unique_ptr<TAO_AV_Acceptor> acceptor_owner (
-                    transport_factory->make_acceptor ());
+                  std::unique_ptr<TAO_AV_Acceptor> acceptor_owner (transport_factory->make_acceptor ());
                   TAO_AV_Acceptor * const acceptor = acceptor_owner.get ();
                   if (acceptor != nullptr)
                     {
@@ -291,11 +284,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                       }
                       acceptor_owner.release ();
 
-                      if (acceptor->open (endpoint,
-                                          av_core,
-                                          entry,
-                                          flow_factory,
-                                          TAO_AV_Core::TAO_AV_DATA) == -1)
+                      if (acceptor->open (endpoint, av_core, entry, flow_factory, TAO_AV_Core::TAO_AV_DATA) == -1)
                       {
                         return -1;
                       }
@@ -305,8 +294,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
                       if (control_flow_factory != nullptr)
                         {
-                          std::unique_ptr<TAO_AV_Acceptor> acceptor_owner (
-                            transport_factory->make_acceptor ());
+                          std::unique_ptr<TAO_AV_Acceptor> acceptor_owner (transport_factory->make_acceptor ());
                           TAO_AV_Acceptor * const acceptor = acceptor_owner.get ();
                           if (acceptor != nullptr)
                             {
@@ -389,11 +377,11 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
 
   if (TAO_debug_level > 0)
   {
-    ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) Matched flow_protocol: %C, Looking for transport protocol: %C\n", flow_protocol, transport_protocol));
+    ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) Matched flow_protocol: %C, Looking for transport protocol: "
+                             "%C\n", flow_protocol, transport_protocol));
   }
 
-  TAO_AV_Transport_Factory *transport_factory =
-    av_core->get_transport_factory (transport_protocol);
+  TAO_AV_Transport_Factory *transport_factory = av_core->get_transport_factory (transport_protocol);
 
   if (transport_factory == nullptr)
   {
@@ -405,8 +393,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
   }
 
   // make an acceptor
-  std::unique_ptr<TAO_AV_Acceptor> acceptor_owner (
-    transport_factory->make_acceptor ());
+  std::unique_ptr<TAO_AV_Acceptor> acceptor_owner (transport_factory->make_acceptor ());
   TAO_AV_Acceptor * const acceptor = acceptor_owner.get ();
 
   if (acceptor == nullptr)
@@ -449,8 +436,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
                                 -1);
         }
 
-      std::unique_ptr<TAO_AV_Acceptor> control_acceptor_owner (
-        transport_factory->make_acceptor ());
+      std::unique_ptr<TAO_AV_Acceptor> control_acceptor_owner (transport_factory->make_acceptor ());
       TAO_AV_Acceptor * const control_acceptor = control_acceptor_owner.get ();
 
       if (control_acceptor == nullptr)
@@ -468,7 +454,8 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
       }
       control_acceptor_owner.release ();
 
-      if (control_acceptor->open_default (endpoint, av_core, entry, control_flow_factory, TAO_AV_Core::TAO_AV_CONTROL) ==
+      if (control_acceptor->open_default (
+            endpoint, av_core, entry, control_flow_factory, TAO_AV_Core::TAO_AV_CONTROL) ==
           -1)
       {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,

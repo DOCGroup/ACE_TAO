@@ -77,8 +77,7 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
 
       this->corbaloc_url_ = argv[1];
 
-      CORBA::Object_var const naming_context_object =
-        orb->string_to_object (this->corbaloc_url_.c_str ());
+      CORBA::Object_var const naming_context_object = orb->string_to_object (this->corbaloc_url_.c_str ());
 
       if (CORBA::is_nil (naming_context_object.in ()))
         {

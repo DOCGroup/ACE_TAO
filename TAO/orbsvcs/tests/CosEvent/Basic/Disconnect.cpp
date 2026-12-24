@@ -5,8 +5,7 @@
 #include "orbsvcs/CosEvent/CEC_Default_Factory.h"
 #include "ace/Log_Msg.h"
 
-static void run_test (PortableServer::POA_ptr poa,
-                      bool use_callbacks);
+static void run_test (PortableServer::POA_ptr poa, bool use_callbacks);
 static void deactivate_servant (PortableServer::Servant servant);
 
 int
@@ -49,8 +48,7 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 void
-run_test (PortableServer::POA_ptr poa,
-          bool use_callbacks)
+run_test (PortableServer::POA_ptr poa, bool use_callbacks)
 {
   TAO_CEC_EventChannel_Attributes attributes (poa, poa);
   attributes.disconnect_callbacks = use_callbacks;

@@ -18,8 +18,7 @@ class Protocol_Record
 public:
   Protocol_Record ();
   explicit Protocol_Record (int use_dummy);
-  explicit Protocol_Record (char const *key_name1,
-                            Protocol_Record *next = nullptr);
+  explicit Protocol_Record (char const *key_name1, Protocol_Record *next = nullptr);
   ~Protocol_Record ();
   Protocol_Record (Protocol_Record const &) = delete;
   Protocol_Record (Protocol_Record &&) = delete;

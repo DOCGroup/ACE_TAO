@@ -132,8 +132,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         CORBA::Object_var rawObject = orb_->string_to_object( serverior);
 
-        Test_Idl::SharedIntf_var peer_intf =
-        Test_Idl::SharedIntf::_narrow(rawObject.in());
+        Test_Idl::SharedIntf_var peer_intf = Test_Idl::SharedIntf::_narrow(rawObject.in());
 
         if (CORBA::is_nil (peer_intf.in ()))
         {

@@ -24,8 +24,7 @@ public:
 
   /// @name Test interface methods
   /// @{
-  void method (CORBA::ULong request_number, CORBA::Long start_time,
-               test::data const &, CORBA::ULong work) override;
+  void method (CORBA::ULong request_number, CORBA::Long start_time, test::data const &, CORBA::ULong work) override;
 
   void flush () override;
 

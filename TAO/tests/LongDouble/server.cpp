@@ -63,17 +63,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       LongDoubleTest *long_double_test_impl {};
-      ACE_NEW_RETURN (long_double_test_impl,
-                      LongDoubleTest (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (long_double_test_impl, LongDoubleTest (orb.in ()), 1);
       PortableServer::ServantBase_var const owner_transfer (long_double_test_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (long_double_test_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::LongDoubleTest_var const long_double_test =
-        Test::LongDoubleTest::_narrow (object.in ());
+      Test::LongDoubleTest_var const long_double_test = Test::LongDoubleTest::_narrow (object.in ());
 
       CORBA::String_var const ior = orb->object_to_string (long_double_test.in ());
 

@@ -129,8 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         }
     }
 
-  size_t const elapsed_msec =
-    static_cast<size_t> (time.msec () == 0 ? 1 : time.msec ());
+  size_t const elapsed_msec = static_cast<size_t> (time.msec () == 0 ? 1 : time.msec ());
   size_t const throughput = (sizeof (msg) * message_count) / elapsed_msec;
 
   ACE_DEBUG ((LM_DEBUG,

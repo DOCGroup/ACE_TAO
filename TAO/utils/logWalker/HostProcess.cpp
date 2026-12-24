@@ -71,8 +71,7 @@ HostProcess::find_thread (long tid, size_t offset)
       }
     }
   char alias[20];
-  std::snprintf (alias, 20, "Thread[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "]",
-                 this->threads_.size() + 1);
+  std::snprintf (alias, 20, "Thread[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "]", this->threads_.size() + 1);
   thr = new Thread (tid, alias, offset);
   threads_.insert_tail (thr);
   return thr;

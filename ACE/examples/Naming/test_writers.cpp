@@ -41,13 +41,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   for (int l {1}; l <= 1000; ++l)
     {
-      ACE_OS::sprintf (key,
-                       "K_%05d_%05d",
-                       process_id,
-                       l);
-      ACE_OS::sprintf (val,
-                       "Val%05d",
-                       l);
+      ACE_OS::sprintf (key, "K_%05d_%05d", process_id, l);
+      ACE_OS::sprintf (val, "Val%05d", l);
       int const bind_result = ns.bind (key, val, type);
       ACE_DEBUG ((LM_DEBUG,
                   "%d: bind of %s: %d\n",

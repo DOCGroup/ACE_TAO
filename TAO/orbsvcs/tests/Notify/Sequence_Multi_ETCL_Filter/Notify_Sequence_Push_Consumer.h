@@ -16,9 +16,7 @@ class Notify_Test_Client;
 class Notify_Sequence_Push_Consumer: public TAO_Notify_Tests_SequencePushConsumer
 {
 public:
-  Notify_Sequence_Push_Consumer (unsigned int low,
-                                 unsigned int high,
-                                 Notify_Test_Client& client);
+  Notify_Sequence_Push_Consumer (unsigned int low, unsigned int high, Notify_Test_Client& client);
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer const&) = delete;
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer&&) = delete;
   Notify_Sequence_Push_Consumer& operator= (Notify_Sequence_Push_Consumer const&) = delete;

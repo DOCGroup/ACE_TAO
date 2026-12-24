@@ -99,8 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-            ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -126,14 +125,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         char const * const fname = "server_terminated";
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (fname, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (fname, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing: %s",
-                               fname),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing: %s", fname), 1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", "OK\n");
       }

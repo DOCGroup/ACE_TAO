@@ -13,8 +13,7 @@ void
 Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  bool const server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
   {
@@ -57,8 +56,7 @@ void
 Server_Request_Interceptor::receive_request (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  bool const server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
   {
@@ -74,8 +72,7 @@ void
 Server_Request_Interceptor::send_reply (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  bool const server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
   {
@@ -131,8 +128,7 @@ void
 Server_Request_Interceptor::send_exception (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  bool const server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
   {
@@ -141,9 +137,7 @@ Server_Request_Interceptor::send_exception (
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.send_exception",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.send_exception", this->name_.in ()));
 
   if (std::strcmp ("SERVER B", this->name_.in ()) == 0)
     {
@@ -210,8 +204,7 @@ void
 Server_Request_Interceptor::send_other (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  bool const server_side =
-    this->server_side_test (ri);
+  bool const server_side = this->server_side_test (ri);
 
   if (!server_side)
   {
@@ -220,9 +213,7 @@ Server_Request_Interceptor::send_other (
 
   ++this->ending_interception_point_count_;
 
-  ACE_DEBUG ((LM_INFO,
-              "%C.send_other",
-              this->name_.in ()));
+  ACE_DEBUG ((LM_INFO, "%C.send_other", this->name_.in ()));
 }
 
 CORBA::Boolean

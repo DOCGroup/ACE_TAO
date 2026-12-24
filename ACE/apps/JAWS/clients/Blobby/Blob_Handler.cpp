@@ -10,10 +10,7 @@ ACE_Blob_Handler::ACE_Blob_Handler (ACE_Message_Block * mb,
                                     size_t length,
                                     size_t offset,
                                     ACE_TCHAR const *filename) :
-  mb_ (mb),
-  length_ (length),
-  offset_ (offset),
-  filename_ (filename)
+  mb_ (mb), length_ (length), offset_ (offset), filename_ (filename)
 {
 }
 
@@ -66,9 +63,7 @@ ACE_Blob_Reader::ACE_Blob_Reader (ACE_Message_Block * mb,
                                   ACE_TCHAR const *filename,
                                   char const *request_prefix,
                                   char const *request_suffix) :
-  ACE_Blob_Handler (mb, length, offset, filename),
-  request_prefix_ (request_prefix),
-  request_suffix_ (request_suffix)
+  ACE_Blob_Handler (mb, length, offset, filename), request_prefix_ (request_prefix), request_suffix_ (request_suffix)
 {
 }
 
@@ -247,9 +242,7 @@ ACE_Blob_Writer::ACE_Blob_Writer (ACE_Message_Block * mb,
                                   ACE_TCHAR const *filename,
                                   char const *request_prefix,
                                   char const *request_suffix) :
-  ACE_Blob_Handler (mb, length, offset, filename),
-  request_prefix_ (request_prefix),
-  request_suffix_ (request_suffix)
+  ACE_Blob_Handler (mb, length, offset, filename), request_prefix_ (request_prefix), request_suffix_ (request_suffix)
 {
 }
 
@@ -324,7 +317,8 @@ ACE_Blob_Writer::receive_reply ()
 
   // Receive the reply from the server
   size_t num_recvd {};
-  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr, std::addressof (num_recvd)); // reserve one byte to store the \0
+  // Reserve one byte to store the \0.
+  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr, std::addressof (num_recvd));
   if (len == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error reading header"), -1);

@@ -133,9 +133,7 @@ public:
    * run in a mode, then its entry in the array for that mode must
    * be 0.
    */
-  virtual status_t register_task (RT_Info *[],
-                                  u_int number_of_modes,
-                                  handle_t &handle) = 0;
+  virtual status_t register_task (RT_Info *[], u_int number_of_modes, handle_t &handle) = 0;
 
   /**
    * Tries to find the RT_Info corresponding to @a name in the RT_Info

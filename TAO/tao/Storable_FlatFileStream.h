@@ -121,9 +121,7 @@ namespace TAO
     /// @param use_backup Whether to preserve a backup when updating the file.
     explicit Storable_FlatFileFactory (std::string const &directory,
                              bool use_backup = Storable_Base::use_backup_default);
-    Storable_FlatFileFactory (std::string const &directory,
-                             bool use_backup,
-                             bool retry_on_ebadf);
+    Storable_FlatFileFactory (std::string const &directory, bool use_backup, bool retry_on_ebadf);
 
     std::string const & get_directory () const;
 

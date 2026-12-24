@@ -34,8 +34,7 @@ TAO_FT_IOGR_Property::set_property (
 
   // Make the output CDR stream
   TAO_OutputCDR cdr;
-  CORBA::Boolean retval =
-    cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER);
+  CORBA::Boolean retval = cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER);
 
   IOP::TaggedComponent tagged_components;
   tagged_components.tag = IOP::TAG_FT_GROUP;
@@ -172,8 +171,7 @@ TAO_FT_IOGR_Property::set_primary (
   // Even if it is a multi-profile (in case of multi-homed hosts we
   // could get a multiple IOR profile), we are going to make the first one
   // in that a primary
-  TAO_Profile * const primary_profile =
-    ior1->_stubobj ()->base_profiles ().get_profile (0);
+  TAO_Profile * const primary_profile = ior1->_stubobj ()->base_profiles ().get_profile (0);
 
   CORBA::ULong const count = ior2->_stubobj ()->base_profiles ().profile_count ();
 
@@ -181,8 +179,7 @@ TAO_FT_IOGR_Property::set_primary (
        ctr < count;
        ++ctr)
     {
-      if (primary_profile->is_equivalent (
-          ior2->_stubobj ()->base_profiles ().get_profile (ctr)) == 1)
+      if (primary_profile->is_equivalent (ior2->_stubobj ()->base_profiles ().get_profile (ctr)) == 1)
         {
           // We know that <ior1> exists in <io2>
           // Take the index of that and break out of the loop
@@ -289,8 +286,7 @@ TAO_FT_IOGR_Property::get_primary_profile (
     CORBA::Object_ptr const ior) const
 {
   // Get the MProfile
-  TAO_MProfile &mprofile =
-    ior->_stubobj ()->base_profiles ();
+  TAO_MProfile &mprofile = ior->_stubobj ()->base_profiles ();
 
   // Looking for a tagged component with a PRIMARY flag.
   IOP::TaggedComponent tagged_components;

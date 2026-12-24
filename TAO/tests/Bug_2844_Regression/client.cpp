@@ -43,8 +43,7 @@ perform_invocation (Test::Hello_ptr hello,
   // TypeCode state is managed correctly.
   for (unsigned int n {}; n < 2; ++n)
     {
-      CORBA::Any_var const my_any =
-        hello->get_any (the_any);
+      CORBA::Any_var const my_any = hello->get_any (the_any);
 
       T const *my_foo {};
       if (!(my_any.in () >>= my_foo))

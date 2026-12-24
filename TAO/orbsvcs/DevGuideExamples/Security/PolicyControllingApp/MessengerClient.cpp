@@ -147,17 +147,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any trust {};
       trust <<= establish_trust;
 
-      CORBA::Policy_var const protection_policy =
-        orb->create_policy (Security::SecQOPPolicy, protection);
-      CORBA::Policy_var const trust_policy =
-        orb->create_policy (Security::SecEstablishTrustPolicy, trust);
+      CORBA::Policy_var const protection_policy = orb->create_policy (Security::SecQOPPolicy, protection);
+      CORBA::Policy_var const trust_policy = orb->create_policy (Security::SecEstablishTrustPolicy, trust);
       CORBA::PolicyList policy_list {};
       policy_list.length (2);
       policy_list[0] = CORBA::Policy::_duplicate (protection_policy.in ());
       policy_list[1] = CORBA::Policy::_duplicate (trust_policy.in ());
 
-      CORBA::Object_var const object_with_policy =
-        object->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
+      CORBA::Object_var const object_with_policy = object->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
       Messenger_var const messenger = Messenger::_narrow (object_with_policy.in ());
       CORBA::String_var message = CORBA::string_dup ("Implementing security policy now!");
       messenger->send_message ("Chief of Security", "New Directive", message.inout ());

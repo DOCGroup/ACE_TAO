@@ -59,8 +59,7 @@ namespace ACE
             if (ch != eof_)
               {
                 // get arg
-                ACE_Array<ACE_CString>::size_type const n =
-                    args.size ();
+                ACE_Array<ACE_CString>::size_type const n = args.size ();
                 args.size (n + 1);
                 ACE_CString& arg = args[n];
                 while (ch != eof_ && !ACE_OS::ace_isspace (ch))

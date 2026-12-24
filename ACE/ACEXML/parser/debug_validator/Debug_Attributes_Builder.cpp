@@ -47,8 +47,7 @@ ACEXML_Debug_Attribute_Builder::insertList (ACEXML_Char const *n)
 }
 
 int
-ACEXML_Debug_Attribute_Builder::setDefault (DEFAULT_DECL def,
-                                            ACEXML_Char const *value)
+ACEXML_Debug_Attribute_Builder::setDefault (DEFAULT_DECL def, ACEXML_Char const *value)
 {
   this->default_decl_ = def;
   this->default_value_.set (value, false);
@@ -165,8 +164,7 @@ ACEXML_Debug_Attributes_Builder::insertAttribute (
 
   if (def != nullptr)
     {
-      ACEXML_Debug_Attribute_Builder *attribute =
-        dynamic_cast<ACEXML_Debug_Attribute_Builder *> (def);
+      ACEXML_Debug_Attribute_Builder *attribute = dynamic_cast<ACEXML_Debug_Attribute_Builder *> (def);
       if (attribute == nullptr)
         {
           throw ACEXML_SAXParseException (ACE_TEXT("Unexpected attribute builder type"));

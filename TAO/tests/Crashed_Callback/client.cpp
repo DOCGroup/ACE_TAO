@@ -98,12 +98,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      std::unique_ptr<Crashed_Callback> crashed_callback_impl =
-        std::make_unique<Crashed_Callback> ();
+      std::unique_ptr<Crashed_Callback> crashed_callback_impl = std::make_unique<Crashed_Callback> ();
       PortableServer::ServantBase_var owner_transfer (crashed_callback_impl.release ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (owner_transfer.in ());
+      PortableServer::ObjectId_var id = root_poa->activate_object (owner_transfer.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

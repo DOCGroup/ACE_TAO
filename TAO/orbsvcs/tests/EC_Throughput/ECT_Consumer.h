@@ -24,9 +24,7 @@ class Test_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
   /// Create a consumer associated with its coordinating driver.
-  explicit Test_Consumer (ECT_Driver& driver,
-                          int n_suppliers,
-                          int stall_length = 0);
+  explicit Test_Consumer (ECT_Driver& driver, int n_suppliers, int stall_length = 0);
   Test_Consumer (Test_Consumer const&) = delete;
   Test_Consumer (Test_Consumer&&) = delete;
   Test_Consumer& operator= (Test_Consumer const&) = delete;

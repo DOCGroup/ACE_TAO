@@ -40,8 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var root_obj = orb->resolve_initial_references ("NameService");
 
-      CosNaming::NamingContext_var root_context =
-        CosNaming::NamingContext::_narrow (root_obj.in ());
+      CosNaming::NamingContext_var root_context = CosNaming::NamingContext::_narrow (root_obj.in ());
 
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
 

@@ -62,8 +62,7 @@ ST_AMH_Servant::ST_AMH_Servant (CORBA::ORB_ptr orb)
 }
 
 void
-ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                             Test::Timestamp send_time)
+ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh, Test::Timestamp send_time)
 {
   if (send_time == 0)
     {
@@ -72,8 +71,7 @@ ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
     }
 
   // Throw an overload exception
-  std::unique_ptr<Test::ServerOverload> exception (
-    std::make_unique<Test::ServerOverload> ());
+  std::unique_ptr<Test::ServerOverload> exception (std::make_unique<Test::ServerOverload> ());
   Test::AMH_RoundtripExceptionHolder holder (exception.get ());
   // The exception holder takes ownership of the exception.
   exception.release ();
@@ -212,8 +210,7 @@ ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 {
   try
     {
-      PortableServer::ObjectId_var const id (
-        this->root_poa_->activate_object (servant));
+      PortableServer::ObjectId_var const id (this->root_poa_->activate_object (servant));
 
       CORBA::Object_var const object (this->root_poa_->id_to_reference (id.in ()));
 

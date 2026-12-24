@@ -91,8 +91,7 @@ update_counter (HKEY predefined,
   if (result != 0)
     {
       // Failed to find: create a new context
-      result = parent_context.bind_new_context (application_context_name,
-                                                application_context);
+      result = parent_context.bind_new_context (application_context_name, application_context);
     }
 
   if (result != 0)

@@ -9,10 +9,7 @@
 
 namespace Heartbeat_Payload
 {
-  inline bool decode (CORBA::OctetSeq const &payload,
-                      pid_t &pid,
-                      char const *&host,
-                      size_t &host_length)
+  inline bool decode (CORBA::OctetSeq const &payload, pid_t &pid, char const *&host, size_t &host_length)
   {
     size_t const length = payload.length ();
     if (length <= sizeof (pid))
@@ -21,8 +18,7 @@ namespace Heartbeat_Payload
       }
 
     CORBA::Octet const * const buffer = payload.get_buffer ();
-    char const * const hostname =
-      reinterpret_cast<char const *> (buffer + sizeof (pid));
+    char const * const hostname = reinterpret_cast<char const *> (buffer + sizeof (pid));
     char const * const end = static_cast<char const *> (
       std::memchr (hostname, '\0', length - sizeof (pid)));
     if (end == nullptr || static_cast<size_t> (end - hostname) > MAXHOSTNAMELEN)

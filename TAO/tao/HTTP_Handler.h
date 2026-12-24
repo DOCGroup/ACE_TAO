@@ -39,8 +39,7 @@ public:
   TAO_HTTP_Handler () = default;
 
   /// Always use this constructor to make HTTP_Handlers
-  TAO_HTTP_Handler (ACE_Message_Block *mb,
-                    ACE_TCHAR const *filename);
+  TAO_HTTP_Handler (ACE_Message_Block *mb, ACE_TCHAR const *filename);
 
   /// returns the number of bytes read/written in the last operation.
   size_t byte_count () const;

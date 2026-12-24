@@ -85,8 +85,7 @@ private:
 
   /// Iterate over the given server context to get the rest of the
   /// server IORs.
-  int next_n_IORs (CosNaming::BindingIterator_var const &iter,
-                   CosNaming::NamingContext_var const &server_context);
+  int next_n_IORs (CosNaming::BindingIterator_var const &iter, CosNaming::NamingContext_var const &server_context);
 
   /**
    * An instance of the name server used for registering the

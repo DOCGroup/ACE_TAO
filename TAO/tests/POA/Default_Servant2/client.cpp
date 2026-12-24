@@ -113,10 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int const message_length = std::strlen (ACE_TEXT_ALWAYS_CHAR (options.message)) + 1;
       CORBA::Octet *buffer = File::Descriptor::DataBuffer::allocbuf (message_length);
       std::strcpy (reinterpret_cast<char *> (buffer), ACE_TEXT_ALWAYS_CHAR (options.message));
-      File::Descriptor::DataBuffer data_sent (message_length,
-                                              message_length,
-                                              buffer,
-                                              true);
+      File::Descriptor::DataBuffer data_sent (message_length, message_length, buffer, true);
 
       // write the message to the file
       fd->write (data_sent);
@@ -130,8 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::string result;
       if (data_received->length () != 0)
         {
-          result.assign (reinterpret_cast<char const *> (data_received->get_buffer ()),
-                         data_received->length ());
+          result.assign (reinterpret_cast<char const *> (data_received->get_buffer ()), data_received->length ());
         }
 
       // print the read message

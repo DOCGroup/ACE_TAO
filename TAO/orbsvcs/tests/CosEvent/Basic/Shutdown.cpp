@@ -6,8 +6,7 @@
 #include <array>
 #include <cstdio>
 
-static void run_test (PortableServer::POA_ptr poa,
-                      bool with_callbacks);
+static void run_test (PortableServer::POA_ptr poa, bool with_callbacks);
 static void deactivate_servant (PortableServer::Servant servant);
 
 int
@@ -50,11 +49,9 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 static void
-run_test (PortableServer::POA_ptr poa,
-          bool with_callbacks)
+run_test (PortableServer::POA_ptr poa, bool with_callbacks)
 {
-  TAO_CEC_EventChannel_Attributes attributes (poa,
-                                              poa);
+  TAO_CEC_EventChannel_Attributes attributes (poa, poa);
   attributes.disconnect_callbacks = with_callbacks;
 
   TAO_CEC_EventChannel ec_impl (attributes);
@@ -76,10 +73,8 @@ run_test (PortableServer::POA_ptr poa,
   for (int i {}; i != n; ++i)
     {
       std::array<char, 64> consumer_name {};
-      std::snprintf (consumer_name.data (), consumer_name.size (),
-                     "Consumer/%4.4d", i);
-      ACE_NEW (consumers[i],
-               CEC_Counting_Consumer (consumer_name.data ()));
+      std::snprintf (consumer_name.data (), consumer_name.size (), "Consumer/%4.4d", i);
+      ACE_NEW (consumers[i], CEC_Counting_Consumer (consumer_name.data ()));
 
       ACE_NEW (suppliers[i], CEC_Counting_Supplier ());
     }

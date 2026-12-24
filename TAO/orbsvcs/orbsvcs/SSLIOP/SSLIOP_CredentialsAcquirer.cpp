@@ -246,10 +246,7 @@ TAO::SSLIOP::CredentialsAcquirer::make_X509 (::SSLIOP::File const &certificate)
 
       // Read PEM encoded X.509 certificate from a file, and convert
       // it to OpenSSL's internal X.509 format.
-      x = PEM_read_X509 (fp.get (),
-                         nullptr,
-                         TAO_SSLIOP_PASSWORD_CALLBACK_NAME,
-                         const_cast<char *> (password));
+      x = PEM_read_X509 (fp.get (), nullptr, TAO_SSLIOP_PASSWORD_CALLBACK_NAME, const_cast<char *> (password));
     }
 
   if (x == nullptr && TAO_debug_level > 0)
@@ -303,10 +300,7 @@ TAO::SSLIOP::CredentialsAcquirer::make_EVP_PKEY (::SSLIOP::File const &key)
 
       // Read PEM encoded private key from a file, and convert it to
       // OpenSSL's internal private key format.
-      evp = PEM_read_PrivateKey (fp.get (),
-                                 nullptr,
-                                 TAO_SSLIOP_PASSWORD_CALLBACK_NAME,
-                                 const_cast<char *> (password));
+      evp = PEM_read_PrivateKey (fp.get (), nullptr, TAO_SSLIOP_PASSWORD_CALLBACK_NAME, const_cast<char *> (password));
     }
 
   if (evp == nullptr && TAO_debug_level > 0)

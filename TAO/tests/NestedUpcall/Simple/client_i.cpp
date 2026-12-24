@@ -1,9 +1,6 @@
 #include "client_i.h"
 
-client_i::client_i (bool quiet,
-                    server_ptr s)
-  : quiet_ (quiet),
-    server_ (server::_duplicate (s))
+client_i::client_i (bool quiet, server_ptr s) : quiet_ (quiet), server_ (server::_duplicate (s))
 {
 }
 

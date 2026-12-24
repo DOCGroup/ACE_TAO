@@ -52,11 +52,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "OK, now try to resolve a remote "
                       "IORTable::Locator entry...\n"));
 
-          CORBA::Object_var const client_object =
-            orb->string_to_object (options.test_ior.c_str ());
+          CORBA::Object_var const client_object = orb->string_to_object (options.test_ior.c_str ());
 
-          simple::SimpleTest_T_var const simple_test_client =
-            simple::SimpleTest_T::_narrow (client_object.in ());
+          simple::SimpleTest_T_var const simple_test_client = simple::SimpleTest_T::_narrow (client_object.in ());
 
           if (CORBA::is_nil (simple_test_client.in ()))
             {

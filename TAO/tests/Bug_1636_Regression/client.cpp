@@ -9,11 +9,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_DEBUG ((LM_DEBUG, "Get reference to the DynAny Factory\n"));
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("DynAnyFactory");
+      CORBA::Object_var const object = orb->resolve_initial_references ("DynAnyFactory");
 
-      DynamicAny::DynAnyFactory_var const factory =
-        DynamicAny::DynAnyFactory::_narrow (object.in ());
+      DynamicAny::DynAnyFactory_var const factory = DynamicAny::DynAnyFactory::_narrow (object.in ());
 
       UnionIecs::S_i_num s_num {};
       s_num.type_num = UnionIecs::E_type_num_called_party_number;
@@ -26,8 +24,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "calling from_any () and to_any () with non-empty union...\n"));
-      DynamicAny::DynAny_var const dynany1 =
-        factory->create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
+      DynamicAny::DynAny_var const dynany1 = factory->create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
 
       dynany1->from_any (my_any1);
       CORBA::Any_var const arg1 = dynany1->to_any ();
@@ -41,8 +38,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "calling from_any () and to_any () with empty union...\n"));
-      DynamicAny::DynAny_var const dynany2 =
-        factory->create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
+      DynamicAny::DynAny_var const dynany2 = factory->create_dyn_any_from_type_code (UnionIecs::_tc_S_num);
 
       dynany2->from_any (my_any2);
 

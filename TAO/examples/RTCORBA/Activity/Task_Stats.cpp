@@ -31,15 +31,13 @@ Task_Stats::Task_Stats (size_t max_samples)
 int
 Task_Stats::init ()
 {
-  std::unique_ptr<ACE_UINT64[]> time_inv (
-    new (std::nothrow) ACE_UINT64[this->max_samples_]);
+  std::unique_ptr<ACE_UINT64[]> time_inv (new (std::nothrow) ACE_UINT64[this->max_samples_]);
   if (!time_inv)
   {
     return -1;
   }
 
-  std::unique_ptr<ACE_UINT64[]> time_exec (
-    new (std::nothrow) ACE_UINT64[this->max_samples_]);
+  std::unique_ptr<ACE_UINT64[]> time_exec (new (std::nothrow) ACE_UINT64[this->max_samples_]);
   if (!time_exec)
   {
     return -1;
@@ -68,8 +66,7 @@ Task_Stats::dump_samples (
   ACE_TCHAR const *msg,
   ACE_High_Res_Timer::global_scale_factor_type scale_factor)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (file_name, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (file_name, ACE_TEXT ("w")), ACE_OS::fclose);
   if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,

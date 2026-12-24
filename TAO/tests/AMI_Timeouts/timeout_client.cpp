@@ -84,9 +84,7 @@ TimeoutClient::initialize ()
 }
 
 void
-TimeoutClient::send (bool async,
-                     unsigned long local_timeout,
-                     unsigned long remote_sleep)
+TimeoutClient::send (bool async, unsigned long local_timeout, unsigned long remote_sleep)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Invoking "));
@@ -101,10 +99,7 @@ TimeoutClient::send (bool async,
                   "synch "));
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              "local: %Lums remote: %Lums  ... ",
-              local_timeout,
-              remote_sleep));
+  ACE_DEBUG ((LM_DEBUG, "local: %Lums remote: %Lums  ... ", local_timeout, remote_sleep));
 
   CORBA::PolicyList policy_list (1);
 
@@ -137,8 +132,7 @@ TimeoutClient::send (bool async,
 
       if (async)
         {
-          timeoutObject_->sendc_sendTimeToWait (replyHandlerObject_.in (),
-                                                remote_sleep);
+          timeoutObject_->sendc_sendTimeToWait (replyHandlerObject_.in (), remote_sleep);
         }
       else // synch
         {
@@ -233,13 +227,9 @@ TimeoutClient::accuracy_test ()
   timeoutHandler_i_.reset_reply_excep_counter ();
   local_reply_excep_counter_ = 0;
 
-  this->send (true,
-              timeToWait_,
-              (unsigned long)(timeToWait_*1.5));
+  this->send (true, timeToWait_, (unsigned long)(timeToWait_*1.5));
 
-  this->send (true,
-              timeToWait_,
-              (unsigned long)(timeToWait_*0.5));
+  this->send (true, timeToWait_, (unsigned long)(timeToWait_*0.5));
 
   if (timeoutHandler_i_.reply_counter () != 1
    || timeoutHandler_i_.reply_excep_counter () != 1
@@ -266,17 +256,13 @@ TimeoutClient::none_test ()
   timeoutHandler_i_.reset_reply_excep_counter ();
   local_reply_excep_counter_ = 0;
 
-  this->send (true,
-              0,
-              0);
+  this->send (true, 0, 0);
 
   this->send (true,
               timeToWait_,
               timeToWait_+10);  // trigger a timeout
 
-  this->send (true,
-              timeToWait_,
-              0);
+  this->send (true, timeToWait_, 0);
 
   if (timeoutHandler_i_.reply_counter () != 2
    || timeoutHandler_i_.reply_excep_counter () != 1

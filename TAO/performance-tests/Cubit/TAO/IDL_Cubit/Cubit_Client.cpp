@@ -297,8 +297,7 @@ Cubit_Client::parse_args ()
             }
           break;
         case 'k': // read the cubit IOR from the command-line.
-          this->cubit_factory_key_ =
-            ACE_OS::strdup (get_opts.opt_arg ());
+          this->cubit_factory_key_ = ACE_OS::strdup (get_opts.opt_arg ());
           break;
         case 'x':
           ACE_DEBUG ((LM_DEBUG, "We will shutdown the server\n"));

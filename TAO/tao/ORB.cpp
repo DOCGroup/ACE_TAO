@@ -816,8 +816,7 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
 
   static char const mcast_prefix[] = "mcast://:::";
 
-  if ((std::strncmp (default_init_ref.in (),
-                     mcast_prefix, sizeof (mcast_prefix) - 1) == 0))
+  if ((std::strncmp (default_init_ref.in (), mcast_prefix, sizeof (mcast_prefix) - 1) == 0))
     {
       // First, determine if the port was supplied on the command line
       unsigned short port =

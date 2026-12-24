@@ -427,7 +427,8 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activate_objects 
       CORBA::String_var vdev_ior = this->activate_with_poa (this->vdev_);
       if (TAO_debug_level > 0)
         {
-          ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)TAO_AV_Child_Process::activate_objects, vdev ior is :%C\n", vdev_ior.in ()));
+          ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)TAO_AV_Child_Process::activate_objects, vdev ior is "
+                                    ":%C\n", vdev_ior.in ()));
         }
 
       // activate the media controller
@@ -481,11 +482,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::register_vdev ()
   try
     {
       char vdev_name [BUFSIZ];
-      std::sprintf (vdev_name,
-                       "%s:%s:%ld",
-                       "VDev",
-                       this->host_,
-                       static_cast<long> (this->pid_));
+      std::sprintf (vdev_name, "%s:%s:%ld", "VDev", this->host_, static_cast<long> (this->pid_));
 
       if (TAO_debug_level > 0)
         {
@@ -559,11 +556,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::release_semapho
   char sem_str [BUFSIZ];
 
   long pid = this->pid_;
-  std::sprintf (sem_str,
-                   "%s:%s:%ld",
-                   "TAO_AV_Process_Semaphore",
-                   this->host_,
-                   pid);
+  std::sprintf (sem_str, "%s:%s:%ld", "TAO_AV_Process_Semaphore", this->host_, pid);
 
   if (TAO_debug_level > 0)
     {
@@ -577,7 +570,8 @@ TAO_AV_Child_Process  <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::release_semapho
 
   if (semaphore.release () == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Error releasing semaphore %C: %p\n", sem_str, ACE_TEXT ("semaphore.release ()")), -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Error releasing semaphore %C: %p\n",
+                            sem_str, ACE_TEXT ("semaphore.release ()")), -1);
     }
 
   return 0;
@@ -694,11 +688,7 @@ template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process_A<T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process_A ()
 {
   char stream_endpoint_name[BUFSIZ];
-  std::sprintf (stream_endpoint_name,
-                   "%s:%s:%ld",
-                   "Stream_Endpoint_A",
-                   this->host_,
-                   static_cast<long> (this->pid_));
+  std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_A", this->host_, static_cast<long> (this->pid_));
 
   if (TAO_debug_level > 0)
     {
@@ -719,11 +709,7 @@ template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process_B<T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process_B ()
 {
   char stream_endpoint_name[BUFSIZ];
-  std::sprintf (stream_endpoint_name,
-                   "%s:%s:%ld",
-                   "Stream_Endpoint_B",
-                   this->host_,
-                   static_cast<long> (this->pid_));
+  std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_B", this->host_, static_cast<long> (this->pid_));
 
   if (TAO_debug_level > 0)
     {

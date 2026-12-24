@@ -149,8 +149,7 @@ Worker::run_test ()
 {
   for (int j {}; j != this->iterations_; ++j)
     {
-      CORBA::Object_var const object =
-        this->orb_->string_to_object (this->ior_.c_str ());
+      CORBA::Object_var const object = this->orb_->string_to_object (this->ior_.c_str ());
 
       CORBA::Boolean const is_simple_server = object->_is_a ("IDL:Simple_Server:1.0");
       if (!is_simple_server)

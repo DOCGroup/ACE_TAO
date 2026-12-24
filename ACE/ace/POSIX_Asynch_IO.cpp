@@ -110,12 +110,7 @@ ACE_POSIX_Asynch_Result::ACE_POSIX_Asynch_Result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
    void const * act,
    ACE_HANDLE /* event */,      // Event is not used on POSIX.
-   u_long offset,
-   u_long offset_high,
-   int priority,
-   int signal_number)
-  : handler_proxy_ (handler_proxy),
-    act_ (act)
+   u_long offset, u_long offset_high, int priority, int signal_number) : handler_proxy_ (handler_proxy), act_ (act)
 {
   aio_offset = offset;
   aio_reqprio = priority;
@@ -818,8 +813,7 @@ ACE_POSIX_Asynch_Accept::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
 
   flg_open_ = true;
 
-  ACE_Asynch_Pseudo_Task & task =
-    this->posix_proactor ()->get_asynch_pseudo_task ();
+  ACE_Asynch_Pseudo_Task & task = this->posix_proactor ()->get_asynch_pseudo_task ();
 
   if (-1 == task.register_io_handler (this->get_handle(),
                                       this,
@@ -946,8 +940,7 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
           break;
         }
 
-      void (*result_deleter) (ACE_POSIX_Asynch_Accept_Result *) =
-        [] (ACE_POSIX_Asynch_Accept_Result *result)
+      void (*result_deleter) (ACE_POSIX_Asynch_Accept_Result *) = [] (ACE_POSIX_Asynch_Accept_Result *result)
         {
           delete result;
         };
@@ -1098,8 +1091,7 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
   // should be the same as the <listen_handle>.
 
   ACE_POSIX_Asynch_Accept_Result* result {};
-  void (*result_deleter) (ACE_POSIX_Asynch_Accept_Result *) =
-    [] (ACE_POSIX_Asynch_Accept_Result *result)
+  void (*result_deleter) (ACE_POSIX_Asynch_Accept_Result *) = [] (ACE_POSIX_Asynch_Accept_Result *result)
     {
       delete result;
     };
@@ -1308,8 +1300,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                                                    priority,
                                                    signal_number),
                   -1);
-  void (*result_deleter) (ACE_POSIX_Asynch_Connect_Result *) =
-    [] (ACE_POSIX_Asynch_Connect_Result *result)
+  void (*result_deleter) (ACE_POSIX_Asynch_Connect_Result *) = [] (ACE_POSIX_Asynch_Connect_Result *result)
     {
       ACE_HANDLE const handle = result->connect_handle ();
       if (handle != ACE_INVALID_HANDLE)
@@ -1321,10 +1312,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
   std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, decltype (result_deleter)>
     result_owner (result, result_deleter);
 
-  int rc = connect_i (result,
-                      remote_sap,
-                      local_sap,
-                      reuse_addr);
+  int rc = connect_i (result, remote_sap, local_sap, reuse_addr);
 
   // update handle
   connect_handle = result->connect_handle ();
@@ -1351,8 +1339,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
   }
   result_owner.release ();
 
-  ACE_Asynch_Pseudo_Task & task =
-    this->posix_proactor ()->get_asynch_pseudo_task ();
+  ACE_Asynch_Pseudo_Task & task = this->posix_proactor ()->get_asynch_pseudo_task ();
 
   rc = task.register_io_handler (connect_handle,
                                  this,
@@ -1383,8 +1370,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * result,
                                            bool post_enable)
 {
-  void (*result_deleter) (ACE_POSIX_Asynch_Connect_Result *) =
-    [] (ACE_POSIX_Asynch_Connect_Result *result)
+  void (*result_deleter) (ACE_POSIX_Asynch_Connect_Result *) = [] (ACE_POSIX_Asynch_Connect_Result *result)
     {
       delete result;
     };
@@ -1654,11 +1640,7 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   int sockerror  = 0 ;
   int lsockerror = sizeof sockerror;
 
-  ACE_OS::getsockopt (fd,
-                      SOL_SOCKET,
-                      SO_ERROR,
-                      reinterpret_cast<char *> (&sockerror),
-                      &lsockerror);
+  ACE_OS::getsockopt (fd, SOL_SOCKET, SO_ERROR, reinterpret_cast<char *> (&sockerror), &lsockerror);
 
   result->set_bytes_transferred (0);
   result->set_error (sockerror);
@@ -1891,8 +1873,7 @@ ACE_POSIX_Asynch_Transmit_Handler::ACE_POSIX_Asynch_Transmit_Handler
 {
   // Allocate memory for the message block.
   ACE_Message_Block *message_block {};
-  ACE_NEW (message_block,
-           ACE_Message_Block (this->result_->bytes_per_send () + 1));
+  ACE_NEW (message_block, ACE_Message_Block (this->result_->bytes_per_send () + 1));
   this->mb_.reset (message_block);
   // Init the file size.
   file_size_ = ACE_OS::filesize (this->result_->file ());
@@ -1908,10 +1889,7 @@ ACE_POSIX_Asynch_Transmit_Handler::complete_failure (u_long error)
 {
   ACE_SEH_TRY
     {
-      this->result_->complete (this->bytes_transferred_,
-                               0,
-                               nullptr,
-                               error);
+      this->result_->complete (this->bytes_transferred_, 0, nullptr, error);
     }
   ACE_SEH_FINALLY
     {
@@ -1931,10 +1909,7 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
   // general <proactor> interface pointer.
 
   // Open Asynch_Read_File.
-  if (this->rf_.open (this->proxy (),
-                      this->result_->file (),
-                      nullptr,
-                      nullptr) == -1)
+  if (this->rf_.open (this->proxy (), this->result_->file (), nullptr, nullptr) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                            "ACE_Asynch_Transmit_Handler:read_file open failed\n"),
@@ -1942,10 +1917,7 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
     }
 
   // Open Asynch_Write_Stream.
-  if (this->ws_.open (this->proxy (),
-                      this->result_->socket (),
-                      nullptr,
-                      nullptr) == -1)
+  if (this->ws_.open (this->proxy (), this->result_->socket (), nullptr, nullptr) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                            "ACE_Asynch_Transmit_Handler:write_stream open failed\n"),
@@ -2203,8 +2175,7 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                                          priority,
                                                          signal_number),
                   -1);
-  void (*result_deleter) (ACE_POSIX_Asynch_Transmit_File_Result *) =
-    [] (ACE_POSIX_Asynch_Transmit_File_Result *result)
+  void (*result_deleter) (ACE_POSIX_Asynch_Transmit_File_Result *) = [] (ACE_POSIX_Asynch_Transmit_File_Result *result)
     {
       delete result;
     };
@@ -2219,8 +2190,7 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                                      result_owner.get ()),
                   -1);
   result_owner.release ();
-  std::unique_ptr<ACE_POSIX_Asynch_Transmit_Handler> transmit_handler_owner (
-    transmit_handler);
+  std::unique_ptr<ACE_POSIX_Asynch_Transmit_Handler> transmit_handler_owner (transmit_handler);
 
   int const return_val = transmit_handler_owner->transmit ();
 
@@ -2249,8 +2219,7 @@ ACE_POSIX_Asynch_Read_Dgram_Result::remote_address (ACE_Addr& addr) const
   // make sure the addresses are of the same type
   if (addr.get_type () == this->remote_address_->get_type ())
   { // copy the remote_address_ into addr
-    addr.set_addr (this->remote_address_->get_addr (),
-                   this->remote_address_->get_size ());
+    addr.set_addr (this->remote_address_->get_addr (), this->remote_address_->get_size ());
     retVal = 0; // success
   }
 

@@ -6,9 +6,7 @@
 #include <string>
 
 static int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior_output_file)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c {};
@@ -62,8 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       {
         using File_Handle = std::unique_ptr<FILE, int (*) (FILE *)>;
-        File_Handle const output_file (ACE_OS::fopen (ior_output_file.c_str (), "w"),
-                                       &ACE_OS::fclose);
+        File_Handle const output_file (ACE_OS::fopen (ior_output_file.c_str (), "w"), &ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

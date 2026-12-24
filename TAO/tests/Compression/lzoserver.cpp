@@ -59,8 +59,7 @@ test_duplicate_compression_factory (
 }
 
 bool
-test_register_nil_compression_factory (
-  Compression::CompressionManager_ptr const cm)
+test_register_nil_compression_factory (Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
   try
@@ -89,8 +88,7 @@ test_register_nil_compression_factory (
 }
 
 bool
-test_compression (CORBA::ULong const nelements,
-                  Compression::CompressionManager_ptr const cm)
+test_compression (CORBA::ULong const nelements, Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
 
@@ -145,8 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT (" (%P|%t) Panic: nil compression manager\n")),
                           1);
 
-      Compression::CompressorFactory_var const compr_fact =
-        new TAO::Lzo_CompressorFactory ();
+      Compression::CompressorFactory_var const compr_fact = new TAO::Lzo_CompressorFactory ();
       manager->register_factory (compr_fact.in ());
 
       if (!test_duplicate_compression_factory (manager.in (), compr_fact.in ()))

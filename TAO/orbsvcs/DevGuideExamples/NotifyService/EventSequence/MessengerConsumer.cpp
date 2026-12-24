@@ -11,8 +11,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContextExt_var const naming_context =
-        CosNaming::NamingContextExt::_narrow (obj.in ());
+      CosNaming::NamingContextExt_var const naming_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
       obj = naming_context->resolve_str ("MyEventChannel");
       CosNotifyChannelAdmin::EventChannel_var const event_channel =
@@ -25,12 +24,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
-      PortableServer::Servant_var<EventSequenceConsumer_i> const servant =
-        new EventSequenceConsumer_i (orb.in ());
+      PortableServer::Servant_var<EventSequenceConsumer_i> const servant = new EventSequenceConsumer_i (orb.in ());
       PortableServer::ObjectId_var const object_id = poa->activate_object (servant.in ());
       obj = poa->id_to_reference (object_id.in ());
-      CosNotifyComm::SequencePushConsumer_var const consumer =
-        CosNotifyComm::SequencePushConsumer::_narrow (obj.in ());
+      CosNotifyComm::SequencePushConsumer_var const consumer = CosNotifyComm::SequencePushConsumer::_narrow (obj.in ());
 
       CosNotifyChannelAdmin::ProxyID consumer_admin_proxy_id {};
       CosNotifyChannelAdmin::ProxySupplier_var const proxy_supplier =

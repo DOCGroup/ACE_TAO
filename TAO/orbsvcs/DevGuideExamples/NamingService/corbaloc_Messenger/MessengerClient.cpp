@@ -22,8 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var const naming_object = orb->string_to_object (url);
-      CosNaming::NamingContextExt_var const root =
-        CosNaming::NamingContextExt::_narrow (naming_object.in ());
+      CosNaming::NamingContextExt_var const root = CosNaming::NamingContextExt::_narrow (naming_object.in ());
       if (CORBA::is_nil (root.in ()))
         {
           std::cerr << "Nil Naming Context reference" << std::endl;

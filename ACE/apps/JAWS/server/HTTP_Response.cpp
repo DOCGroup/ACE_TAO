@@ -227,18 +227,15 @@ HTTP_Response::normal_response ()
       else if (std::strncmp (hv, "Basic ", 6) != 0)
         {
           // ``6'' is the length of the string "Basic "
-          this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED,
-                                "Unknown authorization method");
+          this->error_response (HTTP_Status_Code::STATUS_UNAUTHORIZED, "Unknown authorization method");
         }
       else
         {
           ACE_Mem_Map mmapfile;
           char const *hvv = hv + 6;
           // Skip past the string "Basic "
-          std::unique_ptr<char[]> buf =
-            std::make_unique<char[]> (std::strlen (hvv) + 1);
-          char *auth = HTTP_Helper::HTTP_decode_base64 (
-            std::strcpy (buf.get (), hvv));
+          std::unique_ptr<char[]> buf = std::make_unique<char[]> (std::strlen (hvv) + 1);
+          char *auth = HTTP_Helper::HTTP_decode_base64 (std::strcpy (buf.get (), hvv));
 
           if (mmapfile.map (ACE_TEXT ("jaws.auth")) != -1
               && auth != nullptr

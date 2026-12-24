@@ -35,16 +35,9 @@ TAO_AMH_DSI_Exception_Holder::TAO_AMH_DSI_Exception_Holder (CORBA::Exception *ex
 ::CORBA::ValueBase *
 TAO_AMH_DSI_Exception_Holder::_copy_value ()
 {
-  std::unique_ptr<CORBA::Exception> exception (
-    this->exception_->_tao_duplicate ());
+  std::unique_ptr<CORBA::Exception> exception (this->exception_->_tao_duplicate ());
   ::CORBA::ValueBase *ret_val {};
-  ACE_NEW_THROW_EX (
-    ret_val,
-    TAO_AMH_DSI_Exception_Holder (
-      exception.get ()
-    ),
-    ::CORBA::NO_MEMORY ()
-  );
+  ACE_NEW_THROW_EX (ret_val, TAO_AMH_DSI_Exception_Holder (exception.get () ), ::CORBA::NO_MEMORY () );
   exception.release ();
   return ret_val;
 }

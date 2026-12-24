@@ -214,8 +214,7 @@ ACE_OS_Object_Manager::init ()
           if (ACE_OS::thread_mutex_init
               (reinterpret_cast <ACE_thread_mutex_t *> (ACE_OS_Object_Manager::preallocated_object[ACE_OS_MONITOR_LOCK])) != 0)
             {
-              ACE_OS_Object_Manager::print_error_message (
-                __LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
+              ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
             }
           ACE_OS_PREALLOCATE_OBJECT (ACE_recursive_thread_mutex_t,
                                      ACE_TSS_CLEANUP_LOCK)
@@ -347,12 +346,10 @@ ACE_OS_Object_Manager::fini ()
 #     ifdef ACE_LACKS_PTHREAD_MUTEX_DESTROY
           if (errno != ENOTSUP)
             {
-              ACE_OS_Object_Manager::print_error_message (
-                __LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
+              ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
             }
 #     else
-          ACE_OS_Object_Manager::print_error_message (
-            __LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
+          ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_OS_MONITOR_LOCK"));
 #     endif
         }
 #   endif /* ! ACE_HAS_BROKEN_PREALLOCATED_OBJECTS_AFTER_FORK */
@@ -365,12 +362,10 @@ ACE_OS_Object_Manager::fini ()
 #     ifdef ACE_LACKS_PTHREAD_MUTEX_DESTROY
           if (errno != ENOTSUP)
             {
-              ACE_OS_Object_Manager::print_error_message (
-                __LINE__, ACE_TEXT ("ACE_TSS_CLEANUP_LOCK"));
+              ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_TSS_CLEANUP_LOCK"));
             }
 #     else
-          ACE_OS_Object_Manager::print_error_message (
-            __LINE__, ACE_TEXT ("ACE_TSS_CLEANUP_LOCK"));
+          ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_TSS_CLEANUP_LOCK"));
 #     endif
         }
 #   endif /* ! ACE_HAS_BROKEN_PREALLOCATED_OBJECTS_AFTER_FORK */
@@ -383,12 +378,10 @@ ACE_OS_Object_Manager::fini ()
 #     ifdef ACE_LACKS_PTHREAD_MUTEX_DESTROY
           if (errno != ENOTSUP)
             {
-              ACE_OS_Object_Manager::print_error_message (
-                __LINE__, ACE_TEXT ("ACE_LOG_MSG_INSTANCE_LOCK "));
+              ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_LOG_MSG_INSTANCE_LOCK "));
             }
 #     else
-          ACE_OS_Object_Manager::print_error_message (
-            __LINE__, ACE_TEXT ("ACE_LOG_MSG_INSTANCE_LOCK "));
+          ACE_OS_Object_Manager::print_error_message (__LINE__, ACE_TEXT ("ACE_LOG_MSG_INSTANCE_LOCK "));
 #     endif
         }
 #   endif /* ! ACE_HAS_BROKEN_PREALLOCATED_OBJECTS_AFTER_FORK */

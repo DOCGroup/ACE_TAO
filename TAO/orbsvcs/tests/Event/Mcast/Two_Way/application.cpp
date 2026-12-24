@@ -218,9 +218,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
   pid_t const pid = ACE_OS::getpid ();
   std::memcpy (this->hostname_and_pid_.data (), &pid, sizeof (pid));
 
-  if (gethostname (this->hostname_and_pid_.data () + sizeof (pid),
-                   MAXHOSTNAMELEN)
-      != 0)
+  if (gethostname (this->hostname_and_pid_.data () + sizeof (pid), MAXHOSTNAMELEN) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   "Heartbeat_Application::init - "

@@ -73,8 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::unique_ptr<Hello> hello_impl {std::make_unique<Hello> (orb.in ())};
       PortableServer::ServantBase_var owner_transfer (hello_impl.release ());
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (owner_transfer.in ());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (owner_transfer.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

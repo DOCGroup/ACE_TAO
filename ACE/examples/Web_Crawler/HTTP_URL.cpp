@@ -43,9 +43,7 @@ HTTP_URL::send_request ()
                    ACE_TEXT_ALWAYS_CHAR (this->url_addr ().get_path_name ()));
 
   // Send the GET command to the connected server.
-  if (this->stream ().send_n (cmd_ptr.get (),
-                              std::strlen (cmd_ptr.get ()),
-                              OPTIONS::instance ()->timeout ()) > 0)
+  if (this->stream ().send_n (cmd_ptr.get (), std::strlen (cmd_ptr.get ()), OPTIONS::instance ()->timeout ()) > 0)
     {
       ACE_OS::sprintf (cmd_ptr.get (),
                        "Host: %s\r\n\r\n",

@@ -578,9 +578,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
 
           // Allocate and initialize Persistent Context Index.
           TAO_Persistent_Context_Index* context_index {};
-          ACE_NEW_RETURN (context_index,
-                          TAO_Persistent_Context_Index (orb, poa, naming_context_factory),
-                          -1);
+          ACE_NEW_RETURN (context_index, TAO_Persistent_Context_Index (orb, poa, naming_context_factory), -1);
           this->context_index_.reset (context_index);
 
           if (this->context_index_->open (persistence_location,
@@ -939,8 +937,7 @@ TAO_Naming_Server::write(size_t ndx) const
       return -1;
     }
 
-  std::unique_ptr<FILE, int (*) (FILE *)> iorf (
-    ACE_OS::fopen (b->filename_.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> iorf (ACE_OS::fopen (b->filename_.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
   if (!iorf)
     {
       if (TAO_debug_level > 0)

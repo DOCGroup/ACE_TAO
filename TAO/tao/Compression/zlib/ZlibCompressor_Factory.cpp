@@ -45,7 +45,8 @@ Zlib_CompressorFactory::get_compressor (
         catch (...)
           {
             TAOLIB_ERROR ((LM_ERROR,
-                           ACE_TEXT ("(%P | %t) ERROR: ZlibCompressor - Unable to create Zlib Compressor at level [%d].\n"),
+                           ACE_TEXT ("(%P | %t) ERROR: ZlibCompressor - Unable to create Zlib Compressor at level "
+                                     "[%d].\n"),
                            int (compression_level)));
             return nullptr;
           }

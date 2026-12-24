@@ -218,9 +218,7 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
                                  ACE_TEXT ("fopen")),
                                 -1);
             }
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           str.in ());
+          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
         }
     }
   catch (CORBA::Exception const &ex)

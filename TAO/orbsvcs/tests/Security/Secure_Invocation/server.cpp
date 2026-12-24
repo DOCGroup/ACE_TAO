@@ -77,13 +77,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Foo_i *server_impl_raw {};
-      ACE_NEW_RETURN (server_impl_raw,
-                      Foo_i (orb.in (), security_current.in ()),
-                      -1);
+      ACE_NEW_RETURN (server_impl_raw, Foo_i (orb.in (), security_current.in ()), -1);
       std::unique_ptr<Foo_i> server_impl (server_impl_raw);
 
-      Foo::Bar_var server =
-        server_impl->_this ();
+      Foo::Bar_var server = server_impl->_this ();
       PortableServer::ServantBase_var owner_transfer (server_impl.release ());
 
       // Sanity check on SSLIOP profile equivalence.

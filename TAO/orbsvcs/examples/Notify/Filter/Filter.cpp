@@ -62,8 +62,7 @@ FilterClient::init_ORB (int argc, ACE_TCHAR *argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var const poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
     {
@@ -71,8 +70,7 @@ FilterClient::init_ORB (int argc, ACE_TCHAR *argv [])
                   ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")));
       return;
     }
-  this->root_poa_ =
-    PortableServer::POA::_narrow (poa_object.in ());
+  this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
   PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
 
@@ -186,16 +184,12 @@ void
 FilterClient::create_consumers ()
 {
   // startup the first consumer.
-  ACE_NEW_THROW_EX (consumer_1_,
-                    Filter_StructuredPushConsumer (this, "consumer1"),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (consumer_1_, Filter_StructuredPushConsumer (this, "consumer1"), CORBA::NO_MEMORY ());
 
   consumer_1_->connect (consumer_admin_.in ());
 
   // startup the second consumer.
-  ACE_NEW_THROW_EX (consumer_2_,
-                    Filter_StructuredPushConsumer (this, "consumer2"),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (consumer_2_, Filter_StructuredPushConsumer (this, "consumer2"), CORBA::NO_MEMORY ());
 
   consumer_2_->connect (consumer_admin_.in ());
 }
@@ -204,16 +198,12 @@ void
 FilterClient::create_suppliers ()
 {
   // startup the first supplier
-  ACE_NEW_THROW_EX (supplier_1_,
-                    Filter_StructuredPushSupplier ("supplier1"),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier_1_, Filter_StructuredPushSupplier ("supplier1"), CORBA::NO_MEMORY ());
 
   supplier_1_->connect (supplier_admin_.in ());
 
   // startup the second supplier
-  ACE_NEW_THROW_EX (supplier_2_,
-                    Filter_StructuredPushSupplier ("supplier2"),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier_2_, Filter_StructuredPushSupplier ("supplier2"), CORBA::NO_MEMORY ());
 
   supplier_2_->connect (supplier_admin_.in ());
 }

@@ -23,9 +23,7 @@ Web_Crawler::open (int argc, ACE_TCHAR *argv[])
     {
       // For now just hardcode this to create "validation" visitors.
       URL_Visitor_Factory *factory {};
-      ACE_NEW_RETURN (factory,
-                      URL_Validation_Visitor_Factory,
-                      -1);
+      ACE_NEW_RETURN (factory, URL_Validation_Visitor_Factory, -1);
       this->url_visitor_factory_.reset (factory);
       return 0;
     }
@@ -72,16 +70,12 @@ Web_Crawler::run ()
   Destroyable_Unique_Ptr<ACE_URL_Addr> const url_addr_ptr (url_addr);
 
   HTTP_URL *http_url {};
-  ACE_NEW_RETURN (http_url,
-                  HTTP_URL (*url_addr_ptr),
-                  -1);
+  ACE_NEW_RETURN (http_url, HTTP_URL (*url_addr_ptr), -1);
 
   std::unique_ptr<HTTP_URL> http_url_ptr (http_url);
 
   URL_Command *url_command {};
-  ACE_NEW_RETURN (url_command,
-                  URL_Command (std::move (http_url_ptr)),
-                  -1);
+  ACE_NEW_RETURN (url_command, URL_Command (std::move (http_url_ptr)), -1);
   Destroyable_Unique_Ptr<URL_Command> url_command_ptr (url_command);
 
   if (cp->insert (url_command) != 0)

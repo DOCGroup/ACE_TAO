@@ -24,8 +24,7 @@ Server_i::parse_args (int argc,
         ++TAO_debug_level;
         break;
       case 'o':  // output the IOR to a file.
-        this->ior_output_file_.reset (
-          ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT ("a")));
+        this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT ("a")));
 
         if (!this->ior_output_file_)
           {
@@ -70,13 +69,10 @@ Server_i::create_server ()
     {
       // Create a new server object.
       TAO_Time_Service_Server *server_impl {};
-      ACE_NEW_RETURN (server_impl,
-                      TAO_Time_Service_Server,
-                      -1);
+      ACE_NEW_RETURN (server_impl, TAO_Time_Service_Server, -1);
       PortableServer::ServantBase_var const server_impl_owner (server_impl);
 
-      PortableServer::ObjectId_var const id =
-        PortableServer::string_to_ObjectId ("server");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("server");
       this->orb_manager_.child_poa ()->activate_object_with_id (id.in (), server_impl);
 
       CORBA::Object_var const server_ref = this->orb_manager_.child_poa ()->id_to_reference (id.in ());

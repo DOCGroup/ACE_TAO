@@ -64,8 +64,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
         throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
       }
 
-      File_Ptr last_exp_time_file (
-        std::fopen ("last_expiration_time", "r+"), std::fclose);
+      File_Ptr last_exp_time_file (std::fopen ("last_expiration_time", "r+"), std::fclose);
       TimeBase::TimeT last_exp_time {};
 
       if (!last_exp_time_file)
@@ -127,8 +126,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
       if (now > last_exp_time)
         {
           // No retries should be received after the expiration time.
-          File_Ptr no_more_retries (
-            std::fopen ("no_more_retries", "r+"), std::fclose);
+          File_Ptr no_more_retries (std::fopen ("no_more_retries", "r+"), std::fclose);
           if (no_more_retries)
             {
               TimeBase::TimeT last_expired_attempt {};

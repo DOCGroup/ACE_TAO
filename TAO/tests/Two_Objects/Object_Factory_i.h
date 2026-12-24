@@ -12,8 +12,7 @@ class Object_Factory_i
   : public virtual POA_Two_Objects_Test::Object_Factory
 {
 public:
-  Object_Factory_i (CORBA::ORB_ptr const orb,
-                    CORBA::ULong const len);
+  Object_Factory_i (CORBA::ORB_ptr const orb, CORBA::ULong const len);
   Object_Factory_i (Object_Factory_i const &) = delete;
   Object_Factory_i (Object_Factory_i &&) = delete;
   Object_Factory_i & operator= (Object_Factory_i const &) = delete;

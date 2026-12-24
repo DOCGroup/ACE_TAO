@@ -49,8 +49,7 @@ TAO::CSD::FW_Server_Request_Wrapper::destroy_clone (
 
   if (request->operation_details_ != nullptr)
     {
-      char * const opname =
-        const_cast<char*> (request->operation_details_->opname_);
+      char * const opname = const_cast<char*> (request->operation_details_->opname_);
       delete [] opname;
 
       for (CORBA::ULong i {};
@@ -154,9 +153,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
 {
   // TBD-CSD: Ultimately add an argument for an allocator.
   TAO_ServerRequest *clone_obj_buffer {};
-  ACE_NEW_RETURN (clone_obj_buffer,
-                  TAO_ServerRequest (),
-                  nullptr);
+  ACE_NEW_RETURN (clone_obj_buffer, TAO_ServerRequest (), nullptr);
   std::unique_ptr<TAO_ServerRequest, void (*) (TAO_ServerRequest *)> clone_obj (
     clone_obj_buffer,
     &TAO::CSD::FW_Server_Request_Wrapper::destroy_clone);
@@ -262,9 +259,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   if (request->operation_details_ != nullptr)
     {
       ACE_ASSERT (request->incoming_ == nullptr);
-      if (!this->clone (request->operation_details_,
-                        clone_obj->operation_details_,
-                        clone_obj->incoming_))
+      if (!this->clone (request->operation_details_, clone_obj->operation_details_, clone_obj->incoming_))
         {
           return nullptr;
         }
@@ -317,9 +312,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
                                             TAO_InputCDR*& cdr)
 {
   char *cloned_op_name_buffer {};
-  ACE_NEW_RETURN (cloned_op_name_buffer,
-                  char[from->opname_len_ + 1],
-                  false);
+  ACE_NEW_RETURN (cloned_op_name_buffer, char[from->opname_len_ + 1], false);
   std::unique_ptr<char[]> cloned_op_name (cloned_op_name_buffer);
   std::memcpy (cloned_op_name.get (), from->opname_, from->opname_len_);
   cloned_op_name[from->opname_len_] = '\0';
@@ -347,9 +340,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
   if (from->num_args_ > 0)
     {
       TAO::Argument **cloned_args_buffer {};
-      ACE_NEW_RETURN (cloned_args_buffer,
-                      TAO::Argument*[from->num_args_],
-                      false);
+      ACE_NEW_RETURN (cloned_args_buffer, TAO::Argument*[from->num_args_], false);
       cloned_args.reset (cloned_args_buffer);
 
       for (CORBA::ULong i {}; i < from->num_args_; ++i)
@@ -370,9 +361,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details *& from,
   if (marshal_args)
     {
       static constexpr size_t mb_size = 2048;
-      ACE_NEW_RETURN (cdr,
-                      TAO_InputCDR (mb_size),
-                      false);
+      ACE_NEW_RETURN (cdr, TAO_InputCDR (mb_size), false);
 
       // To avoid duplicating and copying the data block, allow the
       // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.

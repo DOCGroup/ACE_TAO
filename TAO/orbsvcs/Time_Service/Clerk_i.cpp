@@ -19,8 +19,7 @@ int
 Clerk_i::read_ior (ACE_TCHAR const * filename)
 {
   // Open the file for reading.
-  std::unique_ptr<FILE, int (*) (FILE *)> ior_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("r")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_file (ACE_OS::fopen (filename, ACE_TEXT ("r")), ACE_OS::fclose);
 
   if (!ior_file)
   {
@@ -65,8 +64,7 @@ Clerk_i::read_ior (ACE_TCHAR const * filename)
               break;
             }
 
-          CosTime::TimeService_var const server =
-            CosTime::TimeService::_narrow (objref.in ());
+          CosTime::TimeService_var const server = CosTime::TimeService::_narrow (objref.in ());
 
           this->insert_server (server.in ());
         }
@@ -120,8 +118,7 @@ Clerk_i::parse_args (int argc,
         break;
 
       case 'o':  // output the Clerk IOR to a file.
-        this->ior_output_file_.reset (
-          ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT ("w")));
+        this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT ("w")));
 
         if (!this->ior_output_file_)
         {
@@ -231,8 +228,7 @@ Clerk_i::get_first_IOR ()
 // the naming context.
 
 int
-Clerk_i::next_n_IORs (CosNaming::BindingIterator_var const &iter,
-                      CosNaming::NamingContext_var const &server_context)
+Clerk_i::next_n_IORs (CosNaming::BindingIterator_var const &iter, CosNaming::NamingContext_var const &server_context)
 {
   try
     {
@@ -252,8 +248,7 @@ Clerk_i::next_n_IORs (CosNaming::BindingIterator_var const &iter,
 
               CORBA::Object_var const temp_object = server_context->resolve (server_name);
 
-              CosTime::TimeService_var const server =
-                CosTime::TimeService::_narrow (temp_object.in ());
+              CosTime::TimeService_var const server = CosTime::TimeService::_narrow (temp_object.in ());
 
               this->insert_server (server.in ());
             }
@@ -296,8 +291,7 @@ Clerk_i::create_clerk ()
       PortableServer::ServantBase_var const clerk_impl_owner (clerk_impl);
 
       // Generate IOR of the Clerk and register with POA.
-      this->time_service_clerk_ =
-        clerk_impl->_this ();
+      this->time_service_clerk_ = clerk_impl->_this ();
 
       // Convert the clerk reference to a string.
       CORBA::String_var const objref_clerk = this->orb_->object_to_string (this->time_service_clerk_.in ());
@@ -360,8 +354,7 @@ Clerk_i::register_clerk ()
       clerk_name[0].id = CORBA::string_dup ("ClerkContext");
       clerk_name[1].id = CORBA::string_dup (clerk_mc_name.c_str ());
 
-      this->naming_client_->rebind (clerk_name,
-                                     this->time_service_clerk_.in ());
+      this->naming_client_->rebind (clerk_name, this->time_service_clerk_.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -391,9 +384,7 @@ Clerk_i::init (int argc,
       this->orb_manager_.init (command.get_argc(),
                                command.get_TCHAR_argv());
 
-      if (this->orb_manager_.init_child_poa (command.get_argc(),
-                                             command.get_TCHAR_argv(),
-                                             "child_poa") == -1)
+      if (this->orb_manager_.init_child_poa (command.get_argc(), command.get_TCHAR_argv(), "child_poa") == -1)
       {
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT("%p\n"),
@@ -467,9 +458,7 @@ Clerk_i::run ()
 
       if (result == -1)
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Clerk_i::run")),
-                          -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT("[SERVER] Process/Thread Id : (%P/%t) Clerk_i::run")), -1);
       }
     }
   catch (CORBA::Exception const &ex)

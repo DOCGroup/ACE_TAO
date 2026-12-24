@@ -256,8 +256,7 @@ Scheduler::end ()
 
 // Here's where the Work takes place.
 u_long
-Scheduler::work_i (u_long param,
-                   int count) const
+Scheduler::work_i (u_long param, int count) const
 {
   ACE_UNUSED_ARG (count);
 
@@ -334,8 +333,7 @@ Scheduler::work (u_long newparam, int newcount)
         }
       else
         {
-          if (this->enqueue (std::make_unique<Method_Request_work> (
-                this, newparam, newcount, new_future)) == -1)
+          if (this->enqueue (std::make_unique<Method_Request_work> (this, newparam, newcount, new_future)) == -1)
           {
             ACE_ERROR ((LM_ERROR, " (%t) failed to enqueue work request\n"));
           }

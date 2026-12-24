@@ -59,8 +59,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       runtime_scheduler->lookup (infos [i].entry_point));
 
           // Make sure the values in the RT_Info returned by get are OK.
-          std::unique_ptr<RtecScheduler::RT_Info> rt_info (
-            runtime_scheduler->get (infos [i].handle));
+          std::unique_ptr<RtecScheduler::RT_Info> rt_info (runtime_scheduler->get (infos [i].handle));
 
           ACE_ASSERT (rt_info != nullptr);
           ACE_ASSERT (std::strcmp (rt_info->entry_point, infos [i].entry_point) == 0);

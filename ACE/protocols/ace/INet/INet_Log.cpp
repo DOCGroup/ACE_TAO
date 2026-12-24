@@ -50,8 +50,7 @@ namespace ACE
 
             ofstream* output_stream_raw {};
 
-            ACE_NEW_NORETURN (output_stream_raw,
-                              ofstream ());
+            ACE_NEW_NORETURN (output_stream_raw, ofstream ());
             std::unique_ptr<ofstream> output_stream (output_stream_raw);
             if (output_stream)
               {

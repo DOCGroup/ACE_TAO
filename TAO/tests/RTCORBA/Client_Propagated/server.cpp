@@ -112,9 +112,7 @@ public:
   Task &operator= (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task &&) = delete;
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
 
   int svc () override;
 

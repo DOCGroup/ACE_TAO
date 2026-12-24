@@ -299,9 +299,7 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
 
           // Keep ownership until the decoded string can be returned.
           ACE_CDR::WChar *buffer {};
-          ACE_NEW_RETURN (buffer,
-                          ACE_CDR::WChar [len + 1],
-                          false);
+          ACE_NEW_RETURN (buffer, ACE_CDR::WChar [len + 1], false);
           std::unique_ptr<ACE_CDR::WChar[]> owned_buffer (buffer);
           buffer[len] = L'\x00';
           if (this->read_wchar_array_i (cdr, buffer, len, true))
@@ -316,9 +314,7 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
       else
         {
           ACE_CDR::WChar *buffer {};
-          ACE_NEW_RETURN (buffer,
-                          ACE_CDR::WChar [len],
-                          false);
+          ACE_NEW_RETURN (buffer, ACE_CDR::WChar [len], false);
           std::unique_ptr<ACE_CDR::WChar[]> owned_buffer (buffer);
           if (this->read_wchar_array (cdr, buffer, len))
             {
@@ -332,9 +328,7 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
       // Convert any null strings to empty strings since empty
       // strings can cause crashes. (See bug 58.)
       ACE_CDR::WChar *buffer {};
-      ACE_NEW_RETURN (buffer,
-                      ACE_CDR::WChar[1],
-                      false);
+      ACE_NEW_RETURN (buffer, ACE_CDR::WChar[1], false);
       x = buffer;
       x[0] = L'\x00';
       return true;
@@ -342,10 +336,7 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
   return false;
 }
 ACE_CDR::Boolean
-WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
-                                 ACE_CDR::WChar *x,
-                                 ACE_CDR::ULong &length,
-                                 bool adjust_len)
+WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr, ACE_CDR::WChar *x, ACE_CDR::ULong &length, bool adjust_len)
 {
   if (length == 0)
   {
@@ -428,10 +419,7 @@ WUCS4_UTF16::write_wchar (ACE_OutputCDR &cdr,
 }
 
 ACE_CDR::Boolean
-WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
-                            ACE_CDR::WChar x,
-                            bool use_BOM,
-                            bool encode_len)
+WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x, bool use_BOM, bool encode_len)
 {
   // If the desired char cannot be translated into a single unicode char,
   // we must raise a marshal exception.

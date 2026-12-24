@@ -58,27 +58,17 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 }
 
 int
-write_ior_to_file (CORBA::ORB_ptr orb,
-                   test_ptr test,
-                   ACE_TCHAR const *ior_output_file,
-                   int &ior_count)
+write_ior_to_file (CORBA::ORB_ptr orb, test_ptr test, ACE_TCHAR const *ior_output_file, int &ior_count)
 {
   CORBA::String_var const ior = orb->object_to_string (test);
 
   ACE_TCHAR filename[BUFSIZ] {};
-  ACE_OS::sprintf (filename,
-                   ACE_TEXT ("%s_%d"),
-                   ior_output_file,
-                   ior_count++);
+  ACE_OS::sprintf (filename, ACE_TEXT ("%s_%d"), ior_output_file, ior_count++);
 
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   if (!output_file)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                         filename),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
     }
 
   ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -101,18 +91,13 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   policies.length (3);
 
   // Implicit_activation policy.
-  policies[0] =
-    root_poa->create_implicit_activation_policy
-    (PortableServer::IMPLICIT_ACTIVATION);
+  policies[0] = root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   // Thread pool policy.
-  policies[1] =
-    CORBA::Policy::_duplicate (threadpool_policy);
+  policies[1] = CORBA::Policy::_duplicate (threadpool_policy);
 
   // Priority Model policy.
-  policies[2] =
-    rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
-                                          0);
+  policies[2] = rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED, 0);
 
   // Create the POA under the RootPOA.
   PortableServer::POA_var const poa = root_poa->create_POA (poa_name, poa_manager, policies);
@@ -139,11 +124,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 
   test_var const test = test::_narrow (object.in ());
 
-  int result =
-    write_ior_to_file (orb,
-                       test.in (),
-                       options.ior_output_file,
-                       ior_count);
+  int result = write_ior_to_file (orb, test.in (), options.ior_output_file, ior_count);
 
   return result;
 }
@@ -151,9 +132,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -180,15 +159,13 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      object =
-        this->orb_->resolve_initial_references ("RTORB");
+      object = this->orb_->resolve_initial_references ("RTORB");
 
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
@@ -201,11 +178,7 @@ Task::svc ()
 
       test_var const test = test::_narrow (object_act.in ());
 
-      int result =
-        write_ior_to_file (this->orb_.in (),
-                           test.in (),
-                           this->options_.ior_output_file,
-                           this->ior_count_);
+      int result = write_ior_to_file (this->orb_.in (), test.in (), this->options_.ior_output_file, this->ior_count_);
 
       if (result != 0)
       {
@@ -320,8 +293,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      result =
-        task.activate (flags);
+      result = task.activate (flags);
       if (result == -1)
         {
           if (errno == EPERM)

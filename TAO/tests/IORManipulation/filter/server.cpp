@@ -54,9 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (), 1);
       PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);

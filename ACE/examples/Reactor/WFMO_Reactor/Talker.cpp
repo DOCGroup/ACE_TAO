@@ -349,8 +349,7 @@ Peer_Handler::open (void *)
       return result;
     }
 
-  result = this->rd_stream_.read (this->mb_,
-                                  this->mb_.size () - 1);
+  result = this->rd_stream_.read (this->mb_, this->mb_.size () - 1);
   return result;
 }
 
@@ -497,9 +496,7 @@ STDIN_Handler::svc ()
       ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
 
       // Read from stdin into the new message block.
-      int read_result = ACE_OS::read (ACE_STDIN,
-                                      message_block->rd_ptr (),
-                                      message_block->size ());
+      int read_result = ACE_OS::read (ACE_STDIN, message_block->rd_ptr (), message_block->size ());
 
       // On success, enqueue the message block; otherwise, end the loop.
       if (read_result > 0)

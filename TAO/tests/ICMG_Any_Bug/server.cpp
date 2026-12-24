@@ -37,8 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Server_Options options;
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
@@ -61,9 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Hello *hello_impl {};
       // ServantBase_var takes ownership of this reference-counted TAO servant.
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in (), root_poa.in ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in (), root_poa.in ()), 1);
       PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);

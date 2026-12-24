@@ -121,8 +121,7 @@ Baseline_Test_Options::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-Baseline_Test_Options::reset_params (size_t iteration,
-                                     Baseline_Yield_Method yield)
+Baseline_Test_Options::reset_params (size_t iteration, Baseline_Yield_Method yield)
 {
   this->current_iteration_ = 0;
   this->timer.reset ();

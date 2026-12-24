@@ -101,8 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Register with GoodPOA with a specific name
       PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("param_test");
-      good_poa->activate_object_with_id (id.in (),
-                                         param_test.get ());
+      good_poa->activate_object_with_id (id.in (), param_test.get ());
 
       // Stringify the objref we'll be implementing, and print it to
       // stdout.  Someone will take that string and give it to a

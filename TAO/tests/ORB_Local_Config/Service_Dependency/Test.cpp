@@ -71,8 +71,7 @@ testOpenDynamicServices (int, ACE_TCHAR *[])
     new ACE_Service_Gestalt_Test (10)
   };
 
-  if (daemon->open (new_argv.argc (),
-                    new_argv.argv ()) == -1)
+  if (daemon->open (new_argv.argc (), new_argv.argv ()) == -1)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: Unable to open service config\n")));
       return -1;
@@ -159,9 +158,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
                            ACE_TEXT ("Failed to load ORBInitializer_Registry\n")),
                           -1);
       }
-      oir =
-        ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
-        (one.get (), "ORBInitializer_Registry");
+      oir = ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (one.get (), "ORBInitializer_Registry");
     }
   if (oir == nullptr)
     {

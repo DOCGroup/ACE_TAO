@@ -11,9 +11,7 @@ constexpr char long_str[] =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 void
-stringseq_time_test (CORBA::ULong const num_loops,
-                     bool const use_long_str,
-                     bool const use_csv)
+stringseq_time_test (CORBA::ULong const num_loops, bool const use_long_str, bool const use_csv)
 {
   ACE_High_Res_Timer timer;
   ACE_hrtime_t time {};

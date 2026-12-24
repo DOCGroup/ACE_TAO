@@ -97,15 +97,12 @@ setup_poa (PortableServer::POA_ptr root_poa)
 }
 
 ServantActivator *
-create_servant_manager (CORBA::ORB_ptr orb,
-                        PortableServer::POA_ptr child_poa,
-                        Server_Options const &options)
+create_servant_manager (CORBA::ORB_ptr orb, PortableServer::POA_ptr child_poa, Server_Options const &options)
 {
   CORBA::Object_var forward_to;
   if (options.forward_to_ior != nullptr)
     {
-      forward_to =
-        orb->string_to_object (options.forward_to_ior);
+      forward_to = orb->string_to_object (options.forward_to_ior);
     }
 
   ServantActivator *activator {};
@@ -144,8 +141,7 @@ create_servant_manager (CORBA::ORB_ptr orb,
     orb->object_to_string (test.in ());
 
   {
-    std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-      ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
+    std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
     if (!output_file)
       {
         ACE_ERROR ((LM_ERROR,

@@ -56,9 +56,7 @@ protected:
 
   //FUZZ: disable check_for_lack_ACE_OS
   // Send the buffered log records using a gather-write operation.
-  virtual int send (
-    std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk,
-    size_t &count);
+  virtual int send (std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk, size_t &count);
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Entry point into forwarder thread of control.
@@ -221,8 +219,7 @@ int CLD_Handler::send (
 
   for (; iov_size < count; ++iov_size) {
     iov[iov_size].iov_base = chunk[iov_size]->rd_ptr ();
-    iov[iov_size].iov_len =
-      ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
+    iov[iov_size].iov_len = ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
   }
   while (peer ().sendv_n (iov, ACE_Utils::truncate_cast<int> (iov_size)) == -1)
   {

@@ -17,8 +17,7 @@ namespace ACE
       ACE_Time_Value const& /* current_time */,
       void const* monitor_point)
     {
-      Monitor_Base* const mp = const_cast<Monitor_Base*> (
-        static_cast<Monitor_Base const*> (monitor_point));
+      Monitor_Base* const mp = const_cast<Monitor_Base*> (static_cast<Monitor_Base const*> (monitor_point));
       mp->update ();
       return 0;
     }

@@ -481,23 +481,15 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
   this->orb_core_ = orb_core;
 
   CREATION_STRATEGY *creation_strategy {};
-  ACE_NEW_RETURN (creation_strategy,
-                  CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (creation_strategy, CREATION_STRATEGY (this->orb_core_), -1);
   this->creation_strategy_.reset (creation_strategy);
 
   CONCURRENCY_STRATEGY *concurrency_strategy {};
-  ACE_NEW_RETURN (concurrency_strategy,
-                  CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, CONCURRENCY_STRATEGY (this->orb_core_), -1);
   this->concurrency_strategy_.reset (concurrency_strategy);
 
   ACCEPT_STRATEGY *accept_strategy {};
-  ACE_NEW_RETURN (accept_strategy,
-                  ACCEPT_STRATEGY (this->orb_core_,
-                                   this->timeout_,
-                                   this->check_host_),
-                  -1);
+  ACE_NEW_RETURN (accept_strategy, ACCEPT_STRATEGY (this->orb_core_, this->timeout_, this->check_host_), -1);
   this->accept_strategy_.reset (accept_strategy);
 
   u_short requested_port = addr.get_port_number ();

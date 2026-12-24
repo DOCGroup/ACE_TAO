@@ -1275,8 +1275,7 @@ struct TAO_Export TAO_Transport_Deleter
 };
 
 /// Owning transport pointer that releases its reference on destruction.
-using TAO_Transport_Auto_Ptr =
-  std::unique_ptr<TAO_Transport, TAO_Transport_Deleter>;
+using TAO_Transport_Auto_Ptr = std::unique_ptr<TAO_Transport, TAO_Transport_Deleter>;
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
 namespace TAO

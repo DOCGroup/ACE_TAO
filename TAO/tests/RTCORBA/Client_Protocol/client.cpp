@@ -33,9 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         options.default_policy_ior = get_opts.opt_arg ();
         break;
       case 'p':
-        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                              "%u",
-                              &options.protocol_type);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()), "%u", &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

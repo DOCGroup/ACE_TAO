@@ -48,8 +48,7 @@ namespace TAO
     {
       TAO_Transport const * const t = this->transport ();
 
-      TAO::Transport::Stats const * const stats =
-        t == nullptr ? nullptr : t->stats ();
+      TAO::Transport::Stats const * const stats = t == nullptr ? nullptr : t->stats ();
       return stats == nullptr ? std::addressof (dummy_transport_stats) : stats;
     }
 

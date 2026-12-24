@@ -49,24 +49,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var object (orb->resolve_initial_references ("RootPOA"));
-      PortableServer::POA_var const root_poa (
-        PortableServer::POA::_narrow (object.in ()));
-      PortableServer::POAManager_var const poa_manager (
-        root_poa->the_POAManager ());
+      PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (object.in ()));
+      PortableServer::POAManager_var const poa_manager (root_poa->the_POAManager ());
 
       CORBA::PolicyList policies (1);
       policies.length (1);
       CORBA::Any policy_value;
       policy_value <<= BiDirPolicy::BOTH;
-      policies[0] = orb->create_policy (
-        BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, policy_value);
-      PortableServer::POA_var const poa (
-        root_poa->create_POA ("bidirPOA", poa_manager.in (), policies));
+      policies[0] = orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, policy_value);
+      PortableServer::POA_var const poa (root_poa->create_POA ("bidirPOA", poa_manager.in (), policies));
       policies[0]->destroy ();
       poa_manager->activate ();
 
-      PortableServer::Servant_var<Simple_i> const servant (
-        new Simple_i (orb.in (), options.callback_count));
+      PortableServer::Servant_var<Simple_i> const servant (new Simple_i (orb.in (), options.callback_count));
       PortableServer::ObjectId_var const id (poa->activate_object (servant.in ()));
       object = poa->id_to_reference (id.in ());
       Simple_var const server (Simple::_narrow (object.in ()));
@@ -74,8 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior (orb->object_to_string (server.in ()));
       if (!options.ior_output_file.empty ())
         {
-          std::ofstream outfile (
-            ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()));
+          std::ofstream outfile (ACE_TEXT_ALWAYS_CHAR (options.ior_output_file.c_str ()));
           if (!outfile)
             {
               std::cerr << "Cannot open IOR output file." << std::endl;

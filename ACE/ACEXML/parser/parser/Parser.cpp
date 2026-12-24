@@ -304,8 +304,7 @@ ACEXML_Parser::parse_external_dtd ()
       ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
-          ip = this->entity_resolver_->resolveEntity (publicId,
-                                                      (uri ? uri.get () : systemId));
+          ip = this->entity_resolver_->resolveEntity (publicId, (uri ? uri.get () : systemId));
         }
       if (ip)
         {
@@ -798,8 +797,7 @@ ACEXML_Parser::parse_element (bool is_root)
                       }
 
                     ACEXML_Char const * const ns_name = attname[5] == ':' ? attname + 6 : empty_string;
-                    if (this->xml_namespace_.declarePrefix (ns_name,
-                                                            attvalue) == -1)
+                    if (this->xml_namespace_.declarePrefix (ns_name, attvalue) == -1)
                       {
                         this->fatal_error(ACE_TEXT ("Duplicate definition of ")
                                           ACE_TEXT ("prefix"));
@@ -924,8 +922,7 @@ ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                       }
                     this->content_handler_->endElement (ns_uri, ns_lname,
                                                         endname);
-                    this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri),
-                                          ns_uri, false);
+                    this->prefix_mapping (this->xml_namespace_.getPrefix(ns_uri), ns_uri, false);
                     if (ns_flag)
                       {
                         this->xml_namespace_.popContext ();
@@ -2152,12 +2149,10 @@ ACEXML_Parser::parse_entity_reference ()
       ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
-          ip = this->entity_resolver_->resolveEntity (publicId,
-                                                      (uri ? uri.get () : systemId));
+          ip = this->entity_resolver_->resolveEntity (publicId, (uri ? uri.get () : systemId));
           if (ip)
             {
-              if (this->switch_input (ip, (uri ? uri.get () : systemId),
-                                      publicId) != 0)
+              if (this->switch_input (ip, (uri ? uri.get () : systemId), publicId) != 0)
                 {
                   this->fatal_error (ACE_TEXT ("Internal Parser Error"));
                 }
@@ -2248,8 +2243,7 @@ ACEXML_Parser::parse_PE_reference ()
       ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
-          ip = this->entity_resolver_->resolveEntity (publicId,
-                                                      (uri ? uri.get () : systemId));
+          ip = this->entity_resolver_->resolveEntity (publicId, (uri ? uri.get () : systemId));
         }
       if (ip)
         {
@@ -2624,9 +2618,7 @@ ACEXML_Parser::switch_input (ACEXML_InputSource* input, ACEXML_Char const *syste
   ACE_NEW_RETURN (locator, ACEXML_LocatorImpl (systemId, publicId), -1);
   std::unique_ptr<ACEXML_LocatorImpl> locator_owner (locator);
   ACEXML_Parser_Context *new_context {};
-  ACE_NEW_RETURN (new_context,
-                  ACEXML_Parser_Context (input_owner.get (), locator_owner.get ()),
-                  -1);
+  ACE_NEW_RETURN (new_context, ACEXML_Parser_Context (input_owner.get (), locator_owner.get ()), -1);
   std::unique_ptr<ACEXML_Parser_Context> context_owner (new_context);
   input_owner.release ();
   locator_owner.release ();
@@ -2707,8 +2699,7 @@ ACEXML_Parser::getFeature (ACEXML_Char const *name)
     {
       return this->namespaces_;
     }
-  else if (ACE_OS::strcmp (name,
-                           ACEXML_Parser::namespace_prefixes_feature_) == 0)
+  else if (ACE_OS::strcmp (name, ACEXML_Parser::namespace_prefixes_feature_) == 0)
     {
       return this->namespace_prefixes_;
     }
@@ -2732,8 +2723,7 @@ ACEXML_Parser::setFeature (ACEXML_Char const *name, int boolean_value)
       this->namespaces_ = (boolean_value != 0);
       return;
     }
-  else if (ACE_OS::strcmp (name,
-                           ACEXML_Parser::namespace_prefixes_feature_) == 0)
+  else if (ACE_OS::strcmp (name, ACEXML_Parser::namespace_prefixes_feature_) == 0)
     {
       this->namespace_prefixes_ = (boolean_value != 0);
       return;

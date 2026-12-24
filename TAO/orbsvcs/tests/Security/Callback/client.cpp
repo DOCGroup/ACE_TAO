@@ -44,10 +44,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::putenv (env.c_str ());
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (parse_args (argc, argv, options) != 0)
       {

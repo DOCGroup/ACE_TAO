@@ -45,9 +45,7 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
         this->consumer_ =
           RtecEventComm::PushConsumer::_duplicate (push_consumer);
         this->qos_ = qos;
-        this->child_.reset (
-          this->event_channel_->filter_builder ()->build (this,
-                                                          this->qos_));
+        this->child_.reset (this->event_channel_->filter_builder ()->build (this, this->qos_));
 
         this->adopt_child (this->child_.get ());
 
@@ -94,9 +92,7 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
                 "Building filters for consumer <%@>.\n",
                 this));
 #endif /* TAO_EC_ENABLED_DEBUG_MESSAGES */
-    this->child_.reset (
-      this->event_channel_->filter_builder ()->build (this,
-                                                      this->qos_));
+    this->child_.reset (this->event_channel_->filter_builder ()->build (this, this->qos_));
 
     this->adopt_child (this->child_.get ());
   }

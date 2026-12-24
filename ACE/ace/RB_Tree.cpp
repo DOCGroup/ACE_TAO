@@ -64,8 +64,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree (ACE_RB_Tree<EX
 
        !iter.is_done (); iter.next ())
     {
-      insert_i (*(iter.key ()),
-                *(iter.item ()));
+      insert_i (*(iter.key ()), *(iter.item ()));
     }
 }
 
@@ -111,8 +110,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::operator = (ACE_RB_Tree<EXT
            !iter.is_done ();
            iter.next ())
         {
-          insert_i (*(iter.key ()),
-                    *(iter.item ()));
+          insert_i (*(iter.key ()), *(iter.item ()));
         }
 
       // Use the same allocator as the rhs.

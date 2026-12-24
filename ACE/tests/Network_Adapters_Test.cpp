@@ -974,9 +974,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       repeats_seconds_timer = 2;
       number_of_ping_points = 1;
 
-      ACE_OS::strsncpy (ping_points_ips [0],
-                        "127.0.0.1",
-                        std::size (ping_points_ips [0]));
+      ACE_OS::strsncpy (ping_points_ips [0], "127.0.0.1", std::size (ping_points_ips [0]));
 
       ping_points_addrs[0].set ((u_short) 0, ping_points_ips[0]);
       return 0;
@@ -1085,8 +1083,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   // timer.  Why does this test require such precision for a 1 second
   // timer is beyond me ...  I think it is a cut&paste error.
   //
-  std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq =
-    std::make_unique<ACE_Timer_Heap_Variable_Time_Source> ();
+  std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq = std::make_unique<ACE_Timer_Heap_Variable_Time_Source> ();
   // ... notice how the policy is in the derived timer queue type.
   // The abstract timer queue does not have a time policy ...
   ACE_FPointer_Time_Policy const time_policy (&ACE_High_Res_Timer::gettimeofday_hr);
@@ -1113,8 +1110,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_OS::exit(-2);
     }
 
-  std::unique_ptr<ACE_TCHAR[]> const ping_status (
-    new (std::nothrow) ACE_TCHAR[number_of_ping_points]);
+  std::unique_ptr<ACE_TCHAR[]> const ping_status (new (std::nothrow) ACE_TCHAR[number_of_ping_points]);
   if (!ping_status)
     {
       errno = ENOMEM;

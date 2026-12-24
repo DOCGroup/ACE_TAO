@@ -97,9 +97,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   TAO_Notify_Tests_StructuredPushSupplier*& supplier)
 {
   // startup the supplier
-  ACE_NEW_THROW_EX (supplier,
-    TAO_Notify_Tests_StructuredPushSupplier (),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
   supplier->connect (admin);
@@ -133,8 +131,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::ORB_ptr orb = client.orb ();
           CORBA::Object_var const object = orb->string_to_object (client.options ().ior);
 
-          MonitorTestInterface_var sig =
-            MonitorTestInterface::_narrow (object.in ());
+          MonitorTestInterface_var sig = MonitorTestInterface::_narrow (object.in ());
 
           if (CORBA::is_nil (sig.in ()))
             {
@@ -142,8 +139,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  ACE_TEXT ("Error: Structured Supplier: Narrow to MonitorTestInterface failed.\n")),
                                 1);
             }
-          CosNotifyChannelAdmin::SupplierAdmin_var admin =
-            create_supplieradmin (ec.in ());
+          CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
           if (!CORBA::is_nil (admin.in ()))
             {
               TAO_Notify_Tests_StructuredPushSupplier* supplier {};

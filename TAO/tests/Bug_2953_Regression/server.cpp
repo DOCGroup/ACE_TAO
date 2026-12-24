@@ -48,10 +48,7 @@ private:
 };
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            ACE_TCHAR const *&ior_a_file,
-            ACE_TCHAR const *&ior_b_file)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_a_file, ACE_TCHAR const *&ior_b_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:"));
   int option {};
@@ -214,8 +211,7 @@ void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 
 int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
   if (output_file == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -264,10 +260,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test_i * const impl_b = new Test_i (orb_b.in (), &client_task_b);
       PortableServer::ServantBase_var const safe_b (impl_b);
 
-      CORBA::String_var const ior_a = addServant (orb_a.in (), rtorb_a.in (), root_poa_a.in (),
-                                                  impl_a, tpid_a, 3);
-      CORBA::String_var const ior_b = addServant (orb_b.in (), rtorb_b.in (), root_poa_b.in (),
-                                                  impl_b, tpid_b, 3);
+      CORBA::String_var const ior_a = addServant (orb_a.in (), rtorb_a.in (), root_poa_a.in (), impl_a, tpid_a, 3);
+      CORBA::String_var const ior_b = addServant (orb_b.in (), rtorb_b.in (), root_poa_b.in (), impl_b, tpid_b, 3);
 
       if (parse_args (argc, argv, ior_a_file, ior_b_file) != 0)
       {

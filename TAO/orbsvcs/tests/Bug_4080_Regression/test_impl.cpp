@@ -23,8 +23,7 @@ UIPMC_Object_Impl::process ()
         }
       catch (CORBA::Exception const &ex)
         {
-          ex._tao_print_exception (
-            "Server %t, Exception caught in shutdown():");
+          ex._tao_print_exception ("Server %t, Exception caught in shutdown():");
         }
     }
 }

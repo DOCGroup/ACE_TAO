@@ -330,8 +330,7 @@ User_Input_Task::run_transmission (void *)
                                          "handler"),
                                         -1);
                     }
-                  if (queue_->schedule (termination_handler.get (),
-                                        nullptr, terminate_at) < 0)
+                  if (queue_->schedule (termination_handler.get (), nullptr, terminate_at) < 0)
                     {
                       this->clear_all_timers ();
                       ACE_ERROR_RETURN ((LM_ERROR,
@@ -685,64 +684,55 @@ Thread_Bounded_Packet_Relay_Driver::init ()
 {
   // Initialize the <Command> objects with their corresponding
   // methods from <User_Input_Task>.
-  packet_count_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::set_packet_count));
+  packet_count_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::set_packet_count));
   if (!packet_count_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  arrival_period_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::set_arrival_period));
+  arrival_period_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::set_arrival_period));
   if (!arrival_period_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  transmit_period_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::set_send_period));
+  transmit_period_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::set_send_period));
   if (!transmit_period_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  duration_limit_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::set_duration_limit));
+  duration_limit_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::set_duration_limit));
   if (!duration_limit_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  logging_level_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::set_logging_level));
+  logging_level_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::set_logging_level));
   if (!logging_level_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  run_transmission_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::run_transmission));
+  run_transmission_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::run_transmission));
   if (!run_transmission_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  cancel_transmission_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::end_transmission));
+  cancel_transmission_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::end_transmission));
   if (!cancel_transmission_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  report_stats_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::report_stats));
+  report_stats_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::report_stats));
   if (!report_stats_cmd_)
     {
       errno = ENOMEM;
       return -1;
     }
-  shutdown_cmd_.reset (new (std::nothrow) DRIVER_CMD (
-    input_task_, &User_Input_Task::shutdown));
+  shutdown_cmd_.reset (new (std::nothrow) DRIVER_CMD (input_task_, &User_Input_Task::shutdown));
   if (!shutdown_cmd_)
     {
       errno = ENOMEM;
@@ -750,15 +740,11 @@ Thread_Bounded_Packet_Relay_Driver::init ()
     }
   if (this->input_task_.activate () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "cannot activate input task"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "cannot activate input task"), -1);
     }
   else if (this->timer_queue_.activate () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "cannot activate timer queue"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "cannot activate timer queue"), -1);
     }
   else if (ACE_Thread_Manager::instance ()->wait () == -1)
     {

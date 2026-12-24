@@ -100,8 +100,7 @@ JAWS_Cached_Allocator<T, ACE_LOCK>::free (void *ptr)
 template <class T> JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> *
 JAWS_TSS_Cached_Allocator<T>::ts_allocator ()
 {
-  JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> *const ts_obj =
-    this->ts_allocator_.ts_object ();
+  JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> *const ts_obj = this->ts_allocator_.ts_object ();
 
   // Don't need double-check locking since this value is
   // obtained from a thread specific context.

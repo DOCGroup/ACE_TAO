@@ -47,12 +47,10 @@ public:
      Web_Server::Callback_ptr client_callback) override;
 
   /// Set the file modification date in the metadata structure.
-  int modification_date (ACE_stat const& file_status,
-                         Web_Server::Metadata_Type &metadata);
+  int modification_date (ACE_stat const& file_status, Web_Server::Metadata_Type &metadata);
 
   /// Set the type of file content in the metadata structure.
-  int content_type (std::string const& filename,
-                    Web_Server::Metadata_Type &metadata);
+  int content_type (std::string const& filename, Web_Server::Metadata_Type &metadata);
 };
 
 #include /**/ "ace/post.h"

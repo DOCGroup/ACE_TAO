@@ -96,8 +96,7 @@ ExitHandler::handle_close (ACE_HANDLE,
 }
 
 static int
-register_handler (std::unique_ptr<ExitHandler> handler,
-                  pid_t pid = ACE_INVALID_PID)
+register_handler (std::unique_ptr<ExitHandler> handler, pid_t pid = ACE_INVALID_PID)
 {
   if (ACE_Process_Manager::instance ()->register_handler (handler.get (), pid) == -1)
     {

@@ -111,8 +111,7 @@ TAO_DTP_POA_Strategy::dispatch_remote_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType const servant_state =
-    this->get_servant_state (servant);
+  TAO::CSD::TP_Servant_State::HandleType const servant_state = this->get_servant_state (servant);
 
   // Handle the one ways that are SYNC_WITH_SERVER and not collocated.
   // before queuing the request and thus avoid delaying the client.
@@ -160,8 +159,7 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
                               char const *                    operation,
                               PortableServer::Servant         servant)
 {
-  TAO::CSD::TP_Servant_State::HandleType const servant_state =
-    this->get_servant_state (servant);
+  TAO::CSD::TP_Servant_State::HandleType const servant_state = this->get_servant_state (servant);
 
   bool const is_sync_with_server = server_request.sync_with_server ();
   bool const is_synchronous = server_request.response_expected ();

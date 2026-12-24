@@ -181,8 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb (CORBA::ORB_init (argc, argv));
 
-      CORBA::Object_var const poa_object (
-        orb->resolve_initial_references ("RootPOA"));
+      CORBA::Object_var const poa_object (orb->resolve_initial_references ("RootPOA"));
 
       PortableServer::POA_var const poa_var (PortableServer::POA::_narrow (poa_object.in ()));
 
@@ -210,8 +209,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Instantiate the ReplyHandler and register that with the POA.
       Handler handler (options, state);
-      PortableServer::ObjectId_var const id (
-        poa_var->activate_object (std::addressof (handler)));
+      PortableServer::ObjectId_var const id (poa_var->activate_object (std::addressof (handler)));
 
       CORBA::Object_var const handler_object (poa_var->id_to_reference (id.in ()));
 
@@ -225,9 +223,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // by sending 0 to it.
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Sending asynch message\n")));
 
-      ami_test_var->sendc_foo (the_handler_var.in (),
-                               0,
-                               "Let's talk AMI.");
+      ami_test_var->sendc_foo (the_handler_var.in (), 0, "Let's talk AMI.");
 
       CORBA::Long l {931247};
 
@@ -237,9 +233,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("Sending asynch message: %b\n"),
                       ni));
 
-          ami_test_var->sendc_foo (the_handler_var.in (),
-                                   l,
-                                   "Let's talk AMI.");
+          ami_test_var->sendc_foo (the_handler_var.in (), l, "Let's talk AMI.");
         }
 
       // Begin test of attributes
@@ -272,9 +266,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("Sending another asynch message: %b\n"),
                       ni));
 
-          ami_test_var->sendc_foo (the_handler_var.in (),
-                                   l,
-                                   "Let's talk AMI.");
+          ami_test_var->sendc_foo (the_handler_var.in (), l, "Let's talk AMI.");
         }
 
       if (options.debug)

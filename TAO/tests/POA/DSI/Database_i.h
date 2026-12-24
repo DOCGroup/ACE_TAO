@@ -84,8 +84,7 @@ public:
     Database::Entry_ptr find_entry (char const *key,
                                     char const *entry_type) override;
 
-    void destroy_entry (char const *key,
-                        char const *entry_type) override;
+    void destroy_entry (char const *key, char const *entry_type) override;
 
     void shutdown () override;
 

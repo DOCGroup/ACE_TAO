@@ -115,8 +115,7 @@ test_caching_utility_ownership ()
   ACE_TEST_ASSERT (cleanup_strategy_destruction_count == initial_destruction_count);
 
   Tracking_Cleanup_Strategy *owned_strategy {};
-  ACE_NEW (owned_strategy,
-           Tracking_Cleanup_Strategy);
+  ACE_NEW (owned_strategy, Tracking_Cleanup_Strategy);
   {
     MAP_CACHING_UTILITY utility (owned_strategy, true);
   }
@@ -135,10 +134,7 @@ run_iterator_cache (MAP_CACHE &cache)
        ++iter)
     {
       // Debugging info.
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%B|%B)"),
-                  (*iter).first (),
-                  (*iter).second ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
 
       ACE_TEST_ASSERT ((*iter).first () == (*iter).second ());
       ++counter;
@@ -162,10 +158,7 @@ run_iterator_hash_cache (HASH_MAP_CACHE &cache)
        ++iter)
     {
       // Debugging info.
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%B|%B)"),
-                  (*iter).first (),
-                  (*iter).second ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
 
       ACE_TEST_ASSERT ((*iter).first () == (*iter).second ());
       ++counter;
@@ -192,10 +185,7 @@ run_reverse_iterator_cache (MAP_CACHE &cache)
       // Debugging info.
       if (debug)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%B|%B)"),
-                      (*iter).first (),
-                      (*iter).second ()));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
         }
       --counter;
     }
@@ -223,10 +213,7 @@ run_reverse_iterator_hash_cache (HASH_MAP_CACHE &cache)
       // Debugging info.
       if (debug)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%B|%B)"),
-                      (*iter).first (),
-                      (*iter).second ()));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%B|%B)"), (*iter).first (), (*iter).second ()));
         }
       --counter;
     }
@@ -607,9 +594,7 @@ run_main (int argc, ACE_TCHAR *argv[])
           lookup_array[k] = k % iterations;
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%B  "),
-                  lookup_array[k]));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%B  "), lookup_array[k]));
     }
 
   ACE_DEBUG ((LM_DEBUG,

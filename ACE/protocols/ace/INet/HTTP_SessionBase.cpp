@@ -120,14 +120,10 @@ namespace ACE
         {
           request.write (this->sock_stream ());
           ChunkedTransferStreamPolicy* raw_policy {};
-          ACE_NEW_RETURN (raw_policy,
-                          ChunkedTransferStreamPolicy (),
-                          ACE::IOS::Null::out_stream_);
+          ACE_NEW_RETURN (raw_policy, ChunkedTransferStreamPolicy (), ACE::IOS::Null::out_stream_);
           std::unique_ptr<StreamBuffer::policy_type> policy (raw_policy);
           OStream* stream {};
-          ACE_NEW_RETURN (stream,
-                          OStream (this->sock_stream (), std::move (policy)),
-                          ACE::IOS::Null::out_stream_);
+          ACE_NEW_RETURN (stream, OStream (this->sock_stream (), std::move (policy)), ACE::IOS::Null::out_stream_);
           this->out_stream_.reset (stream);
         }
         else if (request.get_content_length () != Header::UNKNOWN_CONTENT_LENGTH)
@@ -140,9 +136,7 @@ namespace ACE
                           ACE::IOS::Null::out_stream_);
           std::unique_ptr<StreamBuffer::policy_type> policy (raw_policy);
           OStream* stream {};
-          ACE_NEW_RETURN (stream,
-                          OStream (this->sock_stream (), std::move (policy)),
-                          ACE::IOS::Null::out_stream_);
+          ACE_NEW_RETURN (stream, OStream (this->sock_stream (), std::move (policy)), ACE::IOS::Null::out_stream_);
           this->out_stream_.reset (stream);
           (*this->out_stream_) << cs.str ().c_str ();
         }
@@ -151,23 +145,17 @@ namespace ACE
           ACE::IOS::CString_OStream cs;
           request.write (cs);
           FixedLengthStreamPolicy* raw_policy {};
-          ACE_NEW_RETURN (raw_policy,
-                          FixedLengthStreamPolicy (cs.str ().length ()),
-                          ACE::IOS::Null::out_stream_);
+          ACE_NEW_RETURN (raw_policy, FixedLengthStreamPolicy (cs.str ().length ()), ACE::IOS::Null::out_stream_);
           std::unique_ptr<StreamBuffer::policy_type> policy (raw_policy);
           OStream* stream {};
-          ACE_NEW_RETURN (stream,
-                          OStream (this->sock_stream (), std::move (policy)),
-                          ACE::IOS::Null::out_stream_);
+          ACE_NEW_RETURN (stream, OStream (this->sock_stream (), std::move (policy)), ACE::IOS::Null::out_stream_);
           this->out_stream_.reset (stream);
           (*this->out_stream_) << cs.str ().c_str ();
         }
         else
         {
           OStream* stream {};
-          ACE_NEW_RETURN (stream,
-                          OStream (this->sock_stream ()),
-                          ACE::IOS::Null::out_stream_);
+          ACE_NEW_RETURN (stream, OStream (this->sock_stream ()), ACE::IOS::Null::out_stream_);
           this->out_stream_.reset (stream);
           request.write (*this->out_stream_);
         }
@@ -241,27 +229,19 @@ namespace ACE
         if (!this->expects_response_body_)
           {
             FixedLengthStreamPolicy* raw_policy {};
-            ACE_NEW_RETURN (raw_policy,
-                            FixedLengthStreamPolicy (0),
-                            ACE::IOS::Null::in_stream_);
+            ACE_NEW_RETURN (raw_policy, FixedLengthStreamPolicy (0), ACE::IOS::Null::in_stream_);
             std::unique_ptr<StreamBuffer::policy_type> policy (raw_policy);
             IStream* stream {};
-            ACE_NEW_RETURN (stream,
-                            IStream (this->sock_stream (), std::move (policy)),
-                            ACE::IOS::Null::in_stream_);
+            ACE_NEW_RETURN (stream, IStream (this->sock_stream (), std::move (policy)), ACE::IOS::Null::in_stream_);
             this->in_stream_.reset (stream);
           }
         else if (response.has_chunked_transfer_encoding ())
           {
             ChunkedTransferStreamPolicy* raw_policy {};
-            ACE_NEW_RETURN (raw_policy,
-                            ChunkedTransferStreamPolicy (),
-                            ACE::IOS::Null::in_stream_);
+            ACE_NEW_RETURN (raw_policy, ChunkedTransferStreamPolicy (), ACE::IOS::Null::in_stream_);
             std::unique_ptr<StreamBuffer::policy_type> policy (raw_policy);
             IStream* stream {};
-            ACE_NEW_RETURN (stream,
-                            IStream (this->sock_stream (), std::move (policy)),
-                            ACE::IOS::Null::in_stream_);
+            ACE_NEW_RETURN (stream, IStream (this->sock_stream (), std::move (policy)), ACE::IOS::Null::in_stream_);
             this->in_stream_.reset (stream);
           }
         else if (response.get_content_length () != Header::UNKNOWN_CONTENT_LENGTH)
@@ -272,17 +252,13 @@ namespace ACE
                             ACE::IOS::Null::in_stream_);
             std::unique_ptr<StreamBuffer::policy_type> policy (raw_policy);
             IStream* stream {};
-            ACE_NEW_RETURN (stream,
-                            IStream (this->sock_stream (), std::move (policy)),
-                            ACE::IOS::Null::in_stream_);
+            ACE_NEW_RETURN (stream, IStream (this->sock_stream (), std::move (policy)), ACE::IOS::Null::in_stream_);
             this->in_stream_.reset (stream);
           }
         else
           {
             IStream* stream {};
-            ACE_NEW_RETURN (stream,
-                            IStream (this->sock_stream ()),
-                            ACE::IOS::Null::in_stream_);
+            ACE_NEW_RETURN (stream, IStream (this->sock_stream ()), ACE::IOS::Null::in_stream_);
             this->in_stream_.reset (stream);
           }
 

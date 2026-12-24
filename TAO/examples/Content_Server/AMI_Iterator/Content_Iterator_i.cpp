@@ -72,8 +72,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
                         false);
     }
 
-  ssize_t const bytes_read = this->file_io_.recv (buf.get (),
-                                                  BUFSIZ);
+  ssize_t const bytes_read = this->file_io_.recv (buf.get (), BUFSIZ);
   if (bytes_read == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

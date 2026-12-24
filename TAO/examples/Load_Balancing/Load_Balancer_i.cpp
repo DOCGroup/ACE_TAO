@@ -9,8 +9,7 @@
 #include "ace/OS_NS_time.h"
 
 void
-Object_Group_Factory_i::remove_group (std::string const &id,
-                                      bool random)
+Object_Group_Factory_i::remove_group (std::string const &id, bool random)
 {
   // Remove the entry from the appropriate map of groups.
   if (random)
@@ -216,9 +215,7 @@ Object_Group_i::bind (Load_Balancer::Member const & member)
 
   // Insert new member's id into <member_id_list_>.
   std::string *new_id {};
-  ACE_NEW_THROW_EX (new_id,
-                    std::string (member.id),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (new_id, std::string (member.id), CORBA::NO_MEMORY ());
   std::unique_ptr<std::string> new_id_guard (new_id);
   if (member_id_list_.insert_tail (new_id) == nullptr)
   {
@@ -290,9 +287,7 @@ Object_Group_i::members ()
   CORBA::ULong const len = this->members_.current_size ();
 
   // Allocate the list of <len> length.
-  ACE_NEW_THROW_EX (list,
-                    Load_Balancer::Member_ID_List (len),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (list, Load_Balancer::Member_ID_List (len), CORBA::NO_MEMORY ());
   std::unique_ptr<Load_Balancer::Member_ID_List> list_guard (list);
   list->length (len);
 
@@ -316,8 +311,7 @@ Object_Group_i::destroy ()
   PortableServer::POA_var poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var object_id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var object_id = poa->servant_to_id (this);
 
   poa->deactivate_object (object_id.in ());
 

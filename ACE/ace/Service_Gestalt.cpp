@@ -909,8 +909,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
   int result {};
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (
-    ACE_OS::fopen (file, ACE_TEXT ("r")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (ACE_OS::fopen (file, ACE_TEXT ("r")), &ACE_OS::fclose);
 
   if (fp == nullptr)
     {

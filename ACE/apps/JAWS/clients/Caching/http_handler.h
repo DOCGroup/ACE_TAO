@@ -59,10 +59,7 @@ public:
 
 private:
   /// Helper function.
-  int parseurl (std::string const &url,
-                std::string &host,
-                u_short &port,
-                std::string &path);
+  int parseurl (std::string const &url, std::string &host, u_short &port, std::string &path);
 
 private:
   /// Factory that actively establishes a connection with an HTTP

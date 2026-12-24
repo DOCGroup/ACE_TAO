@@ -47,26 +47,20 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
         {
           case Scheduler_Type::reconfig:
             {
-              ACE_NEW_THROW_EX (scheduler_impl,
-                                RECONFIG_SCHED_TYPE,
-                                CORBA::NO_MEMORY ());
+              ACE_NEW_THROW_EX (scheduler_impl, RECONFIG_SCHED_TYPE, CORBA::NO_MEMORY ());
               this->scheduler_impl_ = scheduler_impl;
             }
             break;
 
           case Scheduler_Type::config:
             {
-              ACE_NEW_THROW_EX (scheduler_impl,
-                                CONFIG_SCHED_TYPE,
-                                CORBA::NO_MEMORY ());
+              ACE_NEW_THROW_EX (scheduler_impl, CONFIG_SCHED_TYPE, CORBA::NO_MEMORY ());
               this->scheduler_impl_ = scheduler_impl;
             }
             break;
 
           default:
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               "TAO_Scheduling_Service::init: "
-                               "unrecognized Scheduler_Type"), -1);
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_Scheduling_Service::init: " "unrecognized Scheduler_Type"), -1);
         }
 
       // Locate the naming service.

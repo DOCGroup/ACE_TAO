@@ -151,8 +151,7 @@ int Snmp::run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
   result_ = cb;
 
   // 2. write request to agent
-  std::unique_ptr<transaction> trans =
-    std::make_unique<transaction> (pdu, target, iv_snmp_session_);
+  std::unique_ptr<transaction> trans = std::make_unique<transaction> (pdu, target, iv_snmp_session_);
   int const result = trans->run (this);
   if (result == 0)
   {
@@ -274,8 +273,7 @@ void Snmp::override_host_name (char const *name)
 {
   if (name != nullptr)
     {
-      size_t const copy_length =
-        (std::min) (std::strlen (name), sizeof host_name_ - 1);
+      size_t const copy_length = (std::min) (std::strlen (name), sizeof host_name_ - 1);
       std::memcpy (host_name_, name, copy_length);
       host_name_[copy_length] = '\0';
     }
@@ -293,8 +291,7 @@ void Snmp::get_host_name (char *name, int len)
       size_t const max_name_length = static_cast<size_t> (len - 1);
       if (host_name_[0] != '\0')
         {
-          size_t const copy_length =
-            (std::min) (std::strlen (host_name_), max_name_length);
+          size_t const copy_length = (std::min) (std::strlen (host_name_), max_name_length);
           std::memcpy (name, host_name_, copy_length);
           name[copy_length] = '\0';
         }

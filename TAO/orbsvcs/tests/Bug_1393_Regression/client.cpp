@@ -28,8 +28,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-      CORBA::InterfaceDef_var const the_interface =
-        CORBA::InterfaceDef::_narrow (interfaces[0]);
+      CORBA::InterfaceDef_var const the_interface = CORBA::InterfaceDef::_narrow (interfaces[0]);
       CORBA::String_var const name = the_interface->name ();
 
       if (std::strcmp (name.in (), "int") != 0)

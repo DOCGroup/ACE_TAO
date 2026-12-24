@@ -52,10 +52,7 @@ private:
 };
 
 static int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior,
-            bool &do_shutdown)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior, bool &do_shutdown)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:s:"));
   int c {};

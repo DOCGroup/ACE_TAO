@@ -20,10 +20,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (ACE_TString const &output,
-               CORBA::ORB_ptr sorb,
-               ACE_Manual_Event &me,
-               ACE_Thread_Manager *thr_mgr);
+  Server_Task (ACE_TString const &output, CORBA::ORB_ptr sorb, ACE_Manual_Event &me, ACE_Thread_Manager *thr_mgr);
 
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;

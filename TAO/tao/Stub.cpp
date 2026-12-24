@@ -102,8 +102,7 @@ TAO_Stub::~TAO_Stub ()
 }
 
 void
-TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles,
-                                CORBA::Boolean permanent_forward)
+TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles, CORBA::Boolean permanent_forward)
 {
   // we assume that the profile_in_use_ is being
   // forwarded!  Grab the lock so things don't change.
@@ -257,9 +256,7 @@ void
 TAO_Stub::get_profile_ior_info (TAO_MProfile &profiles, std::unique_ptr<IOP::IOR> &ior_info)
 {
   IOP::IOR *raw_ior_info {};
-  ACE_NEW_THROW_EX (raw_ior_info,
-                    IOP::IOR (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (raw_ior_info, IOP::IOR (), CORBA::NO_MEMORY ());
   ior_info.reset (raw_ior_info);
 
   // Get the number of elements
@@ -502,9 +499,7 @@ TAO_Stub::get_policy_overrides (CORBA::PolicyTypeSeq const &types)
     }
 
   CORBA::PolicyList *policy_list {};
-  ACE_NEW_THROW_EX (policy_list,
-                    CORBA::PolicyList (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (policy_list, CORBA::PolicyList (), CORBA::NO_MEMORY ());
 
   return policy_list;
 }
@@ -544,10 +539,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
     }
   else
     {
-      ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                                guard,
-                                this->profile_lock_,
-                                0));
+      ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->profile_lock_, 0));
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,

@@ -104,9 +104,7 @@ template <class T, class T_var>
 class Test
 {
 public:
-  static void run (CORBA::ORB_ptr orb,
-                   ACE_TCHAR const *ior,
-                   int iterations)
+  static void run (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, int iterations)
   {
     if (ior != nullptr)
       {

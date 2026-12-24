@@ -168,11 +168,7 @@ client (void *arg)
   // Give it a chance to get here
   ACE_OS::sleep (2);
 #ifndef ACE_LACKS_VA_FUNCTIONS
-  len = cli_stream.recv (4,
-                         buffer2,
-                         150,
-                         buffer2 + 150,
-                         105);
+  len = cli_stream.recv (4, buffer2, 150, buffer2 + 150, 105);
 #endif
   if (len != 255)
     {
@@ -314,13 +310,7 @@ server (void *arg)
   // Send the buffer back, using send (size_t n, ...) in 3 pieces.
 
 #ifndef ACE_LACKS_VA_FUNCTIONS
-  len = sock_str.send (6,
-                       buffer,
-                       42,
-                       buffer + 42,
-                       189,
-                       buffer + 231,
-                       24);
+  len = sock_str.send (6, buffer, 42, buffer + 42, 189, buffer + 231, 24);
 #endif
 
   if (len != 255)

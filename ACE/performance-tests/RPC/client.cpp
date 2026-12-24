@@ -30,8 +30,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         case 'i':
           {
             ACE_TCHAR *endp {};
-            long const parsed_samples =
-              ACE_OS::strtol (getopt.opt_arg (), &endp, 10);
+            long const parsed_samples = ACE_OS::strtol (getopt.opt_arg (), &endp, 10);
             if (endp == getopt.opt_arg ()
                 || *endp != ACE_TEXT ('\0')
                 || parsed_samples <= 0
@@ -53,9 +52,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       return 1;
     }
 
-  std::unique_ptr<CLIENT, void (*) (CLIENT *)> cl (
-    clnt_create (host, PINGPROG, PINGVERS, "tcp"),
-    clnt_destroy);
+  std::unique_ptr<CLIENT, void (*) (CLIENT *)> cl (clnt_create (host, PINGPROG, PINGVERS, "tcp"), clnt_destroy);
 
   if (!cl)
     {
@@ -84,8 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     }
 
   ACE_DEBUG ((LM_DEBUG, "Calibrating high resolution timer . . ."));
-  ACE_High_Res_Timer::global_scale_factor_type const gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, " done\n"));
 
   throughput.dump_results ("Client", gsf);

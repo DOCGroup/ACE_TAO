@@ -56,8 +56,7 @@ void loadunloadcycle ()
               result));
 
   // This service pointer is also borrowed; its lifetime follows the service repository.
-  TAO_Naming_Loader * const p_naming_service =
-    ACE_Dynamic_Service<TAO_Naming_Loader>::instance ("testNamingService");
+  TAO_Naming_Loader * const p_naming_service = ACE_Dynamic_Service<TAO_Naming_Loader>::instance ("testNamingService");
 
   ACE_UNUSED_ARG (p_naming_service);
 

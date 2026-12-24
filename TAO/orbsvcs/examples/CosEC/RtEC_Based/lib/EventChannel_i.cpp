@@ -23,8 +23,7 @@ TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consum
 
   std::unique_ptr<TAO_CosEC_SupplierAdmin_i> auto_supplier_ (supplier_);
 
-  RtecEventChannelAdmin::ConsumerAdmin_var const rtec_consumeradmin =
-    rtec->for_consumers ();
+  RtecEventChannelAdmin::ConsumerAdmin_var const rtec_consumeradmin = rtec->for_consumers ();
 
   if (auto_consumer_.get ()->init (consumerqos,
                                    rtec_consumeradmin.in ()) == -1)
@@ -38,8 +37,7 @@ TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consum
   // give the ownership to the POA.
   auto_consumer_.get ()->_remove_ref ();
 
-  RtecEventChannelAdmin::SupplierAdmin_var const rtec_supplieradmin =
-    rtec->for_suppliers ();
+  RtecEventChannelAdmin::SupplierAdmin_var const rtec_supplieradmin = rtec->for_suppliers ();
 
   if (auto_supplier_.get ()->init (supplierqos,
                                    rtec_supplieradmin.in ()) == -1)

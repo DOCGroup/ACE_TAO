@@ -36,10 +36,7 @@ namespace ACE_SCTP
   // until the process exits.
   using HIST = hist_t *;
 
-  hist_t *histogram (std::string name,
-                     unsigned int num_bins,
-                     double first,
-                     double last);
+  hist_t *histogram (std::string name, unsigned int num_bins, double first, double last);
 
   void set_outer (unsigned int max_num_outer, hist_t *hist);
 

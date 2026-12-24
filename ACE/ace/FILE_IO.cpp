@@ -170,8 +170,7 @@ ACE_FILE_IO::recvv (iovec *io_vec)
                       -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
       size_t transferred {};
-      ssize_t const received = ACE::read_n (this->get_handle (), io_vec->iov_base,
-                                            len, std::addressof (transferred));
+      ssize_t const received = ACE::read_n (this->get_handle (), io_vec->iov_base, len, std::addressof (transferred));
       if (received < 0)
         {
           int const saved_errno = errno;

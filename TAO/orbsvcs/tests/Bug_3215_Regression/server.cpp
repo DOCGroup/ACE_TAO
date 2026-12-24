@@ -129,9 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         policies[1] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
-        my_poa = root_poa->create_POA ("my_poa",
-                                       poa_manager.in (),
-                                       policies);
+        my_poa = root_poa->create_POA ("my_poa", poa_manager.in (), policies);
       }
 
       Server_Options options;
@@ -141,9 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in ()), 1);
       // ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var holder (hello_impl);
 
@@ -159,18 +155,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (hello.in ());
 
       // Get a ref to the IORManipulation object
-      CORBA::Object_var iorm_object =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+      CORBA::Object_var iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-      TAO_IOP::TAO_IOR_Manipulation_var iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
-      CORBA::Object_var iortmp =
-        orb->string_to_object (ior.in ());
+      CORBA::Object_var iortmp = orb->string_to_object (ior.in ());
 
       CORBA::Object_var iogr = make_iogr (iorm.in (), "Domain_1", 1, 1, iortmp.in ());
-      CORBA::String_var iorgr_string =
-        orb->object_to_string (iogr.in ());
+      CORBA::String_var iorgr_string = orb->object_to_string (iogr.in ());
 
       {
         File_Ptr output_file (

@@ -180,9 +180,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello_Impl *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello_Impl (orb.in (), logger),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello_Impl (orb.in (), logger), 1);
       // The ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
@@ -193,12 +191,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // create UIPMC reference
-      CORBA::Object_var const miop_ref =
-        orb->string_to_object (options.uipmc_url.c_str ());
+      CORBA::Object_var const miop_ref = orb->string_to_object (options.uipmc_url.c_str ());
 
       // create UIPMC reference for client access
-      CORBA::Object_var const client_miop_ref =
-        orb->string_to_object (options.client_uipmc_url.c_str ());
+      CORBA::Object_var const client_miop_ref = orb->string_to_object (options.client_uipmc_url.c_str ());
 
       // create ids
       PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (miop_ref.in ());
@@ -206,8 +202,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var const client_id = root_poa->create_id_for_reference (client_miop_ref.in ());
 
       // activate Hello Object
-      root_poa->activate_object_with_id (id.in (),
-                                         hello_impl);
+      root_poa->activate_object_with_id (id.in (), hello_impl);
 
       // create Hello reference
       Test::Hello_var const hello = Test::Hello::_unchecked_narrow (client_miop_ref.in ());

@@ -65,9 +65,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
 
   Task (Task const &) = delete;
   Task (Task &&) = delete;
@@ -145,12 +143,8 @@ Task::svc ()
       for (int i {}; i != this->options_.iterations; ++i)
         {
           char iteration_description[BUFSIZ];
-          std::snprintf (iteration_description,
-                         sizeof (iteration_description),
-                         "L:%02d",
-                         i);
-          test->method (this->options_.work,
-                        iteration_description);
+          std::snprintf (iteration_description, sizeof (iteration_description), "L:%02d", i);
+          test->method (this->options_.work, iteration_description);
         }
 
       rt_current->the_priority (high_priority);
@@ -158,12 +152,8 @@ Task::svc ()
       for (int i {}; i != this->options_.iterations; ++i)
         {
           char iteration_description[BUFSIZ];
-          std::snprintf (iteration_description,
-                         sizeof (iteration_description),
-                         "H:%02d",
-                         i);
-          test->method (this->options_.work,
-                        iteration_description);
+          std::snprintf (iteration_description, sizeof (iteration_description), "H:%02d", i);
+          test->method (this->options_.work, iteration_description);
         }
     }
   catch (CORBA::Exception const &ex)
@@ -201,9 +191,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (),
-                 options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

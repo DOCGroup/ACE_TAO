@@ -293,11 +293,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
   ACE_Message_Block_Unique_Ptr data_block {db};
 
   ACE_Message_Block *hb {};
-  ACE_NEW_RETURN (hb,
-                  ACE_Message_Block (sizeof (ROUTING_KEY),
-                                     ACE_Message_Block::MB_PROTO,
-                                     db),
-                  -1);
+  ACE_NEW_RETURN (hb, ACE_Message_Block (sizeof (ROUTING_KEY), ACE_Message_Block::MB_PROTO, db), -1);
   ACE_Message_Block_Unique_Ptr header {hb};
   data_block.release ();
 
@@ -382,8 +378,7 @@ Peer_Router::control (ACE_Message_Block *mb)
     {
     case ACE_IO_Cntl_Msg::SET_LWM:
     case ACE_IO_Cntl_Msg::SET_HWM:
-      this->water_marks (command,
-                         *reinterpret_cast<size_t const *> (mb->cont ()->rd_ptr ()));
+      this->water_marks (command, *reinterpret_cast<size_t const *> (mb->cont ()->rd_ptr ()));
       break;
     default:
       return -1;

@@ -7,8 +7,7 @@
 #include "orbsvcs/Event/EC_Event_Channel.h"
 #include "orbsvcs/Event/EC_Default_Factory.h"
 
-static void run_test (PortableServer::POA_ptr poa,
-                      bool use_callbacks);
+static void run_test (PortableServer::POA_ptr poa, bool use_callbacks);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -56,8 +55,7 @@ deactivate_servant (PortableServer::Servant servant)
 }
 
 void
-run_test (PortableServer::POA_ptr poa,
-          bool use_callbacks)
+run_test (PortableServer::POA_ptr poa, bool use_callbacks)
 {
   TAO_EC_Event_Channel_Attributes attributes (poa, poa);
   attributes.disconnect_callbacks = use_callbacks;

@@ -297,8 +297,7 @@ public:
    * @a logger_key indicates where to write the logging output, which
    * is typically either a STREAM pipe or a socket address.
    */
-  explicit ACE_Service_Config (ACE_TCHAR const program_name[],
-                               ACE_TCHAR const *logger_key = ACE_DEFAULT_LOGGER_KEY);
+  explicit ACE_Service_Config (ACE_TCHAR const program_name[], ACE_TCHAR const *logger_key = ACE_DEFAULT_LOGGER_KEY);
 
   /// Perform user-specified close activities and remove dynamic
   /// memory.

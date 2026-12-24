@@ -110,9 +110,7 @@ namespace ACE_Utils
     // Save the string.
     ACE_CString * as_string {};
 
-    ACE_NEW_RETURN (as_string,
-                    ACE_CString (buf, string_length),
-                    nullptr);
+    ACE_NEW_RETURN (as_string, ACE_CString (buf, string_length), nullptr);
 
     this->as_string_.reset (as_string);
     return this->as_string_.get ();
@@ -295,8 +293,7 @@ namespace ACE_Utils
     UUID_Time timestamp {};
     ACE_UINT16 clock_sequence {};
 
-    this->get_timestamp_and_clocksequence (timestamp,
-                                           clock_sequence);
+    this->get_timestamp_and_clocksequence (timestamp, clock_sequence);
 
     // Construct a Version 1 UUID with the information in the arguements.
     uuid.time_low (static_cast<ACE_UINT32> (timestamp & 0xFFFFFFFF));

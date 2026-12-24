@@ -111,8 +111,7 @@ Server_i::enable_multicast (char const *ior)
   }
 
   // Register event handler for the ior multicast.
-  if (reactor->register_handler (this->ior_multicast_.get (),
-                                 ACE_Event_Handler::READ_MASK) == -1)
+  if (reactor->register_handler (this->ior_multicast_.get (), ACE_Event_Handler::READ_MASK) == -1)
     {
       if (TAO_debug_level > 0)
         {

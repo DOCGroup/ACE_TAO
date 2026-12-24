@@ -49,8 +49,7 @@ namespace TAO
     {
     public:
       explicit Completion_Handler (ACE_Thread_Manager* t = nullptr);
-      explicit Completion_Handler (TAO_ORB_Core *orb_core,
-                                   CORBA::Boolean = false);
+      explicit Completion_Handler (TAO_ORB_Core *orb_core, CORBA::Boolean = false);
       ~Completion_Handler () override;
       Completion_Handler (Completion_Handler const&) = delete;
       Completion_Handler (Completion_Handler&&) = delete;

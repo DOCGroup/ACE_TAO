@@ -75,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           PortableServer::POAManager_var const poa_manager =
             root_poa->the_POAManager ();
 
-          CORBA::Object_var const ref =
-            orb->string_to_object (options.uipmc_url->c_str ());
+          CORBA::Object_var const ref = orb->string_to_object (options.uipmc_url->c_str ());
 
           PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (ref.in ());
 

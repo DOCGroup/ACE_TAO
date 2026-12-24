@@ -58,8 +58,7 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Element_Tree_Name_Node
   : public ACEXML_Element_Tree_Node
 {
 public:
-  explicit ACEXML_Element_Tree_Name_Node (ACEXML_Char const *name,
-                                          bool release = true);
+  explicit ACEXML_Element_Tree_Name_Node (ACEXML_Char const *name, bool release = true);
   ACEXML_Element_Tree_Name_Node (ACEXML_Element_Tree_Name_Node const &) = delete;
   ACEXML_Element_Tree_Name_Node (ACEXML_Element_Tree_Name_Node &&) = delete;
   ACEXML_Element_Tree_Name_Node &operator= (ACEXML_Element_Tree_Name_Node const &) = delete;

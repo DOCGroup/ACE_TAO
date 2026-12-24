@@ -96,10 +96,7 @@ private:
 class Client : public ACE_Task_Base
 {
 public:
-  Client (A::AMI_Test_ptr server,
-          int iterations,
-          A::AMI_AMI_TestHandler_ptr handler,
-          bool debug);
+  Client (A::AMI_Test_ptr server, int iterations, A::AMI_AMI_TestHandler_ptr handler, bool debug);
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;

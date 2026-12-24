@@ -192,9 +192,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
       // Send output to file.
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
       ofstream *stream {};
-      ACE_NEW_RETURN (stream,
-                      ofstream ("test_task_three.out", ios::trunc | ios::out),
-                      -1);
+      ACE_NEW_RETURN (stream, ofstream ("test_task_three.out", ios::trunc | ios::out), -1);
       owned_out_stream.reset (stream);
       out_stream = owned_out_stream.get ();
 #else

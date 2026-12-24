@@ -60,9 +60,7 @@ ID_Check_i::check_servant_id (CORBA::Short index)
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("check_servant_id: index = %B current objectid ")
-              ACE_TEXT ("len %u octets: "),
-              object_index,
-              static_cast<unsigned int> (oid->length ())));
+              ACE_TEXT ("len %u octets: "), object_index, static_cast<unsigned int> (oid->length ())));
   for (size_t i {}; i < oid->length () && i < 16; ++i)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02x "), static_cast<unsigned int> (oid[i])));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
@@ -104,10 +102,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      CORBA::Object_var const current_object =
-        orb->resolve_initial_references ("POACurrent");
-      PortableServer::Current_var const current =
-        PortableServer::Current::_narrow (current_object.in ());
+      CORBA::Object_var const current_object = orb->resolve_initial_references ("POACurrent");
+      PortableServer::Current_var const current = PortableServer::Current::_narrow (current_object.in ());
 
       // Policies for the new POA.
       CORBA::PolicyList policies (4);
@@ -126,19 +122,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
 
       // Create POA to host default servant.
-      PortableServer::POA_var sys_id_poa =
-        root_poa->create_POA ("System IDs",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var sys_id_poa = root_poa->create_POA ("System IDs", poa_manager.in (), policies);
 
       policies.length (4);
       policies[3] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      PortableServer::POA_var user_id_poa =
-        root_poa->create_POA ("User IDs",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var user_id_poa = root_poa->create_POA ("User IDs", poa_manager.in (), policies);
 
       // Destroy policies.
       for (CORBA::ULong i {}; i < policies.length (); ++i)
@@ -173,8 +163,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             {
               std::string const user_id = "id " + std::to_string (i);
               obj_id = PortableServer::string_to_ObjectId (user_id.c_str ());
-              object = user_id_poa->create_reference_with_id (obj_id.in(),
-                                                              "IDL:ID_Check:1.0");
+              object = user_id_poa->create_reference_with_id (obj_id.in(), "IDL:ID_Check:1.0");
               refs[i] = ID_Check::_narrow (object.in ());
               servant.set_id (i, obj_id);
             }

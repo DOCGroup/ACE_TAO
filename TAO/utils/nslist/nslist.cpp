@@ -53,9 +53,7 @@ namespace
     CORBA::ULong max_count {MAX_COUNT_DEFAULT};
   };
 
-  void list_context (const CosNaming::NamingContext_ptr,
-                     size_t level,
-                     Options const &options);
+  void list_context (const CosNaming::NamingContext_ptr, size_t level, Options const &options);
 
   CORBA::Object_ptr set_rtt (CORBA::Object_ptr obj, ACE_Time_Value const &relative_roundtrip_timeout);
 
@@ -209,8 +207,7 @@ namespace
           {
             ACE_DEBUG ((LM_DEBUG, "%C ", options.tree.c_str ()));
           }
-        ACE_DEBUG ((LM_DEBUG, "%C %C", options.node.c_str (),
-                   bl[i].binding_name[0].id.in ()));
+        ACE_DEBUG ((LM_DEBUG, "%C %C", options.node.c_str (), bl[i].binding_name[0].id.in ()));
 
         if (bl[i].binding_name[0].kind[0])
           {
@@ -286,8 +283,7 @@ namespace
               {
                 if (options.show_context_ior)
                   {
-                    CORBA::String_var str =
-                      orb->object_to_string (obj.in ());
+                    CORBA::String_var str = orb->object_to_string (obj.in ());
                     ACE_DEBUG ((LM_DEBUG, ": %C", str.in ()));
                   }
 
@@ -316,8 +312,7 @@ namespace
 
             if (options.show_ior)
               {
-                CORBA::String_var str =
-                  orb->object_to_string (obj.in ());
+                CORBA::String_var str = orb->object_to_string (obj.in ());
                 ACE_DEBUG ((LM_DEBUG, ": %C\n", str.in ()));
               }
             else if (CORBA::is_nil (obj.in ()))
@@ -333,9 +328,7 @@ namespace
   }
 
   void
-  list_context (const CosNaming::NamingContext_ptr nc,
-                size_t level,
-                Options const &options)
+  list_context (const CosNaming::NamingContext_ptr nc, size_t level, Options const &options)
   {
     CosNaming::BindingIterator_var it;
     CosNaming::BindingList_var bl;
@@ -373,8 +366,7 @@ namespace
       CORBA::PolicyList polList (1);
       polList.length (1);
 
-      polList[0] = orb->create_policy(Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
-              anyObjectVal);
+      polList[0] = orb->create_policy(Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, anyObjectVal);
 
       CORBA::Object_var obj2 = obj->_set_policy_overrides(polList, CORBA::SET_OVERRIDE);
       polList[0]->destroy();
@@ -749,8 +741,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       obj = set_rtt (obj.in (), options.relative_roundtrip_timeout);
 
-      CosNaming::NamingContext_var root_nc =
-        CosNaming::NamingContext::_narrow (obj.in ());
+      CosNaming::NamingContext_var root_nc = CosNaming::NamingContext::_narrow (obj.in ());
       if (CORBA::is_nil (root_nc.in ()))
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -779,8 +770,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           // Now find this sub-context and replace the root with it.
           obj = root_nc->resolve( the_name );
-          root_nc =
-            CosNaming::NamingContext::_narrow (obj.in ());
+          root_nc = CosNaming::NamingContext::_narrow (obj.in ());
           if (CORBA::is_nil (root_nc.in ()))
             {
               ACE_DEBUG ((LM_DEBUG,

@@ -41,8 +41,7 @@ public:
 
 protected:
   /// compare
-  bool compare (Alt_Mapping::StructSeq const &s1,
-                Alt_Mapping::StructSeq const &s2) const;
+  bool compare (Alt_Mapping::StructSeq const &s1, Alt_Mapping::StructSeq const &s2) const;
 
   /// print individual sequence
   void print_sequence (Alt_Mapping::StructSeq const &s) const;

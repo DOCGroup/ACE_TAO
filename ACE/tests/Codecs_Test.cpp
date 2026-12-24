@@ -103,8 +103,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
   errno = 0;
   size_t const large_input = ((std::numeric_limits<size_t>::max) () / 4) * 3;
-  ACE_Base64::Buffer const line_overflow (ACE_Base64::encode (
-    input, large_input, std::addressof (overflow_length)));
+  ACE_Base64::Buffer const line_overflow (ACE_Base64::encode (input, large_input, std::addressof (overflow_length)));
   if (line_overflow || errno != ENOMEM)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Base64 line length overflow was not rejected\n")));

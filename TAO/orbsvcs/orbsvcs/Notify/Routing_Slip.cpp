@@ -164,10 +164,7 @@ Routing_Slip::set_rspm (Routing_Slip_Persistence_Manager * rspm)
   }
 }
 
-Routing_Slip::Routing_Slip(
-      TAO_Notify_Event::Ptr const& event)
-  : until_safe_ (internals_)
-  , event_(event)
+Routing_Slip::Routing_Slip(TAO_Notify_Event::Ptr const& event) : until_safe_ (internals_) , event_(event)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, sequence_lock_);
   this->sequence_ = ++routing_slip_sequence_;

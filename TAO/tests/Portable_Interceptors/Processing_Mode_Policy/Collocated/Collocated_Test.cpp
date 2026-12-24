@@ -66,8 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ULong expected_server_interceptor_check (10);
       CORBA::ULong expected_client_interceptor_check (10);
 
-      PortableInterceptor::ProcessingMode client_proc_mode (
-        PortableInterceptor::LOCAL_AND_REMOTE);
+      PortableInterceptor::ProcessingMode client_proc_mode (PortableInterceptor::LOCAL_AND_REMOTE);
 
       if (options.client_proc_mode == ACE_TEXT ("LOCAL_ONLY"))
         {
@@ -93,8 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                      "Using LOCAL_AND_REMOTE for client-side ProcessingMode.\n"));
         }
 
-      PortableInterceptor::ProcessingMode server_proc_mode (
-        PortableInterceptor::LOCAL_AND_REMOTE);
+      PortableInterceptor::ProcessingMode server_proc_mode (PortableInterceptor::LOCAL_AND_REMOTE);
 
       if (options.server_proc_mode == ACE_TEXT ("LOCAL_ONLY"))
         {
@@ -130,20 +128,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb =
-        CORBA::ORB_init (satc.get_argc (),
-                         satc.get_TCHAR_argv (),
-                         server_orb);
+      CORBA::ORB_var sorb = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), server_orb);
 
       ACE_Manual_Event me;
-      Server_Task server_task (options.output.c_str (),
-                               sorb.in (),
-                               me,
-                               ACE_Thread_Manager::instance ());
+      Server_Task server_task (options.output.c_str (), sorb.in (), me, ACE_Thread_Manager::instance ());
 
-      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                1,
-                                1) == -1)
+      if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating server task\n"));
         }
@@ -152,14 +142,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       me.wait ();
 
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
-        CORBA::ORB_init (catc.get_argc (),
-                         catc.get_TCHAR_argv (),
-                         client_orb);
+      CORBA::ORB_var corb = CORBA::ORB_init (catc.get_argc (), catc.get_TCHAR_argv (), client_orb);
 
-      Client_Task client_task (options.input.c_str (),
-                               corb.in (),
-                               ACE_Thread_Manager::instance ());
+      Client_Task client_task (options.input.c_str (), corb.in (), ACE_Thread_Manager::instance ());
 
       if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,
@@ -174,8 +159,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       bool failed_check {};
 
-      CORBA::ULong number_called (
-        Echo_Server_Request_Interceptor::server_interceptor_check_);
+      CORBA::ULong number_called (Echo_Server_Request_Interceptor::server_interceptor_check_);
 
       if (number_called != expected_server_interceptor_check)
         {

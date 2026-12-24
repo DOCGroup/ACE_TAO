@@ -44,8 +44,7 @@ ACE_Based_Pointer_Repository::ACE_Based_Pointer_Repository ()
 {
   ACE_TRACE ("ACE_Based_Pointer_Repository::ACE_Based_Pointer_Repository");
   ACE_Based_Pointer_Repository_Rep *rep {};
-  ACE_NEW (rep,
-           ACE_Based_Pointer_Repository_Rep);
+  ACE_NEW (rep, ACE_Based_Pointer_Repository_Rep);
   this->rep_.reset (rep);
 }
 

@@ -562,9 +562,7 @@ ACE_DLL_Manager::open_dll (ACE_TCHAR const *dll_name,
         if (this->current_size_ < this->total_size_)
           {
             ACE_DLL_Handle *new_handle {};
-            ACE_NEW_RETURN (new_handle,
-                            ACE_DLL_Handle,
-                            nullptr);
+            ACE_NEW_RETURN (new_handle, ACE_DLL_Handle, nullptr);
 
             temp_handle.reset (new_handle);
             dll_handle = temp_handle.get ();

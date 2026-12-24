@@ -61,8 +61,7 @@ TAO_Adapter_Registry::insert (TAO_Adapter *adapter)
                       {
                         return candidate->priority () < target_priority;
                       });
-  adapter_container_type::difference_type const insertion_offset =
-    position - this->adapters_.begin ();
+  adapter_container_type::difference_type const insertion_offset = position - this->adapters_.begin ();
 
   try
     {
@@ -70,8 +69,7 @@ TAO_Adapter_Registry::insert (TAO_Adapter *adapter)
       // adapter with the caller, as expected by insert's transfer contract.
       this->adapters_.reserve (this->adapters_.size () + 1);
       adapter_type owned_adapter (adapter);
-      this->adapters_.insert (this->adapters_.begin () + insertion_offset,
-                              std::move (owned_adapter));
+      this->adapters_.insert (this->adapters_.begin () + insertion_offset, std::move (owned_adapter));
     }
   catch (std::bad_alloc const &)
     {
@@ -108,8 +106,7 @@ TAO_Adapter_Registry::create_collocated_object (TAO_Stub *stub,
        adapter != this->adapters_.end ();
        ++adapter)
     {
-      CORBA::Object_ptr x =
-        (*adapter)->create_collocated_object (stub, mprofile);
+      CORBA::Object_ptr x = (*adapter)->create_collocated_object (stub, mprofile);
       if (x != nullptr)
         {
           if (!stub->collocated_servant ())
@@ -137,8 +134,7 @@ TAO_Adapter_Registry::initialize_collocated_object (TAO_Stub *stub)
 {
   for (adapter_type const &adapter : this->adapters_)
     {
-      int const retval =
-        adapter->initialize_collocated_object (stub);
+      int const retval = adapter->initialize_collocated_object (stub);
       if (retval == 0)
         {
           // initialize_collocated_object only returns 0 if it has completely

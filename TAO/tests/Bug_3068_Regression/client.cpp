@@ -62,8 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         CORBA::Any pol;
         pol <<= BiDirPolicy::BOTH;
-        policies[0] =
-          orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, pol);
+        policies[0] = orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, pol);
 
         // Create the child POA so callbacks use their existing connection.
         child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);

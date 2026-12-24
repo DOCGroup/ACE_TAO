@@ -32,18 +32,14 @@ TAO_RT_Object_Adapter_Factory::create (TAO_ORB_Core *orb_core)
 
   // Create and register the RT servant dispatcher.
   TAO_RT_Servant_Dispatcher *rt_servant_dispatcher_raw {};
-  ACE_NEW_RETURN (rt_servant_dispatcher_raw,
-                  TAO_RT_Servant_Dispatcher,
-                  nullptr);
+  ACE_NEW_RETURN (rt_servant_dispatcher_raw, TAO_RT_Servant_Dispatcher, nullptr);
   std::unique_ptr<TAO_RT_Servant_Dispatcher> rt_servant_dispatcher (rt_servant_dispatcher_raw);
   object_adapter->servant_dispatcher (rt_servant_dispatcher.get ());
   rt_servant_dispatcher.release ();
 
   // Create and add the RT policy validator.
   TAO_POA_RT_Policy_Validator *rt_validator_raw {};
-  ACE_NEW_RETURN (rt_validator_raw,
-                  TAO_POA_RT_Policy_Validator (*orb_core),
-                  nullptr);
+  ACE_NEW_RETURN (rt_validator_raw, TAO_POA_RT_Policy_Validator (*orb_core), nullptr);
   std::unique_ptr<TAO_POA_RT_Policy_Validator> rt_validator (rt_validator_raw);
   object_adapter->validator ().add_validator (rt_validator.get ());
   rt_validator.release ();

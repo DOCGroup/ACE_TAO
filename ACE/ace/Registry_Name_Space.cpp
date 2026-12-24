@@ -63,9 +63,7 @@ ACE_Registry_Name_Space::bind (ACE_NS_WString const &name,
   size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
-  ACE_Registry::Object object (const_cast<ACE_WSTRING_TYPE *> (data),
-                               static_cast<u_long> (size),
-                               REG_SZ);
+  ACE_Registry::Object object (const_cast<ACE_WSTRING_TYPE *> (data), static_cast<u_long> (size), REG_SZ);
   // Add new <key>/<value> pair
 #if defined ACE_USES_WCHAR
   return this->context_.bind (name.fast_rep(),
@@ -90,9 +88,7 @@ ACE_Registry_Name_Space::rebind (ACE_NS_WString const &name,
   size_t const size = value.length () * sizeof (ACE_WSTRING_TYPE);
 
   // Represent value as an ACE_Registry::Object
-  ACE_Registry::Object object (const_cast<ACE_WSTRING_TYPE *> (data),
-                               static_cast<u_long> (size),
-                               REG_SZ);
+  ACE_Registry::Object object (const_cast<ACE_WSTRING_TYPE *> (data), static_cast<u_long> (size), REG_SZ);
   // Add new <key>/<value> pair
 #if defined (ACE_USES_WCHAR)
   return this->context_.rebind (name.fast_rep (),

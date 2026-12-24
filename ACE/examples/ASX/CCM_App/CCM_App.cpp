@@ -97,8 +97,7 @@ make_module (ACE_TCHAR const *name)
 {
   std::unique_ptr<Test_Task> writer = std::make_unique<Test_Task> ();
   std::unique_ptr<Test_Task> reader = std::make_unique<Test_Task> ();
-  std::unique_ptr<MT_Module> module =
-    std::make_unique<MT_Module> (name, writer.get (), reader.get ());
+  std::unique_ptr<MT_Module> module = std::make_unique<MT_Module> (name, writer.get (), reader.get ());
   // ACE_Module takes ownership of both tasks.
   writer.release ();
   reader.release ();

@@ -127,9 +127,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
   // code. Since Logger::Log_Priority enum tags don't cleanly map to
   // ACE_Log_Priority tags, <priority_conversion> is used to coerce
   // the mapping.
-  ACE_Log_Record rec (priority_conversion (log_rec.type),
-                      ACE_Time_Value (log_rec.time),
-                      log_rec.app_id);
+  ACE_Log_Record rec (priority_conversion (log_rec.type), ACE_Time_Value (log_rec.time), log_rec.app_id);
 
   // Create a temporary buffer for manipulating the logging message,
   // adding additional space for formatting characters..
@@ -160,9 +158,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
 
   u_long const verb_level = verbosity_conversion (verbosity);
 
-  rec.print (namebuf,
-             verb_level,
-             stderr);
+  rec.print (namebuf, verb_level, stderr);
   // Print out the logging message to stderr with the given level of
   // verbosity
 }

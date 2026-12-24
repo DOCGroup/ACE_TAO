@@ -88,8 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       adapter->bind ("Name-with-hyphens", ior.in ());
 
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

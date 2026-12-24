@@ -119,10 +119,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (options.server_ior_file != nullptr)
         {
-          CORBA::Object_var const object (
-            orb->resolve_initial_references ("RootPOA"));
-          PortableServer::POA_var const poa (
-            PortableServer::POA::_narrow (object.in ()));
+          CORBA::Object_var const object (orb->resolve_initial_references ("RootPOA"));
+          PortableServer::POA_var const poa (PortableServer::POA::_narrow (object.in ()));
           PortableServer::POAManager_var const manager (poa->the_POAManager ());
           manager->activate ();
 

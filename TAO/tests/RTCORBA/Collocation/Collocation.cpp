@@ -720,9 +720,7 @@ Server::start_testing ()
       Test_Object_And_Servant *test_object_and_servant {};
       iterator.next (test_object_and_servant);
 
-      setup_test_parameters (test_object_and_servant,
-                             this->current_.in (),
-                             this->orb_.in ());
+      setup_test_parameters (test_object_and_servant, this->current_.in (), this->orb_.in ());
 
       test_object_and_servant->object_->start ();
 

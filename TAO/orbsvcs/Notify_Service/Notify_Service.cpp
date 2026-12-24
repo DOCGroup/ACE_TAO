@@ -283,9 +283,7 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR * argv[])
                 }
               else
                 {
-                  ec = factory_impl->create_named_channel (
-                                       initial_qos, initial_admin,id,
-                                       channel_name.c_str ());
+                  ec = factory_impl->create_named_channel (initial_qos, initial_admin,id, channel_name.c_str ());
                 }
 
               name = this->naming_->to_name (channel_name.c_str ());
@@ -502,8 +500,7 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
-              this->shutdown_orb_ =
-                ACE_OS::atoi (current_arg) != 0;
+              this->shutdown_orb_ = ACE_OS::atoi (current_arg) != 0;
             }
           if (current_arg != nullptr)
           {
@@ -519,8 +516,7 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
               (ACE_OS::strcmp(ACE_TEXT ("0"), current_arg) == 0 ||
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
-              this->shutdown_dispatching_orb_ =
-                ACE_OS::atoi (current_arg) != 0;
+              this->shutdown_dispatching_orb_ = ACE_OS::atoi (current_arg) != 0;
             }
           if (current_arg != nullptr)
           {
@@ -541,8 +537,7 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
                   ORBSVCS_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("Using separate dispatching ORB\n")));
                 }
-              this->separate_dispatching_orb_ =
-                ACE_OS::atoi (current_arg) != 0;
+              this->separate_dispatching_orb_ = ACE_OS::atoi (current_arg) != 0;
             }
           else
             {

@@ -922,12 +922,9 @@ protected:
     }
   };
 
-  using creation_strategy_ptr =
-    std::unique_ptr<CREATION_STRATEGY, strategy_deleter>;
-  using concurrency_strategy_ptr =
-    std::unique_ptr<CONCURRENCY_STRATEGY, strategy_deleter>;
-  using recycling_strategy_ptr =
-    std::unique_ptr<RECYCLING_STRATEGY, strategy_deleter>;
+  using creation_strategy_ptr = std::unique_ptr<CREATION_STRATEGY, strategy_deleter>;
+  using concurrency_strategy_ptr = std::unique_ptr<CONCURRENCY_STRATEGY, strategy_deleter>;
+  using recycling_strategy_ptr = std::unique_ptr<RECYCLING_STRATEGY, strategy_deleter>;
   using mutex_ptr = std::unique_ptr<MUTEX, strategy_deleter>;
   using reverse_mutex_ptr = std::unique_ptr<REVERSE_MUTEX>;
 

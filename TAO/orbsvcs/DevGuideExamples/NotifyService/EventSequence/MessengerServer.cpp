@@ -45,8 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const manager = poa->the_POAManager ();
       manager->activate ();
 
-      PortableServer::Servant_var<Messenger_i> const messenger_servant =
-        new Messenger_i (orb.in ());
+      PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i (orb.in ());
       PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in ());
       obj = poa->id_to_reference (oid.in ());
       CORBA::String_var const ior = orb->object_to_string (obj.in ());

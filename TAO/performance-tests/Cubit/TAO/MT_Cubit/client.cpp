@@ -101,9 +101,7 @@ Client_i::init (int argc, ACE_TCHAR *argv[])
   ACE::set_handle_limit ();
 
   Task_State *task_state {};
-  ACE_NEW_RETURN (task_state,
-                  Task_State,
-                  -1);
+  ACE_NEW_RETURN (task_state, Task_State, -1);
   this->ts_.reset (task_state);
 
   // Preliminary argument processing.
@@ -305,24 +303,16 @@ int
 Client_i::activate_high_client ()
 {
   Client *client {};
-  ACE_NEW_RETURN (client,
-                  Client (&this->client_thread_manager_,
-                          this->ts_.get (),
-                          this->argc_,
-                          this->argv_,
-                          0),
-                  -1);
+  ACE_NEW_RETURN (client, Client (&this->client_thread_manager_, this->ts_.get (), this->argc_, this->argv_, 0), -1);
   this->high_priority_client_.reset (client);
 
 #if defined (ACE_HAS_VXTHREADS)
   // Set a task_handle string starting with "@", so we are able to
   // accurately count the number of context switches.
-  ACE_OS::strcpy (this->task_name_.get (),
-                  "@High");
+  ACE_OS::strcpy (this->task_name_.get (), "@High");
 #endif /* ACE_HAS_VXTHREADS */
 
-  this->high_priority_ =
-    this->priority_.get_high_priority ();
+  this->high_priority_ = this->priority_.get_high_priority ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Creating 1 client with high priority of %d\n",
@@ -358,16 +348,12 @@ Client_i::activate_low_client ()
   ACE_NEW_RETURN (this->low_priority_client_,
                   Client *[this->ts_->thread_count_],
                   -1);
-  std::fill_n (this->low_priority_client_,
-               this->ts_->thread_count_,
-               nullptr);
+  std::fill_n (this->low_priority_client_, this->ts_->thread_count_, nullptr);
 
   // Hack to make sure we have something in this pointer, when
   // thread_count == 1.
-  this->low_priority_client_[0] =
-    this->high_priority_client_.get ();
-  this->num_low_priority_ =
-    this->ts_->thread_count_ - 1;
+  this->low_priority_client_[0] = this->high_priority_client_.get ();
+  this->num_low_priority_ = this->ts_->thread_count_ - 1;
 
   // Set the priority for the low priority threads.
   this->init_low_priority ();
@@ -395,9 +381,7 @@ Client_i::activate_low_client ()
 
       // Set a task_name string starting with "@", so we are able to
       // accurately count the number of context switches on VXWORKS
-      ACE_OS::sprintf (this->task_name_.get (),
-                       "@Low%u",
-                       i);
+      ACE_OS::sprintf (this->task_name_.get (), "@Low%u", i);
 #endif /* ACE_HAS_VXTHREADS */
       ACE_DEBUG ((LM_DEBUG,
                   "Creating client with thread ID %d and priority %d\n",
@@ -449,10 +433,7 @@ int
 Client_i::activate_util_thread ()
 {
   Util_Thread *util_thread {};
-  ACE_NEW_RETURN (util_thread,
-                  Util_Thread (this->ts_.get (),
-                               &this->util_thread_manager_),
-                  -1);
+  ACE_NEW_RETURN (util_thread, Util_Thread (this->ts_.get (), &this->util_thread_manager_), -1);
   this->util_thread_.reset (util_thread);
 
   // Time the utilization thread' "computation" to get %IdleCPU at the
@@ -472,11 +453,7 @@ Client_i::activate_util_thread ()
 
       // Activate the Utilization thread.  It will wait until all
       // threads have finished binding.
-      this->util_thread_->activate (
-        GLOBALS::instance ()->thr_create_flags,
-        1,
-        0,
-        this->low_priority_);
+      this->util_thread_->activate (GLOBALS::instance ()->thr_create_flags, 1, 0, this->low_priority_);
     }
   else
   {
@@ -643,9 +620,7 @@ Client_i::do_priority_inversion_test ()
 #if defined (ACE_HAS_VXTHREADS)
   ctx = 0;
   char *task_name {};
-  ACE_NEW_RETURN (task_name,
-                  char[TASK_HANDLE_LEN],
-                  -1);
+  ACE_NEW_RETURN (task_name, char[TASK_HANDLE_LEN], -1);
   this->task_name_.reset (task_name);
 #endif /* ACE_HAS_VXTHREADS */
   ACE_DEBUG ((LM_DEBUG,
@@ -732,26 +707,10 @@ Client_i::do_priority_inversion_test ()
 int
 Client_i::do_thread_per_rate_test ()
 {
-  Client CB_20Hz_client (&this->client_thread_manager_,
-                         this->ts_.get (),
-                         this->argc_,
-                         this->argv_,
-                         CB_20HZ_CONSUMER);
-  Client CB_10Hz_client (&this->client_thread_manager_,
-                         this->ts_.get (),
-                         this->argc_,
-                         this->argv_,
-                         CB_10HZ_CONSUMER);
-  Client CB_5Hz_client (&this->client_thread_manager_,
-                        this->ts_.get (),
-                        this->argc_,
-                        this->argv_,
-                        CB_5HZ_CONSUMER);
-  Client CB_1Hz_client (&this->client_thread_manager_,
-                        this->ts_.get (),
-                        this->argc_,
-                        this->argv_,
-                        CB_1HZ_CONSUMER);
+  Client CB_20Hz_client (&this->client_thread_manager_, this->ts_.get (), this->argc_, this->argv_, CB_20HZ_CONSUMER);
+  Client CB_10Hz_client (&this->client_thread_manager_, this->ts_.get (), this->argc_, this->argv_, CB_10HZ_CONSUMER);
+  Client CB_5Hz_client (&this->client_thread_manager_, this->ts_.get (), this->argc_, this->argv_, CB_5HZ_CONSUMER);
+  Client CB_1Hz_client (&this->client_thread_manager_, this->ts_.get (), this->argc_, this->argv_, CB_1HZ_CONSUMER);
   ACE_Sched_Priority priority;
 
   priority = this->priority_.get_high_priority ();
@@ -786,9 +745,7 @@ Client_i::do_thread_per_rate_test ()
   ACE_DEBUG ((LM_DEBUG,
               "(%t) Argument parsing waiting done\n"));
 
-  priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO,
-                                                  priority,
-                                                  ACE_SCOPE_THREAD);
+  priority = ACE_Sched_Params::previous_priority (ACE_SCHED_FIFO, priority, ACE_SCOPE_THREAD);
   ACE_DEBUG ((LM_DEBUG,
               "Creating 10 Hz client with priority %d\n",
               priority));

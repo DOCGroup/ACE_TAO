@@ -309,20 +309,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
       switch (c)
         {
         case 't':
-          number_of_event_loop_threads =
-            ACE_OS::atoi (get_opt.opt_arg ());
+          number_of_event_loop_threads = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'm':
-          number_of_messages =
-            ACE_OS::atoi (get_opt.opt_arg ());
+          number_of_messages = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 's':
-          sleep_time_in_msec =
-            ACE_OS::atoi (get_opt.opt_arg ());
+          sleep_time_in_msec = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'l':
-          lock_upcall =
-            ACE_OS::atoi (get_opt.opt_arg ());
+          lock_upcall = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         default:
           ACE_ERROR_RETURN

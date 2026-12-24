@@ -138,8 +138,7 @@ join_object_group (CORBA::ORB_ptr orb,
             {
               CORBA::ULong len = 1;
 
-              PortableGroup::Properties & strategy_props =
-                strategy_info.props;
+              PortableGroup::Properties & strategy_props = strategy_info.props;
 
               if (reject_threshold != 0)
                 {

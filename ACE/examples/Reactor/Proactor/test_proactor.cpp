@@ -258,8 +258,7 @@ Receiver::handle_write_file (ACE_Asynch_Write_File::Result const &result)
   if (result.success ())
     {
       // Write successful:  Increment file offset
-      this->file_offset_ +=
-        ACE_Utils::truncate_cast<u_long> (result.bytes_transferred ());
+      this->file_offset_ += ACE_Utils::truncate_cast<u_long> (result.bytes_transferred ());
     }
 
   // This code is not robust enough to deal with short file writes

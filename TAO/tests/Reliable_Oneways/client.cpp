@@ -70,14 +70,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Test_Context &context)
   return 0;
 }
 
-void run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver,
-                                Test_Context &context);
-void run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver,
-                                Test_Context &context);
-void run_test_sync_with_transport (Test::Oneway_Receiver_ptr oneway_receiver,
-                                   Test_Context &context);
-void run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver,
-                         Test_Context &context);
+void run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context);
+void run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context);
+void run_test_sync_with_transport (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context);
+void run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -300,10 +296,7 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver, Test_Conte
     {
       try
         {
-          run_one_iteration (iteration,
-                             oneway_receiver,
-                             shutdown_helper.in (),
-                             context);
+          run_one_iteration (iteration, oneway_receiver, shutdown_helper.in (), context);
           if (context.server_status == Server_Status::destroyed
               || context.server_status == Server_Status::shutdown)
             {

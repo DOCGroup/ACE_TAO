@@ -88,8 +88,7 @@ Client::bind_to_server ()
   server_mmdevice_name.length (1);
   server_mmdevice_name[0].id = CORBA::string_dup ("Server_MMDevice");
 
-  CORBA::Object_var server_mmdevice_obj =
-    this->my_naming_client_->resolve (server_mmdevice_name);
+  CORBA::Object_var server_mmdevice_obj = this->my_naming_client_->resolve (server_mmdevice_name);
   this->server_mmdevice_ = AVStreams::MMDevice::_narrow (server_mmdevice_obj.in ());
 
   if (CORBA::is_nil (this->server_mmdevice_.in ()))
@@ -106,8 +105,7 @@ int
 Client::init (int argc,
               ACE_TCHAR *argv[])
 {
-  this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
-                                 TAO_AV_CORE::instance ()->poa ());
+  this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (), TAO_AV_CORE::instance ()->poa ());
 
   if (this->parse_args (argc, argv) != 0)
   {
@@ -225,10 +223,7 @@ Client::pace_data ()
       for (;;)
         {
           this->mb_.reset ();
-          size_t const bytes_read = std::fread (this->mb_.wr_ptr (),
-                                                     1,
-                                                     this->mb_.size (),
-                                                     this->fp_.get ());
+          size_t const bytes_read = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->fp_.get ());
           if (bytes_read == 0)
             {
               if (std::ferror (this->fp_.get ()))

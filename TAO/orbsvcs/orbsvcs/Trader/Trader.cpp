@@ -112,9 +112,7 @@ TAO_Trader_Base::is_valid_identifier_name (char const *ident)
 
   // Allow scoped identifiers
   bool done {};
-  char const * pos =
-    std::strstr (ident,
-                    double_colon);
+  char const * pos = std::strstr (ident, double_colon);
 
   do
   {

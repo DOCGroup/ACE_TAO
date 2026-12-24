@@ -156,8 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
 
       Simple_Server_var server =
         Simple_Server::_narrow (object.in ());
@@ -325,9 +324,7 @@ Worker::svc ()
 
       CORBA::Policy_ptr implicit_sched_param {};
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):before begin_sched_segment\n"));
-      scheduler_current_->begin_scheduling_segment (nullptr,
-                                                    sched_param_policy.in (),
-                                                    implicit_sched_param);
+      scheduler_current_->begin_scheduling_segment (nullptr, sched_param_policy.in (), implicit_sched_param);
 
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):after begin_sched_segment\n"));
     }

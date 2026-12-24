@@ -63,8 +63,7 @@ public:
   ACE_QoS_Session (ACE_QoS_Session &&) = delete;
   ACE_QoS_Session &operator= (ACE_QoS_Session &&) = delete;
   /// Open a QoS session [dest IP, dest port, Protocol ID].
-  virtual int open (ACE_INET_Addr const &dest_addr,
-                    ACE_Protocol_ID protocol_id) = 0;
+  virtual int open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id) = 0;
 
   /// Close the QoS Session.
   virtual int close () = 0;

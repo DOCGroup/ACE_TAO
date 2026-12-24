@@ -61,8 +61,7 @@ ServerRequestInterceptor::receive_request (
   // RootPOA.
   ACE_ASSERT (!CORBA::is_nil (parent_poa.in ()));
 
-  PortableInterceptor::AdapterName_var adapter_name =
-    ri->adapter_name ();
+  PortableInterceptor::AdapterName_var adapter_name = ri->adapter_name ();
 
   ACE_DEBUG ((LM_INFO,
               "POA Hierarchy:\n"

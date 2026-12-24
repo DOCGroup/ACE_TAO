@@ -89,8 +89,7 @@ int TestTask::svc ()
       manager->activate ();
 
       obj = this->orb_->string_to_object (this->namingServiceB_.ior ());
-      CosNaming::NamingContext_var root =
-        CosNaming::NamingContext::_narrow (obj.in ());
+      CosNaming::NamingContext_var root = CosNaming::NamingContext::_narrow (obj.in ());
 
       if (CORBA::is_nil (root.in ()))
         {

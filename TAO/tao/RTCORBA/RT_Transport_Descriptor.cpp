@@ -43,9 +43,7 @@ TAO_RT_Transport_Descriptor::duplicate ()
 
   TAO_RT_Transport_Descriptor *descriptor {};
 
-  ACE_NEW_RETURN (descriptor,
-                  TAO_RT_Transport_Descriptor (endpoint.get (), true),
-                  nullptr);
+  ACE_NEW_RETURN (descriptor, TAO_RT_Transport_Descriptor (endpoint.get (), true), nullptr);
   endpoint.release ();
   std::unique_ptr<TAO_RT_Transport_Descriptor> new_descriptor {descriptor};
 

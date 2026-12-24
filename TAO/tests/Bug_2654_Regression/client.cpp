@@ -141,8 +141,7 @@ Worker::svc ()
 int
 init_callback (Worker &w)
 {
-  CORBA::Object_var const obj =
-    w.orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj = w.orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
     {

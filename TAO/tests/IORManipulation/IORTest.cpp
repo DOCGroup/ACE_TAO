@@ -31,10 +31,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       // Create a few fictitious IORs
-      CORBA::Object_var const name1 =
-        orb->string_to_object ("corbaloc:iiop:macarena.cs.wustl.edu:6060/xyz");
-      CORBA::Object_var const name2 =
-        orb->string_to_object ("corbaloc:iiop:tango.cs.wustl.edu:7070/xyz");
+      CORBA::Object_var const name1 = orb->string_to_object ("corbaloc:iiop:macarena.cs.wustl.edu:6060/xyz");
+      CORBA::Object_var const name2 = orb->string_to_object ("corbaloc:iiop:tango.cs.wustl.edu:7070/xyz");
 
       CORBA::String_var const name1_ior = orb->object_to_string (name1.in ());
       ACE_DEBUG ((LM_DEBUG, "\tFirst made up IOR = %C\n", name1_ior.in ()));

@@ -4,8 +4,7 @@
 #include "tao/Utils/PolicyList_Destroyer.h"
 
 int
-parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior,
-            ACE_TCHAR const *&loop_forever_ior, bool &shutdown_only)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior, ACE_TCHAR const *&loop_forever_ior, bool &shutdown_only)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:l:s"));
   int option {};

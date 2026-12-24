@@ -112,9 +112,7 @@ print_priority_info (char const* const name)
 }
 
 static std::string
-make_service_name (char const* prefix,
-                   int index,
-                   ACE_CString const& local_name)
+make_service_name (char const* prefix, int index, ACE_CString const& local_name)
 {
   std::string result {prefix};
   if (index >= 0 && index < 10)
@@ -220,8 +218,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       if (this->pid_file_name_ != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> pid (
-            ACE_OS::fopen (this->pid_file_name_, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> pid (ACE_OS::fopen (this->pid_file_name_, "w"), ACE_OS::fclose);
           if (pid != nullptr)
             {
               ACE_OS::fprintf (pid.get (), "%ld\n",
@@ -375,8 +372,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
             schedule_name[0].id = CORBA::string_dup (buf.c_str ());
             naming_context->bind (schedule_name, scheduler.in ());
 
-            if (ACE_Scheduler_Factory::use_config (naming_context.in (),
-                                                   buf.c_str ()) == -1)
+            if (ACE_Scheduler_Factory::use_config (naming_context.in (), buf.c_str ()) == -1)
             {
               return -1;
             }
@@ -457,11 +453,9 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
               buf += this->rmt_name_.c_str ();
             }
           rsch_name[0].id = CORBA::string_dup (buf.c_str ());
-          CORBA::Object_var tmpobj =
-            naming_context->resolve (rsch_name);
+          CORBA::Object_var tmpobj = naming_context->resolve (rsch_name);
 
-          RtecScheduler::Scheduler_var remote_sch =
-            RtecScheduler::Scheduler::_narrow (tmpobj.in ());
+          RtecScheduler::Scheduler_var remote_sch = RtecScheduler::Scheduler::_narrow (tmpobj.in ());
 
           this->connect_ecg (local_ec.in (),
                              remote_ec.in (),
@@ -581,8 +575,7 @@ Test_ECG::get_ec (CosNaming::NamingContext_ptr naming_context,
   channel_name.length (1);
   channel_name[0].id = CORBA::string_dup (buf.c_str ());
 
-  CORBA::Object_var ec_ptr =
-    naming_context->resolve (channel_name);
+  CORBA::Object_var ec_ptr = naming_context->resolve (channel_name);
   if (CORBA::is_nil (ec_ptr.in ()))
   {
     return RtecEventChannelAdmin::EventChannel::_nil ();
@@ -615,8 +608,7 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
 
       std::string const buf = make_service_name ("hp_supplier_", i, this->lcl_name_);
 
-      Test_Supplier* const supplier =
-        new (std::nothrow) Test_Supplier (this, this->suppliers_.data () + i);
+      Test_Supplier* const supplier = new (std::nothrow) Test_Supplier (this, this->suppliers_.data () + i);
       if (supplier == nullptr)
       {
         throw CORBA::NO_MEMORY ();
@@ -640,11 +632,9 @@ Test_ECG::connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
         mc = 1;
       }
 
-      std::string const buf = make_service_name ("lp_supplier_",
-                                                 i - this->hp_suppliers_, this->lcl_name_);
+      std::string const buf = make_service_name ("lp_supplier_", i - this->hp_suppliers_, this->lcl_name_);
 
-      Test_Supplier* const supplier =
-        new (std::nothrow) Test_Supplier (this, this->suppliers_.data () + i);
+      Test_Supplier* const supplier = new (std::nothrow) Test_Supplier (this, this->suppliers_.data () + i);
       if (supplier == nullptr)
       {
         throw CORBA::NO_MEMORY ();
@@ -686,9 +676,7 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
 
           std::string const buf = make_service_name ("hp_supplier_", i, this->lcl_name_);
 
-          this->suppliers_[i]->activate (buf.c_str (),
-                                         this->hp_interval_ * 10,
-                                         local_ec);
+          this->suppliers_[i]->activate (buf.c_str (), this->hp_interval_ * 10, local_ec);
         }
 
       for (; i < this->hp_suppliers_ + this->lp_suppliers_; ++i)
@@ -703,9 +691,7 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
           std::string const buf = make_service_name ("lp_supplier_",
                                                      i - this->hp_suppliers_, this->lcl_name_);
 
-          this->suppliers_[i]->activate (buf.c_str (),
-                                         this->lp_interval_ * 10,
-                                         local_ec);
+          this->suppliers_[i]->activate (buf.c_str (), this->lp_interval_ * 10, local_ec);
         }
     }
   catch (CORBA::Exception const&)
@@ -722,18 +708,14 @@ Test_ECG::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
     {
       std::string const buf = make_service_name ("hp_consumer_", i, this->lcl_name_);
 
-      Test_Consumer* const consumer =
-        new (std::nothrow) Test_Consumer (this, this->consumers_.data () + i);
+      Test_Consumer* const consumer = new (std::nothrow) Test_Consumer (this, this->consumers_.data () + i);
       if (consumer == nullptr)
       {
         throw CORBA::NO_MEMORY ();
       }
       this->consumers_[i] = consumer;
 
-      this->consumers_[i]->open (buf.c_str (),
-                                 this->hpc_event_a_,
-                                 this->hpc_event_b_,
-                                 local_ec);
+      this->consumers_[i]->open (buf.c_str (), this->hpc_event_a_, this->hpc_event_b_, local_ec);
       this->stats_[i].total_time_ = 0;
       this->stats_[i].lcl_count_ = 0;
       this->stats_[i].rmt_count_ = 0;
@@ -741,21 +723,16 @@ Test_ECG::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
 
   for (; i < this->hp_consumers_ + this->lp_consumers_; ++i)
     {
-      std::string const buf = make_service_name ("lp_consumer_",
-                                                 i - this->hp_consumers_, this->lcl_name_);
+      std::string const buf = make_service_name ("lp_consumer_", i - this->hp_consumers_, this->lcl_name_);
 
-      Test_Consumer* const consumer =
-        new (std::nothrow) Test_Consumer (this, this->consumers_.data () + i);
+      Test_Consumer* const consumer = new (std::nothrow) Test_Consumer (this, this->consumers_.data () + i);
       if (consumer == nullptr)
       {
         throw CORBA::NO_MEMORY ();
       }
       this->consumers_[i] = consumer;
 
-      this->consumers_[i]->open (buf.c_str (),
-                                 this->lpc_event_a_,
-                                 this->lpc_event_b_,
-                                 local_ec);
+      this->consumers_[i]->open (buf.c_str (), this->lpc_event_a_, this->lpc_event_b_, local_ec);
       this->stats_[i].total_time_ = 0;
       this->stats_[i].lcl_count_ = 0;
       this->stats_[i].rmt_count_ = 0;
@@ -768,8 +745,7 @@ Test_ECG::connect_ecg (RtecEventChannelAdmin::EventChannel_ptr local_ec,
                        RtecEventChannelAdmin::EventChannel_ptr remote_ec,
                        RtecScheduler::Scheduler_ptr remote_sch)
 {
-  RtecScheduler::Scheduler_ptr local_sch =
-    ACE_Scheduler_Factory::server ();
+  RtecScheduler::Scheduler_ptr local_sch = ACE_Scheduler_Factory::server ();
 
   // ECG name.
   std::string ecg_name {"ecg_"};
@@ -787,8 +763,7 @@ Test_ECG::connect_ecg (RtecEventChannelAdmin::EventChannel_ptr local_ec,
   lcl += '@';
   lcl += this->lcl_name_.c_str ();
 
-  this->ecg_.init (remote_ec, local_ec, remote_sch, local_sch,
-                   rmt.c_str (), lcl.c_str ());
+  this->ecg_.init (remote_ec, local_ec, remote_sch, local_sch, rmt.c_str (), lcl.c_str ());
 }
 
 void
@@ -1215,11 +1190,9 @@ Test_Supplier::open (char const* name,
   this->event_b_ = event_b;
   this->message_count_ = message_count;
 
-  RtecScheduler::Scheduler_ptr server =
-    ACE_Scheduler_Factory::server ();
+  RtecScheduler::Scheduler_ptr server = ACE_Scheduler_Factory::server ();
 
-  RtecScheduler::handle_t rt_info =
-    server->create (name);
+  RtecScheduler::handle_t rt_info = server->create (name);
 
   // The execution times are set to reasonable values, but
   // actually they are changed on the real execution, i.e. we
@@ -1288,8 +1261,7 @@ Test_Supplier::activate (char const* name,
 
   std::string buf {"consumer_"};
   buf += name;
-  RtecScheduler::handle_t rt_info =
-    server->create (buf.c_str ());
+  RtecScheduler::handle_t rt_info = server->create (buf.c_str ());
 
   // The execution times are set to reasonable values, but
   // actually they are changed on the real execution, i.e. we
@@ -1310,16 +1282,13 @@ Test_Supplier::activate (char const* name,
 
   // Also connect our consumer for timeout events from the EC.
   int interval = rate / 10;
-  ACE_Time_Value tv_timeout (interval / ACE_ONE_SECOND_IN_USECS,
-                             interval % ACE_ONE_SECOND_IN_USECS);
+  ACE_Time_Value tv_timeout (interval / ACE_ONE_SECOND_IN_USECS, interval % ACE_ONE_SECOND_IN_USECS);
   TimeBase::TimeT timeout;
   ORBSVCS_Time::Time_Value_to_TimeT (timeout, tv_timeout);
 
   ACE_ConsumerQOS_Factory consumer_qos;
   consumer_qos.start_disjunction_group ();
-  consumer_qos.insert_time (ACE_ES_EVENT_INTERVAL_TIMEOUT,
-                            timeout,
-                            rt_info);
+  consumer_qos.insert_time (ACE_ES_EVENT_INTERVAL_TIMEOUT, timeout, rt_info);
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
@@ -1327,12 +1296,9 @@ Test_Supplier::activate (char const* name,
   this->supplier_proxy_ =
     consumer_admin->obtain_push_supplier ();
 
-  RtecEventComm::PushConsumer_var cref =
-    this->consumer_._this ();
+  RtecEventComm::PushConsumer_var cref = this->consumer_._this ();
 
-  this->supplier_proxy_->connect_push_consumer (
-       cref.in (),
-       consumer_qos.get_ConsumerQOS ());
+  this->supplier_proxy_->connect_push_consumer (cref.in (), consumer_qos.get_ConsumerQOS ());
 }
 
 void

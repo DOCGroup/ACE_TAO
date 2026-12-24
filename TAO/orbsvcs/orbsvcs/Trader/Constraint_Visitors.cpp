@@ -24,8 +24,7 @@ TAO_Constraint_Evaluator::Operand_Queue::clear ()
 }
 
 void
-TAO_Constraint_Evaluator::Operand_Queue::push_front (
-  TAO_Literal_Constraint const &operand)
+TAO_Constraint_Evaluator::Operand_Queue::push_front (TAO_Literal_Constraint const &operand)
 {
   this->operands_.push_front (operand);
 }
@@ -261,8 +260,7 @@ visit_exist (TAO_Unary_Constraint* unary_exist)
 
   // Determine if a property is defined on this offer.
 
-  CORBA::Boolean result =
-    this->props_.find (property_name) == 0;
+  CORBA::Boolean result = this->props_.find (property_name) == 0;
 
   this->queue_.push_front (TAO_Literal_Constraint (result));
   return 0;
@@ -426,8 +424,7 @@ visit_in(TAO_Binary_Constraint* binary_in)
 
           if (any != nullptr)
             {
-              CORBA::Boolean result =
-                this->sequence_does_contain (any, left_value);
+              CORBA::Boolean result = this->sequence_does_contain (any, left_value);
 
               this->queue_.dequeue_operand ();
               this->queue_.dequeue_operand ();
@@ -505,17 +502,14 @@ visit_property (TAO_Property_Constraint* literal)
 
 CORBA::Boolean
 TAO_Constraint_Evaluator::
-sequence_does_contain (CORBA::Any* sequence,
-                      TAO_Literal_Constraint& element)
+sequence_does_contain (CORBA::Any* sequence, TAO_Literal_Constraint& element)
 {
-  return this->sequence_does_contain (
-    static_cast<CORBA::Any const*> (sequence), element);
+  return this->sequence_does_contain (static_cast<CORBA::Any const*> (sequence), element);
 }
 
 CORBA::Boolean
 TAO_Constraint_Evaluator::
-sequence_does_contain (CORBA::Any const* sequence,
-                      TAO_Literal_Constraint& element)
+sequence_does_contain (CORBA::Any const* sequence, TAO_Literal_Constraint& element)
 {
   // Helper method to cast the void* value returned from the sequence
   // any into a sequence type locally compiled from idl. The sequence

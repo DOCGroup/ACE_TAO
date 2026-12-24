@@ -112,8 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("-p ") ACE_TEXT (ACE_DEFAULT_THR_LOGGING_SERVER_PORT_STR);
           l_argv[0] = thr_logging_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr const sp_5 (
-            ACE_SVC_INVOKE (ACE_Thr_Server_Logging_Acceptor));
+          ACE_Service_Object_Ptr const sp_5 (ACE_SVC_INVOKE (ACE_Thr_Server_Logging_Acceptor));
 
           if (sp_5->init (1, l_argv.data ()) == -1)
             {
@@ -127,8 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("-p ") ACE_TEXT (ACE_DEFAULT_LOGGING_SERVER_PORT_STR);
           l_argv[0] = logging_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr const sp_6 (
-            ACE_SVC_INVOKE (ACE_Server_Logging_Acceptor));
+          ACE_Service_Object_Ptr const sp_6 (ACE_SVC_INVOKE (ACE_Server_Logging_Acceptor));
 
           if (sp_6->init (1, l_argv.data ()) == -1)
             {
@@ -140,8 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           l_argv[0] = logging_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr const sp_7 (
-            ACE_SVC_INVOKE (ACE_Client_Logging_Acceptor));
+          ACE_Service_Object_Ptr const sp_7 (ACE_SVC_INVOKE (ACE_Client_Logging_Acceptor));
 
           if (sp_7->init (1, l_argv.data ()) == -1)
             {

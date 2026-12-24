@@ -195,10 +195,8 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   Basic_Content_Tester tester;
-  std::unique_ptr<ACEXML_StrCharStream> test_stream =
-    std::make_unique<ACEXML_StrCharStream> ();
-  if (test_stream->open (tester.get_test_string (),
-                         ACE_TEXT ("test_stream")) < 0)
+  std::unique_ptr<ACEXML_StrCharStream> test_stream = std::make_unique<ACEXML_StrCharStream> ();
+  if (test_stream->open (tester.get_test_string (), ACE_TEXT ("test_stream")) < 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unable to create input stream\n")));
       return -1;

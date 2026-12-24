@@ -388,9 +388,7 @@ TAO_PG_GenericFactory::populate_object_group (
 }
 
 void
-TAO_PG_GenericFactory::get_ObjectId (
-  CORBA::ULong const fcid,
-  PortableServer::ObjectId_out oid)
+TAO_PG_GenericFactory::get_ObjectId (CORBA::ULong const fcid, PortableServer::ObjectId_out oid)
 {
   // Since the POA used by the LoadManager uses the NON_RETAIN
   // policy, explicitly choose an ObjectId that is unique to a given
@@ -415,9 +413,7 @@ TAO_PG_GenericFactory::get_ObjectId (
   constexpr size_t MAX_OID_LEN = 14;
 
   char oid_str[MAX_OID_LEN] {};
-  std::sprintf (oid_str,
-                   "%ul",
-                   fcid);
+  std::sprintf (oid_str, "%ul", fcid);
 
   oid = PortableServer::string_to_ObjectId (oid_str);
 }

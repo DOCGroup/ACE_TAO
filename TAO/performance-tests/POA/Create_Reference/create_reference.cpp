@@ -173,15 +173,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
-      object_creation_test (root_poa.in (),
-                            false,
-                            options,
-                            gsf);
+      object_creation_test (root_poa.in (), false, options, gsf);
 
-      object_creation_test (child_poa.in (),
-                            true,
-                            options,
-                            gsf);
+      object_creation_test (child_poa.in (), true, options, gsf);
 
       root_poa->destroy (true, true);
 

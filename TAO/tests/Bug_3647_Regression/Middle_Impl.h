@@ -13,10 +13,7 @@ namespace Bug_3647_Regression
 class Middle_Impl : public POA_Bug_3647_Regression::Middle
 {
 public:
-  Middle_Impl (
-      Backend_ptr const backend,
-      CORBA::ORB_ptr const orb,
-      bool const verbose);
+  Middle_Impl (Backend_ptr const backend, CORBA::ORB_ptr const orb, bool const verbose);
   Middle_Impl (Middle_Impl const &) = delete;
   Middle_Impl (Middle_Impl &&) = delete;
   Middle_Impl &operator= (Middle_Impl const &) = delete;

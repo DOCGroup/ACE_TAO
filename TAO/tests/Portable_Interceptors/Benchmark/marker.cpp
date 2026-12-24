@@ -1,8 +1,7 @@
 #include "marker.h"
 
 void
-Marker::accumulate_into (ACE_Throughput_Stats &throughput,
-                         Benchmark_Method method) const
+Marker::accumulate_into (ACE_Throughput_Stats &throughput, Benchmark_Method method) const
 {
   switch (method)
     {
@@ -40,15 +39,12 @@ Marker::dump_stats (ACE_TCHAR const *msg, ACE_High_Res_Timer::global_scale_facto
 }
 
 void
-Marker::sample (ACE_hrtime_t throughput_diff,
-                ACE_hrtime_t latency_diff,
-                Benchmark_Method method)
+Marker::sample (ACE_hrtime_t throughput_diff, ACE_hrtime_t latency_diff, Benchmark_Method method)
 {
   switch (method)
     {
     case Benchmark_Method::ready:
-      this->throughput_method_ready_.sample (throughput_diff,
-                                             latency_diff);
+      this->throughput_method_ready_.sample (throughput_diff, latency_diff);
       break;
     case Benchmark_Method::authenticate:
       this->throughput_method_authenticate_.sample (throughput_diff,

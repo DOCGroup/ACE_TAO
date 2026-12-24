@@ -50,8 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      PortableInterceptor::ORBInitializer_var initializer (
-        new Server_ORBInitializer);
+      PortableInterceptor::ORBInitializer_var initializer (new Server_ORBInitializer);
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);

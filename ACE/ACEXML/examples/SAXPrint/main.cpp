@@ -107,8 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
 #endif /* USE_ZZIP */
-          std::unique_ptr<ACEXML_FileCharStream> fstm =
-            std::make_unique<ACEXML_FileCharStream> ();
+          std::unique_ptr<ACEXML_FileCharStream> fstm = std::make_unique<ACEXML_FileCharStream> ();
           if (fstm->open (filename) != 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -123,8 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   else if (url != nullptr)
     {
-      std::unique_ptr<ACEXML_HttpCharStream> ustm =
-        std::make_unique<ACEXML_HttpCharStream> ();
+      std::unique_ptr<ACEXML_HttpCharStream> ustm = std::make_unique<ACEXML_HttpCharStream> ();
       if (ustm->open (url) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -136,8 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   else
     {
-      std::unique_ptr<ACEXML_StrCharStream> sstm =
-        std::make_unique<ACEXML_StrCharStream> ();
+      std::unique_ptr<ACEXML_StrCharStream> sstm = std::make_unique<ACEXML_StrCharStream> ();
       if (sstm->open (test_string, ACE_TEXT ("test_string")) < 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

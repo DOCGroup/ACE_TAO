@@ -41,11 +41,9 @@ DynAnyAnalyzer::DynAny (CORBA::TypeCode_ptr const &tc)
 }
 
 void
-DynAnyAnalyzer::register_factory (
-  CORBA::ValueFactoryBase_var const &factory)
+DynAnyAnalyzer::register_factory (CORBA::ValueFactoryBase_var const &factory)
 {
-  factory_id const * const new_fact =
-    dynamic_cast<factory_id const *> (factory.in ());
+  factory_id const * const new_fact = dynamic_cast<factory_id const *> (factory.in ());
   if (new_fact != nullptr)
     {
       this->tab ("Registering factory for ValueType ");
@@ -74,9 +72,7 @@ DynAnyAnalyzer::get_base_types (
 
   CORBA::TypeCode_var base (base_types[0]->concrete_base_type ());
   while (base.in () != nullptr &&
-         CORBA::tk_value ==
-         (base = TAO_DynAnyFactory::strip_alias (base.in ()))
-         ->kind ())
+         CORBA::tk_value == (base = TAO_DynAnyFactory::strip_alias (base.in ())) ->kind ())
     {
       if (total_member_count != nullptr)
         {
@@ -246,9 +242,7 @@ DynAnyAnalyzer::analyze (
                     fn (dvt->current_member_name ());
                   CORBA::ULong sub_member_number = member_number;
                   CORBA::TypeCode_ptr const
-                    base = get_correct_base_type (
-                             base_types,
-                             sub_member_number);
+                    base = get_correct_base_type (base_types, sub_member_number);
                   char const * const visibility =
                     ((CORBA::PRIVATE_MEMBER ==
                       base->member_visibility (sub_member_number)) ?
@@ -506,9 +500,7 @@ DynAnyAnalyzer::analyze (
 } break;
 
 void
-DynAnyAnalyzer::analyze_basic_seq (
-  CORBA::TypeCode_ptr tc,
-  DynamicAny::DynAny_ptr da)
+DynAnyAnalyzer::analyze_basic_seq (CORBA::TypeCode_ptr tc, DynamicAny::DynAny_ptr da)
 {
   CORBA::TypeCode_var const ct (tc->content_type ());
   CORBA::TCKind const tk = ct->kind ();

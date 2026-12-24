@@ -324,9 +324,7 @@ Gateway::parse_consumer_config_file ()
         }
 
       Consumer_Dispatch_Set *dispatch_set_raw {};
-      ACE_NEW_RETURN (dispatch_set_raw,
-                      Consumer_Dispatch_Set,
-                      -1);
+      ACE_NEW_RETURN (dispatch_set_raw, Consumer_Dispatch_Set, -1);
       std::unique_ptr<Consumer_Dispatch_Set> dispatch_set (dispatch_set_raw);
 
       Event_Key const event_addr (cci_entry.connection_id_, cci_entry.type_);

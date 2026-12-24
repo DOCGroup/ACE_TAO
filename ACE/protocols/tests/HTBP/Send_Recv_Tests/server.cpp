@@ -114,8 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (notifier_file != nullptr)
     {
-      std::unique_ptr<FILE, int (*) (FILE *)> file (
-        ACE_OS::fopen (notifier_file, ACE_TEXT ("w+")), ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (notifier_file, ACE_TEXT ("w+")), ACE_OS::fclose);
       if (!file)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

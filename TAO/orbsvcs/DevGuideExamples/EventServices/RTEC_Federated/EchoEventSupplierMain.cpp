@@ -175,8 +175,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   {
                     try
                       {
-                        RtecEventChannelAdmin::SupplierAdmin_var const remote_admin =
-                          remote_ec->for_suppliers ();
+                        RtecEventChannelAdmin::SupplierAdmin_var const remote_admin = remote_ec->for_suppliers ();
                         can_connect = true;
                       }
                     catch (CORBA::UserException const &)
@@ -189,14 +188,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   {
                     gateway->init (remote_ec.in (), ec.in ());
 
-                    PortableServer::ObjectId_var const gateway_oid =
-                      poa->activate_object (gateway.in ());
-                    CORBA::Object_var const gateway_obj =
-                      poa->id_to_reference (gateway_oid.in ());
+                    PortableServer::ObjectId_var const gateway_oid = poa->activate_object (gateway.in ());
+                    CORBA::Object_var const gateway_obj = poa->id_to_reference (gateway_oid.in ());
                     RtecEventChannelAdmin::Observer_var const observer =
                       RtecEventChannelAdmin::Observer::_narrow (gateway_obj.in ());
-                    RtecEventChannelAdmin::Observer_Handle const observer_handle =
-                      ec->append_observer (observer.in ());
+                    RtecEventChannelAdmin::Observer_Handle const observer_handle = ec->append_observer (observer.in ());
                     ACE_UNUSED_ARG (observer_handle);
                     gateway_initialized = true;
                     std::cout << "Gateway initialized\n";

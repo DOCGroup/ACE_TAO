@@ -131,10 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       operation = "PortableServer::POA::create_POA";
       // Create the firstPOA under the RootPOA.
-      PortableServer::POA_var const first_poa =
-        root_poa->create_POA ("firstPOA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const first_poa = root_poa->create_POA ("firstPOA", poa_manager.in (), policies);
 
       // Creation of POAs is over. Destroy the Policy objects.
       for (CORBA::ULong i = 0;

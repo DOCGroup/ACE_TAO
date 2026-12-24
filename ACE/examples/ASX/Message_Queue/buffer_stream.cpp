@@ -78,8 +78,7 @@ public:
   Consumer &operator= (Consumer &&) = delete;
 
   /// Enqueue a message for processing by svc().
-  int put (ACE_Message_Block *mb,
-           ACE_Time_Value *tv = nullptr) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
   /// Receive messages from the producer and write them to standard output.
   int svc () override;
@@ -103,8 +102,7 @@ public:
   Filter &operator= (Filter &&) = delete;
 
   /// Change the message size before passing it downstream.
-  int put (ACE_Message_Block *mb,
-           ACE_Time_Value *tv = nullptr) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
 private:
   /// Number of lines passed through the filter.
@@ -292,11 +290,7 @@ Filter::put (ACE_Message_Block *mb,
       mb->length (mb->size ());
 
       // Prepend the line count in front of the buffer.
-      ACE_OS::sprintf (mb->rd_ptr (),
-                       ACE_SIZE_T_FORMAT_SPECIFIER_ASCII
-                       ": %s",
-                       this->count_++,
-                       buf);
+      ACE_OS::sprintf (mb->rd_ptr (), ACE_SIZE_T_FORMAT_SPECIFIER_ASCII ": %s", this->count_++, buf);
       return this->put_next (mb, tv);
     }
 }
@@ -316,30 +310,21 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
   std::unique_ptr<MT_Module> consumer_module;
   MT_Module *cm {};
 
-  ACE_NEW_RETURN (cm,
-                  MT_Module (ACE_TEXT ("Consumer"),
-                             consumer_task.get ()),
-                  -1);
+  ACE_NEW_RETURN (cm, MT_Module (ACE_TEXT ("Consumer"), consumer_task.get ()), -1);
   consumer_task.release ();
   consumer_module.reset (cm);
 
   std::unique_ptr<Filter> filter_task = std::make_unique<Filter> ();
   std::unique_ptr<MT_Module> filter_module;
   MT_Module *fm {};
-  ACE_NEW_RETURN (fm,
-                  MT_Module (ACE_TEXT ("Filter"),
-                             filter_task.get ()),
-                  -1);
+  ACE_NEW_RETURN (fm, MT_Module (ACE_TEXT ("Filter"), filter_task.get ()), -1);
   filter_task.release ();
   filter_module.reset (fm);
 
   std::unique_ptr<Producer> producer_task = std::make_unique<Producer> ();
   std::unique_ptr<MT_Module> producer_module;
   MT_Module *pm {};
-  ACE_NEW_RETURN (pm,
-                  MT_Module (ACE_TEXT ("Producer"),
-                             producer_task.get ()),
-                  -1);
+  ACE_NEW_RETURN (pm, MT_Module (ACE_TEXT ("Producer"), producer_task.get ()), -1);
   producer_task.release ();
   producer_module.reset (pm);
 

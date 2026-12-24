@@ -21,8 +21,7 @@ TAO_RequestInterceptor_Adapter_Impl::popTSC (
   TAO_ORB_Core *orb_core)
 {
   // Retrieve the thread scope current (no TSS access incurred yet).
-  TAO::PICurrent * const pi_current =
-    dynamic_cast<TAO::PICurrent *> (orb_core->pi_current ());
+  TAO::PICurrent * const pi_current = dynamic_cast<TAO::PICurrent *> (orb_core->pi_current ());
 
   // If the slot count is zero, there is nothing to copy.  Prevent any
   // copying (and hence TSS accesses) from occurring.
@@ -37,8 +36,7 @@ TAO_RequestInterceptor_Adapter_Impl::pushTSC (
   TAO_ORB_Core *orb_core)
 {
   // Retrieve the thread scope current (no TSS access incurred yet).
-  TAO::PICurrent * const pi_current =
-    dynamic_cast<TAO::PICurrent *> (orb_core->pi_current ());
+  TAO::PICurrent * const pi_current = dynamic_cast<TAO::PICurrent *> (orb_core->pi_current ());
 
   // If the slot count is zero, there is nothing to copy.  Prevent any
   // copying (and hence TSS accesses) from occurring.

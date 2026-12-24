@@ -250,21 +250,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (options.remote)
     {
       ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (options.server_port, options.server_host));
-      read_lock = std::make_unique<ACE_Remote_RLock> (ACE_TEXT ("THE_TOKEN"),
-                                                     options.ignore_deadlock,
-                                                     options.debug);
-      write_lock = std::make_unique<ACE_Remote_WLock> (ACE_TEXT ("THE_TOKEN"),
-                                                      options.ignore_deadlock,
-                                                      options.debug);
+      read_lock = std::make_unique<ACE_Remote_RLock> (ACE_TEXT ("THE_TOKEN"), options.ignore_deadlock, options.debug);
+      write_lock = std::make_unique<ACE_Remote_WLock> (ACE_TEXT ("THE_TOKEN"), options.ignore_deadlock, options.debug);
     }
   else
     {
-      read_lock = std::make_unique<ACE_Local_RLock> (ACE_TEXT ("THE_TOKEN"),
-                                                    options.ignore_deadlock,
-                                                    options.debug);
-      write_lock = std::make_unique<ACE_Local_WLock> (ACE_TEXT ("THE_TOKEN"),
-                                                     options.ignore_deadlock,
-                                                     options.debug);
+      read_lock = std::make_unique<ACE_Local_RLock> (ACE_TEXT ("THE_TOKEN"), options.ignore_deadlock, options.debug);
+      write_lock = std::make_unique<ACE_Local_WLock> (ACE_TEXT ("THE_TOKEN"), options.ignore_deadlock, options.debug);
     }
 
   Thread_Options thread_options {
@@ -278,9 +270,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_Thread_Manager mgr;
 
-  if (mgr.spawn_n (options.threads, run_thread,
-                   &thread_options,
-                   THR_BOUND | SUSPEND) == -1)
+  if (mgr.spawn_n (options.threads, run_thread, &thread_options, THR_BOUND | SUSPEND) == -1)
     {
       ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
     }

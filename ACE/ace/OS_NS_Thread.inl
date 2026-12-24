@@ -1583,12 +1583,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
         }
 
       s->sema_ = (sem_t *)
-        ACE_OS::mmap (nullptr,
-                      sizeof (ACE_sema_t),
-                      PROT_RDWR,
-                      MAP_SHARED,
-                      fd,
-                      0);
+        ACE_OS::mmap (nullptr, sizeof (ACE_sema_t), PROT_RDWR, MAP_SHARED, fd, 0);
       ACE_OS::close (fd);
       if (s->sema_ == (sem_t *) MAP_FAILED)
         {
@@ -1660,9 +1655,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   if (type == USYNC_THREAD)
     {
       // Create systemwide unique name for semaphore
-      ACE_OS::unique_name ((void const *) s,
-                            uname,
-                            ACE_UNIQUE_NAME_LEN);
+      ACE_OS::unique_name ((void const *) s, uname, ACE_UNIQUE_NAME_LEN);
       name = uname;
     }
 

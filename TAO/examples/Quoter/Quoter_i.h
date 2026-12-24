@@ -24,8 +24,7 @@ class Quoter_i: public POA_Stock::Quoter
 public:
   /// Constructor (use_LifeCycle_Service is true if the LifeCycle_Service should be used
   /// instead of the Quoter Generic_Factory
-  explicit Quoter_i (bool use_LifeCycle_Service,
-                     PortableServer::POA_ptr poa_ptr = nullptr);
+  explicit Quoter_i (bool use_LifeCycle_Service, PortableServer::POA_ptr poa_ptr = nullptr);
   ~Quoter_i () override = default;
   Quoter_i (Quoter_i const &) = delete;
   Quoter_i &operator= (Quoter_i const &) = delete;

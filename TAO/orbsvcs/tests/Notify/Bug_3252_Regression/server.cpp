@@ -67,8 +67,7 @@ load_notify (ACE_Service_Config& service_config)
         ACE_Dynamic_Service<TAO_CosNotify_Service>::instance ("testNotifyService");
       notify_service->init_service (v_orb.in ());
 
-      CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
-        notify_service->create (v_root_poa.in ());
+      CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory = notify_service->create (v_root_poa.in ());
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("got EventChannelFactory\n")));
 
       CosNotifyChannelAdmin::ChannelID id {};
@@ -78,8 +77,7 @@ load_notify (ACE_Service_Config& service_config)
         notify_factory->create_channel (initial_qos, initial_admin, id);
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("got EventChannel\n")));
 
-      CosNotifyFilter::FilterFactory_var const filter_factory =
-        event_channel->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var const filter_factory = event_channel->default_filter_factory ();
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("got FilterFactory\n")));
 
       CosNotifyFilter::Filter_var const filter = filter_factory->create_filter ("ETCL");

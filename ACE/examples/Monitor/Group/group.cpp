@@ -15,8 +15,7 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 // Monitor references from the registry are released with remove_ref().
 using Monitor_Reference = Monitor_Base_Unique_Ptr;
-using Monitor_Group_Reference = std::unique_ptr<Monitor_Group,
-                                                Monitor_Base_Deleter>;
+using Monitor_Group_Reference = std::unique_ptr<Monitor_Group, Monitor_Base_Deleter>;
 
 /// Subclass of ACE_Task_Base, meaning that the override of
 /// the svc() method below will run in a new thread when
@@ -34,21 +33,17 @@ public:
   {
     // Get the borrowed MC service singleton.
     // ACE_Dynamic_Service returns a borrowed pointer from the service repository.
-    MC_ADMINMANAGER * const mgr =
-      ACE_Dynamic_Service<Monitor_Admin_Manager>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<Monitor_Admin_Manager>::instance ("MC_ADMINMANAGER");
     if (mgr == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Monitor service is unavailable\n"), -1);
     }
 
-    Monitor_Reference cpu_monitor (
-      mgr->admin ().monitor_point ("OS/Processor/CPULoad"));
+    Monitor_Reference cpu_monitor (mgr->admin ().monitor_point ("OS/Processor/CPULoad"));
 
-    Monitor_Reference memory_monitor (
-      mgr->admin ().monitor_point ("OS/Memory/TotalUsage"));
+    Monitor_Reference memory_monitor (mgr->admin ().monitor_point ("OS/Memory/TotalUsage"));
 
-    Monitor_Reference bytes_monitor (
-      mgr->admin ().monitor_point ("OS/Network/BytesSent"));
+    Monitor_Reference bytes_monitor (mgr->admin ().monitor_point ("OS/Network/BytesSent"));
     if (cpu_monitor == nullptr || memory_monitor == nullptr || bytes_monitor == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Unable to find a monitor point\n"), -1);
@@ -85,8 +80,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
-  MC_ADMINMANAGER * const mgr =
-    ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+  MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
   if (mgr == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "Monitor service is unavailable\n"), 1);

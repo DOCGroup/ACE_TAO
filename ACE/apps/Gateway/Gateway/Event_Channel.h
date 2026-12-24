@@ -70,8 +70,7 @@ public:
 
   /// Subscribe the @c Consumer_Dispatch_Set to receive events that
   /// match @c Event_Key.
-  int subscribe (Event_Key const &event_addr,
-                 std::unique_ptr<Consumer_Dispatch_Set> cds);
+  int subscribe (Event_Key const &event_addr, std::unique_ptr<Consumer_Dispatch_Set> cds);
 
   /// Pass @a mb to the Event Channel so it can forward it to Consumers.
   virtual int put (ACE_Message_Block *mb,

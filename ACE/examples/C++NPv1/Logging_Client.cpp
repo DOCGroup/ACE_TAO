@@ -81,8 +81,7 @@ public:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   u_short const logger_port = argc > 1 ? ACE_OS::atoi (argv[1]) : 0;
-  std::string const logger_host =
-    ACE_TEXT_ALWAYS_CHAR (argc > 2 ? argv[2] : ACE_DEFAULT_SERVER_HOST);
+  std::string const logger_host = ACE_TEXT_ALWAYS_CHAR (argc > 2 ? argv[2] : ACE_DEFAULT_SERVER_HOST);
   int result {};
 
   ACE_INET_Addr server_addr;

@@ -129,9 +129,7 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
 
       do
         {
-          new_association.set_handle (ACE_OS::accept (this->get_handle (),
-                                                      addr,
-                                                      len_ptr));
+          new_association.set_handle (ACE_OS::accept (this->get_handle (), addr, len_ptr));
         }
       while (new_association.get_handle () == ACE_INVALID_HANDLE
              && restart != 0
@@ -387,8 +385,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
               if (num_addresses > 1)
               {
                 sockaddr_in *local_sockaddr {};
-                ACE_NEW_NORETURN(local_sockaddr,
-                               sockaddr_in[num_addresses - 1]);
+                ACE_NEW_NORETURN(local_sockaddr, sockaddr_in[num_addresses - 1]);
 
                 // all of the secondary addresses need the local port set
                 for (size_t i = 1; i < num_addresses; ++i)

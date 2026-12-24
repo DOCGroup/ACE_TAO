@@ -89,9 +89,7 @@ walkapp::walkapp (int argc, char **argv)
     }
 
   ACE_Argv_Type_Converter to_tchar (argc, argv);
-  ACE_Get_Opt get_opt (argc,
-                       to_tchar.get_TCHAR_argv (),
-                       ACE_TEXT ("o:c:r:t:"));
+  ACE_Get_Opt get_opt (argc, to_tchar.get_TCHAR_argv (), ACE_TEXT ("o:c:r:t:"));
   for (int option = get_opt (); option != -1; option = get_opt ())
     {
       switch (option)

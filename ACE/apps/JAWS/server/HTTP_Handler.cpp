@@ -154,12 +154,7 @@ HTTP_Handler::receive_file_error (int result)
     version = "HTTP/0.9";
   }
 
-  int buflen = std::snprintf (buffer,
-                              sizeof buffer,
-                              "%s %d %s",
-                              version,
-                              status_code,
-                              "Failed");
+  int buflen = std::snprintf (buffer, sizeof buffer, "%s %d %s", version, status_code, "Failed");
   if (buflen < 0)
   {
     return;

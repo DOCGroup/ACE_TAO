@@ -102,8 +102,7 @@ CC_Client::parse_args ()
             }
               break;
         case 'k': // read the cubit IOR from the command-line.
-          this->cc_factory_key_.reset (
-            ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ())));
+          this->cc_factory_key_.reset (ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ())));
           break;
         case 'x':
           this->shutdown_ = true;
@@ -155,11 +154,9 @@ CC_Client::run ()
 
   if(this->use_script_file_ && success == CC_SUCCESS)
     {
-      std::unique_ptr<CC_CommandList> command_list =
-        std::make_unique<CC_CommandList> ();
+      std::unique_ptr<CC_CommandList> command_list = std::make_unique<CC_CommandList> ();
       cmdlist = command_list.get ();
-      std::unique_ptr<FILE, int (*) (FILE *)> script_file (nullptr,
-                                                            ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> script_file (nullptr, ACE_OS::fclose);
 
       // Open the command file for parsing if the filename!=stdin
       if(ACE_OS::strcmp(this->script_file_, ACE_TEXT("stdin"))!=0)
@@ -203,20 +200,14 @@ CC_Client::run ()
 int
 CC_Client::run_basic_tests ()
 {
-  Test_Single_Lock_With_Mode t1 (naming_service_.get (),
-                                 CosConcurrencyControl::read);
-  Test_Single_Lock_With_Mode t2 (naming_service_.get (),
-                                 CosConcurrencyControl::write);
-  Test_Single_Lock_With_Mode t3 (naming_service_.get (),
-                                 CosConcurrencyControl::upgrade);
-  Test_Single_Lock_With_Mode t4 (naming_service_.get (),
-                                 CosConcurrencyControl::intention_read);
-  Test_Single_Lock_With_Mode t5 (naming_service_.get (),
-                                 CosConcurrencyControl::intention_write);
+  Test_Single_Lock_With_Mode t1 (naming_service_.get (), CosConcurrencyControl::read);
+  Test_Single_Lock_With_Mode t2 (naming_service_.get (), CosConcurrencyControl::write);
+  Test_Single_Lock_With_Mode t3 (naming_service_.get (), CosConcurrencyControl::upgrade);
+  Test_Single_Lock_With_Mode t4 (naming_service_.get (), CosConcurrencyControl::intention_read);
+  Test_Single_Lock_With_Mode t5 (naming_service_.get (), CosConcurrencyControl::intention_write);
   // This test should be run for several different lock mode, but
   // since we do not support
-  Test_Release_Not_Held_Lock t6 (naming_service_.get (),
-                                 CosConcurrencyControl::read);
+  Test_Release_Not_Held_Lock t6 (naming_service_.get (), CosConcurrencyControl::read);
   if (t1.run () == CC_SUCCESS &&
       t2.run () == CC_SUCCESS &&
       t3.run () == CC_SUCCESS &&
@@ -419,8 +410,7 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
                                 -1);
             }
 
-          CORBA::Object_var factory_object =
-            this->orb_->string_to_object (this->cc_factory_key_.get ());
+          CORBA::Object_var factory_object = this->orb_->string_to_object (this->cc_factory_key_.get ());
 
 #if 0
           // The test cannot currently run without the naming service.

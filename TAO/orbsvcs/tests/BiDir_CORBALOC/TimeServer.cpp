@@ -69,16 +69,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any callback_policy {};
       callback_policy <<= BiDirPolicy::BOTH;
       char const * const server_poa_name = "TelemetryServer";
-      policy_list[2] =
-        orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
-                            callback_policy);
+      policy_list[2] = orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, callback_policy);
 
-      poa = root_poa->create_POA (server_poa_name,
-                                  manager.in (),
-                                  policy_list);
+      poa = root_poa->create_POA (server_poa_name, manager.in (), policy_list);
 
-      PortableServer::ObjectId_var server_id =
-        PortableServer::string_to_ObjectId ("TimeServer");
+      PortableServer::ObjectId_var server_id = PortableServer::string_to_ObjectId ("TimeServer");
 
       Time_impl * const time_servant = new Time_impl;
       // Keep an owning servant reference until the POA has been destroyed.
@@ -89,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TimeModule::Time_var time_ref = TimeModule::Time::_narrow (object.in ());
 
       CORBA::Object_var name_obj = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow (name_obj.in ());
+      CosNaming::NamingContext_var naming_context = CosNaming::NamingContext::_narrow (name_obj.in ());
 
       if (CORBA::is_nil (naming_context.in ()))
         {

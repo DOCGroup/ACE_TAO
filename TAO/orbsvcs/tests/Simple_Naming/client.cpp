@@ -89,9 +89,7 @@ CosNaming_Client::parse_args ()
               int const requested_size = ACE_OS::atoi (get_opts.opt_arg ());
               int const size = requested_size > 0 ? requested_size : 10;
 
-              this->test_ = std::make_unique<MT_Test> (this->orbmgr_.orb (),
-                                                       this->orbmgr_.root_poa (),
-                                                       size);
+              this->test_ = std::make_unique<MT_Test> (this->orbmgr_.orb (), this->orbmgr_.root_poa (), size);
             }
 
           break;
@@ -148,8 +146,7 @@ CosNaming_Client::parse_args ()
         case 'l':
           if (this->test_ == nullptr)
             {
-              this->test_ = std::make_unique<Persistent_List_Test> (
-                this->orbmgr_.orb (), this->orbmgr_.root_poa ());
+              this->test_ = std::make_unique<Persistent_List_Test> (this->orbmgr_.orb (), this->orbmgr_.root_poa ());
             }
           break;
         default:
@@ -461,8 +458,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::Name level1;
       level1.length (1);
       level1[0].id = CORBA::string_dup ("level1_context");
-      CosNaming::NamingContext_var const level1_context =
-        root_context->bind_new_context (level1);
+      CosNaming::NamingContext_var const level1_context = root_context->bind_new_context (level1);
 
       // Create a new context.
       CosNaming::NamingContext_var const level2_context = root_context->new_context ();
@@ -470,8 +466,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       // Instantiate a dummy object and bind it under the new context.
       My_Test_Object * const impl1 = new My_Test_Object (CosNaming_Client::OBJ1_ID);
       PortableServer::ServantBase_var const safe_impl1 = impl1;
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (impl1);
+      PortableServer::ObjectId_var id_act = this->poa_->activate_object (impl1);
 
       CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
 
@@ -517,14 +512,11 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       // Unbind the object from the Naming Context and bind it back
       // in.
       root_context->unbind (test_name);
-      root_context->bind (test_name,
-                          obj1.in ());
+      root_context->bind (test_name, obj1.in ());
 
       // Create new context and rebind under the name level1/level2.
-      CosNaming::NamingContext_var const new_level2_context =
-        root_context->new_context ();
-      root_context->rebind_context (level2,
-                                  new_level2_context.in ());
+      CosNaming::NamingContext_var const new_level2_context = root_context->new_context ();
+      root_context->rebind_context (level2, new_level2_context.in ());
 
       // Bind, resolve, rebind, and resolve foo under level1/level2.
       root_context->bind (test_name,
@@ -548,8 +540,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
 
       Test_Object_var const obj2 = Test_Object::_narrow (object_act.in ());
 
-      root_context->rebind (test_name,
-                            obj2.in ());
+      root_context->rebind (test_name, obj2.in ());
       result_obj_ref = root_context->resolve (test_name);
       result_object = Test_Object::_narrow (result_obj_ref.in ());
 
@@ -563,8 +554,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "Unexpected exception in Tree test");
+      ex._tao_print_exception ("Unexpected exception in Tree test");
       return -1;
     }
 
@@ -598,8 +588,7 @@ Exceptions_Test::execute (TAO_Naming_Client &root_context)
       // Bind a dummy object foo under each context.
       My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ServantBase_var safe_impl = impl;
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (impl);
+      PortableServer::ObjectId_var id_act = this->poa_->activate_object (impl);
 
       CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
 
@@ -608,8 +597,7 @@ Exceptions_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::Name object_name;
       object_name.length (1);
       object_name[0].id = CORBA::string_dup ("foo");
-      root_context->bind (object_name,
-                          obj.in ());
+      root_context->bind (object_name, obj.in ());
       level1_context->bind (object_name,
                             obj.in ());
       level2_context->bind (object_name,
@@ -666,15 +654,13 @@ Exceptions_Test::already_bound_test (TAO_Naming_Client &root_context)
       test_name[0].id = CORBA::string_dup ("foo");
       My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ServantBase_var safe_impl = impl;
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (impl);
+      PortableServer::ObjectId_var id_act = this->poa_->activate_object (impl);
 
       CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
 
       Test_Object_var obj = Test_Object::_narrow (object_act.in ());
 
-      root_context->bind (test_name,
-                          obj.in ());
+      root_context->bind (test_name, obj.in ());
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 1) test failed\n"));
     }
   catch (CosNaming::NamingContext::AlreadyBound const &)
@@ -700,8 +686,7 @@ Exceptions_Test::already_bound_test2 (TAO_Naming_Client &root_context)
       test_name[1].id = CORBA::string_dup ("foo");
       My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ServantBase_var safe_impl = impl;
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (impl);
+      PortableServer::ObjectId_var id_act = this->poa_->activate_object (impl);
 
       CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
 
@@ -849,8 +834,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
       // Instantiate four dummy objects.
       My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ServantBase_var safe_impl = impl;
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (impl);
+      PortableServer::ObjectId_var id_act = this->poa_->activate_object (impl);
 
       CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
 
@@ -965,8 +949,7 @@ Destroy_Test::execute (TAO_Naming_Client &root_context)
       // Bind a dummy object foo under my_context.
       My_Test_Object * const impl = new My_Test_Object;
       PortableServer::ServantBase_var safe_impl = impl;
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (impl);
+      PortableServer::ObjectId_var id_act = this->poa_->activate_object (impl);
 
       CORBA::Object_var object_act = this->poa_->id_to_reference (id_act.in ());
 
@@ -975,8 +958,7 @@ Destroy_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::Name object_name;
       object_name.length (1);
       object_name[0].id = CORBA::string_dup ("foo");
-      my_context->bind (object_name,
-                            obj.in ());
+      my_context->bind (object_name, obj.in ());
 
       // Do the testing.
       not_empty_test (my_context);
@@ -1047,8 +1029,7 @@ Persistent_Test_Begin::execute (TAO_Naming_Client &root_context)
       test_name[0].id = CORBA::string_dup ("level1");
 
       // Create and bind a naming context under the <root> context.
-      CosNaming::NamingContext_var level1_context =
-        root_context->bind_new_context (test_name);
+      CosNaming::NamingContext_var level1_context = root_context->bind_new_context (test_name);
 
       // Create and bind a naming context under <level1> context.
       test_name[0].id = CORBA::string_dup ("level2");
@@ -1097,11 +1078,9 @@ Persistent_Test_End::execute (TAO_Naming_Client &root_context)
 
       // Convert stringified ior we got from <Persistent_Test_Begin>
       // for <level1> Naming Context to Naming Context reference.
-      CORBA::Object_var obj =
-        orb_->string_to_object (this->ior_.c_str ());
+      CORBA::Object_var obj = orb_->string_to_object (this->ior_.c_str ());
 
-      CosNaming::NamingContext_var level1_context =
-        CosNaming::NamingContext::_narrow (obj.in ());
+      CosNaming::NamingContext_var level1_context = CosNaming::NamingContext::_narrow (obj.in ());
 
       if (CORBA::is_nil (level1_context.in ()))
         {
@@ -1119,8 +1098,7 @@ Persistent_Test_End::execute (TAO_Naming_Client &root_context)
       test_name.length (2);
       test_name[0].id = CORBA::string_dup ("level1");
       test_name[1].id = CORBA::string_dup ("level2");
-      CORBA::Object_var obj2 =
-        root_context->resolve (test_name);
+      CORBA::Object_var obj2 = root_context->resolve (test_name);
 
       // Make sure we got the same answer through both methods.
       if (obj2->_is_equivalent (obj.in ()))
@@ -1236,18 +1214,12 @@ Persistent_List_Test::execute (TAO_Naming_Client &root_context)
       name4.length (1);
       name4[0].id = CORBA::string_dup ("foo4");
 
-      level1_context->bind (name1,
-                          obj.in ());
-      level1_context->bind (name2,
-                          obj.in ());
-      level1_context->bind (name3,
-                          obj.in ());
-      level1_context->bind (name4,
-                          obj.in ());
+      level1_context->bind (name1, obj.in ());
+      level1_context->bind (name2, obj.in ());
+      level1_context->bind (name3, obj.in ());
+      level1_context->bind (name4, obj.in ());
 
-      level1_context->list (0,
-                            bindings_list.out (),
-                            iter.out ());
+      level1_context->list (0, bindings_list.out (), iter.out ());
       if (CORBA::is_nil (iter.in ())
           || bindings_list->length () != 0)
         {

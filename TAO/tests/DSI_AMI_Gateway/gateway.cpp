@@ -54,8 +54,7 @@ test_exception_holder_copy ()
 {
   TAO_AMH_DSI_Exception_Holder original (new CORBA::UNKNOWN ());
   CORBA::ValueBase_var copy (original._copy_value ());
-  TAO_AMH_DSI_Exception_Holder * const copied_holder =
-    TAO_AMH_DSI_Exception_Holder::_downcast (copy.in ());
+  TAO_AMH_DSI_Exception_Holder * const copied_holder = TAO_AMH_DSI_Exception_Holder::_downcast (copy.in ());
 
   if (copied_holder == nullptr)
   {

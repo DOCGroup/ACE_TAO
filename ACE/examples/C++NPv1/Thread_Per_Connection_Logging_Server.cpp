@@ -45,8 +45,7 @@ Thread_Per_Connection_Logging_Server::handle_connections ()
                    // Pointer to function entry point.
                   Thread_Per_Connection_Logging_Server::run_svc,
                    // <run_svc> parameter.
-                  thread_args.get (),
-                  THR_DETACHED | THR_SCOPE_SYSTEM) == -1)
+                  thread_args.get (), THR_DETACHED | THR_SCOPE_SYSTEM) == -1)
   {
     return -1;
   }

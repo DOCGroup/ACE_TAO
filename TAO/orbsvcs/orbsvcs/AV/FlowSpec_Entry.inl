@@ -202,8 +202,7 @@ TAO_FlowSpec_Entry::get_local_control_addr ()
 
 ACE_INLINE
 void
-TAO_FlowSpec_Entry::set_local_sec_addrs (
-  std::vector<std::string> const &addresses)
+TAO_FlowSpec_Entry::set_local_sec_addrs (std::vector<std::string> const &addresses)
 {
   this->local_sec_addrs_ = addresses;
 }
@@ -224,8 +223,7 @@ TAO_FlowSpec_Entry::num_local_sec_addrs () const
 
 ACE_INLINE
 void
-TAO_FlowSpec_Entry::set_peer_sec_addrs (
-  std::vector<std::string> const &addresses)
+TAO_FlowSpec_Entry::set_peer_sec_addrs (std::vector<std::string> const &addresses)
 {
   this->peer_sec_addrs_ = addresses;
 }

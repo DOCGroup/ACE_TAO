@@ -198,8 +198,7 @@ TAO_FT_Invocation_Endpoint_Selector::try_connect (
 }
 
 bool
-TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (
-    TAO_Profile const * const pfile) const
+TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (TAO_Profile const * const pfile) const
 {
   if (!pfile)
   {
@@ -210,8 +209,7 @@ TAO_FT_Invocation_Endpoint_Selector::check_profile_for_primary (
   tagged_component.tag = IOP::TAG_FT_PRIMARY;
 
   // Get the tagged component from the  profile
-  TAO_Tagged_Components const &pfile_tagged =
-    pfile->tagged_components ();
+  TAO_Tagged_Components const &pfile_tagged = pfile->tagged_components ();
 
   // Search for the TaggedComponent that we want
   if (pfile_tagged.get_component (tagged_component) != 1)

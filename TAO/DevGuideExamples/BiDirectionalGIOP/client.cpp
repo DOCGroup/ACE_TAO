@@ -55,18 +55,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies.length (1);
       CORBA::Any policy_value;
       policy_value <<= BiDirPolicy::BOTH;
-      policies[0] = orb->create_policy (
-        BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, policy_value);
+      policies[0] = orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE, policy_value);
       PortableServer::POA_var const poa (root_poa->create_POA ("bidirPOA", poa_manager.in (), policies));
       policies[0]->destroy ();
       poa_manager->activate ();
 
       object = orb->string_to_object (options.ior.c_str ());
       Simple_var const server (Simple::_narrow (object.in ()));
-      PortableServer::Servant_var<Callback_i> const callback_servant (
-        new Callback_i (orb.in ()));
-      PortableServer::ObjectId_var const id (
-        poa->activate_object (callback_servant.in ()));
+      PortableServer::Servant_var<Callback_i> const callback_servant (new Callback_i (orb.in ()));
+      PortableServer::ObjectId_var const id (poa->activate_object (callback_servant.in ()));
       object = poa->id_to_reference (id.in ());
       Callback_var const callback (Callback::_narrow (object.in ()));
 

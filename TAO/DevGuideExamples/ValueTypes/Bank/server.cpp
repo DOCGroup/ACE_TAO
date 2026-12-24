@@ -119,22 +119,15 @@ public:
 
 int write_ior (ACE_TCHAR const *filename, char const *ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
   if (!output_file)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                       filename),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
   }
 
   if (ACE_OS::fprintf (output_file.get (), "%s", ior) < 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Cannot write IOR to output file: %s"),
-                       filename),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot write IOR to output file: %s"), filename), -1);
   }
 
   return 0;

@@ -153,9 +153,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   PortableServer::POA_ptr poa)
 {
   TAO_Notify_Tests_StructuredPushSupplier* supplier {};
-  ACE_NEW_THROW_EX (supplier,
-    TAO_Notify_Tests_StructuredPushSupplier (),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
   supplier->connect (admin);
@@ -217,8 +215,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
           }
 
-          CosNotifyChannelAdmin::SupplierAdmin_var admin =
-            create_supplieradmin (ec.in ());
+          CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
           if (!CORBA::is_nil (admin.in ()))
             {
               TAO_Notify_Tests_StructuredPushSupplier* const supplier =

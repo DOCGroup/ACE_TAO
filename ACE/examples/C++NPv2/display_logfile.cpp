@@ -28,8 +28,7 @@ public:
     this->open (name,
                 &task_, // Initialize writer-side task.
                 nullptr, // Ignore reader-side task.
-                nullptr,
-                ACE_Module<ACE_SYNCH>::M_DELETE_READER);
+                nullptr, ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
   TASK task_;
@@ -137,19 +136,13 @@ public:
         ACE_Message_Block *temp {};
         ACE_NEW_RETURN (temp, ACE_Message_Block (length, MB_TEXT), 0);
         ACE_Message_Block_Unique_Ptr temp_owner {temp};
-        ACE_NEW_RETURN (temp,
-                        ACE_Message_Block (2 * sizeof (ACE_CDR::Long), MB_TIME),
-                        0);
+        ACE_NEW_RETURN (temp, ACE_Message_Block (2 * sizeof (ACE_CDR::Long), MB_TIME), 0);
         temp->cont (temp_owner.release ());
         temp_owner.reset (temp);
-        ACE_NEW_RETURN (temp,
-                        ACE_Message_Block (sizeof (ACE_CDR::Long), MB_PID),
-                        0);
+        ACE_NEW_RETURN (temp, ACE_Message_Block (sizeof (ACE_CDR::Long), MB_PID), 0);
         temp->cont (temp_owner.release ());
         temp_owner.reset (temp);
-        ACE_NEW_RETURN (temp,
-                        ACE_Message_Block (sizeof (ACE_CDR::Long), MB_TYPE),
-                        0);
+        ACE_NEW_RETURN (temp, ACE_Message_Block (sizeof (ACE_CDR::Long), MB_TYPE), 0);
         temp->cont (temp_owner.release ());
         temp_owner.reset (temp);
         head_owner->cont (temp_owner.release ());
@@ -220,8 +213,7 @@ public:
     this->open (ACE_TEXT ("Logrec Reader"),
                 &task_, // Initialize writer-side.
                 nullptr, // Ignore reader-side.
-                nullptr,
-                ACE_Module<ACE_SYNCH>::M_DELETE_READER);
+                nullptr, ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
 private:
   Logrec_Reader task_;

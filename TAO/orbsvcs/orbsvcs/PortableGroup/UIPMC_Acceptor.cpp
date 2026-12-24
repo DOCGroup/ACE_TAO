@@ -193,23 +193,16 @@ TAO_UIPMC_Acceptor::open (
   this->endpoint_count_ = 1;  // Only one hostname to store
 
   ACE_INET_Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
 
-  if (this->hostname (orb_core,
-                      addr,
-                      this->hosts_[0],
-                      specified_hostname) != 0)
+  if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname) != 0)
   {
     return -1;
   }

@@ -52,13 +52,11 @@ Policy_Tester::init (int argc,
       // IOR File Name Option.
       if (0 != (arg = arg_shifter.get_the_parameter (ACE_TEXT("-POAConfigFile"))))
         {
-          this->rt_poa_properties_ =
-            RT_Properties::read_from (ACE_TString (arg));
+          this->rt_poa_properties_ = RT_Properties::read_from (ACE_TString (arg));
         }
       else if (0 != (arg = arg_shifter.get_the_parameter (ACE_TEXT("-ObjectConfigFile"))))
         {
-          this->rt_object_properties_ =
-            RT_Properties::read_from (ACE_TString (arg));
+          this->rt_object_properties_ = RT_Properties::read_from (ACE_TString (arg));
         }
       else if (0 != (arg = arg_shifter.get_the_parameter (ACE_TEXT("-BaseObjectIOR"))))
         {
@@ -84,8 +82,7 @@ Policy_Tester::init (int argc,
 
   if (!this->rt_poa_properties_ || !this->rt_object_properties_)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Configuration file missing!")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Configuration file missing!")));
       return -1;
     }
 
@@ -152,10 +149,7 @@ Policy_Tester::create_objects ()
 
   PortableServer::POAManager_var const poa_mgr {};
 
-  object =
-    this->poa_->create_POA ("Child_POA",
-                            poa_mgr.in (),
-                            poa_policy_list);
+  object = this->poa_->create_POA ("Child_POA", poa_mgr.in (), poa_policy_list);
 
   this->child_poa_ =
     RTPortableServer::POA::_narrow (object.in ());

@@ -98,8 +98,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       if (!pass_options.pass1 && !pass_options.pass2)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> load_file (
-            ACE_OS::fopen ("loadtest.xml", "r"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> load_file (ACE_OS::fopen ("loadtest.xml", "r"), ACE_OS::fclose);
           if (load_file)
             {
               pass_options.pass2 = true;
@@ -122,8 +121,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       policies[0] = poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
-      PortableServer::POA_var const persistent_poa = poa->create_POA (
-        "PersistentPOA", manager.in (), policies);
+      PortableServer::POA_var const persistent_poa = poa->create_POA ("PersistentPOA", manager.in (), policies);
 
       policies[0]->destroy ();
 
@@ -132,8 +130,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           CosNotifyChannelAdmin::EventChannelFactory_var const cosecf =
             TAO_Notify_EventChannelFactory_i::create (persistent_poa.in ());
 
-          NotifyExt::EventChannelFactory_var const ecf =
-            NotifyExt::EventChannelFactory::_narrow (cosecf.in ());
+          NotifyExt::EventChannelFactory_var const ecf = NotifyExt::EventChannelFactory::_narrow (cosecf.in ());
 
           if (CORBA::is_nil (ecf.in ()))
           {
@@ -174,8 +171,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           adminprops.length (index);
 
           CosNotifyChannelAdmin::ChannelID ecid {};
-          CosNotifyChannelAdmin::EventChannel_var ec =
-            ecf->create_channel (qosprops, adminprops, ecid);
+          CosNotifyChannelAdmin::EventChannel_var ec = ecf->create_channel (qosprops, adminprops, ecid);
 
           CosNotifyChannelAdmin::AdminID consumer_admin_id {};
           CosNotifyChannelAdmin::ConsumerAdmin_var ca =
@@ -275,8 +271,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           // Create a new factory, which should load itself from loadtest.xml.
           CosNotifyChannelAdmin::EventChannelFactory_var const cosecf =
             TAO_Notify_EventChannelFactory_i::create (persistent_poa.in ());
-          NotifyExt::EventChannelFactory_var const ecf =
-            NotifyExt::EventChannelFactory::_narrow (cosecf.in ());
+          NotifyExt::EventChannelFactory_var const ecf = NotifyExt::EventChannelFactory::_narrow (cosecf.in ());
           if (CORBA::is_nil (ecf.in ()))
           {
             return -1;

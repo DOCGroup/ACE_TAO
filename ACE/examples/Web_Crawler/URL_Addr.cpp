@@ -104,16 +104,13 @@ ACE_URL_Addr::string_to_addr (ACE_TCHAR const *s,
       if (port_start == std::basic_string<ACE_TCHAR>::npos)
         {
           // Assume it's an ip-address or ip-number.
-          result = this->ACE_INET_Addr::set (ACE_DEFAULT_HTTP_PORT,
-                                             parsed_address.c_str ());
+          result = this->ACE_INET_Addr::set (ACE_DEFAULT_HTTP_PORT, parsed_address.c_str ());
         }
       else
         {
-          u_short const port = static_cast<u_short> (
-            ACE_OS::atoi (parsed_address.c_str () + port_start + 1));
+          u_short const port = static_cast<u_short> (ACE_OS::atoi (parsed_address.c_str () + port_start + 1));
           parsed_address.resize (port_start);
-          result = this->ACE_INET_Addr::set (port,
-                                             parsed_address.c_str ());
+          result = this->ACE_INET_Addr::set (port, parsed_address.c_str ());
         }
 
       if (result == 0)

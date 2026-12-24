@@ -190,8 +190,7 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
       TAO_EC_Event_Channel_Attributes attr (root_poa.in (),
                                             root_poa.in ());
 
-      std::unique_ptr<TAO_EC_Event_Channel> ec_impl =
-        std::make_unique<TAO_EC_Event_Channel> (attr);
+      std::unique_ptr<TAO_EC_Event_Channel> ec_impl = std::make_unique<TAO_EC_Event_Channel> (attr);
 
       ec_impl->activate ();
 
@@ -296,17 +295,11 @@ ECT_Throughput::connect_consumers
       std::string const name = std::string ("consumer_")
         + (i < 10 ? "0" : "") + std::to_string (i);
 
-      this->consumers_[i] = std::make_unique<Test_Consumer> (
-        *this,
-        this->options_.n_suppliers);
+      this->consumers_[i] = std::make_unique<Test_Consumer> (*this, this->options_.n_suppliers);
 
       int const start = this->options_.consumer_type_start + i * this->options_.consumer_type_shift;
 
-      this->consumers_[i]->connect (scheduler,
-                                    name.c_str (),
-                                    start,
-                                    this->options_.consumer_type_count,
-                                    channel);
+      this->consumers_[i]->connect (scheduler, name.c_str (), start, this->options_.consumer_type_count, channel);
     }
 }
 
@@ -344,8 +337,7 @@ ECT_Throughput::activate_suppliers ()
 
   for (int i {}; i < this->options_.n_suppliers; ++i)
     {
-      if (this->suppliers_[i]->activate (this->options_.thr_create_flags,
-                                         1, 0, priority) == -1)
+      if (this->suppliers_[i]->activate (this->options_.thr_create_flags, 1, 0, priority) == -1)
         {
           ACE_ERROR ((LM_ERROR,
                       "Cannot activate thread for supplier %d\n",

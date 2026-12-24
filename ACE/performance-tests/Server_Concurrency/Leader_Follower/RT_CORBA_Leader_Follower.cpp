@@ -386,8 +386,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   test_timer.elapsed_time (elapsed_time);
 
-  double const elapsed_time_per_invocation =
-    static_cast<double> (elapsed_time) / number_of_messages;
+  double const elapsed_time_per_invocation = static_cast<double> (elapsed_time) / number_of_messages;
 
   if (elapsed_time_per_invocation > 0.0)
     {

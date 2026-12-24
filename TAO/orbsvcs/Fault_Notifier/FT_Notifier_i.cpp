@@ -484,8 +484,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_structured_fault_
 
   ///////////////////////////////////////
   // Assign an ID, populate the ProxyInfo
-  FT::FaultNotifier::ConsumerId const result =
-    static_cast<FT::FaultNotifier::ConsumerId> (info_pos);
+  FT::FaultNotifier::ConsumerId const result = static_cast<FT::FaultNotifier::ConsumerId> (info_pos);
   ProxyInfo & info = this->proxy_infos_[info_pos];
   info.proxyVar_
       = this->consumer_admin_->obtain_notification_push_supplier (
@@ -546,8 +545,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_sequence_fault_co
 
   ///////////////////////////////////////
   // Assign an ID, populate the ProxyInfo
-  FT::FaultNotifier::ConsumerId const result =
-    static_cast<FT::FaultNotifier::ConsumerId> (info_pos);
+  FT::FaultNotifier::ConsumerId const result = static_cast<FT::FaultNotifier::ConsumerId> (info_pos);
   ProxyInfo & info = this->proxy_infos_[info_pos];
   info.proxyVar_
     = this->consumer_admin_->obtain_notification_push_supplier (

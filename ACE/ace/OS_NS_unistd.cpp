@@ -162,13 +162,9 @@ ACE_OS::argv_to_string (int argc,
           size_t const quotes = std::count (temp, temp + length, ACE_TEXT ('"'));
           ACE_TCHAR *const quoted =
 #if defined (ACE_HAS_ALLOC_HOOKS)
-            static_cast<ACE_TCHAR *> (
-              ACE_Allocator::instance ()->malloc (
-                (length + quotes + 3) * sizeof (ACE_TCHAR)));
+            static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc ((length + quotes + 3) * sizeof (ACE_TCHAR)));
 #else
-            static_cast<ACE_TCHAR *> (
-              ACE_OS::malloc (
-                (length + quotes + 3) * sizeof (ACE_TCHAR)));
+            static_cast<ACE_TCHAR *> (ACE_OS::malloc ((length + quotes + 3) * sizeof (ACE_TCHAR)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
           if (quoted == nullptr)
             {
@@ -527,10 +523,7 @@ ACE_OS::pread (ACE_HANDLE handle,
 
   // Remember the original file pointer position
   LONG original_high_position {};
-  DWORD original_low_position = ::SetFilePointer (handle,
-                                                  0,
-                                                  &original_high_position,
-                                                  FILE_CURRENT);
+  DWORD original_low_position = ::SetFilePointer (handle, 0, &original_high_position, FILE_CURRENT);
 
   if (original_low_position == INVALID_SET_FILE_POINTER
       && GetLastError () != NO_ERROR)
@@ -675,10 +668,7 @@ ACE_OS::pwrite (ACE_HANDLE handle,
 
   // Remember the original file pointer position
   LONG original_high_position {};
-  DWORD original_low_position = ::SetFilePointer (handle,
-                                                  0,
-                                                  &original_high_position,
-                                                  FILE_CURRENT);
+  DWORD original_low_position = ::SetFilePointer (handle, 0, &original_high_position, FILE_CURRENT);
 
   if (original_low_position == INVALID_SET_FILE_POINTER
       && GetLastError () != NO_ERROR)
@@ -882,12 +872,11 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
     {
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_ALLOCATOR_RETURN(argp,
-                           static_cast<ACE_TCHAR *>(ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
+                           static_cast<ACE_TCHAR *> (
+                             ACE_Allocator::instance()->malloc(sizeof (ACE_TCHAR) * (cp - buf + 1))),
                            -1);
 #else
-      ACE_NEW_RETURN (argp,
-                      ACE_TCHAR[cp - buf + 1],
-                      -1);
+      ACE_NEW_RETURN (argp, ACE_TCHAR[cp - buf + 1], -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
     }
 

@@ -133,12 +133,9 @@ Cubit_Task::initialize_orb ()
             return -1;
           }
           ACE_Barrier *barrier {};
-          ACE_NEW_RETURN (barrier,
-                          ACE_Barrier (GLOBALS::instance ()->num_of_objs + 1),
-                          -1);
+          ACE_NEW_RETURN (barrier, ACE_Barrier (GLOBALS::instance ()->num_of_objs + 1), -1);
           GLOBALS::instance ()->barrier_.reset (barrier);
-          ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon,
-                                    GLOBALS::instance ()->ready_mtx_, 1));
+          ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ready_mon, GLOBALS::instance ()->ready_mtx_, 1));
           GLOBALS::instance ()->ready_ = 1;
           GLOBALS::instance ()->ready_cnd_.broadcast ();
         }

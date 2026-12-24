@@ -95,9 +95,7 @@ Async_Timer_Queue::schedule (u_int microsecs)
 
   // Transfer ownership before scheduling because a timer can expire immediately.
   ACE_Event_Handler *const raw_handler = eh.release ();
-  long const tid = this->tq_.schedule (raw_handler,
-                                       raw_handler,
-                                       ACE_OS::gettimeofday () + tv);
+  long const tid = this->tq_.schedule (raw_handler, raw_handler, ACE_OS::gettimeofday () + tv);
 
   if (tid == -1)
     {
@@ -121,8 +119,7 @@ Async_Timer_Queue::cancel (long timer_id)
       return;
     }
 
-  std::unique_ptr<ACE_Event_Handler> canceled_handler (
-    static_cast<ACE_Event_Handler *> (const_cast<void *> (act)));
+  std::unique_ptr<ACE_Event_Handler> canceled_handler (static_cast<ACE_Event_Handler *> (const_cast<void *> (act)));
 }
 
 // Schedule timer hook method.  This method is called from the driver.
@@ -209,10 +206,7 @@ register_signal_handlers ()
 
   // Register SIGINT (note that system calls will be restarted
   // automatically).
-  ACE_Sig_Action sigint (&signal_handler,
-                         SIGINT,
-                         ss,
-                         SA_RESTART);
+  ACE_Sig_Action sigint (&signal_handler, SIGINT, ss, SA_RESTART);
   ACE_UNUSED_ARG (sigint);
 }
 
@@ -242,31 +236,19 @@ Async_Timer_Queue_Test_Driver::init ()
 
   // Initialize <Command> objects with their corresponding <Input_Task> methods.
   CMD *raw_schedule_cmd {};
-  ACE_NEW_RETURN (raw_schedule_cmd,
-                  CMD (*Async_Timer_Queue::instance (),
-                       &Async_Timer_Queue::schedule_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_schedule_cmd, CMD (*Async_Timer_Queue::instance (), &Async_Timer_Queue::schedule_timer), -1);
   schedule_cmd_.reset (raw_schedule_cmd);
 
   CMD *raw_cancel_cmd {};
-  ACE_NEW_RETURN (raw_cancel_cmd,
-                  CMD (*Async_Timer_Queue::instance (),
-                       &Async_Timer_Queue::cancel_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_cancel_cmd, CMD (*Async_Timer_Queue::instance (), &Async_Timer_Queue::cancel_timer), -1);
   cancel_cmd_.reset (raw_cancel_cmd);
 
   CMD *raw_list_cmd {};
-  ACE_NEW_RETURN (raw_list_cmd,
-                  CMD (*Async_Timer_Queue::instance (),
-                       &Async_Timer_Queue::list_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_list_cmd, CMD (*Async_Timer_Queue::instance (), &Async_Timer_Queue::list_timer), -1);
   list_cmd_.reset (raw_list_cmd);
 
   CMD *raw_shutdown_cmd {};
-  ACE_NEW_RETURN (raw_shutdown_cmd,
-                  CMD (*Async_Timer_Queue::instance (),
-                       &Async_Timer_Queue::shutdown_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_shutdown_cmd, CMD (*Async_Timer_Queue::instance (), &Async_Timer_Queue::shutdown_timer), -1);
   shutdown_cmd_.reset (raw_shutdown_cmd);
 
   register_signal_handlers ();

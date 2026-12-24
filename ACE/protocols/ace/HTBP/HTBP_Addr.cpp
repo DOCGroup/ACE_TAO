@@ -56,9 +56,7 @@ ACE::HTBP::Addr::addr_to_string (ACE_TCHAR buffer[],
   {
     return -1;
   }
-  ACE_OS::strsncpy (buffer,
-                    ACE_TEXT_CHAR_TO_TCHAR(htid_.c_str()),
-                    size);
+  ACE_OS::strsncpy (buffer, ACE_TEXT_CHAR_TO_TCHAR(htid_.c_str()), size);
   return 0;
 }
 

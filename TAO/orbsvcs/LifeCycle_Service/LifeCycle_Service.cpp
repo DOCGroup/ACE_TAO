@@ -57,14 +57,11 @@ Life_Cycle_Service_Server::init (int argc,
   this->parse_args (command.get_argc (), command.get_TCHAR_argv ());
 
   Life_Cycle_Service_i *servant {};
-  ACE_NEW_RETURN (servant,
-                  Life_Cycle_Service_i (this->debug_level_),
-                  -1);
+  ACE_NEW_RETURN (servant, Life_Cycle_Service_i (this->debug_level_), -1);
   PortableServer::ServantBase_var servant_owner (servant);
 
   // Activate the object.
-  CORBA::String_var str  =
-    this->orb_manager_.activate (servant);
+  CORBA::String_var str  = this->orb_manager_.activate (servant);
 
   if (this->debug_level_ >= 2)
   {
@@ -81,8 +78,7 @@ Life_Cycle_Service_Server::init (int argc,
         }
 
       // Get the Naming Service object reference.
-      CORBA::Object_var naming_obj_var =
-        this->orb_manager_.orb ()->resolve_initial_references ("NameService");
+      CORBA::Object_var naming_obj_var = this->orb_manager_.orb ()->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj_var.in ()))
         {
@@ -111,8 +107,7 @@ Life_Cycle_Service_Server::init (int argc,
 
       CORBA::Object_var const tmp = servant->_this ();
 
-      this->namingContext_var_->bind (life_cycle_service_name,
-                                      tmp.in ());
+      this->namingContext_var_->bind (life_cycle_service_name, tmp.in ());
 
       if (this->debug_level_ >= 2)
         {

@@ -69,8 +69,7 @@ private:
     }
   };
 
-  using Timeout_Handler_Unique_Ptr =
-    std::unique_ptr<TAO_Asynch_Timeout_Handler, Timeout_Handler_Deleter>;
+  using Timeout_Handler_Unique_Ptr = std::unique_ptr<TAO_Asynch_Timeout_Handler, Timeout_Handler_Deleter>;
 
   /// Stub for the call back method in the Reply Handler.
   TAO_Reply_Handler_Stub const reply_handler_stub_;

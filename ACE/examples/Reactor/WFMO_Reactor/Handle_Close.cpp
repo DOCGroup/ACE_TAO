@@ -212,16 +212,12 @@ create_reactor ()
   if (opt_wfmo_reactor)
     {
 #if defined (ACE_WIN32)
-      ACE_NEW_RETURN (impl_raw,
-                      ACE_WFMO_Reactor,
-                      nullptr);
+      ACE_NEW_RETURN (impl_raw, ACE_WFMO_Reactor, nullptr);
 #endif /* ACE_WIN32 */
     }
   else if (opt_select_reactor)
     {
-      ACE_NEW_RETURN (impl_raw,
-                      ACE_Select_Reactor,
-                      nullptr);
+      ACE_NEW_RETURN (impl_raw, ACE_Select_Reactor, nullptr);
     }
   else
     {
@@ -233,10 +229,7 @@ create_reactor ()
 
   std::unique_ptr<ACE_Reactor_Impl> impl (impl_raw);
   ACE_Reactor *reactor_raw {};
-  ACE_NEW_RETURN (reactor_raw,
-                  ACE_Reactor (impl.get (),
-                               true),
-                  nullptr);
+  ACE_NEW_RETURN (reactor_raw, ACE_Reactor (impl.get (), true), nullptr);
   impl.release ();
 
   return reactor_raw;

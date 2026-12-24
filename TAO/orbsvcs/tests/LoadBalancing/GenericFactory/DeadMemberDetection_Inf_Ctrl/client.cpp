@@ -47,9 +47,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
   return 0;
 }
 
-static int dead_member_rr_test (CORBA::ORB_ptr orb,
-                                Client_Options const &options,
-                                Test::Simple_ptr direct_simple)
+static int dead_member_rr_test (CORBA::ORB_ptr orb, Client_Options const &options, Test::Simple_ptr direct_simple)
 {
   int status {};
 
@@ -59,11 +57,9 @@ static int dead_member_rr_test (CORBA::ORB_ptr orb,
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
       if (iter != 1)
       {
-        CORBA::Object_var tmp =
-          orb->string_to_object (options.group_ior);
+        CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
-        Test::Simple_var simple =
-          Test::Simple::_narrow (tmp.in ());
+        Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
         if (CORBA::is_nil (simple.in ()))
           {
@@ -73,8 +69,7 @@ static int dead_member_rr_test (CORBA::ORB_ptr orb,
             return 1;
           }
 
-        CORBA::String_var the_string =
-          simple->get_string ();
+        CORBA::String_var the_string = simple->get_string ();
         std::string const location (the_string.in ());
 
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request handled by object at <%C>\n"),
@@ -129,11 +124,9 @@ static int hang_member_rr_test (CORBA::ORB_ptr orb,
     try {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.group_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
-      Test::Simple_var simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (simple.in ()))
         {
@@ -143,8 +136,7 @@ static int hang_member_rr_test (CORBA::ORB_ptr orb,
           return 1;
         }
 
-      CORBA::String_var the_string =
-        simple->get_string ();
+      CORBA::String_var the_string = simple->get_string ();
       std::string const location (the_string.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request handled by object at <%C>\n"),
@@ -216,11 +208,9 @@ static int dead_member_rand_test (CORBA::ORB_ptr orb,
     try {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.group_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
-      Test::Simple_var simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (simple.in ()))
         {
@@ -230,8 +220,7 @@ static int dead_member_rand_test (CORBA::ORB_ptr orb,
           return 1;
         }
 
-      CORBA::String_var the_string =
-        simple->get_string ();
+      CORBA::String_var the_string = simple->get_string ();
       std::string const location (the_string.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request handled by object at <%C>\n"),
@@ -291,11 +280,9 @@ static int hang_member_rand_test (CORBA::ORB_ptr orb,
     try {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.group_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
-      Test::Simple_var simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (simple.in ()))
         {
@@ -305,8 +292,7 @@ static int hang_member_rand_test (CORBA::ORB_ptr orb,
           return 1;
         }
 
-      CORBA::String_var the_string =
-        simple->get_string ();
+      CORBA::String_var the_string = simple->get_string ();
       std::string const location (the_string.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request handled by object at <%C>\n"),
@@ -380,19 +366,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.direct_obj2_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.direct_obj2_ior);
 
-      Test::Simple_var direct_simple =
-        Test::Simple::_narrow (tmp.in ());
+      Test::Simple_var direct_simple = Test::Simple::_narrow (tmp.in ());
 
       if (CORBA::is_nil (direct_simple.in ()))
         {

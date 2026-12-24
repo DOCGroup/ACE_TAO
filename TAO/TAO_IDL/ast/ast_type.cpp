@@ -368,9 +368,7 @@ bool
 AST_Type::match_names (AST_Type *t,
                        std::vector<AST_Type *> const &list) const
 {
-  return std::any_of (list.begin (),
-                      list.end (),
-                      [t] (AST_Type *type)
+  return std::any_of (list.begin (), list.end (), [t] (AST_Type *type)
                       {
                         return t->full_name () == type->full_name ();
                       });

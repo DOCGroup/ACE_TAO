@@ -48,8 +48,7 @@ FT_EventService::run (int argc, ACE_TCHAR *argv [])
 
       if (result == 0)
         {
-          CORBA::Object_var const root_poa_object =
-            this->orb_->resolve_initial_references ("RootPOA");
+          CORBA::Object_var const root_poa_object = this->orb_->resolve_initial_references ("RootPOA");
           if (CORBA::is_nil (root_poa_object.in ()))
             {
               ORBSVCS_ERROR ((LM_ERROR,
@@ -59,14 +58,12 @@ FT_EventService::run (int argc, ACE_TCHAR *argv [])
 
           if (result == 0)
             {
-              PortableServer::POA_var const root_poa =
-                PortableServer::POA::_narrow (root_poa_object.in ());
+              PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (root_poa_object.in ());
 
               PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
               poa_manager->activate ();
 
-              CORBA::Object_var const naming_obj =
-                this->orb_->resolve_initial_references ("NameService");
+              CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
               if (CORBA::is_nil (naming_obj.in ()))
                 {
                   ORBSVCS_ERROR ((LM_ERROR,
@@ -82,8 +79,7 @@ FT_EventService::run (int argc, ACE_TCHAR *argv [])
                   this->setup_scheduler (naming_context.in ());
 
                   TAO_FTEC_Event_Channel ec (this->orb_, root_poa);
-                  FtRtecEventChannelAdmin::EventChannel_var const ec_ior =
-                    ec.activate (this->membership_);
+                  FtRtecEventChannelAdmin::EventChannel_var const ec_ior = ec.activate (this->membership_);
 
                   if (this->report_factory (this->orb_.in (), ec_ior.in ()) == -1)
                     {
@@ -209,9 +205,7 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
   if (CORBA::is_nil (naming_context))
     {
       ACE_Config_Scheduler *scheduler_impl {};
-      ACE_NEW_THROW_EX (scheduler_impl,
-                        ACE_Config_Scheduler,
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (scheduler_impl, ACE_Config_Scheduler, CORBA::NO_MEMORY ());
       this->sched_impl_.reset (scheduler_impl);
 
       scheduler = scheduler_impl->_this ();
@@ -230,9 +224,7 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
       if (!this->global_scheduler_)
         {
           ACE_Config_Scheduler *scheduler_impl {};
-          ACE_NEW_THROW_EX (scheduler_impl,
-                            ACE_Config_Scheduler,
-                            CORBA::NO_MEMORY ());
+          ACE_NEW_THROW_EX (scheduler_impl, ACE_Config_Scheduler, CORBA::NO_MEMORY ());
           this->sched_impl_.reset (scheduler_impl);
 
           scheduler = scheduler_impl->_this ();
@@ -240,8 +232,7 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
         }
       else
         {
-          CORBA::Object_var const scheduler_object =
-            naming_context->resolve (schedule_name);
+          CORBA::Object_var const scheduler_object = naming_context->resolve (schedule_name);
           scheduler = RtecScheduler::Scheduler::_narrow (scheduler_object.in ());
         }
     }

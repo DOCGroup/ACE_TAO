@@ -6,8 +6,7 @@
 static ACE_TCHAR const *const server_strat =
   ACE_STATIC_SERVICE_DIRECTIVE ("Server_Strategy_Factory",
                                 "-ORBConcurrency thread-per-connection");
-static ACE_TCHAR const *const foo_strat =
-  ACE_STATIC_SERVICE_DIRECTIVE ("Foo_Strategy_Factory", "");
+static ACE_TCHAR const *const foo_strat = ACE_STATIC_SERVICE_DIRECTIVE ("Foo_Strategy_Factory", "");
 
 enum class Factory_Strategy { server, foo };
 

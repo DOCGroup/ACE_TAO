@@ -35,14 +35,10 @@ CORBA::TypeCode_ptr
 TAO_NativeDef_i::type_i ()
 {
   ACE_TString id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("id"),
-                                            id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("id"), id);
 
   ACE_TString name;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("name"),
-                                            name);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), name);
 
   return this->repo_->tc_factory ()->create_native_tc (ACE_TEXT_ALWAYS_CHAR (id.c_str ()),
                                                        ACE_TEXT_ALWAYS_CHAR (name.c_str ()));

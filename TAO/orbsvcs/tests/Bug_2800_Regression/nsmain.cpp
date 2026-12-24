@@ -73,8 +73,7 @@ int TestTask::svc ()
       namingServiceB_.waitInit ();
 
       {
-        File_Ptr const output_file (
-          ACE_OS::fopen (options_.ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        File_Ptr const output_file (ACE_OS::fopen (options_.ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -142,8 +141,7 @@ int TestTask::svc ()
       obj = poa->id_to_reference (shutdown_oid.in ());
       CORBA::String_var const ior = orb_->object_to_string (obj.in ());
       {
-        File_Ptr const output_file (
-          ACE_OS::fopen (options_.ior_shutdown_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        File_Ptr const output_file (ACE_OS::fopen (options_.ior_shutdown_file, ACE_TEXT ("w")), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

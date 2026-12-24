@@ -103,11 +103,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *[])
       ACE_MMAP_Memory_Pool_Options const options
         (ACE_DEFAULT_BASE_ADDR,
          ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
-      ACE_NEW_RETURN (allocator,
-                      ALLOCATOR (BACKING_STORE,
-                                 BACKING_STORE,
-                                 &options),
-                      -1);
+      ACE_NEW_RETURN (allocator, ALLOCATOR (BACKING_STORE, BACKING_STORE, &options), -1);
       g_allocator.reset (allocator);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Mapped to base address %@\n"),
@@ -119,11 +115,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *[])
     {
       ACE_MMAP_Memory_Pool_Options const options
         (nullptr, ACE_MMAP_Memory_Pool_Options::NEVER_FIXED);
-      ACE_NEW_RETURN (allocator,
-                      ALLOCATOR (BACKING_STORE,
-                                 BACKING_STORE,
-                                 &options),
-                      -1);
+      ACE_NEW_RETURN (allocator, ALLOCATOR (BACKING_STORE, BACKING_STORE, &options), -1);
       g_allocator.reset (allocator);
 
       ACE_DEBUG ((LM_DEBUG,

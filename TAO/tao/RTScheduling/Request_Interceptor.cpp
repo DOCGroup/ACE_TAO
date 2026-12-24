@@ -362,8 +362,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   // current->implementation (new_current)
   TAO_TSS_Resources *tss = TAO_TSS_Resources::instance ();
 
-  tss->rtscheduler_previous_current_impl_ =
-    this->current_->implementation (current_owner.get ());
+  tss->rtscheduler_previous_current_impl_ = this->current_->implementation (current_owner.get ());
   current_owner.release ();
 }
 

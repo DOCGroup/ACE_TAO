@@ -96,8 +96,7 @@ setup_named_pipes (ACE_Process_Options &opt)
       ACE_OS::free (memory);
     }
   };
-  std::unique_ptr<ACE_TCHAR, ACE_OS_Free> const rendezvous (
-    ACE_OS::tempnam (rendezvous_dir, rendezvous_pfx));
+  std::unique_ptr<ACE_TCHAR, ACE_OS_Free> const rendezvous (ACE_OS::tempnam (rendezvous_dir, rendezvous_pfx));
 
   // Out of memory?
   if (!rendezvous)

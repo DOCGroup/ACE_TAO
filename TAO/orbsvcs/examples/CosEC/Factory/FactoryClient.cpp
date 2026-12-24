@@ -121,8 +121,7 @@ FactoryClient::create_channel (char const *channel_id,
 
   try
     {
-      ec = factory->create (channel_id,
-                            this->use_naming_service_);
+      ec = factory->create (channel_id, this->use_naming_service_);
 
       ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
@@ -151,8 +150,7 @@ FactoryClient::destroy_channel (char const *channel_id)
               ACE_TEXT ("Destroying Cos Event Channel \"%C \"\n"),
               channel_id));
 
-  this->factory_->destroy (channel_id,
-                           this->use_naming_service_);
+  this->factory_->destroy (channel_id, this->use_naming_service_);
 }
 
 void
@@ -166,8 +164,7 @@ FactoryClient::find_channel (char const *channel_id)
 
       CosEventChannelAdmin::EventChannel_var const channel = this->factory_->find (channel_id);
 
-      CORBA::String_var const str =
-        this->orb_->object_to_string (channel.in ());
+      CORBA::String_var const str = this->orb_->object_to_string (channel.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Find returned - %C\n"),
@@ -194,8 +191,7 @@ FactoryClient::find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel)
               ACE_TEXT ("Trying to find the Channel %C\n"),
               str.in ()));
 
-  CORBA::String_var const channel_id =
-    this->factory_->find_channel_id (channel);
+  CORBA::String_var const channel_id = this->factory_->find_channel_id (channel);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("find returned %C\n"), channel_id.in ()));
@@ -214,8 +210,7 @@ FactoryClient::run_test ()
   std::array<CosEventChannelAdmin::EventChannel_var, 3> cosec {};
 
   // create the first cosec
-  cosec[0] = this->create_channel (channel_id[0],
-                                   this->factory_.in ());
+  cosec[0] = this->create_channel (channel_id[0], this->factory_.in ());
 
  // create the second cosec
   cosec[1] = this->create_channel (channel_id[1],
@@ -277,8 +272,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       FactoryClient ft;
 
-      ft.init_ORB (argc,
-                   argv);
+      ft.init_ORB (argc, argv);
 
       try
         {
@@ -305,8 +299,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::SystemException const &se)
     {
-      se._tao_print_exception (
-        ACE_TEXT ("test failed: System Exception in FactoryClient: "));
+      se._tao_print_exception (ACE_TEXT ("test failed: System Exception in FactoryClient: "));
       return 1;
     }
 

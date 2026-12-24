@@ -56,10 +56,8 @@ Test_DynAny::run_test ()
       values.length (2);
       values[0] <<= CORBA::Long (42);
       values[1] <<= CORBA::Long (73);
-      DynamicAny::DynAnySeq_var dyn_values =
-        dynany_factory->create_multiple_dyn_anys (values, true);
-      DynamicAny::AnySeq_var copied_values =
-        dynany_factory->create_multiple_anys (dyn_values.in ());
+      DynamicAny::DynAnySeq_var dyn_values = dynany_factory->create_multiple_dyn_anys (values, true);
+      DynamicAny::AnySeq_var copied_values = dynany_factory->create_multiple_anys (dyn_values.in ());
       CORBA::Long first {};
       CORBA::Long second {};
       if (copied_values->length () != 2
@@ -72,9 +70,7 @@ Test_DynAny::run_test ()
                             -1);
         }
 
-      DynAnyAnalyzer analyzer (this->orb_.in (),
-                               dynany_factory.in (),
-                               debug_);
+      DynAnyAnalyzer analyzer (this->orb_.in (), dynany_factory.in (), debug_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "testing: fixed DynAny creation and value access\n"));

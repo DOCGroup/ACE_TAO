@@ -19,18 +19,13 @@ public:
   Marker &operator= (Marker const &) = delete;
   Marker &operator= (Marker &&) = delete;
   /// Accumulate the throughput statistics into @a throughput.
-  void accumulate_into (ACE_Throughput_Stats &throughput,
-                        Benchmark_Method method) const;
+  void accumulate_into (ACE_Throughput_Stats &throughput, Benchmark_Method method) const;
 
   /// Print the statistics.
-  void dump_stats (ACE_TCHAR const *msg,
-                   ACE_High_Res_Timer::global_scale_factor_type gsf,
-                   Benchmark_Method method);
+  void dump_stats (ACE_TCHAR const *msg, ACE_High_Res_Timer::global_scale_factor_type gsf, Benchmark_Method method);
 
   /// Get a sample.
-  void sample (ACE_hrtime_t throughput_diff,
-               ACE_hrtime_t latency_diff,
-               Benchmark_Method method);
+  void sample (ACE_hrtime_t throughput_diff, ACE_hrtime_t latency_diff, Benchmark_Method method);
 
  private:
   /// Per-thread throughput statistics for the ready method.

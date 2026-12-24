@@ -83,10 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("SERVER: Cannot open output file <%s> ")
-                               ACE_TEXT ("for writing IOR: %C"),
-                               ior_file.c_str (),
-                               ior.in ()),
-                              1);
+                               ACE_TEXT ("for writing IOR: %C"), ior_file.c_str (), ior.in ()), 1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

@@ -126,8 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     }
                   else
                     {
-                      Simple_Server_var const new_server =
-                        Simple_Server::_narrow (probably_not_exist.in ());
+                      Simple_Server_var const new_server = Simple_Server::_narrow (probably_not_exist.in ());
 
                       // should throw an exception
                       if (CORBA::is_nil (new_server.in ()))

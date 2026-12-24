@@ -125,7 +125,8 @@ ACE_Shared_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
   if (counter == this->max_segments_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                        "ACE_Shared_Memory_Pool::commit_backing_store_name, exceeded max number of segments = %B, base = %@, offset = %q\n",
+                        "ACE_Shared_Memory_Pool::commit_backing_store_name, exceeded max number of segments = %B, base "
+                        "= %@, offset = %q\n",
                         counter,
                         this->shm_addr_table_[0],
                         static_cast<ACE_INT64> (offset)),
@@ -152,7 +153,8 @@ ACE_Shared_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
       if (shmem != address)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                                ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::commit_backing_store_name, %p, shmem = %@, address = %@\n"),
+                                ACE_TEXT("(%P|%t) ACE_Shared_Memory_Pool::commit_backing_store_name, %p, shmem = %@, "
+                                         "address = %@\n"),
                                 ACE_TEXT("shmat"),
                                 shmem,
                                 address),
@@ -195,7 +197,8 @@ ACE_Shared_Memory_Pool::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
         && siginfo->si_addr >= static_cast<char *> (this->shm_addr_table_[0])))
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::handle_signal, address %@ out of range, base = %@, offset = %u\n"),
+                          ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::handle_signal, address %@ out of range, base = "
+                                    "%@, offset = %u\n"),
                           siginfo->si_addr,
                           this->shm_addr_table_[0],
                           static_cast<unsigned int>(offset)),
@@ -264,9 +267,7 @@ ACE_Shared_Memory_Pool::ACE_Shared_Memory_Pool (
       // key.
   int segment_key {};
 #if !defined (ACE_LACKS_SSCANF)
-      int const result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (backing_store_name),
-                                   "%d",
-                                   &segment_key);
+      int const result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (backing_store_name), "%d", &segment_key);
 #else
       int const result {};
 #endif /* ACE_LACKS_SSCANF */

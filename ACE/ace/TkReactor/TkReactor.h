@@ -117,9 +117,7 @@ protected:
                                 ACE_Time_Value *) override;
 
   ///Wait for Tk events to occur.
-  virtual int TkWaitForMultipleEvents (int,
-                                      ACE_Select_Reactor_Handle_Set &,
-                                      ACE_Time_Value *);
+  virtual int TkWaitForMultipleEvents (int, ACE_Select_Reactor_Handle_Set &, ACE_Time_Value *);
   /// @}
 
   /// Head of the manually managed linked list.

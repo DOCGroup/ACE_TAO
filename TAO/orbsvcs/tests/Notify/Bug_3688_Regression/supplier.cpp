@@ -38,13 +38,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       std::cout << "Create event_channel now" << std::endl;
       CosNotifyChannelAdmin::EventChannel_var const event_channel = get_event_channel (orb.in ());
 
-      CosNotifyCommImpl::StructuredPushSupplier* const supplier_impl =
-        new CosNotifyCommImpl::StructuredPushSupplier;
+      CosNotifyCommImpl::StructuredPushSupplier* const supplier_impl = new CosNotifyCommImpl::StructuredPushSupplier;
       PortableServer::ServantBase_var supplier_servant (supplier_impl);
       CosNotifyComm::StructuredPushSupplier_var supplier = supplier_impl->_this ();
 
-      CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin =
-        event_channel->default_supplier_admin ();
+      CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->default_supplier_admin ();
       if (supplier_admin.in () == CosNotifyChannelAdmin::SupplierAdmin::_nil ())
         {
           std::cerr << "sa is nil!" << std::endl;

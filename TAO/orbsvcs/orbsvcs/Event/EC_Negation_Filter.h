@@ -49,19 +49,14 @@ public:
   ChildrenIterator begin () const override;
   ChildrenIterator end () const override;
   int size () const override;
-  int filter (RtecEventComm::EventSet const &event,
-              TAO_EC_QOS_Info& qos_info) override;
-  int filter_nocopy (RtecEventComm::EventSet& event,
-                     TAO_EC_QOS_Info& qos_info) override;
-  void push (RtecEventComm::EventSet const &event,
-             TAO_EC_QOS_Info& qos_info) override;
-  void push_nocopy (RtecEventComm::EventSet& event,
-                    TAO_EC_QOS_Info& qos_info) override;
+  int filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet& event, TAO_EC_QOS_Info& qos_info) override;
+  void push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (RtecEventComm::EventSet& event, TAO_EC_QOS_Info& qos_info) override;
   void clear () override;
   CORBA::ULong max_event_size () const override;
   int can_match (RtecEventComm::EventHeader const &header) const override;
-  int add_dependencies (RtecEventComm::EventHeader const &header,
-                        TAO_EC_QOS_Info const &qos_info) override;
+  int add_dependencies (RtecEventComm::EventHeader const &header, TAO_EC_QOS_Info const &qos_info) override;
 
   /// @}
 private:

@@ -188,9 +188,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Thread_Manager mgr;
 
   // Run reader/writer test
-  if (mgr.spawn_n (2, run_reader_writer,
-                   nullptr,
-                   THR_NEW_LWP | THR_DETACHED) == -1)
+  if (mgr.spawn_n (2, run_reader_writer, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
     }
@@ -200,9 +198,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_OS::sleep (2);
 
   // Run mutex test.
-  if (mgr.spawn_n (2, run_mutex,
-                   nullptr,
-                   THR_NEW_LWP | THR_DETACHED) == -1)
+  if (mgr.spawn_n (2, run_mutex, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
     }

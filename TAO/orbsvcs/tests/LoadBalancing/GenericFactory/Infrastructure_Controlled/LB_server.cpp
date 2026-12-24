@@ -57,9 +57,7 @@ int
 LB_server::write_ior_to_file (char const *ior)
 {
   using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
-  File_Ptr output_file (ACE_OS::fopen (this->options_.ior_output_file.c_str (),
-                                       ACE_TEXT ("w")),
-                        ACE_OS::fclose);
+  File_Ptr output_file (ACE_OS::fopen (this->options_.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
 
   if (!output_file)
     {
@@ -110,8 +108,7 @@ LB_server::start_orb_and_poa ()
         return -1;
       }
 
-      CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {

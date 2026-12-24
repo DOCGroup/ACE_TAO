@@ -140,8 +140,7 @@ Server::write_iors ()
 
   if (GLOBALS::instance ()->ior_file)
     {
-      ior_f = ACE_OS::fopen (GLOBALS::instance ()->ior_file.get (),
-                             "w");
+      ior_f = ACE_OS::fopen (GLOBALS::instance ()->ior_file.get (), "w");
     }
 
   for (j = 0;

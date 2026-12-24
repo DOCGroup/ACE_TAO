@@ -42,8 +42,7 @@ static void perform_invocation (Test::Hello_ptr const hello, CORBA::Any const& t
   // TypeCode state is managed correctly.
   for (unsigned int n {}; n < 2; ++n)
     {
-      CORBA::Any_var const my_any =
-        hello->get_any (the_any);
+      CORBA::Any_var const my_any = hello->get_any (the_any);
 
       T const *my_foo {};
       if (!(my_any.in () >>= my_foo))
@@ -255,8 +254,7 @@ any_var_assignment_test ()
 #if TAO_HAS_MINIMUM_CORBA == 0
 
 static void
-recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
-                                       Test::Hello_ptr hello)
+recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb, Test::Hello_ptr hello)
 {
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("Executing recursive struct via TypeCodeFactory test\n")));
@@ -366,8 +364,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      using Test_Function = void (*) (CORBA::ORB_ptr,
-                                      Test::Hello_ptr);
+      using Test_Function = void (*) (CORBA::ORB_ptr, Test::Hello_ptr);
 
       any_var_assignment_test ();
 

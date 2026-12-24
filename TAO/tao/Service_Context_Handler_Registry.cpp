@@ -40,8 +40,7 @@ TAO_Service_Context_Registry::generate_service_context (
   int result {};
   for (Table::value_type const &entry : this->registry_)
     {
-      if (entry.second->generate_service_context (
-            stub, transport, opdetails, spec, msg) == -1)
+      if (entry.second->generate_service_context (stub, transport, opdetails, spec, msg) == -1)
         {
           result = -1;
         }
@@ -62,8 +61,7 @@ int
 TAO_Service_Context_Registry::bind (IOP::ServiceId id, TAO_Service_Context_Handler *handler)
 {
   std::unique_ptr<TAO_Service_Context_Handler> handler_owner (handler);
-  value_type const value =
-    std::make_pair (key_type (id), data_type (handler_owner.get ()));
+  value_type const value = std::make_pair (key_type (id), data_type (handler_owner.get ()));
 
   std::pair<iterator, bool> const result = this->registry_.insert (value);
 

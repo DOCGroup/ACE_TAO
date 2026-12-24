@@ -115,8 +115,7 @@ Main_C::Create (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[]) const
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

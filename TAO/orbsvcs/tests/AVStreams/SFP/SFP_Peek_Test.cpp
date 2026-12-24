@@ -49,8 +49,7 @@ namespace
   };
 
   template <typename T>
-  bool check_message (T const &original, T &decoded,
-                      int (*reader) (TAO_AV_Transport *, T &, TAO_InputCDR &), int flags)
+  bool check_message (T const &original, T &decoded, int (*reader) (TAO_AV_Transport *, T &, TAO_InputCDR &), int flags)
   {
     TAO_OutputCDR output;
     if (!(output << original))
@@ -135,8 +134,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   Test_Transport short_reply (output.buffer (), static_cast<ssize_t> (output.total_length () - 1), 0);
   TAO_InputCDR short_input (size_t {});
   ACE_LOG_MSG->set_flags (ACE_Log_Msg::SILENT);
-  int const short_result = TAO_SFP_Base::read_start_reply_message (
-    std::addressof (short_reply), decoded, short_input);
+  int const short_result = TAO_SFP_Base::read_start_reply_message (std::addressof (short_reply), decoded, short_input);
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::SILENT);
   if (short_result != -1)
     {
@@ -197,8 +195,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   int const large_result = TAO_SFP_Base::read_frame (std::addressof (too_large), header, state, frame_info);
   header.message_size = TAO_SFP_Base::frame_header_len + 1;
   Test_Transport short_frame (data, header.message_size - 1, 0);
-  int const short_frame_result = TAO_SFP_Base::read_frame (
-    std::addressof (short_frame), header, state, frame_info);
+  int const short_frame_result = TAO_SFP_Base::read_frame (std::addressof (short_frame), header, state, frame_info);
   fragment.frag_sz = TAO_SFP_Base::fragment_len - 1;
   Test_Transport invalid_fragment (data, sizeof (data), 0);
   int const invalid_fragment_result = TAO_SFP_Base::read_fragment (

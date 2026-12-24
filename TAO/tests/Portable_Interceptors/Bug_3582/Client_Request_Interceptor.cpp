@@ -5,9 +5,7 @@
 
 extern bool interceptor_invoked;
 
-Client_Request_Interceptor::Client_Request_Interceptor (
-    char const *orb_id)
-  : orb_id_ (CORBA::string_dup (orb_id))
+Client_Request_Interceptor::Client_Request_Interceptor (char const *orb_id) : orb_id_ (CORBA::string_dup (orb_id))
 {
 }
 

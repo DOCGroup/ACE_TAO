@@ -481,8 +481,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
             }
 
           // Yield, providing the event thread some time to grab leadership
-          ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon,
-                            this->reverse_lock (), -1);
+          ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon, this->reverse_lock (), -1);
           ACE_OS::thr_yield ();
           continue;
         }
@@ -512,8 +511,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         ACE_UNUSED_ARG (client_leader_thread_helper);
 
         { // Scope #6: release the lock via a reverse lock
-          ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon,
-                            this->reverse_lock (), -1);
+          ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon, this->reverse_lock (), -1);
 
           // Become owner of the reactor.
           ACE_Reactor * const reactor = this->reactor_;
@@ -608,8 +606,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
             }
 
           // Yield, providing the event thread some time to grab leadership
-          ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon,
-                            this->reverse_lock (), -1);
+          ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon, this->reverse_lock (), -1);
           ACE_OS::thr_yield ();
         }
     } // End Scope #2: we loop here if our event is incomplete

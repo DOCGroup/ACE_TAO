@@ -37,8 +37,7 @@ client (void *arg)
   // Initiate timed, non-blocking connection with server.
 
   // Attempt a non-blocking connect to the server.
-  if (con.connect (cli_stream, server_addr,
-                   &nonblocking_timeout) == -1)
+  if (con.connect (cli_stream, server_addr, &nonblocking_timeout) == -1)
     {
       if (errno != EWOULDBLOCK)
       {

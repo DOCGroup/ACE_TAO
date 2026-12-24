@@ -134,9 +134,7 @@ Ping_Pong::handle_input (ACE_HANDLE)
               count,
               message));
 #else
-  ssize_t const n = ACE::recv (this->handle_,
-                         this->buf_,
-                         this->buflen_);
+  ssize_t const n = ACE::recv (this->handle_, this->buf_, this->buflen_);
   if (n == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -164,9 +162,7 @@ Ping_Pong::handle_output (ACE_HANDLE)
   ++this->count_;
   std::memcpy (this->buf_, std::addressof (this->pid_), sizeof (this->pid_));
   std::memcpy (this->buf_ + sizeof (this->pid_), std::addressof (this->count_), sizeof (this->count_));
-  if (ACE::send (this->handle_,
-                 this->buf_,
-                 this->buflen_) == -1)
+  if (ACE::send (this->handle_, this->buf_, this->buflen_) == -1)
     {
       return -1;
     }

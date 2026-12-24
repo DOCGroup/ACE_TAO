@@ -50,8 +50,7 @@ Server_Task::svc ()
 static int
 write_ior_to_file (char const *ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (ior_file, "w"), &std::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_file, "w"), &std::fclose);
 
   if (!output_file)
     {

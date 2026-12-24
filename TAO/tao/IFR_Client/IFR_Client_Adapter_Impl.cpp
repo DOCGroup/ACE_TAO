@@ -73,13 +73,7 @@ TAO_IFR_Client_Adapter_Impl::get_interface_remote (
 
   std::array<TAO::Argument *, 1> args {std::addressof (_tao_retval)};
 
-  TAO::Invocation_Adapter _tao_call (
-      target,
-      args.data (),
-      1,
-      "_interface",
-      10,
-      0);
+  TAO::Invocation_Adapter _tao_call (target, args.data (), 1, "_interface", 10, 0);
 
   try
     {
@@ -113,8 +107,7 @@ TAO_IFR_Client_Adapter_Impl::create_operation_list (
     {
       CORBA::Any value;
       TAO::Unknown_IDL_Type *unk_raw {};
-      ACE_NEW (unk_raw,
-               TAO::Unknown_IDL_Type (params[i].type.in ()));
+      ACE_NEW (unk_raw, TAO::Unknown_IDL_Type (params[i].type.in ()));
       std::unique_ptr<TAO::Unknown_IDL_Type> unk (unk_raw);
       // Any::replace takes ownership of this implementation.
       value.replace (unk.release ());

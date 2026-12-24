@@ -15,8 +15,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 {
   // Find the Naming Service
   CORBA::Object_var const naming_object = info->resolve_initial_references ("NameService");
-  CosNaming::NamingContext_var const root =
-    CosNaming::NamingContext::_narrow (naming_object.in ());
+  CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow (naming_object.in ());
   if (CORBA::is_nil (root.in ()))
     {
       std::cerr << "Nil Naming Context reference" << std::endl;

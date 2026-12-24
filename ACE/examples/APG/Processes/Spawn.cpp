@@ -67,9 +67,7 @@ private:
     // by the child and print it out.
     while (true)
       {
-        ssize_t const length = ACE_OS::read (this->outputfd_,
-                                             buffer.data (),
-                                             buffer.size () - 1);
+        ssize_t const length = ACE_OS::read (this->outputfd_, buffer.data (), buffer.size () - 1);
         if (length <= 0)
           {
             break;

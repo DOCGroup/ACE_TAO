@@ -62,8 +62,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
                                       -1);
                     }
 
-                    CosNaming::Name_var name =
-                      naming_context->to_name (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
+                    CosNaming::Name_var name = naming_context->to_name (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
 
                     try
                       {

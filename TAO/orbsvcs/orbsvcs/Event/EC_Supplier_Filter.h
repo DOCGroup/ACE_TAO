@@ -101,8 +101,7 @@ public:
 
   /// Events are first scheduled by the TAO_EC_Scheduling_Strategy,
   /// and then pushed through this class again.
-  virtual void push_scheduled_event (RtecEventComm::EventSet const &event,
-                                     TAO_EC_QOS_Info const &event_info) = 0;
+  virtual void push_scheduled_event (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info const &event_info) = 0;
 
   /// Increment and decrement the reference count, locking must be
   /// provided by the user.
@@ -113,8 +112,7 @@ public:
 class TAO_EC_Filter_Worker : public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
 public:
-  TAO_EC_Filter_Worker (RtecEventComm::EventSet const &event,
-                        TAO_EC_QOS_Info const &event_info);
+  TAO_EC_Filter_Worker (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info const &event_info);
 
   void work (TAO_EC_ProxyPushSupplier *supplier) override;
 

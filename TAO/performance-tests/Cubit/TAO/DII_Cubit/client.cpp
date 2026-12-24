@@ -69,8 +69,7 @@ private:
   int read_ior (ACE_TCHAR const *filename);
 
   /// Prints the timing stats.
-  void print_stats (char const *call_name,
-                    ACE_Profile_Timer::ACE_Elapsed_Time const &elapsed_time);
+  void print_stats (char const *call_name, ACE_Profile_Timer::ACE_Elapsed_Time const &elapsed_time);
 
   /// @name DII versions of Cubit operations
   /// @{
@@ -305,8 +304,7 @@ DII_Cubit_Client::read_ior (ACE_TCHAR const *filename)
 // IDL_Cubit, for ease of comparison.
 
 void
-DII_Cubit_Client::print_stats (char const *call_name,
-                               ACE_Profile_Timer::ACE_Elapsed_Time const &elapsed_time)
+DII_Cubit_Client::print_stats (char const *call_name, ACE_Profile_Timer::ACE_Elapsed_Time const &elapsed_time)
 {
   ACE_DEBUG ((LM_DEBUG,
               "%s:\n",

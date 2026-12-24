@@ -23,10 +23,7 @@ Timer_imp::start ()
     }
 
   // Register a function to be called in interval_ milliseconds
-  this->id_ = XtAppAddTimeOut (this->app_,
-                               this->interval_,
-                               &Timer_imp::tick_callback,
-                               static_cast<XtPointer> (this));
+  this->id_ = XtAppAddTimeOut (this->app_, this->interval_, &Timer_imp::tick_callback, static_cast<XtPointer> (this));
 }
 
 void
@@ -66,10 +63,7 @@ Timer_imp::tick ()
   this->report_time (this->elapsed_time ());
 
   // Reinstall the timeout callback
-  this->id_ = XtAppAddTimeOut (this->app_,
-                               this->interval_,
-                               &Timer_imp::tick_callback,
-                               static_cast<XtPointer> (this));
+  this->id_ = XtAppAddTimeOut (this->app_, this->interval_, &Timer_imp::tick_callback, static_cast<XtPointer> (this));
 }
 
 void

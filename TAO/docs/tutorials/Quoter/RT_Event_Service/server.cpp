@@ -18,10 +18,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Quoter_Stock_Factory_i stock_factory_i;
       Quoter::Stock_Factory_var stock_factory (stock_factory_i._this ());
 
-      CORBA::Object_var naming_context_object (
-        orb->resolve_initial_references ("NameService"));
-      CosNaming::NamingContext_var naming_context (
-        CosNaming::NamingContext::_narrow (naming_context_object.in ()));
+      CORBA::Object_var naming_context_object (orb->resolve_initial_references ("NameService"));
+      CosNaming::NamingContext_var naming_context (CosNaming::NamingContext::_narrow (naming_context_object.in ()));
 
       CosNaming::Name name (1);
       name.length (1);
@@ -30,13 +28,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       name[0].id = "EventService";
       CORBA::Object_var ec_object (naming_context->resolve (name));
-      RtecEventChannelAdmin::EventChannel_var ec (
-        RtecEventChannelAdmin::EventChannel::_narrow (ec_object.in ()));
+      RtecEventChannelAdmin::EventChannel_var ec (RtecEventChannelAdmin::EventChannel::_narrow (ec_object.in ()));
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin (ec->for_suppliers ());
 
-      stock_factory_i.load_stock_objects (poa.in (),
-                                          poa_manager.in (),
-                                          supplier_admin.in ());
+      stock_factory_i.load_stock_objects (poa.in (), poa_manager.in (), supplier_admin.in ());
 
       for (int j = 0; j < 1000; ++j)
         {
@@ -44,12 +39,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             {
               try
                 {
-                  Quoter::Stock_var stock (
-                    stock_factory->get_stock (ACE_TEXT_ALWAYS_CHAR (argv[i])));
+                  Quoter::Stock_var stock (stock_factory->get_stock (ACE_TEXT_ALWAYS_CHAR (argv[i])));
                   CORBA::String_var const full_name (stock->full_name ());
                   CORBA::Double const price = stock->price ();
-                  Quoter::Modify_Stock_var modify_stock (
-                    Quoter::Modify_Stock::_narrow (stock.in ()));
+                  Quoter::Modify_Stock_var modify_stock (Quoter::Modify_Stock::_narrow (stock.in ()));
                   modify_stock->set_price (price + 1);
 
                   std::cout << "Set the price of "

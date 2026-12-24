@@ -31,8 +31,7 @@ Client_Task::svc ()
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      PortableServer::ServantBase_var const hello_impl (
-        new Hello (this->corb_.in ()));
+      PortableServer::ServantBase_var const hello_impl (new Hello (this->corb_.in ()));
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl.in ());
 
@@ -48,8 +47,7 @@ Client_Task::svc ()
 
       CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
-      Test::EventNode_var const event_node =
-        Test::EventNode::_narrow (tmp.in ());
+      Test::EventNode_var const event_node = Test::EventNode::_narrow (tmp.in ());
 
       if (CORBA::is_nil (event_node.in ()))
         {

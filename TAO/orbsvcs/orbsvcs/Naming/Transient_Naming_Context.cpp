@@ -280,9 +280,7 @@ TAO_Transient_Naming_Context::list (CORBA::ULong how_many,
   else
     {
       // Create a BindingIterator for return.
-      ACE_NEW_THROW_EX (bind_iter,
-                        ITER_SERVANT (this, std::move (temp), this->poa_.in ()),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (bind_iter, ITER_SERVANT (this, std::move (temp), this->poa_.in ()), CORBA::NO_MEMORY ());
 
       // Start using reference counting to control our servant.
       PortableServer::ServantBase_var iter = bind_iter;

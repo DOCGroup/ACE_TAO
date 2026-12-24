@@ -62,12 +62,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[0] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
       policies[1] = root_poa->create_servant_retention_policy (PortableServer::RETAIN);
       policies[2] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
-      policies[3] =
-        root_poa->create_request_processing_policy (PortableServer::USE_ACTIVE_OBJECT_MAP_ONLY);
+      policies[3] = root_poa->create_request_processing_policy (PortableServer::USE_ACTIVE_OBJECT_MAP_ONLY);
       policies[4] = root_poa->create_thread_policy (PortableServer::ORB_CTRL_MODEL);
 
-      PortableServer::POA_var const demo_poa =
-        root_poa->create_POA ("HelloWorldServer", poa_manager.in (), policies);
+      PortableServer::POA_var const demo_poa = root_poa->create_POA ("HelloWorldServer", poa_manager.in (), policies);
 
       for (CORBA::ULong i {}; i < policies.length (); ++i)
         {

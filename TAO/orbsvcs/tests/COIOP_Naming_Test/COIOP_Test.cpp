@@ -82,13 +82,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          catc.get_TCHAR_argv (),
                          options.client_orb.c_str ());
 
-      Client_Task client_task (name_service.root (),
-                               ACE_Thread_Manager::instance (),
-                               options.expected_success);
+      Client_Task client_task (name_service.root (), ACE_Thread_Manager::instance (), options.expected_success);
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                1,
-                                1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) == -1)
         {
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error activating client task\n")));
         }

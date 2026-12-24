@@ -184,8 +184,7 @@ namespace ACE
             ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
 
         sock_stream_type* new_sock_stream {};
-        ACE_NEW_NORETURN (new_sock_stream,
-                          sock_stream_type (this->connection_));
+        ACE_NEW_NORETURN (new_sock_stream, sock_stream_type (this->connection_));
         this->sock_stream_.reset (new_sock_stream);
         if (this->sock_stream_)
           {
@@ -226,8 +225,7 @@ namespace ACE
         this->connection_->add_reference ();
 
         sock_stream_type* new_sock_stream {};
-        ACE_NEW_NORETURN (new_sock_stream,
-                          sock_stream_type (this->connection_));
+        ACE_NEW_NORETURN (new_sock_stream, sock_stream_type (this->connection_));
         this->sock_stream_.reset (new_sock_stream);
 
         if (this->sock_stream_)

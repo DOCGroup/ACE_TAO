@@ -264,11 +264,7 @@ TAO_Persistent_Context_Index::create_index ()
   // Create the allocator with the appropriate options.  The name used
   // for  the lock is the same as one used for the file.
   ALLOCATOR *allocator {};
-  ACE_NEW_RETURN (allocator,
-                  ALLOCATOR (this->index_file_,
-                             this->index_file_,
-                             &options),
-                  -1);
+  ACE_NEW_RETURN (allocator, ALLOCATOR (this->index_file_, this->index_file_, &options), -1);
   this->allocator_.reset (allocator);
 
 #if !defined (ACE_LACKS_ACCESS)

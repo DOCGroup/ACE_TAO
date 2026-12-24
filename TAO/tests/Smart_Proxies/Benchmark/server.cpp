@@ -128,15 +128,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           if (!output_file)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot open output file for writing IOR: %s",
-                                 options.ior_output_file),
-                                1);
+              ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
             }
 
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           ior.in ());
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();

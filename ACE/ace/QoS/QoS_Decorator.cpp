@@ -43,16 +43,14 @@ ACE_QoS_Decorator::ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
   : qos_session_ (qos_session),
     reactor_ (reactor)
 {
-  this->decorator_base_.reset (
-    new (std::nothrow) ACE_QoS_Decorator_Base (event_handler));
+  this->decorator_base_.reset (new (std::nothrow) ACE_QoS_Decorator_Base (event_handler));
   if (this->decorator_base_ == nullptr)
     {
       errno = ENOMEM;
       return;
     }
 
-  this->qos_event_handler_.reset (
-    new (std::nothrow) ACE_QoS_Event_Handler (this->decorator_base_.get ()));
+  this->qos_event_handler_.reset (new (std::nothrow) ACE_QoS_Event_Handler (this->decorator_base_.get ()));
   if (this->qos_event_handler_ == nullptr)
     {
       errno = ENOMEM;
@@ -100,8 +98,7 @@ ACE_QoS_Decorator::init ()
   this->qos_event_handler_->qos_session (this->qos_session_);
 
   // Register the QoS Event Handler with the Reactor.
-  return this->reactor_->register_handler (this->qos_event_handler_.get (),
-                                           ACE_Event_Handler::READ_MASK);
+  return this->reactor_->register_handler (this->qos_event_handler_.get (), ACE_Event_Handler::READ_MASK);
 #endif
   return 0;
 }

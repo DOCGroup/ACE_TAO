@@ -36,9 +36,7 @@ TeraSS_State_WRITE::service (JAWS_Event_Completer *ec, void *data)
 }
 
 JAWS_Protocol_State *
-TeraSS_State_WRITE::transition (JAWS_Event_Result const &result,
-                                void *,
-                                void *act)
+TeraSS_State_WRITE::transition (JAWS_Event_Result const &result, void *, void *act)
 {
   // Clean up FILE.
 

@@ -36,10 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 // Returns false if either direction of _is_equivalent differs from expected_result.
 bool
-check_is_equivalent (CORBA::ORB_ptr orb,
-                     char const *ior1,
-                     char const *ior2,
-                     bool expected_result)
+check_is_equivalent (CORBA::ORB_ptr orb, char const *ior1, char const *ior2, bool expected_result)
 {
   bool result = true;
   try

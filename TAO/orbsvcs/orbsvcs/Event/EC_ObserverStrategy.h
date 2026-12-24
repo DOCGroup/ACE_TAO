@@ -91,8 +91,7 @@ public:
   /// @{
   RtecEventChannelAdmin::Observer_Handle
       append_observer (RtecEventChannelAdmin::Observer_ptr) override;
-  void remove_observer (
-                        RtecEventChannelAdmin::Observer_Handle) override;
+  void remove_observer (RtecEventChannelAdmin::Observer_Handle) override;
   void connected (TAO_EC_ProxyPushConsumer*) override;
   void disconnected (TAO_EC_ProxyPushConsumer*) override;
   void connected (TAO_EC_ProxyPushSupplier*) override;
@@ -128,8 +127,7 @@ public:
   /// @{
   RtecEventChannelAdmin::Observer_Handle
       append_observer (RtecEventChannelAdmin::Observer_ptr) override;
-  void remove_observer (
-                        RtecEventChannelAdmin::Observer_Handle) override;
+  void remove_observer (RtecEventChannelAdmin::Observer_Handle) override;
   void connected (TAO_EC_ProxyPushConsumer*) override;
   void disconnected (TAO_EC_ProxyPushConsumer*) override;
   void connected (TAO_EC_ProxyPushSupplier*) override;

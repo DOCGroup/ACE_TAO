@@ -104,10 +104,7 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 }
 
 int
-create_object (PortableServer::POA_ptr poa,
-               CORBA::ORB_ptr orb,
-               Test_i * const server_impl,
-               ACE_TCHAR const *filename)
+create_object (PortableServer::POA_ptr poa, CORBA::ORB_ptr orb, Test_i * const server_impl, ACE_TCHAR const *filename)
 {
   // Register with poa.
   PortableServer::ObjectId_var id =
@@ -123,14 +120,10 @@ create_object (PortableServer::POA_ptr poa,
   // Print ior to the file.
   if (filename != nullptr)
     {
-      std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-        ACE_OS::fopen (filename, ACE_TEXT("w")), ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, ACE_TEXT("w")), ACE_OS::fclose);
       if (output_file == nullptr)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             filename),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", filename), -1);
         }
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
@@ -154,8 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // RootPOA.
-      CORBA::Object_var object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var object = orb->resolve_initial_references("RootPOA");
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
       {
@@ -170,19 +162,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test_i server_impl2 (orb.in ());
 
       // Create Objects.
-      int result = create_object (root_poa.in (),
-                                 orb.in (),
-                                 &server_impl1,
-                                 options.ior_output_file1);
+      int result = create_object (root_poa.in (), orb.in (), &server_impl1, options.ior_output_file1);
       if (result == -1)
       {
         return -1;
       }
 
-      result = create_object (root_poa.in (),
-                              orb.in (),
-                              &server_impl2,
-                              options.ior_output_file2);
+      result = create_object (root_poa.in (), orb.in (), &server_impl2, options.ior_output_file2);
       if (result == -1)
       {
         return -1;

@@ -89,12 +89,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
         TAO::Utils::PolicyList_Destroyer policies (1);
         policies.length (1);
-        policies[0] =
-          orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
-                              scope_as_any);
+        policies[0] = orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, scope_as_any);
 
-        object_with_policy =
-          test_server->_set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
+        object_with_policy = test_server->_set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
       }
 
       Test::Server_var const test_server_no_sync = Test::Server::_narrow (object_with_policy.in ());

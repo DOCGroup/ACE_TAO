@@ -179,9 +179,7 @@ test_i::end_test ()
   ACE_Basic_Stats stats;
   this->inter_arrival_times_->collect_basic_stats (stats);
 
-  ACE_DEBUG ((LM_DEBUG,
-              "Max Latency = %6d ",
-              stats.max_ / options.gsf / 1000));
+  ACE_DEBUG ((LM_DEBUG, "Max Latency = %6d ", stats.max_ / options.gsf / 1000));
 
   ACE_DEBUG ((LM_DEBUG,
               "Invocations expected / received / missed / missed %% = %6d / %6d / %6d / %5.2f\n",
@@ -357,28 +355,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
 
       test_i *servant {};
-      ACE_NEW_RETURN (servant,
-                      test_i (orb.in (),
-                              root_poa.in ()),
-                      -1);
+      ACE_NEW_RETURN (servant, test_i (orb.in (), root_poa.in ()), -1);
 
       PortableServer::ServantBase_var safe_servant (servant);
 
-      test_var test =
-        servant->_this ();
+      test_var test = servant->_this ();
 
       CORBA::String_var ior =
         orb->object_to_string (test.in ());
 
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
         ACE_ASSERT (output_file != nullptr);
 
-        u_int const result =
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           ior.in ());
+        u_int const result = ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         ACE_ASSERT (result == std::strlen (ior.in ()));
         ACE_UNUSED_ARG (result);
       }

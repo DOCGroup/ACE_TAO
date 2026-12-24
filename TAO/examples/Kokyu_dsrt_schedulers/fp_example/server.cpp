@@ -161,13 +161,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             RTScheduling::Current::_narrow (object.in ());
         }
 
-      Simple_Server_i server_impl (orb.in (),
-                                   current.in (),
-                                   task_stats,
-                                   options.enable_yield);
+      Simple_Server_i server_impl (orb.in (), current.in (), task_stats, options.enable_yield);
 
-      Simple_Server_var server =
-        server_impl._this ();
+      Simple_Server_var server = server_impl._this ();
 
       CORBA::String_var ior =
         orb->object_to_string (server.in ());
@@ -192,11 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       Worker worker (orb.in ());
-      if (worker.activate (flags,
-                           options.nthreads,
-                           0,
-                           ACE_Sched_Params::priority_max(sched_policy,
-                                                          sched_scope)) != 0)
+      if (worker.activate (flags, options.nthreads, 0, ACE_Sched_Params::priority_max(sched_policy, sched_scope)) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "Cannot activate threads in RT class.",

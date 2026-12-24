@@ -107,8 +107,7 @@ size_t
 ACE_URL_Property::encode (void *buf) const
 {
   size_t blen = ACE_WString_Helper::encode (buf, this->name_);
-  blen += ACE_WString_Helper::encode (static_cast<char *> (buf) + blen,
-                                      this->value_);
+  blen += ACE_WString_Helper::encode (static_cast<char *> (buf) + blen, this->value_);
   return blen;
 }
 
@@ -166,16 +165,13 @@ ACE_URL_Offer::size () const
 size_t
 ACE_URL_Offer::encode (void *buf) const
 {
-  ACE_UINT32 const encoded_size = htonl (
-    static_cast<ACE_UINT32> (this->prop_.size ()));
+  ACE_UINT32 const encoded_size = htonl (static_cast<ACE_UINT32> (this->prop_.size ()));
   std::memcpy (buf, std::addressof (encoded_size), sizeof (encoded_size));
 
   size_t len = sizeof (ACE_UINT32);
-  len += ACE_WString_Helper::encode (static_cast<char *> (buf) + len,
-                                     this->url_);
+  len += ACE_WString_Helper::encode (static_cast<char *> (buf) + len, this->url_);
 
-  len += ::ace_array_encode (static_cast<char *> (buf) + len,
-                             this->prop_);
+  len += ::ace_array_encode (static_cast<char *> (buf) + len, this->prop_);
   return len;
 }
 
@@ -194,8 +190,7 @@ ACE_URL_Offer::decode (void *buf)
   ACE_URL_Property_Seq prop_seq (a_size);
   this->url_properties (prop_seq);
 
-  len += ::ace_array_decode (static_cast<char *> (buf) + len,
-                             this->prop_);
+  len += ::ace_array_decode (static_cast<char *> (buf) + len, this->prop_);
   return len;
 }
 

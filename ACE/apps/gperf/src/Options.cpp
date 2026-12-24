@@ -527,12 +527,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           {
             int const BAD_VALUE = -1;
             std::string const key_positions (ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ()));
-            Iterator expand (key_positions.c_str (),
-                             1,
-                             MAX_KEY_POS - 1,
-                             WORD_END,
-                             BAD_VALUE,
-                             EOS);
+            Iterator expand (key_positions.c_str (), 1, MAX_KEY_POS - 1, WORD_END, BAD_VALUE, EOS);
 
             // Use all the characters for hashing!!!!
             if (*get_opt.opt_arg () == '*')

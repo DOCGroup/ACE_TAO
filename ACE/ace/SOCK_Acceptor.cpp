@@ -245,9 +245,7 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
   if (protocol_family == PF_INET6)
     {
       sockaddr_in6 local_inet6_addr;
-      std::memset (reinterpret_cast<void *> (&local_inet6_addr),
-                      0,
-                      sizeof local_inet6_addr);
+      std::memset (reinterpret_cast<void *> (&local_inet6_addr), 0, sizeof local_inet6_addr);
 
       if (local_sap == ACE_Addr::sap_any)
         {
@@ -294,9 +292,7 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
   if (protocol_family == PF_INET)
     {
       sockaddr_in local_inet_addr;
-      std::memset (reinterpret_cast<void *> (&local_inet_addr),
-                      0,
-                      sizeof local_inet_addr);
+      std::memset (reinterpret_cast<void *> (&local_inet_addr), 0, sizeof local_inet_addr);
 
       if (local_sap == ACE_Addr::sap_any)
         {

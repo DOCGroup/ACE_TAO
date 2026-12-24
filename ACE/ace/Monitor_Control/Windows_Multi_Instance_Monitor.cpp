@@ -20,9 +20,7 @@ namespace ACE
       /// name of each 'instance' we need to monitor.
 
       DWORD paths_size = 4096;
-      std::unique_ptr<void, void (*) (void *)> paths (
-        GlobalAlloc (GPTR, paths_size),
-        [] (void *memory)
+      std::unique_ptr<void, void (*) (void *)> paths (GlobalAlloc (GPTR, paths_size), [] (void *memory)
         {
           if (memory != nullptr)
             {
@@ -37,9 +35,7 @@ namespace ACE
         }
 
       ACE_LPSTR path_buffer = static_cast<ACE_LPSTR> (paths.get ());
-      this->status_ = ACE_TEXT_PdhExpandCounterPath (wildcard_path,
-                                                     path_buffer,
-                                                     &paths_size);
+      this->status_ = ACE_TEXT_PdhExpandCounterPath (wildcard_path, path_buffer, &paths_size);
 
       if (PDH_MORE_DATA == static_cast<DWORD> (this->status_))
         {
@@ -53,9 +49,7 @@ namespace ACE
             }
 
           path_buffer = static_cast<ACE_LPSTR> (paths.get ());
-          this->status_ = ACE_TEXT_PdhExpandCounterPath (wildcard_path,
-                                                         path_buffer,
-                                                         &paths_size);
+          this->status_ = ACE_TEXT_PdhExpandCounterPath (wildcard_path, path_buffer, &paths_size);
         }
 
       if (PDH_CSTATUS_VALID_DATA != static_cast<DWORD> (this->status_))
@@ -70,8 +64,7 @@ namespace ACE
       /// Create a regular Windows monitor for each path name.
       while (*path != ACE_TEXT ('\0'))
         {
-          std::unique_ptr<Windows_Monitor> instance =
-            std::make_unique<Windows_Monitor> (path);
+          std::unique_ptr<Windows_Monitor> instance = std::make_unique<Windows_Monitor> (path);
 
           if (this->instances_.enqueue_tail (instance.get ()) == -1)
             {

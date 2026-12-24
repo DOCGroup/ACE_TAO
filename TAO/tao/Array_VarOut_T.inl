@@ -173,9 +173,7 @@ TAO_Array_Out_T<T,T_var,T_slice,TAG>::TAO_Array_Out_T (T_var & p)
 
 template<typename T, typename T_var, typename T_slice, typename TAG>
 ACE_INLINE
-TAO_Array_Out_T<T,T_var,T_slice,TAG>::TAO_Array_Out_T (
-    TAO_Array_Out_T<T,T_var,T_slice,TAG> const & p)
-  : ptr_ (p.ptr_)
+TAO_Array_Out_T<T,T_var,T_slice,TAG>::TAO_Array_Out_T (TAO_Array_Out_T<T,T_var,T_slice,TAG> const & p) : ptr_ (p.ptr_)
 {}
 
 template<typename T, typename T_var, typename T_slice, typename TAG>

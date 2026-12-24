@@ -12,8 +12,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      PortableInterceptor::ORBInitializer_var const orb_initializer =
-        new ServerInitializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = new ServerInitializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
@@ -28,8 +27,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
       CORBA::Object_var const naming_object = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContext_var const root =
-        CosNaming::NamingContext::_narrow (naming_object.in ());
+      CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow (naming_object.in ());
       if (CORBA::is_nil (root.in ()))
         {
           std::cerr << "Nil Naming Context reference" << std::endl;

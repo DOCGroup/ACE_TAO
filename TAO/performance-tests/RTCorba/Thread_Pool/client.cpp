@@ -493,8 +493,7 @@ Paced_Worker::reset_priority ()
 ACE_hrtime_t
 Paced_Worker::deadline_for_current_call (CORBA::ULong i)
 {
-  ACE_hrtime_t deadline =
-    this->interval_between_calls_;
+  ACE_hrtime_t deadline = this->interval_between_calls_;
 
   deadline *= i;
 
@@ -653,8 +652,7 @@ Paced_Worker::svc ()
            i != this->history_.max_samples ();
            ++i)
         {
-          ACE_hrtime_t call_deadline =
-            this->deadline_for_current_call (i);
+          ACE_hrtime_t call_deadline = this->deadline_for_current_call (i);
 
           ACE_hrtime_t time_before_call =
             ACE_OS::gethrtime ();
@@ -678,12 +676,9 @@ Paced_Worker::svc ()
               continue;
             }
 
-          ACE_hrtime_t sleep_time =
-            call_deadline - time_after_call;
+          ACE_hrtime_t sleep_time = call_deadline - time_after_call;
 
-          ACE_OS::sleep (ACE_Time_Value (0,
-                                         long (to_seconds (sleep_time, gsf) *
-                                               ACE_ONE_SECOND_IN_USECS)));
+          ACE_OS::sleep (ACE_Time_Value (0, long (to_seconds (sleep_time, gsf) * ACE_ONE_SECOND_IN_USECS)));
         }
 
       ACE_hrtime_t test_end = ACE_OS::gethrtime ();
@@ -977,11 +972,7 @@ Task::svc ()
         rates.size () + continuous_workers;
 
       CORBA::ULong max_rate {};
-      result =
-        max_throughput (test.in (),
-                        current.in (),
-                        priority_mapping,
-                        max_rate);
+      result = max_throughput (test.in (), current.in (), priority_mapping, max_rate);
       if (result != 0)
       {
         return result;

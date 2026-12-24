@@ -48,9 +48,7 @@ next_n (CORBA::ULong n,
        static_cast<CORBA::ULong> (this->offer_ids_.size ());
 
   CosTrading::OfferSeq* raw_offer_sequence {};
-  ACE_NEW_THROW_EX (raw_offer_sequence,
-                    CosTrading::OfferSeq,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (raw_offer_sequence, CosTrading::OfferSeq, CORBA::NO_MEMORY ());
   std::unique_ptr<CosTrading::OfferSeq> offer_sequence (raw_offer_sequence);
 
   offer_sequence->length (max_possible_offers_in_sequence);
@@ -68,8 +66,7 @@ next_n (CORBA::ULong n,
       CosTrading::Offer* offer = this->db_.lookup_offer (id.c_str ());
 
       if (offer != nullptr)
-        this->pfilter_.filter_offer (offer,
-                                     (*offer_sequence)[ret_offers++]);
+        this->pfilter_.filter_offer (offer, (*offer_sequence)[ret_offers++]);
     }
 
   // Reset the length to the correct value

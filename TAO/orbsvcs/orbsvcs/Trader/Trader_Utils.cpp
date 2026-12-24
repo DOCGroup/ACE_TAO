@@ -1484,8 +1484,7 @@ TAO_Property_Filter::filter_offer (CosTrading::Offer* source,
 }
 
 void
-TAO_Property_Filter::filter_offer (CosTrading::Offer const* source,
-                                   CosTrading::Offer& destination)
+TAO_Property_Filter::filter_offer (CosTrading::Offer const* source, CosTrading::Offer& destination)
 {
   Prop_Queue prop_queue;
   CosTrading::PropertySeq const& s_props = source->properties;

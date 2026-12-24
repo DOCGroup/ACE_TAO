@@ -83,8 +83,7 @@ int AcceptHandler::handle_input(ACE_HANDLE) {
       }
 
     // register the reader with the reactor
-    if (mReactor->register_handler(reader.get (),
-            ACE_Event_Handler::READ_MASK) == -1)
+    if (mReactor->register_handler(reader.get (), ACE_Event_Handler::READ_MASK) == -1)
       {
         ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("%N:%l: Failed to register ")
                           ACE_TEXT ("read handler. (errno = %i: %m)\n"), ACE_ERRNO_GET), -1);

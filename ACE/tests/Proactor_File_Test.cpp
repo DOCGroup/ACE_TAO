@@ -330,9 +330,7 @@ run_main(int /*argc*/, ACE_TCHAR * /*argv*/[])
     // start the repeating timer for data transmission
 
     ACE_Time_Value const repeatTime(0, 50000); // 0.05 second time interval
-    ACE_Proactor::instance()->schedule_repeating_timer(fileIOHandler,
-                                                       nullptr,
-                                                       repeatTime);
+    ACE_Proactor::instance()->schedule_repeating_timer(fileIOHandler, nullptr, repeatTime);
 
     // Run the Proactor
     ACE_Proactor::instance()->proactor_run_event_loop();

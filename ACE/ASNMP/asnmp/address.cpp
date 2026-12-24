@@ -82,8 +82,7 @@ unsigned char& Address::operator[]( const int position)
 /// Overloaded equivalence operator, are two addresses equal?
 bool operator==( Address const &lhs, Address const &rhs)
 {
-  return std::strcmp (static_cast<char const *> (lhs),
-                      static_cast<char const *> (rhs)) == 0;
+  return std::strcmp (static_cast<char const *> (lhs), static_cast<char const *> (rhs)) == 0;
 }
 
 // Overloaded inequality operator, are two addresses unequal?
@@ -95,8 +94,7 @@ bool operator!=( Address const &lhs, Address const &rhs)
 /// Overloaded > operator, is a1 greater than a2?
 bool operator>( Address const &lhs, Address const &rhs)
 {
-  return std::strcmp (static_cast<char const *> (lhs),
-                      static_cast<char const *> (rhs)) > 0;
+  return std::strcmp (static_cast<char const *> (lhs), static_cast<char const *> (rhs)) > 0;
 }
 
 // Overloaded >= operator, is a1 greater than or equal to a2?
@@ -128,8 +126,7 @@ bool operator<=( Address const &lhs,Address const &rhs)
 /// Overloaded < operator, is a1 less than a2?
 bool operator<( Address const &lhs, Address const &rhs)
 {
-  return std::strcmp (static_cast<char const *> (lhs),
-                      static_cast<char const *> (rhs)) < 0;
+  return std::strcmp (static_cast<char const *> (lhs), static_cast<char const *> (rhs)) < 0;
 }
 
 // Overloaded equivalence operator, are an address and a string equal?
@@ -484,9 +481,7 @@ int IpAddress::parse_address( char const *inaddr)
         }
 
         // save the friendly name
-        ACE_OS::strsncpy (iv_friendly_name_,
-                          inaddr,
-                          std::size (this->iv_friendly_name_));
+        ACE_OS::strsncpy (iv_friendly_name_, inaddr, std::size (this->iv_friendly_name_));
     }    // end if lookup result
     else {
       iv_friendly_name_status_ = rc;
@@ -935,8 +930,7 @@ void UdpAddress::format_output()
     {
       char ip_address[16] {};
       std::snprintf (ip_address, sizeof ip_address, "%s", IpAddress::to_string ());
-      std::snprintf (output_buffer, sizeof output_buffer, "%s:%u", ip_address,
-                     static_cast<unsigned int> (get_port ()));
+      std::snprintf (output_buffer, sizeof output_buffer, "%s:%u", ip_address, static_cast<unsigned int> (get_port ()));
     }
   else
   {

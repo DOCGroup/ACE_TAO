@@ -60,33 +60,21 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 }
 
 int
-write_ior_to_file (CORBA::ORB_ptr orb,
-                   test_ptr test,
-                   Server_Options &options)
+write_ior_to_file (CORBA::ORB_ptr orb, test_ptr test, Server_Options &options)
 {
   CORBA::String_var const ior = orb->object_to_string (test);
 
   ACE_TCHAR filename[BUFSIZ] {};
-  ACE_OS::sprintf (filename,
-                   ACE_TEXT ("%s_%d"),
-                   options.ior_output_file,
-                   options.ior_count++);
+  ACE_OS::sprintf (filename, ACE_TEXT ("%s_%d"), options.ior_output_file, options.ior_count++);
 
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")),
-    ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
 
   if (!output_file)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                         filename),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
     }
 
-  ACE_OS::fprintf (output_file.get (),
-                   "%s",
-                   ior.in ());
+  ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 
   return 0;
 }
@@ -110,8 +98,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
     (PortableServer::IMPLICIT_ACTIVATION);
 
   // Thread pool policy.
-  policies[1] =
-    CORBA::Policy::_duplicate (threadpool_policy);
+  policies[1] = CORBA::Policy::_duplicate (threadpool_policy);
 
   // Priority Model policy.
   policies[2] =
@@ -129,10 +116,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
     }
 
   // ServantBase_var takes ownership of this heap-allocated servant.
-  PortableServer::ServantBase_var safe_servant (
-    new test_i (orb,
-                poa.in (),
-                options.nap_time));
+  PortableServer::ServantBase_var safe_servant (new test_i (orb, poa.in (), options.nap_time));
 
   PortableServer::ObjectId_var const id = poa->activate_object (safe_servant.in ());
 
@@ -148,9 +132,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -176,15 +158,13 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var object = this->orb_->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      object =
-        this->orb_->resolve_initial_references ("RTORB");
+      object = this->orb_->resolve_initial_references ("RTORB");
 
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
@@ -199,10 +179,7 @@ Task::svc ()
 
       test_var const test = test::_narrow (object_act.in ());
 
-      int result =
-        write_ior_to_file (this->orb_.in (),
-                           test.in (),
-                           this->options_);
+      int result = write_ior_to_file (this->orb_.in (), test.in (), this->options_);
 
       if (result != 0)
       {
@@ -309,9 +286,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (),
-                 options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

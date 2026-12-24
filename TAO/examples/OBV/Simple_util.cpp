@@ -125,9 +125,7 @@ Server<Servant>::run ()
   // Run the main event loop for the ORB.
   if (this->orb_manager_.run () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Server_i::run")),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Server_i::run")), -1);
     }
 
   return 0;
@@ -225,8 +223,7 @@ Client<InterfaceObj, Var>::init (char const *name,
 
       if (!this->ior_.empty ())
         {
-          CORBA::Object_var server_object =
-            this->orb_->string_to_object (this->ior_.c_str ());
+          CORBA::Object_var server_object = this->orb_->string_to_object (this->ior_.c_str ());
 
           if (CORBA::is_nil (server_object.in ()))
             {

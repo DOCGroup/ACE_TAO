@@ -64,8 +64,7 @@ public:
   TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester&&) = delete;
   TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester&&) = delete;
   /// Creates a names iterator from the PropertySet tester.
-  explicit TAO_PropertyNamesIterator_Tester (
-    TAO_PropertySet_Tester &propertyset_tester);
+  explicit TAO_PropertyNamesIterator_Tester (TAO_PropertySet_Tester &propertyset_tester);
 
   ~TAO_PropertyNamesIterator_Tester () = default;
 
@@ -401,9 +400,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb_var = CORBA::ORB_init (argc,
-                                                argv,
-                                                "internet");
+      CORBA::ORB_var const orb_var = CORBA::ORB_init (argc, argv, "internet");
 
       ACE_DEBUG ((LM_DEBUG,
                   "\nTAO_PropertySet Testing\n"));

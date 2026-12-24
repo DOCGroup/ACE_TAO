@@ -258,8 +258,7 @@ Consumer_Handler::init (int argc, ACE_TCHAR **argv)
                                 -1);
             }
 
-          CORBA::Object_var server_object =
-            this->orb_->string_to_object (this->ior_.c_str ());
+          CORBA::Object_var server_object = this->orb_->string_to_object (this->ior_.c_str ());
 
           if (CORBA::is_nil (server_object.in ()))
             {
@@ -300,9 +299,7 @@ Consumer_Handler::run ()
      poa_manager->activate ();
 
      Consumer_i *servant {};
-     ACE_NEW_RETURN (servant,
-                     Consumer_i (),
-                     -1);
+     ACE_NEW_RETURN (servant, Consumer_i (), -1);
      this->consumer_servant_.reset (servant);
      // Set the orb in the consumer_ object.
      this->consumer_servant_->orb (this->orb_.in ());

@@ -45,8 +45,7 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
                           ACE_TEXT ("path='Service_Config_Dependent_DLL' ")
                           ACE_TEXT ("params='Test_Object_%s'/> </dynamic>"),
 #endif
-                          argv[0],
-                          argv[0]);
+                          argv[0], argv[0]);
       if (directive_0_length < 0
           || static_cast<size_t> (directive_0_length)
              >= std::size (this->directive_[0]))
@@ -69,8 +68,7 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
                           ACE_TEXT ("params='Test_Object_%s'/> </dynamic>"),
 #endif
 
-                          argv[1],
-                          argv[1]);
+                          argv[1], argv[1]);
       if (directive_1_length < 0
           || static_cast<size_t> (directive_1_length)
              >= std::size (this->directive_[1]))

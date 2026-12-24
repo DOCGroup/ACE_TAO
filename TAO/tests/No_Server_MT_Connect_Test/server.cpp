@@ -48,10 +48,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa (
-        PortableServer::POA::_narrow (poa_object.in ()));
-      PortableServer::POAManager_var const poa_manager (
-        root_poa->the_POAManager ());
+      PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (poa_object.in ()));
+      PortableServer::POAManager_var const poa_manager (root_poa->the_POAManager ());
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -59,8 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Simple_Server_i server_impl (orb.in ());
-      PortableServer::ObjectId_var const id (
-        root_poa->activate_object (std::addressof (server_impl)));
+      PortableServer::ObjectId_var const id (root_poa->activate_object (std::addressof (server_impl)));
       CORBA::Object_var const object (root_poa->id_to_reference (id.in ()));
       Simple_Server_var const server (Simple_Server::_narrow (object.in ()));
       CORBA::String_var const ior (orb->object_to_string (server.in ()));

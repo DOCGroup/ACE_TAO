@@ -68,8 +68,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
                               ACE_TEXT ("(%P|%t) Unable to obtain object reference yet. Retrying.\n")));
                   continue;
                 }
-              Test::Hello_var const hello =
-                Test::Hello::_narrow (object.in ());
+              Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
               if (CORBA::is_nil (hello.in ()))
                 {

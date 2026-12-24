@@ -79,8 +79,7 @@ void list_contents (CORBA::ContainedSeq const &repo_contents)
                         ACE_TEXT ("%s: element[%u] is an interface definition.\n")
                         ACE_TEXT ("%s: listing element[%u]...\n"),
                         program_label, i + 1, program_label, i + 1));
-            CORBA::InterfaceDef_var const interface_def =
-              CORBA::InterfaceDef::_narrow (repo_contents[i]);
+            CORBA::InterfaceDef_var const interface_def = CORBA::InterfaceDef::_narrow (repo_contents[i]);
             list_interface (interface_def.in ());
             break;
           }
@@ -90,8 +89,7 @@ void list_contents (CORBA::ContainedSeq const &repo_contents)
                         ACE_TEXT ("%s: element[%u] is a module definition.\n"),
                         program_label, i + 1));
             CORBA::ModuleDef_var const module_def = CORBA::ModuleDef::_narrow (repo_contents[i]);
-            CORBA::ContainedSeq_var const module_contents =
-              module_def->contents (CORBA::dk_all, true);
+            CORBA::ContainedSeq_var const module_contents = module_def->contents (CORBA::dk_all, true);
             CORBA::String_var const module_id = module_def->id ();
             CORBA::String_var const module_name = module_def->name ();
 
@@ -112,8 +110,7 @@ void list_contents (CORBA::ContainedSeq const &repo_contents)
 
 void list_interface (CORBA::InterfaceDef_ptr interface_def)
 {
-  CORBA::InterfaceDef::FullInterfaceDescription_var const description =
-    interface_def->describe_interface ();
+  CORBA::InterfaceDef::FullInterfaceDescription_var const description = interface_def->describe_interface ();
   char const * const interface_name = description->name;
   char const * const interface_repo_id = description->id;
 
@@ -175,9 +172,7 @@ list_parameter (CORBA::ParameterDescription const &parameter_description)
 {
   char const * const type_code = decode_type_code (parameter_description.type.in ());
   char const * const parameter_mode = decode_parameter_mode (parameter_description.mode);
-  ACE_DEBUG ((LM_INFO,
-              ACE_TEXT ("%C %C %C"),
-              parameter_mode, type_code, parameter_description.name.in ()));
+  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%C %C %C"), parameter_mode, type_code, parameter_description.name.in ()));
 }
 
 char const * decode_type_code (CORBA::TypeCode_ptr type_code)

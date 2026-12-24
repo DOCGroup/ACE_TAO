@@ -288,12 +288,9 @@ EDF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
               ACE_TEXT ("about to call scheduler to inform block\n")));
 #endif
 
-  DSUI_EVENT_LOG (EDF_SCHED_FAM, CALL_KOKYU_DISPATCH_UPDATE_SCHEDULE,
-                  static_cast<int> (guid_value), 0, 0);
-  kokyu_dispatcher_->update_schedule (guid.in (),
-                                      Kokyu::BLOCK);
-  DSUI_EVENT_LOG (EDF_SCHED_FAM, LEAVE_KOKYU_DISPATCH_UPDATE_SCHEDULE,
-                   static_cast<int> (guid_value),0,0);
+  DSUI_EVENT_LOG (EDF_SCHED_FAM, CALL_KOKYU_DISPATCH_UPDATE_SCHEDULE, static_cast<int> (guid_value), 0, 0);
+  kokyu_dispatcher_->update_schedule (guid.in (), Kokyu::BLOCK);
+  DSUI_EVENT_LOG (EDF_SCHED_FAM, LEAVE_KOKYU_DISPATCH_UPDATE_SCHEDULE, static_cast<int> (guid_value),0,0);
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,

@@ -16,18 +16,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager (poa->the_POAManager ());
       poa_manager->activate ();
 
-      CORBA::Object_var naming_context_object (
-        orb->resolve_initial_references ("NameService"));
-      CosNaming::NamingContext_var naming_context (
-        CosNaming::NamingContext::_narrow (naming_context_object.in ()));
+      CORBA::Object_var naming_context_object (orb->resolve_initial_references ("NameService"));
+      CosNaming::NamingContext_var naming_context (CosNaming::NamingContext::_narrow (naming_context_object.in ()));
 
       CosNaming::Name name (1);
       name.length (1);
       name[0].id = "EventService";
 
       CORBA::Object_var ec_object (naming_context->resolve (name));
-      RtecEventChannelAdmin::EventChannel_var ec (
-        RtecEventChannelAdmin::EventChannel::_narrow (ec_object.in ()));
+      RtecEventChannelAdmin::EventChannel_var ec (RtecEventChannelAdmin::EventChannel::_narrow (ec_object.in ()));
 
       ACE_ConsumerQOS_Factory qos;
       qos.start_disjunction_group ();

@@ -17,8 +17,7 @@ class Task : public ACE_Task_Base
 {
 public:
   /// Create the task...
-  Task (RtecEventChannelAdmin::EventChannel_ptr ec,
-        bool use_callbacks);
+  Task (RtecEventChannelAdmin::EventChannel_ptr ec, bool use_callbacks);
   Task (Task const &) = delete;
   Task &operator= (Task const &) = delete;
   Task (Task &&) = delete;

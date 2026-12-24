@@ -44,10 +44,8 @@ ServerInterceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr r
 
   if (ri->target_is_a (restricted_interface))
     {
-      IOP::ServiceContext_var const service_context =
-        ri->get_request_service_context (service_id);
-      char const * const user_name = reinterpret_cast<char const *> (
-        service_context->context_data.get_buffer ());
+      IOP::ServiceContext_var const service_context = ri->get_request_service_context (service_id);
+      char const * const user_name = reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
       for (char const * const allowed_user : allowed_users)
         {

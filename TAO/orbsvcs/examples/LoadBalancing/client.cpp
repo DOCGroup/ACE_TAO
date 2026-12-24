@@ -56,8 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.ior);
 
       Test::StockFactory_var stockfactory =
         Test::StockFactory::_narrow (tmp.in ());

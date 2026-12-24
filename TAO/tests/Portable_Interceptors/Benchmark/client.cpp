@@ -69,9 +69,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server, int niterations)
       ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
       // Record statistics.
-      marker.sample (now - throughput_base,
-                     now - latency_base,
-                     Benchmark_Method::ready);
+      marker.sample (now - throughput_base, now - latency_base, Benchmark_Method::ready);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
       {
@@ -97,9 +95,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server, int niterations)
           ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
           // Record statistics.
-          marker.sample (now - throughput_base,
-                         now - latency_base,
-                         Benchmark_Method::authenticate);
+          marker.sample (now - throughput_base, now - latency_base, Benchmark_Method::authenticate);
 
           if (TAO_debug_level > 0 && i % 100 == 0)
           {
@@ -133,9 +129,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server, int niterations)
       ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
       // Record statistics.
-      marker.sample (now - throughput_base,
-                     now - latency_base,
-                     Benchmark_Method::update_records);
+      marker.sample (now - throughput_base, now - latency_base, Benchmark_Method::update_records);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
       {

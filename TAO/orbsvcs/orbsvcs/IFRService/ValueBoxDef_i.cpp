@@ -39,19 +39,13 @@ CORBA::TypeCode_ptr
 TAO_ValueBoxDef_i::type_i ()
 {
   ACE_TString id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("id"),
-                                            id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("id"), id);
 
   ACE_TString name;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("name"),
-                                            name);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), name);
 
   ACE_TString boxed_type_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("boxed_type"),
-                                            boxed_type_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("boxed_type"), boxed_type_path);
 
   TAO_IDLType_i *impl =
     TAO_IFR_Service_Utils::path_to_idltype (boxed_type_path,
@@ -78,9 +72,7 @@ CORBA::IDLType_ptr
 TAO_ValueBoxDef_i::original_type_def_i ()
 {
   ACE_TString boxed_type_path;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("boxed_type"),
-                                            boxed_type_path);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("boxed_type"), boxed_type_path);
 
   CORBA::Object_var obj =
     TAO_IFR_Service_Utils::path_to_ir_object (boxed_type_path,

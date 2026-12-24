@@ -142,9 +142,7 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
                     input (param,
                            param->buffer->input_ + amount,
                            read_more);
-                    std::memmove (param->buffer->input_,
-                                  param->buffer->input_ + read_more,
-                                  amount);
+                    std::memmove (param->buffer->input_, param->buffer->input_ + read_more, amount);
                   }
               }
             skip_bytes = param->buffer->size_;
@@ -514,8 +512,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
           buffer->size_ = current - buffer->index_;
           if (buffer->size_ != 0 && buffer->index_ != 0)
             {
-              std::memmove (buffer->input_,
-                            buffer->input_ + buffer->index_, buffer->size_);
+              std::memmove (buffer->input_, buffer->input_ + buffer->index_, buffer->size_);
             }
           buffer->index_ = 0;
           buffer->state_ = ACE_NO_STATE;
@@ -616,8 +613,7 @@ ACE_Svc_Conf_Lexer::locate_bom (char* source,
     {
       if (source_size >= boms[i].length_)
         {
-          if (std::memcmp (source,
-                           boms[i].data_, boms[i].length_) == 0)
+          if (std::memcmp (source, boms[i].data_, boms[i].length_) == 0)
             {
               bytes_used = boms[i].length_;
               return boms[i].hint_;

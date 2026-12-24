@@ -52,8 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -76,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      std::unique_ptr<Middle_i> test_impl =
-        std::make_unique<Middle_i> (orb.in (), sleeper.in ());
+      std::unique_ptr<Middle_i> test_impl = std::make_unique<Middle_i> (orb.in (), sleeper.in ());
       PortableServer::ServantBase_var owner_transfer (test_impl.release ());
       PortableServer::ObjectId_var const id = root_poa->activate_object (owner_transfer.in ());
       CORBA::Object_var const middle_object = root_poa->id_to_reference (id.in ());
@@ -103,8 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      TAO_ORB_Core_TSS_Resources const &tss =
-        *orb->orb_core ()->get_tss_resources ();
+      TAO_ORB_Core_TSS_Resources const &tss = *orb->orb_core ()->get_tss_resources ();
 
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.

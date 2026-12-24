@@ -72,8 +72,7 @@ class ACE_Export ACE_Filecache_Handle
 public:
   /// Query cache for file, and acquire it.  Assumes the file is being
   /// opened for reading.
-  explicit ACE_Filecache_Handle (ACE_TCHAR const *filename,
-                                 ACE_Filecache_Flag mapit = ACE_MAPIT);
+  explicit ACE_Filecache_Handle (ACE_TCHAR const *filename, ACE_Filecache_Flag mapit = ACE_MAPIT);
 
   /**
    * Create new entry, and acquire it.  Presence of SIZE assumes the

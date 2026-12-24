@@ -31,10 +31,7 @@ Iterator_Factory_i::get_iterator (char const *pathname,
     }
 
   Content_Iterator_i *iterator_servant {};
-  ACE_NEW_THROW_EX (iterator_servant,
-                    Content_Iterator_i (filename.c_str (),
-                                        file_status.st_size),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (iterator_servant, Content_Iterator_i (filename.c_str (), file_status.st_size), CORBA::NO_MEMORY ());
   // This reference is released at function exit; _this() adds the POA reference.
   PortableServer::ServantBase_var servant_owner (iterator_servant);
 
@@ -57,20 +54,16 @@ Iterator_Factory_i::get_iterator (char const *pathname,
     iterator_servant->_this ();
 
   Web_Server::Metadata_Type *raw_metadata {};
-  ACE_NEW_THROW_EX (raw_metadata,
-                    Web_Server::Metadata_Type,
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (raw_metadata, Web_Server::Metadata_Type, CORBA::NO_MEMORY ());
   Web_Server::Metadata_Type_var metadata_value (raw_metadata);
 
-  if (this->modification_date (file_status,
-                               *metadata_value) != 0)
+  if (this->modification_date (file_status, *metadata_value) != 0)
     {
       // HTTP 1.1 "Internal Server Error.
       throw Web_Server::Error_Result (500);
     }
 
-  if (this->content_type (filename,
-                          *metadata_value) != 0)
+  if (this->content_type (filename, *metadata_value) != 0)
     {
       // HTTP 1.1 "Internal Server Error.
       throw Web_Server::Error_Result (500);
@@ -81,13 +74,11 @@ Iterator_Factory_i::get_iterator (char const *pathname,
 }
 
 int
-Iterator_Factory_i::modification_date (ACE_stat const& file_status,
-                                       Web_Server::Metadata_Type& metadata)
+Iterator_Factory_i::modification_date (ACE_stat const& file_status, Web_Server::Metadata_Type& metadata)
 {
   // Get the modification time from the file status structure/
   struct tm gmt_time {};
-  struct tm const *const t_gmt = ACE_OS::gmtime_r (&file_status.st_mtime,
-                                                  &gmt_time);
+  struct tm const *const t_gmt = ACE_OS::gmtime_r (&file_status.st_mtime, &gmt_time);
   if (t_gmt == nullptr)
     {
       return -1;
@@ -98,10 +89,7 @@ Iterator_Factory_i::modification_date (ACE_stat const& file_status,
   std::array<char, buflen> buf {};
 
   // Format the time to conform to RFC 1123.
-  if (std::strftime (buf.data (),
-                     buf.size (),
-                     "%a, %d %b %Y %H:%M:%S GMT",
-                     t_gmt) == 0)
+  if (std::strftime (buf.data (), buf.size (), "%a, %d %b %Y %H:%M:%S GMT", t_gmt) == 0)
     {
       return -1;
     }
@@ -114,54 +102,42 @@ Iterator_Factory_i::modification_date (ACE_stat const& file_status,
 }
 
 int
-Iterator_Factory_i::content_type (std::string const& filename,
-                                  Web_Server::Metadata_Type& metadata)
+Iterator_Factory_i::content_type (std::string const& filename, Web_Server::Metadata_Type& metadata)
 {
   // Use the final extension when a filename contains multiple periods.
   size_t const extension_start = filename.find_last_of ('.');
-  std::string const extension =
-    filename.substr (extension_start == std::string::npos ? 0 : extension_start + 1);
+  std::string const extension = filename.substr (extension_start == std::string::npos ? 0 : extension_start + 1);
 
   if (ACE_OS::strcasecmp (extension.c_str (), "htm") == 0
       || ACE_OS::strcasecmp (extension.c_str (), "html") == 0)
     {
       metadata.content_type = CORBA::string_dup ("text/html");
     }
-  else if (ACE_OS::strcasecmp (extension.c_str (),
-                               "txt") == 0)
+  else if (ACE_OS::strcasecmp (extension.c_str (), "txt") == 0)
     {
       metadata.content_type = CORBA::string_dup ("text/plain");
     }
-  else if (ACE_OS::strcasecmp (extension.c_str (),
-                               "ps") == 0)
+  else if (ACE_OS::strcasecmp (extension.c_str (), "ps") == 0)
     {
-      metadata.content_type =
-        CORBA::string_dup ("application/postscript");
+      metadata.content_type = CORBA::string_dup ("application/postscript");
     }
-  else if (ACE_OS::strcasecmp (extension.c_str (),
-                               "pdf") == 0)
+  else if (ACE_OS::strcasecmp (extension.c_str (), "pdf") == 0)
     {
       metadata.content_type = CORBA::string_dup ("application/pdf");
     }
-  else if (ACE_OS::strcasecmp (extension.c_str (),
-                               "jpeg") == 0
-           || ACE_OS::strcasecmp (extension.c_str (),
-                                  "jpg") == 0)
+  else if (ACE_OS::strcasecmp (extension.c_str (), "jpeg") == 0 || ACE_OS::strcasecmp (extension.c_str (), "jpg") == 0)
     {
       metadata.content_type = CORBA::string_dup ("image/jpeg");
     }
-  else if (ACE_OS::strcasecmp (extension.c_str (),
-                               "tiff") == 0)
+  else if (ACE_OS::strcasecmp (extension.c_str (), "tiff") == 0)
     {
       metadata.content_type = CORBA::string_dup ("image/tiff");
     }
-  else if (ACE_OS::strcasecmp (extension.c_str (),
-                               "gif") == 0)
+  else if (ACE_OS::strcasecmp (extension.c_str (), "gif") == 0)
     {
       metadata.content_type = CORBA::string_dup ("image/gif");
     }
-  else if (ACE_OS::strcasecmp (extension.c_str (),
-                               "png") == 0)
+  else if (ACE_OS::strcasecmp (extension.c_str (), "png") == 0)
     {
       metadata.content_type = CORBA::string_dup ("image/png");
     }

@@ -326,8 +326,7 @@ test_performance (ACE_Timer_Queue *tq,
 
   // Test the amount of time required to schedule all the timers.
 
-  std::unique_ptr<ACE_Time_Value[]> const times (
-    new (std::nothrow) ACE_Time_Value[max_iterations]);
+  std::unique_ptr<ACE_Time_Value[]> const times (new (std::nothrow) ACE_Time_Value[max_iterations]);
   if (!times)
     {
       errno = ENOMEM;
@@ -431,9 +430,7 @@ test_performance (ACE_Timer_Queue *tq,
               ACE_TEXT ("time per call = %f usecs\n"),
               (et.user_time / ACE_timer_t (max_iterations)) * 1000000));
 
-  randomize (times.get (),
-             max_iterations,
-             static_cast<unsigned int> (ACE_OS::time (nullptr)));
+  randomize (times.get (), max_iterations, static_cast<unsigned int> (ACE_OS::time (nullptr)));
 
   // Test the amount of time required to randomly cancel all the
   // timers.

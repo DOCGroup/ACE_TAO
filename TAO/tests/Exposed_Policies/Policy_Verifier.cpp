@@ -14,17 +14,14 @@ Policy_Verifier::init (int argc, ACE_TCHAR *argv[])
       ACE_TCHAR const *arg = arg_shifter.get_the_parameter (ACE_TEXT("-POAConfigFile"));
       if (arg != nullptr)
         {
-          this->rt_poa_properties_ =
-            RT_Properties::read_from (ACE_TString (arg));
-          this->priority_bands_ =
-            this->rt_poa_properties_->priority_bands ().length ();
+          this->rt_poa_properties_ = RT_Properties::read_from (ACE_TString (arg));
+          this->priority_bands_ = this->rt_poa_properties_->priority_bands ().length ();
           continue;
         }
       arg = arg_shifter.get_the_parameter (ACE_TEXT("-ObjectConfigFile"));
       if (arg != nullptr)
         {
-          this->rt_object_properties_ =
-            RT_Properties::read_from (ACE_TString (arg));
+          this->rt_object_properties_ = RT_Properties::read_from (ACE_TString (arg));
           continue;
         }
       arg = arg_shifter.get_the_parameter (ACE_TEXT("-BaseObjectIOR"));
@@ -100,21 +97,17 @@ Policy_Verifier::init (int argc, ACE_TCHAR *argv[])
 void
 Policy_Verifier::run () const
 {
-  this->verify_reference (this->base_object_.in (),
-                          *this->rt_poa_properties_);
+  this->verify_reference (this->base_object_.in (), *this->rt_poa_properties_);
 
-  this->verify_reference (this->overridden_object_.in (),
-                          *this->rt_object_properties_);
+  this->verify_reference (this->overridden_object_.in (), *this->rt_object_properties_);
 }
 
 void
-Policy_Verifier::verify_reference (Counter_ptr object,
-                                   RT_Properties const &rt_properties) const
+Policy_Verifier::verify_reference (Counter_ptr object, RT_Properties const &rt_properties) const
 {
   try
     {
-      CORBA::Policy_var policy_var =
-        object->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+      CORBA::Policy_var policy_var = object->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
       if (Policy_Verifier::check_reference (policy_var.in (), "Unable to get Priority Policy.\n"))
         {

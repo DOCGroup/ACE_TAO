@@ -86,8 +86,7 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
 {
   try
     {
-      CORBA::Object_var object =
-        orb->string_to_object (this->ior_.c_str ());
+      CORBA::Object_var object = orb->string_to_object (this->ior_.c_str ());
 
       this->roundtrip_ =
         Test::Roundtrip::_narrow (object.in ());

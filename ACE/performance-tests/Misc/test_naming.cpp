@@ -30,9 +30,7 @@ static std::array<char, BUFSIZ> type {};
 using ACE_String_Unique_Ptr = std::unique_ptr<char, ACE_Array_Deleter<char>>;
 
 static void
-format_entry (std::array<char, BUFSIZ> &buffer,
-              char const *prefix,
-              int value)
+format_entry (std::array<char, BUFSIZ> &buffer, char const *prefix, int value)
 {
   std::snprintf (buffer.data (), buffer.size (), "%s%d", prefix, value);
 }
@@ -123,9 +121,7 @@ find (ACE_Naming_Context *const ns_context, int const sign, int const result)
 
       ACE_NS_WString val (temp_val.data ());
 
-      int const resolve_result = ns_context->resolve (w_name,
-                                                      w_value,
-                                                      raw_type_out);
+      int const resolve_result = ns_context->resolve (w_name, w_value, raw_type_out);
       ACE_String_Unique_Ptr type_out {raw_type_out};
       if (resolve_result != result) {
         ACE_ERROR ((LM_ERROR, "resolved failed!"));

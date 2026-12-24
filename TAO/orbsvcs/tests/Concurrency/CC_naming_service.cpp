@@ -49,8 +49,7 @@ CC_naming_service::Instance ()
 }
 
 CORBA::Object_var
-CC_naming_service::get_obj_from_name (std::string const &context,
-                                      std::string const &name)
+CC_naming_service::get_obj_from_name (std::string const &context, std::string const &name)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("C: %C, N: %C\n"),
@@ -90,8 +89,7 @@ CC_naming_service::get_obj_from_name (std::string const &context,
 }
 
 void
-CC_naming_service::bind_name (std::string const &name,
-                              CORBA::Object_ptr obj)
+CC_naming_service::bind_name (std::string const &name, CORBA::Object_ptr obj)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("CC_Client::bind_name\n")));
 
@@ -100,8 +98,7 @@ CC_naming_service::bind_name (std::string const &name,
       CosNaming::Name ns_name (1);
       ns_name.length (1);
       ns_name[0].id = CORBA::string_dup (name.c_str ());
-      my_name_client_->bind (ns_name,
-                             obj);
+      my_name_client_->bind (ns_name, obj);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -131,9 +128,7 @@ CC_naming_service::init_naming_service ()
 
       CORBA::Object_var const factory_obj = this->get_obj_from_name ("CosConcurrency", "LockSetFactory");
 
-      this->factory_ =
-        CosConcurrencyControl::LockSetFactory::_narrow
-        (factory_obj.in ());
+      this->factory_ = CosConcurrencyControl::LockSetFactory::_narrow (factory_obj.in ());
 
       if (CORBA::is_nil (this->factory_.in ()))
         {

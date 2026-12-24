@@ -1196,9 +1196,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::accept
         {
           // We couldn't accept right away, so let's wait in the
           // <ACE_Reactor>.
-          this->register_handler (svc_handler,
-                                  synch_options,
-                                  restart);
+          this->register_handler (svc_handler, synch_options, restart);
         }
       return -1;
     }

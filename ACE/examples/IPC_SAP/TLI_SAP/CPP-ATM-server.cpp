@@ -89,9 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int r_bytes;
            (r_bytes = new_stream.recv (buf, sizeof buf, 0)) > 0; )
         {
-          if (ACE_OS::write (ACE_STDOUT,
-                             buf,
-                             r_bytes) != r_bytes)
+          if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
             {
               ACE_ERROR ((LM_ERROR,
                           "%p\n",

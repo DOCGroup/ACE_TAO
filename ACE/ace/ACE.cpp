@@ -2651,11 +2651,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   bool known_failure = false;
 
 #if defined (ACE_WIN32)
-  int n = ACE_OS::select (wr_handles.select_width (),
-                          0,
-                          wr_handles,
-                          ex_handles,
-                          timeout);
+  int n = ACE_OS::select (wr_handles.select_width (), 0, wr_handles, ex_handles, timeout);
 #else
 # if defined (ACE_HAS_POLL)
 
@@ -2828,9 +2824,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 
 #else
       int const select_width = rd_handle.select_width ();
-      int n = ACE_OS::select (select_width,
-                              rd_handle, 0, 0,
-                              timeout);
+      int n = ACE_OS::select (select_width, rd_handle, 0, 0, timeout);
 #endif /* ACE_HAS_POLL */
 
       switch (n)

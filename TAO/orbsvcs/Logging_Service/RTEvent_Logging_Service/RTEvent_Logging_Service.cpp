@@ -84,13 +84,10 @@ RTEvent_Logging_Service::init (int argc, ACE_TCHAR * argv[])
   // Activate the rtevent log factory
   // ACE_NEW_THROW_EX needs a raw pointer target; ServantBase_var takes ownership below.
   TAO_RTEventLogFactory_i *rtevent_log_factory {};
-  ACE_NEW_THROW_EX (rtevent_log_factory,
-                    TAO_RTEventLogFactory_i (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (rtevent_log_factory, TAO_RTEventLogFactory_i (), CORBA::NO_MEMORY ());
   this->rtevent_log_factory_owner_ = rtevent_log_factory;
 
-  if (rtevent_log_factory->init (this->orb_.in (),
-                                 this->poa_.in ()) != 0)
+  if (rtevent_log_factory->init (this->orb_.in (), this->poa_.in ()) != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("(%P|%t) Unable to initialize "
@@ -102,11 +99,9 @@ RTEvent_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 
   CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
-  CORBA::Object_var const table_object =
-    this->orb_->resolve_initial_references ("IORTable");
+  CORBA::Object_var const table_object = this->orb_->resolve_initial_references ("IORTable");
 
-  IORTable::Table_var const adapter =
-    IORTable::Table::_narrow (table_object.in ());
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
   adapter->bind ("RTEventLogService", ior.in ());
 

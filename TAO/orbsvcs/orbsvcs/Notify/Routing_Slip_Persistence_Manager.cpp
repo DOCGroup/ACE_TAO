@@ -114,8 +114,7 @@ Routing_Slip_Persistence_Manager::load(
 
   this->serial_number_ = expected_serial_number;
 
-  this->routing_slip_mb_.reset (
-    new (std::nothrow) ACE_Message_Block (block_size));
+  this->routing_slip_mb_.reset (new (std::nothrow) ACE_Message_Block (block_size));
   this->event_mb_.reset (new (std::nothrow) ACE_Message_Block (block_size));
   if (this->event_mb_ != nullptr && this->routing_slip_mb_ != nullptr)
   {

@@ -53,8 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Set up our default expectations.
       CORBA::ULong expected_interceptor_check (12);
 
-      PortableInterceptor::ProcessingMode proc_mode (
-        PortableInterceptor::LOCAL_AND_REMOTE);
+      PortableInterceptor::ProcessingMode proc_mode (PortableInterceptor::LOCAL_AND_REMOTE);
 
       if (options.proc_mode == ACE_TEXT ("LOCAL_ONLY"))
         {
@@ -90,10 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Manual_Event me;
-      Server_Task server_task (options.output.c_str (),
-                               orb.in (),
-                               me,
-                               ACE_Thread_Manager::instance ());
+      Server_Task server_task (options.output.c_str (), orb.in (), me, ACE_Thread_Manager::instance ());
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,

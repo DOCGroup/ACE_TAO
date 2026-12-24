@@ -392,8 +392,7 @@ win32_spawn_environment_process ()
       ACE_TEXT_FreeEnvironmentStrings (environment);
     }
   };
-  std::unique_ptr<ACE_TCHAR, Environment_Deleter> existing_environment (
-    ACE_OS::getenvstrings ());
+  std::unique_ptr<ACE_TCHAR, Environment_Deleter> existing_environment (ACE_OS::getenvstrings ());
   if (!existing_environment)
     {
       ACE_ERROR ((LM_ERROR,
@@ -408,9 +407,7 @@ win32_spawn_environment_process ()
 
   int size {};
   while (existing_environment.get ()[size] != '\0')
-    size +=
-      ACE_Utils::truncate_cast<int> (
-        ACE_OS::strlen (existing_environment.get () + size) + 1);
+    size += ACE_Utils::truncate_cast<int> (ACE_OS::strlen (existing_environment.get () + size) + 1);
 
   ACE_OS::memcpy (environment + (ACE_OS::strlen (environment) + 1), existing_environment.get (), size);
 

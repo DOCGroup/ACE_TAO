@@ -188,9 +188,7 @@ Invoker_Task::svc ()
     ACE_Thread_Manager::instance ();
   std::unique_ptr<Worker_Task> *worker_task_storage {};
 
-  ACE_NEW_RETURN (worker_task_storage,
-                  std::unique_ptr<Worker_Task>[n_tasks_],
-                  -1);
+  ACE_NEW_RETURN (worker_task_storage, std::unique_ptr<Worker_Task>[n_tasks_], -1);
   std::unique_ptr<std::unique_ptr<Worker_Task>[]> worker_tasks {worker_task_storage};
   size_t task = 0;
 
@@ -203,9 +201,7 @@ Invoker_Task::svc ()
                   task + 1));
 
       Worker_Task *worker_task {};
-      ACE_NEW_RETURN (worker_task,
-                      Worker_Task (thr_mgr, n_threads_, n_iterations_),
-                      -1);
+      ACE_NEW_RETURN (worker_task, Worker_Task (thr_mgr, n_threads_, n_iterations_), -1);
       worker_tasks[task].reset (worker_task);
 
       if (worker_tasks[task]->open () == -1)
@@ -223,8 +219,7 @@ Invoker_Task::svc ()
        task < this->n_tasks_;
        ++task)
     {
-      if (thr_mgr->set_grp (worker_tasks[task].get (),
-                            1) == -1)
+      if (thr_mgr->set_grp (worker_tasks[task].get (), 1) == -1)
         {
           ACE_ERROR ((LM_DEBUG,
                       " (%t) %p\n",

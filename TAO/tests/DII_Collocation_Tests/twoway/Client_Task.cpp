@@ -170,8 +170,7 @@ Client_Task::svc ()
 
       req = obj->_request ("test_bounded_var_size_arg");
 
-      std::unique_ptr<::Test::Bounded_Var_Size_Arg> bd_var_size =
-        std::make_unique<::Test::Bounded_Var_Size_Arg> ();
+      std::unique_ptr<::Test::Bounded_Var_Size_Arg> bd_var_size = std::make_unique<::Test::Bounded_Var_Size_Arg> ();
 
       bd_var_size->length (::Test::BOUNDED_VAR_SIZE);
       std::memcpy (bd_var_size->get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE);
@@ -182,8 +181,7 @@ Client_Task::svc ()
 
       req = obj->_request ("test_unbounded_var_size_arg");
 
-      std::unique_ptr<::Test::Unbounded_Var_Size_Arg> ub_var_size =
-        std::make_unique<::Test::Unbounded_Var_Size_Arg> ();
+      std::unique_ptr<::Test::Unbounded_Var_Size_Arg> ub_var_size = std::make_unique<::Test::Unbounded_Var_Size_Arg> ();
       ub_var_size->replace (static_cast<CORBA::ULong> (std::strlen (TEST_STR)),
         static_cast<CORBA::ULong> (std::strlen (TEST_STR)),
         TEST_STR);

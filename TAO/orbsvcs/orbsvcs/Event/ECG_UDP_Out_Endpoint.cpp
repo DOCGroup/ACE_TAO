@@ -74,9 +74,7 @@ TAO_ECG_UDP_Out_Endpoint::operator= (TAO_ECG_UDP_Out_Endpoint const &rhs)
       if (rhs.if_count_ != 0)
         {
           ACE_INET_Addr* ifs {};
-          ACE_NEW_RETURN (ifs,
-                          ACE_INET_Addr [rhs.if_count_],
-                          *this);
+          ACE_NEW_RETURN (ifs, ACE_INET_Addr [rhs.if_count_], *this);
           this->ifs_.reset (ifs);
           this->if_count_ = rhs.if_count_;
           for (size_t i {}; i < this->if_count_; ++i)

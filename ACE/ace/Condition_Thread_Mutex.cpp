@@ -35,16 +35,10 @@ ACE_Condition<ACE_Thread_Mutex>::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_Condition<ACE_Thread_Mutex>::ACE_Condition (ACE_Thread_Mutex &m,
-                                                ACE_TCHAR const *name,
-                                                void *arg)
-  : mutex_ (m)
+ACE_Condition<ACE_Thread_Mutex>::ACE_Condition (ACE_Thread_Mutex &m, ACE_TCHAR const *name, void *arg) : mutex_ (m)
 {
 // ACE_TRACE ("ACE_Condition<ACE_Thread_Mutex>::ACE_Condition<ACE_Thread_Mutex>");
-  if (ACE_OS::cond_init (std::addressof (this->cond_),
-                         (short) USYNC_THREAD,
-                         name,
-                         arg) != 0)
+  if (ACE_OS::cond_init (std::addressof (this->cond_), (short) USYNC_THREAD, name, arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
                      ACE_TEXT ("%p\n"),

@@ -371,9 +371,7 @@ CORBA::SystemException::_info () const
         default:
           {
             // 7 bits of some other errno.
-            std::sprintf (unknown_errno,
-                             "low 7 bits of errno: %3u %s",
-                             minor_code, ACE_OS::strerror (minor_code));
+            std::sprintf (unknown_errno, "low 7 bits of errno: %3u %s", minor_code, ACE_OS::strerror (minor_code));
 
             errno_indication = unknown_errno;
           }
@@ -937,8 +935,7 @@ static char const *repo_id_array[] = {
   };
 
 // Since we add an extra element subtract 1
-static CORBA::ULong const array_sz =
-  std::size (repo_id_array) - 1;
+static CORBA::ULong const array_sz = std::size (repo_id_array) - 1;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

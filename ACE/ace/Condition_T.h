@@ -49,8 +49,7 @@ public:
   ACE_Condition &operator= (ACE_Condition const &) = delete;
   ACE_Condition (ACE_Condition const &) = delete;
   /// Initialize the condition variable.
-  explicit ACE_Condition (MUTEX &m, int type = USYNC_THREAD,
-                          ACE_TCHAR const *name = nullptr, void *arg = nullptr);
+  explicit ACE_Condition (MUTEX &m, int type = USYNC_THREAD, ACE_TCHAR const *name = nullptr, void *arg = nullptr);
 
   /// Initialize the condition variable.
   ACE_Condition (MUTEX &m,

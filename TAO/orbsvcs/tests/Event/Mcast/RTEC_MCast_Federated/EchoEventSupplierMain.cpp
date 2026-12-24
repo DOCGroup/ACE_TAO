@@ -248,8 +248,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #if !defined (TAO_LACKS_EVENT_CHANNEL_ANY)
     // Initialize data fields in event.
-    CORBA::String_var const event_data =
-      CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
+    CORBA::String_var const event_data = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
 
     event[0].data.any_value <<= event_data;
 #else

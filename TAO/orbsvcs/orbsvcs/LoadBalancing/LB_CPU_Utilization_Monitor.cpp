@@ -20,8 +20,7 @@ static double calc_cpu_loading ()
   static unsigned long prev_idle {};
   static double prev_total {};
 
-  std::unique_ptr<FILE, int (*) (FILE *)> file_ptr (
-    ACE_OS::fopen ("/proc/stat", "r"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> file_ptr (ACE_OS::fopen ("/proc/stat", "r"), ACE_OS::fclose);
   if (!file_ptr)
   {
     return 0.0;

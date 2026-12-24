@@ -77,9 +77,7 @@ Cubit_Server::init (int argc,
   PortableServer::POA_var root_poa = this->orb_manager_.root_poa ();
   this->factory_impl_->set_default_poa (root_poa.in ());
 
-  this->factory_id_ =
-    this->orb_manager_.activate_under_child_poa ("factory",
-                                                 this->factory_impl_.get ());
+  this->factory_id_ = this->orb_manager_.activate_under_child_poa ("factory", this->factory_impl_.get ());
 
   ACE_DEBUG ((LM_DEBUG,
               "The IOR is: <%C>\n",
@@ -87,9 +85,7 @@ Cubit_Server::init (int argc,
 
   if (this->ior_output_file_)
     {
-      ACE_OS::fprintf (this->ior_output_file_.get (),
-                       "%s",
-                       this->factory_id_.in ());
+      ACE_OS::fprintf (this->ior_output_file_.get (), "%s", this->factory_id_.in ());
       this->ior_output_file_.reset ();
     }
 

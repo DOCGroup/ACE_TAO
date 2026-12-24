@@ -371,9 +371,7 @@ Acceptor::make_svc_handler (Receiver *&sh)
     {
       if (this->list_receivers_ [i] == nullptr)
         {
-          ACE_NEW_RETURN (sh,
-                          Receiver (this , i),
-                          -1);
+          ACE_NEW_RETURN (sh, Receiver (this , i), -1);
           return 0;
         }
     }
@@ -791,9 +789,7 @@ Connector::make_svc_handler (Sender * & sh)
     {
       if (this->list_senders_ [i] == nullptr)
         {
-          ACE_NEW_RETURN (sh,
-                          Sender (this , i),
-                          -1);
+          ACE_NEW_RETURN (sh, Sender (this , i), -1);
           return 0;
         }
     }

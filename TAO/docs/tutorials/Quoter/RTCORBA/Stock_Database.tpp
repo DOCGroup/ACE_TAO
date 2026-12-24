@@ -45,9 +45,7 @@ Stock_Database<CALLBACK_TYPE>::Stock_Database (u_int rate)
     {"INTEL", 0}
   };
 
-  std::for_each (map.begin (),
-                 map.end (),
-                 Map_Init<CALLBACK_TYPE> (this->stock_map_));
+  std::for_each (map.begin (), map.end (), Map_Init<CALLBACK_TYPE> (this->stock_map_));
 }
 
 template <typename CALLBACK_TYPE>
@@ -59,13 +57,9 @@ Stock_Database<CALLBACK_TYPE>::Stock_Database (std::string const &file, u_int ra
 }
 
 template <typename CALLBACK_TYPE>
-Stock_Database<CALLBACK_TYPE>::Stock_Database (Init_Map const &stockmap,
-                                               u_int rate)
-  : rate_ (rate)
+Stock_Database<CALLBACK_TYPE>::Stock_Database (Init_Map const &stockmap, u_int rate) : rate_ (rate)
 {
-  std::for_each (stockmap.begin (),
-                 stockmap.end (),
-                 Map_Init<CALLBACK_TYPE> (this->stock_map_));
+  std::for_each (stockmap.begin (), stockmap.end (), Map_Init<CALLBACK_TYPE> (this->stock_map_));
 }
 
 // get_stock_info
@@ -73,10 +67,7 @@ template <typename CALLBACK_TYPE>
 typename Stock_Database<CALLBACK_TYPE>::StockInfo
 Stock_Database<CALLBACK_TYPE>::get_stock_info (std::string const &name)
 {
-  ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex,
-                         guard,
-                         this->lock_,
-                         StockInfo ("Error"));
+  ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex, guard, this->lock_, StockInfo ("Error"));
 
   // Locate the <stock_name> in the database.
   ACE_DEBUG ((LM_DEBUG,
@@ -164,9 +155,7 @@ Stock_Database<CALLBACK_TYPE>::handle_signal (int,
 
   input.close ();
 
-  std::for_each (map.begin (),
-                 map.end (),
-                 Map_Init<CALLBACK_TYPE> (this->stock_map_));
+  std::for_each (map.begin (), map.end (), Map_Init<CALLBACK_TYPE> (this->stock_map_));
 
   return 0;
 }

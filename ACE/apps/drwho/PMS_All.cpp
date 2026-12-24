@@ -28,9 +28,7 @@ PMS_All::encode (char *packet, int &packet_length)
 
   char *buf_ptr = packet;
 
-  std::sprintf (buf_ptr,
-                   "Users   %d",
-                   this->get_total_users ());
+  std::sprintf (buf_ptr, "Users   %d", this->get_total_users ());
   buf_ptr += std::strlen (buf_ptr) + 1;
 
   // We only send back info on friends that we actually see logged in.
@@ -95,8 +93,7 @@ PMS_All::insert_protocol_info (Protocol_Record &protocol_record)
   char *cp = const_cast<char *> (std::strchr (prp->set_real
                                                (pwent == nullptr
                                                 ? prp->get_login () :
-                                                ACE::strnew (pwent->pw_gecos)),
-                                               ','));
+                                                ACE::strnew (pwent->pw_gecos)), ','));
   if (cp != nullptr)
   {
     *cp = '\0';

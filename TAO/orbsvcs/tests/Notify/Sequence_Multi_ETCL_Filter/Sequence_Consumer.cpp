@@ -108,11 +108,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
 {
   // startup the consumer
   Notify_Sequence_Push_Consumer* consumer_1 {};
-  ACE_NEW_THROW_EX (consumer_1,
-                    Notify_Sequence_Push_Consumer (options.low,
-                                                   options.high,
-                                                   client),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (consumer_1, Notify_Sequence_Push_Consumer (options.low, options.high, client), CORBA::NO_MEMORY ());
 
   consumer_1->init (client.root_poa ());
 
@@ -148,8 +144,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          CosNotifyChannelAdmin::ConsumerAdmin_var admin =
-            create_consumeradmin (ec.in ());
+          CosNotifyChannelAdmin::ConsumerAdmin_var admin = create_consumeradmin (ec.in ());
 
           if (!CORBA::is_nil (admin.in ()))
             {

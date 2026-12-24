@@ -32,17 +32,13 @@ Globals::parse_args (int argc, ACE_TCHAR *argv[])
       case 'f':
         {
           ACE_TCHAR *file_name {};
-          ACE_NEW_RETURN (file_name,
-                          ACE_TCHAR[BUFSIZ],
-                          -1);
+          ACE_NEW_RETURN (file_name, ACE_TCHAR[BUFSIZ], -1);
           ior_file.reset (file_name);
-          ACE_OS::strcpy (ior_file.get (),
-                          opts.opt_arg ());
+          ACE_OS::strcpy (ior_file.get (), opts.opt_arg ());
           break;
         }
       case 'e':
-        ACE_OS::strcpy (endpoint,
-                        opts.opt_arg ());
+        ACE_OS::strcpy (endpoint, opts.opt_arg ());
         break;
       case 't':
         num_of_objs = ACE_OS::atoi (opts.opt_arg ());

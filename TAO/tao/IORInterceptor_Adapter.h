@@ -33,8 +33,7 @@ namespace PortableInterceptor
 
 namespace TAO
 {
-  using ObjectReferenceTemplate_Array =
-    std::vector<::PortableInterceptor::ObjectReferenceTemplate*>;
+  using ObjectReferenceTemplate_Array = std::vector<::PortableInterceptor::ObjectReferenceTemplate*>;
 }
 
 class TAO_Root_POA;

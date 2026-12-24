@@ -203,9 +203,7 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
     }
   else
     {
-      ACE_OS::strsncpy (this->backing_store_name_,
-                        backing_store_name,
-                        std::size (this->backing_store_name_));
+      ACE_OS::strsncpy (this->backing_store_name_, backing_store_name, std::size (this->backing_store_name_));
     }
 
 #if !defined (ACE_WIN32)

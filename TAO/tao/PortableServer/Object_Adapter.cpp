@@ -308,8 +308,7 @@ TAO_Object_Adapter::~TAO_Object_Adapter ()
 std::unique_ptr<ACE_Lock>
 TAO_Object_Adapter::create_lock (TAO_SYNCH_MUTEX &thread_lock)
 {
-  std::unique_ptr<ACE_Lock> the_lock (
-    new (std::nothrow) ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (thread_lock));
+  std::unique_ptr<ACE_Lock> the_lock (new (std::nothrow) ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (thread_lock));
   if (!the_lock)
     {
       errno = ENOMEM;
@@ -576,16 +575,13 @@ TAO_Object_Adapter::open ()
   if (!this->servant_dispatcher_)
     {
       TAO_Servant_Dispatcher *dispatcher {};
-      ACE_NEW (dispatcher,
-               TAO_Default_Servant_Dispatcher);
+      ACE_NEW (dispatcher, TAO_Default_Servant_Dispatcher);
       this->servant_dispatcher_.reset (dispatcher);
     }
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
   TAO_POAManager_Factory *factory {};
-  ACE_NEW_THROW_EX (factory,
-                    TAO_POAManager_Factory (*this),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (factory, TAO_POAManager_Factory (*this), CORBA::NO_MEMORY ());
   this->poa_manager_factory_.reset (factory);
 
   ::CORBA::PolicyList const policy;
@@ -858,8 +854,7 @@ TAO_Object_Adapter::root ()
 }
 
 CORBA::Object_ptr
-TAO_Object_Adapter::create_collocated_object (TAO_Stub *stub,
-                                              TAO_MProfile const &mp)
+TAO_Object_Adapter::create_collocated_object (TAO_Stub *stub, TAO_MProfile const &mp)
 {
   TAO_ServantBase *sb = this->get_collocated_servant (mp);
 
@@ -927,8 +922,7 @@ TAO_Object_Adapter::Root_POA_Deleter::operator() (TAO_Root_POA *poa) const
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 void
-TAO_Object_Adapter::POAManager_Factory_Deleter::operator() (
-  TAO_POAManager_Factory *factory) const
+TAO_Object_Adapter::POAManager_Factory_Deleter::operator() (TAO_POAManager_Factory *factory) const
 {
   TAO_Object_Adapter::release_poa_manager_factory (factory);
 }
@@ -1027,9 +1021,7 @@ TAO_Object_Adapter::Active_Hint_Strategy::bind_persistent_poa (
         }
       else
         {
-          ACE_NEW_RETURN (system_name,
-                          poa_name (name),
-                          -1);
+          ACE_NEW_RETURN (system_name, poa_name (name), -1);
         }
     }
 
@@ -1131,9 +1123,7 @@ TAO_Object_Adapter::poa_name_iterator::operator* () const
 
   CORBA::ULong const how_many = this->position_ - this->last_separator_ - TAO_Root_POA::name_separator_length ();
 
-  return ACE_CString (reinterpret_cast <char const *> (
-                        this->folded_buffer_ + start_at),
-                      how_many);
+  return ACE_CString (reinterpret_cast <char const *> (this->folded_buffer_ + start_at), how_many);
 }
 
 TAO_Object_Adapter::poa_name_iterator &

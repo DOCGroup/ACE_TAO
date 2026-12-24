@@ -31,8 +31,7 @@ LzoCompressor::compress (
     }
   };
 
-  std::unique_ptr<void, Lzo_Work_Memory_Deleter> wrkmem (
-    lzo_malloc (LZO1X_1_MEM_COMPRESS));
+  std::unique_ptr<void, Lzo_Work_Memory_Deleter> wrkmem (lzo_malloc (LZO1X_1_MEM_COMPRESS));
   if (!wrkmem)
     {
       throw ::Compression::CompressionException (LZO_E_OUT_OF_MEMORY, "");

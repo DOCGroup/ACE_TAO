@@ -23,8 +23,7 @@ int
 TimeStamp_Protocol_Object::handle_input ()
 {
   this->frame_->reset ();
-  ssize_t const bytes_received = this->transport_->recv (this->frame_->wr_ptr (),
-                                                         this->frame_->size ());
+  ssize_t const bytes_received = this->transport_->recv (this->frame_->wr_ptr (), this->frame_->size ());
   if (bytes_received < 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -65,8 +64,7 @@ TimeStamp_Protocol_Object::send_frame (iovec const *iov, int iovcnt, TAO_AV_fram
 }
 
 int
-TimeStamp_Protocol_Object::send_frame (char const *buffer,
-                                       size_t length)
+TimeStamp_Protocol_Object::send_frame (char const *buffer, size_t length)
 {
   int const result = this->transport_->send (buffer, length, 0);
   return result < 0 ? result : 0;
@@ -108,9 +106,7 @@ TimeStamp_Protocol_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
   }
 
   TimeStamp_Protocol_Object *object {};
-  ACE_NEW_RETURN (object,
-                  TimeStamp_Protocol_Object (callback, transport),
-                  nullptr);
+  ACE_NEW_RETURN (object, TimeStamp_Protocol_Object (callback, transport), nullptr);
   callback->open (object, handler);
   endpoint->set_protocol_object (entry->flowname (), object);
   endpoint->protocol_object_set ();

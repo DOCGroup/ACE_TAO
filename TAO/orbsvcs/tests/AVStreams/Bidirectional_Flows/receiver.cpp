@@ -63,10 +63,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
     }
 
   // Read from the file into a message block.
-  size_t const n = std::fread (this->mb_.wr_ptr (),
-                                    1,
-                                    this->mb_.size (),
-                                    RECEIVER::instance ()->input_file ());
+  size_t const n = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), RECEIVER::instance ()->input_file ());
 
   if (n == 0)
     {
@@ -193,16 +190,12 @@ Receiver::init (int argc,
 
   // Register the receiver mmdevice object with the ORB
   TAO_MMDevice *mmdevice_servant {};
-  ACE_NEW_RETURN (mmdevice_servant,
-                  TAO_MMDevice (std::addressof (this->reactive_strategy_)),
-                  -1);
+  ACE_NEW_RETURN (mmdevice_servant, TAO_MMDevice (std::addressof (this->reactive_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_mmdevice =
-    mmdevice_servant;
+  PortableServer::ServantBase_var safe_mmdevice = mmdevice_servant;
 
-  CORBA::Object_var mmdevice =
-    mmdevice_servant->_this ();
+  CORBA::Object_var mmdevice = mmdevice_servant->_this ();
 
   // Register the mmdevice with the naming service.
   CosNaming::Name name (1);
@@ -247,8 +240,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");

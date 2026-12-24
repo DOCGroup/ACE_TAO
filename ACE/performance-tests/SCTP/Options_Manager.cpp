@@ -178,14 +178,12 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
             // Obtain the 32-bit, host-byte-order representation of
             // the primary address.
             struct in_addr foo;
-            int aton_retval = ACE_OS::inet_aton(ACE_TEXT_ALWAYS_CHAR (str.data ()),
-                                                &foo);
+            int aton_retval = ACE_OS::inet_aton(ACE_TEXT_ALWAYS_CHAR (str.data ()), &foo);
 
             // If this representation was not obtained, terminate with
             // an error.
             if (!aton_retval) {
-              std::basic_string<ACE_TCHAR> error_message =
-                ACE_TEXT ("Could not make sense of primary address: ");
+              std::basic_string<ACE_TCHAR> error_message = ACE_TEXT ("Could not make sense of primary address: ");
               error_message += str.c_str ();
 
               _error = 1;
@@ -243,8 +241,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
                 secondary_connect_addrs[num_secondary_connect_addrs++] =
                   ntohl(foo.s_addr);
               } else {
-                std::basic_string<ACE_TCHAR> error_message =
-                  ACE_TEXT ("Could not make sense of secondary address: ");
+                std::basic_string<ACE_TCHAR> error_message = ACE_TEXT ("Could not make sense of secondary address: ");
                 error_message += next_secondary_addr;
                 _error = 1;
                 _error_message = ACE_OS::strdup (error_message.c_str ());
@@ -292,8 +289,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
             // If this representation was not obtained, terminate with
             // an error.
             if (!aton_retval) {
-              std::basic_string<ACE_TCHAR> error_message =
-                ACE_TEXT ("Could not make sense of primary address: ");
+              std::basic_string<ACE_TCHAR> error_message = ACE_TEXT ("Could not make sense of primary address: ");
               error_message += str.c_str ();
 
               _error = 1;
@@ -351,8 +347,7 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
                 secondary_accept_addrs[num_secondary_accept_addrs++] =
                   ntohl(foo.s_addr);
               } else {
-                std::basic_string<ACE_TCHAR> error_message =
-                  ACE_TEXT ("Could not make sense of secondary address: ");
+                std::basic_string<ACE_TCHAR> error_message = ACE_TEXT ("Could not make sense of secondary address: ");
                 error_message += next_secondary_addr;
 
                 _error = 1;

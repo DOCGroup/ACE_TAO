@@ -33,8 +33,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   if (this->synch_with_server_)
     {
-      CORBA::Object_var const manager_object =
-        this->orb_->resolve_initial_references ("ORBPolicyManager");
+      CORBA::Object_var const manager_object = this->orb_->resolve_initial_references ("ORBPolicyManager");
 
       CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (manager_object.in ());
 
@@ -49,8 +48,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       CORBA::PolicyList policies (1);
       policies.length (1);
 
-      policies[0] = this->orb_->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
-                                               policy_value);
+      policies[0] = this->orb_->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, policy_value);
 
       policy_manager->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
 

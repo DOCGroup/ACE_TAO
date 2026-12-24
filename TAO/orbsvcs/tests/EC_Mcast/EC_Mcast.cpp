@@ -185,10 +185,7 @@ ECM_Driver::federation_has_shutdown (ECM_Local_Federation *federation)
   CORBA::ULong count = this->federations_running_.load (std::memory_order_relaxed);
   while (count > 0)
     {
-      if (this->federations_running_.compare_exchange_weak (
-            count,
-            count - 1,
-            std::memory_order_relaxed))
+      if (this->federations_running_.compare_exchange_weak (count, count - 1, std::memory_order_relaxed))
       {
         break;
       }
@@ -247,8 +244,7 @@ ECM_Driver::open_senders (RtecEventChannelAdmin::EventChannel_ptr ec)
   for (size_t i {}; i < this->all_federations_count_; ++i)
     {
       TAO_ECG_UDP_Out_Endpoint* clone {};
-      ACE_NEW (clone,
-               TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
+      ACE_NEW (clone, TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
 
       // ECM_Federation::open places the endpoint in a reference-counted owner.
       this->all_federations_[i]->open (clone, ec);
@@ -272,8 +268,7 @@ ECM_Driver::open_receivers (RtecEventChannelAdmin::EventChannel_ptr ec)
     {
       TAO_ECG_Refcounted_Endpoint endpoint;
       TAO_ECG_UDP_Out_Endpoint* clone {};
-      ACE_NEW (clone,
-               TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
+      ACE_NEW (clone, TAO_ECG_UDP_Out_Endpoint (this->endpoint_));
       endpoint.reset (clone);
 
       this->local_federations_[i]->open_receiver (ec,
@@ -330,8 +325,7 @@ ECM_Driver::parse_args (int argc, ACE_TCHAR *argv [])
             std::basic_string<ACE_TCHAR> names (get_opt.opt_arg ());
             ACE_TCHAR* context {};
             size_t count {};
-            for (ACE_TCHAR* arg = ACE_OS::strtok_r (
-                   names.data (), ACE_TEXT (","), &context);
+            for (ACE_TCHAR* arg = ACE_OS::strtok_r (names.data (), ACE_TEXT (","), &context);
                  arg != nullptr;
                  arg = ACE_OS::strtok_r (nullptr, ACE_TEXT (","), &context))
               {
@@ -463,16 +457,14 @@ ECM_Driver::parse_config_file ()
       supplier_names.reserve (ns);
       consumer_names.reserve (nc);
 
-      if (this->parse_name_list (cfg, ns, supplier_names,
-                                 "reading supplier list"))
+      if (this->parse_name_list (cfg, ns, supplier_names, "reading supplier list"))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "error parsing supplier list for <%s>\n",
                              name.c_str ()), -1);
         }
 
-      if (this->parse_name_list (cfg, nc, consumer_names,
-                                 "reading consumer list"))
+      if (this->parse_name_list (cfg, nc, consumer_names, "reading consumer list"))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "error parsing consumer list for <%s>\n",
@@ -494,9 +486,7 @@ ECM_Driver::parse_config_file ()
           if (this->local_names_[j] == this->all_federations_[k]->name ())
             {
               ECM_Local_Federation* local_federation {};
-              ACE_NEW_RETURN (local_federation,
-                              ECM_Local_Federation (this->all_federations_[k].get (),
-                                                    this), -1);
+              ACE_NEW_RETURN (local_federation, ECM_Local_Federation (this->all_federations_[k].get (), this), -1);
               this->local_federations_[j].reset (local_federation);
               break;
             }
@@ -513,10 +503,7 @@ ECM_Driver::parse_config_file ()
 }
 
 int
-ECM_Driver::parse_name_list (FILE* file,
-                             size_t count,
-                             std::vector<std::string>& names,
-                             char const* error_msg)
+ECM_Driver::parse_name_list (FILE* file, size_t count, std::vector<std::string>& names, char const* error_msg)
 {
   for (size_t i {}; i < count; ++i)
     {
@@ -540,8 +527,7 @@ ECM_Driver::parse_name_list (FILE* file,
 }
 
 int
-ECM_Driver::skip_blanks (FILE* file,
-                         char const* error_msg)
+ECM_Driver::skip_blanks (FILE* file, char const* error_msg)
 {
   int c;
   // Consume all the blanks.
@@ -588,17 +574,13 @@ ECM_Federation::ECM_Federation (std::string name,
 }
 
 void
-ECM_Federation::open (TAO_ECG_UDP_Out_Endpoint *endpoint,
-                      RtecEventChannelAdmin::EventChannel_ptr ec)
+ECM_Federation::open (TAO_ECG_UDP_Out_Endpoint *endpoint, RtecEventChannelAdmin::EventChannel_ptr ec)
 {
-  RtecUDPAdmin::AddrServer_var address_server =
-    this->addr_server ();
+  RtecUDPAdmin::AddrServer_var address_server = this->addr_server ();
 
   TAO_ECG_Refcounted_Endpoint ref_endpoint (endpoint);
 
-  this->sender_->init (ec,
-                       address_server.in (),
-                       ref_endpoint);
+  this->sender_->init (ec, address_server.in (), ref_endpoint);
 
   // @@ TODO Make this a parameter....
   this->sender_->mtu (64);
@@ -643,13 +625,9 @@ ECM_Supplier::open (char const* name,
   ACE_SupplierQOS_Factory qos;
   for (size_t i {}; i < this->federation_->supplier_types (); ++i)
     {
-      qos.insert (this->supplier_id_,
-                  this->federation_->supplier_ipaddr (i),
-                  0, 1);
+      qos.insert (this->supplier_id_, this->federation_->supplier_ipaddr (i), 0, 1);
     }
-  qos.insert (this->supplier_id_,
-              ACE_ES_EVENT_SHUTDOWN,
-              0, 1);
+  qos.insert (this->supplier_id_, ACE_ES_EVENT_SHUTDOWN, 0, 1);
 
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->for_suppliers ();
@@ -689,14 +667,12 @@ ECM_Supplier::activate (RtecEventChannelAdmin::EventChannel_ptr ec,
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 
-  this->supplier_proxy_ =
-    consumer_admin->obtain_push_supplier ();
+  this->supplier_proxy_ = consumer_admin->obtain_push_supplier ();
 
   RtecEventComm::PushConsumer_var cref =
     this->consumer_._this ();
 
-  this->supplier_proxy_->connect_push_consumer (cref.in (),
-                                                consumer_qos.get_ConsumerQOS ());
+  this->supplier_proxy_->connect_push_consumer (cref.in (), consumer_qos.get_ConsumerQOS ());
 }
 
 RtecEventComm::EventSourceID
@@ -753,8 +729,7 @@ ECM_Consumer::connect (unsigned int *seed)
     return;
   }
 
-  this->supplier_proxy_ =
-    this->consumer_admin_->obtain_push_supplier ();
+  this->supplier_proxy_ = this->consumer_admin_->obtain_push_supplier ();
 
   ACE_ConsumerQOS_Factory qos;
   qos.start_disjunction_group ();
@@ -782,8 +757,7 @@ ECM_Consumer::connect (unsigned int *seed)
 
   RtecEventComm::PushConsumer_var objref = this->_this ();
 
-  this->supplier_proxy_->connect_push_consumer (objref.in (),
-                                                qos.get_ConsumerQOS ());
+  this->supplier_proxy_->connect_push_consumer (objref.in (), qos.get_ConsumerQOS ());
 }
 
 void
@@ -876,8 +850,7 @@ ECM_Local_Federation::close ()
 }
 
 void
-ECM_Local_Federation::activate (RtecEventChannelAdmin::EventChannel_ptr ec,
-                                RtecEventComm::Time interval)
+ECM_Local_Federation::activate (RtecEventChannelAdmin::EventChannel_ptr ec, RtecEventComm::Time interval)
 {
   this->supplier_.activate (ec, interval);
 }
@@ -965,8 +938,7 @@ void
 ECM_Local_Federation::open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
                                      TAO_ECG_Refcounted_Endpoint ignore_from)
 {
-  RtecUDPAdmin::AddrServer_var address_server =
-    this->federation_->addr_server ();
+  RtecUDPAdmin::AddrServer_var address_server = this->federation_->addr_server ();
 
   ACE_Reactor* reactor = TAO_ORB_Core_instance ()->reactor ();
 
@@ -986,13 +958,10 @@ ECM_Local_Federation::open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
   ACE_SupplierQOS_Factory qos;
   for (size_t i {}; i < this->consumer_types (); ++i)
     {
-      qos.insert (source,
-                  this->consumer_ipaddr (i),
-                  0, 1);
+      qos.insert (source, this->consumer_ipaddr (i), 0, 1);
     }
 
-  RtecEventChannelAdmin::SupplierQOS qos_copy =
-    qos.get_SupplierQOS ();
+  RtecEventChannelAdmin::SupplierQOS qos_copy = qos.get_SupplierQOS ();
   this->receiver_->connect (qos_copy);
 }
 

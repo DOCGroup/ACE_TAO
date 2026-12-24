@@ -76,9 +76,7 @@ DllOrb::init (int argc, ACE_TCHAR * argv[])
 
   ma_barrier_ = std::make_unique<ACE_Thread_Barrier> (thread_count + 1);
 
-  this->activate (
-    THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
-    thread_count);
+  this->activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, thread_count);
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("init mp_barrier->wait() ...\n")));
   ma_barrier_->wait ();
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("init mp_barrier->wait() done\n")));

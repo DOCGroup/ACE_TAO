@@ -37,10 +37,7 @@ private:
   RtecEventChannelAdmin::EventChannel_var ec_;
 };
 
-EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
-                          RtecEventChannelAdmin::EventChannel_var ec)
-  : orb_ (orb),
-    ec_ (ec)
+EC_Consumer::EC_Consumer (CORBA::ORB_var orb, RtecEventChannelAdmin::EventChannel_var ec) : orb_ (orb), ec_ (ec)
 {
 }
 

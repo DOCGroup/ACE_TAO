@@ -88,7 +88,8 @@ Control::join (Federated_Test::Peer_ptr peer)
 
       /// ... and automatically disconnect the loopbacks ...
       using Loopback_Disconnect = Auto_Disconnect<Federated_Test::Loopback>;
-      std::unique_ptr<std::unique_ptr<Loopback_Disconnect>[]> disconnects = std::make_unique<std::unique_ptr<Loopback_Disconnect>[]> (
+      std::unique_ptr<std::unique_ptr<Loopback_Disconnect>[]> disconnects =
+        std::make_unique<std::unique_ptr<Loopback_Disconnect>[]> (
         2 * this->peers_count_);
 
       ACE_DEBUG ((LM_DEBUG,
@@ -108,16 +109,14 @@ Control::join (Federated_Test::Peer_ptr peer)
                 this->peers_[j]->setup_loopback (experiment_id,
                                                  base_event_type);
 
-              disconnects[lcount] =
-                std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
+              disconnects[lcount] = std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
               ++lcount;
 
               loopbacks[lcount] =
                 this->peers_[j]->setup_loopback (experiment_id,
                                                  base_event_type + 2);
 
-              disconnects[lcount] =
-                std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
+              disconnects[lcount] = std::make_unique<Loopback_Disconnect> (loopbacks[lcount].in ());
               ++lcount;
             }
         }

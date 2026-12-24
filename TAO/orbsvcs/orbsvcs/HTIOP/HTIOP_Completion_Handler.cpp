@@ -51,15 +51,11 @@ TAO::HTIOP::Completion_Handler::open (void*)
                                                ACE_Event_Handler::READ_MASK);
 
   CREATION_STRATEGY2 *creation_strategy {};
-  ACE_NEW_RETURN (creation_strategy,
-                  TAO::HTIOP::CREATION_STRATEGY2 (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (creation_strategy, TAO::HTIOP::CREATION_STRATEGY2 (this->orb_core_), -1);
   this->creation_strategy_.reset (creation_strategy);
 
   CONCURRENCY_STRATEGY2 *concurrency_strategy {};
-  ACE_NEW_RETURN (concurrency_strategy,
-                  TAO::HTIOP::CONCURRENCY_STRATEGY2 (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, TAO::HTIOP::CONCURRENCY_STRATEGY2 (this->orb_core_), -1);
   this->concurrency_strategy_.reset (concurrency_strategy);
   return 0;
 }

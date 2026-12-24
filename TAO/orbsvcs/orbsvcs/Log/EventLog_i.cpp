@@ -16,13 +16,10 @@ TAO_EventLog_i::TAO_EventLog_i (CORBA::ORB_ptr orb,
     log_poa_(PortableServer::POA::_duplicate(log_poa))
 {
   // Create an instance of the event channel.
-  TAO_CEC_EventChannel_Attributes const attr (this->poa_.in(),
-                                              this->poa_.in());
+  TAO_CEC_EventChannel_Attributes const attr (this->poa_.in(), this->poa_.in());
 
   TAO_CEC_EventChannel * event_channel {};
-  ACE_NEW_THROW_EX (event_channel,
-                    TAO_CEC_EventChannel(attr),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (event_channel, TAO_CEC_EventChannel(attr), CORBA::NO_MEMORY ());
   this->event_channel_.reset (event_channel);
 }
 

@@ -170,8 +170,7 @@ Throughput_StructuredPushSupplier::svc ()
 Notify_Throughput::Notify_Throughput ()
   : condition_ (lock_)
 {
-  this->perconsumer_count_ =
-    this->options_.burst_size * this->options_.burst_count * this->options_.supplier_count;
+  this->perconsumer_count_ = this->options_.burst_size * this->options_.burst_count * this->options_.supplier_count;
   this->peer_done_count_ = this->options_.consumer_count + this->options_.supplier_count;
 }
 
@@ -251,9 +250,7 @@ Notify_Throughput::init (int argc, ACE_TCHAR* argv [])
   for (int i {}; i < this->options_.consumer_count; ++i)
     {
       Throughput_StructuredPushConsumer* consumer {};
-      ACE_NEW_RETURN (consumer,
-                      Throughput_StructuredPushConsumer (*this),
-                      -1);
+      ACE_NEW_RETURN (consumer, Throughput_StructuredPushConsumer (*this), -1);
       consumer->init (root_poa_.in ());
 
       consumer->connect (this->consumer_admin_.in ());
@@ -263,11 +260,8 @@ Notify_Throughput::init (int argc, ACE_TCHAR* argv [])
   for (int i {}; i < this->options_.supplier_count; ++i)
     {
       Throughput_StructuredPushSupplier* supplier {};
-      ACE_NEW_RETURN (supplier,
-                      Throughput_StructuredPushSupplier (*this),
-                      -1);
-      supplier->TAO_Notify_Tests_StructuredPushSupplier::init (
-                         root_poa_.in ());
+      ACE_NEW_RETURN (supplier, Throughput_StructuredPushSupplier (*this), -1);
+      supplier->TAO_Notify_Tests_StructuredPushSupplier::init (root_poa_.in ());
       supplier->connect (this->supplier_admin_.in ());
       this->suppliers_.push_back (supplier);
     }
@@ -432,11 +426,9 @@ Notify_Throughput::create_EC ()
       name.length (1);
       name[0].id = CORBA::string_dup (this->options_.ec_name.c_str ());
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var obj = this->naming_context_->resolve (name);
 
-      this->ec_ =
-        CosNotifyChannelAdmin::EventChannel::_narrow (obj.in ());
+      this->ec_ = CosNotifyChannelAdmin::EventChannel::_narrow (obj.in ());
     }
   else
     {

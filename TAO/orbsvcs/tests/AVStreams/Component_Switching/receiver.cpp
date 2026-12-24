@@ -114,11 +114,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t const bytes_written =
-        std::fwrite (frame->rd_ptr (),
-                     1,
-                     frame->length (),
-                     output_file);
+      size_t const bytes_written = std::fwrite (frame->rd_ptr (), 1, frame->length (), output_file);
 
       if (bytes_written != frame->length ())
         {
@@ -183,9 +179,7 @@ Receiver::init (int,
   // Bind to sender.
   ACE_CString const sender_name (this->options_.sender_name.c_str ());
   ACE_CString const receiver_name (this->options_.receiver_name.c_str ());
-  this->connection_manager_.bind_to_sender (sender_name,
-                                            receiver_name,
-                                            mmdevice.in ());
+  this->connection_manager_.bind_to_sender (sender_name, receiver_name, mmdevice.in ());
 
   // Connect to the sender.
   this->connection_manager_.connect_to_sender ();
@@ -198,9 +192,7 @@ Receiver::parse_args (int argc,
                       ACE_TCHAR *argv[])
 {
   // Parse the command line arguments
-  ACE_Get_Opt opts (argc,
-                    argv,
-                    ACE_TEXT("f:s:r:"));
+  ACE_Get_Opt opts (argc, argv, ACE_TEXT("f:s:r:"));
 
   int c {};
   while ((c = opts ()) != -1)
@@ -217,9 +209,7 @@ Receiver::parse_args (int argc,
           this->options_.receiver_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Usage: receiver -f filename"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: receiver -f filename"), -1);
         }
     }
 
@@ -237,14 +227,11 @@ Receiver::shut_down ()
 {
   try
     {
-      AVStreams::MMDevice_var mmdevice_obj =
-        this->mmdevice_->_this ();
+      AVStreams::MMDevice_var mmdevice_obj = this->mmdevice_->_this ();
 
       ACE_CString const sender_name (this->options_.sender_name.c_str ());
       ACE_CString const receiver_name (this->options_.receiver_name.c_str ());
-      this->connection_manager_.unbind_receiver (sender_name,
-                                                 receiver_name,
-                                                 mmdevice_obj.in ());
+      this->connection_manager_.unbind_receiver (sender_name, receiver_name, mmdevice_obj.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -253,8 +240,7 @@ Receiver::shut_down ()
 }
 
 int
-ACE_TMAIN (int argc,
-      ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -286,8 +272,7 @@ ACE_TMAIN (int argc,
       }
 
       // Make sure we have a valid <output_file>
-      std::unique_ptr<FILE, int (*) (FILE *)> output_file_owner (nullptr,
-                                                                 std::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file_owner (nullptr, std::fclose);
       output_file_owner.reset (std::fopen (receiver.output_file_name ().c_str (), "wb"));
       output_file = output_file_owner.get ();
       if (!output_file_owner)
@@ -304,9 +289,7 @@ ACE_TMAIN (int argc,
                       "File Opened Successfully\n"));
         }
 
-      result =
-        receiver.init (argc,
-                       argv);
+      result = receiver.init (argc, argv);
 
       if (result != 0)
       {

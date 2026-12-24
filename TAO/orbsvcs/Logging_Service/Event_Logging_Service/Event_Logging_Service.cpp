@@ -86,23 +86,17 @@ Event_Logging_Service::init (int argc, ACE_TCHAR * argv[])
   // Activate the event log factory
   // ACE_NEW_THROW_EX needs a raw pointer target; ServantBase_var takes ownership below.
   TAO_EventLogFactory_i *event_log_factory {};
-  ACE_NEW_THROW_EX (event_log_factory,
-                    TAO_EventLogFactory_i (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (event_log_factory, TAO_EventLogFactory_i (), CORBA::NO_MEMORY ());
   this->event_log_factory_owner_ = event_log_factory;
 
-  DsEventLogAdmin::EventLogFactory_var const obj =
-    event_log_factory->activate (this->orb_.in (),
-                                 this->poa_.in ());
+  DsEventLogAdmin::EventLogFactory_var const obj = event_log_factory->activate (this->orb_.in (), this->poa_.in ());
   ACE_ASSERT (!CORBA::is_nil (obj.in ()));
 
   CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
-  CORBA::Object_var const table_object =
-    this->orb_->resolve_initial_references ("IORTable");
+  CORBA::Object_var const table_object = this->orb_->resolve_initial_references ("IORTable");
 
-  IORTable::Table_var const adapter =
-    IORTable::Table::_narrow (table_object.in ());
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
   adapter->bind ("EventLogService", ior.in ());
 

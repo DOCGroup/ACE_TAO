@@ -244,9 +244,7 @@ CORBA::Any_var::operator= (CORBA::Any_var const &r)
       CORBA::Any *copy {};
       if (r.ptr_)
         {
-          ACE_NEW_RETURN (copy,
-                          CORBA::Any (*r.ptr_),
-                          *this);
+          ACE_NEW_RETURN (copy, CORBA::Any (*r.ptr_), *this);
         }
 
       delete this->ptr_;

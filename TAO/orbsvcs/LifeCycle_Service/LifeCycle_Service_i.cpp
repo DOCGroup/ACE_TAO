@@ -84,8 +84,7 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
           CosLifeCycle::GenericFactory_var genericFactory_var;
           try
             {
-              genericFactory_var =
-                CosLifeCycle::GenericFactory::_narrow (generic_factory.in ());
+              genericFactory_var = CosLifeCycle::GenericFactory::_narrow (generic_factory.in ());
             }
           catch (CORBA::Exception const &)
             {
@@ -119,7 +118,8 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
           if (CORBA::is_nil (object_var.in()))
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                     "Life_Cycle_Service_i::create_object: Null object refeference returned by factory.\n"),
+                                     "Life_Cycle_Service_i::create_object: Null object refeference returned by "
+                                     "factory.\n"),
                                     0);
             }
 

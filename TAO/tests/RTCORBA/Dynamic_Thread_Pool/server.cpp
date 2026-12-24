@@ -57,27 +57,17 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 }
 
 int
-write_ior_to_file (CORBA::ORB_ptr orb,
-                   test_ptr test,
-                   ACE_TCHAR const *ior_output_file,
-                   int &ior_count)
+write_ior_to_file (CORBA::ORB_ptr orb, test_ptr test, ACE_TCHAR const *ior_output_file, int &ior_count)
 {
   CORBA::String_var const ior = orb->object_to_string (test);
 
   ACE_TCHAR filename[BUFSIZ] {};
-  ACE_OS::sprintf (filename,
-                   ACE_TEXT ("%s_%d"),
-                   ior_output_file,
-                   ior_count++);
+  ACE_OS::sprintf (filename, ACE_TEXT ("%s_%d"), ior_output_file, ior_count++);
 
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   if (!output_file)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                         filename),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
     }
 
   ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -118,9 +108,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -160,10 +148,7 @@ Task::svc ()
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
       test_var const test = test::_narrow (object_act.in ());
 
-      int result = write_ior_to_file (this->orb_.in (),
-                                      test.in (),
-                                      this->options_.ior_output_file,
-                                      this->ior_count_);
+      int result = write_ior_to_file (this->orb_.in (), test.in (), this->options_.ior_output_file, this->ior_count_);
       if (result != 0)
       {
         return result;

@@ -11,9 +11,7 @@ Hello_Impl::say_hello (CORBA::Short count)
 {
   this->logger_.register_message_recv (count);
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%02d<<; "),
-              count));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02d<<; "), count));
 }
 
 void

@@ -172,8 +172,7 @@ Test_DynSequence::run_test ()
 
       for (i = 0; i < length; ++i)
         {
-          if (!compare_string_sequence_elements(i,
-                                                elements, out_elems.in()))
+          if (!compare_string_sequence_elements(i, elements, out_elems.in()))
           {
               ++error_count_;
           }

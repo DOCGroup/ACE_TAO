@@ -142,11 +142,9 @@ NSGROUP::start_orb ()
         }
 
       {
-        CORBA::Object_var naming_manager_object =
-          orb_->resolve_initial_references ("NamingManager");
+        CORBA::Object_var naming_manager_object = orb_->resolve_initial_references ("NamingManager");
 
-        FT_Naming::NamingManager_var naming_manager =
-          FT_Naming::NamingManager::_narrow (naming_manager_object.in ());
+        FT_Naming::NamingManager_var naming_manager = FT_Naming::NamingManager::_narrow (naming_manager_object.in ());
 
         if (RC_SUCCESS != svc_.set_naming_manager (naming_manager.in ()))
           {
@@ -157,11 +155,9 @@ NSGROUP::start_orb ()
           }
       }
       {
-        CORBA::Object_var naming_object =
-          orb_->resolve_initial_references ("NameService");
+        CORBA::Object_var naming_object = orb_->resolve_initial_references ("NameService");
 
-        CosNaming::NamingContextExt_var name_service =
-          CosNaming::NamingContextExt::_narrow (naming_object.in ());
+        CosNaming::NamingContextExt_var name_service = CosNaming::NamingContextExt::_narrow (naming_object.in ());
 
         if (RC_SUCCESS != svc_.set_name_context (name_service.in ()))
           {
@@ -256,15 +252,7 @@ NSGROUP::parse_command_line ()
   static constexpr int ordering = ACE_Get_Opt::PERMUTE_ARGS;
   static constexpr int long_only {1};
 
-  ACE_Get_Opt get_opts (
-    this->argc_,
-    this->argv_,
-    options,
-    skip_args,
-    report_errors,
-    ordering,
-    long_only
-  );
+  ACE_Get_Opt get_opts (this->argc_, this->argv_, options, skip_args, report_errors, ordering, long_only );
 
   this->group_arg_ = nullptr;
   if (get_opts.long_option (ACE_TEXT ("group"),
@@ -277,9 +265,7 @@ NSGROUP::parse_command_line ()
     }
 
   this->policy_arg_ = nullptr;
-  if (get_opts.long_option (ACE_TEXT ("policy"),
-                           'p',
-                           ACE_Get_Opt::ARG_REQUIRED) != 0)
+  if (get_opts.long_option (ACE_TEXT ("policy"), 'p', ACE_Get_Opt::ARG_REQUIRED) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unable to add long option 'p'\n")));
@@ -287,9 +273,7 @@ NSGROUP::parse_command_line ()
     }
 
   this->location_arg_ = nullptr;
-  if (get_opts.long_option (ACE_TEXT ("location"),
-                           'l',
-                           ACE_Get_Opt::ARG_REQUIRED) != 0)
+  if (get_opts.long_option (ACE_TEXT ("location"), 'l', ACE_Get_Opt::ARG_REQUIRED) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unable to add long option 'l'\n")));
@@ -297,9 +281,7 @@ NSGROUP::parse_command_line ()
     }
 
   this->ior_arg_ = nullptr;
-  if (get_opts.long_option (ACE_TEXT ("ior"),
-                           'i',
-                           ACE_Get_Opt::ARG_REQUIRED) != 0)
+  if (get_opts.long_option (ACE_TEXT ("ior"), 'i', ACE_Get_Opt::ARG_REQUIRED) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unable to add long option 'i'\n")));
@@ -307,9 +289,7 @@ NSGROUP::parse_command_line ()
     }
 
   this->namepath_arg_ = nullptr;
-  if (get_opts.long_option (ACE_TEXT ("name"),
-                           'n',
-                           ACE_Get_Opt::ARG_REQUIRED) != 0)
+  if (get_opts.long_option (ACE_TEXT ("name"), 'n', ACE_Get_Opt::ARG_REQUIRED) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Unable to add long option 'n'\n")));

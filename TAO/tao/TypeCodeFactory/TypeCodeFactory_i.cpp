@@ -42,9 +42,7 @@ namespace TCF
 {
   namespace Struct
   {
-    using field_array_type =
-      std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                               CORBA::TypeCode_var>>;
+    using field_array_type = std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
     using typecode_type = TAO::TypeCode::Struct<CORBA::String_var,
                                                 CORBA::TypeCode_var,
@@ -75,9 +73,7 @@ namespace TCF
 
   namespace Value
   {
-    using field_array_type =
-      std::vector<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                              CORBA::TypeCode_var>>;
+    using field_array_type = std::vector<TAO::TypeCode::Value_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
     using typecode_type = TAO::TypeCode::Value<CORBA::String_var,
                                                CORBA::TypeCode_var,
@@ -276,13 +272,11 @@ TAO_TypeCodeFactory_i::create_union_tc (
             case CORBA::tk_enum:
               {
                 TAO::Any_Impl * const impl = member.label.impl ();
-                TAO_InputCDR for_reading (
-                  static_cast<ACE_Message_Block const *> (nullptr));
+                TAO_InputCDR for_reading (static_cast<ACE_Message_Block const *> (nullptr));
 
                 if (impl->encoded ())
                   {
-                    TAO::Unknown_IDL_Type * const unk =
-                      dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
+                    TAO::Unknown_IDL_Type * const unk = dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
                     if (!unk)
                     {
@@ -496,13 +490,11 @@ TAO_TypeCodeFactory_i::create_union_tc (
       element->type (member.type.in ());
     }
 
-  CORBA::TypeCode_var const duped_disc_type (
-    CORBA::TypeCode::_duplicate (discriminator_type));
+  CORBA::TypeCode_var const duped_disc_type (CORBA::TypeCode::_duplicate (discriminator_type));
 
   if (is_recursive)
     {
-      recursive_typecode_type * const rtc =
-        dynamic_cast<recursive_typecode_type *> (recursive_tc.in ());
+      recursive_typecode_type * const rtc = dynamic_cast<recursive_typecode_type *> (recursive_tc.in ());
 
       if (!rtc)
         {
@@ -569,25 +561,15 @@ TAO_TypeCodeFactory_i::create_enum_tc (
     }
 
   using typecode_type = TAO::TypeCode::Enum<
-    CORBA::String_var,
-    std::vector<CORBA::String_var>,
-    TAO::True_RefCount_Policy>;
+    CORBA::String_var, std::vector<CORBA::String_var>, TAO::True_RefCount_Policy>;
 
-  ACE_NEW_THROW_EX (tc,
-                    typecode_type (id,
-                                   name,
-                                   enumerators,
-                                   len),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (tc, typecode_type (id, name, enumerators, len), CORBA::NO_MEMORY ());
 
   return tc;
 }
 
 CORBA::TypeCode_ptr
-TAO_TypeCodeFactory_i::create_alias_tc (
-    char const *id,
-    char const *name,
-    CORBA::TypeCode_ptr original_type)
+TAO_TypeCodeFactory_i::create_alias_tc (char const *id, char const *name, CORBA::TypeCode_ptr original_type)
 {
   return this->alias_value_box_tc_common (id,
                                           name,
@@ -706,9 +688,7 @@ TAO_TypeCodeFactory_i::create_recursive_tc (char const *id)
       throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 16, CORBA::COMPLETED_NO);
     }
 
-  ACE_NEW_THROW_EX (tc,
-                    TAO::TypeCode::Indirected_Type (id),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (tc, TAO::TypeCode::Indirected_Type (id), CORBA::NO_MEMORY ());
 
   return tc;
 }
@@ -716,9 +696,7 @@ TAO_TypeCodeFactory_i::create_recursive_tc (char const *id)
 CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::create_abstract_interface_tc (char const *id, char const *name)
 {
-  return this->create_tc_common (id,
-                                 name,
-                                 CORBA::tk_abstract_interface);
+  return this->create_tc_common (id, name, CORBA::tk_abstract_interface);
 }
 
 CORBA::TypeCode_ptr
@@ -1030,8 +1008,7 @@ TAO_TypeCodeFactory_i::create_tc_common (
 
   CORBA::TypeCode_ptr tc {};
 
-  using typecode_type = TAO::TypeCode::Objref<CORBA::String_var,
-                                              TAO::True_RefCount_Policy>;
+  using typecode_type = TAO::TypeCode::Objref<CORBA::String_var, TAO::True_RefCount_Policy>;
 
   ACE_NEW_THROW_EX (tc,
                     typecode_type (kind, id, name),
@@ -1076,9 +1053,7 @@ TAO_TypeCodeFactory_i::sequence_array_tc_common (
   using typecode_type = TAO::TypeCode::Sequence<CORBA::TypeCode_var,
                                                 TAO::True_RefCount_Policy>;
 
-  ACE_NEW_THROW_EX (tc,
-                    typecode_type (kind, tmp, bound),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (tc, typecode_type (kind, tmp, bound), CORBA::NO_MEMORY ());
 
   return tc;
 }
@@ -1120,8 +1095,7 @@ TAO_TypeCodeFactory_i::struct_except_tc_common (
       // Valid member type?
       CORBA::TypeCode_ptr const member_tc = members[index].type.in ();
 
-      CORBA::Boolean const valid_member =
-        this->valid_content_type (member_tc);
+      CORBA::Boolean const valid_member = this->valid_content_type (member_tc);
 
       if (!valid_member)
         {
@@ -1169,8 +1143,7 @@ TAO_TypeCodeFactory_i::struct_except_tc_common (
 
   if (is_recursive)
     {
-      recursive_typecode_type * const rtc =
-        dynamic_cast<recursive_typecode_type *> (recursive_tc.in ());
+      recursive_typecode_type * const rtc = dynamic_cast<recursive_typecode_type *> (recursive_tc.in ());
 
       if (!rtc)
         {
@@ -1226,9 +1199,7 @@ TAO_TypeCodeFactory_i::alias_value_box_tc_common (
                                               CORBA::TypeCode_var,
                                               TAO::True_RefCount_Policy>;
 
-  ACE_NEW_THROW_EX (tc,
-                    typecode_type (kind, id, name, tmp),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (tc, typecode_type (kind, id, name, tmp), CORBA::NO_MEMORY ());
 
   return tc;
 }
@@ -1271,8 +1242,7 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
       // Valid member type?
       CORBA::TypeCode_ptr const member_tc = members[index].type.in ();
 
-      CORBA::Boolean const valid_member =
-        this->valid_content_type (member_tc);
+      CORBA::Boolean const valid_member = this->valid_content_type (member_tc);
 
       if (!valid_member)
         {
@@ -1334,24 +1304,12 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
           throw CORBA::INTERNAL ();
         }
 
-      rtc->valuetype_parameters (name,
-                                 type_modifier,
-                                 tmp,
-                                 fields,
-                                 len);
+      rtc->valuetype_parameters (name, type_modifier, tmp, fields, len);
 
       return recursive_tc._retn ();
     }
 
-  ACE_NEW_THROW_EX (tc,
-                    typecode_type (kind,
-                                   id,
-                                   name,
-                                   type_modifier,
-                                   tmp,
-                                   fields,
-                                   len),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (tc, typecode_type (kind, id, name, type_modifier, tmp, fields, len), CORBA::NO_MEMORY ());
 
   return tc;
 }
@@ -1408,8 +1366,7 @@ TAO_TypeCodeFactory_i::valid_id (char const *id)
 CORBA::Boolean
 TAO_TypeCodeFactory_i::valid_content_type (CORBA::TypeCode_ptr tc)
 {
-  CORBA::TCKind const kind =
-    TAO::unaliased_kind (tc);
+  CORBA::TCKind const kind = TAO::unaliased_kind (tc);
 
   switch (kind)
   {
@@ -1815,9 +1772,7 @@ TAO_TypeCodeFactory_i::make_recursive_tc (CORBA::TCKind kind, char const * id)
 
     case CORBA::tk_value:
     case CORBA::tk_event:
-      ACE_NEW_THROW_EX (tc,
-                        TCF::Value::recursive_typecode_type (kind, id),
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (tc, TCF::Value::recursive_typecode_type (kind, id), CORBA::NO_MEMORY ());
       break;
 
     default:  // Should never hit this case.

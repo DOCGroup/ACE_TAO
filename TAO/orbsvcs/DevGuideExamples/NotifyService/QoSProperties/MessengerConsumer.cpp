@@ -22,13 +22,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CosNotifyChannelAdmin::AdminID admin_id {};
       CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::AND_OP;
-      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
-        event_channel->new_for_consumers (ifgop, admin_id);
+      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin = event_channel->new_for_consumers (ifgop, admin_id);
 
       CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_object.in ());
-      PortableServer::Servant_var<StructuredEventConsumer_i> servant =
-        new StructuredEventConsumer_i (orb.in ());
+      PortableServer::Servant_var<StructuredEventConsumer_i> servant = new StructuredEventConsumer_i (orb.in ());
       PortableServer::ObjectId_var object_id = poa->activate_object (servant.in ());
       CORBA::Object_var consumer_object = poa->id_to_reference (object_id.in ());
       CosNotifyComm::StructuredPushConsumer_var consumer =

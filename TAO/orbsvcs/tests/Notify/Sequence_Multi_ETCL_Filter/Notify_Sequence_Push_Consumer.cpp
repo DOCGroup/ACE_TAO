@@ -52,8 +52,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   unsigned int const event_count = events.length ();
   ACE_DEBUG ((LM_DEBUG, "{%u}", event_count));
 
-  unsigned int const count = this->count_.fetch_add (
-    event_count, std::memory_order_relaxed) + event_count;
+  unsigned int const count = this->count_.fetch_add (event_count, std::memory_order_relaxed) + event_count;
 
   if (count > this->high_)
   {

@@ -54,9 +54,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 }
 
 int
-write_priority_mapping (RTCORBA::PriorityMapping *mapping,
-                        ACE_TCHAR const *mapping_file,
-                        char const *mapping_name)
+write_priority_mapping (RTCORBA::PriorityMapping *mapping, ACE_TCHAR const *mapping_file, char const *mapping_name)
 {
   std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
     ACE_OS::fopen (mapping_file, ACE_TEXT ("w")), ACE_OS::fclose);
@@ -128,8 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "After ORB_init...\n"));
 
-      CORBA::Object_var const manager_object1 =
-        orb1->resolve_initial_references ("PriorityMappingManager");
+      CORBA::Object_var const manager_object1 = orb1->resolve_initial_references ("PriorityMappingManager");
       RTCORBA::PriorityMappingManager_var const mapping_manager1 =
         RTCORBA::PriorityMappingManager::_narrow (manager_object1.in ());
       // This pointer is borrowed; the mapping manager owns the mapping.
@@ -137,15 +134,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "Priority Manager & mapping interfaces resolved.\n"));
-      if (write_priority_mapping (priority_mapping1,
-                                  options.mapping_file1.c_str (),
-                                  "1") != 0)
+      if (write_priority_mapping (priority_mapping1, options.mapping_file1.c_str (), "1") != 0)
       {
         return -1;
       }
 
-      CORBA::Object_var const manager_object2 =
-        orb2->resolve_initial_references ("PriorityMappingManager");
+      CORBA::Object_var const manager_object2 = orb2->resolve_initial_references ("PriorityMappingManager");
       RTCORBA::PriorityMappingManager_var const mapping_manager2 =
         RTCORBA::PriorityMappingManager::_narrow (manager_object2.in ());
       // This pointer is borrowed; the mapping manager owns the mapping.
@@ -153,9 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "Priority Manager & mapping interfaces resolved.\n"));
-      if (write_priority_mapping (priority_mapping2,
-                                  options.mapping_file2.c_str (),
-                                  "2") != 0)
+      if (write_priority_mapping (priority_mapping2, options.mapping_file2.c_str (), "2") != 0)
       {
         return -1;
       }

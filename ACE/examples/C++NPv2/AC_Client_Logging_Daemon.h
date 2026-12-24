@@ -37,9 +37,7 @@ protected:
   int svc () override;
 
   /// Send the buffered log records using a gather-write operation.
-  virtual int send (
-    std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk,
-    size_t &count);
+  virtual int send (std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk, size_t &count);
 };
 
 class AC_Input_Handler

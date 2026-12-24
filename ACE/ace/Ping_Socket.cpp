@@ -286,9 +286,7 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
    * Nulling port field to prevent strange behavior, when a raw
    * socket is "connected" to a sockaddr_in with a non-nulled port.
    */
-  std::memset (&addr_connect->sin_port,
-               0,
-               sizeof (addr_connect->sin_port));
+  std::memset (&addr_connect->sin_port, 0, sizeof (addr_connect->sin_port));
 
   // to connect the socket
   if (to_connect && !this->connected_socket_)
@@ -323,8 +321,7 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
 
   int const length_icmp {ICMP_MIN + datalen}; // checksum ICMP header and data.
   icmp_header->icmp_cksum = 0;
-  icmp_header->icmp_cksum = inherited::calculate_checksum (
-    reinterpret_cast<u_short *> (icmp_header), length_icmp);
+  icmp_header->icmp_cksum = inherited::calculate_checksum (reinterpret_cast<u_short *> (icmp_header), length_icmp);
 
   ssize_t const rval_send = send (icmp_send_buff_, length_icmp, remote_addr);
   if (rval_send != length_icmp)

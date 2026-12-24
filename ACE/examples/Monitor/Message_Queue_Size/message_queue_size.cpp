@@ -38,16 +38,14 @@ public:
     std::string const name_str = name_stream.str ();
 
     /// Get an instance of the MC service singleton.
-    MC_ADMINMANAGER * const mgr =
-      ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
+    MC_ADMINMANAGER * const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
     if (mgr == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Monitor service is unavailable\n"), -1);
     }
 
     /// Call on the administrator class to look up the desired monitors.
-    ACE::Monitor_Control::Monitor_Base_Unique_Ptr const mq_monitor (
-      mgr->admin ().monitor_point (name_str.c_str ()));
+    ACE::Monitor_Control::Monitor_Base_Unique_Ptr const mq_monitor (mgr->admin ().monitor_point (name_str.c_str ()));
 
     if (mq_monitor != nullptr)
       {

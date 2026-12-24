@@ -163,8 +163,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   bool factory_destroyed = false;
-  Counting_Protocol_Factory *const factory =
-    new Counting_Protocol_Factory (factory_destroyed);
+  Counting_Protocol_Factory *const factory = new Counting_Protocol_Factory (factory_destroyed);
   {
     TAO_Protocol_Item item ("test");
     item.factory (factory, 1);
@@ -250,11 +249,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      orb =
-        CORBA::ORB_init (argc, largv.data (), "EndpointPolicy");
+      orb = CORBA::ORB_init (argc, largv.data (), "EndpointPolicy");
 
-      obj =
-        orb->resolve_initial_references("RootPOA");
+      obj = orb->resolve_initial_references("RootPOA");
 
       root_poa =
         PortableServer::POA::_narrow (obj.in ());
@@ -371,10 +368,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (host_form != HostNameForm::multi_protocol)
         {
-          bad_poa =
-          root_poa->create_POA ("badPOA",
-                                bad_pm.in (),
-                                policies);
+          bad_poa = root_poa->create_POA ("badPOA", bad_pm.in (), policies);
           result = make_ior (orb.in(), bad_poa.in(), hello_impl, bad_ior_file);
           if (result != 0)
           {

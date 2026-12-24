@@ -7,11 +7,7 @@
 
 std::atomic<long> server_guid_counter;
 
-DT::DT (TAO_SYNCH_MUTEX &lock,
-        size_t guid)
-  : dt_cond_ (lock),
-    guid_ (guid),
-    eligible_ (0)
+DT::DT (TAO_SYNCH_MUTEX &lock, size_t guid) : dt_cond_ (lock), guid_ (guid), eligible_ (0)
 {
 }
 
@@ -303,8 +299,7 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
   std::memcpy (data, guid->get_buffer (), sizeof (size_t));
   std::memcpy (data + sizeof (size_t), &importance, sizeof (importance));
 
-  request_info->add_request_service_context (srv_con,
-                                             false);
+  request_info->add_request_service_context (srv_con, false);
 
   lock_.acquire ();
   if (ready_que_.message_count () > 0)
@@ -376,9 +371,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
         }
 
       RTScheduling::Current::IdType *guid_ptr {};
-      ACE_NEW_THROW_EX (guid_ptr,
-                        RTScheduling::Current::IdType,
-                        CORBA::NO_MEMORY ());
+      ACE_NEW_THROW_EX (guid_ptr, RTScheduling::Current::IdType, CORBA::NO_MEMORY ());
       RTScheduling::Current::IdType_var guid = guid_ptr;
 
       guid->length (sizeof(size_t));
@@ -391,9 +384,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
                   gu_id));
 
       int importance {};
-      std::memcpy (&importance,
-                   serv_cxt->context_data.get_buffer () + sizeof (size_t),
-                   sizeof (importance));
+      std::memcpy (&importance, serv_cxt->context_data.get_buffer () + sizeof (size_t), sizeof (importance));
 
       guid_out = guid._retn ();
       sched_param_out = DT_TEST::instance ()->scheduler ()->create_segment_scheduling_parameter (importance);
@@ -407,9 +398,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
         }
 
       DT* new_dt;
-      ACE_NEW (new_dt,
-               DT (this->lock_,
-                   gu_id));
+      ACE_NEW (new_dt, DT (this->lock_, gu_id));
 
       new_dt->msg_priority (importance);
       lock_.acquire ();
@@ -514,9 +503,7 @@ MIF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr)
     }
 
   DT* new_dt;
-  ACE_NEW (new_dt,
-           DT (this->lock_,
-               gu_id));
+  ACE_NEW (new_dt, DT (this->lock_, gu_id));
 
   new_dt->msg_priority (importance);
 

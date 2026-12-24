@@ -113,10 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // The ServantBase_var below takes ownership of the raw servant pointer.
       Sender_i *sender {};
-      ACE_NEW_RETURN (sender,
-                      Sender_i (static_cast<CORBA::ULong> (options.client_count),
-                                manual_event),
-                      -1);
+      ACE_NEW_RETURN (sender, Sender_i (static_cast<CORBA::ULong> (options.client_count), manual_event), -1);
 
       PortableServer::ServantBase_var owner_transfer (sender);
 
@@ -150,11 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get the main thread id..
       ACE_thread_t thr_id = ACE_Thread::self ();
 
-      Server_Task server_task (*sender,
-                               manual_event,
-                               options.iterations,
-                               orb.in (),
-                               ACE_Thread_Manager::instance ());
+      Server_Task server_task (*sender, manual_event, options.iterations, orb.in (), ACE_Thread_Manager::instance ());
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {

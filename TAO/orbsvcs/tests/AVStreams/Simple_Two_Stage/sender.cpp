@@ -187,8 +187,7 @@ Sender::init (int argc,
   this->mb_.size (this->options_.buffer_size);
 
   // Open file to read.
-  this->input_file_.reset (
-    ACE_OS::fopen (this->options_.filename.c_str (), ACE_TEXT ("rb")));
+  this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (), ACE_TEXT ("rb")));
 
   if (!this->input_file_)
     {
@@ -326,10 +325,7 @@ Sender::pace_data ()
       while (this->frame_count_ < this->options_.max_frame_count)
         {
           // Read from the file into a message block.
-          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (),
-                                               1,
-                                               this->mb_.size (),
-                                               this->input_file_.get ());
+          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
           if (std::ferror (this->input_file_.get ()))
             {
@@ -436,8 +432,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int result {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");

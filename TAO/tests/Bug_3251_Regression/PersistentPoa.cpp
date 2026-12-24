@@ -38,10 +38,7 @@ int PersistentPoa::init (int argc, ACE_TCHAR *argv[])
     policies[1] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
     policies[2] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-    mv_thisPOA = root_poa->create_POA (
-      poa_name.c_str (),
-      PortableServer::POAManager::_nil (),
-      policies);
+    mv_thisPOA = root_poa->create_POA (poa_name.c_str (), PortableServer::POAManager::_nil (), policies);
 
     mv_poaManager = mv_thisPOA->the_POAManager ();
     mv_poaManager->activate ();

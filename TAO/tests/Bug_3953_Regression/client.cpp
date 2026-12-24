@@ -19,8 +19,7 @@ static bool quiet {};
 class Client_Task
 {
 public:
-  Client_Task (client_ptr const c,
-               server_ptr const s);
+  Client_Task (client_ptr const c, server_ptr const s);
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
   Client_Task &operator= (Client_Task const &) = delete;

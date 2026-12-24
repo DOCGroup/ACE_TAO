@@ -230,8 +230,7 @@ Quoter_Client::init_naming_service ()
 
       // Find an appropriate factory over there.
       exception_message = "While finding factories";
-      CosLifeCycle::Factories_var factories =
-          factory_Finder_var_->find_factories (factoryName);
+      CosLifeCycle::Factories_var factories = factory_Finder_var_->find_factories (factoryName);
 
       if (factories.ptr () == nullptr)
         {
@@ -311,9 +310,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
   try
     {
       // Retrieve the ORB.
-      this->orb_ = CORBA::ORB_init (this->argc_,
-                                    this->argv_.get (),
-                                    "internet");
+      this->orb_ = CORBA::ORB_init (this->argc_, this->argv_.get (), "internet");
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
@@ -412,8 +409,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   for (std::unique_ptr<Quoter_Task> const& client : clients)
     {
-      client->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0,
-                        ACE_DEFAULT_THREAD_PRIORITY);
+      client->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0, ACE_DEFAULT_THREAD_PRIORITY);
     }
 
   int const result = ACE_Thread_Manager::instance ()->wait ();

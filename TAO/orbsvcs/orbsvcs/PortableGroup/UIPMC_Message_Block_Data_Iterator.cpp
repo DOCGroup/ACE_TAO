@@ -3,8 +3,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 UIPMC_Message_Block_Data_Iterator::UIPMC_Message_Block_Data_Iterator (iovec *iov, int iovcnt) :
-  iov_ (iov),
-  iovcnt_ (iovcnt)
+  iov_ (iov), iovcnt_ (iovcnt)
 {
 }
 

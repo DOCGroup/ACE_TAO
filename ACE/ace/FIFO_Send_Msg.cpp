@@ -28,10 +28,7 @@ ACE_FIFO_Send_Msg::send (ACE_Str_Buf const &send_msg)
 {
   // ACE_TRACE ("ACE_FIFO_Send_Msg::send");
 #if defined (ACE_HAS_STREAM_PIPES)
-  if (ACE_OS::putmsg (this->get_handle (),
-                      nullptr,
-                      &send_msg,
-                      0) == -1)
+  if (ACE_OS::putmsg (this->get_handle (), nullptr, &send_msg, 0) == -1)
     {
       return -1;
     }

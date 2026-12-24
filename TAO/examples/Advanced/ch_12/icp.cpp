@@ -189,14 +189,12 @@ actual_temp (StateMap::const_iterator pos)
 {
   long sum {};
   long count {};
-  StateMap::const_iterator where = std::find_if (dstate.cbegin (), dstate.cend (),
-                                      ThermostatInSameRoom (pos));
+  StateMap::const_iterator where = std::find_if (dstate.cbegin (), dstate.cend (), ThermostatInSameRoom (pos));
   while  (where != dstate.cend ())
     {
       ++count;
       sum += where->second.nominal_temp;
-      where = std::find_if (++where, dstate.cend (),
-                       ThermostatInSameRoom (pos));
+      where = std::find_if (++where, dstate.cend (), ThermostatInSameRoom (pos));
     }
 
   return vary_temp (count == 0 ? DFLT_TEMP : sum / count);
@@ -303,8 +301,7 @@ ICP_set (unsigned long id, char const *attr, void const *value)
   if (std::strcmp (attr, "location") == 0)
     {
       char const * const location = static_cast<char const *> (value);
-      pos->second.location.assign (location,
-                                   (std::min) (std::strlen (location), MAXSTR - 1));
+      pos->second.location.assign (location, (std::min) (std::strlen (location), MAXSTR - 1));
     }
   else if (std::strcmp (attr, "nominal_temp") == 0)
     {

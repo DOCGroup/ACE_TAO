@@ -47,8 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           return 1;
         }
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
       CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
@@ -63,9 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
         TAO::Utils::PolicyList_Destroyer policies (1);
         policies.length (1);
-        policies[0] =
-          orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
-                              scope_as_any);
+        policies[0] = orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, scope_as_any);
 
         policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
       }
@@ -100,8 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       // Output the IOR to the <ior_output_file>
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

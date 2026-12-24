@@ -35,9 +35,7 @@ PMC_Flo::encode (char *packet, int &packet_length)
   drwho_set_packet_type (packet, Options::PROTO_FLO);
   char *buf_ptr = drwho_skip_packet_type (packet);
 
-  std::sprintf (buf_ptr,
-                   "%d",
-                   this->friend_count ());
+  std::sprintf (buf_ptr, "%d", this->friend_count ());
 
   buf_ptr += MAXUSERIDNAMELEN;
 

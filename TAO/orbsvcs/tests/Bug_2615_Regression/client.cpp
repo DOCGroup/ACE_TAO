@@ -51,11 +51,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // First perform the test with an IOR
-      CORBA::Object_var const ior_object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const ior_object = orb->string_to_object (options.ior);
 
-      Test::Hello_var const ior_hello =
-        Test::Hello::_narrow (ior_object.in ());
+      Test::Hello_var const ior_hello = Test::Hello::_narrow (ior_object.in ());
 
       if (CORBA::is_nil (ior_hello.in ()))
         {
@@ -81,11 +79,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Now repeat the test (for the converse result) with an IOGR
-      CORBA::Object_var const iogr_object =
-        orb->string_to_object (options.iogr);
+      CORBA::Object_var const iogr_object = orb->string_to_object (options.iogr);
 
-      Test::Hello_var const iogr_hello =
-        Test::Hello::_narrow (iogr_object.in ());
+      Test::Hello_var const iogr_hello = Test::Hello::_narrow (iogr_object.in ());
 
       if (CORBA::is_nil (iogr_hello.in ()))
         {

@@ -264,19 +264,13 @@ int run_main (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" (%t) main thread starting\n")));
 
-  if (ACE_Thread_Manager::instance ()->spawn_n (n_readers,
-                                               reader,
-                                               nullptr,
-                                               THR_NEW_LWP) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_readers, reader, nullptr, THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("spawn_n")), 1);
     }
-  else if (ACE_Thread_Manager::instance ()->spawn_n (n_writers,
-                                                    writer,
-                                                    nullptr,
-                                                    THR_NEW_LWP) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn_n (n_writers, writer, nullptr, THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

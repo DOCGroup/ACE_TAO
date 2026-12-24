@@ -50,8 +50,7 @@ ACEXML_URL_Addr::addr_to_string (int ipaddr_format)
   size_t const size = this->calculate_length (ipaddr_format);
   if (size > this->addr_string_len_)
     {
-      ACEXML_Char *resized = static_cast<ACEXML_Char *> (
-        ACE_OS::realloc (this->addr_string_.get (), size));
+      ACEXML_Char *resized = static_cast<ACEXML_Char *> (ACE_OS::realloc (this->addr_string_.get (), size));
       if (resized == nullptr)
         {
           errno = ENOMEM;

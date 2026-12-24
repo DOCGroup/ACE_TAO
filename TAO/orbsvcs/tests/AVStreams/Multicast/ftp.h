@@ -58,8 +58,7 @@ public:
   int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
-  void set_flow_handler (char const *flowname,
-                         TAO_AV_Flow_Handler *handler) override;
+  void set_flow_handler (char const *flowname, TAO_AV_Flow_Handler *handler) override;
 
 protected:
   FTP_Client_Callback callback_;
@@ -71,8 +70,7 @@ class Endpoint_Reactive_Strategy
   : public ENDPOINT_STRATEGY
 {
 public:
-  Endpoint_Reactive_Strategy (CORBA::ORB_ptr orb,
-                              PortableServer::POA_ptr poa);
+  Endpoint_Reactive_Strategy (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
   int make_stream_endpoint (FTP_Client_StreamEndPoint *&endpoint) override;
 };

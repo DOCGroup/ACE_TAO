@@ -257,8 +257,7 @@ Client::test_get_properties ()
           for (CORBA::ULong pi {}; pi < len; ++pi)
             {
               // Print the name.
-              ACE_DEBUG ((LM_DEBUG,
-                          "%C : ", static_cast<char const*> (properties [pi].property_name.in ())));
+              ACE_DEBUG ((LM_DEBUG, "%C : ", static_cast<char const*> (properties [pi].property_name.in ())));
 
               // Print the value.
               CORBA::Char char_val {};
@@ -442,9 +441,7 @@ Client::test_get_all_properties ()
           for (CORBA::ULong pi {}; pi < len; ++pi)
             {
               // Print the property_name.
-              ACE_DEBUG ((LM_DEBUG,
-                          "%C : ",
-                          properties [pi].property_name.in ()));
+              ACE_DEBUG ((LM_DEBUG, "%C : ", properties [pi].property_name.in ()));
 
               // Print the value if type is not tk_void.
               if (properties [pi].property_value.type () == CORBA::_tc_void)
@@ -490,9 +487,7 @@ Client::test_get_all_properties ()
 
           while (next_one_result)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          "%C : ",
-                          property->property_name.in ()));
+              ACE_DEBUG ((LM_DEBUG, "%C : ", property->property_name.in ()));
 
               // Print the property_value.
               if (property->property_value.type () == CORBA::_tc_char)

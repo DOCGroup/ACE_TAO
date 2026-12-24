@@ -1076,9 +1076,7 @@ ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
   if (milli_seconds == ACE_INFINITE)
     {
       // Indefinite blocking.
-      result_suspend = aio_suspend (aiocb_list_,
-                                    aiocb_list_max_size_,
-                                    nullptr);
+      result_suspend = aio_suspend (aiocb_list_, aiocb_list_max_size_, nullptr);
     }
   else
     {
@@ -1624,8 +1622,7 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (sigset_t signal_set,
   int member {};
   for (int si = ACE_SIGRTMIN; si <= ACE_SIGRTMAX; ++si)
     {
-      member = ACE_OS::sigismember (&signal_set,
-                                    si);
+      member = ACE_OS::sigismember (&signal_set, si);
       if (member == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
@@ -1734,8 +1731,7 @@ ACE_POSIX_SIG_Proactor::create_asynch_timer
            (is_member == 0) && (si >= ACE_SIGRTMIN);
            --si)
         {
-          is_member = ACE_OS::sigismember (&this->RT_completion_signals_,
-                                           si);
+          is_member = ACE_OS::sigismember (&this->RT_completion_signals_, si);
           if (is_member == -1)
             {
               ACELIB_ERROR_RETURN ((LM_ERROR,
@@ -1802,9 +1798,7 @@ ACE_POSIX_SIG_Proactor::setup_signal_handler (int signal_number) const
   ACE_OS::sigemptyset (&reaction.sa_mask);   // Nothing else to mask.
   reaction.sa_flags = SA_SIGINFO;    // Realtime flag.
   reaction.sa_sigaction = ACE_SIGNAL_C_FUNC (sig_handler); // (SIG_DFL);
-  int sigaction_return = ACE_OS::sigaction (signal_number,
-                                            &reaction,
-                                            0);
+  int sigaction_return = ACE_OS::sigaction (signal_number, &reaction, 0);
   if (sigaction_return == -1)
     ACELIB_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT("Error:%p\n"),
@@ -1933,11 +1927,7 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
     {
       for (;; ++ret_aio)
         {
-          ACE_POSIX_Asynch_Result *asynch_result =
-            find_completed_aio (error_status,
-                                transfer_count,
-                                index,
-                                count);
+          ACE_POSIX_Asynch_Result *asynch_result = find_completed_aio (error_status, transfer_count, index, count);
 
           if (asynch_result == nullptr)
             {

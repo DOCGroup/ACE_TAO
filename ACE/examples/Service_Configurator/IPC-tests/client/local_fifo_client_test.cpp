@@ -96,8 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Next, send the file's contents.
 
-  ACE_Str_Buf msg (cp,
-                   static_cast<int> (mmap.size ()));
+  ACE_Str_Buf msg (cp, static_cast<int> (mmap.size ()));
 
   if (fifo.send (msg) == -1)
     {

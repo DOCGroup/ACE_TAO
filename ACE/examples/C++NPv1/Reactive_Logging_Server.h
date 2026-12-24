@@ -60,8 +60,7 @@ protected:
   }
 
   int handle_connections () override {
-    int const is_acceptor_set =
-      active_handles_.is_set_checked (acceptor ().get_handle ());
+    int const is_acceptor_set = active_handles_.is_set_checked (acceptor ().get_handle ());
     if (is_acceptor_set == -1)
       {
         return -1;

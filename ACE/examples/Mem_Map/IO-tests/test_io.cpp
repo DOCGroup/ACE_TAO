@@ -108,8 +108,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 template <typename TEST>
 static int
-create_test (std::unique_ptr<IO_Test> &test,
-             char const *name)
+create_test (std::unique_ptr<IO_Test> &test, char const *name)
 {
   TEST *raw_test {};
   ACE_NEW_RETURN (raw_test, TEST (name, profile_timer), -1);
@@ -177,8 +176,7 @@ run_tests (size_t iterations, FILE *input_fp, FILE *output_fp)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  options.program_name = ACE::basename (argv[0],
-                                        ACE_DIRECTORY_SEPARATOR_CHAR);
+  options.program_name = ACE::basename (argv[0], ACE_DIRECTORY_SEPARATOR_CHAR);
   if (parse_args (argc, argv) == -1)
     {
       return 1;
@@ -208,9 +206,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_OS::unlink (options.output_filename);
 
-  if (run_tests (options.iteration_count,
-                 input_fp.get (),
-                 output_fp.get ()) == -1)
+  if (run_tests (options.iteration_count, input_fp.get (), output_fp.get ()) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run_tests")),
                         -1);

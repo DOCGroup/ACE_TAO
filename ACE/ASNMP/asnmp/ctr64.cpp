@@ -92,8 +92,7 @@ Counter64 &Counter64::assign (long double ld)
   smival.syntax = sNMP_SYNTAX_CNTR64;
   unsigned long const high_word = static_cast<unsigned long> (ld / counter64_base);
   smival.value.hNumber.hipart = high_word;
-  smival.value.hNumber.lopart = static_cast<unsigned long> (
-    ld - static_cast<long double> (high_word) * counter64_base);
+  smival.value.hNumber.lopart = static_cast<unsigned long> (ld - static_cast<long double> (high_word) * counter64_base);
   return *this;
 }
 

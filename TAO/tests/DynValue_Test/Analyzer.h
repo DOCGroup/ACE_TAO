@@ -31,9 +31,7 @@ public:
 
   void register_factory (CORBA::ValueFactoryBase_var const &factory);
 
-  void analyze (
-    DynamicAny::DynAny_ptr da,
-    bool newline = false);
+  void analyze (DynamicAny::DynAny_ptr da, bool newline = false);
 
 private:
   /// List of base types.

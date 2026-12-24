@@ -169,10 +169,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client_Context context {orb, data.get (), options.file_name, options.iterations};
 
       ACE_Thread_Manager *const thread_manager = ACE_Thread_Manager::instance ();
-      if (thread_manager->spawn_n (options.thread_count,
-                                   MTTEST,
-                                   &context,
-                                   THR_NEW_LWP | THR_DETACHED) == -1)
+      if (thread_manager->spawn_n (options.thread_count, MTTEST, &context, THR_NEW_LWP | THR_DETACHED) == -1)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n"),

@@ -30,9 +30,7 @@ private:
   int svc () override;
 
   /// Wrapps complex invocations logic.
-  void send (bool async,
-             unsigned long local_timeout,
-             unsigned long remote_sleep);
+  void send (bool async, unsigned long local_timeout, unsigned long remote_sleep);
 
   /// Test if the synchronous timeouts still work.
   int synch_test ();

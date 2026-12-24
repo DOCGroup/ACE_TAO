@@ -44,9 +44,7 @@ TAO_TypedefDef_i::describe_i ()
 
   ACE_TString container_id;
 
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("container_id"),
-                                            container_id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("container_id"), container_id);
 
   td.defined_in = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (container_id.c_str ()));
 

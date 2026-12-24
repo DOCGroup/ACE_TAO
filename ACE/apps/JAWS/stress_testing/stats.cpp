@@ -30,8 +30,7 @@ Stats::output ()
       return;
     }
 
-  std::sort (this->init_fini_.begin (), this->init_fini_.end (),
-             [] (Init_Fini_t const &lhs, Init_Fini_t const &rhs)
+  std::sort (this->init_fini_.begin (), this->init_fini_.end (), [] (Init_Fini_t const &lhs, Init_Fini_t const &rhs)
              {
                if (!(lhs.timestamp < rhs.timestamp)
                    && !(rhs.timestamp < lhs.timestamp))

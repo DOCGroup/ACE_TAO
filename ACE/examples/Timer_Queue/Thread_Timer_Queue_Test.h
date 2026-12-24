@@ -31,9 +31,7 @@
 class Upcall : public ACE_Event_Handler_Handle_Timeout_Upcall
 {
 public:
-  int deletion (ACE_Timer_Queue &timer_queue,
-                ACE_Event_Handler *handler,
-                void const *arg);
+  int deletion (ACE_Timer_Queue &timer_queue, ACE_Event_Handler *handler, void const *arg);
 };
 
 using Timer_Heap = ACE_Timer_Heap_T<ACE_Event_Handler *, Upcall, ACE_Null_Mutex>;
@@ -135,8 +133,7 @@ private:
 class Handler : public ACE_Event_Handler
 {
 public:
-  Handler (ACE_Time_Value const &expiration_time,
-           std::shared_ptr<std::atomic<long>> const &id);
+  Handler (ACE_Time_Value const &expiration_time, std::shared_ptr<std::atomic<long>> const &id);
   ~Handler () override = default;
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;

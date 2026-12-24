@@ -35,8 +35,7 @@ TAO::CSD::TP_Collocated_Synch_Request::wait()
           // the servant.  We need to raise the exception to our caller,
           // which is the thread that made the collocated request in the
           // first place.
-          std::unique_ptr<CORBA::Exception> ex_holder (
-            std::move (this->exception_));
+          std::unique_ptr<CORBA::Exception> ex_holder (std::move (this->exception_));
           ex_holder->_raise ();
         }
     }

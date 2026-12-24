@@ -70,9 +70,7 @@ Catior_i::decode (const ACE_CString& aString, ACE_CString& output)
 
       // Strip the IOR: off the string.
       size_t const prefix_length = sizeof (ior_prefix) - 1;
-      ACE_CString subString =
-        aString.substring (prefix_length,
-                           aString.length () - prefix_length);
+      ACE_CString subString = aString.substring (prefix_length, aString.length () - prefix_length);
       subString[subString.length ()] = '\0';
       std::unique_ptr<char[]> str (subString.rep ());
       b = catior (str.get ());
@@ -82,9 +80,7 @@ Catior_i::decode (const ACE_CString& aString, ACE_CString& output)
       buffer_ += "Decoding an IIOP URL IOR\n";
 
       size_t const prefix_length = sizeof (iiop_prefix) - 1;
-      ACE_CString subString =
-        aString.substring (prefix_length,
-                           aString.length () - prefix_length);
+      ACE_CString subString = aString.substring (prefix_length, aString.length () - prefix_length);
       std::unique_ptr<char[]> str (subString.rep ());
       b = catiiop (str.get ());
     }
@@ -691,9 +687,7 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream)
     // Create new stream for pvalue contents
     const CORBA::Octet *pmbuf = policies[iter].pvalue.get_buffer ();
 
-    TAO_InputCDR stream3 (
-      reinterpret_cast <const char*>  (pmbuf),
-      policies[iter].pvalue.length ());
+    TAO_InputCDR stream3 (reinterpret_cast <const char*>  (pmbuf), policies[iter].pvalue.length ());
 
     CORBA::Boolean byte_order;
     if (!(stream3 >> ACE_InputCDR::to_boolean (byte_order)))

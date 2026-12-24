@@ -28,12 +28,7 @@ ACE_Typed_SV_Message_Queue<T>::recv (ACE_Typed_SV_Message<T> &mb,
 {
   ACE_TRACE ("ACE_Typed_SV_Message_Queue<T>::recv");
 
-  int length =
-    ACE_OS::msgrcv (this->message_queue_.get_id (),
-                    std::addressof (mb),
-                    mb.max_size (),
-                    mb.type (),
-                    mflags);
+  int length = ACE_OS::msgrcv (this->message_queue_.get_id (), std::addressof (mb), mb.max_size (), mb.type (), mflags);
   if (length != -1)
     {
       mb.length (length);
@@ -48,10 +43,7 @@ ACE_Typed_SV_Message_Queue<T>::send (ACE_Typed_SV_Message<T> const &mb,
 {
   ACE_TRACE ("ACE_Typed_SV_Message_Queue<T>::send");
   return
-    ACE_OS::msgsnd (this->message_queue_.get_id (),
-                    std::addressof (mb),
-                    mb.length (),
-                    mflags);
+    ACE_OS::msgsnd (this->message_queue_.get_id (), std::addressof (mb), mb.length (), mflags);
 }
 
 template <class T> ACE_INLINE int

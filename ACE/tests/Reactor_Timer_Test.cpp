@@ -198,8 +198,7 @@ test_canceling_odd_timers ()
         // Cancel handlers with odd numbered timer ids.
         if (ACE_ODD (rt[j].timer_id ()))
           {
-            int const result =
-              ACE_Reactor::instance ()->cancel_timer (rt[j].timer_id ());
+            int const result = ACE_Reactor::instance ()->cancel_timer (rt[j].timer_id ());
             if (result == -1)
               {
                 ACE_ERROR ((LM_ERROR,

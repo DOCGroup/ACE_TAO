@@ -49,8 +49,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Fl_Window window (300, 100);
 
@@ -166,8 +165,7 @@ Client::parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  CORBA::Object_var const object =
-    this->orb_->string_to_object (ior);
+  CORBA::Object_var const object = this->orb_->string_to_object (ior);
 
   this->server_ = Simple_Server::_narrow (object.in ());
   if (CORBA::is_nil (this->server_.in ()))

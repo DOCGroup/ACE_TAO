@@ -124,9 +124,7 @@ public:
    *
    * @retval 0 if valid, -1 otherwise.
    */
-  int setElement (ACEXML_Char const *namespaceURI,
-                  ACEXML_Char const *localName,
-                  ACEXML_Char const *qName) override;
+  int setElement (ACEXML_Char const *namespaceURI, ACEXML_Char const *localName, ACEXML_Char const *qName) override;
 
   /**
    * Acquire an Attribute_Builder.

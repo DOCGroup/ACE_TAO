@@ -89,8 +89,7 @@ Dump_Restore::handle_input (ACE_HANDLE)
       return 0;
     }
 
-  char const command = static_cast<char> (
-    std::tolower (static_cast<unsigned char> (option.front ())));
+  char const command = static_cast<char> (std::tolower (static_cast<unsigned char> (option.front ())));
   switch (command)
     {
     case 'p':
@@ -106,8 +105,7 @@ Dump_Restore::handle_input (ACE_HANDLE)
         if (input >> hostname >> port
             && port <= (std::numeric_limits<u_short>::max) ())
         {
-          this->set_host (ACE_TEXT_CHAR_TO_TCHAR (hostname.c_str ()),
-                          static_cast<u_short> (port));
+          this->set_host (ACE_TEXT_CHAR_TO_TCHAR (hostname.c_str ()), static_cast<u_short> (port));
         }
         break;
       }
@@ -117,8 +115,7 @@ Dump_Restore::handle_input (ACE_HANDLE)
         {
           break;
         }
-        this->infile_.reset (ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (this->filename_.c_str ()),
-                                            ACE_TEXT ("r")));
+        this->infile_.reset (ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (this->filename_.c_str ()), ACE_TEXT ("r")));
         if (!this->infile_)
         {
           ACE_ERROR ((LM_ERROR,
@@ -321,9 +318,7 @@ Dump_Restore::populate (Dump_Restore::Operation_Type op)
       State state = State::NAME;
       ACE_OS::rewind (this->infile_.get ());
 
-      ACE_Read_Buffer read_buffer (this->infile_.get (),
-                                   false,
-                                   ACE_Allocator::instance ());
+      ACE_Read_Buffer read_buffer (this->infile_.get (), false, ACE_Allocator::instance ());
       std::string name;
       std::string value;
       std::string type;
@@ -409,9 +404,7 @@ Dump_Restore::populate (Dump_Restore::Operation_Type op)
 }
 
 int
-Dump_Restore::bind (std::string const &key,
-                    std::string const &value,
-                    std::string const &type)
+Dump_Restore::bind (std::string const &key, std::string const &value, std::string const &type)
 {
   int const result = this->ns_context_->bind (key.c_str (), value.c_str (), type.c_str ());
   if (result == -1)
@@ -449,13 +442,9 @@ Dump_Restore::unbind (std::string const &key)
 }
 
 int
-Dump_Restore::rebind (std::string const &key,
-                      std::string const &value,
-                      std::string const &type)
+Dump_Restore::rebind (std::string const &key, std::string const &value, std::string const &type)
 {
-  if (this->ns_context_->rebind (key.c_str (),
-                                 value.c_str (),
-                                 type.c_str ()) == -1)
+  if (this->ns_context_->rebind (key.c_str (), value.c_str (), type.c_str ()) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),

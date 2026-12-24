@@ -6,10 +6,7 @@
 #include <string>
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior_output_file,
-            bool &verbose)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior_output_file, bool &verbose)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("vo:"));
   int option {};

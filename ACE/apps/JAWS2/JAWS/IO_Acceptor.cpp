@@ -112,15 +112,7 @@ JAWS_IO_Asynch_Acceptor::open (ACE_INET_Addr const &address, int backlog)
   // Tell the acceptor to listen on this->port_, which sets up an
   // asynchronous I/O request to the OS.
 
-  return this->acceptor_->open (address,
-                               JAWS_Data_Block::JAWS_DATA_BLOCK_SIZE,
-                               true,
-                               backlog,
-                               1,
-                               nullptr,
-                               false,
-                               0,
-                               0);
+  return this->acceptor_->open (address, JAWS_Data_Block::JAWS_DATA_BLOCK_SIZE, true, backlog, 1, nullptr, false, 0, 0);
 
 #else
   ACE_UNUSED_ARG (address);

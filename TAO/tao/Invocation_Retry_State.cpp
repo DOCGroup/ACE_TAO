@@ -90,8 +90,7 @@ TAO::Invocation_Retry_State::Invocation_Retry_State (TAO_Stub &stub)
   this->ex_count_map_[FOE_TRANSIENT] = 0;
   this->ex_count_map_[FOE_INV_OBJREF] = 0;
 
-  TAO::Invocation_Retry_Params const &command_line_params =
-    stub.orb_core ()->orb_params ()->invocation_retry_params ();
+  TAO::Invocation_Retry_Params const &command_line_params = stub.orb_core ()->orb_params ()->invocation_retry_params ();
   TAO::Invocation_Retry_Params const &client_factory_params =
     stub.orb_core ()->client_factory ()->invocation_retry_params ();
 

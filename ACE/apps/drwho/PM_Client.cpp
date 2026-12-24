@@ -69,10 +69,7 @@ PM_Client::process ()
        prp != nullptr;
        prp = this->Protocol_Manager::get_each_friend ())
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "%c%-*s [", (prp->is_active_ ? '*' : ' '),
-                  this->max_key_length,
-                  (prp->*get_name) ()));
+      ACE_DEBUG ((LM_DEBUG, "%c%-*s [", (prp->is_active_ ? '*' : ' '), this->max_key_length, (prp->*get_name) ()));
 
       for (Drwho_Node *np = prp->get_drwho_list (); ;)
         {

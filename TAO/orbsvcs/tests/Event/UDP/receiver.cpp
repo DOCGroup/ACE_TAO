@@ -12,8 +12,7 @@
 #include "TestC.h"
 #include <memory>
 
-static ACE_TCHAR const* udp_mcast_address =
-    ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
+static ACE_TCHAR const* udp_mcast_address = ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
 
 static bool valuetype {};
 

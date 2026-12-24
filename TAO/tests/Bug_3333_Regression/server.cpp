@@ -7,8 +7,7 @@
 #include "tao/IORTable/IORTable.h"
 
 int
-parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file,
-            ACE_TCHAR const *&ior_output_file2)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file, ACE_TCHAR const *&ior_output_file2)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:p:"));
   int option {};
@@ -81,11 +80,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - Create the forwarding loop\n"));
-      CORBA::Object_var const ior_table_object =
-            orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const ior_table_object = orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var const ior_table =
-        IORTable::Table::_narrow (ior_table_object.in ());
+      IORTable::Table_var const ior_table = IORTable::Table::_narrow (ior_table_object.in ());
 
       // We are using this test with ObjRefStyle == URL ... or at
       // least we better be. The IOR is therefore a corbaloc
@@ -108,8 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                   forward_forever.c_str ()));
       // Output the IORs
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -121,8 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       }
 
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (ior_output_file2, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file2, "w"), ACE_OS::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

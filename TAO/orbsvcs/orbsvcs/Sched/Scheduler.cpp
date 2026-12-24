@@ -99,8 +99,7 @@ ACE_Scheduler::get_rt_info (Object_Name name,
       rtinfo = rtinfo_owner.get ();
       rtinfo->entry_point = name;
       // Create and array (size one) of RT_Info*
-      std::unique_ptr<RT_Info*[]> info_array_owner =
-        std::make_unique<RT_Info*[]> (1);
+      std::unique_ptr<RT_Info*[]> info_array_owner = std::make_unique<RT_Info*[]> (1);
       info_array = info_array_owner.get ();
       info_array[0] = rtinfo;
       // Bind the rtinfo to the name.

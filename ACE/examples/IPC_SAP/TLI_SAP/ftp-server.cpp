@@ -17,8 +17,7 @@ read_file (void *fd)
   int flags = 0;
   ssize_t n;
 
-  ACE_HANDLE const handle = static_cast<ACE_HANDLE> (
-    reinterpret_cast<std::intptr_t> (fd));
+  ACE_HANDLE const handle = static_cast<ACE_HANDLE> (reinterpret_cast<std::intptr_t> (fd));
   stream.set_handle (handle);
 
   ACE_DEBUG ((LM_DEBUG, "start (tid = %t, fd = %H)\n",

@@ -220,8 +220,7 @@ class ACE_Export ACE_Service_Repository_Iterator
 {
 public:
   /// Constructor initializes the iterator.
-  explicit ACE_Service_Repository_Iterator (ACE_Service_Repository &sr,
-                                           bool ignored_suspended = true);
+  explicit ACE_Service_Repository_Iterator (ACE_Service_Repository &sr, bool ignored_suspended = true);
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator const &) = delete;
   ~ACE_Service_Repository_Iterator ();
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator const &) = delete;

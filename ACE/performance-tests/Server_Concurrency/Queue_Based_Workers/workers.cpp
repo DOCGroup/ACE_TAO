@@ -243,9 +243,7 @@ IO_Task::svc ()
   for (i = 0; i < number_of_workers; ++i)
     {
       ACE_Message_Block *message_block {};
-      ACE_NEW_RETURN (message_block,
-                      ACE_Message_Block (0, ACE_Message_Block::MB_STOP),
-                      -1);
+      ACE_NEW_RETURN (message_block, ACE_Message_Block (0, ACE_Message_Block::MB_STOP), -1);
 
       ACE_Message_Block_Unique_Ptr message_owner {message_block};
       int const result = this->putq (message_owner.get ());
@@ -361,9 +359,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Keep manual worker ownership: task creation is in the timed section, and
   // already activated workers still refer to their task on early returns.
   Worker_Task **workers {};
-  ACE_NEW_RETURN (workers,
-                  Worker_Task *[number_of_workers],
-                  -1);
+  ACE_NEW_RETURN (workers, Worker_Task *[number_of_workers], -1);
 
   ACE_Profile_Timer timer;
   timer.start ();

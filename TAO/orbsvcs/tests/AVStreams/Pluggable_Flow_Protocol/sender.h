@@ -38,10 +38,8 @@ public:
   Sender_StreamEndPoint (Sender_StreamEndPoint &&) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
 
-  int get_callback (char const *flowname,
-                    TAO_AV_Callback *&callback) override;
-  int set_protocol_object (char const *flowname,
-                           TAO_AV_Protocol_Object *object) override;
+  int get_callback (char const *flowname, TAO_AV_Callback *&callback) override;
+  int set_protocol_object (char const *flowname, TAO_AV_Protocol_Object *object) override;
 
 protected:
   TAO_AV_Callback callback_;

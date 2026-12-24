@@ -51,9 +51,7 @@ namespace TAO
     // to filter raised user exceptions.
     ex_count = this->exception_list_->count ();
     TAO::Exception_Data *exception_data {};
-    ACE_NEW_THROW_EX (exception_data,
-                      TAO::Exception_Data[ex_count],
-                      CORBA::NO_MEMORY ());
+    ACE_NEW_THROW_EX (exception_data, TAO::Exception_Data[ex_count], CORBA::NO_MEMORY ());
     std::unique_ptr<TAO::Exception_Data[]> const ex_data (exception_data);
     for (unsigned long l {}; l < ex_count; ++l)
     {

@@ -34,8 +34,7 @@ run_orb_within_thread (void *arg)
     {
       try
         {
-          CORBA::Boolean there_is_work =
-            state->orb->work_pending ();
+          CORBA::Boolean there_is_work = state->orb->work_pending ();
           if (there_is_work)
             {
               // We use a TAO extension. The CORBA mechanism does not
@@ -71,8 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      ACE_TString udp_mcast_address =
-        ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT (":10001");
+      ACE_TString udp_mcast_address = ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT (":10001");
       Orb_Work_State orb_state;
 
       // **************** HERE IS THE ORB SETUP
@@ -94,12 +92,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // activate it.
       // The POA starts in the holding state, if it is not activated
       // it will not process any requests.
-      CORBA::Object_var object =
-        orb_state.orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var object = orb_state.orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var poa =
         PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // **************** THAT COMPLETES THE ORB SETUP
@@ -160,8 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Now we create and activate the servant
       AddrServer as_impl (udp_addr);
-      RtecUDPAdmin::AddrServer_var address_server =
-        as_impl._this ();
+      RtecUDPAdmin::AddrServer_var address_server = as_impl._this ();
 
       // We need a local socket to send the data, open it and check
       // that everything is OK:
@@ -171,8 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Transfer the endpoint into its reference-counted owner.
       TAO_ECG_Refcounted_Endpoint endpoint (endpointptr);
-      if (endpoint->dgram ().open (ACE_Addr::sap_any,
-                                   udp_addr.get_type()) == -1)
+      if (endpoint->dgram ().open (ACE_Addr::sap_any, udp_addr.get_type()) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Cannot open send endpoint\n"),
                             1);

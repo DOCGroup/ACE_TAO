@@ -32,10 +32,7 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (char const *flowname,
    address_str_ (),
    format_ (format_name),
    direction_str_ (), // This is initialized in the call to set_direction()
-   flowname_ ( flowname ),
-   carrier_protocol_ ( carrier_protocol ),
-   flow_protocol_ ( flow_protocol ),
-   entry_ ()
+   flowname_ ( flowname ), carrier_protocol_ ( carrier_protocol ), flow_protocol_ ( flow_protocol ), entry_ ()
 {
   this->set_protocol ();
   this->set_direction (direction);
@@ -50,10 +47,7 @@ TAO_FlowSpec_Entry::TAO_FlowSpec_Entry (char const *flowname,
   :address_str_ ( address ),
    format_ ( format_name ),
    direction_str_ (), // This is initialized in the call to set_direction()
-   flowname_ ( flowname ),
-   carrier_protocol_ (),
-   flow_protocol_ ( flow_protocol ),
-   entry_ ()
+   flowname_ ( flowname ), carrier_protocol_ (), flow_protocol_ ( flow_protocol ), entry_ ()
 {
   this->parse_flow_protocol_string (this->flow_protocol_.c_str() );
   this->parse_address (this->address_str_.c_str(), TAO_AV_Core::TAO_AV_DATA);
@@ -351,11 +345,8 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                 if (ACE_OS::strcasecmp (this->carrier_protocol_.c_str(),"RTP/UDP") == 0)
                   {
                     ACE_INET_Addr *control_inet_addr;
-                    ACE_NEW_RETURN (control_inet_addr,
-                                    ACE_INET_Addr (*inet_addr),
-                                    -1);
-                    u_short control_port =
-                      static_cast<u_short> (inet_addr->get_port_number () + 1);
+                    ACE_NEW_RETURN (control_inet_addr, ACE_INET_Addr (*inet_addr), -1);
+                    u_short control_port = static_cast<u_short> (inet_addr->get_port_number () + 1);
                     if (port_tokenizer[1] != nullptr)
                       {
                       control_port = static_cast<u_short> (std::atoi (port_tokenizer[1]));
@@ -528,9 +519,7 @@ TAO_Forward_FlowSpec_Entry::parse (char const *flowSpec_entry)
         }
       else
         {
-          ACE_NEW_RETURN (addr,
-                          ACE_INET_Addr (tokenizer [TAO_AV_PEER_ADDR]),
-                          0);
+          ACE_NEW_RETURN (addr, ACE_INET_Addr (tokenizer [TAO_AV_PEER_ADDR]), 0);
         }
       this->owned_peer_addr_.reset (addr);
       this->peer_addr_ = addr;

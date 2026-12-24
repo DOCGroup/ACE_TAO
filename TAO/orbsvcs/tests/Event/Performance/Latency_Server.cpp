@@ -110,8 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (ior_file_name != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-            ACE_OS::fopen (ior_file_name, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_file_name, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,

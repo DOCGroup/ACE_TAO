@@ -119,9 +119,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                 -1);
             }
 
-          ACE_OS::fprintf (ior_output_file.get (),
-                           "%s",
-                           str.in ());
+          ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
         }
 
       // Make the POAs controlled by this manager active

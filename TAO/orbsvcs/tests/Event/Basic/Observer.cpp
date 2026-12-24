@@ -57,13 +57,7 @@ EC_Master::run (int argc, ACE_TCHAR* argv[])
           {
             ACE_OS::rand_r (&this->seed_);
             EC_Observer *channel {};
-            ACE_NEW_RETURN (channel,
-                            EC_Observer (this,
-                                         this->seed_,
-                                         this->orb_.in (),
-                                         this->root_poa_.in (),
-                                         i),
-                            1);
+            ACE_NEW_RETURN (channel, EC_Observer (this, this->seed_, this->orb_.in (), this->root_poa_.in (), i), 1);
             this->channels_.emplace_back (channel);
           }
       }

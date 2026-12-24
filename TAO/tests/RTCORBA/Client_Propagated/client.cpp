@@ -46,9 +46,7 @@ public:
   Task &operator= (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task &&) = delete;
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
 
   int svc () override;
 
@@ -118,8 +116,7 @@ Task::svc ()
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
       // The mapping manager owns this mapping; this pointer is borrowed.
-      RTCORBA::PriorityMapping *pm =
-        mapping_manager->mapping ();
+      RTCORBA::PriorityMapping *pm = mapping_manager->mapping ();
 
       int const sched_policy = this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 

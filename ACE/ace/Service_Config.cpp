@@ -196,8 +196,7 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
             // There's no point in dealing with this on NT since it
             // doesn't really support signals very well...
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
-            ACE_Service_Config::signum_ =
-              ACE_OS::atoi (getopt.opt_arg ());
+            ACE_Service_Config::signum_ = ACE_OS::atoi (getopt.opt_arg ());
 
             if (ACE_Reactor::instance ()->register_handler
                 (ACE_Service_Config::signum_,

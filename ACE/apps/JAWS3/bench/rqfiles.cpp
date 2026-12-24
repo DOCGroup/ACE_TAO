@@ -58,8 +58,7 @@ public:
 
   int handle_output (ACE_HANDLE handle) override
   {
-    size_t const random_index = static_cast<size_t> (
-      (ACE_OS::rand () / (1.0 + RAND_MAX)) * requests.size ());
+    size_t const random_index = static_cast<size_t> ((ACE_OS::rand () / (1.0 + RAND_MAX)) * requests.size ());
     std::string const &random_request = requests[random_index];
     ssize_t const result = this->peer ().send_n (random_request.c_str (), random_request.size ());
     ACE_Reactor::instance ()->cancel_wakeup (handle, ACE_Event_Handler::WRITE_MASK);
@@ -248,8 +247,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   {
     char buf[BUFSIZ] {};
-    std::unique_ptr<FILE, int (*) (FILE *)> const fp (
-      std::fopen (request_options.filelist_name, "r"), std::fclose);
+    std::unique_ptr<FILE, int (*) (FILE *)> const fp (std::fopen (request_options.filelist_name, "r"), std::fclose);
     if (!fp)
       {
         ACE_ERROR_RETURN ((LM_ERROR,

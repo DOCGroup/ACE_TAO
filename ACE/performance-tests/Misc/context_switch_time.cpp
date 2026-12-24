@@ -387,8 +387,7 @@ Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
   ACE_DEBUG ((LM_DEBUG, "Ping_Suspend_Resume_Test ctor\n"));
 #endif /* ACE_DEBUG_CST */
 
-  if (this->activate (THR_BOUND | THR_DETACHED | THR_SCHED_FIFO | new_lwp,
-                  1, 0, LOW_PRIORITY))
+  if (this->activate (THR_BOUND | THR_DETACHED | THR_SCHED_FIFO | new_lwp, 1, 0, LOW_PRIORITY))
   {
     ACE_OS::perror (ACE_TEXT("activate"));
   }
@@ -742,9 +741,7 @@ High_Priority_Synchronized_Task::High_Priority_Synchronized_Task (
     ACE_High_Res_Timer &timer) :
   ACE_Task<ACE_MT_SYNCH> (ACE_Thread_Manager::instance ()),
   initialized_ (0),  // Initialize to locked, then unlock when ready.
-  sem_ (sem),
-  mutex_ (mutex),
-  timer_ (timer)
+  sem_ (sem), mutex_ (mutex), timer_ (timer)
 {
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "High_Priority_Synchronized_Task ctor\n"));
@@ -896,12 +893,7 @@ private:
 Synchronized_Suspend_Resume_Test::Synchronized_Suspend_Resume_Test (
   ACE_UINT32 const iterations)
 :
-  ACE_Task<ACE_MT_SYNCH> (),
-  iterations_ (iterations),
-  sem_ (0),
-  mutex_ (),
-  timer_ (),
-  high_ (sem_, mutex_, timer_)
+  ACE_Task<ACE_MT_SYNCH> (), iterations_ (iterations), sem_ (0), mutex_ (), timer_ (), high_ (sem_, mutex_, timer_)
 {
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "Synchronized_Suspend_Resume_Test ctor\n"));

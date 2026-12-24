@@ -29,8 +29,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyChannelAdmin::AdminID admin_id {};
   CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::AND_OP;
-  CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin =
-    event_channel->new_for_suppliers (ifgop, admin_id);
+  CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->new_for_suppliers (ifgop, admin_id);
   CosNotifyChannelAdmin::ProxyID supplier_admin_proxy_id {};
   CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
     supplier_admin->obtain_notification_push_consumer (
@@ -52,9 +51,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 }
 
 CORBA::Boolean
-Messenger_i::send_message (char const *user_name,
-                           char const *subject,
-                           char *&message)
+Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   std::cout << "Message from: " << user_name << std::endl;
   std::cout << "Subject:      " << subject << std::endl;

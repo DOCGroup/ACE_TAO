@@ -128,15 +128,12 @@ Foo_B_ClientEngine::execute()
   this->obj_->test_bounded_var_size_arg (bd_var_size_string.in ());
 
   Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
-  ub_var_size_string->replace (test_str_length,
-                               test_str_length,
-                               test_str);
+  ub_var_size_string->replace (test_str_length, test_str_length, test_str);
   this->obj_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
   this->obj_->test_fixed_size_arg (t);
 
-  this->obj_->test_special_basic_arg (this->client_id_ % 2 != 0,
-                                      this->client_id_);
+  this->obj_->test_special_basic_arg (this->client_id_ % 2 != 0, this->client_id_);
 
   this->obj_->test_objref_arg (this->callback_.in ());
 

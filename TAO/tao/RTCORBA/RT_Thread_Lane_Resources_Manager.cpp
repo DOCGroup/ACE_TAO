@@ -71,8 +71,7 @@ TAO_RT_Thread_Lane_Resources_Manager::close_all_transports ()
 bool
 TAO_RT_Thread_Lane_Resources_Manager::is_collocated (TAO_MProfile const &mprofile)
 {
-  bool const collocated =
-    this->default_lane_resources_->is_collocated (mprofile);
+  bool const collocated = this->default_lane_resources_->is_collocated (mprofile);
 
   if (collocated)
     {
@@ -86,8 +85,7 @@ TAO_Thread_Lane_Resources &
 TAO_RT_Thread_Lane_Resources_Manager::lane_resources ()
 {
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources const &tss =
-    *this->orb_core_->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources const &tss = *this->orb_core_->get_tss_resources ();
 
   // Get the lane for this thread.
   TAO_Thread_Lane * const lane = static_cast <TAO_Thread_Lane *> (tss.lane_);

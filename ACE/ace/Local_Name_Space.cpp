@@ -120,11 +120,7 @@ ACE_NS_String::operator != (ACE_NS_String const &s) const
   return !this->operator == (s);
 }
 
-ACE_NS_String::ACE_NS_String (ACE_WCHAR_T *dst,
-                              ACE_WCHAR_T const *src,
-                              size_t bytes)
-  : len_ (bytes),
-    rep_ (dst)
+ACE_NS_String::ACE_NS_String (ACE_WCHAR_T *dst, ACE_WCHAR_T const *src, size_t bytes) : len_ (bytes), rep_ (dst)
 {
   ACE_TRACE ("ACE_NS_String::ACE_NS_String");
   if (bytes != 0)

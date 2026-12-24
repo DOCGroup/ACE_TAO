@@ -51,9 +51,7 @@ init_buffer (size_t index)
 {
   ACE_INT32 len;
 
-  if (ACE::recv_n (poll_array[index].fd,
-                   &len,
-                   sizeof (ACE_INT32)) != sizeof (ACE_INT32))
+  if (ACE::recv_n (poll_array[index].fd, &len, sizeof (ACE_INT32)) != sizeof (ACE_INT32))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "(%P|%t) %p\n",

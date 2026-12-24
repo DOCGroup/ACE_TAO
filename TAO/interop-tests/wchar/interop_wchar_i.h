@@ -49,8 +49,7 @@ public:
 
   CORBA::WChar *wstring_from_server (CORBA::Short key) override;
 
-  CORBA::Boolean warray_to_server (CORBA::WChar const *test,
-                                   CORBA::Short key) override;
+  CORBA::Boolean warray_to_server (CORBA::WChar const *test, CORBA::Short key) override;
 
   interop::warray_slice *warray_from_server (CORBA::Short key) override;
 

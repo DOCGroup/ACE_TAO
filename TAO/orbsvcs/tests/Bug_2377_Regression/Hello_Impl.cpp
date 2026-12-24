@@ -49,9 +49,7 @@ MessageLog::register_message_send (int const message_num)
       ++this->overdose_sent_;
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%02d>>; "),
-              message_num));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02d>>; "), message_num));
 }
 
 void
@@ -67,9 +65,7 @@ MessageLog::register_message_recv (int const message_num)
       ++this->overdose_received_;
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%02d<<; "),
-              message_num));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02d<<; "), message_num));
 }
 
 int

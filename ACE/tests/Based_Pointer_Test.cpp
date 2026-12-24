@@ -279,9 +279,7 @@ mmap_remap_test()
 
     // Make sure the Pool options are set to allow
     // the segment to move
-    ACE_MMAP_Memory_Pool_Options const data_opts(
-               nullptr,
-               ACE_MMAP_Memory_Pool_Options::NEVER_FIXED );
+    ACE_MMAP_Memory_Pool_Options const data_opts(nullptr, ACE_MMAP_Memory_Pool_Options::NEVER_FIXED );
     int i;
 
     for (i= 0; i<3; ++i)
@@ -299,10 +297,8 @@ mmap_remap_test()
     // sort pools into base address order
     for (i= 0; i<2; ++i)
       {
-        uintptr_t const current_address =
-          reinterpret_cast<uintptr_t> (pool_base[i]);
-        uintptr_t const next_address =
-          reinterpret_cast<uintptr_t> (pool_base[i + 1]);
+        uintptr_t const current_address = reinterpret_cast<uintptr_t> (pool_base[i]);
+        uintptr_t const next_address = reinterpret_cast<uintptr_t> (pool_base[i + 1]);
         if (current_address < next_address)
           {
             void * const tmp1 = pool_base[ i ];
@@ -321,12 +317,9 @@ mmap_remap_test()
     //
     // Calculate maximum space between base addresses
 
-    uintptr_t const first_address =
-      reinterpret_cast<uintptr_t> (pool_base[0]);
-    uintptr_t const second_address =
-      reinterpret_cast<uintptr_t> (pool_base[1]);
-    uintptr_t const third_address =
-      reinterpret_cast<uintptr_t> (pool_base[2]);
+    uintptr_t const first_address = reinterpret_cast<uintptr_t> (pool_base[0]);
+    uintptr_t const second_address = reinterpret_cast<uintptr_t> (pool_base[1]);
+    uintptr_t const third_address = reinterpret_cast<uintptr_t> (pool_base[2]);
     size_t size = static_cast<size_t> (first_address - second_address);
     size_t const tmpsize = static_cast<size_t> (second_address - third_address);
     size= (size < tmpsize) ? tmpsize : size;

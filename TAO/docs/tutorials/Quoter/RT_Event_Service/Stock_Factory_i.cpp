@@ -70,11 +70,9 @@ Quoter_Stock_Factory_i::load_stock_objects (
       Quoter_Stock_i *const stock = new Quoter_Stock_i (symbol, full_name, price);
       // The POA servant var owns the stock until the POA takes its reference.
       PortableServer::ServantBase_var servant (stock);
-      PortableServer::ObjectId_var oid (
-        PortableServer::string_to_ObjectId (symbol.c_str ()));
+      PortableServer::ObjectId_var oid (PortableServer::string_to_ObjectId (symbol.c_str ()));
 
-      this->stock_factory_poa_->activate_object_with_id (oid.in (),
-                                                         servant.in ());
+      this->stock_factory_poa_->activate_object_with_id (oid.in (), servant.in ());
       stock->connect (supplier_admin);
     }
 }

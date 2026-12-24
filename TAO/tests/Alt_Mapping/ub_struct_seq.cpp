@@ -98,9 +98,7 @@ Test_Unbounded_Struct_Sequence::print_values () const
 }
 
 bool
-Test_Unbounded_Struct_Sequence::compare (
-  Alt_Mapping::StructSeq const &s1,
-  Alt_Mapping::StructSeq const &s2) const
+Test_Unbounded_Struct_Sequence::compare (Alt_Mapping::StructSeq const &s1, Alt_Mapping::StructSeq const &s2) const
 {
   ACE_CDR::ULong s1v = s1.capacity ();
   ACE_CDR::ULong s2v = s2.capacity ();
@@ -139,8 +137,7 @@ Test_Unbounded_Struct_Sequence::compare (
 }
 
 void
-Test_Unbounded_Struct_Sequence::print_sequence (
-  Alt_Mapping::StructSeq const &s) const
+Test_Unbounded_Struct_Sequence::print_sequence (Alt_Mapping::StructSeq const &s) const
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %B\n"

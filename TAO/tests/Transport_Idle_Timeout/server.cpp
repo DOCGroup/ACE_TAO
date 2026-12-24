@@ -70,8 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Write IOR to file so the test driver and client can find it
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> file (
-          ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> file (ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
         if (!file)
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Cannot open output file '%s'\n"),

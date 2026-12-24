@@ -41,18 +41,15 @@ int parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         break;
 
       case 'r':
-        options.reject_threshold =
-          static_cast<CORBA::Float> (ACE_OS::atof (get_opts.opt_arg ()));
+        options.reject_threshold = static_cast<CORBA::Float> (ACE_OS::atof (get_opts.opt_arg ()));
         break;
 
       case 'c':
-        options.critical_threshold =
-          static_cast<CORBA::Float> (ACE_OS::atof (get_opts.opt_arg ()));
+        options.critical_threshold = static_cast<CORBA::Float> (ACE_OS::atof (get_opts.opt_arg ()));
         break;
 
       case 'd':
-        options.dampening =
-          static_cast<CORBA::Float> (ACE_OS::atof (get_opts.opt_arg ()));
+        options.dampening = static_cast<CORBA::Float> (ACE_OS::atof (get_opts.opt_arg ()));
         break;
 
       case '?':
@@ -77,8 +74,7 @@ join_object_group (CORBA::ORB_ptr orb,
                    PortableGroup::Location const &location,
                    Server_Options const &options)
 {
-  CORBA::Object_var ns_object =
-    orb->resolve_initial_references ("NameService");
+  CORBA::Object_var ns_object = orb->resolve_initial_references ("NameService");
 
   CosNaming::NamingContext_var nc =
     CosNaming::NamingContext::_narrow (ns_object.in ());
@@ -140,8 +136,7 @@ join_object_group (CORBA::ORB_ptr orb,
             {
               CORBA::ULong len = 1;
 
-              PortableGroup::Properties & props =
-                strategy_info.props;
+              PortableGroup::Properties & props = strategy_info.props;
 
               if (!ACE::is_equal (options.reject_threshold, 0.0f))
                 {
@@ -177,8 +172,7 @@ join_object_group (CORBA::ORB_ptr orb,
                   ++len;
 
                   props[i].nam.length (1);
-                  props[i].nam[0].id =
-                    CORBA::string_dup ("org.omg.CosLoadBalancing.Strategy.LeastLoaded.Dampening");
+                  props[i].nam[0].id = CORBA::string_dup ("org.omg.CosLoadBalancing.Strategy.LeastLoaded.Dampening");
                   props[i].val <<= options.dampening;
                 }
             }
@@ -204,8 +198,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
   PortableServer::ServantBase_var owner_transfer (stockfactory_impl);
 
-  Test::StockFactory_var stockfactory =
-    stockfactory_impl->_this ();
+  Test::StockFactory_var stockfactory = stockfactory_impl->_this ();
 
   group = lm->add_member (group.in (),
                           location,
@@ -225,8 +218,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (initializer,
                       ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        initializer;
+      PortableInterceptor::ORBInitializer_var orb_initializer = initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
@@ -243,11 +235,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -256,11 +246,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      CORBA::Object_var lm_object =
-        orb->resolve_initial_references ("LoadManager");
+      CORBA::Object_var lm_object = orb->resolve_initial_references ("LoadManager");
 
-      CosLoadBalancing::LoadManager_var load_manager =
-        CosLoadBalancing::LoadManager::_narrow (lm_object.in ());
+      CosLoadBalancing::LoadManager_var load_manager = CosLoadBalancing::LoadManager::_narrow (lm_object.in ());
 
       RPS_Monitor *monitor_servant {};
       ACE_NEW_THROW_EX (monitor_servant,
@@ -283,11 +271,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       TAO_LB_LoadAlert & alert_servant = initializer->load_alert ();
 
-      CosLoadBalancing::LoadAlert_var load_alert =
-        alert_servant._this ();
+      CosLoadBalancing::LoadAlert_var load_alert = alert_servant._this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (stockfactory.in ());
+      CORBA::String_var ior = orb->object_to_string (stockfactory.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE *)> output_file (
@@ -303,11 +289,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      load_manager->register_load_monitor (location.in (),
-                                           load_monitor.in ());
+      load_manager->register_load_monitor (location.in (), load_monitor.in ());
 
-      load_manager->register_load_alert (location.in (),
-                                         load_alert.in ());
+      load_manager->register_load_alert (location.in (), load_alert.in ());
 
       orb->run ();
 

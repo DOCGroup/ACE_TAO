@@ -198,9 +198,7 @@ int ACE_Log_Msg_Manager::init_backend (u_long const *flags)
       else
 #endif
         {
-          ACE_NEW_RETURN (ACE_Log_Msg_Manager::log_backend_,
-                          ACE_Log_Msg_IPC,
-                          -1);
+          ACE_NEW_RETURN (ACE_Log_Msg_Manager::log_backend_, ACE_Log_Msg_IPC, -1);
         }
     }
 
@@ -2503,8 +2501,7 @@ void ACE_Log_Formatter::prepare_format ()
         const int mapped = ACE::map_errno (this->logger_->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128] = "strerror_r failed"; // always narrow chars
-        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
-                                                    sizeof strerror_buf);
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf, sizeof strerror_buf);
 #else
         char const *const msg = ACE_OS::strerror (mapped);
 #endif
@@ -2536,8 +2533,7 @@ void ACE_Log_Formatter::prepare_format ()
         }
 
       bool const escaped = pct[1] == '%';
-      this->format_ += 1 + this->copy_trunc (this->format_,
-                                             pct - this->format_ + escaped);
+      this->format_ += 1 + this->copy_trunc (this->format_, pct - this->format_ + escaped);
       if (!this->bspace_)
         {
           return;
@@ -2618,8 +2614,7 @@ bool ACE_Log_Formatter::process_conversion ()
         const int mapped = ACE::map_errno (this->logger_->errnum ());
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128] = "strerror_r failed"; // always narrow chars
-        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
-                                                    sizeof strerror_buf);
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf, sizeof strerror_buf);
 #else
         char const *const msg = ACE_OS::strerror (mapped);
 #endif
@@ -2698,10 +2693,8 @@ bool ACE_Log_Formatter::process_conversion ()
         }
       {
         char day_and_time[27];
-        char const *const time =
-          ACE::timestamp (day_and_time, sizeof day_and_time, true);
-        len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
-                                this->in_prog_ == 'T' ? time : day_and_time);
+        char const *const time = ACE::timestamp (day_and_time, sizeof day_and_time, true);
+        len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_, this->in_prog_ == 'T' ? time : day_and_time);
         ACE_UPDATE_COUNT (this->bspace_, len);
         this->bp_ += len;
       }
@@ -3148,9 +3141,7 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
                            ACE_Log_Msg::STDERR)
           && !suppress_stderr) // This is taken care of by our caller.
         {
-          log_record.print (ACE_Log_Msg::local_host_,
-                            flags,
-                            stderr);
+          log_record.print (ACE_Log_Msg::local_host_, flags, stderr);
         }
 #else
       ACE_UNUSED_ARG (suppress_stderr);
@@ -3225,8 +3216,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
       text_sz = ACE_OS::strlen (text);
     }
 
-  size_t const total_buffer_size =
-    ACE_Log_Record::MAXLOGMSGLEN - ACE_Log_Record::VERBOSE_LEN + text_sz;
+  size_t const total_buffer_size = ACE_Log_Record::MAXLOGMSGLEN - ACE_Log_Record::VERBOSE_LEN + text_sz;
 
   ACE_Array<ACE_TCHAR> msg_buf(total_buffer_size);
   if (msg_buf.empty ())
@@ -3240,10 +3230,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
 
   if (text)
     {
-      wr_ptr += ACE_OS::snprintf (wr_ptr,
-                                  end_ptr - wr_ptr,
-                                  ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" - "),
-                                  text);
+      wr_ptr += ACE_OS::snprintf (wr_ptr, end_ptr - wr_ptr, ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" - "), text);
     }
 
   wr_ptr += ACE_OS::snprintf (wr_ptr,
@@ -3537,8 +3524,7 @@ ACE_Log_Msg::inherit_hook (ACE_OS_Thread_Descriptor *thr_desc,
   if (attributes.ostream_)
     {
       new_log->ostream_ = attributes.ostream_;
-      new_log->ostream_refcount_ =
-        static_cast<Ostream_Refcount *> (attributes.ostream_refcount_);
+      new_log->ostream_refcount_ = static_cast<Ostream_Refcount *> (attributes.ostream_refcount_);
 
       new_log->priority_mask (attributes.priority_mask_);
 

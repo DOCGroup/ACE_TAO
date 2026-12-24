@@ -60,9 +60,7 @@ Notifier_Handler::notifier (Event_Comm::Notifier *notifier)
 }
 
 int
-Notifier_Handler::init (int argc,
-                        ACE_TCHAR *argv[],
-                        ShutdownCallback *shutdown_callback)
+Notifier_Handler::init (int argc, ACE_TCHAR *argv[], ShutdownCallback *shutdown_callback)
 {
   // set the callback
  this->shutdowncallback_ = shutdown_callback;

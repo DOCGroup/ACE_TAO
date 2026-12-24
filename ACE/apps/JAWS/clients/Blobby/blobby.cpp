@@ -50,9 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Message_Block mb (static_cast<char const *> (nullptr), options->length_);
 
       // Open the blob
-      if (blob.open (options->filename_.c_str (),
-                     options->hostname_.c_str (),
-                     options->port_) == -1)
+      if (blob.open (options->filename_.c_str (), options->hostname_.c_str (), options->port_) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p\n"),

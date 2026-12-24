@@ -40,8 +40,7 @@ interop_WChar_Passer_i::wstring_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::warray_to_server (CORBA::WChar const *test,
-                                          CORBA::Short key)
+interop_WChar_Passer_i::warray_to_server (CORBA::WChar const *test, CORBA::Short key)
 {
   return ref_.match_warray (key, test);
 }

@@ -108,8 +108,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
 #if defined (ACE_HAS_WCHAR)
-      ACE_CDR::WChar const * const wide_string =
-        L"Wide String";
+      ACE_CDR::WChar const * const wide_string = L"Wide String";
       CORBA::WString_var const wide_reply = server->op2 (wide_string);
       ACE_DEBUG ((LM_DEBUG,
                   "sent %W, got %W\n", wide_string, wide_reply.in ()));
@@ -131,8 +130,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (options.test_supplementary_character)
         {
           ACE_CDR::WChar const * const supplementary_string = L"\U0001F600";
-          CORBA::WString_var const supplementary_reply =
-            server->op2 (supplementary_string);
+          CORBA::WString_var const supplementary_reply = server->op2 (supplementary_string);
           if (supplementary_reply.in () == nullptr ||
               std::wcscmp (supplementary_string, supplementary_reply.in ()) != 0)
             {

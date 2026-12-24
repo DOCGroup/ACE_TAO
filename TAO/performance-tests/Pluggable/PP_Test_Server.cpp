@@ -55,9 +55,7 @@ PP_Test_Server::init (int argc, ACE_TCHAR **argv)
   CORBA::ORB_var orb = this->orb_manager_.orb ();
   this->factory_impl_ = std::make_unique<Pluggable_Test_Factory_i> (orb.in ());
 
-  this->factory_id_ =
-    this->orb_manager_.activate_under_child_poa ("factory",
-                                                 this->factory_impl_.get ());
+  this->factory_id_ = this->orb_manager_.activate_under_child_poa ("factory", this->factory_impl_.get ());
 
   ACE_DEBUG ((LM_DEBUG,
               "The IOR is: <%s>\n",

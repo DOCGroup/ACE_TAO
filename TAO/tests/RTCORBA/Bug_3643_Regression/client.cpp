@@ -74,9 +74,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Client_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Client_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -123,10 +121,7 @@ Task::svc ()
           ACE_OS::nanosleep (&millis); // ignore signals
 
           CORBA::Long current_thread_count {};
-          CORBA::Long const result =
-            test->method (pid,
-                          i,
-                          current_thread_count);
+          CORBA::Long const result = test->method (pid, i, current_thread_count);
 
           ACE_ASSERT (result == i);
           // Assert disappears with optimizations on.

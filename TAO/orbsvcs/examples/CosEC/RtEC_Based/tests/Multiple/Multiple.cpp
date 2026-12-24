@@ -73,17 +73,14 @@ Multiple::init_CosEC ()
 
       CosNaming::Name ec_ref_name (1);
       ec_ref_name.length (1);
-      ec_ref_name[0].id =
-        CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->service_name_.c_str ()));
+      ec_ref_name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->service_name_.c_str ()));
 
-      CORBA::Object_var const ec_obj =
-        this->naming_client_->resolve (ec_ref_name);
+      CORBA::Object_var const ec_obj = this->naming_client_->resolve (ec_ref_name);
 
       // The CORBA::Object_var object is downcast to
       // CosEventChannelAdmin::EventChannel
       // using the <_narrow> method.
-      this->cos_ec_ =
-        CosEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+      this->cos_ec_ = CosEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
     }
   catch (CORBA::Exception const &ex)
     {

@@ -26,8 +26,7 @@ Standard_Event_Persistence::get_factory ()
   if (this->factory_ == nullptr)
     {
       Standard_Event_Persistence_Factory *factory {};
-      ACE_NEW_NORETURN (factory,
-                        Standard_Event_Persistence_Factory ());
+      ACE_NEW_NORETURN (factory, Standard_Event_Persistence_Factory ());
 
       std::unique_ptr<Standard_Event_Persistence_Factory> new_factory (factory);
       if (new_factory != nullptr && new_factory->open (this->filename_.c_str ()))

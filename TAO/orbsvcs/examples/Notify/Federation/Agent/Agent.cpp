@@ -239,8 +239,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Find which space craft we are on.
     //
     ACE_INET_Addr addr {};
-    ACE_TCHAR const * const space_craft_name =
-      argc < 3 ? ACE_TEXT ("a") : argv[2];
+    ACE_TCHAR const * const space_craft_name = argc < 3 ? ACE_TEXT ("a") : argv[2];
 
     // Do a quick mapping to mcast addresses.
     //

@@ -341,8 +341,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   message_payload_len = data_buf_len;
 
   // allocate the buffer
-  message_buf.reset (static_cast<char *> (
-                       std::malloc (static_cast<size_t> (total_msg_len))));
+  message_buf.reset (static_cast<char *> (std::malloc (static_cast<size_t> (total_msg_len))));
   if (!message_buf)
     {
       err ("malloc");
@@ -486,8 +485,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       long ack {};
       for (int buffer_index {}; buffer_index < nbuf; ++buffer_index)
         {
-          ssize_t const send_result =
-            connection_stream.send_n (message_buf.get (), total_msg_len);
+          ssize_t const send_result = connection_stream.send_n (message_buf.get (), total_msg_len);
           if (send_result != total_msg_len)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "%p only sent %b of %Ld bytes on call %Lu\n",
@@ -809,8 +807,7 @@ read_timer (char *str, int len)
 }
 
 static void
-prusage (struct rusage const &r0, struct rusage const &r1,
-         struct timeval const &b, struct timeval const &e, char *outp)
+prusage (struct rusage const &r0, struct rusage const &r1, struct timeval const &b, struct timeval const &e, char *outp)
 {
   struct timeval tdiff;
   time_t t;
@@ -918,8 +915,7 @@ prusage (struct rusage const &r0, struct rusage const &r1,
             break;
 
           case 'C':
-            std::sprintf (outp, "%ld+%ld", r1.ru_nvcsw - r0.ru_nvcsw,
-                     r1.ru_nivcsw - r0.ru_nivcsw);
+            std::sprintf (outp, "%ld+%ld", r1.ru_nvcsw - r0.ru_nvcsw, r1.ru_nivcsw - r0.ru_nivcsw);
             END (outp);
             break;
         #endif /* !SYSV */

@@ -63,8 +63,7 @@ ACE_Token_Request::decode ()
     }
   else // Skip this->tokenName_ + '\0' + ':'.
     {
-      this->client_id_ =
-        std::addressof (this->token_name_[token_len + 2]);
+      this->client_id_ = std::addressof (this->token_name_[token_len + 2]);
     }
 
   // Fixed size header

@@ -101,10 +101,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         TAO::Utils::PolicyList_Destroyer policies (2);
         policies.length (2);
-        policies[0] =
-          root_poa->create_id_assignment_policy (PortableServer::USER_ID);
-        policies[1] =
-          root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+        policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
+        policies[1] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
         my_poa = root_poa->create_POA ("my_poa", poa_manager.in (), policies);
       }
 
@@ -116,9 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // ACE_NEW_RETURN needs a writable raw pointer; owner adopts the servant reference.
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in ()), 1);
       PortableServer::ServantBase_var owner (hello_impl);
 
       PortableServer::ObjectId_var const server_id = PortableServer::string_to_ObjectId ("server_id");
@@ -130,10 +126,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       // Get a ref to the IORManipulation object
-      CORBA::Object_var const iorm_object =
-        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
-      TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+      CORBA::Object_var const iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       CORBA::Object_var const server = orb->string_to_object (ior.in ());
       CORBA::Object_var const iogr = make_iogr (iorm.in (), "Domain_1", 1, 1, server.in ());

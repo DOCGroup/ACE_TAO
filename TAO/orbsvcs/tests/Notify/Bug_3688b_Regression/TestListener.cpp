@@ -1,9 +1,6 @@
 #include "TestListener.h"
 
-TestListener::TestListener (
-  CORBA::ORB* orb,
-  std::string const& channel_ior,
-  std::string const& filter_expression)
+TestListener::TestListener (CORBA::ORB* orb, std::string const& channel_ior, std::string const& filter_expression)
 {
   CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
   this->root_poa = PortableServer::POA::_narrow (poa_object.in ());
@@ -16,8 +13,7 @@ TestListener::TestListener (
     this->event_channel->new_for_consumers (CosNotifyChannelAdmin::AND_OP,
                                             this->consumer_admin_id);
 
-  CosNotifyFilter::FilterFactory_var const filter_factory =
-    this->event_channel->default_filter_factory ();
+  CosNotifyFilter::FilterFactory_var const filter_factory = this->event_channel->default_filter_factory ();
   CosNotifyFilter::Filter_var const filter = filter_factory->create_filter ("EXTENDED_TCL");
 
   CosNotifyFilter::ConstraintExpSeq constraints (1);
@@ -30,15 +26,13 @@ TestListener::TestListener (
   this->consumer_admin->add_filter (filter.in ());
 
   channel_object = this->root_poa->id_to_reference (this->object_id.in ());
-  this->structured_push_consumer =
-    CosNotifyComm::StructuredPushConsumer::_narrow (channel_object.in ());
+  this->structured_push_consumer = CosNotifyComm::StructuredPushConsumer::_narrow (channel_object.in ());
 
   CosNotifyChannelAdmin::ProxySupplier_var const proxy_supplier_object =
     this->consumer_admin->obtain_notification_push_supplier (
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       this->proxy_supplier_id);
-  this->proxy_supplier =
-    CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxy_supplier_object.in ());
+  this->proxy_supplier = CosNotifyChannelAdmin::StructuredProxyPushSupplier::_narrow (proxy_supplier_object.in ());
   this->proxy_supplier->connect_structured_push_consumer (this->structured_push_consumer.in ());
 }
 

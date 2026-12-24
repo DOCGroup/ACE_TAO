@@ -87,8 +87,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
   char msg[] = "Hello sent on a QoS enabled session !!\n";
   iovec iov[1];
   iov[0].iov_base = msg;
-  iov[0].iov_len =
-    ACE_Utils::truncate_cast<u_long> (std::strlen (msg));
+  iov[0].iov_len = ACE_Utils::truncate_cast<u_long> (std::strlen (msg));
 
   size_t bytes_sent {};
 
@@ -108,9 +107,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "Using ACE_OS::sendto () : Bytes sent : %B",
-                  bytes_sent));
+      ACE_DEBUG ((LM_DEBUG, "Using ACE_OS::sendto () : Bytes sent : %B", bytes_sent));
     }
   return 0;
 }

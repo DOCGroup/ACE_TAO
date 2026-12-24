@@ -110,9 +110,7 @@ UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
 
           // Keep the allocation until the decoded string can be returned.
           ACE_CDR::WChar *buffer {};
-          ACE_NEW_RETURN (buffer,
-                          ACE_CDR::WChar [len + 1],
-                          false);
+          ACE_NEW_RETURN (buffer, ACE_CDR::WChar [len + 1], false);
           std::unique_ptr<ACE_CDR::WChar[]> owned_buffer (buffer);
 
           buffer[len] = L'\x00';
@@ -128,9 +126,7 @@ UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
       else
         {
           ACE_CDR::WChar *buffer {};
-          ACE_NEW_RETURN (buffer,
-                          ACE_CDR::WChar [len],
-                          false);
+          ACE_NEW_RETURN (buffer, ACE_CDR::WChar [len], false);
           std::unique_ptr<ACE_CDR::WChar[]> owned_buffer (buffer);
           if (this->read_wchar_array (cdr, buffer, len))
             {
@@ -144,9 +140,7 @@ UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
       // Convert any null strings to empty strings since empty
       // strings can cause crashes. (See bug 58.)
       ACE_CDR::WChar *buffer {};
-      ACE_NEW_RETURN (buffer,
-                      ACE_CDR::WChar[1],
-                      false);
+      ACE_NEW_RETURN (buffer, ACE_CDR::WChar[1], false);
       x = buffer;
       x[0] = L'\x00';
       return true;
@@ -155,10 +149,7 @@ UTF16_UCS2_Translator::read_wstring (ACE_InputCDR &cdr,
 }
 
 ACE_CDR::Boolean
-UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
-                                           ACE_CDR::WChar *x,
-                                           ACE_CDR::ULong &length,
-                                           int)
+UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr, ACE_CDR::WChar *x, ACE_CDR::ULong &length, int)
 {
   bool must_swap {};
   char *buf {};
@@ -332,9 +323,7 @@ UTF16_UCS2_Translator::write_wchar_array (ACE_OutputCDR & cdr,
 }
 
 ACE_CDR::Boolean
-UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
-                                           ACE_CDR::WChar const *x,
-                                           ACE_CDR::ULong length)
+UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, ACE_CDR::ULong length)
 {
   if (length == 0)
   {
@@ -358,9 +347,7 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
 }
 
 ACE_CDR::Boolean
-UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
-                                           ACE_CDR::WChar const *x,
-                                           ACE_CDR::ULong length)
+UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, ACE_CDR::ULong length)
 {
   if (length == 0)
   {

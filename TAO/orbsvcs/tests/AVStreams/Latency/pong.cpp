@@ -132,17 +132,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
 
-      std::unique_ptr<Reactive_Strategy> reactive_strategy =
-        std::make_unique<Reactive_Strategy> ();
+      std::unique_ptr<Reactive_Strategy> reactive_strategy = std::make_unique<Reactive_Strategy> ();
       reactive_strategy->init (orb.in (), poa.in ());
       TAO_MMDevice *mmdevice_impl {};
-      ACE_NEW_RETURN (mmdevice_impl,
-                      TAO_MMDevice (reactive_strategy.get ()),
-                      1);
+      ACE_NEW_RETURN (mmdevice_impl, TAO_MMDevice (reactive_strategy.get ()), 1);
       PortableServer::ServantBase_var safe_mmdevice = mmdevice_impl;
 
-      AVStreams::MMDevice_var mmdevice =
-        mmdevice_impl->_this ();
+      AVStreams::MMDevice_var mmdevice = mmdevice_impl->_this ();
 
       CORBA::String_var ior =
         orb->object_to_string (mmdevice.in ());
@@ -153,8 +149,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (!ior_output_file.empty ())
         {
           using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
-          File_Ptr output_file (ACE_OS::fopen (ior_output_file.c_str (), ACE_TEXT ("w")),
-                                std::fclose);
+          File_Ptr output_file (ACE_OS::fopen (ior_output_file.c_str (), ACE_TEXT ("w")), std::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -167,20 +162,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Pong_Recv_FDev *pong_fdev_impl {};
-      ACE_NEW_RETURN (pong_fdev_impl,
-                      Pong_Recv_FDev ("Pong"),
-                      1);
+      ACE_NEW_RETURN (pong_fdev_impl, Pong_Recv_FDev ("Pong"), 1);
       PortableServer::ServantBase_var safe_pong_fdev = pong_fdev_impl;
       Ping_Send_FDev *ping_fdev_impl {};
-      ACE_NEW_RETURN (ping_fdev_impl,
-                      Ping_Send_FDev ("Ping"),
-                      1);
+      ACE_NEW_RETURN (ping_fdev_impl, Ping_Send_FDev ("Ping"), 1);
       PortableServer::ServantBase_var safe_ping_fdev = ping_fdev_impl;
 
       AVStreams::FDev_var ping_fdev =
         ping_fdev_impl->_this ();
-      AVStreams::FDev_var pong_fdev =
-        pong_fdev_impl->_this ();
+      AVStreams::FDev_var pong_fdev = pong_fdev_impl->_this ();
 
       mmdevice->add_fdev (ping_fdev.in ());
       if (respond)

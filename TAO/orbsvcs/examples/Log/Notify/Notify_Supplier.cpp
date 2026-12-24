@@ -30,8 +30,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       this->orb_ =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const naming_obj =
-        this->orb_->resolve_initial_references (naming_service_name);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -73,8 +72,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Create returned logid = %u\n"), logid));
 
       CosNotifyChannelAdmin::AdminID admin_id {};
-      this->supplier_admin_ =
-        this->notify_log_->new_for_suppliers (CosNotifyChannelAdmin::OR_OP, admin_id);
+      this->supplier_admin_ = this->notify_log_->new_for_suppliers (CosNotifyChannelAdmin::OR_OP, admin_id);
       ACE_ASSERT (!CORBA::is_nil (supplier_admin_.in ()));
 
       CosNotifyFilter::FilterFactory_var const ffact = this->notify_log_->default_filter_factory ();
@@ -97,11 +95,8 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       // startup the first supplier
       // ACE_NEW_THROW_EX evaluates its target more than once, so pass a raw output pointer.
       Filter_StructuredPushSupplier *supplier_impl {};
-      ACE_NEW_THROW_EX (supplier_impl,
-                        Filter_StructuredPushSupplier (),
-                        CORBA::NO_MEMORY ());
-      PortableServer::Servant_var<Filter_StructuredPushSupplier> const supplier_1 (
-        supplier_impl);
+      ACE_NEW_THROW_EX (supplier_impl, Filter_StructuredPushSupplier (), CORBA::NO_MEMORY ());
+      PortableServer::Servant_var<Filter_StructuredPushSupplier> const supplier_1 (supplier_impl);
 
       supplier_1->connect (this->supplier_admin_.in ());
 
@@ -157,13 +152,11 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Deleting records...\n")));
 
-      CORBA::ULong const deleted_record_count =
-        this->notify_log_->delete_records (query_lang, query_2);
+      CORBA::ULong const deleted_record_count = this->notify_log_->delete_records (query_lang, query_2);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Deleted %u records\n"), deleted_record_count));
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Calling NotifyLog::get_n_records...\n")));
-      CORBA::ULongLong const remaining_record_count =
-        this->notify_log_->get_n_records ();
+      CORBA::ULongLong const remaining_record_count = this->notify_log_->get_n_records ();
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Number of records in Log after delete = %Q\n"),
                   remaining_record_count));
@@ -195,8 +188,7 @@ Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr
   ACE_ASSERT (!CORBA::is_nil (proxy_consumer.in ()));
 
   // narrow
-  this->proxy_consumer_ =
-    CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
+  this->proxy_consumer_ = CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
 
   ACE_ASSERT (!CORBA::is_nil (proxy_consumer_.in ()));
 

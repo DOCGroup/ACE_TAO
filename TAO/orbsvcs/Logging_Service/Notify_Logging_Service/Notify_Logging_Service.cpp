@@ -110,22 +110,16 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
     notify_service_->create (this->poa_.in ());
 
   TAO_NotifyLogFactory_i *notify_log_factory {};
-  ACE_NEW_THROW_EX (notify_log_factory,
-                      TAO_NotifyLogFactory_i (this->notify_factory_.in ()),
-                      CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (notify_log_factory, TAO_NotifyLogFactory_i (this->notify_factory_.in ()), CORBA::NO_MEMORY ());
   this->notify_log_factory_owner_ = notify_log_factory;
 
-  DsNotifyLogAdmin::NotifyLogFactory_var const obj =
-    notify_log_factory->activate (this->orb_.in (),
-                                  this->poa_.in ());
+  DsNotifyLogAdmin::NotifyLogFactory_var const obj = notify_log_factory->activate (this->orb_.in (), this->poa_.in ());
 
   CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
-  CORBA::Object_var const table_object =
-    this->orb_->resolve_initial_references ("IORTable");
+  CORBA::Object_var const table_object = this->orb_->resolve_initial_references ("IORTable");
 
-  IORTable::Table_var const adapter =
-    IORTable::Table::_narrow (table_object.in ());
+  IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
   adapter->bind ("NotifyLogService", ior.in ());
 

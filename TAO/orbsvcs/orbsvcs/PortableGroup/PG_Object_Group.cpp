@@ -405,9 +405,7 @@ TAO::PG_Object_Group::remove_member (
       std::unique_ptr<MemberInfo> info_guard {info};
       if (this->members_.current_size () > 0)
         {
-          this->reference_ =
-            this->manipulator_.remove_profiles (this->reference_.in (),
-                                                info_guard->member_.in ());
+          this->reference_ = this->manipulator_.remove_profiles (this->reference_.in (), info_guard->member_.in ());
         }
       else
         {

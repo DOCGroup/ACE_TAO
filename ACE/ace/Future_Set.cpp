@@ -24,8 +24,7 @@ ACE_Future_Set<T>::ACE_Future_Set (ACE_Message_Queue<ACE_SYNCH> *new_queue)
   else
     {
       ACE_Message_Queue<ACE_SYNCH> *queue {};
-      ACE_NEW (queue,
-               ACE_Message_Queue<ACE_SYNCH>);
+      ACE_NEW (queue, ACE_Message_Queue<ACE_SYNCH>);
       this->owned_future_notification_queue_.reset (queue);
       this->future_notification_queue_ = this->owned_future_notification_queue_.get ();
     }
@@ -85,8 +84,7 @@ ACE_Future_Set<T>::update (ACE_Future<T> const &future)
 {
   ACE_Message_Block *mb {};
 
-  ACE_NEW (mb,
-           ACE_Message_Block (reinterpret_cast<char *> (future.get_rep ()), 0));
+  ACE_NEW (mb, ACE_Message_Block (reinterpret_cast<char *> (future.get_rep ()), 0));
   ACE_Message_Block_Unique_Ptr mb_owner (mb);
 
   // Enqueue in priority order.

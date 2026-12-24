@@ -51,9 +51,7 @@ TAO_Storable_Naming_Context_Activator::incarnate (
   { // Does this already exist on disk?
 
     std::string file_name = poa_id.in ();
-    std::unique_ptr<TAO::Storable_Base> fl (
-       persistence_factory_->create_stream (file_name,
-                                            "rw"));
+    std::unique_ptr<TAO::Storable_Base> fl (persistence_factory_->create_stream (file_name, "rw"));
 
     if (!fl->exists()) {
       throw CORBA::OBJECT_NOT_EXIST ();

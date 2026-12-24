@@ -383,8 +383,7 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   if (streamctrl_any.in () >>= streamctrl)
     {
       // The Any owns the extracted reference; retain one for the map entry.
-      AVStreams::StreamCtrl_var streamctrl_copy =
-        AVStreams::StreamCtrl::_duplicate (streamctrl);
+      AVStreams::StreamCtrl_var streamctrl_copy = AVStreams::StreamCtrl::_duplicate (streamctrl);
       this->streamctrls_.unbind (flowname);
       this->streamctrls_.bind (flowname, streamctrl_copy);
     }

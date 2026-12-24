@@ -37,12 +37,9 @@ public:
   Sender_StreamEndPoint (Sender_StreamEndPoint &&) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
 
-  int get_callback (char const *flowname,
-                    TAO_AV_Callback *&callback) override;
-  int set_protocol_object (char const *flowname,
-                           TAO_AV_Protocol_Object *object) override;
-  CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos,
-                             AVStreams::flowSpec const &the_flows) override;
+  int get_callback (char const *flowname, TAO_AV_Callback *&callback) override;
+  int set_protocol_object (char const *flowname, TAO_AV_Protocol_Object *object) override;
+  CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos, AVStreams::flowSpec const &the_flows) override;
 
 private:
   TAO_AV_Callback callback_;

@@ -64,16 +64,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb =
-        CORBA::ORB_init (satc.get_argc (),
-                         satc.get_TCHAR_argv (),
-                         server_orb);
+      CORBA::ORB_var sorb = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), server_orb);
 
       ACE_Manual_Event me;
-      Server_Task server_task (options.output,
-                               sorb.in (),
-                               me,
-                               ACE_Thread_Manager::instance ());
+      Server_Task server_task (options.output, sorb.in (), me, ACE_Thread_Manager::instance ());
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,
@@ -86,18 +80,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       me.wait ();
 
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
-        CORBA::ORB_init (catc.get_argc (),
-                         catc.get_TCHAR_argv (),
-                         client_orb);
+      CORBA::ORB_var corb = CORBA::ORB_init (catc.get_argc (), catc.get_TCHAR_argv (), client_orb);
 
       Client_Task client_task (options.input,
                                corb.in (),
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                1,
-                                1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }

@@ -12,8 +12,7 @@ int retrieve_data (char const *content_type,
                    Web_Server::Content_Iterator_ptr contents);
 
 // Map content type to viewer.
-int external_viewer (char const *content_type,
-                     std::string& viewer);
+int external_viewer (char const *content_type, std::string& viewer);
 
 // Spawn an external viewer
 int spawn_viewer (char const *content_type,
@@ -189,8 +188,7 @@ int retrieve_data (char const *content_type,
   return 0;
 }
 
-int external_viewer (char const *content_type,
-                     std::string& viewer)
+int external_viewer (char const *content_type, std::string& viewer)
 {
   if (content_type == nullptr)
   {
@@ -201,18 +199,15 @@ int external_viewer (char const *content_type,
     {
       viewer = "lynx";
     }
-  else if (ACE_OS::strcasecmp (content_type,
-                               "text/plain") == 0)
+  else if (ACE_OS::strcasecmp (content_type, "text/plain") == 0)
     {
       viewer = "more";
     }
-  else if (ACE_OS::strcasecmp (content_type,
-                               "application/postscript") == 0)
+  else if (ACE_OS::strcasecmp (content_type, "application/postscript") == 0)
     {
       viewer = "ghostview";
     }
-  else if (ACE_OS::strcasecmp (content_type,
-                               "application/pdf") == 0)
+  else if (ACE_OS::strcasecmp (content_type, "application/pdf") == 0)
     {
       viewer = "acroread";
     }
@@ -244,8 +239,7 @@ spawn_viewer (char const *content_type,
 {
   std::string viewer;
 
-  if (::external_viewer (content_type,
-                         viewer) != 0)
+  if (::external_viewer (content_type, viewer) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Problem determining which external ")
@@ -256,9 +250,7 @@ spawn_viewer (char const *content_type,
   // Set up the command line that will be used when spawning the
   // external viewer.
   ACE_Process_Options opts;
-  opts.command_line (ACE_TEXT ("%s %s"),
-                     viewer.c_str (),
-                     filename);
+  opts.command_line (ACE_TEXT ("%s %s"), viewer.c_str (), filename);
 
   pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 

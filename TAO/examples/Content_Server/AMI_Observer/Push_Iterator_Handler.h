@@ -50,9 +50,7 @@ public:
    * incremented when file retrieval begins, and decremented when file
    * retrieval completes.
    */
-  void run (std::atomic<int>& request_count,
-            char const *pathname,
-            Web_Server::Iterator_Factory_ptr factory);
+  void run (std::atomic<int>& request_count, char const *pathname, Web_Server::Iterator_Factory_ptr factory);
 
 private:
   /// Destructor  (private to ensure that Iterator_Handler is allocated

@@ -73,8 +73,7 @@ Iterator_Handler::destroy ()
 }
 
 void
-Iterator_Handler::run (char const *pathname,
-                       Web_Server::Iterator_Factory_ptr factory)
+Iterator_Handler::run (char const *pathname, Web_Server::Iterator_Factory_ptr factory)
 {
   // Initialize the Content Iterator
   this->initialize_content_iterator (pathname,
@@ -196,9 +195,7 @@ Iterator_Handler::spawn_viewer () const
   // Set up the command line that will be used when spawning the
   // external viewer.
   ACE_Process_Options opts;
-  opts.command_line (ACE_TEXT ("%s %s"),
-                     viewer.c_str (),
-                     this->file_.get_path_name ());
+  opts.command_line (ACE_TEXT ("%s %s"), viewer.c_str (), this->file_.get_path_name ());
 
   pid_t const result = ACE_Process_Manager::instance ()->spawn (opts);
 

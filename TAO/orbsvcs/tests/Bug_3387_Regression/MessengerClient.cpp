@@ -46,8 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const obj =
-        orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (options.ior_file.c_str ()));
+      CORBA::Object_var const obj = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (options.ior_file.c_str ()));
       if (CORBA::is_nil (obj.in ()))
         {
           std::cerr << "Nil Messenger reference" << std::endl;
@@ -65,9 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int i = 0; i < 120; ++i)
         {
           ACE_OS::sleep (1);
-          messenger->send_message ("person@company.com",
-                                   "OCI's Distribution of TAO",
-                                   message.inout ());
+          messenger->send_message ("person@company.com", "OCI's Distribution of TAO", message.inout ());
         }
     }
   catch (CORBA::Exception const &ex)

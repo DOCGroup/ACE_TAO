@@ -222,9 +222,7 @@ ACE_XtReactor::register_handler_i (ACE_HANDLE handle,
     }
 #endif /* ACE_WIN32 */
 
-  if (ACE_Select_Reactor::register_handler_i (handle,
-                                               handler,
-                                               mask) == -1)
+  if (ACE_Select_Reactor::register_handler_i (handle, handler, mask) == -1)
     {
       return -1;
     }
@@ -249,8 +247,7 @@ ACE_XtReactor::remove_handler_i (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_XtReactor::remove_handler_i");
 
-  if (ACE_Select_Reactor::remove_handler_i (handle,
-                                             mask) == -1)
+  if (ACE_Select_Reactor::remove_handler_i (handle, mask) == -1)
     {
       return -1;
     }
@@ -413,14 +410,10 @@ ACE_XtReactor::reset_timeout ()
     }
   this->timeout_ = {};
 
-  ACE_Time_Value const *const max_wait_time =
-    this->timer_queue_->calculate_timeout (nullptr);
+  ACE_Time_Value const *const max_wait_time = this->timer_queue_->calculate_timeout (nullptr);
   if (max_wait_time != nullptr)
     {
-      this->timeout_ = ::XtAppAddTimeOut (this->context_,
-                                          max_wait_time->msec (),
-                                          TimerCallbackProc,
-                                          this);
+      this->timeout_ = ::XtAppAddTimeOut (this->context_, max_wait_time->msec (), TimerCallbackProc, this);
     }
 }
 
@@ -468,8 +461,7 @@ ACE_XtReactor::schedule_timer (ACE_Event_Handler *event_handler,
 }
 
 int
-ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler,
-                             int dont_call_handle_close)
+ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_XtReactor::cancel_timer");
 
@@ -484,15 +476,11 @@ ACE_XtReactor::cancel_timer (ACE_Event_Handler *handler,
 }
 
 int
-ACE_XtReactor::cancel_timer (long timer_id,
-                             void const **arg,
-                             int dont_call_handle_close)
+ACE_XtReactor::cancel_timer (long timer_id, void const **arg, int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_XtReactor::cancel_timer");
 
-  if (ACE_Select_Reactor::cancel_timer (timer_id,
-                                        arg,
-                                        dont_call_handle_close) == -1)
+  if (ACE_Select_Reactor::cancel_timer (timer_id, arg, dont_call_handle_close) == -1)
     {
       return -1;
     }

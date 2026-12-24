@@ -40,9 +40,7 @@ int Quoter_Factory_i::init ()
   for (size_t i = 0; i < this->quoter_num_; ++i)
     {
       Quoter_i *quoter {};
-      ACE_NEW_RETURN (quoter,
-                      Quoter_i (false, this->poa_var_.in ()),
-                      -1);
+      ACE_NEW_RETURN (quoter, Quoter_i (false, this->poa_var_.in ()), -1);
       std::unique_ptr<Quoter_i> quoter_owner (quoter);
       this->quoters_.push_back (std::move (quoter_owner));
       Quoter_i *const servant = this->quoters_.back ().get ();
@@ -137,8 +135,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
 
       // Find an appropriate factory over there.
       exception_message = "While trying to find a factory.\n";
-      CosLifeCycle::Factories_var factories =
-        there->find_factories (factoryKey);
+      CosLifeCycle::Factories_var factories = there->find_factories (factoryKey);
       if (factories.ptr () == nullptr)
       {
         throw CosLifeCycle::NoFactory (factoryKey);

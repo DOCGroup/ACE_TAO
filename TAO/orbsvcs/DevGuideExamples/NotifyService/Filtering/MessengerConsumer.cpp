@@ -4,8 +4,7 @@
 #include "StructuredEventConsumer_i.h"
 #include <iostream>
 
-constexpr char ca_filter_expression[] =
-  "($.From == 'sysadmin@company.com') and ($.Subject == 'urgent') ";
+constexpr char ca_filter_expression[] = "($.From == 'sysadmin@company.com') and ($.Subject == 'urgent') ";
 constexpr char tcl_grammar[] = "EXTENDED_TCL";
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -19,8 +18,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           std::cerr << "Unable to find naming service" << std::endl;
           return 1;
         }
-      CosNaming::NamingContext_var const naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name (1);
       name.length (1);
@@ -53,10 +51,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           std::cerr << "Unable to find consumer admin" << std::endl;
           return 1;
         }
-      CosNotifyFilter::FilterFactory_var const filter_factory =
-        event_channel->default_filter_factory ();
-      CosNotifyFilter::Filter_var const consumer_filter =
-        filter_factory->create_filter (tcl_grammar);
+      CosNotifyFilter::FilterFactory_var const filter_factory = event_channel->default_filter_factory ();
+      CosNotifyFilter::Filter_var const consumer_filter = filter_factory->create_filter (tcl_grammar);
       if (CORBA::is_nil (consumer_filter.in ()))
         {
           std::cerr << "Unable to create filter" << std::endl;
@@ -85,8 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           std::cerr << "Unable to initialize the POA" << std::endl;
           return 1;
         }
-      PortableServer::Servant_var<StructuredEventConsumer_i> const servant =
-        new StructuredEventConsumer_i (orb.in ());
+      PortableServer::Servant_var<StructuredEventConsumer_i> const servant = new StructuredEventConsumer_i (orb.in ());
       PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
       CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
       CosNotifyComm::StructuredPushConsumer_var const consumer =

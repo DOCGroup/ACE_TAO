@@ -28,16 +28,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb2 = CORBA::ORB_init (argc, argv, "orb2");
 
       CORBA::Object_var const poa_object1 = orb1->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root_poa1 =
-        PortableServer::POA::_narrow (poa_object1.in ());
-      PortableServer::POAManager_var const poa_manager1 =
-        root_poa1->the_POAManager ();
+      PortableServer::POA_var const root_poa1 = PortableServer::POA::_narrow (poa_object1.in ());
+      PortableServer::POAManager_var const poa_manager1 = root_poa1->the_POAManager ();
 
       CORBA::Object_var const poa_object2 = orb2->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root_poa2 =
-        PortableServer::POA::_narrow (poa_object2.in ());
-      PortableServer::POAManager_var const poa_manager2 =
-        root_poa2->the_POAManager ();
+      PortableServer::POA_var const root_poa2 = PortableServer::POA::_narrow (poa_object2.in ());
+      PortableServer::POAManager_var const poa_manager2 = root_poa2->the_POAManager ();
 
       poa_manager2->activate ();
       poa_manager1->activate ();
@@ -50,13 +46,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (monitorable_i2, TestMonitorable_i, 1);
       PortableServer::ServantBase_var const monitorable_var2 = monitorable_i2;
 
-      PortableServer::ObjectId_var const monitorable_id1 =
-        root_poa1->activate_object (monitorable_var.in ());
+      PortableServer::ObjectId_var const monitorable_id1 = root_poa1->activate_object (monitorable_var.in ());
       CORBA::Object_var const object1 = root_poa1->id_to_reference (monitorable_id1.in ());
       Arch_Idl::Monitorable_var const monitorable1 = Arch_Idl::Monitorable::_narrow (object1.in ());
 
-      PortableServer::ObjectId_var const monitorable_id2 =
-        root_poa2->activate_object (monitorable_var2.in ());
+      PortableServer::ObjectId_var const monitorable_id2 = root_poa2->activate_object (monitorable_var2.in ());
       CORBA::Object_var const object2 = root_poa2->id_to_reference (monitorable_id2.in ());
       Arch_Idl::Monitorable_var const monitorable2 = Arch_Idl::Monitorable::_narrow (object2.in ());
     }

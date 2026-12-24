@@ -622,9 +622,7 @@ ACE_TS_Clerk_Processor::parse_args (int argc, ACE_TCHAR *argv[])
           break;
         case 'p':
           // Get the poolname
-          ACE_OS::strsncpy (this->poolname_,
-                            get_opt.opt_arg (),
-                            std::size (this->poolname_));
+          ACE_OS::strsncpy (this->poolname_, get_opt.opt_arg (), std::size (this->poolname_));
           break;
         case 'b':
           // Blocking semantics

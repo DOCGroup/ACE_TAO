@@ -46,9 +46,7 @@ Bool_Array::open (size_t s)
   this->size_ = s;
 
   generation_type *storage_array {};
-  ACE_NEW_RETURN (storage_array,
-                  generation_type[s],
-                  -1);
+  ACE_NEW_RETURN (storage_array, generation_type[s], -1);
   this->storage_array_.reset (storage_array);
 
   std::fill_n (this->storage_array_.get (), s, generation_type {});

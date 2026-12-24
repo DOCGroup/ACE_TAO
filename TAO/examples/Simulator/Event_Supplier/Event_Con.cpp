@@ -312,8 +312,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create consumer.
 
-      std::unique_ptr<Demo_Consumer> demo_consumer =
-        std::make_unique<Demo_Consumer> ();
+      std::unique_ptr<Demo_Consumer> demo_consumer = std::make_unique<Demo_Consumer> ();
 
       if (demo_consumer->open_consumer (ec.in (),
                                         "demo_consumer") == -1)

@@ -239,8 +239,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 
   if (options.remote_mutexes)
     {
-      ACE_Remote_Mutex::set_server_address (
-        ACE_INET_Addr (options.server_port, options.server_host));
+      ACE_Remote_Mutex::set_server_address (ACE_INET_Addr (options.server_port, options.server_host));
     }
 
   return 0;
@@ -255,8 +254,7 @@ mutex_test (Options const &options)
   Two_Tokens two;
   one.iterations = options.iterations;
   two.iterations = options.iterations;
-  std::unique_ptr<ACE_Token_Proxy> global_mutex = create_token (
-    ACE_TEXT ("global proxy"), Token_Kind::MUTEX, options);
+  std::unique_ptr<ACE_Token_Proxy> global_mutex = create_token (ACE_TEXT ("global proxy"), Token_Kind::MUTEX, options);
   one.first_owner_ = create_token (ACE_TEXT ("local proxy"), Token_Kind::MUTEX, options);
   two.second_owner_ = create_token (ACE_TEXT ("local proxy"), Token_Kind::MUTEX, options);
   one.first_ = one.first_owner_.get ();
@@ -303,21 +301,18 @@ rwlock_test (Options const &options)
     {
       Two_Tokens &reader = readers[index];
       reader.iterations = options.iterations;
-      reader.first_owner_ = create_token (
-        ACE_TEXT ("reader first"), Token_Kind::READER, options);
+      reader.first_owner_ = create_token (ACE_TEXT ("reader first"), Token_Kind::READER, options);
       ACE_TCHAR const * const second_name = options.remote_mutexes
         ? ACE_TEXT ("reader first") : token_names[index];
       reader.second_owner_ = create_token (second_name, Token_Kind::READER, options);
       reader.first_ = reader.first_owner_.get ();
       reader.second_ = reader.second_owner_.get ();
 
-      writer.first_owners_[index] = create_token (
-        token_names[index], Token_Kind::WRITER, options);
+      writer.first_owners_[index] = create_token (token_names[index], Token_Kind::WRITER, options);
       writer.first_[index] = writer.first_owners_[index].get ();
     }
 
-  writer.second_owner_ = create_token (
-    ACE_TEXT ("reader first"), Token_Kind::WRITER, options);
+  writer.second_owner_ = create_token (ACE_TEXT ("reader first"), Token_Kind::WRITER, options);
   writer.second_ = writer.second_owner_.get ();
 
   // Tell the token manager to be verbose when reporting deadlock.

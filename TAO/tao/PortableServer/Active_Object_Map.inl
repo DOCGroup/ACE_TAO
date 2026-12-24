@@ -26,9 +26,7 @@ TAO_Active_Object_Map::bind_using_system_id_returning_system_id (
 
       if (result == 0)
         {
-          ACE_NEW_RETURN (system_id,
-                          PortableServer::ObjectId (id),
-                          -1);
+          ACE_NEW_RETURN (system_id, PortableServer::ObjectId (id), -1);
         }
 
       return result;

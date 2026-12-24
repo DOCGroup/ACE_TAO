@@ -90,7 +90,8 @@ TAO_FT_Naming_Replication_Manager::init_orb ()
       || orb_args.add (ACE_TEXT ("-ORBGestalt")) == -1
       || orb_args.add (ACE_TEXT ("Local")) == -1
       || orb_args.add (ACE_TEXT ("-ORBSvcConfDirective")) == -1
-      || orb_args.add (ACE_TEXT ("static Client_Strategy_Factory \"-ORBConnectStrategy Blocked -ORBDefaultSyncScope server\""), true) == -1
+      || orb_args.add (ACE_TEXT ("static Client_Strategy_Factory \"-ORBConnectStrategy Blocked -ORBDefaultSyncScope "
+                                 "server\""), true) == -1
       || orb_args.add (ACE_TEXT ("-ORBDottedDecimalAddresses")) == -1
       || orb_args.add (ACE_TEXT ("1")) == -1)
     throw CORBA::NO_MEMORY ();
@@ -280,8 +281,7 @@ TAO_FT_Naming_Replication_Manager::send_objgrp_update (PortableGroup::ObjectGrou
 }
 
 void
-TAO_FT_Naming_Replication_Manager::send_context_update (std::string const &name,
-                                    FT_Naming::ChangeType change)
+TAO_FT_Naming_Replication_Manager::send_context_update (std::string const &name, FT_Naming::ChangeType change)
 {
   if (this->reactor_ == nullptr)
     {

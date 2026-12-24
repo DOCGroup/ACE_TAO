@@ -75,9 +75,7 @@ private:
 class JAWS_Thread_Pool_Task : public JAWS_Concurrency_Base
 {
 public:
-  explicit JAWS_Thread_Pool_Task (long flags = THR_NEW_LWP,
-                                  int nthreads = 5,
-                                  int maxthreads = 20);
+  explicit JAWS_Thread_Pool_Task (long flags = THR_NEW_LWP, int nthreads = 5, int maxthreads = 20);
 
 private:
   int nthreads_;

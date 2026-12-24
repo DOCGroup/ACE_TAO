@@ -300,33 +300,25 @@ TAO_Thread_Lane::open ()
   TAO_EndpointSet endpoint_set;
 
   // Create a string just *:* which means all pools all thread id's
-  std::sprintf (pool_lane_id,
-                   "*:*");
+  std::sprintf (pool_lane_id, "*:*");
 
   // Get the endpoints for all
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with pool:* which means all lanes for this pool
-  std::sprintf (pool_lane_id,
-                   "%d:*",
-                   this->pool ().id ());
+  std::sprintf (pool_lane_id, "%d:*", this->pool ().id ());
 
   // Get the endpoints for this pool.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with *:lane which means a lan of all pools
-  std::sprintf (pool_lane_id,
-                   "*:%d",
-                   this->id ());
+  std::sprintf (pool_lane_id, "*:%d", this->id ());
 
   // Get the endpoints for this lane.
   params->get_endpoint_set (pool_lane_id, endpoint_set);
 
   // Create a string with the pool:thread id.
-  std::sprintf (pool_lane_id,
-                   "%d:%d",
-                   this->pool ().id (),
-                   this->id ());
+  std::sprintf (pool_lane_id, "%d:%d", this->pool ().id (), this->id ());
 
   // Get the endpoints for this lane.
   params->get_endpoint_set (pool_lane_id, endpoint_set);

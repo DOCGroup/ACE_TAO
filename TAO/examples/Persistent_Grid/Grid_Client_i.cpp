@@ -58,8 +58,7 @@ Grid_Client_i::run (char const *name,
   try
     {
       // Make the Grid.
-      Grid_ptr const grid = this->client->make_grid (this->width_,
-                                                     this->height_);
+      Grid_ptr const grid = this->client->make_grid (this->width_, this->height_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Made the grid successfully\n"));
@@ -74,9 +73,7 @@ Grid_Client_i::run (char const *name,
                           column,
                           this->value_ + column));
               // Set a value on the grid
-              grid->set (row,
-                         column,
-                         this->value_ + column);
+              grid->set (row, column, this->value_ + column);
             }
         }
 

@@ -53,9 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::String_var message = CORBA::string_dup ("Where can I get TAO?");
-      messenger->send_message ("person@company.com",
-                               "OCI's Distribution of TAO",
-                               message.inout ());
+      messenger->send_message ("person@company.com", "OCI's Distribution of TAO", message.inout ());
     }
   catch (CORBA::Exception const &ex)
     {

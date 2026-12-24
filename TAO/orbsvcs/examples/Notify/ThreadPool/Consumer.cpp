@@ -51,8 +51,7 @@ TAO_Notify_ThreadPool_Consumer::connect ()
 
       NotifyExt::ThreadPoolParams tp_params {};
       tp_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
-      tp_params.static_threads =
-        static_cast<CORBA::ULong> (this->proxy_supplier_thread_count_);
+      tp_params.static_threads = static_cast<CORBA::ULong> (this->proxy_supplier_thread_count_);
 
       CosNotification::QoSProperties qos (1);
       qos.length (1);

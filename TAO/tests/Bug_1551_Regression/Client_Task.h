@@ -11,9 +11,7 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (Test::Hello_ptr receiver,
-               CORBA::ORB_ptr orb,
-               ACE_Thread_Manager *thr_mgr);
+  Client_Task (Test::Hello_ptr receiver, CORBA::ORB_ptr orb, ACE_Thread_Manager *thr_mgr);
   Client_Task (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;

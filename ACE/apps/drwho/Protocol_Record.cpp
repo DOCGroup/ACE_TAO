@@ -30,10 +30,7 @@ Protocol_Record::Protocol_Record (int)
 {
 }
 
-Protocol_Record::Protocol_Record (char const *kn1,
-                                  Protocol_Record *next)
-  : key_name1_ (kn1),
-    next_ (next)
+Protocol_Record::Protocol_Record (char const *kn1, Protocol_Record *next) : key_name1_ (kn1), next_ (next)
 {
 }
 

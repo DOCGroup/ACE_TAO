@@ -216,9 +216,7 @@ TAO_Trading_Loader::create_object (CORBA::ORB_ptr orb_ptr,
   // Dump the ior to a file.
   if (this->ior_output_file_ != nullptr)
     {
-      int const write_result = ACE_OS::fprintf (this->ior_output_file_.get (),
-                                                "%s",
-                                                this->ior_.in ());
+      int const write_result = ACE_OS::fprintf (this->ior_output_file_.get (), "%s", this->ior_.in ());
       FILE * const output = this->ior_output_file_.release ();
       int const close_result = this->ior_output_file_.get_deleter () (output);
       if (write_result < 0 || close_result != 0)
@@ -464,8 +462,7 @@ TAO_Trading_Loader::parse_args (int &argc, ACE_TCHAR *argv [])
                 arg_shifter.get_current ();
               this->ior_output_file_.reset ();
               this->ior_output_file_.get_deleter () = ACE_OS::fclose;
-              this->ior_output_file_.reset (
-                ACE_OS::fopen (file_name, ACE_TEXT("w")));
+              this->ior_output_file_.reset (ACE_OS::fopen (file_name, ACE_TEXT("w")));
 
               if (this->ior_output_file_ == nullptr)
                 {

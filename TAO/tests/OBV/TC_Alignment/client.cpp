@@ -19,8 +19,7 @@ register_factories (CORBA::ORB_ptr orb)
                   -1);
 
   CORBA::ValueFactoryBase_var factory1_owner (factory1);
-  orb->register_value_factory (factory1->tao_repository_id (),
-                               factory1_owner.in ());
+  orb->register_value_factory (factory1->tao_repository_id (), factory1_owner.in ());
 
   obvmod::tcOffset003_init *factory3 {};
   ACE_NEW_RETURN (factory3,
@@ -28,8 +27,7 @@ register_factories (CORBA::ORB_ptr orb)
                   -1);
 
   CORBA::ValueFactoryBase_var factory3_owner (factory3);
-  orb->register_value_factory (factory3->tao_repository_id (),
-                               factory3_owner.in ());
+  orb->register_value_factory (factory3->tao_repository_id (), factory3_owner.in ());
 
   obvmod::tcOffset00005_init *factory5 {};
   ACE_NEW_RETURN (factory5,
@@ -37,24 +35,18 @@ register_factories (CORBA::ORB_ptr orb)
                   -1);
 
   CORBA::ValueFactoryBase_var factory5_owner (factory5);
-  orb->register_value_factory (factory5->tao_repository_id (),
-                               factory5_owner.in ());
+  orb->register_value_factory (factory5->tao_repository_id (), factory5_owner.in ());
 
   obvmod::tcOffset0000007_init *factory7 {};
-  ACE_NEW_RETURN (factory7,
-                  obvmod::tcOffset0000007_init,
-                  -1);
+  ACE_NEW_RETURN (factory7, obvmod::tcOffset0000007_init, -1);
 
   CORBA::ValueFactoryBase_var factory7_owner (factory7);
-  orb->register_value_factory (factory7->tao_repository_id (),
-                               factory7_owner.in ());
+  orb->register_value_factory (factory7->tao_repository_id (), factory7_owner.in ());
   return 0;
 }
 
 int
-run_test (test_ptr objref,
-          CORBA::Long offset,
-          Client_Options const& options)
+run_test (test_ptr objref, CORBA::Long offset, Client_Options const& options)
 {
   CORBA::Any_var result = objref->get_value (offset);
 

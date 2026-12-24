@@ -20,8 +20,7 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to load remote datagram service\n")), 1);
     }
 
-  ACE_Service_Object * const service =
-    ACE_Dynamic_Service<ACE_Service_Object>::instance (ACE_TEXT ("Remote_Dgram"));
+  ACE_Service_Object * const service = ACE_Dynamic_Service<ACE_Service_Object>::instance (ACE_TEXT ("Remote_Dgram"));
   if (service == nullptr || service->get_handle () == ACE_INVALID_HANDLE
       || ACE_Reactor::instance ()->find_handler (service->get_handle ()) != service)
     {

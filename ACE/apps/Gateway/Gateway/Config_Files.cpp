@@ -261,9 +261,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               while (consumer_index > 0)
                 {
                   --consumer_index;
-                  ACE_DEBUG ((LM_DEBUG,
-                              "%d,",
-                              entry.consumers_[consumer_index]));
+                  ACE_DEBUG ((LM_DEBUG, "%d,", entry.consumers_[consumer_index]));
                 }
               ACE_DEBUG ((LM_DEBUG,
                           "\n"));

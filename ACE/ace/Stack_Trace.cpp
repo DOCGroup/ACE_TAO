@@ -196,8 +196,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   size_t starting_frame =
     determine_starting_frame (INITIAL_FRAME, starting_frame_offset);
 
-  ACE_Stack_Trace_stackstate state (this->buf_, this->buflen_,
-                                    num_frames, starting_frame);
+  ACE_Stack_Trace_stackstate state (this->buf_, this->buflen_, num_frames, starting_frame);
 
   REG_SET regs;
 
@@ -494,8 +493,7 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
   dbghelp_functions dbg;
   if (!load_dbghelp_library_if_needed (&dbg))
     {
-      std::strcpy (static_cast<char *> (usrarg),
-                      "<error loading dbghelp.dll>");
+      std::strcpy (static_cast<char *> (usrarg), "<error loading dbghelp.dll>");
       if (dbg.hMod)
         {
           FreeLibrary (dbg.hMod);

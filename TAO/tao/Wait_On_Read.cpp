@@ -101,8 +101,7 @@ TAO_Wait_On_Read::wait (ACE_Time_Value * max_wait_time,
 
   if (rd.successful (leader_follower))
     {
-      TAO_ORB_Core * const oc =
-        this->transport_->orb_core ();
+      TAO_ORB_Core * const oc = this->transport_->orb_core ();
 
       if (!oc->client_factory ()->use_cleanup_options ())
         {
@@ -117,14 +116,11 @@ TAO_Wait_On_Read::wait (ACE_Time_Value * max_wait_time,
                          this->transport_->id ()));
         }
 
-      ACE_Event_Handler * const eh =
-        this->transport_->event_handler_i ();
+      ACE_Event_Handler * const eh = this->transport_->event_handler_i ();
 
-      ACE_Reactor * const r =
-        this->transport_->orb_core ()->reactor ();
+      ACE_Reactor * const r = this->transport_->orb_core ()->reactor ();
 
-      if (r->register_handler (eh,
-                               ACE_Event_Handler::READ_MASK) == -1)
+      if (r->register_handler (eh, ACE_Event_Handler::READ_MASK) == -1)
         {
           if (TAO_debug_level > 0)
             {

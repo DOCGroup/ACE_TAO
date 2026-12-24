@@ -40,11 +40,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Command_Line_Options &options)
 }
 
 PortableServer::POA_var
-create_persistent_poa (PortableServer::POA_ptr root_poa,
-                       char const *poa_name)
+create_persistent_poa (PortableServer::POA_ptr root_poa, char const *poa_name)
 {
-  PortableServer::LifespanPolicy_var life =
-    root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+  PortableServer::LifespanPolicy_var life = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
   PortableServer::IdAssignmentPolicy_var assign =
     root_poa->create_id_assignment_policy (PortableServer::USER_ID);

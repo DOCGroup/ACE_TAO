@@ -70,8 +70,7 @@ public:
   int rebind (std::string const &name, TAO_DTP_Definition &entry);
 
  private:
-  using Registry =
-    ACE_RB_Tree<std::string, TAO_DTP_Definition, ACE_Less_Than<std::string>, ACE_Null_Mutex>;
+  using Registry = ACE_RB_Tree<std::string, TAO_DTP_Definition, ACE_Less_Than<std::string>, ACE_Null_Mutex>;
   Registry registry_;
 };
 

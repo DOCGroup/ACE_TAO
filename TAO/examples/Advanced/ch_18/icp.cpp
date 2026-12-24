@@ -184,8 +184,7 @@ actual_temp (StateMap::const_iterator pos)
 {
     long sum {};
     long count {};
-    StateMap::const_iterator where = std::find_if (dstate.cbegin (), dstate.cend (),
-                                                  ThermostatInSameRoom (pos));
+    StateMap::const_iterator where = std::find_if (dstate.cbegin (), dstate.cend (), ThermostatInSameRoom (pos));
     while (where != dstate.cend ()) {
         ++count;
         sum += where->second.nominal_temp;

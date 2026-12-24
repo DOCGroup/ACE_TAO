@@ -35,9 +35,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
         continue;
       }
 
-      if (acceptor->create_profile (object_key,
-                                    mprofile,
-                                    priority) == -1)
+      if (acceptor->create_profile (object_key, mprofile, priority) == -1)
       {
         return -1;
       }

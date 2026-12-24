@@ -13,8 +13,7 @@ Service::dump_results ()
 void
 Service::run_test (Test::Crashed_Callback_ptr callback)
 {
-  size_t const pre_crash_exceptions =
-    this->call_are_you_there (callback) + this->call_test_oneway (callback);
+  size_t const pre_crash_exceptions = this->call_are_you_there (callback) + this->call_test_oneway (callback);
 
   try
     {
@@ -24,8 +23,7 @@ Service::run_test (Test::Crashed_Callback_ptr callback)
     }
   catch (CORBA::Exception const&) {}
 
-  size_t const pos_crash_exceptions =
-    this->call_test_oneway (callback);
+  size_t const pos_crash_exceptions = this->call_test_oneway (callback);
 
   if (pre_crash_exceptions != 0)
     {

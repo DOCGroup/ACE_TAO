@@ -3,8 +3,7 @@
 class server_i : public POA_server
 {
 public:
-  server_i (bool const quiet,
-            CORBA::ORB_ptr const orb);
+  server_i (bool const quiet, CORBA::ORB_ptr const orb);
   server_i (server_i const &) = delete;
   server_i (server_i &&) = delete;
   server_i &operator= (server_i const &) = delete;

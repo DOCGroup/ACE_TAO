@@ -53,8 +53,7 @@ test_caching_strategy_ownership ()
   ACE_TEST_ASSERT (caching_strategy_destruction_count == initial_destruction_count);
 
   Tracking_Null_Caching_Strategy *owned_implementation {};
-  ACE_NEW (owned_implementation,
-           Tracking_Null_Caching_Strategy);
+  ACE_NEW (owned_implementation, Tracking_Null_Caching_Strategy);
   {
     TRACKING_CACHING_STRATEGY_ADAPTER adapter (owned_implementation, true);
   }
@@ -474,8 +473,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("[-l (listen once)] ")
                       ACE_TEXT ("[-d (addition debugging output)] ")
                       ACE_TEXT ("[-p (purge percent)] ")
-                      ACE_TEXT ("[-a (keep handles available)] "),
-                      ACE_TEXT ("Cached_Accept_Conn_Test")));
+                      ACE_TEXT ("[-a (keep handles available)] "), ACE_TEXT ("Cached_Accept_Conn_Test")));
           return -1;
         }
       }

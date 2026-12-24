@@ -406,15 +406,11 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   this->endpoint_count_ = hostnames.size();
 
   ACE_INET_Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
   std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
 
@@ -442,10 +438,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                       ACE_TEXT ("overriding address in IOR with %C\n"),
                       this->hostname_in_ior_.c_str ()));
       }
-      if (this->hostname (orb_core,
-                          this->addrs_[i],
-                          this->hosts_[i],
-                          this->hostname_in_ior_.c_str ()) != 0)
+      if (this->hostname (orb_core, this->addrs_[i], this->hosts_[i], this->hostname_in_ior_.c_str ()) != 0)
         {
           return -1;
         }
@@ -527,21 +520,15 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
                            ACE_Reactor *reactor)
 {
   TAO_SCIOP_CREATION_STRATEGY *creation_strategy {};
-  ACE_NEW_RETURN (creation_strategy,
-                  TAO_SCIOP_CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (creation_strategy, TAO_SCIOP_CREATION_STRATEGY (this->orb_core_), -1);
   this->creation_strategy_.reset (creation_strategy);
 
   TAO_SCIOP_CONCURRENCY_STRATEGY *concurrency_strategy {};
-  ACE_NEW_RETURN (concurrency_strategy,
-                  TAO_SCIOP_CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, TAO_SCIOP_CONCURRENCY_STRATEGY (this->orb_core_), -1);
   this->concurrency_strategy_.reset (concurrency_strategy);
 
   TAO_SCIOP_ACCEPT_STRATEGY *accept_strategy {};
-  ACE_NEW_RETURN (accept_strategy,
-                  TAO_SCIOP_ACCEPT_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (accept_strategy, TAO_SCIOP_ACCEPT_STRATEGY (this->orb_core_), -1);
   this->accept_strategy_.reset (accept_strategy);
 
   u_short requested_port = addr.get_port_number ();
@@ -772,9 +759,7 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
       if_cnt = 1; // Force the network interface count to be one.
       safe_if_addrs.reset ();
       ACE_INET_Addr *default_if_addrs {};
-      ACE_NEW_RETURN (default_if_addrs,
-                      ACE_INET_Addr[if_cnt],
-                      -1);
+      ACE_NEW_RETURN (default_if_addrs, ACE_INET_Addr[if_cnt], -1);
       safe_if_addrs.reset (default_if_addrs);
       if_addrs = safe_if_addrs.get ();
     }
@@ -801,15 +786,11 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
     }
 
   ACE_INET_Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
@@ -839,19 +820,14 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
                           ACE_TEXT ("overriding address in IOR with %C\n"),
                           this->hostname_in_ior_.c_str ()));
             }
-          if (this->hostname (orb_core,
-                              if_addrs[i],
-                              this->hosts_[host_cnt],
-                              this->hostname_in_ior_.c_str ()) != 0)
+          if (this->hostname (orb_core, if_addrs[i], this->hosts_[host_cnt], this->hostname_in_ior_.c_str ()) != 0)
             {
               return -1;
             }
         }
       else
         {
-          if (this->hostname (orb_core,
-                              if_addrs[i],
-                              this->hosts_[host_cnt]) != 0)
+          if (this->hostname (orb_core, if_addrs[i], this->hosts_[host_cnt]) != 0)
             {
               return -1;
             }
@@ -929,15 +905,13 @@ TAO_SCIOP_Acceptor::endpoint_count ()
 }
 
 int
-TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
-                               TAO::ObjectKey &object_key)
+TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile, TAO::ObjectKey &object_key)
 {
   // Create the decoding association from the encapsulation in the buffer,
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
   TAO_InputCDR cdr (profile.profile_data.mb ());
 #else
-  TAO_InputCDR cdr (reinterpret_cast<char*> (profile.profile_data.get_buffer ()),
-                    profile.profile_data.length ());
+  TAO_InputCDR cdr (reinterpret_cast<char*> (profile.profile_data.get_buffer ()), profile.profile_data.length ());
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
   CORBA::Octet major {};

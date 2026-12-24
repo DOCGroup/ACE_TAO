@@ -699,8 +699,7 @@ ACE_MUF_Scheduler_Strategy::priority_comp (Dispatch_Entry const &first_entry,
 void
 ACE_MUF_Scheduler_Strategy::sort (Dispatch_Entry **dispatch_entries, u_int size)
 {
-  std::sort (dispatch_entries, dispatch_entries + size,
-             [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+  std::sort (dispatch_entries, dispatch_entries + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
              {
                return this->sort_comp (*first, *second) < 0;
              });
@@ -824,8 +823,7 @@ void
 ACE_RMS_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  std::sort (dispatch_entries_, dispatch_entries_ + size,
-             [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
              {
                return this->sort_comp (*first, *second) < 0;
              });
@@ -883,8 +881,7 @@ ACE_MLF_Scheduler_Strategy::instance ()
 {
   if (ACE_MLF_Scheduler_Strategy::instance_ == nullptr)
   {
-    ACE_NEW_RETURN (ACE_MLF_Scheduler_Strategy::instance_,
-                    ACE_MLF_Scheduler_Strategy, nullptr);
+    ACE_NEW_RETURN (ACE_MLF_Scheduler_Strategy::instance_, ACE_MLF_Scheduler_Strategy, nullptr);
   }
 
   return ACE_MLF_Scheduler_Strategy::instance_;
@@ -906,8 +903,7 @@ void
 ACE_MLF_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  std::sort (dispatch_entries_, dispatch_entries_ + size,
-             [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
              {
                return this->sort_comp (*first, *second) < 0;
              });
@@ -982,8 +978,7 @@ ACE_EDF_Scheduler_Strategy::instance ()
 {
   if (ACE_EDF_Scheduler_Strategy::instance_ == nullptr)
   {
-    ACE_NEW_RETURN (ACE_EDF_Scheduler_Strategy::instance_,
-                    ACE_EDF_Scheduler_Strategy, nullptr);
+    ACE_NEW_RETURN (ACE_EDF_Scheduler_Strategy::instance_, ACE_EDF_Scheduler_Strategy, nullptr);
   }
 
   return ACE_EDF_Scheduler_Strategy::instance_;
@@ -1005,8 +1000,7 @@ void
 ACE_EDF_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  std::sort (dispatch_entries_, dispatch_entries_ + size,
-             [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
              {
                return this->sort_comp (*first, *second) < 0;
              });
@@ -1115,8 +1109,7 @@ void
 ACE_Criticality_Scheduler_Strategy::sort (
   Dispatch_Entry **dispatch_entries_, u_int size)
 {
-  std::sort (dispatch_entries_, dispatch_entries_ + size,
-             [this] (Dispatch_Entry *first, Dispatch_Entry *second)
+  std::sort (dispatch_entries_, dispatch_entries_ + size, [this] (Dispatch_Entry *first, Dispatch_Entry *second)
              {
                return this->sort_comp (*first, *second) < 0;
              });

@@ -120,10 +120,7 @@ Nestea_i::save_data ()
   ACE_FILE_IO file;
   ACE_FILE_Connector connector;
 
-  if (connector.connect (file,
-                         ACE_FILE_Addr (this->data_filename_.c_str ()),
-                         0,
-                         ACE_Addr::sap_any) == -1)
+  if (connector.connect (file, ACE_FILE_Addr (this->data_filename_.c_str ()), 0, ACE_Addr::sap_any) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n to %s",
@@ -147,10 +144,7 @@ Nestea_i::load_data ()
   ACE_FILE_IO file;
   ACE_FILE_Connector connector;
 
-  if (connector.connect (file,
-                         ACE_FILE_Addr (this->data_filename_.c_str ()),
-                         0,
-                         ACE_Addr::sap_any) == -1)
+  if (connector.connect (file, ACE_FILE_Addr (this->data_filename_.c_str ()), 0, ACE_Addr::sap_any) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n to %s",

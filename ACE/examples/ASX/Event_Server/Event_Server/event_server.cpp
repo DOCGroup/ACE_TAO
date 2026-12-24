@@ -113,9 +113,7 @@ Event_Server::configure_stream ()
   // context shared by both the write-side and read-side of the
   // <Supplier_Router> Module; the router tasks manage its lifetime through
   // the context's explicit reference count.
-  ACE_NEW_RETURN (src,
-                  Peer_Router_Context (Options::instance ().supplier_port ()),
-                  -1);
+  ACE_NEW_RETURN (src, Peer_Router_Context (Options::instance ().supplier_port ()), -1);
 
   MT_Module *srm {};
   // ACE_Module owns both tasks with its default M_DELETE policy.
@@ -140,9 +138,7 @@ Event_Server::configure_stream ()
   // context shared by both the write-side and read-side of the
   // <Consumer_Router> Module; the router tasks manage its lifetime through
   // the context's explicit reference count.
-  ACE_NEW_RETURN (crc,
-                  Peer_Router_Context (Options::instance ().consumer_port ()),
-                  -1);
+  ACE_NEW_RETURN (crc, Peer_Router_Context (Options::instance ().consumer_port ()), -1);
 
   MT_Module *crm {};
   // Create the <Consumer_Router> module.
@@ -187,8 +183,7 @@ Event_Server::set_watermarks ()
   // considered "full."
   size_t low_water_mark = Options::instance ().low_water_mark ();
 
-  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_LWM,
-                                   &low_water_mark) == -1)
+  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_LWM, &low_water_mark) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("push (setting low watermark)")),
@@ -196,8 +191,7 @@ Event_Server::set_watermarks ()
     }
 
   size_t high_water_mark = Options::instance ().high_water_mark ();
-  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_HWM,
-                                   &high_water_mark) == -1)
+  if (this->event_server_.control (ACE_IO_Cntl_Msg::SET_HWM, &high_water_mark) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("push (setting high watermark)")),

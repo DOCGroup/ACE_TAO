@@ -43,11 +43,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-constexpr ACE_TCHAR const *primary_replica_ior_filename =
-  ACE_TEXT ("ns_replica_primary.ior");
+constexpr ACE_TCHAR const *primary_replica_ior_filename = ACE_TEXT ("ns_replica_primary.ior");
 
-constexpr ACE_TCHAR const *backup_replica_ior_filename =
-  ACE_TEXT ("ns_replica_backup.ior");
+constexpr ACE_TCHAR const *backup_replica_ior_filename = ACE_TEXT ("ns_replica_backup.ior");
 
 TAO_FTNS_Notifier::TAO_FTNS_Notifier (TAO_FT_Naming_Server &owner, bool iors)
   : owner_ (owner),
@@ -205,14 +203,10 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
         }
 
       TAO::Storable_Factory * object_group_storable_factory;
-      std::string const object_group_dir =
-        ACE_TEXT_ALWAYS_CHAR (this->object_group_dir_.c_str());
-      ACE_NEW_RETURN (object_group_storable_factory,
-                      TAO::Storable_FlatFileFactory (object_group_dir),
-                      -1);
+      std::string const object_group_dir = ACE_TEXT_ALWAYS_CHAR (this->object_group_dir_.c_str());
+      ACE_NEW_RETURN (object_group_storable_factory, TAO::Storable_FlatFileFactory (object_group_dir), -1);
 
-      naming_manager_.set_object_group_storable_factory (
-        object_group_storable_factory);
+      naming_manager_.set_object_group_storable_factory (object_group_storable_factory);
     }
 
   // Provide the naming manager reference for use in
@@ -785,9 +779,7 @@ TAO_FT_Naming_Server::update_naming_context (FT_Naming::NamingContextUpdate cons
       ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%T %n (%P|%t) - ")
                   ACE_TEXT ("An update of naming context with name %C ")
-                  ACE_TEXT ("has been made by the peer"),
-                  context_info.context_name.in ()
-                  ));
+                  ACE_TEXT ("has been made by the peer"), context_info.context_name.in () ));
     }
 
   // Mark the local context stale, so we will reload it next

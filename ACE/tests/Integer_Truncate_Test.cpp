@@ -21,8 +21,7 @@ static_assert (truncate_cast<signed char> ((std::numeric_limits<unsigned char>::
 static_assert (truncate_cast<int> (-1) == -1);
 static_assert (truncate_cast<int> (short {-1}) == -1);
 static_assert (truncate_cast<unsigned int> (-1) == static_cast<unsigned int> (-1));
-static_assert (truncate_cast<int> ((std::numeric_limits<unsigned int>::max) ()) ==
-               (std::numeric_limits<int>::max) ());
+static_assert (truncate_cast<int> ((std::numeric_limits<unsigned int>::max) ()) == (std::numeric_limits<int>::max) ());
 
 bool
 sizeof_from_lt_sizeof_to ()

@@ -116,8 +116,7 @@ Sender::shut_down ()
         this->sender_mmdevice_->_this ();
 
       ACE_CString const sender_name (this->options_.sender_name.c_str ());
-      SENDER::instance ()->connection_manager ().unbind_sender (sender_name,
-                                                                mmdevice.in ());
+      SENDER::instance ()->connection_manager ().unbind_sender (sender_name, mmdevice.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -218,8 +217,7 @@ Sender::init (int argc,
   // Register the object reference with the Naming Service and bind to
   // the receivers
   ACE_CString const sender_name (this->options_.sender_name.c_str ());
-  this->connection_manager_.bind_to_receivers (sender_name,
-                                               mmdevice.in ());
+  this->connection_manager_.bind_to_receivers (sender_name, mmdevice.in ());
 
   // Connect to the receivers
   this->connection_manager_.connect_to_receivers ();
@@ -255,11 +253,7 @@ Sender::pace_data ()
       while (true)
         {
           // Read from the file into a message block.
-          size_t const bytes_read =
-            std::fread (this->mb_.wr_ptr (),
-                        1,
-                        this->mb_.size (),
-                        this->input_file_.get ());
+          size_t const bytes_read = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
           if (bytes_read == 0)
             {

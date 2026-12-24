@@ -236,8 +236,7 @@ ACEXML_FileCharStream::get_i (ACEXML_Char& ch)
       return 0;
     }
 
-  int BE = (ACE_OS::strcmp (this->encoding_.get (),
-                            ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
+  int BE = (ACE_OS::strcmp (this->encoding_.get (), ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
   ACEXML_Char input[2];
   int i = 0;
   for (; i < 2 && !feof (this->infile_); ++i)
@@ -273,8 +272,7 @@ ACEXML_FileCharStream::peek_i ()
 
   // Peek into the stream. This reads two characters off the stream, keeps
   // it in peek_.
-  int BE = (ACE_OS::strcmp (this->encoding_.get (),
-                            ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
+  int BE = (ACE_OS::strcmp (this->encoding_.get (), ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
   ACEXML_Char input[2];
   int i = 0;
   for (; i < 2 && !feof (this->infile_); ++i)

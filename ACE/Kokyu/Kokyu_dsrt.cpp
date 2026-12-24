@@ -82,9 +82,7 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
 
   std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>> impl (raw_impl);
   DSRT_Dispatcher<DSRT_Scheduler_Traits> *raw_dispatcher {};
-  ACE_NEW_RETURN (raw_dispatcher,
-                  DSRT_Dispatcher<DSRT_Scheduler_Traits>,
-                  nullptr);
+  ACE_NEW_RETURN (raw_dispatcher, DSRT_Dispatcher<DSRT_Scheduler_Traits>, nullptr);
   std::unique_ptr<DSRT_Dispatcher<DSRT_Scheduler_Traits>> dispatcher (raw_dispatcher);
   if (impl->init (config_info) == -1)
     {

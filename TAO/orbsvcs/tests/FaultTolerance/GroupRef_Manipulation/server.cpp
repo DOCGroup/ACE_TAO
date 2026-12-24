@@ -47,8 +47,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 static bool
 write_ior (ACE_TCHAR const *file_name, char const *ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (file_name, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (file_name, ACE_TEXT ("w")), ACE_OS::fclose);
   if (!output_file)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR\n")));
@@ -65,15 +64,11 @@ write_ior (ACE_TCHAR const *file_name, char const *ior)
 }
 
 static void
-add_ft_prop (CORBA::ORB_ptr orb,
-             CORBA::Object_ptr obj1,
-             CORBA::Object_ptr obj2)
+add_ft_prop (CORBA::ORB_ptr orb, CORBA::Object_ptr obj1, CORBA::Object_ptr obj2)
 {
-  CORBA::Object_var const iorm_object =
-    orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+  CORBA::Object_var const iorm_object = orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-  TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-    TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+  TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
   FT::TagFTGroupTaggedComponent ft_tag_component;
   ft_tag_component.component_version.major = 1;
@@ -138,8 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Server_Options options {};
       Server_ORBInitializer *initializer {};
       ACE_NEW_RETURN (initializer, Server_ORBInitializer, -1);
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        initializer;
+      PortableInterceptor::ORBInitializer_var orb_initializer = initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 

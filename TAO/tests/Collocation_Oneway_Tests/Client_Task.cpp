@@ -60,8 +60,7 @@ Client_Task::svc ()
       any_policy <<= selected_scope;
       CORBA::PolicyList policy_list {};
       policy_list.length (1);
-      policy_list[0] = this->corb_->create_policy (
-        Messaging::SYNC_SCOPE_POLICY_TYPE, any_policy);
+      policy_list[0] = this->corb_->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE, any_policy);
 
       CORBA::Object_var const tmp_generic_var {
         tmp_var->_set_policy_overrides (policy_list, CORBA::ADD_OVERRIDE)};

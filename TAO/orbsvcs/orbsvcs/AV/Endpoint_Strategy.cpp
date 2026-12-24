@@ -102,7 +102,8 @@ TAO_AV_Endpoint_Process_Strategy::activate ()
           // See if my child process is still alive -- if not, return an error
           if (ACE_OS::kill (this->pid_, 0) == -1)
             {
-              ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Process_Strategy: Process being waited on died unexpectedly.\n"),
+              ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Process_Strategy: Process being waited on died "
+                                               "unexpectedly.\n"),
                                     -1);
             }
           // if we were not interrupted due to a EINTR, break
@@ -180,11 +181,7 @@ TAO_AV_Endpoint_Process_Strategy::get_vdev ()
   try
     {
       char vdev_name [BUFSIZ];
-      std::sprintf (vdev_name,
-                       "%s:%s:%ld",
-                       "VDev",
-                       this->host_,
-                       (long) this->pid_);
+      std::sprintf (vdev_name, "%s:%s:%ld", "VDev", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0)
       {
@@ -252,11 +249,7 @@ TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint ()
   try
     {
       char stream_endpoint_name[BUFSIZ];
-      std::sprintf (stream_endpoint_name,
-                       "%s:%s:%ld",
-                       "Stream_Endpoint_A",
-                       this->host_,
-                       (long) this->pid_);
+      std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_A", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0)
       {
@@ -280,13 +273,13 @@ TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint ()
       // Check for validity
       if (CORBA::is_nil (this->stream_endpoint_a_.in ()))
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR, " could not resolve Stream_Endpoint_A in Naming service <%C>\n", stream_endpoint_name), -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, " could not resolve Stream_Endpoint_A in Naming service "
+                                         "<%C>\n", stream_endpoint_name), -1);
       }
     }
   catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception (
-        "TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint");
+      ex._tao_print_exception ("TAO_AV_Endpoint_Process_Strategy_A::get_stream_endpoint");
       return -1;
     }
   return 0;
@@ -338,11 +331,7 @@ TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint ()
   try
     {
       char stream_endpoint_name[BUFSIZ];
-      std::sprintf (stream_endpoint_name,
-                       "%s:%s:%ld",
-                       "Stream_Endpoint_B",
-                       this->host_,
-                       (long) this->pid_);
+      std::sprintf (stream_endpoint_name, "%s:%s:%ld", "Stream_Endpoint_B", this->host_, (long) this->pid_);
 
       if (TAO_debug_level > 0)
       {
@@ -356,8 +345,7 @@ TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint ()
       Stream_Endpoint_B_Name [0].id = CORBA::string_dup (stream_endpoint_name);
 
       // Get the CORBA::Object reference
-      CORBA::Object_var stream_endpoint_b =
-        this->naming_context_->resolve (Stream_Endpoint_B_Name);
+      CORBA::Object_var stream_endpoint_b = this->naming_context_->resolve (Stream_Endpoint_B_Name);
 
       // Narrow the reference
       this->stream_endpoint_b_ =
@@ -366,7 +354,8 @@ TAO_AV_Endpoint_Process_Strategy_B::get_stream_endpoint ()
       // Check for validity
       if (CORBA::is_nil (this->stream_endpoint_b_.in ()))
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR, " could not resolve Stream_Endpoint_B in Naming service <%C>\n", stream_endpoint_name), -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, " could not resolve Stream_Endpoint_B in Naming service "
+                                         "<%C>\n", stream_endpoint_name), -1);
       }
     }
   catch (CORBA::Exception const &ex)

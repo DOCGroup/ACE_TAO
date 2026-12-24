@@ -182,13 +182,11 @@ ST_AMH_Server::start_orb_and_poa ()
 }
 
 int
-ST_AMH_Server::register_servant (ST_AMH_Servant *servant,
-                                 ACE_TCHAR const *ior_output_file)
+ST_AMH_Server::register_servant (ST_AMH_Servant *servant, ACE_TCHAR const *ior_output_file)
 {
   try
     {
-      PortableServer::ObjectId_var const id (
-        this->root_poa_->activate_object (servant));
+      PortableServer::ObjectId_var const id (this->root_poa_->activate_object (servant));
 
       CORBA::Object_var const object (this->root_poa_->id_to_reference (id.in ()));
 
@@ -231,13 +229,10 @@ int
 ST_AMH_Server::write_ior_to_file (CORBA::String_var const &ior, ACE_TCHAR const *ior_output_file)
 {
   // If the ior_output_file exists, output the ior to it
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
   if (!output_file)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                  ior_output_file));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), ior_output_file));
       return -1;
     }
 
@@ -263,8 +258,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ST_AMH_Servant servant (amh_server.orb ());
 
-  if (amh_server.register_servant (std::addressof (servant),
-                                   options.ior_output_file) != 0)
+  if (amh_server.register_servant (std::addressof (servant), options.ior_output_file) != 0)
     {
       amh_server.cleanup ();
       return 1;

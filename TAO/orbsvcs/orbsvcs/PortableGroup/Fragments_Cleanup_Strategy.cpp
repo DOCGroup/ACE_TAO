@@ -24,8 +24,7 @@ namespace
         return;
       }
 
-    std::sort (entries, entries + current_size,
-      [] (HASH_MAP_ENTRY const *left, HASH_MAP_ENTRY const *right)
+    std::sort (entries, entries + current_size, [] (HASH_MAP_ENTRY const *left, HASH_MAP_ENTRY const *right)
       {
         return left->int_id_->started () < right->int_id_->started ();
       });

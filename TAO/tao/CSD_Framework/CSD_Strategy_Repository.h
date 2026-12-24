@@ -45,14 +45,12 @@ public:
   /// Factory method used to create a CSD_Strategy object.
   CSD_Framework::Strategy_ptr find (std::string const &poa_name);
 
-  int add_strategy (std::string const &poa_name,
-                    CSD_Framework::Strategy_ptr strategy);
+  int add_strategy (std::string const &poa_name, CSD_Framework::Strategy_ptr strategy);
 
 private:
   struct Strategy_Node
   {
-    Strategy_Node (std::string const &poa_name,
-                   CSD_Framework::Strategy_ptr strategy);
+    Strategy_Node (std::string const &poa_name, CSD_Framework::Strategy_ptr strategy);
     ~Strategy_Node ();
 
     Strategy_Node (Strategy_Node const &) = delete;

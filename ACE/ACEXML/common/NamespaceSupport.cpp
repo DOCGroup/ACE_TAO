@@ -55,8 +55,7 @@ ACEXML_NamespaceSupport::popContext ()
 int
 ACEXML_NamespaceSupport::pushContext ()
 {
-  std::unique_ptr<ACEXML_NS_CONTEXT> new_context (
-    new (std::nothrow) ACEXML_NS_CONTEXT ());
+  std::unique_ptr<ACEXML_NS_CONTEXT> new_context (new (std::nothrow) ACEXML_NS_CONTEXT ());
   if (new_context == nullptr)
     {
       return -1;

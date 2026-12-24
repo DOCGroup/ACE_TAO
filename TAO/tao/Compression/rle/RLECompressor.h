@@ -32,11 +32,9 @@ namespace TAO
 
     explicit RLECompressor (::Compression::CompressorFactory_ptr);
 
-    void compress (::Compression::Buffer const &source,
-                   ::Compression::Buffer &target) override;
+    void compress (::Compression::Buffer const &source, ::Compression::Buffer &target) override;
 
-    void decompress (::Compression::Buffer const &source,
-                     ::Compression::Buffer &target) override;
+    void decompress (::Compression::Buffer const &source, ::Compression::Buffer &target) override;
   };
 }
 

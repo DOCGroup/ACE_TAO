@@ -57,8 +57,7 @@ namespace TAO_FTRT {
           }
         catch (CORBA::Exception const &ex)
           {
-            ex._tao_print_exception (
-              "Unexpected exception caught while initializing the TransactionDepth");
+            ex._tao_print_exception ("Unexpected exception caught while initializing the TransactionDepth");
             init_result = 1;
           }
       });

@@ -109,8 +109,7 @@ public:
 
   int produce_item (int const item)
   {
-    ACE_Message_Block_Unique_Ptr message_block (
-      new ACE_Message_Block (sizeof (item), ACE_Message_Block::MB_DATA));
+    ACE_Message_Block_Unique_Ptr message_block (new ACE_Message_Block (sizeof (item), ACE_Message_Block::MB_DATA));
     psema_.acquire ();
     std::memcpy (message_block->wr_ptr (), &item, sizeof (item));
     message_block->wr_ptr (sizeof (item));
@@ -128,8 +127,7 @@ public:
 
   int hang_up ()
   {
-    ACE_Message_Block_Unique_Ptr message_block (
-      new ACE_Message_Block (0, ACE_Message_Block::MB_HANGUP));
+    ACE_Message_Block_Unique_Ptr message_block (new ACE_Message_Block (0, ACE_Message_Block::MB_HANGUP));
     psema_.acquire ();
     if (this->consumer_.putq (message_block.get ()) == -1)
       {

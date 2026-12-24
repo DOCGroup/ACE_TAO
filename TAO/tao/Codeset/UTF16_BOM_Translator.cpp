@@ -131,9 +131,7 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
           len /= ACE_UTF16_CODEPOINT_SIZE;
 
           //allocating one extra for the null character needed by applications
-          ACE_NEW_RETURN (buffer,
-                          ACE_CDR::WChar [len + 1],
-                          false);
+          ACE_NEW_RETURN (buffer, ACE_CDR::WChar [len + 1], false);
           std::unique_ptr<ACE_CDR::WChar[]> buffer_guard (buffer);
 
           buffer_guard[len] = L'\x00';
@@ -148,9 +146,7 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
         }
       else
         {
-          ACE_NEW_RETURN (buffer,
-                          ACE_CDR::WChar [len],
-                          false);
+          ACE_NEW_RETURN (buffer, ACE_CDR::WChar [len], false);
           std::unique_ptr<ACE_CDR::WChar[]> buffer_guard (buffer);
           if (this->read_wchar_array (cdr, buffer_guard.get (), len))
             {
@@ -165,9 +161,7 @@ TAO_UTF16_BOM_Translator::read_wstring (ACE_InputCDR &cdr,
       // strings can cause crashes. (See bug 58.)
       x = nullptr;
       ACE_CDR::WChar *buffer {};
-      ACE_NEW_RETURN (buffer,
-                      ACE_CDR::WChar[1],
-                      false);
+      ACE_NEW_RETURN (buffer, ACE_CDR::WChar[1], false);
       std::unique_ptr<ACE_CDR::WChar[]> buffer_guard (buffer);
       buffer_guard[0] = '\x00';
       x = buffer_guard.release ();
@@ -380,8 +374,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
           len = 1;
           if (cdr.byte_order ())
             {
-              ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
-                             reinterpret_cast<char *> (buffer));
+              ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x), reinterpret_cast<char *> (buffer));
             }
           else
           {
@@ -389,8 +382,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
           }
         }
 
-      ACE_CDR::Octet const tcsize =
-        static_cast<ACE_CDR::Octet> (len * ACE_UTF16_CODEPOINT_SIZE);
+      ACE_CDR::Octet const tcsize = static_cast<ACE_CDR::Octet> (len * ACE_UTF16_CODEPOINT_SIZE);
 
       if (this->write_1 (cdr, &tcsize))
         {

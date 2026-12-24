@@ -34,10 +34,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// repository owns factories it returns.
 template <typename Factory, typename DefaultFactory, typename Item, typename Set>
 static int
-add_default_av_factory (Set &factories,
-                        char const *service_name,
-                        char const *item_name,
-                        char const *warning_name)
+add_default_av_factory (Set &factories, char const *service_name, char const *item_name, char const *warning_name)
 {
   Factory *factory = ACE_Dynamic_Service<Factory>::instance (service_name);
   std::unique_ptr<Factory> default_factory;
@@ -51,9 +48,7 @@ add_default_av_factory (Set &factories,
                           warning_name));
         }
 
-      ACE_NEW_RETURN (factory,
-                      DefaultFactory,
-                      -1);
+      ACE_NEW_RETURN (factory, DefaultFactory, -1);
       default_factory.reset (factory);
     }
   else
@@ -62,9 +57,7 @@ add_default_av_factory (Set &factories,
   }
 
   Item *item {};
-  ACE_NEW_RETURN (item,
-                  Item (item_name),
-                  -1);
+  ACE_NEW_RETURN (item, Item (item_name), -1);
   std::unique_ptr<Item> item_owner (item);
   item->factory (factory);
 
@@ -88,8 +81,7 @@ TAO_AV_Core::TAO_AV_Core ()
 
 TAO_AV_Core::~TAO_AV_Core ()
 {
-  TAO_AV_TransportFactorySetItor transport_iter =
-      this->transport_factories_.begin();
+  TAO_AV_TransportFactorySetItor transport_iter = this->transport_factories_.begin();
 
   while (transport_iter != this->transport_factories_.end())
     {

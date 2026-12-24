@@ -54,8 +54,7 @@ int
 Input_Handler::schedule_timer (void *argument)
 {
   u_int const delay = *static_cast<u_int const *> (argument);
-  std::unique_ptr<Reactor_Timer_Handler> handler (
-    new (std::nothrow) Reactor_Timer_Handler);
+  std::unique_ptr<Reactor_Timer_Handler> handler (new (std::nothrow) Reactor_Timer_Handler);
   if (!handler)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -63,9 +62,7 @@ Input_Handler::schedule_timer (void *argument)
                       -1);
   }
 
-  long const tid = this->reactor ()->schedule_timer (handler.get (),
-                                                     handler.get (),
-                                                     ACE_Time_Value (0, delay));
+  long const tid = this->reactor ()->schedule_timer (handler.get (), handler.get (), ACE_Time_Value (0, delay));
   if (tid == -1)
   {
     ACE_ERROR_RETURN ((LM_DEBUG,
@@ -90,8 +87,7 @@ Input_Handler::cancel_timer (void *argument)
   int const canceled = this->reactor ()->cancel_timer (id, std::addressof (act));
   if (canceled > 0)
     {
-      std::unique_ptr<Reactor_Timer_Handler> handler (
-        static_cast<Reactor_Timer_Handler *> (const_cast<void *> (act)));
+      std::unique_ptr<Reactor_Timer_Handler> handler (static_cast<Reactor_Timer_Handler *> (const_cast<void *> (act)));
     }
   return canceled;
 }
@@ -165,34 +161,24 @@ Reactor_Timer_Queue_Test_Driver::init ()
   // Initialize <Command>s with their corresponding <Input_Handler> methods.
 
   CMD *raw_schedule_cmd {};
-  ACE_NEW_RETURN (raw_schedule_cmd,
-                  CMD (thandler_, &Input_Handler::schedule_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_schedule_cmd, CMD (thandler_, &Input_Handler::schedule_timer), -1);
   schedule_cmd_.reset (raw_schedule_cmd);
 
   CMD *raw_cancel_cmd {};
-  ACE_NEW_RETURN (raw_cancel_cmd,
-                  CMD (thandler_, &Input_Handler::cancel_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_cancel_cmd, CMD (thandler_, &Input_Handler::cancel_timer), -1);
   cancel_cmd_.reset (raw_cancel_cmd);
 
   CMD *raw_list_cmd {};
-  ACE_NEW_RETURN (raw_list_cmd,
-                  CMD (thandler_, &Input_Handler::list_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_list_cmd, CMD (thandler_, &Input_Handler::list_timer), -1);
   list_cmd_.reset (raw_list_cmd);
 
   CMD *raw_shutdown_cmd {};
-  ACE_NEW_RETURN (raw_shutdown_cmd,
-                  CMD (thandler_, &Input_Handler::shutdown_timer),
-                  -1);
+  ACE_NEW_RETURN (raw_shutdown_cmd, CMD (thandler_, &Input_Handler::shutdown_timer), -1);
   shutdown_cmd_.reset (raw_shutdown_cmd);
 
   ACE_Reactor::instance ()->timer_queue (std::addressof (timer_queue_));
 
-  ACE_Event_Handler::register_stdin_handler (&thandler_,
-                                             ACE_Reactor::instance (),
-                                             ACE_Thread_Manager::instance ());
+  ACE_Event_Handler::register_stdin_handler (&thandler_, ACE_Reactor::instance (), ACE_Thread_Manager::instance ());
 
   // print the menu of options.
   this->display_menu ();

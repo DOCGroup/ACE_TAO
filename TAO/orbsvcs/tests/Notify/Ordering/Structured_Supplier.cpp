@@ -151,9 +151,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static void
-send_event (TAO_Notify_Tests_StructuredPushSupplier& supplier,
-            int id,
-            int num_events)
+send_event (TAO_Notify_Tests_StructuredPushSupplier& supplier, int id, int num_events)
 {
   CosNotification::StructuredEvent event {};
   event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
@@ -182,9 +180,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   PortableServer::POA_ptr poa,
                   TAO_Notify_Tests_StructuredPushSupplier*& supplier)
 {
-  ACE_NEW_THROW_EX (supplier,
-                    TAO_Notify_Tests_StructuredPushSupplier (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
   supplier->init (poa);
   supplier->connect (admin);
 }
@@ -201,8 +197,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       }
       Supplier_Options const& options = client.options ();
 
-      CosNotifyChannelAdmin::EventChannel_var const ec =
-        client.create_event_channel ("MyEventChannel", false);
+      CosNotifyChannelAdmin::EventChannel_var const ec = client.create_event_channel ("MyEventChannel", false);
       CosNotification::QoSProperties qos (1);
       qos.length (1);
       qos[0].name = CORBA::string_dup (CosNotification::OrderPolicy);

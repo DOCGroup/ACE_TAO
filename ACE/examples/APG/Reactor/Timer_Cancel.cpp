@@ -22,9 +22,7 @@ public:
                       void const * = nullptr) override
   {
     time_t const epoch = static_cast<timespec_t> (current_time).tv_sec;
-    ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("handle_timeout: %C"),
-                ACE_OS::ctime (&epoch)));
+    ACE_DEBUG ((LM_INFO, ACE_TEXT ("handle_timeout: %C"), ACE_OS::ctime (&epoch)));
     return 0;
   }
 };
@@ -95,10 +93,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Listing 3 code/ch07
   SignalHandler mutateTimer {timerId, 5};
-  ACE_Reactor::instance ()->register_handler (SIGINT,
-                                              std::addressof (mutateTimer));
-  ACE_Reactor::instance ()->register_handler (SIGTSTP,
-                                              std::addressof (mutateTimer));
+  ACE_Reactor::instance ()->register_handler (SIGINT, std::addressof (mutateTimer));
+  ACE_Reactor::instance ()->register_handler (SIGTSTP, std::addressof (mutateTimer));
   // Listing 3
 
 #else

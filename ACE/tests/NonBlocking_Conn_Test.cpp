@@ -123,11 +123,7 @@ test_connect (ACE_Reactor &reactor,
                                           completion_counter);
     }
 
-  connector.connect_n (number_of_connections,
-                       svc_handlers.data (),
-                       addresses.data (),
-                       nullptr,
-                       synch_options);
+  connector.connect_n (number_of_connections, svc_handlers.data (), addresses.data (), nullptr, synch_options);
 
   if (!synch_options[ACE_Synch_Options::USE_REACTOR])
   {

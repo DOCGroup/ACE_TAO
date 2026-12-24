@@ -442,8 +442,7 @@ private:
   };
 
   using Root_POA_Ptr = std::unique_ptr<TAO_Root_POA, Root_POA_Deleter>;
-  using POAManager_Factory_Ptr =
-    std::unique_ptr<TAO_POAManager_Factory, POAManager_Factory_Deleter>;
+  using POAManager_Factory_Ptr = std::unique_ptr<TAO_POAManager_Factory, POAManager_Factory_Deleter>;
 
   /// Condition variable for waiting on non-servant upcalls to end.
   TAO_SYNCH_CONDITION non_servant_upcall_condition_;

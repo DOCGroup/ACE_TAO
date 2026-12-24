@@ -65,8 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior.c_str ());
 
       // Secondary server
-      CORBA::Object_var const object_secondary =
-        orb->string_to_object (options.secondary_ior.c_str ());
+      CORBA::Object_var const object_secondary = orb->string_to_object (options.secondary_ior.c_str ());
 
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_var const iorm_object =

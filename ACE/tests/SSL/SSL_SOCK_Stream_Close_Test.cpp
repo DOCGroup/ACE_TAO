@@ -27,14 +27,12 @@ namespace
   }
 
 #if OPENSSL_VERSION_NUMBER >= 0x10101000L && !defined (LIBRESSL_VERSION_NUMBER)
-  long write_retry_callback (BIO *bio, int operation, char const *, size_t,
-                             int, long, int result, size_t *)
+  long write_retry_callback (BIO *bio, int operation, char const *, size_t, int, long, int result, size_t *)
   {
     return force_write_retry (bio, operation, result);
   }
 #else
-  long write_retry_callback (BIO *bio, int operation, char const *, int,
-                             long, long result)
+  long write_retry_callback (BIO *bio, int operation, char const *, int, long, long result)
   {
     return force_write_retry (bio, operation, result);
   }

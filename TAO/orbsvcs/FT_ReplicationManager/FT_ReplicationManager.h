@@ -341,8 +341,7 @@ namespace TAO
     int write_ior ();
 
     /// Registers the Fault Notifier with the Replication Manager.
-    void register_fault_notifier_i (
-        FT::FaultNotifier_ptr fault_notifier);
+    void register_fault_notifier_i (FT::FaultNotifier_ptr fault_notifier);
     /// @}
 
     /// @name Disabled operations

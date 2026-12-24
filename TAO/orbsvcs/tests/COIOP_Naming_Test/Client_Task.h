@@ -13,9 +13,7 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (CosNaming::NamingContext_ptr root_context,
-               ACE_Thread_Manager *thr_mgr,
-               bool expected_success);
+  Client_Task (CosNaming::NamingContext_ptr root_context, ACE_Thread_Manager *thr_mgr, bool expected_success);
 
   Client_Task (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;

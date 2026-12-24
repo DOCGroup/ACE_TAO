@@ -282,9 +282,7 @@ TAO_IIOP_Endpoint::object_addr_i () const
   bool is_ipv4_decimal_ {};
   if (!this->is_ipv6_decimal_)
     {
-      is_ipv4_decimal_ =
-        std::strspn (this->host_.in (), ".0123456789") ==
-                                std::strlen (this->host_.in ());
+      is_ipv4_decimal_ = std::strspn (this->host_.in (), ".0123456789") == std::strlen (this->host_.in ());
     }
 
   // If this is *not* an IPv4 decimal address at first try to
@@ -362,9 +360,7 @@ TAO_IIOP_Endpoint_get_ip_interfaces (std::vector<ACE_CString> &local_ips)
 
 // local helper function for TAO_IIOP_Endpoint::find_preferred_interfaces
 static void
-TAO_IIOP_Endpoint_none_duplicate_insert (
-  ACE_CString const &value,
-  std::vector<ACE_CString> &vector)
+TAO_IIOP_Endpoint_none_duplicate_insert (ACE_CString const &value, std::vector<ACE_CString> &vector)
 {
   if (std::find (vector.begin (), vector.end (), value) == vector.end ())
   {

@@ -237,9 +237,7 @@ public:
   using File_Handle = std::unique_ptr<FILE, int (*) (FILE *)>;
 
   /// Constructor.  Takes in an orb pointer.
-  Persistent_Test_Begin (CORBA::ORB_ptr orb,
-                         PortableServer::POA_ptr poa,
-                         File_Handle ior_output_file);
+  Persistent_Test_Begin (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa, File_Handle ior_output_file);
 
   /// Execute the persistent test (part 1) code.
   int execute (TAO_Naming_Client &root_context) override;

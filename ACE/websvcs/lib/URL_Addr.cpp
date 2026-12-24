@@ -310,9 +310,7 @@ ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
   size_t const size = this->url_size (1);
 
   ACE_TCHAR *raw_buffer {};
-  ACE_ALLOCATOR_RETURN (raw_buffer,
-                        reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
-                        -1);
+  ACE_ALLOCATOR_RETURN (raw_buffer, reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)), -1);
   URL_String buffer (raw_buffer);
   if (this->addr_to_string (buffer.get (), size, 1) == -1)
   {
@@ -483,9 +481,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
       const size_t n = ACE_OS::strlen (url)
         + ACE_OS::strlen (path)
         + 2;
-      ACE_NEW_RETURN (raw_buffer,
-                      ACE_TCHAR [n],
-                      nullptr);
+      ACE_NEW_RETURN (raw_buffer, ACE_TCHAR [n], nullptr);
       std::unique_ptr<ACE_TCHAR[]> const buffer (raw_buffer);
 
       // We copy the contens of <path> into <buf>; but simplifying the
@@ -658,15 +654,11 @@ ACE_HTTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     }
   if (this->path_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT ("/%") ACE_TEXT_PRIs,
-                            this->path_.get ());
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("/%") ACE_TEXT_PRIs, this->path_.get ());
     }
   if (this->query_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT ("?%") ACE_TEXT_PRIs,
-                            this->query_.get ());
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("?%") ACE_TEXT_PRIs, this->query_.get ());
     }
   return 0;
 }
@@ -752,9 +744,7 @@ ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
   size_t const size = this->url_size (1);
 
   ACE_TCHAR *raw_buffer {};
-  ACE_ALLOCATOR_RETURN (raw_buffer,
-                        reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
-                        -1);
+  ACE_ALLOCATOR_RETURN (raw_buffer, reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)), -1);
   URL_String buffer (raw_buffer);
   if (this->addr_to_string (buffer.get (), size, 1) == -1)
   {
@@ -843,9 +833,7 @@ ACE_FTP_Addr::url_size (int flags) const
 }
 
 int
-ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
-                              size_t size,
-                              int flags) const
+ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer, size_t size, int flags) const
 {
   if (size < this->url_size (flags))
   {
@@ -861,9 +849,7 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     }
   if (this->password_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT (":%") ACE_TEXT_PRIs,
-                            this->password_.get ());
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT (":%") ACE_TEXT_PRIs, this->password_.get ());
     }
 
   if (this->user_ != nullptr)
@@ -882,9 +868,7 @@ ACE_FTP_Addr::addr_to_string (ACE_TCHAR *buffer,
     }
   if (this->path_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n,
-                            ACE_TEXT ("/%") ACE_TEXT_PRIs,
-                            this->path_.get ());
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("/%") ACE_TEXT_PRIs, this->path_.get ());
     }
   return 0;
 }
@@ -1026,9 +1010,7 @@ ACE_Mailto_Addr::set (const ACE_TCHAR *user,
   this->headers_ = std::move (headers_copy);
   size_t const size = this->url_size (1);
   ACE_TCHAR *raw_buffer {};
-  ACE_ALLOCATOR_RETURN (raw_buffer,
-                        reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
-                        -1);
+  ACE_ALLOCATOR_RETURN (raw_buffer, reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)), -1);
   URL_String buffer (raw_buffer);
   if (this->addr_to_string (buffer.get (), size, 1) == -1)
   {
@@ -1110,12 +1092,10 @@ ACE_Mailto_Addr::addr_to_string (ACE_TCHAR *buffer,
 
   size_t n = ACE_OS::sprintf (buffer,
                               ACE_TEXT ("mailto:%") ACE_TEXT_PRIs
-                              ACE_TEXT ("@%") ACE_TEXT_PRIs,
-                              this->user_.get (), this->hostname_.get ());
+                              ACE_TEXT ("@%") ACE_TEXT_PRIs, this->user_.get (), this->hostname_.get ());
   if (this->headers_ != nullptr)
     {
-      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("?%") ACE_TEXT_PRIs,
-                            this->headers_.get ());
+      n += ACE_OS::sprintf (buffer + n, ACE_TEXT ("?%") ACE_TEXT_PRIs, this->headers_.get ());
     }
 
   return 0;

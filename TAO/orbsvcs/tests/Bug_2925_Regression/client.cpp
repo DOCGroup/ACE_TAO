@@ -95,9 +95,7 @@ public:
 
             this->hello_->say_hello (c);
 
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("%02d>>; "),
-                        c));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02d>>; "), c));
 
             test_sleep (CLIENT_SLEEP_TIME);
           }
@@ -132,12 +130,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 2;
       }
 
-      CORBA::Object_var miop_ref =
-        orb->string_to_object (options.ior_file.c_str ());
+      CORBA::Object_var miop_ref = orb->string_to_object (options.ior_file.c_str ());
 
       // create Hello reference
-      Test::Hello_var hello =
-        Test::Hello::_unchecked_narrow (miop_ref.in ());
+      Test::Hello_var hello = Test::Hello::_unchecked_narrow (miop_ref.in ());
 
       if (CORBA::is_nil (hello.in ()))
       {
@@ -152,23 +148,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         TAO::Utils::PolicyList_Destroyer policy_list (1);
         policy_list.length (1);
 
-        CORBA::Policy_var client_network_policy =
-          orb->_create_policy (TAO::CLIENT_NETWORK_PRIORITY_TYPE);
+        CORBA::Policy_var client_network_policy = orb->_create_policy (TAO::CLIENT_NETWORK_PRIORITY_TYPE);
 
-        TAO::NetworkPriorityPolicy_var nw_priority =
-          TAO::NetworkPriorityPolicy::_narrow (client_network_policy.in ());
+        TAO::NetworkPriorityPolicy_var nw_priority = TAO::NetworkPriorityPolicy::_narrow (client_network_policy.in ());
 
         nw_priority->request_diffserv_codepoint (request_dscp);
 
         nw_priority->reply_diffserv_codepoint (reply_dscp);
 
-        nw_priority->network_priority_model (
-          TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
+        nw_priority->network_priority_model (TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
 
         policy_list[0] = TAO::NetworkPriorityPolicy::_duplicate (nw_priority.in ());
 
-        over_ridden_object =
-          hello->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
+        over_ridden_object = hello->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
       }
 
       hello = Test::Hello::_unchecked_narrow (over_ridden_object.in ());

@@ -24,7 +24,6 @@ private:
   ACE_QoS_Session_Factory &factory_;
 };
 
-using QoS_Session_Ptr =
-  std::unique_ptr<ACE_QoS_Session, QoS_Session_Deleter>;
+using QoS_Session_Ptr = std::unique_ptr<ACE_QoS_Session, QoS_Session_Deleter>;
 
 #endif /* ACE_EXAMPLES_QOS_SESSION_PTR_H */

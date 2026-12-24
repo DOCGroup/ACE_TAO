@@ -1185,8 +1185,7 @@ ACE_OS::mkstemp_emulation (ACE_TCHAR * s)
   // greatly slowing down this mkstemp() implementation.  It is more
   // practical to limit the search space to UTF-8 / ASCII characters
   // (i.e. 127 characters).
-  constexpr float MAX_VAL =
-    static_cast<float> ((std::numeric_limits<char>::max) ());
+  constexpr float MAX_VAL = static_cast<float> ((std::numeric_limits<char>::max) ());
 
   // Use high-order bits rather than low-order ones (e.g. rand() %
   // MAX_VAL).  See Numerical Recipes in C: The Art of Scientific

@@ -21,10 +21,7 @@ Dispatcher_Task::initialize ()
     case FIFO_DISPATCHING:
       {
       ACE_Message_Queue<ACE_SYNCH> *queue {};
-      ACE_NEW_RETURN (
-          queue,
-          ACE_Message_Queue<ACE_SYNCH>,
-          -1);
+      ACE_NEW_RETURN (queue, ACE_Message_Queue<ACE_SYNCH>, -1);
       this->owned_queue_.reset (queue);
       break;
       }
@@ -41,10 +38,7 @@ Dispatcher_Task::initialize ()
                       -1);
       std::unique_ptr<ACE_Deadline_Message_Strategy> strategy (strategy_raw);
       ACE_Dynamic_Message_Queue<ACE_SYNCH> *deadline_queue {};
-      ACE_NEW_RETURN (
-          deadline_queue,
-          ACE_Dynamic_Message_Queue<ACE_SYNCH> (*strategy),
-          -1);
+      ACE_NEW_RETURN (deadline_queue, ACE_Dynamic_Message_Queue<ACE_SYNCH> (*strategy), -1);
       // The queue owns the strategy after successful construction.
       strategy.release ();
       this->owned_queue_.reset (deadline_queue);
@@ -63,10 +57,7 @@ Dispatcher_Task::initialize ()
                       -1);
       std::unique_ptr<ACE_Laxity_Message_Strategy> strategy (strategy_raw);
       ACE_Dynamic_Message_Queue<ACE_SYNCH> *laxity_queue {};
-      ACE_NEW_RETURN (
-           laxity_queue,
-           ACE_Dynamic_Message_Queue<ACE_SYNCH> (*strategy),
-           -1);
+      ACE_NEW_RETURN (laxity_queue, ACE_Dynamic_Message_Queue<ACE_SYNCH> (*strategy), -1);
       // The queue owns the strategy after successful construction.
       strategy.release ();
       this->owned_queue_.reset (laxity_queue);
@@ -82,9 +73,7 @@ Dispatcher_Task::initialize ()
   if (this->allocator_ == nullptr)
     {
       Dispatch_Queue_Item_Allocator *allocator {};
-      ACE_NEW_RETURN (allocator,
-                      Dispatch_Queue_Item_Allocator (ALLOC_POOL_CHUNKS),
-                      -1);
+      ACE_NEW_RETURN (allocator, Dispatch_Queue_Item_Allocator (ALLOC_POOL_CHUNKS), -1);
       this->owned_allocator_.reset (allocator);
       this->allocator_ = allocator;
     }
@@ -115,8 +104,7 @@ Dispatcher_Task::svc ()
         }
 
       ACE_Message_Block_Unique_Ptr const message_block (mb);
-      Dispatch_Queue_Item * const qitem =
-        dynamic_cast<Dispatch_Queue_Item*> (message_block.get ());
+      Dispatch_Queue_Item * const qitem = dynamic_cast<Dispatch_Queue_Item*> (message_block.get ());
 
       if (qitem == nullptr)
         {
@@ -198,8 +186,7 @@ int Dispatcher_Task::discard_pending_commands ()
         }
 
       ACE_Message_Block_Unique_Ptr const message_block (mb);
-      Dispatch_Queue_Item * const qitem =
-        dynamic_cast<Dispatch_Queue_Item*> (message_block.get ());
+      Dispatch_Queue_Item * const qitem = dynamic_cast<Dispatch_Queue_Item*> (message_block.get ());
       if (qitem != nullptr)
         {
           Dispatch_Command * const command = qitem->command ();

@@ -77,9 +77,7 @@ public:
    * symbol that we will used to dynamically obtain the servant
    * pointer.
    */
-  bool parse_string (ACE_TCHAR const *s,
-                     ACE_TString &dllname,
-                     ACE_TString &create_symbol) const;
+  bool parse_string (ACE_TCHAR const *s, ACE_TString &dllname, ACE_TString &create_symbol) const;
 
   /// A reference to the ORB.
   CORBA::ORB_var orb_;

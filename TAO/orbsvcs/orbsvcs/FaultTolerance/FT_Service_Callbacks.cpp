@@ -41,8 +41,7 @@ TAO_FT_Service_Callbacks::select_profile (TAO_MProfile const& mprofile,
       tagged_component.tag = IOP::TAG_FT_PRIMARY;
 
       // Get the tagged component from the  profile
-      TAO_Tagged_Components const& pfile_tagged =
-        current_profile->tagged_components ();
+      TAO_Tagged_Components const& pfile_tagged = current_profile->tagged_components ();
 
       // Search for the TaggedComponent that we want
       if (pfile_tagged.get_component (tagged_component) == 1)
@@ -73,8 +72,7 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr const obj)
        cnt < count;
        ++cnt)
     {
-      TAO_Profile * const profile =
-        obj->_stubobj ()->base_profiles ().get_profile (cnt);
+      TAO_Profile * const profile = obj->_stubobj ()->base_profiles ().get_profile (cnt);
 
       if (profile != nullptr)
       {
@@ -90,8 +88,7 @@ TAO_Service_Callbacks::Profile_Equivalence
 TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* const this_p,
                                                  TAO_Profile const* const that_p)
 {
-  TAO_Tagged_Components const& this_comp =
-    this_p->tagged_components ();
+  TAO_Tagged_Components const& this_comp = this_p->tagged_components ();
 
   TAO_Tagged_Components const& that_comp =
     that_p->tagged_components ();

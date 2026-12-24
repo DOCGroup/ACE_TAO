@@ -18,11 +18,7 @@ class UDP_Client_i
 : public ACE_Task_Base
 {
 public:
-  UDP_Client_i (CORBA::ORB_ptr orb,
-                UDP_ptr udp,
-                UDP_ptr udpHandler,
-                unsigned int msec,
-                size_t iterations);
+  UDP_Client_i (CORBA::ORB_ptr orb, UDP_ptr udp, UDP_ptr udpHandler, unsigned int msec, size_t iterations);
   ~UDP_Client_i () override = default;
   UDP_Client_i (UDP_Client_i const &) = delete;
   UDP_Client_i (UDP_Client_i &&) = delete;

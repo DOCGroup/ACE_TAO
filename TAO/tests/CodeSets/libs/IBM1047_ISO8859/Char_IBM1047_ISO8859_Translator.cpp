@@ -41,9 +41,7 @@ IBM1047_ISO8859::read_string (ACE_InputCDR& in,
     {
       x = nullptr;
       ACE_CDR::Char *buffer {};
-      ACE_NEW_RETURN (buffer,
-                      ACE_CDR::Char[len],
-                      false);
+      ACE_NEW_RETURN (buffer, ACE_CDR::Char[len], false);
       std::unique_ptr<ACE_CDR::Char[]> owned_buffer (buffer);
 
       if (!this->read_char_array (in, buffer, len))
@@ -82,9 +80,7 @@ IBM1047_ISO8859::read_char_array (ACE_InputCDR &in, ACE_CDR::Char *x, ACE_CDR::U
 ACE_CDR::Boolean
 IBM1047_ISO8859::write_char (ACE_OutputCDR &out, ACE_CDR::Char x)
 {
-  return this->write_1 (out,
-                        reinterpret_cast<ACE_CDR::Octet const *> (
-                          &from_IBM1047[static_cast<unsigned char> (x)]));
+  return this->write_1 (out, reinterpret_cast<ACE_CDR::Octet const *> (&from_IBM1047[static_cast<unsigned char> (x)]));
 }
 
 ACE_CDR::Boolean

@@ -156,13 +156,10 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
   // Print a message when data is recv'd on stdin...
   Stdout stdout_handler (reactor);
   Stdin const stdin_handler (stdout_handler);
-  reactor.register_handler (std::addressof (stdin_handler),
-                            ACE_Event_Handler::READ_MASK);
+  reactor.register_handler (std::addressof (stdin_handler), ACE_Event_Handler::READ_MASK);
 
   // Print a message every 10 seconds.
-  if (reactor.schedule_timer (std::addressof (stdin_handler), nullptr,
-                              ACE_Time_Value (10),
-                              ACE_Time_Value (10)) == -1)
+  if (reactor.schedule_timer (std::addressof (stdin_handler), nullptr, ACE_Time_Value (10), ACE_Time_Value (10)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

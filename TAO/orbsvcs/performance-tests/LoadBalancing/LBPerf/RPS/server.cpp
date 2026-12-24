@@ -133,8 +133,7 @@ join_object_group (CORBA::ORB_ptr orb, CosLoadBalancing::LoadManager_ptr lm, Por
             {
               CORBA::ULong len = 1;
 
-              PortableGroup::Properties & strategy_props =
-                strategy_info.props;
+              PortableGroup::Properties & strategy_props = strategy_info.props;
 
               if (!ACE::is_equal (reject_threshold, (CORBA::Float)0.0))
                 {

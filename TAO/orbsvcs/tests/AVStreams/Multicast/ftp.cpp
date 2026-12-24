@@ -84,16 +84,14 @@ FTP_Client_StreamEndPoint::get_callback (char const *,
 }
 
 int
-FTP_Client_StreamEndPoint::set_protocol_object (char const *,
-                                                TAO_AV_Protocol_Object *object)
+FTP_Client_StreamEndPoint::set_protocol_object (char const *, TAO_AV_Protocol_Object *object)
 {
   this->callback_.set_protocol_object (object);
   return 0;
 }
 
 void
-FTP_Client_StreamEndPoint::set_flow_handler (char const *flowname,
-                                             TAO_AV_Flow_Handler *handler)
+FTP_Client_StreamEndPoint::set_flow_handler (char const *flowname, TAO_AV_Flow_Handler *handler)
 {
   TAO_Base_StreamEndPoint::set_flow_handler (flowname, handler);
 
@@ -108,8 +106,7 @@ FTP_Client_StreamEndPoint::set_flow_handler (char const *flowname,
   }
 }
 
-Endpoint_Reactive_Strategy::Endpoint_Reactive_Strategy (CORBA::ORB_ptr orb,
-                                                        PortableServer::POA_ptr poa)
+Endpoint_Reactive_Strategy::Endpoint_Reactive_Strategy (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
 {
   this->init (orb, poa);
 }

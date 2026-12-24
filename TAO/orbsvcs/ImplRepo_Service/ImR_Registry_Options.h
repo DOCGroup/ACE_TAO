@@ -16,8 +16,7 @@ namespace ImR_Registry_Options
         return ERROR_INVALID_DATA;
       }
     DWORD const bytes = static_cast<DWORD> ((length + 1) * sizeof (ACE_TCHAR));
-    return ACE_TEXT_RegSetValueEx (key, name, 0, REG_SZ,
-                                   reinterpret_cast<BYTE const *> (value), bytes);
+    return ACE_TEXT_RegSetValueEx (key, name, 0, REG_SZ, reinterpret_cast<BYTE const *> (value), bytes);
   }
 
   inline bool

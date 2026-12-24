@@ -182,8 +182,7 @@ supplier (void *dummy)
       if (msiz != 0)
         {
           std::memset (mb_p->rd_ptr (), 0, msiz);
-          size_t const message_length =
-            (std::min) (std::strlen (message), msiz - 1);
+          size_t const message_length = (std::min) (std::strlen (message), msiz - 1);
           std::memcpy (mb_p->rd_ptr (), message, message_length);
         }
       mb_p->length (msiz);
@@ -319,14 +318,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // spawn the two threads.
   char supplier_message[] = "hello";
 
-  if (ACE_Thread_Manager::instance ()->spawn (consumer, nullptr,
-                                             THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (consumer, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
     }
 
-  else if (ACE_Thread_Manager::instance ()->spawn (supplier, supplier_message,
-                                                  THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (supplier, supplier_message, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
     }

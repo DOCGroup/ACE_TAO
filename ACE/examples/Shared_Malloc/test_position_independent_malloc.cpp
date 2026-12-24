@@ -59,9 +59,7 @@ initialize (TEST_MALLOC *allocator)
   data1->i3_ = 333;
 
   void *gap {};
-  ACE_ALLOCATOR_RETURN (gap,
-                        allocator->malloc (256),
-                        nullptr);
+  ACE_ALLOCATOR_RETURN (gap, allocator->malloc (256), nullptr);
 
   allocator->free (gap);
 
@@ -150,18 +148,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Create an allocator.
   TEST_MALLOC *raw_allocator {};
-  ACE_NEW_RETURN (raw_allocator,
-                  TEST_MALLOC (ACE_TEXT("test_file"),
-                               ACE_TEXT("test_lock"),
-                               &options),
-                  1);
+  ACE_NEW_RETURN (raw_allocator, TEST_MALLOC (ACE_TEXT("test_file"), ACE_TEXT("test_lock"), &options), 1);
   std::unique_ptr<TEST_MALLOC> allocator (raw_allocator);
   void *data {};
 
   // This is the first time in, so we allocate the memory and bind it
   // to the name "foo".
-  if (allocator->find ("foo",
-                       data) == -1)
+  if (allocator->find ("foo", data) == -1)
     {
       data = initialize (allocator.get ());
 

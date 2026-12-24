@@ -65,8 +65,7 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-    CORBA::Object_var const poa_object (
-      this->mv_orb_->resolve_initial_references ("RootPOA"));
+    CORBA::Object_var const poa_object (this->mv_orb_->resolve_initial_references ("RootPOA"));
 
     this->mv_root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
     if (CORBA::is_nil (this->mv_root_poa_.in ()))
@@ -97,8 +96,7 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
 #if defined (ACE_HAS_THREADS)
   this->mp_barrier_ = std::make_unique<ACE_Thread_Barrier> (thread_count + 1);
 
-  this->activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
-                  thread_count);
+  this->activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, thread_count);
   this->mp_barrier_->wait ();
 #endif
 

@@ -82,8 +82,7 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 
       if (this->pid_file_name_ != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> pid (
-            ACE_OS::fopen (this->pid_file_name_, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> pid (ACE_OS::fopen (this->pid_file_name_, "w"), ACE_OS::fclose);
           if (pid != nullptr)
             {
               ACE_OS::fprintf (pid.get (), "%ld\n",

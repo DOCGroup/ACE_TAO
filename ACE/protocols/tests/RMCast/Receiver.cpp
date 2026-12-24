@@ -82,9 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       {
         received[msg.sn] = 1;
 
-        if (std::memcmp (expected_msg.payload,
-                         msg.payload,
-                         payload_size * sizeof (short)) != 0)
+        if (std::memcmp (expected_msg.payload, msg.payload, payload_size * sizeof (short)) != 0)
         {
           damaged[msg.sn] = 1;
         }

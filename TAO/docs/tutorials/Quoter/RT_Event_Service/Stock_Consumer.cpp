@@ -6,15 +6,13 @@ void
 Stock_Consumer::connect (RtecEventChannelAdmin::EventChannel_ptr event_channel,
                          RtecEventChannelAdmin::ConsumerQOS const &subscriptions)
 {
-  RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin (
-    event_channel->for_consumers ());
+  RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin (event_channel->for_consumers ());
 
   this->supplier_proxy_ =
     consumer_admin->obtain_push_supplier ();
 
   RtecEventComm::PushConsumer_var myself (this->_this ());
-  this->supplier_proxy_->connect_push_consumer (myself.in (),
-                                                subscriptions);
+  this->supplier_proxy_->connect_push_consumer (myself.in (), subscriptions);
 }
 
 void

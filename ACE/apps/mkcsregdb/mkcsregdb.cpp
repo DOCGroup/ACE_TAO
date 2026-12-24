@@ -254,8 +254,7 @@ csdb_generator::read_from (char const *srcfile)
                   {
                     ++ptr;
                   }
-                ACE_CDR::UShort const tmp =
-                  static_cast<ACE_CDR::UShort> (std::strtoul (ptr, &ptr, 16));
+                ACE_CDR::UShort const tmp = static_cast<ACE_CDR::UShort> (std::strtoul (ptr, &ptr, 16));
                 if (*ptr != '\0' && *ptr != ':')
                   {
                     char emsg [100];
@@ -291,8 +290,7 @@ csdb_generator::read_from (char const *srcfile)
             }
           {
             char *end {};
-            entry_.max_bytes_ =
-              static_cast<ACE_CDR::UShort> (std::strtol (this->line_data_, &end, 10));
+            entry_.max_bytes_ = static_cast<ACE_CDR::UShort> (std::strtol (this->line_data_, &end, 10));
             if (*end != '\0')
               {
                 fail ("invalid max_bytes");
@@ -333,9 +331,7 @@ csdb_generator::init_output (char const *srcfile)
       ACE_ERROR_RETURN ((LM_ERROR, "Unable to convert generation time\n"), -1);
     }
   std::array<char, 26> generation_time {};
-  if (ACE_OS::asctime_r (&local_time,
-                         generation_time.data (),
-                         static_cast<int> (generation_time.size ())) == nullptr)
+  if (ACE_OS::asctime_r (&local_time, generation_time.data (), static_cast<int> (generation_time.size ())) == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Unable to format generation time\n"), -1);
     }

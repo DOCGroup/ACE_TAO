@@ -69,8 +69,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ++TAO_debug_level;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       TimeoutObj_var const timeout_var = TimeoutObj::_narrow (object.in ());
 
@@ -109,11 +108,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       AMI_TimeoutObjHandler_var const timeoutHandler_var = AMI_TimeoutObjHandler::_narrow (object_act.in ());
 
       // Instantiate client
-      TimeoutClient client (orb.in (),
-                            timeout_var.in (),
-                            timeoutHandler_var.in (),
-                            timeoutHandler_i,
-                            options.msec);
+      TimeoutClient client (orb.in (), timeout_var.in (), timeoutHandler_var.in (), timeoutHandler_i, options.msec);
 
       client.activate ();
 

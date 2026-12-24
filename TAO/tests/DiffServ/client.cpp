@@ -9,10 +9,7 @@ constexpr TAO::DiffservCodepoint dscp_af22 {0x14};
 constexpr TAO::DiffservCodepoint dscp_af23 {0x16};
 
 static int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            ACE_TString &ior,
-            int &iterations)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior, int &iterations)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:n:"));
   int option {};
@@ -60,8 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize and obtain reference to the Test object.
       CORBA::Object_var const client_object = orb->string_to_object (ior.c_str ());
 
-      Test_var server =
-        Test::_narrow (client_object.in ());
+      Test_var server = Test::_narrow (client_object.in ());
 
       CORBA::PolicyList policy_list;
       policy_list.length (1);
@@ -71,14 +67,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO::NetworkPriorityPolicy_var const nw_priority =
         TAO::NetworkPriorityPolicy::_narrow (client_network_policy.in ());
 
-      nw_priority->request_diffserv_codepoint (
-           dscp_af22);
+      nw_priority->request_diffserv_codepoint (dscp_af22);
 
-      nw_priority->reply_diffserv_codepoint (
-           dscp_af23);
+      nw_priority->reply_diffserv_codepoint (dscp_af23);
 
-      nw_priority->network_priority_model (
-        TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
+      nw_priority->network_priority_model (TAO::CLIENT_PROPAGATED_NETWORK_PRIORITY);
 
       policy_list[0] = TAO::NetworkPriorityPolicy::_duplicate (nw_priority.in ());
 

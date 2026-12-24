@@ -153,9 +153,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static void
-send_batch (TAO_Notify_Tests_SequencePushSupplier& supplier,
-            int batch_id,
-            int num_events)
+send_batch (TAO_Notify_Tests_SequencePushSupplier& supplier, int batch_id, int num_events)
 {
   CosNotification::EventBatch events;
   events.length (BATCH_SIZE);
@@ -183,9 +181,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   PortableServer::POA_ptr poa,
                   TAO_Notify_Tests_SequencePushSupplier*& supplier)
 {
-  ACE_NEW_THROW_EX (supplier,
-                    TAO_Notify_Tests_SequencePushSupplier (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_SequencePushSupplier (), CORBA::NO_MEMORY ());
   supplier->init (poa);
   supplier->connect (admin);
 }
@@ -205,8 +201,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       Supplier_Options const& options = client.options ();
 
-      CosNotifyChannelAdmin::EventChannel_var const ec =
-        client.create_event_channel ("MyEventChannel", false);
+      CosNotifyChannelAdmin::EventChannel_var const ec = client.create_event_channel ("MyEventChannel", false);
       CosNotification::QoSProperties qos (1);
       qos.length (1);
       qos[0].name = CORBA::string_dup (CosNotification::OrderPolicy);

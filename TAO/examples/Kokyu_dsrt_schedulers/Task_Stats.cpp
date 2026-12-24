@@ -34,8 +34,7 @@ Task_Stats::init (size_t max_samples)
 void
 Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (file_name, ACE_TEXT ("w")), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (file_name, ACE_TEXT ("w")), ACE_OS::fclose);
 
   if (!output_file)
     {

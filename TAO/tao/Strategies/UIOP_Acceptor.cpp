@@ -270,21 +270,15 @@ TAO_UIOP_Acceptor::open_i (char const *rendezvous,
                            ACE_Reactor *reactor)
 {
   TAO_UIOP_CREATION_STRATEGY *creation_strategy {};
-  ACE_NEW_RETURN (creation_strategy,
-                  TAO_UIOP_CREATION_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (creation_strategy, TAO_UIOP_CREATION_STRATEGY (this->orb_core_), -1);
   this->creation_strategy_.reset (creation_strategy);
 
   TAO_UIOP_CONCURRENCY_STRATEGY *concurrency_strategy {};
-  ACE_NEW_RETURN (concurrency_strategy,
-                  TAO_UIOP_CONCURRENCY_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (concurrency_strategy, TAO_UIOP_CONCURRENCY_STRATEGY (this->orb_core_), -1);
   this->concurrency_strategy_.reset (concurrency_strategy);
 
   TAO_UIOP_ACCEPT_STRATEGY *accept_strategy {};
-  ACE_NEW_RETURN (accept_strategy,
-                  TAO_UIOP_ACCEPT_STRATEGY (this->orb_core_),
-                  -1);
+  ACE_NEW_RETURN (accept_strategy, TAO_UIOP_ACCEPT_STRATEGY (this->orb_core_), -1);
   this->accept_strategy_.reset (accept_strategy);
 
   ACE_UNIX_Addr addr;

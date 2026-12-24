@@ -244,8 +244,7 @@ ACE_RAPI_Session::ACE_RAPI_Session ()
 
 /// Open a RAPI QoS session [dest IP, dest port, Protocol ID].
 int
-ACE_RAPI_Session::open (ACE_INET_Addr const &dest_addr,
-                        ACE_Protocol_ID protocol_id)
+ACE_RAPI_Session::open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id)
 {
   char buf [BUFSIZ];
   dest_addr.addr_to_string (buf,
@@ -672,8 +671,7 @@ ACE_GQoS_Session::ACE_GQoS_Session ()
 
 /// Open a GQoS session [dest IP, dest port, Protocol ID].
 int
-ACE_GQoS_Session::open (ACE_INET_Addr const &dest_addr,
-                        ACE_Protocol_ID protocol_id)
+ACE_GQoS_Session::open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id)
 {
   this->dest_addr_ = dest_addr;
   this->protocol_id_ = protocol_id;

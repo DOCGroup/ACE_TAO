@@ -134,8 +134,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
     }
   else
     {
-      std::unique_ptr<ACE_Command_Base> command =
-        make_esf_command<Connected_Command> (this, proxy);
+      std::unique_ptr<ACE_Command_Base> command = make_esf_command<Connected_Command> (this, proxy);
       proxy->_incr_refcnt ();
       if (this->command_queue_.enqueue_tail (command.get ()) == -1)
         {
@@ -162,8 +161,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
     }
   else
     {
-      std::unique_ptr<ACE_Command_Base> command =
-        make_esf_command<Reconnected_Command> (this, proxy);
+      std::unique_ptr<ACE_Command_Base> command = make_esf_command<Reconnected_Command> (this, proxy);
       proxy->_incr_refcnt ();
       if (this->command_queue_.enqueue_tail (command.get ()) == -1)
         {
@@ -189,8 +187,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
     }
   else
     {
-      std::unique_ptr<ACE_Command_Base> command =
-        make_esf_command<Disconnected_Command> (this, proxy);
+      std::unique_ptr<ACE_Command_Base> command = make_esf_command<Disconnected_Command> (this, proxy);
       if (this->command_queue_.enqueue_tail (command.get ()) == -1)
         {
           throw CORBA::NO_MEMORY ();
@@ -213,8 +210,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::shutdown ()
     }
   else
     {
-      std::unique_ptr<ACE_Command_Base> command =
-        make_esf_command<Shutdown_Command> (this);
+      std::unique_ptr<ACE_Command_Base> command = make_esf_command<Shutdown_Command> (this);
       if (this->command_queue_.enqueue_tail (command.get ()) == -1)
         {
           throw CORBA::NO_MEMORY ();

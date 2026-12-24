@@ -95,14 +95,11 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
         = this->orb_->object_to_string(obj.in());
 
       ACE_TString const filename = servant_name + ACE_TEXT(".ior");
-      std::unique_ptr<FILE, int (*) (FILE *)> ior_file (
-        ACE_OS::fopen(filename.c_str(), ACE_TEXT("w")), ACE_OS::fclose);
+      std::unique_ptr<FILE, int (*) (FILE *)> ior_file (ACE_OS::fopen(filename.c_str(), ACE_TEXT("w")), ACE_OS::fclose);
 
       if (!ior_file)
         {
-          ACE_ERROR((LM_ERROR,
-                     ACE_TEXT("(%P|%t) Cannot open output file (%s) for writing IOR."),
-                     filename.c_str()));
+          ACE_ERROR((LM_ERROR, ACE_TEXT("(%P|%t) Cannot open output file (%s) for writing IOR."), filename.c_str()));
           throw TestException();
         }
       ACE_DEBUG((LM_DEBUG,
@@ -155,8 +152,7 @@ FooServantList::deactivate_servant ()
               ACE_DEBUG((LM_DEBUG, "(%P|%t)FooServantList::deactivate_servant "
                 "deactivate %uth servant\n", i + 1));
 
-              PortableServer::ObjectId_var id =
-                poa_->servant_to_id (safe_servants_[i].in ());
+              PortableServer::ObjectId_var id = poa_->servant_to_id (safe_servants_[i].in ());
 
               poa_->deactivate_object (id.in ());
 

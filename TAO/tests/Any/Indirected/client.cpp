@@ -18,10 +18,7 @@ dump_cdr (TAO_OutputCDR const &cdr,
       if (cdr.length () > dump_limit)
         {
           ACE_HEX_DUMP ((LM_INFO, cdr.buffer (), dump_limit, first_message));
-          ACE_HEX_DUMP ((LM_INFO,
-                         cdr.buffer () + dump_limit,
-                         cdr.length () - dump_limit,
-                         second_message));
+          ACE_HEX_DUMP ((LM_INFO, cdr.buffer () + dump_limit, cdr.length () - dump_limit, second_message));
         }
       else
         {

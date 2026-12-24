@@ -36,8 +36,7 @@ public:
   /// query for a specific factory using a constraint
   CORBA::Object_ptr query (std::string const & constraint);
 
-  static constexpr char const GENERIC_FACTORY_INTERFACE_REPOSITORY_ID[] =
-    "IDL:omg.org/CosLifeCycle/GenericFactory:1.0";
+  static constexpr char const GENERIC_FACTORY_INTERFACE_REPOSITORY_ID[] = "IDL:omg.org/CosLifeCycle/GenericFactory:1.0";
 private:
   TAO_Service_Type_Repository repository_;
   std::unique_ptr<TAO_Trader_Factory::TAO_TRADER> trader_ptr_ {};

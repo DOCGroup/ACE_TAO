@@ -82,8 +82,7 @@ void Tree_Example::iterate_forward ()
   for (Tree<int, DataElement>::iterator iter = tree_.begin ();
        iter != tree_.end (); ++iter)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"),
-                  (*iter).item ().getData ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ().getData ()));
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 }
@@ -97,8 +96,7 @@ void Tree_Example::iterate_reverse ()
          = tree_.rbegin ();
        iter != tree_.rend (); ++iter)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"),
-                  (*iter).item ().getData ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).item ().getData ()));
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 }

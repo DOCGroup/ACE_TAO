@@ -8,8 +8,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContext_var const naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
       CosNaming::Name name {};
       name.length (1);
       name[0].id = CORBA::string_dup ("MessengerService");
@@ -28,13 +27,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       CORBA::String_var message = CORBA::string_dup ("Where can I get TAO?");
-      messenger->send_message ("person@company.com",
-                               "OCI's Distribution of TAO",
-                               message.inout ());
+      messenger->send_message ("person@company.com", "OCI's Distribution of TAO", message.inout ());
       message = CORBA::string_dup ("I need TAO now.");
-      messenger->send_message ("person@company.com",
-                               "OCI's Distribution of TAO",
-                               message.inout ());
+      messenger->send_message ("person@company.com", "OCI's Distribution of TAO", message.inout ());
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

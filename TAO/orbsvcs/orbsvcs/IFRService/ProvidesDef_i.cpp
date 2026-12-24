@@ -42,9 +42,7 @@ TAO_ProvidesDef_i::describe_i ()
                                            );
 
   ACE_TString base_type_id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("base_type"),
-                                            base_type_id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("base_type"), base_type_id);
   pd.interface_type = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (base_type_id.fast_rep ()));
 
   CORBA::Contained::Description *retval {};
@@ -71,15 +69,9 @@ CORBA::InterfaceDef_ptr
 TAO_ProvidesDef_i::interface_type_i ()
 {
   ACE_TString holder;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("base_type"),
-                                            holder);
-  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                            holder.fast_rep (),
-                                            holder);
-  CORBA::Object_var obj =
-    TAO_IFR_Service_Utils::path_to_ir_object (holder,
-                                              this->repo_);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("base_type"), holder);
+  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), holder.fast_rep (), holder);
+  CORBA::Object_var obj = TAO_IFR_Service_Utils::path_to_ir_object (holder, this->repo_);
 
   return CORBA::InterfaceDef::_narrow (obj.in ());
 }
@@ -97,31 +89,20 @@ TAO_ProvidesDef_i::interface_type (CORBA::InterfaceDef_ptr interface_type)
 void
 TAO_ProvidesDef_i::interface_type_i (CORBA::InterfaceDef_ptr interface_type)
 {
-  this->repo_->config ()->remove_value (this->section_key_,
-                                        ACE_TEXT ("base_type"));
+  this->repo_->config ()->remove_value (this->section_key_, ACE_TEXT ("base_type"));
 
   if (CORBA::is_nil (interface_type))
     {
       return;
     }
 
-  char const *tmp =
-    TAO_IFR_Service_Utils::reference_to_path (interface_type);
+  char const *tmp = TAO_IFR_Service_Utils::reference_to_path (interface_type);
 
   ACE_Configuration_Section_Key new_key;
-  this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                       ACE_TEXT_CHAR_TO_TCHAR (tmp),
-                                       new_key,
-                                       false);
+  this->repo_->config ()->expand_path (this->repo_->root_key (), ACE_TEXT_CHAR_TO_TCHAR (tmp), new_key, false);
 
   ACE_TString holder;
-  this->repo_->config ()->get_string_value (new_key,
-                                            ACE_TEXT ("id"),
-                                            holder);
+  this->repo_->config ()->get_string_value (new_key, ACE_TEXT ("id"), holder);
 
-  this->repo_->config ()->set_string_value (
-                              this->section_key_,
-                              ACE_TEXT ("base_type"),
-                              holder
-                            );
+  this->repo_->config ()->set_string_value (this->section_key_, ACE_TEXT ("base_type"), holder );
 }

@@ -6,8 +6,7 @@ AppHelper::ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR con
 {
   CORBA::String_var ior = orb->object_to_string (obj);
 
-  std::unique_ptr<FILE, int (*) (FILE *)> ior_file (
-    ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_file (ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
 
   if (!ior_file)
     {

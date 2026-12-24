@@ -24,8 +24,7 @@ Server_Request_Interceptor::destroy ()
 }
 
 void
-Server_Request_Interceptor::receive_request_service_contexts (
-    PortableInterceptor::ServerRequestInfo_ptr)
+Server_Request_Interceptor::receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr)
 {
 }
 
@@ -65,8 +64,7 @@ Server_Request_Interceptor::receive_request (
           CORBA::Object_var const obj = orb->string_to_object (this->iorstr_.in ());
 
           bool expected_forwarded {};
-          if (this->request_forwarded_.compare_exchange_strong (
-                expected_forwarded, true))
+          if (this->request_forwarded_.compare_exchange_strong (expected_forwarded, true))
             {
               ACE_DEBUG ((LM_DEBUG,
                           "SERVER (%P|%t) Request will be forwarded "

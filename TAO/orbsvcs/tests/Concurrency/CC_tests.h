@@ -97,8 +97,7 @@ public:
    * before calling this method. The name is the name the lock will be
    * registered under in the naming service.
    */
-  Test_Setup_LockSet (CC_naming_service *naming_service,
-                      std::string const &name);
+  Test_Setup_LockSet (CC_naming_service *naming_service, std::string const &name);
   ~Test_Setup_LockSet () override = default;
   Test_Setup_LockSet (Test_Setup_LockSet const &) = delete;
   Test_Setup_LockSet (Test_Setup_LockSet &&) = delete;
@@ -127,8 +126,7 @@ public:
    * before calling this method. The name is the name the lock will be
    * looked up under in the naming service.
    */
-  Test_Use_Already_Created_LockSet (CC_naming_service *naming_service,
-                                   std::string const &name);
+  Test_Use_Already_Created_LockSet (CC_naming_service *naming_service, std::string const &name);
   ~Test_Use_Already_Created_LockSet () override = default;
   Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet const &) = delete;
   Test_Use_Already_Created_LockSet (Test_Use_Already_Created_LockSet &&) = delete;
@@ -157,8 +155,7 @@ public:
    * before calling this method. The name is the name the lock will be
    * looked up under in the naming service.
    */
-  Test_Unlock_Already_Created_LockSet (CC_naming_service *naming_service,
-                                       std::string const &name);
+  Test_Unlock_Already_Created_LockSet (CC_naming_service *naming_service, std::string const &name);
   ~Test_Unlock_Already_Created_LockSet () override = default;
   Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet const &) = delete;
   Test_Unlock_Already_Created_LockSet (Test_Unlock_Already_Created_LockSet &&) = delete;
@@ -183,8 +180,7 @@ class Test_Release_Not_Held_Lock : public CC_Test
 {
 public:
   /// The naming service must be initialized before the test is created.
-  Test_Release_Not_Held_Lock (CC_naming_service *naming_service,
-                              CosConcurrencyControl::lock_mode mode);
+  Test_Release_Not_Held_Lock (CC_naming_service *naming_service, CosConcurrencyControl::lock_mode mode);
   ~Test_Release_Not_Held_Lock () override = default;
   Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock const &) = delete;
   Test_Release_Not_Held_Lock (Test_Release_Not_Held_Lock &&) = delete;

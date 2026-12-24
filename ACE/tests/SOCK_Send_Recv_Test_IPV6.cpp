@@ -129,11 +129,7 @@ client (void *arg)
   u_char buffer2[255];
   // Give it a chance to get here
   ACE_OS::sleep (2);
-  len = cli_stream.recv (4,
-                         buffer2,
-                         150,
-                         buffer2 + 150,
-                         105);
+  len = cli_stream.recv (4, buffer2, 150, buffer2 + 150, 105);
   if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,
@@ -256,13 +252,7 @@ server (void *arg)
   //
   // Send the buffer back, using send (size_t n, ...) in 3 pieces.
 
-  len = sock_str.send (6,
-                       buffer,
-                       42,
-                       buffer + 42,
-                       189,
-                       buffer + 231,
-                       24);
+  len = sock_str.send (6, buffer, 42, buffer + 42, 189, buffer + 231, 24);
   ACE_TEST_ASSERT (len == 255);
 
   //*******************   TEST 3   ******************************

@@ -253,10 +253,8 @@ set_nominal_temp (CCS::TempType new_temp)
       // If ICP_set () failed, read this thermostat's minimum and
       // maximum so we can initialize the BadTemp exception.
       CCS::Thermostat::BtData btd;
-      check_icp_status (ICP_get (m_anum, "MIN_TEMP",
-                                 &btd.min_permitted, sizeof (btd.min_permitted)));
-      check_icp_status (ICP_get (m_anum, "MAX_TEMP",
-                                 &btd.max_permitted, sizeof (btd.max_permitted)));
+      check_icp_status (ICP_get (m_anum, "MIN_TEMP", &btd.min_permitted, sizeof (btd.min_permitted)));
+      check_icp_status (ICP_get (m_anum, "MAX_TEMP", &btd.max_permitted, sizeof (btd.max_permitted)));
       btd.requested = new_temp;
       btd.error_msg = CORBA::string_dup (new_temp > btd.max_permitted ? "Too hot" : "Too cold");
       throw CCS::Thermostat::BadTemp (btd);
@@ -414,10 +412,8 @@ create_thermostat (CCS::AssetType anum,
           // If ICP_set () failed, read this thermostat's minimum
           // and maximum so we can initialize the BadTemp exception.
           CCS::Thermostat::BtData btd;
-          check_icp_status (ICP_get (anum, "MIN_TEMP",
-                                     &btd.min_permitted, sizeof (btd.min_permitted)));
-          check_icp_status (ICP_get (anum, "MAX_TEMP",
-                                     &btd.max_permitted, sizeof (btd.max_permitted)));
+          check_icp_status (ICP_get (anum, "MIN_TEMP", &btd.min_permitted, sizeof (btd.min_permitted)));
+          check_icp_status (ICP_get (anum, "MAX_TEMP", &btd.max_permitted, sizeof (btd.max_permitted)));
           btd.requested = temp;
           btd.error_msg = CORBA::string_dup (temp > btd.max_permitted ? "Too hot" : "Too cold");
           throw CCS::Thermostat::BadTemp (btd);
@@ -542,8 +538,7 @@ find (CCS::Controller::SearchSeq & slist)
             : slist[i].key.model_desc ();
 
           // Find first matching device  (if any).
-          where = std::find_if (m_assets.cbegin (), m_assets.cend (),
-                           StrFinder (sc, search_str));
+          where = std::find_if (m_assets.cbegin (), m_assets.cend (), StrFinder (sc, search_str));
 
           // While there are matches...
           while (where != m_assets.cend ())
@@ -566,8 +561,7 @@ find (CCS::Controller::SearchSeq & slist)
               ++num_found;
 
               // Find next matching device with this key.
-              where = std::find_if (++where, m_assets.cend (),
-                               StrFinder (sc, search_str));
+              where = std::find_if (++where, m_assets.cend (), StrFinder (sc, search_str));
             }
         }
     }
@@ -712,8 +706,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Create a controller and set static m_ctrl member
       // for thermostats and thermometers.
       char const * const asset_file = std::getenv ("CCS_ASSETS");
-      Controller_impl ctrl_servant (ccs_poa.in (),
-                                    asset_file == nullptr ? "/tmp/CCS_assets" : asset_file);
+      Controller_impl ctrl_servant (ccs_poa.in (), asset_file == nullptr ? "/tmp/CCS_assets" : asset_file);
       Thermometer_impl::m_ctrl = std::addressof (ctrl_servant);
 
       // Create a reference for the controller and
@@ -736,8 +729,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       // Instantiate the servant locator for devices.
-      PortableServer::ServantManager_var locator =
-        new DeviceLocator_impl (std::addressof (ctrl_servant));
+      PortableServer::ServantManager_var locator = new DeviceLocator_impl (std::addressof (ctrl_servant));
 
       // Set servant locator.
       ccs_poa->set_servant_manager (locator.in ());

@@ -39,8 +39,7 @@ TAO_CSD_Strategy_Repository::find (std::string const &name)
 }
 
 int
-TAO_CSD_Strategy_Repository::add_strategy (std::string const &name,
-                                           CSD_Framework::Strategy_ptr strat)
+TAO_CSD_Strategy_Repository::add_strategy (std::string const &name, CSD_Framework::Strategy_ptr strat)
 {
   Strategy_Node *node {};
   ACE_NEW_RETURN (node, Strategy_Node (name, strat), -1);

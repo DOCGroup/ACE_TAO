@@ -660,9 +660,7 @@ spawn_threads (ACCEPTOR *acceptor,
   for (i = 0; i < n_servers; ++i)
     {
       ACE_NEW_RETURN (server_name[i], ACE_TCHAR[32], -1);
-      ACE_OS::sprintf (server_name[i],
-                       ACE_TEXT ("server%d"),
-                       i);
+      ACE_OS::sprintf (server_name[i], ACE_TEXT ("server%d"), i);
       stack_size[i] = 40000;
       ACE_NEW_RETURN (stack[i], char[stack_size[i]], -1);
 

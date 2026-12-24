@@ -13,10 +13,7 @@ Web_Server::Iterator_Factory_ptr
 get_iterator (CORBA::ORB_ptr orb);
 
 // Perform file requests
-void invoke_requests (int argc,
-                      ACE_TCHAR *argv[],
-                      std::atomic<int>& request_count,
-                      Web_Server::Iterator_Factory_ptr f);
+void invoke_requests (int argc, ACE_TCHAR *argv[], std::atomic<int>& request_count, Web_Server::Iterator_Factory_ptr f);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -147,10 +144,7 @@ get_iterator (CORBA::ORB_ptr o)
   return factory;
 }
 
-void invoke_requests (int argc,
-                      ACE_TCHAR *argv[],
-                      std::atomic<int>& request_count,
-                      Web_Server::Iterator_Factory_ptr f)
+void invoke_requests (int argc, ACE_TCHAR *argv[], std::atomic<int>& request_count, Web_Server::Iterator_Factory_ptr f)
 {
   Web_Server::Iterator_Factory_var factory =
     Web_Server::Iterator_Factory::_duplicate (f);

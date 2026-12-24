@@ -168,9 +168,7 @@ Obj_Module::add_source(char const *p, bool imports_only)
 }
 
 void
-Obj_Module::populate_sig_list (Sig_List &siglist,
-                               size_t lines,
-                               ACE_Message_Block &buffer)
+Obj_Module::populate_sig_list (Sig_List &siglist, size_t lines, ACE_Message_Block &buffer)
 {
   ACE_Message_Block *buf {&buffer};
   char *c;

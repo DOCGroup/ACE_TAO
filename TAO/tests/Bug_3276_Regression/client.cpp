@@ -4,8 +4,7 @@
 #include "tao/ORB_Constants.h"
 
 int
-parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&proxy_ior,
-            ACE_TCHAR const *&control_ior)
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&proxy_ior, ACE_TCHAR const *&control_ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:c:"));
   int option {};

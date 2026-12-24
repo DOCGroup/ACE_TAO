@@ -162,10 +162,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
       char buf[64] {};
       ACE_OS::sprintf (buf, "thread_%lx", ACE_Utils::truncate_cast<long> ((intptr_t)this));
 
-      this->orb_var_ =
-        CORBA::ORB_init (this->argc_,
-                         this->argv_.data (),
-                         buf);
+      this->orb_var_ = CORBA::ORB_init (this->argc_, this->argv_.data (), buf);
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
@@ -180,8 +177,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
                             -1);
         }
 
-      CORBA::Object_var object_var =
-        this->orb_var_->string_to_object (this->object_key_.c_str ());
+      CORBA::Object_var object_var = this->orb_var_->string_to_object (this->object_key_.c_str ());
 
       if (CORBA::is_nil (object_var.in ()))
         {

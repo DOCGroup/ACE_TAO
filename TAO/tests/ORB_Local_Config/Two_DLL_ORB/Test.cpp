@@ -42,8 +42,7 @@ testLoadingTwoOrbs (int, ACE_TCHAR *argv[])
       return -1;
     }
 
-  if (ACE_Service_Config::current ()->open (new_argv.argc (),
-                                              new_argv.argv ()) == -1)
+  if (ACE_Service_Config::current ()->open (new_argv.argc (), new_argv.argv ()) == -1)
     {
       if (errno == ENOENT)
       {

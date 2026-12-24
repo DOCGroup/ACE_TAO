@@ -294,22 +294,16 @@ ACE_Log_Record::print (ACE_TCHAR const host_name[],
 #else
       ACE_NEW_RETURN (verbose_msg, ACE_TCHAR[MAXVERBOSELOGMSGLEN], -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-      std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> const safe_verbose_msg (
-        verbose_msg);
+      std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> const safe_verbose_msg (verbose_msg);
 
-      int result = this->format_msg (host_name, verbose_flag,
-                                     safe_verbose_msg.get (),
-                                     MAXVERBOSELOGMSGLEN);
+      int result = this->format_msg (host_name, verbose_flag, safe_verbose_msg.get (), MAXVERBOSELOGMSGLEN);
 
       if (result == 0)
         {
           if (fp != nullptr)
             {
-              int const verbose_msg_len = static_cast<int> (
-                ACE_OS::strlen (safe_verbose_msg.get ()));
-              int const fwrite_result = ACE_OS::fprintf (fp,
-                                                         ACE_TEXT ("%") ACE_TEXT_PRIs,
-                                                         safe_verbose_msg.get ());
+              int const verbose_msg_len = static_cast<int> (ACE_OS::strlen (safe_verbose_msg.get ()));
+              int const fwrite_result = ACE_OS::fprintf (fp, ACE_TEXT ("%") ACE_TEXT_PRIs, safe_verbose_msg.get ());
               // We should have written everything
               if (fwrite_result != verbose_msg_len)
                 {
@@ -403,9 +397,7 @@ ACE_Log_Record::print (ACE_TCHAR const host_name[],
       ACE_NEW_RETURN (verbose_msg, ACE_TCHAR[MAXVERBOSELOGMSGLEN], -1);
       std::unique_ptr<ACE_TCHAR[]> const safe_verbose_msg (verbose_msg);
 
-      int const result = this->format_msg (host_name, verbose_flag,
-                                           safe_verbose_msg.get (),
-                                           MAXVERBOSELOGMSGLEN);
+      int const result = this->format_msg (host_name, verbose_flag, safe_verbose_msg.get (), MAXVERBOSELOGMSGLEN);
 
       if (result == 0)
         {

@@ -44,9 +44,7 @@ Job_i::work (CORBA::ULong work)
 
   while (work != 0)
     {
-      ACE::is_prime (prime_number,
-                     2,
-                     prime_number / 2);
+      ACE::is_prime (prime_number, 2, prime_number / 2);
       --work;
     }
 }

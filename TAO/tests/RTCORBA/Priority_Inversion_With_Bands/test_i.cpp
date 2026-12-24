@@ -18,8 +18,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
   this->rt_current_ =
     RTCORBA::Current::_narrow (object.in ());
 
-  this->work_iterations_in_one_sec_ =
-    this->estimate_iterations ();
+  this->work_iterations_in_one_sec_ = this->estimate_iterations ();
 }
 
 void

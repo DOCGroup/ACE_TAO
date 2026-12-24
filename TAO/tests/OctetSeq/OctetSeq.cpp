@@ -364,8 +364,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   options.low, options.high, options.step, options.iterations));
 
       // Create a "big" buffer and fill it up.
-      std::unique_ptr<char[]> const buf =
-        std::make_unique<char[]> (options.high);
+      std::unique_ptr<char[]> const buf = std::make_unique<char[]> (options.high);
       CORBA::Long const l = 0xdeadbeef;
       for (int i {}; i < options.high / static_cast<int> (sizeof (l)); ++i)
         {

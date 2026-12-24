@@ -931,8 +931,7 @@ ACE_WFMO_Reactor_Handler_Repository::make_changes_in_suspension_infos ()
               if (i < last_valid_slot)
                 {
                   // Struct copy
-                  this->current_suspended_info_[i] =
-                    this->current_suspended_info_[last_valid_slot];
+                  this->current_suspended_info_[i] = this->current_suspended_info_[last_valid_slot];
                 }
               this->current_suspended_info_[last_valid_slot].reset ();
               --this->suspended_handles_;

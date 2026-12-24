@@ -172,10 +172,7 @@ create_object (RTPortableServer::POA_ptr poa,
         ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
       if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Cannot open output file for writing IOR: %s"),
-                             filename),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR: %s"), filename), -1);
         }
 
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
@@ -187,9 +184,7 @@ create_object (RTPortableServer::POA_ptr poa,
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb,
-        Server_Options const &options);
+  Task (ACE_Thread_Manager &thread_manager, CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -233,8 +228,7 @@ Task::svc ()
 
       CORBA::PolicyList poa_policy_list;
       poa_policy_list.length (2);
-      poa_policy_list[0] = rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
-                                                                 this->options_.poa_priority);
+      poa_policy_list[0] = rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED, this->options_.poa_priority);
       poa_policy_list[1] = root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
       PortableServer::POA_var const child_poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);

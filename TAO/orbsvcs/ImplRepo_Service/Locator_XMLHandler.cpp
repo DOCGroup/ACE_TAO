@@ -103,8 +103,7 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
                 }
               else if (name == PID_TAG)
                 {
-                  this->si_->pid =
-                    ACE_OS::atoi (attrs->getValue (index));
+                  this->si_->pid = ACE_OS::atoi (attrs->getValue (index));
                 }
               else
                 {
@@ -119,8 +118,7 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
     if (attrs != 0 && attrs->getLength () >= 3)
       {
       size_t index {};
-        ACE_CString const aname =
-          ACE_TEXT_ALWAYS_CHAR(attrs->getValue (index++));
+        ACE_CString const aname = ACE_TEXT_ALWAYS_CHAR(attrs->getValue (index++));
         ACE_TString const token_str = attrs->getValue (index++);
         long token = ACE_OS::atoi (token_str.c_str ());
         ACE_CString const ior =
@@ -167,9 +165,7 @@ Locator_XMLHandler::endElement (const ACEXML_Char*,
     convertEnvList (this->env_vars_, this->si_->env_vars);
     convertPeerList (this->peer_list_, this->si_->peers);
 
-    this->repo_.load_server (this->si_.release (),
-                             this->server_started_,
-                             this->extra_params_);
+    this->repo_.load_server (this->si_.release (), this->server_started_, this->extra_params_);
   }
   // activator info is handled in the startElement
 }

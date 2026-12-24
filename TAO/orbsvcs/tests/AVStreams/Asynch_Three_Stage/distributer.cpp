@@ -161,31 +161,22 @@ Distributer::init (int argc, ACE_TCHAR *argv[])
   this->connection_manager_.load_ep_addr (ACE_TEXT_ALWAYS_CHAR (this->options_.addr_file.c_str ()));
 
   TAO_MMDevice *sender_mmdevice_servant {};
-  ACE_NEW_RETURN (sender_mmdevice_servant,
-                  TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)),
-                  -1);
+  ACE_NEW_RETURN (sender_mmdevice_servant, TAO_MMDevice (std::addressof (this->sender_endpoint_strategy_)), -1);
 
   // Servant Reference Counting to manage lifetime
-  PortableServer::ServantBase_var safe_sender_mmdevice =
-    sender_mmdevice_servant;
+  PortableServer::ServantBase_var safe_sender_mmdevice = sender_mmdevice_servant;
 
-  AVStreams::MMDevice_var distributer_sender_mmdevice =
-    sender_mmdevice_servant->_this ();
+  AVStreams::MMDevice_var distributer_sender_mmdevice = sender_mmdevice_servant->_this ();
 
   TAO_MMDevice *receiver_mmdevice_servant {};
-  ACE_NEW_RETURN (receiver_mmdevice_servant,
-                  TAO_MMDevice (std::addressof (this->receiver_endpoint_strategy_)),
-                  -1);
+  ACE_NEW_RETURN (receiver_mmdevice_servant, TAO_MMDevice (std::addressof (this->receiver_endpoint_strategy_)), -1);
 
-  PortableServer::ServantBase_var safe_receiver_mmdevice =
-    receiver_mmdevice_servant;
+  PortableServer::ServantBase_var safe_receiver_mmdevice = receiver_mmdevice_servant;
 
-  AVStreams::MMDevice_var distributer_receiver_mmdevice =
-    receiver_mmdevice_servant->_this ();
+  AVStreams::MMDevice_var distributer_receiver_mmdevice = receiver_mmdevice_servant->_this ();
 
   // Bind to receivers.
-  this->connection_manager_.bind_to_receivers (this->options_.distributer_name,
-                                               distributer_sender_mmdevice.in ());
+  this->connection_manager_.bind_to_receivers (this->options_.distributer_name, distributer_sender_mmdevice.in ());
 
   // Connect to receivers
   this->connection_manager_.connect_to_receivers (distributer_sender_mmdevice.in ());

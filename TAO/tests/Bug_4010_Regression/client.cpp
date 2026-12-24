@@ -8,11 +8,7 @@
 #include <string>
 
 int
-parse_args (int argc,
-            ACE_TCHAR *argv[],
-            std::basic_string<ACE_TCHAR> &ior,
-            int &iterations,
-            int &timeout)
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior, int &iterations, int &timeout)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:t:"));
   int option {};
@@ -77,8 +73,7 @@ public:
         ACE_DEBUG ((LM_DEBUG,
                     "\n(%P|%t) - handling timeout with %d iterations left\n",
                     this->iterations_left_ + 1));
-        CORBA::Object_var const tmp =
-          this->orb_->string_to_object (this->ior_.c_str ());
+        CORBA::Object_var const tmp = this->orb_->string_to_object (this->ior_.c_str ());
 
         Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 

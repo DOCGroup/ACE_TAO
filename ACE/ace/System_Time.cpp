@@ -41,9 +41,7 @@ ACE_System_Time::ACE_System_Time (ACE_TCHAR const *poolname)
     }
   else
     {
-      ACE_OS::strsncpy (this->poolname_,
-                        poolname,
-                        std::size (this->poolname_));
+      ACE_OS::strsncpy (this->poolname_, poolname, std::size (this->poolname_));
     }
 
   ALLOCATOR *shmem {};

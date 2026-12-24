@@ -469,8 +469,7 @@ TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator >> (std::string &str)
 {
   int bufSize {};
-  std::string::size_type const max_buf_len =
-    (std::numeric_limits<std::string::size_type>::max) ();
+  std::string::size_type const max_buf_len = (std::numeric_limits<std::string::size_type>::max) ();
   int const max_int = (std::numeric_limits<int>::max) ();
   switch (std::fscanf (fl_, "%d\n", std::addressof (bufSize)))
     {
@@ -491,10 +490,7 @@ TAO::Storable_FlatFileStream::operator >> (std::string &str)
     int const strSize = bufSize + 1; // Account for newline
     std::unique_ptr<char[]> const str_array = std::make_unique<char[]> (strSize);
     str_array[0] = '\0';
-    if (ACE_OS::fgets (str_array.get (),
-                    strSize,
-                    this->fl_) == nullptr
-        && bufSize != 0)
+    if (ACE_OS::fgets (str_array.get (), strSize, this->fl_) == nullptr && bufSize != 0)
       {
         this->throw_on_read_error (badbit);
       }
@@ -892,12 +888,7 @@ TAO::Storable_FlatFileFactory::create_stream (std::string const &file, char cons
 {
   TAO::Storable_Base *stream {};
   std::string const path = this->directory_ + "/" + file;
-  ACE_NEW_RETURN (stream,
-                  TAO::Storable_FlatFileStream(path,
-                                               mode,
-                                               this->use_backup_,
-                                               this->retry_on_ebadf_),
-                  nullptr);
+  ACE_NEW_RETURN (stream, TAO::Storable_FlatFileStream(path, mode, this->use_backup_, this->retry_on_ebadf_), nullptr);
   return stream;
 }
 

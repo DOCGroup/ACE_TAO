@@ -414,9 +414,7 @@ TAO_AV_UDP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
     {
       this->flowname_ = entry->flowname ();
       ACE_INET_Addr *address {};
-      ACE_NEW_RETURN (address,
-                    ACE_INET_Addr ("0"),
-                    -1);
+      ACE_NEW_RETURN (address, ACE_INET_Addr ("0"), -1);
       this->address_.reset (address);
     }
 
@@ -498,9 +496,7 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
                       TAO_AV_Flow_Handler *control_flow_handler {};
 
                       ACE_INET_Addr *control_inet_address {};
-                      ACE_NEW_RETURN (control_inet_address,
-                                      ACE_INET_Addr ("0"),
-                                      -1);
+                      ACE_NEW_RETURN (control_inet_address, ACE_INET_Addr ("0"), -1);
                       this->control_inet_address_.reset (control_inet_address);
 
                       TAO_AV_UDP_Connection_Setup::setup(control_flow_handler,
@@ -698,21 +694,16 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                           ACE_TCHAR buf [BUFSIZ];
                           ACE_TString addr_str (ACE_TEXT_CHAR_TO_TCHAR(local_addr->get_host_name ()));
                           addr_str += ACE_TEXT(":");
-                          std::string const port_string =
-                            std::to_string (local_addr->get_port_number () + 1);
+                          std::string const port_string = std::to_string (local_addr->get_port_number () + 1);
                           addr_str += ACE_TEXT_CHAR_TO_TCHAR (port_string.c_str ());
-                          ACE_NEW_RETURN (local_control_addr,
-                                          ACE_INET_Addr (addr_str.c_str ()),
-                                          -1);
+                          ACE_NEW_RETURN (local_control_addr, ACE_INET_Addr (addr_str.c_str ()), -1);
                           local_control_addr->addr_to_string (buf, BUFSIZ);
                         }
 
                       if (entry->control_address () == nullptr)
                         {
                           ACE_INET_Addr *control_inet_address {};
-                          ACE_NEW_RETURN (control_inet_address,
-                                          ACE_INET_Addr ("0"),
-                                          -1);
+                          ACE_NEW_RETURN (control_inet_address, ACE_INET_Addr ("0"), -1);
                           owned_control_inet_addr.reset (control_inet_address);
                           control_inet_addr = owned_control_inet_addr.get ();
                         }
@@ -861,9 +852,7 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
             ACE_OS::perror("SO_RCVBUF");
           }
         }
-      ACE_NEW_RETURN (local_addr,
-                      ACE_INET_Addr ("0", inet_addr->get_type ()),
-                      -1);
+      ACE_NEW_RETURN (local_addr, ACE_INET_Addr ("0", inet_addr->get_type ()), -1);
 
       if (ct == ACCEPTOR)
         {
@@ -891,23 +880,17 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
 #if defined (ACE_HAS_IPV6)
           if (inet_addr->get_type () == AF_INET6)
             {
-              ACE_NEW_RETURN (local_addr,
-                              ACE_INET_Addr (0, "::", AF_INET6),
-                              -1);
+              ACE_NEW_RETURN (local_addr, ACE_INET_Addr (0, "::", AF_INET6), -1);
             }
           else
 #endif /* ACE_HAS_IPV6 */
             {
-              ACE_NEW_RETURN (local_addr,
-                              ACE_INET_Addr (0, "0.0.0.0", AF_INET),
-                              -1);
+              ACE_NEW_RETURN (local_addr, ACE_INET_Addr (0, "0.0.0.0", AF_INET), -1);
             }
         }
 
       TAO_AV_UDP_Flow_Handler *handler;
-      ACE_NEW_RETURN (handler,
-                      TAO_AV_UDP_Flow_Handler,
-                      -1);
+      ACE_NEW_RETURN (handler, TAO_AV_UDP_Flow_Handler, -1);
 
       flow_handler = handler;
 
@@ -933,7 +916,8 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
       {
         return 0;
       }
-      else if (handler->get_socket ()->set_option (SOL_SOCKET, SO_RCVBUF, (void*)&rcvbufsize, sizeof (rcvbufsize)) == -1 &&
+      else if (handler->get_socket ()->set_option (
+                 SOL_SOCKET, SO_RCVBUF, (void*)&rcvbufsize, sizeof (rcvbufsize)) == -1 &&
                errno != ENOTSUP)
       {
         return 0;
@@ -947,10 +931,7 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
       result = handler->get_socket ()->get_local_addr (*local_addr);
 
       ACE_INET_Addr const bound_addr (*local_addr);
-      if (local_addr->set (bound_addr.get_port_number (),
-                           bound_addr.get_host_name (),
-                           1,
-                           bound_addr.get_type ()) != 0)
+      if (local_addr->set (bound_addr.get_port_number (), bound_addr.get_host_name (), 1, bound_addr.get_type ()) != 0)
         {
           local_addr->set (bound_addr);
         }

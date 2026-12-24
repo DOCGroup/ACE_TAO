@@ -13,23 +13,19 @@ struct Client_Options
 };
 
 int
-insecure_invocation_test (CORBA::ORB_ptr orb,
-                          CORBA::Object_ptr obj,
-                          ACE_TCHAR const *ior)
+insecure_invocation_test (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR const *ior)
 {
   // Disable protection for this insecure invocation test.
   const Security::QOP qop = Security::SecQOPNoProtection;
   CORBA::Any no_protection;
   no_protection <<= qop;
-  CORBA::Policy_var policy = orb->create_policy (Security::SecQOPPolicy,
-                                                  no_protection);
+  CORBA::Policy_var policy = orb->create_policy (Security::SecQOPPolicy, no_protection);
   CORBA::PolicyList policy_list (1);
   policy_list.length (1);
   policy_list[0] = CORBA::Policy::_duplicate (policy.in ());
 
   // Create an object reference that uses plain IIOP (i.e. no protection).
-  CORBA::Object_var object = obj->_set_policy_overrides (policy_list,
-                                                          CORBA::SET_OVERRIDE);
+  CORBA::Object_var object = obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
   Foo::Bar_var server = Foo::Bar::_narrow (object.in ());
   if (CORBA::is_nil (server.in ()))
     {
@@ -128,9 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (options.use_certificate)
         {
           // The unprotected invocation should fail with CORBA::NO_PERMISSION.
-          status = insecure_invocation_test (orb.in (),
-                                             object.in (),
-                                             options.ior);
+          status = insecure_invocation_test (orb.in (), object.in (), options.ior);
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("insecure_invocation_test returned <%d>\n"),
                       status));

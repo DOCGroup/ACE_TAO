@@ -477,8 +477,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
     return false;
   }
 
-  using member_array_type = std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                                     CORBA::TypeCode_var>>;
+  using member_array_type = std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
   member_array_type fields (nfields);
 
@@ -912,9 +911,7 @@ TAO::TypeCodeFactory::tc_enum_factory (CORBA::TCKind /* kind */,
     }
 
   using typecode_type = TAO::TypeCode::Enum<
-    CORBA::String_var,
-    std::vector<CORBA::String_var>,
-    TAO::True_RefCount_Policy>;
+    CORBA::String_var, std::vector<CORBA::String_var>, TAO::True_RefCount_Policy>;
 
   ACE_NEW_RETURN (tc,
                   typecode_type (id.in (),
@@ -1193,8 +1190,7 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
     return false;
   }
 
-  using member_array_type = std::vector<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                                    CORBA::TypeCode_var>>;
+  using member_array_type = std::vector<TAO::TypeCode::Value_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
   member_array_type fields (nfields);
 
@@ -1604,14 +1600,10 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
       case CORBA::tk_struct:
         {
           // Set remaining parameters.
-          using member_array_type = std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                                             CORBA::TypeCode_var>>;
+          using member_array_type = std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
           using typecode_type = TAO::TypeCode::Struct<
-            CORBA::String_var,
-            CORBA::TypeCode_var,
-            member_array_type,
-            TAO::True_RefCount_Policy>;
+            CORBA::String_var, CORBA::TypeCode_var, member_array_type, TAO::True_RefCount_Policy>;
 
           typecode_type * const tc_struct = dynamic_cast<typecode_type *>(tc_direct);
           for (size_t j {}; j < len; ++j)
@@ -1661,8 +1653,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
       case CORBA::tk_event:
         {
           // Set remaining parameters.
-          using member_array_type = std::vector<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                                            CORBA::TypeCode_var>>;
+          using member_array_type = std::vector<TAO::TypeCode::Value_Field<CORBA::String_var, CORBA::TypeCode_var>>;
 
           using typecode_type = TAO::TypeCode::Value<CORBA::String_var,
                                                       CORBA::TypeCode_var,

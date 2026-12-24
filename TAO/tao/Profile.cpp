@@ -214,10 +214,7 @@ TAO_Profile::create_tagged_profile ()
     return this->tagged_profile_.get ();
   }
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    guard,
-                    this->tagged_profile_lock_,
-                    this->tagged_profile_.get ());
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->tagged_profile_lock_, this->tagged_profile_.get ());
 
   // .. DCL
   if (!this->tagged_profile_created_)
@@ -605,11 +602,7 @@ TAO_Profile::parse_string (char const *ior)
 {
   if (ior == nullptr || *ior == '\0')
     {
-      throw ::CORBA::INV_OBJREF (
-                   CORBA::SystemException::_tao_minor_code (
-                     0,
-                     EINVAL),
-                   CORBA::COMPLETED_NO);
+      throw ::CORBA::INV_OBJREF (CORBA::SystemException::_tao_minor_code (0, EINVAL), CORBA::COMPLETED_NO);
     }
 
   // Remove the "N.n@" version prefix, if it exists, and verify the

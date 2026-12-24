@@ -52,8 +52,7 @@ XML_Backing_Store::persistent_update(const Activator_Info_Ptr& , bool )
 int
 XML_Backing_Store::persist ()
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> fp (
-    ACE_OS::fopen (this->filename_.c_str (), "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> fp (ACE_OS::fopen (this->filename_.c_str (), "w"), ACE_OS::fclose);
   if (fp == nullptr)
     {
       ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %s\n"),
@@ -125,8 +124,7 @@ XML_Backing_Store::persist (FILE* fp, const Server_Info& info, char const *tag_p
   ACE_CString amodestr =
     ImR_Utils::activationModeToString (info.activation_mode_);
 
-  ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
-    ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::SERVER_INFO_TAG));
+  ACE_OS::fprintf (fp,"%s<%s", tag_prepend, ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::SERVER_INFO_TAG));
   ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::SERVER_TAG), server_id.c_str ());
   ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::POANAME_TAG), pname.c_str ());
   ACE_OS::fprintf (fp, " %s=\"%s\"", ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ACTNAME_TAG), activator.c_str ());
@@ -184,8 +182,7 @@ XML_Backing_Store::persist (FILE* fp,
                             char const *tag_prepend,
                             const NameValues& name_values)
 {
-  ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
-    ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ACTIVATOR_INFO_TAG));
+  ACE_OS::fprintf (fp,"%s<%s", tag_prepend, ACE_TEXT_ALWAYS_CHAR (Locator_XMLHandler::ACTIVATOR_INFO_TAG));
   ACE_CString const name = ACEXML_escape_cstring (info.name);
   ACE_OS::fprintf (fp, " name=\"%s\"", name.c_str ());
   ACE_OS::fprintf (fp," token=\"%d\"", info.token);
@@ -221,9 +218,7 @@ XML_Backing_Store::load_file (ACE_TString const& filename,
                               FILE* open_file)
 {
   ACEXML_FileCharStream* fstm_raw {};
-  ACE_NEW_RETURN (fstm_raw,
-                  ACEXML_FileCharStream,
-                  -1);
+  ACE_NEW_RETURN (fstm_raw, ACEXML_FileCharStream, -1);
   std::unique_ptr<ACEXML_FileCharStream> fstm (fstm_raw);
 
   // use the open_file stream if it is provided

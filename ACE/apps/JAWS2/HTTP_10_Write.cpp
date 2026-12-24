@@ -94,12 +94,7 @@ JAWS_HTTP_10_Write_Task::handle_put (JAWS_Data_Block *data, ACE_Time_Value *)
     {
       if (std::strcmp (info->version (), "HTTP/0.9") == 0)
         {
-          io_ptr->transmit_file (handler_ptr,
-                             info->path (),
-                             "",
-                             0,
-                             "",
-                             0);
+          io_ptr->transmit_file (handler_ptr, info->path (), "", 0, "", 0);
         }
       else
         {

@@ -136,8 +136,7 @@ using ACE_Filecache_Hash =
                           ACE_Hash<ACE_TCHAR const *>,
                           ACE_Equal_To<ACE_TCHAR const *>,
                           ACE_Null_Mutex>;
-using ACE_Filecache_Hash_Entry =
-  ACE_Hash_Map_Entry<ACE_TCHAR const *, ACE_Filecache_Object *>;
+using ACE_Filecache_Hash_Entry = ACE_Hash_Map_Entry<ACE_TCHAR const *, ACE_Filecache_Object *>;
 
 template <>
 ACE_Filecache_Hash_Entry::ACE_Hash_Map_Entry (
@@ -425,10 +424,7 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
     {
     case ACE_Filecache_Object::ACE_WRITING:
       {
-        ACE_WRITE_GUARD_RETURN (ACE_SYNCH_RW_MUTEX,
-                                ace_mon,
-                                hashlock,
-                                nullptr);
+        ACE_WRITE_GUARD_RETURN (ACE_SYNCH_RW_MUTEX, ace_mon, hashlock, nullptr);
 
         file->release ();
 

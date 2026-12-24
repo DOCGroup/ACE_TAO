@@ -59,16 +59,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Oneway_Receiver *new_receiver {};
-      ACE_NEW_RETURN (new_receiver,
-                      Oneway_Receiver (orb.in ()),
-                      1);
+      ACE_NEW_RETURN (new_receiver, Oneway_Receiver (orb.in ()), 1);
       std::unique_ptr<Oneway_Receiver> servant (new_receiver);
       Oneway_Receiver *const receiver_impl = servant.get ();
       PortableServer::ServantBase_var const owner_transfer (servant.release ());
       PortableServer::ObjectId_var const id = root_poa->activate_object (receiver_impl);
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
-      Test::Oneway_Receiver_var const oneway_receiver =
-        Test::Oneway_Receiver::_narrow (object.in ());
+      Test::Oneway_Receiver_var const oneway_receiver = Test::Oneway_Receiver::_narrow (object.in ());
       CORBA::String_var const ior = orb->object_to_string (oneway_receiver.in ());
 
       {

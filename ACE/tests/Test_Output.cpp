@@ -76,8 +76,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
   // Ignore the error value since the directory may already exist.
 
 #if defined (ACE_WIN32) || !defined (ACE_USES_WCHAR)
-  ACE_TCHAR const * const test_dir_env =
-    ACE_OS::getenv (ACE_TEXT ("ACE_TEST_DIR"));
+  ACE_TCHAR const * const test_dir_env = ACE_OS::getenv (ACE_TEXT ("ACE_TEST_DIR"));
   if (test_dir_env != nullptr)
     {
       test_dir = test_dir_env;
@@ -109,9 +108,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
   // This is the only way I could figure out to avoid a console
   // warning about opening an existing file (w/o O_CREAT), or
   // attempting to unlink a non-existent one.
-  ACE_HANDLE fd = ACE_OS::open (temp.c_str (),
-                                O_WRONLY|O_CREAT,
-                                S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH);
+  ACE_HANDLE fd = ACE_OS::open (temp.c_str (), O_WRONLY|O_CREAT, S_IRUSR|S_IWUSR|S_IRGRP|S_IROTH);
   if (fd != ERROR)
     {
       ACE_OS::close (fd);
@@ -127,8 +124,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
 #endif /* ACE_VXWORKS */
 
 # if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
-  this->output_file_->open (ACE_TEXT_ALWAYS_CHAR (temp.c_str ()),
-                            ios::out | (append ? ios::app : ios::trunc));
+  this->output_file_->open (ACE_TEXT_ALWAYS_CHAR (temp.c_str ()), ios::out | (append ? ios::app : ios::trunc));
   if (!this->output_file_->good ())
   {
     return -1;

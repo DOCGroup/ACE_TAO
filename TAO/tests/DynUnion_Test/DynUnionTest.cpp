@@ -60,8 +60,7 @@ static int runDynamic (CORBA::ORB_ptr const orb)
       eseq[0] = CORBA::string_dup ("ALARM_EVENT");
       eseq[1] = CORBA::string_dup ("LOG_EVENT");
 
-      CORBA::TypeCode_var const eventKindTc =
-        orb->create_enum_tc ("IDL:DynAnyTest/EventKind:1.0", "EventKind", eseq);
+      CORBA::TypeCode_var const eventKindTc = orb->create_enum_tc ("IDL:DynAnyTest/EventKind:1.0", "EventKind", eseq);
 
       // Create typecode for EventData. EventKind tc is used.
 
@@ -90,11 +89,9 @@ static int runDynamic (CORBA::ORB_ptr const orb)
 
       // Now create DynUnion
 
-      CORBA::Object_var const obj =
-        orb->resolve_initial_references ("DynAnyFactory");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
 
-      DynamicAny::DynAnyFactory_var const dfact =
-        DynamicAny::DynAnyFactory::_narrow (obj.in ());
+      DynamicAny::DynAnyFactory_var const dfact = DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
       if (CORBA::is_nil (dfact.in ()))
         {
@@ -103,11 +100,9 @@ static int runDynamic (CORBA::ORB_ptr const orb)
                             -1);
         }
 
-      DynamicAny::DynAny_var const dany =
-        dfact->create_dyn_any_from_type_code (eventDataTc.in ());
+      DynamicAny::DynAny_var const dany = dfact->create_dyn_any_from_type_code (eventDataTc.in ());
 
-      DynamicAny::DynUnion_var const dunion =
-        DynamicAny::DynUnion::_narrow (dany.in ());
+      DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
 
       DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 

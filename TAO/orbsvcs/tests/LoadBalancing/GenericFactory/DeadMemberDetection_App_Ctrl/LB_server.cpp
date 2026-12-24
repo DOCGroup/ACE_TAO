@@ -61,8 +61,7 @@ int
 LB_server::write_ior_to_file (char const *ior)
 {
   using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
-  File_Ptr output_file (ACE_OS::fopen (this->options_.group_file, "w"),
-                        ACE_OS::fclose);
+  File_Ptr output_file (ACE_OS::fopen (this->options_.group_file, "w"), ACE_OS::fclose);
 
   if (!output_file)
     {
@@ -145,16 +144,12 @@ LB_server::create_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue const membership_style =
-        PortableGroup::MEMB_APP_CTRL;
+      PortableGroup::MembershipStyleValue const membership_style = PortableGroup::MEMB_APP_CTRL;
       property.val <<= membership_style;
 
-      this->object_group_ = this->lm_->create_object (repository_id,
-                                                      criteria,
-                                                      this->fcid_.out ());
+      this->object_group_ = this->lm_->create_object (repository_id, criteria, this->fcid_.out ());
       this->object_group_created_ = true;
-      CORBA::String_var ior =
-        this->orb_->object_to_string (this->object_group_.in ());
+      CORBA::String_var ior = this->orb_->object_to_string (this->object_group_.in ());
 
       if (this->write_ior_to_file (ior.in ()) == -1)
       {

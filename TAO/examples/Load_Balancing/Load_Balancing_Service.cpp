@@ -53,8 +53,7 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int const init_result = this->orb_manager_.init (argc,
-                                                       argv);
+      int const init_result = this->orb_manager_.init (argc, argv);
       if (init_result == -1)
       {
         return init_result;

@@ -96,9 +96,7 @@ public:
       event_channel_factory->create_channel (initial_qos, initial_admin, channel_id);
     CORBA::String_var const ior = orb_->object_to_string (event_channel.in ());
 
-    std::unique_ptr<FILE, int (*) (FILE *)> ior_file (
-      ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")),
-      ACE_OS::fclose);
+    std::unique_ptr<FILE, int (*) (FILE *)> ior_file (ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), ACE_OS::fclose);
     if (!ior_file)
     {
       throw std::invalid_argument ("Cannot open channel IOR output file");
@@ -113,8 +111,7 @@ public:
     supplier_ = CosEventChannelAdmin::ProxyPushSupplier::_unchecked_narrow (supplier_object.in ());
     id_ = poa_->activate_object (this);
     CORBA::Object_var const consumer_object = poa_->id_to_reference (id_.in ());
-    CosEventComm::PushConsumer_var const consumer =
-      CosEventComm::PushConsumer::_narrow (consumer_object.in ());
+    CosEventComm::PushConsumer_var const consumer = CosEventComm::PushConsumer::_narrow (consumer_object.in ());
     supplier_->connect_push_consumer (consumer.in ());
     connected_ = true;
   }

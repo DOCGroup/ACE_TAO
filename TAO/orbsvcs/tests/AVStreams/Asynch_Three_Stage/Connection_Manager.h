@@ -82,9 +82,7 @@ public:
                                            ACE_Null_Mutex>;
 
   /// Map of flow names to transport endpoint addresses.
-  using EP_Addr = ACE_Hash_Map_Manager<ACE_CString,
-                               Endpoint_Addresses,
-                               ACE_Null_Mutex>;
+  using EP_Addr = ACE_Hash_Map_Manager<ACE_CString, Endpoint_Addresses, ACE_Null_Mutex>;
 
   /// Access the retained receiver devices.
   Receivers &receivers ();

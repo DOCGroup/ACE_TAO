@@ -62,8 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       CORBA::Object_var const naming_object = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContextExt_var const root =
-        CosNaming::NamingContextExt::_narrow (naming_object.in ());
+      CosNaming::NamingContextExt_var const root = CosNaming::NamingContextExt::_narrow (naming_object.in ());
       if (CORBA::is_nil (root.in ()))
         {
           std::cerr << "Nil Naming Context reference" << std::endl;

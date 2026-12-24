@@ -100,17 +100,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Threadpool_Options threadpool_options;
-      threadpool_options.default_thread_priority =
-        get_implicit_thread_CORBA_priority (orb.in ());
+      threadpool_options.default_thread_priority = get_implicit_thread_CORBA_priority (orb.in ());
       for (int i {}; i < options.iterations; ++i)
         {
-          RTCORBA::ThreadpoolId id =
-            create_threadpool (rt_orb.in (), threadpool_options);
+          RTCORBA::ThreadpoolId id = create_threadpool (rt_orb.in (), threadpool_options);
 
           rt_orb->destroy_threadpool (id);
 
-          id =
-            create_threadpool_with_lanes (rt_orb.in (), threadpool_options);
+          id = create_threadpool_with_lanes (rt_orb.in (), threadpool_options);
 
           rt_orb->destroy_threadpool (id);
         }

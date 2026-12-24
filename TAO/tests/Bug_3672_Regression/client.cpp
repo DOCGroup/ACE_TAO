@@ -206,9 +206,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Let the client perform the test in a separate thread
       Handler *handler {};
-      ACE_NEW_RETURN (handler,
-                      Handler (state),
-                      1);
+      ACE_NEW_RETURN (handler, Handler (state), 1);
       // ServantBase_var takes ownership of the allocated callback servant.
       PortableServer::ServantBase_var owner_transfer (handler);
 

@@ -46,11 +46,9 @@ parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 }
 
 static int
-write_ior_to_file (std::basic_string<ACE_TCHAR> const &file_name,
-                   char const *ior)
+write_ior_to_file (std::basic_string<ACE_TCHAR> const &file_name, char const *ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-    ACE_OS::fopen (file_name.c_str (), "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (file_name.c_str (), "w"), ACE_OS::fclose);
   if (!output_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -117,10 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_thread_policy (PortableServer::ORB_CTRL_MODEL);
 
       // Create the firstPOA under the RootPOA.
-      PortableServer::POA_var first_poa =
-        root_poa->create_POA ("firstPOA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var first_poa = root_poa->create_POA ("firstPOA", poa_manager.in (), policies);
 
       policies[2]->destroy ();
 
@@ -129,10 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_thread_policy (PortableServer::SINGLE_THREAD_MODEL);
 
       // Create the secondPOA under the firstPOA.
-      PortableServer::POA_var second_poa =
-        first_poa->create_POA ("secondPOA",
-                               poa_manager.in (),
-                               policies);
+      PortableServer::POA_var second_poa = first_poa->create_POA ("secondPOA", poa_manager.in (), policies);
 
       // Creation of POAs is over. Destroy the Policy objects.
       for (CORBA::ULong i = 0;
@@ -229,10 +221,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Activate third servant using its ObjectID.
-      test_i third_servant (orb.in (),
-                            second_poa.in ());
-      second_poa->activate_object_with_id (third_oid.in (),
-                                           &third_servant);
+      test_i third_servant (orb.in (), second_poa.in ());
+      second_poa->activate_object_with_id (third_oid.in (), &third_servant);
 
       poa_manager->activate ();
 

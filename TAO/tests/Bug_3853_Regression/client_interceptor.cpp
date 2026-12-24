@@ -55,8 +55,7 @@ Echo_Client_Request_Interceptor::send_request (
           server1_shutdownObj->shutdown ();
         }
 
-      CORBA::Object_var const hello_obj =
-        orb->string_to_object (server2_ior.c_str ());
+      CORBA::Object_var const hello_obj = orb->string_to_object (server2_ior.c_str ());
       Demo::HelloWorld_var const hello = Demo::HelloWorld::_narrow (hello_obj.in ());
       if (CORBA::is_nil (hello.in ()))
         {

@@ -93,8 +93,7 @@ Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
 
       child->the_activator (this);
 
-      PortableServer::ServantBase_var servant (
-        new reference_counted_test_i (this->orb_.in (), child.in ()));
+      PortableServer::ServantBase_var servant (new reference_counted_test_i (this->orb_.in (), child.in ()));
 
       child->set_servant (servant.in ());
 
@@ -115,11 +114,9 @@ Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
           this->second_poa_policies_[i]->destroy ();
         }
 
-      PortableServer::ServantBase_var servant (
-        new reference_counted_test_i (this->orb_.in (), child.in ()));
+      PortableServer::ServantBase_var servant (new reference_counted_test_i (this->orb_.in (), child.in ()));
 
-      PortableServer::ObjectId_var oid =
-        PortableServer::string_to_ObjectId ("third test");
+      PortableServer::ObjectId_var oid = PortableServer::string_to_ObjectId ("third test");
 
       child->activate_object_with_id (oid.in (), servant.in ());
 
@@ -158,8 +155,7 @@ parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 }
 
 static int
-write_ior_to_file (std::string const &filename,
-                   char const *ior)
+write_ior_to_file (std::string const &filename, char const *ior)
 {
   std::unique_ptr<FILE, int (*) (FILE *)> output_file (std::fopen (filename.c_str (), "w"), std::fclose);
   if (!output_file)

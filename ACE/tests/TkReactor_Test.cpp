@@ -296,10 +296,7 @@ run_main (int, ACE_TCHAR *[])
                         -1);
     }
 
-  if (reactor.schedule_timer (std::addressof (evh),
-                              "label_var",
-                              ACE_Time_Value (2),
-                              ACE_Time_Value (2))==-1)
+  if (reactor.schedule_timer (std::addressof (evh), "label_var", ACE_Time_Value (2), ACE_Time_Value (2))==-1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          " (%P|%t) can't register with reactor\n"),

@@ -110,8 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int prio {};
   ACE_Sched_Params::Policy const sched_policy = ACE_SCHED_RR;
   int const sched_scope = ACE_SCOPE_THREAD;
-  int const max_prio = ACE_Sched_Params::priority_max (sched_policy,
-                                                       sched_scope);
+  int const max_prio = ACE_Sched_Params::priority_max (sched_policy, sched_scope);
   long flags {};
 
   if (sched_policy == ACE_SCHED_RR)
@@ -161,11 +160,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
 
-      Simple_Server_var server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -178,8 +175,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (options.enable_dynamic_scheduling)
         {
           ACE_DEBUG ((LM_DEBUG, "Dyn Sched enabled\n"));
-          CORBA::Object_var manager_obj =
-            orb->resolve_initial_references ("RTSchedulerManager");
+          CORBA::Object_var manager_obj = orb->resolve_initial_references ("RTSchedulerManager");
 
           TAO_RTScheduler_Manager_var manager =
             TAO_RTScheduler_Manager::_narrow (manager_obj.in ());
@@ -214,13 +210,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TimeBase::TimeT exec_time {};
       long criticality {};
 
-      ORBSVCS_Time::Time_Value_to_TimeT (deadline,
-                                         ACE_OS::gettimeofday () +
-                                         ACE_Time_Value (50,0) );
+      ORBSVCS_Time::Time_Value_to_TimeT (deadline, ACE_OS::gettimeofday () + ACE_Time_Value (50,0) );
 
-      ORBSVCS_Time::Time_Value_to_TimeT (exec_time,
-                                         ACE_OS::gettimeofday () +
-                                         ACE_Time_Value (10,0) );
+      ORBSVCS_Time::Time_Value_to_TimeT (exec_time, ACE_OS::gettimeofday () + ACE_Time_Value (10,0) );
 
       Worker worker1 (orb.in (),
                       server.in (),
@@ -301,12 +293,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               sched_param.criticality = 0;
               sched_param.deadline = 0;
               sched_param.estimated_initial_execution_time = 0;
-              CORBA::Policy_var sched_param_policy =
-                scheduler->create_scheduling_parameter (sched_param);
+              CORBA::Policy_var sched_param_policy = scheduler->create_scheduling_parameter (sched_param);
               CORBA::Policy_ptr implicit_sched_param {};
-              current->begin_scheduling_segment (nullptr,
-                                                 sched_param_policy.in (),
-                                                 implicit_sched_param);
+              current->begin_scheduling_segment (nullptr, sched_param_policy.in (), implicit_sched_param);
             }
 
           ACE_DEBUG ((LM_DEBUG, "(%t): about to call server shutdown\n"));
@@ -389,9 +378,7 @@ Worker::svc ()
       sched_param_policy = scheduler_->create_scheduling_parameter (sched_param);
       CORBA::Policy_ptr implicit_sched_param {};
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):before begin_sched_segment\n"));
-      scheduler_current_->begin_scheduling_segment (nullptr,
-                                                    sched_param_policy.in (),
-                                                    implicit_sched_param);
+      scheduler_current_->begin_scheduling_segment (nullptr, sched_param_policy.in (), implicit_sched_param);
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):after begin_sched_segment\n"));
     }
 

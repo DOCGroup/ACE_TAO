@@ -39,8 +39,7 @@ do_child (ACE_FIFO_Recv &fifo_reader)
 }
 
 static int
-do_parent (ACE_TCHAR const fifo_name[],
-           ACE_TCHAR const input_filename[])
+do_parent (ACE_TCHAR const fifo_name[], ACE_TCHAR const input_filename[])
 {
   ACE_FIFO_Send fifo_sender (fifo_name, O_WRONLY | O_CREAT);
   ssize_t len {};

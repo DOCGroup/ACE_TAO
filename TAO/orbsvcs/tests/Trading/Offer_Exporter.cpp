@@ -59,9 +59,7 @@ TAO_Offer_Exporter::export_to (CosTrading::Register_ptr reg)
             }
 
           TAO_Trader_Test::Printer_var const printer = this->printer_[i]._this ();
-          offer_id = reg->_cxx_export (printer.in (),
-                                       TT_Info::INTERFACE_NAMES[2],
-                                       this->props_printers_[i]);
+          offer_id = reg->_cxx_export (printer.in (), TT_Info::INTERFACE_NAMES[2], this->props_printers_[i]);
 
           if (this->verbose_)
             {
@@ -69,9 +67,7 @@ TAO_Offer_Exporter::export_to (CosTrading::Register_ptr reg)
             }
 
           TAO_Trader_Test::File_System_var const file_system = this->fs_[i]._this ();
-          offer_id = reg->_cxx_export (file_system.in (),
-                                       TT_Info::INTERFACE_NAMES[3],
-                                       this->props_fs_[i]);
+          offer_id = reg->_cxx_export (file_system.in (), TT_Info::INTERFACE_NAMES[3], this->props_fs_[i]);
 
           if (this->verbose_)
             {
@@ -238,9 +234,7 @@ TAO_Offer_Exporter::modify_offers ()
 
           for (CORBA::ULong i {}; i < length; ++i)
             {
-              this->register_->modify (offer_id_seq[i],
-                                       del_list,
-                                       modify_list);
+              this->register_->modify (offer_id_seq[i], del_list, modify_list);
             }
         }
     }

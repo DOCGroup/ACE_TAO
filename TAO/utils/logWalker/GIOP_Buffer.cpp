@@ -455,9 +455,7 @@ GIOP_Buffer::parse_header ()
     {
       return false;
     }
-  this->cdr_ = std::make_unique<ACE_InputCDR> (this->octets_.get (),
-                                               this->cur_size(),
-                                               order, vmaj, this->ver_minor_);
+  this->cdr_ = std::make_unique<ACE_InputCDR> (this->octets_.get (), this->cur_size(), order, vmaj, this->ver_minor_);
   this->cdr_->skip_bytes (8);
   this->payload_start_ = this->cdr_->rd_ptr();
   ACE_CDR::ULong len_ulong;

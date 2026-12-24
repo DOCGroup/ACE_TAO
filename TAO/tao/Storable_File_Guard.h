@@ -29,8 +29,7 @@ namespace TAO
   {
   public:
     Storable_File_Guard () = delete;
-    explicit Storable_File_Guard (bool redundant,
-                                  bool use_backup = Storable_Base::use_backup_default);
+    explicit Storable_File_Guard (bool redundant, bool use_backup = Storable_Base::use_backup_default);
     virtual ~Storable_File_Guard () noexcept(false);
     Storable_File_Guard (Storable_File_Guard const &) = delete;
     Storable_File_Guard (Storable_File_Guard &&) = delete;

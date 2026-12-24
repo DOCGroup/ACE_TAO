@@ -27,9 +27,7 @@ ACE_Time_Value const ACE_Time_Value::zero;
 /// Its primary use is in time computations such as those used by the
 /// dynamic subpriority strategies in the ACE_Dynamic_Message_Queue class.
 /// @note This object requires static construction.
-ACE_Time_Value const ACE_Time_Value::max_time (
-  (std::numeric_limits<time_t>::max) (),
-  ACE_ONE_SECOND_IN_USECS - 1);
+ACE_Time_Value const ACE_Time_Value::max_time ((std::numeric_limits<time_t>::max) (), ACE_ONE_SECOND_IN_USECS - 1);
 
 ACE_Time_Value::ACE_Time_Value () = default;
 
@@ -239,8 +237,7 @@ ACE_Time_Value::operator *= (double d)
   // distinguish the maximum time_t from the next integer.
   static float_type const seconds_limit =
     std::ldexp (float_type {1}, std::numeric_limits<time_t>::digits);
-  static float_type const min_int =
-    (std::numeric_limits<time_t>::min) () - 0.999999;
+  static float_type const min_int = (std::numeric_limits<time_t>::min) () - 0.999999;
 
   if (sec_total >= seconds_limit)
     {

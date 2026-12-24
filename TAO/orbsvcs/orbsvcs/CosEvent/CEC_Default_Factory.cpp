@@ -178,8 +178,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               ACE_TCHAR const *current_arg = arg_shifter.get_current();
-              this->supplier_collection_ =
-                this->parse_collection_arg (current_arg);
+              this->supplier_collection_ = this->parse_collection_arg (current_arg);
               arg_shifter.consume_arg ();
             }
         }

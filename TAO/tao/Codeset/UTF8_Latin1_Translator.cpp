@@ -78,9 +78,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
     {
       x = nullptr;
       ACE_CDR::Char *buffer {};
-      ACE_NEW_RETURN (buffer,
-                      ACE_CDR::Char [len],
-                      false);
+      ACE_NEW_RETURN (buffer, ACE_CDR::Char [len], false);
       std::unique_ptr<ACE_CDR::Char[]> buffer_guard (buffer);
       // pos keeps track of the character position, it will never be
       // greater than len
@@ -102,9 +100,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
       // strings can cause crashes. (See bug 58.)
       x = nullptr;
       ACE_CDR::Char *buffer {};
-      ACE_NEW_RETURN (buffer,
-                      ACE_CDR::Char[1],
-                      false);
+      ACE_NEW_RETURN (buffer, ACE_CDR::Char[1], false);
       std::unique_ptr<ACE_CDR::Char[]> buffer_guard (buffer);
       buffer_guard[0] = '\x00';
       x = buffer_guard.release ();

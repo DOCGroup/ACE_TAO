@@ -12,8 +12,7 @@ class Second_i
   : public virtual POA_Two_Objects_Test::Second
 {
 public:
-  Second_i (CORBA::ORB_ptr const orb,
-            CORBA::ULong len, ACE_Auto_Event &two_way_done);
+  Second_i (CORBA::ORB_ptr const orb, CORBA::ULong len, ACE_Auto_Event &two_way_done);
 
   Two_Objects_Test::Octet_Seq *twoway_method () override;
 

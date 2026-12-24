@@ -78,14 +78,10 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
 
 #if defined (ACE_HAS_IPV6)
   if (this->object_addr_.get_type () == AF_INET6)
-    std::sprintf (buffer, "[%s]:%u",
-                     tmp,
-                     this->port_);
+    std::sprintf (buffer, "[%s]:%u", tmp, this->port_);
   else
 #endif /* ACE_HAS_IPV6 */
-  std::sprintf (buffer, "%s:%u",
-                   tmp,
-                   this->port_);
+  std::sprintf (buffer, "%s:%u", tmp, this->port_);
 
   return 0;
 }
@@ -193,8 +189,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
       if (i < count)
         {
           std::unique_ptr<TAO_Endpoint> tmp_ep (latest->duplicate ());
-          TAO_UIPMC_Endpoint * const next_ep =
-            dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep.get ());
+          TAO_UIPMC_Endpoint * const next_ep = dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep.get ());
           if (next_ep == nullptr)
             {
               return i;
@@ -210,8 +205,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
       !oc->orb_params ()->enforce_pref_interfaces ())
     {
       std::unique_ptr<TAO_Endpoint> tmp_ep (latest->duplicate ());
-      TAO_UIPMC_Endpoint * const next_ep =
-        dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep.get ());
+      TAO_UIPMC_Endpoint * const next_ep = dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep.get ());
       if (next_ep == nullptr)
         {
           return count;

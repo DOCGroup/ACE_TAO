@@ -48,9 +48,7 @@ TAO_Contained_i::destroy_i ()
   ACE_TString container_id;
   ACE_Configuration_Section_Key parent_key;
 
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("container_id"),
-                                            container_id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("container_id"), container_id);
 
   if (container_id.empty ())
     {
@@ -70,15 +68,10 @@ TAO_Contained_i::destroy_i ()
     }
 
   ACE_Configuration_Section_Key defns_key;
-  this->repo_->config ()->open_section (parent_key,
-                                        ACE_TEXT ("defns"),
-                                        false,
-                                        defns_key);
+  this->repo_->config ()->open_section (parent_key, ACE_TEXT ("defns"), false, defns_key);
 
   ACE_TString last_seg = path.substr (path.rfind ('\\') + 1);
-  this->repo_->config ()->remove_section (defns_key,
-                                          last_seg.c_str (),
-                                          true);
+  this->repo_->config ()->remove_section (defns_key, last_seg.c_str (), true);
 }
 
 char *
@@ -116,10 +109,7 @@ void
 TAO_Contained_i::id_i (char const *id)
 {
   ACE_TString tmp;
-  if (this->repo_->config ()->get_string_value (
-                                  this->repo_->repo_ids_key (),
-                                  ACE_TEXT_CHAR_TO_TCHAR (id),
-                                  tmp) == 0)
+  if (this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), ACE_TEXT_CHAR_TO_TCHAR (id), tmp) == 0)
     {
       // Repository id already exists.
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
@@ -127,9 +117,7 @@ TAO_Contained_i::id_i (char const *id)
 
   // Get the old id.
   ACE_TString old_id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT("id"),
-                                            old_id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT("id"), old_id);
 
   ACE_TString path;
 
@@ -143,14 +131,10 @@ TAO_Contained_i::id_i (char const *id)
                                         old_id.c_str ());
 
   // Save our path under the new id.
-  this->repo_->config ()->set_string_value (this->repo_->repo_ids_key (),
-                                            ACE_TEXT_CHAR_TO_TCHAR (id),
-                                            path);
+  this->repo_->config ()->set_string_value (this->repo_->repo_ids_key (), ACE_TEXT_CHAR_TO_TCHAR (id), path);
 
   // Store the new id locally as well.
-  this->repo_->config ()->set_string_value (this->section_key_,
-                                            ACE_TEXT ("id"),
-                                            ACE_TEXT_CHAR_TO_TCHAR (id));
+  this->repo_->config ()->set_string_value (this->section_key_, ACE_TEXT ("id"), ACE_TEXT_CHAR_TO_TCHAR (id));
 }
 
 char *
@@ -217,9 +201,7 @@ TAO_Contained_i::name_i (char const *name)
     }
 
   // Reset the local name.
-  this->repo_->config ()->set_string_value (this->section_key_,
-                                            ACE_TEXT ("name"),
-                                            ACE_TEXT_CHAR_TO_TCHAR (name));
+  this->repo_->config ()->set_string_value (this->section_key_, ACE_TEXT ("name"), ACE_TEXT_CHAR_TO_TCHAR (name));
 
   // Update the absolute name.
   ACE_TString absolute_name;
@@ -230,12 +212,9 @@ TAO_Contained_i::name_i (char const *name)
   absolute_name = absolute_name.substr (0, absolute_name.rfind (':') + 1);
   absolute_name += ACE_TEXT_CHAR_TO_TCHAR (name);
 
-  this->repo_->config ()->set_string_value (this->section_key_,
-                                            ACE_TEXT ("absolute_name"),
-                                            absolute_name);
+  this->repo_->config ()->set_string_value (this->section_key_, ACE_TEXT ("absolute_name"), absolute_name);
 
-  this->contents_name_update (absolute_name,
-                              this->section_key_);
+  this->contents_name_update (absolute_name, this->section_key_);
 }
 
 void
@@ -251,9 +230,7 @@ TAO_Contained_i::version (char const *version)
 void
 TAO_Contained_i::version_i (char const *version)
 {
-  this->repo_->config ()->set_string_value (this->section_key_,
-                                            ACE_TEXT ("version"),
-                                            ACE_TEXT_CHAR_TO_TCHAR (version));
+  this->repo_->config ()->set_string_value (this->section_key_, ACE_TEXT ("version"), ACE_TEXT_CHAR_TO_TCHAR (version));
 }
 
 CORBA::Container_ptr
@@ -270,9 +247,7 @@ CORBA::Container_ptr
 TAO_Contained_i::defined_in_i ()
 {
   ACE_TString container_id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT("container_id"),
-                                            container_id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT("container_id"), container_id);
 
   if (container_id.empty ())
     {
@@ -336,9 +311,7 @@ TAO_Contained_i::describe_i ()
 }
 
 void
-TAO_Contained_i::move (CORBA::Container_ptr new_container,
-                       char const *new_name,
-                       char const *new_version)
+TAO_Contained_i::move (CORBA::Container_ptr new_container, char const *new_name, char const *new_version)
 {
   TAO_IFR_WRITE_GUARD;
 
@@ -375,24 +348,15 @@ TAO_Contained_i::name_exists (char const *name)
                                             container_path);
 
   ACE_Configuration_Section_Key container_key;
-  this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                       container_path,
-                                       container_key,
-                                       false);
+  this->repo_->config ()->expand_path (this->repo_->root_key (), container_path, container_key, false);
 
   ACE_Configuration_Section_Key defns_key;
-  this->repo_->config ()->open_section (container_key,
-                                        ACE_TEXT ("defns"),
-                                        false,
-                                        defns_key);
+  this->repo_->config ()->open_section (container_key, ACE_TEXT ("defns"), false, defns_key);
 
   ACE_TString section_name;
   int index {};
 
-  while (this->repo_->config ()->enumerate_sections (defns_key,
-                                                     index++,
-                                                     section_name)
-          == 0)
+  while (this->repo_->config ()->enumerate_sections (defns_key, index++, section_name) == 0)
   {
     ACE_Configuration_Section_Key defn_key;
     this->repo_->config ()->open_section (defns_key,
@@ -401,9 +365,7 @@ TAO_Contained_i::name_exists (char const *name)
                                           defn_key);
 
     ACE_TString defn_name;
-    this->repo_->config ()->get_string_value (defn_key,
-                                              ACE_TEXT("name"),
-                                              defn_name);
+    this->repo_->config ()->get_string_value (defn_key, ACE_TEXT("name"), defn_name);
 
     if (defn_name == ACE_TEXT_CHAR_TO_TCHAR (name))
       {
@@ -415,25 +377,17 @@ TAO_Contained_i::name_exists (char const *name)
 }
 
 void
-TAO_Contained_i::contents_name_update (ACE_TString stem,
-                                       ACE_Configuration_Section_Key key)
+TAO_Contained_i::contents_name_update (ACE_TString stem, ACE_Configuration_Section_Key key)
 {
   ACE_Configuration_Section_Key defns_key;
-  if (this->repo_->config ()->open_section (key,
-                                            ACE_TEXT ("defns"),
-                                            false,
-                                            defns_key)
-       != 0)
+  if (this->repo_->config ()->open_section (key, ACE_TEXT ("defns"), false, defns_key) != 0)
     {
       return;
     }
 
   int index {};
   ACE_TString sub_section;
-  while (this->repo_->config ()->enumerate_sections (defns_key,
-                                                     index++,
-                                                     sub_section)
-          == 0)
+  while (this->repo_->config ()->enumerate_sections (defns_key, index++, sub_section) == 0)
     {
       ACE_Configuration_Section_Key defn_key;
 
@@ -443,14 +397,10 @@ TAO_Contained_i::contents_name_update (ACE_TString stem,
                                             defn_key);
 
       ACE_TString name;
-      this->repo_->config ()->get_string_value (defn_key,
-                                                ACE_TEXT("name"),
-                                                name);
+      this->repo_->config ()->get_string_value (defn_key, ACE_TEXT("name"), name);
 
       ACE_TString absolute_name = stem + ACE_TEXT ("::") + name;
-      this->repo_->config ()->set_string_value (defn_key,
-                                                ACE_TEXT ("absolute_name"),
-                                                absolute_name);
+      this->repo_->config ()->set_string_value (defn_key, ACE_TEXT ("absolute_name"), absolute_name);
 
       this->contents_name_update (absolute_name,
                                   defn_key);
@@ -471,9 +421,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
 {
   CORBA::Repository_var my_repo = this->repo_->repo_objref ();
 
-  CORBA::DefinitionKind container_dk =
-    TAO_IFR_Service_Utils::reference_to_def_kind (new_container,
-                                                  this->repo_);
+  CORBA::DefinitionKind container_dk = TAO_IFR_Service_Utils::reference_to_def_kind (new_container, this->repo_);
 
   ACE_Configuration_Section_Key container_key;
 
@@ -485,31 +433,22 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
     }
   else
     {
-      ACE_TString container_path (
-          ACE_TEXT_CHAR_TO_TCHAR (TAO_IFR_Service_Utils::reference_to_path (new_container))
-        );
+      ACE_TString container_path (ACE_TEXT_CHAR_TO_TCHAR (TAO_IFR_Service_Utils::reference_to_path (new_container)) );
 
-      this->repo_->config ()->expand_path (this->repo_->root_key (),
-                                           container_path,
-                                           container_key,
-                                           false);
+      this->repo_->config ()->expand_path (this->repo_->root_key (), container_path, container_key, false);
     }
 
-  CORBA::DefinitionKind my_dk =
-    this->def_kind ();
+  CORBA::DefinitionKind my_dk = this->def_kind ();
 
   CORBA::String_var id = this->id_i ();
 
   // If an exception is thrown, this must be restored.
   ACE_TString my_path;
-  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (),
-                                            ACE_TEXT_CHAR_TO_TCHAR (id.in ()),
-                                            my_path);
+  this->repo_->config ()->get_string_value (this->repo_->repo_ids_key (), ACE_TEXT_CHAR_TO_TCHAR (id.in ()), my_path);
 
   // Remove the repo id, because the create_* function call will add it
   // again with a different path value.
-  this->repo_->config ()->remove_value (this->repo_->repo_ids_key (),
-                                        ACE_TEXT_CHAR_TO_TCHAR (id.in ()));
+  this->repo_->config ()->remove_value (this->repo_->repo_ids_key (), ACE_TEXT_CHAR_TO_TCHAR (id.in ()));
 
   // Used for cleanup at the end of this function.
   ACE_Configuration_Section_Key old_section_key = this->section_key_;
@@ -517,8 +456,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
   TAO_Contained_i as_contained (this->repo_);
   as_contained.section_key (container_key);
 
-  CORBA::String_var container_id =
-    as_contained.id_i ();
+  CORBA::String_var container_id = as_contained.id_i ();
 
   ACE_CString new_id (container_id.in ());
   new_id =
@@ -544,9 +482,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
               || container_dk == CORBA::dk_Union
               || container_dk == CORBA::dk_Exception)
             {
-              this->move_pre_process (new_container,
-                                      ACE_TEXT_ALWAYS_CHAR (my_path.c_str ()),
-                                      new_name);
+              this->move_pre_process (new_container, ACE_TEXT_ALWAYS_CHAR (my_path.c_str ()), new_name);
             }
 
           CORBA::EnumDef_var new_defn =
@@ -555,8 +491,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
                                           new_version,
                                           members.in ());
 
-          ACE_CString new_path =
-            TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
+          ACE_CString new_path = TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
           container_impl.update_refs (new_path.c_str ());
 
           break;
@@ -575,18 +510,14 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
                                           new_version,
                                           otype.in ());
 
-          ACE_CString new_path =
-            TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
+          ACE_CString new_path = TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
           container_impl.update_refs (new_path.c_str ());
 
           break;
         }
         case CORBA::dk_Native:
         {
-          CORBA::NativeDef_var new_defn =
-            container_impl.create_native_i (new_id.c_str (),
-                                            new_name,
-                                            new_version);
+          CORBA::NativeDef_var new_defn = container_impl.create_native_i (new_id.c_str (), new_name, new_version);
           break;
         }
         case CORBA::dk_ValueBox:
@@ -603,8 +534,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
                                                new_version,
                                                otype.in ());
 
-          ACE_CString new_path =
-            TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
+          ACE_CString new_path = TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
           container_impl.update_refs (new_path.c_str ());
 
           break;
@@ -614,16 +544,13 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           TAO_StructDef_i impl (this->repo_);
           impl.section_key (this->section_key_);
 
-          CORBA::StructMemberSeq_var members =
-            impl.members_i ();
+          CORBA::StructMemberSeq_var members = impl.members_i ();
 
           if (container_dk == CORBA::dk_Struct
               || container_dk == CORBA::dk_Union
               || container_dk == CORBA::dk_Exception)
             {
-              this->move_pre_process (new_container,
-                                      ACE_TEXT_ALWAYS_CHAR (my_path.c_str ()),
-                                      new_name);
+              this->move_pre_process (new_container, ACE_TEXT_ALWAYS_CHAR (my_path.c_str ()), new_name);
             }
 
           CORBA::StructDef_var new_defn =
@@ -632,8 +559,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
                                             new_version,
                                             members.in ());
 
-          ACE_CString new_path =
-            TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
+          ACE_CString new_path = TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
           container_impl.update_refs (new_path.c_str ());
 
           this->move_contents (new_defn.in ());
@@ -645,11 +571,9 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           TAO_UnionDef_i impl (this->repo_);
           impl.section_key (this->section_key_);
 
-          CORBA::IDLType_var disc_type =
-            impl.discriminator_type_def_i ();
+          CORBA::IDLType_var disc_type = impl.discriminator_type_def_i ();
 
-          CORBA::UnionMemberSeq_var members =
-            impl.members_i ();
+          CORBA::UnionMemberSeq_var members = impl.members_i ();
 
           if (container_dk == CORBA::dk_Struct
               || container_dk == CORBA::dk_Union
@@ -667,8 +591,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
                                            disc_type.in (),
                                            members.in ());
 
-          ACE_CString new_path =
-            TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
+          ACE_CString new_path = TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
           container_impl.update_refs (new_path.c_str ());
 
           this->move_contents (new_defn.in ());
@@ -677,10 +600,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
         }
         case CORBA::dk_Module:
         {
-          CORBA::ModuleDef_var new_defn =
-            container_impl.create_module_i (new_id.c_str (),
-                                            new_name,
-                                            new_version);
+          CORBA::ModuleDef_var new_defn = container_impl.create_module_i (new_id.c_str (), new_name, new_version);
 
           this->move_contents (new_defn.in ());
 
@@ -709,8 +629,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           TAO_InterfaceDef_i impl (this->repo_);
           impl.section_key (this->section_key_);
 
-          CORBA::InterfaceDefSeq_var bases =
-            impl.base_interfaces_i ();
+          CORBA::InterfaceDefSeq_var bases = impl.base_interfaces_i ();
 
           CORBA::InterfaceDef_var new_defn =
             container_impl.create_interface_i (new_id.c_str (),
@@ -718,8 +637,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
                                                new_version,
                                                bases.in ());
 
-          ACE_CString new_path =
-            TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
+          ACE_CString new_path = TAO_IFR_Service_Utils::reference_to_path (new_defn.in ());
           container_impl.update_refs (new_path.c_str ());
 
           this->move_contents (new_defn.in ());
@@ -731,8 +649,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           TAO_ConstantDef_i impl (this->repo_);
           impl.section_key (this->section_key_);
 
-          CORBA::IDLType_var type_def =
-            impl.type_def_i ();
+          CORBA::IDLType_var type_def = impl.type_def_i ();
 
           CORBA::Any_var value = impl.value_i ();
 
@@ -749,8 +666,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           TAO_AttributeDef_i impl (this->repo_);
           impl.section_key (this->section_key_);
 
-          CORBA::IDLType_var type_def =
-            impl.type_def_i ();
+          CORBA::IDLType_var type_def = impl.type_def_i ();
 
           CORBA::AttributeMode mode =
             impl.mode_i ();
@@ -783,9 +699,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
             }
           else
             {
-              throw CORBA::BAD_PARAM (
-                CORBA::OMGVMCID | 4,
-                CORBA::COMPLETED_NO);
+              throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 4, CORBA::COMPLETED_NO);
             }
         }
         case CORBA::dk_Operation:
@@ -799,14 +713,12 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
           CORBA::OperationMode mode =
             impl.mode_i ();
 
-          CORBA::ParDescriptionSeq_var params =
-            impl.params_i ();
+          CORBA::ParDescriptionSeq_var params = impl.params_i ();
 
           CORBA::ExceptionDefSeq_var exceptions =
             impl.exceptions_i ();
 
-          CORBA::ContextIdSeq_var contexts =
-            impl.contexts_i ();
+          CORBA::ContextIdSeq_var contexts = impl.contexts_i ();
 
           if (container_dk == CORBA::dk_Interface)
             {
@@ -910,9 +822,7 @@ TAO_Contained_i::move_i (CORBA::Container_ptr new_container,
                                             defns_key);
 
       ACE_TString last_seg = my_path.substr (my_path.rfind ('\\') + 1);
-      this->repo_->config ()->remove_section (defns_key,
-                                              last_seg.c_str (),
-                                              true);
+      this->repo_->config ()->remove_section (defns_key, last_seg.c_str (), true);
     }
 }
 
@@ -931,17 +841,11 @@ TAO_Contained_i::move_pre_process (CORBA::Container_ptr container,
                                        false);
 
   ACE_Configuration_Section_Key refs_key;
-  this->repo_->config ()->open_section (container_key,
-                                        ACE_TEXT ("refs"),
-                                        false,
-                                        refs_key);
+  this->repo_->config ()->open_section (container_key, ACE_TEXT ("refs"), false, refs_key);
 
   int index {};
   ACE_TString section_name;
-  while (this->repo_->config ()->enumerate_sections (refs_key,
-                                                     index++,
-                                                     section_name)
-          == 0)
+  while (this->repo_->config ()->enumerate_sections (refs_key, index++, section_name) == 0)
     {
       ACE_Configuration_Section_Key ref_key;
       this->repo_->config ()->open_section (refs_key,
@@ -962,9 +866,7 @@ TAO_Contained_i::move_pre_process (CORBA::Container_ptr container,
       if (ref_name == ACE_TEXT_CHAR_TO_TCHAR (name) && path == ACE_TEXT_CHAR_TO_TCHAR (contained_path))
         {
           ref_name += ACE_TEXT_CHAR_TO_TCHAR (this->repo_->extension ());
-          this->repo_->config ()->set_string_value (ref_key,
-                                                    ACE_TEXT ("name"),
-                                                    ref_name);
+          this->repo_->config ()->set_string_value (ref_key, ACE_TEXT ("name"), ref_name);
 
           break;
         }
@@ -978,44 +880,27 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
   ACE_TString version;
 
   ACE_Configuration_Section_Key defns_key;
-  int status =
-    this->repo_->config ()->open_section (this->section_key_,
-                                          ACE_TEXT ("defns"),
-                                          false,
-                                          defns_key);
+  int status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("defns"), false, defns_key);
 
   if (status == 0)
     {
       u_int count {};
-      this->repo_->config ()->get_integer_value (defns_key,
-                                                 ACE_TEXT ("count"),
-                                                 count);
+      this->repo_->config ()->get_integer_value (defns_key, ACE_TEXT ("count"), count);
 
       for (u_int i {}; i < count; ++i)
         {
           ACE_Configuration_Section_Key defn_key;
           ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-          status =
-            this->repo_->config ()->open_section (defns_key,
-                                                  stringified,
-                                                  false,
-                                                  defn_key);
+          status = this->repo_->config ()->open_section (defns_key, stringified, false, defn_key);
 
           if (status == 0)
             {
-              this->repo_->config ()->get_string_value (defn_key,
-                                                        ACE_TEXT("name"),
-                                                        name);
+              this->repo_->config ()->get_string_value (defn_key, ACE_TEXT("name"), name);
 
-              this->repo_->config ()->get_string_value (defn_key,
-                                                        ACE_TEXT("version"),
-                                                        version);
+              this->repo_->config ()->get_string_value (defn_key, ACE_TEXT("version"), version);
               u_int kind {};
-              this->repo_->config ()->get_integer_value (defn_key,
-                                                         ACE_TEXT("def_kind"),
-                                                         kind);
-              CORBA::DefinitionKind def_kind =
-                static_cast<CORBA::DefinitionKind> (kind);
+              this->repo_->config ()->get_integer_value (defn_key, ACE_TEXT("def_kind"), kind);
+              CORBA::DefinitionKind def_kind = static_cast<CORBA::DefinitionKind> (kind);
 
               TAO_Contained_i *impl = this->repo_->select_contained (def_kind);
               impl->section_key (defn_key);
@@ -1038,32 +923,18 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
 
       // Attributes
       ACE_Configuration_Section_Key attrs_key;
-      int status =
-        this->repo_->config ()->open_section (this->section_key_,
-                                              ACE_TEXT ("attrs"),
-                                              false,
-                                              attrs_key);
+      int status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("attrs"), false, attrs_key);
 
       if (status == 0)
         {
-          while (this->repo_->config ()->enumerate_sections (attrs_key,
-                                                             index++,
-                                                             section_name)
-                  == 0)
+          while (this->repo_->config ()->enumerate_sections (attrs_key, index++, section_name) == 0)
             {
               ACE_Configuration_Section_Key attr_key;
-              this->repo_->config ()->open_section (attrs_key,
-                                                    section_name.c_str (),
-                                                    false,
-                                                    attr_key);
+              this->repo_->config ()->open_section (attrs_key, section_name.c_str (), false, attr_key);
 
-              this->repo_->config ()->get_string_value (attr_key,
-                                                        ACE_TEXT("name"),
-                                                        name);
+              this->repo_->config ()->get_string_value (attr_key, ACE_TEXT("name"), name);
 
-              this->repo_->config ()->get_string_value (attr_key,
-                                                        ACE_TEXT("version"),
-                                                        version);
+              this->repo_->config ()->get_string_value (attr_key, ACE_TEXT("version"), version);
 
               TAO_AttributeDef_i impl (this->repo_);
               impl.section_key (attr_key);
@@ -1079,32 +950,18 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
 
       // Operations
       ACE_Configuration_Section_Key ops_key;
-      status =
-        this->repo_->config ()->open_section (this->section_key_,
-                                              ACE_TEXT ("ops"),
-                                              false,
-                                              ops_key);
+      status = this->repo_->config ()->open_section (this->section_key_, ACE_TEXT ("ops"), false, ops_key);
 
       if (status == 0)
         {
-          while (this->repo_->config ()->enumerate_sections (ops_key,
-                                                             index++,
-                                                             section_name)
-                  == 0)
+          while (this->repo_->config ()->enumerate_sections (ops_key, index++, section_name) == 0)
             {
               ACE_Configuration_Section_Key op_key;
-              this->repo_->config ()->open_section (ops_key,
-                                                    section_name.c_str (),
-                                                    false,
-                                                    op_key);
+              this->repo_->config ()->open_section (ops_key, section_name.c_str (), false, op_key);
 
-              this->repo_->config ()->get_string_value (op_key,
-                                                        ACE_TEXT ("name"),
-                                                        name);
+              this->repo_->config ()->get_string_value (op_key, ACE_TEXT ("name"), name);
 
-              this->repo_->config ()->get_string_value (op_key,
-                                                        ACE_TEXT ("version"),
-                                                        version);
+              this->repo_->config ()->get_string_value (op_key, ACE_TEXT ("version"), version);
 
               TAO_OperationDef_i impl (this->repo_);
               impl.section_key (op_key);

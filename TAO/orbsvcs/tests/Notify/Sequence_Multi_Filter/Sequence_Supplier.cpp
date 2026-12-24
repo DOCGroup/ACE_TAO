@@ -132,9 +132,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static void
-SendEvents (TAO_Notify_Tests_SequencePushSupplier& supplier,
-            int id,
-            int num_batches)
+SendEvents (TAO_Notify_Tests_SequencePushSupplier& supplier, int id, int num_batches)
 {
   static constexpr char const* types[] = { "good", "bad", "ugly" };
   CosNotification::EventBatch events {};
@@ -161,8 +159,7 @@ SendEvents (TAO_Notify_Tests_SequencePushSupplier& supplier,
 
   for (int z = 0; z < events_per_batch; ++z)
     {
-      event.header.variable_header[0].value <<=
-        static_cast<CORBA::Short> (id > num_batches / 2 ? -id : id);
+      event.header.variable_header[0].value <<= static_cast<CORBA::Short> (id > num_batches / 2 ? -id : id);
 
       if (z % 2 == 0)
         {
@@ -190,14 +187,11 @@ SendEvents (TAO_Notify_Tests_SequencePushSupplier& supplier,
 }
 
 static TAO_Notify_Tests_SequencePushSupplier*
-create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
-                  PortableServer::POA_ptr poa)
+create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin, PortableServer::POA_ptr poa)
 {
   // connect() transfers the servant's initial reference to its POA.
   TAO_Notify_Tests_SequencePushSupplier* supplier {};
-  ACE_NEW_THROW_EX (supplier,
-                    TAO_Notify_Tests_SequencePushSupplier (),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_SequencePushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
 
@@ -229,8 +223,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var sig_impl_owner (sig_impl);
       sig_var sig = sig_impl->_this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (sig.in ());
+      CORBA::String_var ior = orb->object_to_string (sig.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE*)> output_file (
@@ -246,8 +239,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
-      CosNotifyChannelAdmin::SupplierAdmin_var admin =
-        create_supplieradmin (ec.in ());
+      CosNotifyChannelAdmin::SupplierAdmin_var admin = create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {
         TAO_Notify_Tests_SequencePushSupplier* supplier = create_suppliers (admin.in (), client.root_poa ());

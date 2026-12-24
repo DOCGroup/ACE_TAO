@@ -53,9 +53,7 @@ TAO_RTEventLogFactory_i::init (CORBA::ORB_ptr orb,
   this->consumer_admin_ = this->event_channel_->for_consumers();
 
   TAO_RTEventLogNotification *notifier {};
-  ACE_NEW_THROW_EX (notifier,
-                    TAO_RTEventLogNotification(this->event_channel_.in ()),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (notifier, TAO_RTEventLogNotification(this->event_channel_.in ()), CORBA::NO_MEMORY ());
   this->notifier_.reset (notifier);
   return 0;
 }

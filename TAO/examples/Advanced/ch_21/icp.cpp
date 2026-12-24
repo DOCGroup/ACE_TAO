@@ -157,11 +157,7 @@ public:
               : m_pos (pos) {}
     bool    operator() (std::pair<unsigned long const, DeviceState> const& p) const
             {
-                return(
-                        p.second.type == DeviceType::thermostat
-                        && p.second.location
-                                == m_pos->second.location
-                );
+                return(p.second.type == DeviceType::thermostat && p.second.location == m_pos->second.location );
             }
 private:
     StateMap::const_iterator m_pos;
@@ -186,8 +182,7 @@ actual_temp (StateMap::const_iterator pos)
 {
     long sum {};
     long count {};
-    StateMap::const_iterator where = std::find_if (dstate.cbegin (), dstate.cend (),
-                                                   ThermostatInSameRoom (pos));
+    StateMap::const_iterator where = std::find_if (dstate.cbegin (), dstate.cend (), ThermostatInSameRoom (pos));
     while (where != dstate.cend ()) {
         ++count;
         sum += where->second.nominal_temp;
@@ -279,9 +274,7 @@ ICP_set (unsigned long id, char const *attr, void const *value)
 
     // Change either location or nominal temp, depending on attr.
     if (std::strcmp (attr, "location") == 0) {
-        pos->second.location.assign(
-            static_cast<char const *> (value), MAXSTR - 1
-        );
+        pos->second.location.assign(static_cast<char const *> (value), MAXSTR - 1 );
     } else if (std::strcmp (attr, "nominal_temp") == 0) {
         if (pos->second.type != DeviceType::thermostat)
             {

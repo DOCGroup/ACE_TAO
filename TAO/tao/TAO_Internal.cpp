@@ -596,9 +596,7 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 namespace
 {
   bool
-  extract_parameter (ACE_Arg_Shifter &arg_shifter,
-                     ACE_TCHAR const *option,
-                     ACE_TCHAR const *&parameter)
+  extract_parameter (ACE_Arg_Shifter &arg_shifter, ACE_TCHAR const *option, ACE_TCHAR const *&parameter)
   {
     parameter = arg_shifter.get_the_parameter (option);
     return parameter != nullptr;
@@ -947,9 +945,7 @@ namespace
 
             arg_shifter.consume_arg ();
           }
-        else if (extract_parameter (arg_shifter,
-                                    ACE_TEXT ("-ORBServiceConfigLoggerKey"),
-                                    current_arg))
+        else if (extract_parameter (arg_shifter, ACE_TEXT ("-ORBServiceConfigLoggerKey"), current_arg))
           {
             svc_config_argv.add (ACE_TEXT ("-k"));
             svc_config_argv.add (current_arg, true); // quote args!
@@ -973,9 +969,7 @@ namespace
 
             arg_shifter.ignore_arg();
           }
-        else if (extract_parameter (arg_shifter,
-                                    ACE_TEXT ("-ORBDebugLevel"),
-                                    current_arg))
+        else if (extract_parameter (arg_shifter, ACE_TEXT ("-ORBDebugLevel"), current_arg))
           {
             // Allowing different ORBs to change the global debug
             // level may be unexpected, but since this

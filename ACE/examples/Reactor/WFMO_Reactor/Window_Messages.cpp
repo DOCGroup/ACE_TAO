@@ -47,10 +47,7 @@ Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 static Event_Handler *global_event_handler {};
 
 static void CALLBACK
-timer_callback (HWND,
-                UINT,
-                UINT_PTR,
-                DWORD dwTime)
+timer_callback (HWND, UINT, UINT_PTR, DWORD dwTime)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) timeout occurred @ %u\n", dwTime));
 

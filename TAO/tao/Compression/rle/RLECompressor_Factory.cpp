@@ -11,8 +11,7 @@ namespace TAO
   }
 
   ::Compression::Compressor_ptr
-  RLE_CompressorFactory::get_compressor (
-    ::Compression::CompressionLevel)
+  RLE_CompressorFactory::get_compressor (::Compression::CompressionLevel)
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr);
 

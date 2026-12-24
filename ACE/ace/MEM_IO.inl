@@ -73,9 +73,7 @@ ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
     }
 
   this->cur_offset_ = 0;
-  ssize_t const retv = this->deliver_strategy_->recv_buf (this->recv_buffer_,
-                                                           flag,
-                                                           timeout);
+  ssize_t const retv = this->deliver_strategy_->recv_buf (this->recv_buffer_, flag, timeout);
 
   if (retv > 0)
     {

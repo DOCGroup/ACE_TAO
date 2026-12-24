@@ -342,9 +342,7 @@ PP_Test_Client::init (int argc, ACE_TCHAR **argv)
   try
     {
       // Retrieve the ORB.
-      this->orb_ = CORBA::ORB_init (argc,
-                                    argv,
-                                    "internet");
+      this->orb_ = CORBA::ORB_init (argc, argv, "internet");
       // Parse command line and verify parameters.
       if (this->parse_args (argc, argv) == -1)
         {
@@ -359,11 +357,9 @@ PP_Test_Client::init (int argc, ACE_TCHAR **argv)
                             -1);
         }
 
-      CORBA::Object_var factory_object =
-        this->orb_->string_to_object (this->factory_key_.c_str ());
+      CORBA::Object_var factory_object = this->orb_->string_to_object (this->factory_key_.c_str ());
 
-      this->factory_ =
-        Pluggable_Test_Factory::_narrow (factory_object.in());
+      this->factory_ = Pluggable_Test_Factory::_narrow (factory_object.in());
 
       if (CORBA::is_nil (this->factory_.in ()))
         {

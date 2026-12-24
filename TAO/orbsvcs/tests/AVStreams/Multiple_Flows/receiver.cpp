@@ -18,8 +18,7 @@ int
 Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                        TAO_AV_Callback *&callback)
 {
-  std::unique_ptr<Receiver_Callback> callback_owner (
-    new (std::nothrow) Receiver_Callback);
+  std::unique_ptr<Receiver_Callback> callback_owner (new (std::nothrow) Receiver_Callback);
   if (!callback_owner)
   {
     return -1;

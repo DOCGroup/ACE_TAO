@@ -100,9 +100,7 @@ ACE_String_Base<ACE_CHAR_T>::~ACE_String_Base ()
 
 // this method might benefit from a little restructuring.
 template <class ACE_CHAR_T> void
-ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
-                                  size_type len,
-                                  bool release)
+ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s, size_type len, bool release)
 {
   // Case 1. Going from memory to more memory
   size_type new_buf_len {};
@@ -173,9 +171,7 @@ ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
 
 // Return substring.
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
-ACE_String_Base<ACE_CHAR_T>::substring (
-  size_type offset,
-  size_type length) const
+ACE_String_Base<ACE_CHAR_T>::substring (size_type offset, size_type length) const
 {
   ACE_String_Base<ACE_CHAR_T> nill;
   size_type count = length;
@@ -260,8 +256,7 @@ ACE_String_Base<ACE_CHAR_T>::hash () const
 }
 
 template <class ACE_CHAR_T> void
-ACE_String_Base<ACE_CHAR_T>::resize (size_type len,
-                                     ACE_CHAR_T c)
+ACE_String_Base<ACE_CHAR_T>::resize (size_type len, ACE_CHAR_T c)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::resize");
 
@@ -409,9 +404,7 @@ ACE_String_Base<ACE_CHAR_T>::compare (ACE_String_Base<ACE_CHAR_T> const &s) cons
   // Pick smaller of the two lengths and perform the comparison.
   size_type const smaller_length = (std::min) (this->len_, s.len_);
 
-  int result = std::memcmp (this->rep_,
-                               s.rep_,
-                               smaller_length * sizeof (ACE_CHAR_T));
+  int result = std::memcmp (this->rep_, s.rep_, smaller_length * sizeof (ACE_CHAR_T));
 
   if (result == 0 && this->len_ != s.len_)
     {
@@ -426,9 +419,7 @@ template <class ACE_CHAR_T> bool
 ACE_String_Base<ACE_CHAR_T>::operator== (ACE_String_Base<ACE_CHAR_T> const &s) const
 {
   return this->len_ == s.len_ &&
-         std::memcmp (this->rep_,
-                         s.rep_,
-                         this->len_ * sizeof (ACE_CHAR_T)) == 0;
+         std::memcmp (this->rep_, s.rep_, this->len_ * sizeof (ACE_CHAR_T)) == 0;
 }
 
 template <class ACE_CHAR_T> bool
@@ -436,15 +427,11 @@ ACE_String_Base<ACE_CHAR_T>::operator== (ACE_CHAR_T const *s) const
 {
   size_t const len = ACE_OS::strlen (s);
   return this->len_ == len &&
-         std::memcmp (this->rep_,
-                         s,
-                         len * sizeof (ACE_CHAR_T)) == 0;
+         std::memcmp (this->rep_, s, len * sizeof (ACE_CHAR_T)) == 0;
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
-ACE_String_Base<ACE_CHAR_T>::find (
-  ACE_CHAR_T const *s,
-  size_type pos) const
+ACE_String_Base<ACE_CHAR_T>::find (ACE_CHAR_T const *s, size_type pos) const
 {
   ACE_CHAR_T *substr = this->rep_ + pos;
   size_t const len = ACE_OS::strlen (s);
@@ -460,9 +447,7 @@ ACE_String_Base<ACE_CHAR_T>::find (
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
-ACE_String_Base<ACE_CHAR_T>::find (
-  ACE_CHAR_T c,
-  size_type pos) const
+ACE_String_Base<ACE_CHAR_T>::find (ACE_CHAR_T c, size_type pos) const
 {
   ACE_CHAR_T *substr = this->rep_ + pos;
   ACE_CHAR_T *pointer = ACE_OS::strnchr (substr, c, this->len_ - pos);
@@ -477,9 +462,7 @@ ACE_String_Base<ACE_CHAR_T>::find (
 }
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
-ACE_String_Base<ACE_CHAR_T>::rfind (
-  ACE_CHAR_T c,
-  size_type pos) const
+ACE_String_Base<ACE_CHAR_T>::rfind (ACE_CHAR_T c, size_type pos) const
 {
   if (pos == npos || pos > this->len_)
     {

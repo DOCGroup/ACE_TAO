@@ -48,12 +48,10 @@ public:
                        ACE_CString const &send_flow_name);
 
   /// Add or replace an owned flow specification indexed by its name.
-  int rebind_flow_spec (ACE_CString const &name,
-                        std::unique_ptr<ACE_Flow_Spec> flow_spec);
+  int rebind_flow_spec (ACE_CString const &name, std::unique_ptr<ACE_Flow_Spec> flow_spec);
 
 private:
-  using FLOW_SPEC_HASH_MAP =
-    ACE_Hash_Map_Manager<ACE_CString, ACE_Flow_Spec *, ACE_Null_Mutex>;
+  using FLOW_SPEC_HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, ACE_Flow_Spec *, ACE_Null_Mutex>;
 
   /// The Service Provider is currently set to NULL for all ACE_QoS.
   static iovec const iov_;

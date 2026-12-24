@@ -8,8 +8,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::TypeCode_var iface_tc =
-        orb->create_interface_tc ("IDL:iface:1.0", "iface");
+      CORBA::TypeCode_var iface_tc = orb->create_interface_tc ("IDL:iface:1.0", "iface");
 
       CORBA::ULong const foo_length {5};
       CORBA::UnionMemberSeq foo_members (foo_length);
@@ -57,10 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       label_value = 0;
       foo_members[4].label <<= label_value;
 
-      CORBA::TypeCode_var foo_tc = orb->create_union_tc ("IDL:foo:1.0",
-                                                          "foo",
-                                                          CORBA::_tc_short,
-                                                          foo_members);
+      CORBA::TypeCode_var foo_tc = orb->create_union_tc ("IDL:foo:1.0", "foo", CORBA::_tc_short, foo_members);
 
       if (foo_tc->member_count () != foo_length || _tc_foo->member_count () != foo_length
           || foo_tc->default_index () != 3 || _tc_foo->default_index () != 3)
@@ -81,9 +77,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       bar_members[1].type_def = CORBA::IDLType::_nil ();
 
-      CORBA::TypeCode_var bar_tc = orb->create_struct_tc ("IDL:bar:1.0",
-                                                          "bar",
-                                                          bar_members);
+      CORBA::TypeCode_var bar_tc = orb->create_struct_tc ("IDL:bar:1.0", "bar", bar_members);
 
       // Check for equality with the typecode created by the IDL compiler.
       bool const equal = bar_tc->equal (_tc_bar);

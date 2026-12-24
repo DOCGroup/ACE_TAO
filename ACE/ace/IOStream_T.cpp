@@ -109,9 +109,7 @@ ACE_IOStream<STREAM>::ACE_IOStream (STREAM &stream,
   : iostream (nullptr),
     STREAM (stream)
 {
-  this->streambuf_.reset (
-    new (ACE_nothrow) ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
-                                               streambuf_size));
+  this->streambuf_.reset (new (ACE_nothrow) ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this), streambuf_size));
   if (this->streambuf_ == nullptr)
     {
       errno = ENOMEM;
@@ -124,9 +122,7 @@ template <class STREAM>
 ACE_IOStream<STREAM>::ACE_IOStream (u_int streambuf_size)
   : iostream (nullptr)
 {
-  this->streambuf_.reset (
-    new (ACE_nothrow) ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this),
-                                               streambuf_size));
+  this->streambuf_.reset (new (ACE_nothrow) ACE_Streambuf_T<STREAM> (static_cast<STREAM *> (this), streambuf_size));
   if (this->streambuf_ == nullptr)
     {
       errno = ENOMEM;

@@ -107,9 +107,7 @@ public:
 
   /// Find an operation in the operation table and return a
   /// TAO_Skeleton which can be used to make upcalls
-  virtual int _find (char const *opname,
-                     TAO_Skeleton &skelfunc,
-                     size_t length = 0) = 0;
+  virtual int _find (char const *opname, TAO_Skeleton &skelfunc, size_t length = 0) = 0;
 
   /// Find an operation in the operation table and return a
   /// TAO_Collocated_Skeleton which can be used to make upcalls onto

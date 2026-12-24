@@ -279,9 +279,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block_Unique_Ptr &message_block)
                       i + 1));
 
           ACE_Message_Block *raw_mb1 {};
-          ACE_NEW_RETURN (raw_mb1,
-                          ACE_Message_Block (2),
-                          -1);
+          ACE_NEW_RETURN (raw_mb1, ACE_Message_Block (2), -1);
           ACE_Message_Block_Unique_Ptr mb1 {raw_mb1};
           mb1->length (0);
 

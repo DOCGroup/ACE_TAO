@@ -391,8 +391,7 @@ ACE_Future<T>::operator = (ACE_Future<T> const &rhs)
 
   // Attach the shared representation before releasing the current one so
   // self-assignment remains safe.
-  FUTURE_REP::assign (this->future_rep_,
-                      FUTURE_REP::attach (rhs.future_rep_));
+  FUTURE_REP::assign (this->future_rep_, FUTURE_REP::attach (rhs.future_rep_));
 }
 
 template <class T> void

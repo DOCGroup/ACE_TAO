@@ -1205,7 +1205,7 @@ ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (VALUE_MAP* val
 {
 }
 
-ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const & rhs) = default;
+ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const &rhs) = default;
 
 ACE_Configuration_Section_IntId&
 ACE_Configuration_Section_IntId::operator= (ACE_Configuration_Section_IntId const & rhs)
@@ -1274,9 +1274,7 @@ ACE_Configuration_Heap::open (size_t default_map_size)
   // The name used for  the lock is the same as one used
   // for the file.
   HEAP_ALLOCATOR* allocator {};
-  ACE_NEW_RETURN (allocator,
-                  HEAP_ALLOCATOR (),
-                  -1);
+  ACE_NEW_RETURN (allocator, HEAP_ALLOCATOR (), -1);
   this->allocator_.reset (allocator);
   return create_index ();
 }
@@ -1304,11 +1302,7 @@ ACE_Configuration_Heap::open (ACE_TCHAR const * file_name, void* base_address, s
   // Create the allocator with the appropriate options.  The name used
   // for  the lock is the same as one used for the file.
   PERSISTENT_ALLOCATOR* allocator {};
-  ACE_NEW_RETURN (allocator,
-                  PERSISTENT_ALLOCATOR (file_name,
-                                        file_name,
-                                        &options),
-                  -1);
+  ACE_NEW_RETURN (allocator, PERSISTENT_ALLOCATOR (file_name, file_name, &options), -1);
   this->allocator_.reset (allocator);
 
 #if !defined (ACE_LACKS_ACCESS)
@@ -1535,8 +1529,7 @@ ACE_Configuration_Heap::value_open_helper (size_t hash_table_size,
 }
 
 int
-ACE_Configuration_Heap::section_open_helper (size_t hash_table_size,
-                                             void *buffer)
+ACE_Configuration_Heap::section_open_helper (size_t hash_table_size, void *buffer)
 {
   ACE_ASSERT (this->allocator_);
   new (buffer) SUBSECTION_MAP (hash_table_size, this->allocator_.get ());
@@ -1777,9 +1770,7 @@ ACE_Configuration_Heap::enumerate_values (ACE_Configuration_Section_Key const & 
       pKey->value_iter_.reset ();
 
       VALUE_HASH::ITERATOR* iterator {};
-      ACE_NEW_RETURN (iterator,
-                      VALUE_HASH::ITERATOR (hash_map->begin ()),
-                      -1);
+      ACE_NEW_RETURN (iterator, VALUE_HASH::ITERATOR (hash_map->begin ()), -1);
       pKey->value_iter_.reset (iterator);
     }
 
@@ -1825,9 +1816,7 @@ ACE_Configuration_Heap::enumerate_sections (ACE_Configuration_Section_Key const 
       pKey->section_iter_.reset ();
 
       SUBSECTION_HASH::ITERATOR* iterator {};
-      ACE_NEW_RETURN (iterator,
-                      SUBSECTION_HASH::ITERATOR (IntId.section_hash_map_->begin ()),
-                      -1);
+      ACE_NEW_RETURN (iterator, SUBSECTION_HASH::ITERATOR (IntId.section_hash_map_->begin ()), -1);
       pKey->section_iter_.reset (iterator);
     }
 

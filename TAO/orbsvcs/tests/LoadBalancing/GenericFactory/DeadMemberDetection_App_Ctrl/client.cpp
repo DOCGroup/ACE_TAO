@@ -58,8 +58,7 @@ static int dead_member_rr_test (CORBA::ORB_ptr orb, Client_Options const &option
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
       if (iter != 1)
       {
-        CORBA::Object_var tmp =
-          orb->string_to_object (options.group_ior);
+        CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
         Test::Basic_var basic =
           Test::Basic::_narrow (tmp.in ());
@@ -129,11 +128,9 @@ hang_member_rr_test (CORBA::ORB_ptr orb,
     try {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.group_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
-      Test::Basic_var basic =
-        Test::Basic::_narrow (tmp.in ());
+      Test::Basic_var basic = Test::Basic::_narrow (tmp.in ());
 
       if (CORBA::is_nil (basic.in ()))
         {
@@ -143,8 +140,7 @@ hang_member_rr_test (CORBA::ORB_ptr orb,
           return 1;
         }
 
-      CORBA::String_var the_string =
-        basic->get_string ();
+      CORBA::String_var the_string = basic->get_string ();
       std::string const location (the_string.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request handled by object at <%C>\n"),
@@ -218,11 +214,9 @@ dead_member_rand_test (CORBA::ORB_ptr orb,
     try {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.group_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
-      Test::Basic_var basic =
-        Test::Basic::_narrow (tmp.in ());
+      Test::Basic_var basic = Test::Basic::_narrow (tmp.in ());
 
       if (CORBA::is_nil (basic.in ()))
         {
@@ -232,8 +226,7 @@ dead_member_rand_test (CORBA::ORB_ptr orb,
           return 1;
         }
 
-      CORBA::String_var the_string =
-        basic->get_string ();
+      CORBA::String_var the_string = basic->get_string ();
       std::string const location (the_string.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request handled by object at <%C>\n"),
@@ -293,11 +286,9 @@ hang_member_rand_test (CORBA::ORB_ptr orb,
     try {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request %d\n"), iter));
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.group_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
-      Test::Basic_var basic =
-        Test::Basic::_narrow (tmp.in ());
+      Test::Basic_var basic = Test::Basic::_narrow (tmp.in ());
 
       if (CORBA::is_nil (basic.in ()))
         {
@@ -307,8 +298,7 @@ hang_member_rand_test (CORBA::ORB_ptr orb,
           return 1;
         }
 
-      CORBA::String_var the_string =
-        basic->get_string ();
+      CORBA::String_var the_string = basic->get_string ();
       std::string const location (the_string.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%T - Client request handled by object at <%C>\n"),
@@ -387,8 +377,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (options.group_ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.group_ior);
 
       Test::Basic_var basic =
         Test::Basic::_narrow (tmp.in ());

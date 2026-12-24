@@ -63,9 +63,7 @@ namespace TAO
   }
 
   void
-  RLECompressor::decompress (
-    ::Compression::Buffer const &source,
-    ::Compression::Buffer &target)
+  RLECompressor::decompress (::Compression::Buffer const &source, ::Compression::Buffer &target)
   {
     ACE_UINT64 const out_len = ACE_RLECompression::instance ()->decompress (
       source.get_buffer (),

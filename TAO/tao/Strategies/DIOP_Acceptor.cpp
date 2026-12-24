@@ -347,23 +347,16 @@ TAO_DIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   this->endpoint_count_ = 1;  // Only one hostname to store
 
   ACE_INET_Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
 
-  if (this->hostname (orb_core,
-                      addr,
-                      this->hosts_[0],
-                      specified_hostname.c_str ()) != 0)
+  if (this->hostname (orb_core, addr, this->hosts_[0], specified_hostname.c_str ()) != 0)
   {
     return -1;
   }
@@ -700,9 +693,7 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
       unsigned short portno {};
       if (port_separator_loc != nullptr)
         {
-          portno =
-            static_cast<u_short> (std::atoi (port_separator_loc +
-                                                sizeof (':')));
+          portno = static_cast<u_short> (std::atoi (port_separator_loc + sizeof (':')));
         }
       this->default_address_.set_port_number (portno);
 
@@ -831,9 +822,7 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
       if_cnt = 1; // Force the network interface count to be one.
       safe_if_addrs.reset ();
       ACE_INET_Addr *default_if_addrs {};
-      ACE_NEW_RETURN (default_if_addrs,
-                      ACE_INET_Addr[if_cnt],
-                      -1);
+      ACE_NEW_RETURN (default_if_addrs, ACE_INET_Addr[if_cnt], -1);
       safe_if_addrs.reset (default_if_addrs);
       if_addrs = safe_if_addrs.get ();
     }
@@ -972,15 +961,11 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
     }
 
   ACE_INET_Addr *addrs {};
-  ACE_NEW_RETURN (addrs,
-                  ACE_INET_Addr[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (addrs, ACE_INET_Addr[this->endpoint_count_], -1);
   this->addrs_.reset (addrs);
 
   char **hosts {};
-  ACE_NEW_RETURN (hosts,
-                  char *[this->endpoint_count_],
-                  -1);
+  ACE_NEW_RETURN (hosts, char *[this->endpoint_count_], -1);
   this->hosts_.reset (hosts);
 
   std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);

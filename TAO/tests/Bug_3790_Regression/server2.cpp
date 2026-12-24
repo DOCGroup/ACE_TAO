@@ -47,8 +47,7 @@ class Task
     public virtual CORBA::LocalObject
 {
 public:
-  explicit Task (CORBA::ORB_ptr const orb,
-                 std::basic_string<ACE_TCHAR> const &another_ior);
+  explicit Task (CORBA::ORB_ptr const orb, std::basic_string<ACE_TCHAR> const &another_ior);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -64,8 +63,7 @@ private:
 char *
 Task::locate (char const *)
 {
-  CORBA::Object_var const forward_object =
-    orb_->string_to_object (this->another_ior_.c_str ());
+  CORBA::Object_var const forward_object = orb_->string_to_object (this->another_ior_.c_str ());
   CORBA::String_var forward_string = orb_->object_to_string (forward_object.in ());
 
   ACE_DEBUG ((LM_DEBUG,
@@ -117,14 +115,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create task.
       // Transfer the task pointer to the reference-counted locator owner below.
       Task *task {};
-      ACE_NEW_RETURN (task,
-                      Task (orb.in (), another_ior),
-                      1);
+      ACE_NEW_RETURN (task, Task (orb.in (), another_ior), 1);
       IORTable::Locator_var const owner_transfer (task);
 
       // Resolve the IORTable and set the locator
-      CORBA::Object_var const ior_table_object =
-        orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const ior_table_object = orb->resolve_initial_references ("IORTable");
 
       IORTable::Table_var const local_ior_table = IORTable::Table::_narrow (ior_table_object.in ());
 
@@ -138,8 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::Object_var const client_object = orb->string_to_object (test_ior.c_str ());
 
-          simple::SimpleTest_T_var const simple_test_client =
-            simple::SimpleTest_T::_narrow (client_object.in ());
+          simple::SimpleTest_T_var const simple_test_client = simple::SimpleTest_T::_narrow (client_object.in ());
 
           if (CORBA::is_nil (simple_test_client.in ()))
             {

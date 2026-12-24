@@ -20,8 +20,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 bool
 TAO_CORBANAME_Parser::match_prefix (char const *ior_string) const
 {
-  return (std::strncmp (ior_string,
-                        corbaname_prefix, sizeof corbaname_prefix - 1) == 0);
+  return (std::strncmp (ior_string, corbaname_prefix, sizeof corbaname_prefix - 1) == 0);
 }
 
 CORBA::Object_ptr

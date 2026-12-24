@@ -149,9 +149,7 @@ private:
 
   /// Generate preferred interfaces from the options passed in by the
   /// user.
-  CORBA::ULong preferred_interfaces (char const *csv_preferred,
-                                     bool enforce,
-                                     TAO_IIOP_Profile &profile);
+  CORBA::ULong preferred_interfaces (char const *csv_preferred, bool enforce, TAO_IIOP_Profile &profile);
 
   /// Chain a new duplicate of ourself with the specified
   /// local preferred interface.

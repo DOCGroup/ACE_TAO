@@ -2318,9 +2318,7 @@ Key_List::dump ()
                dup != nullptr;
                dup = dup->link)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          " %C",
-                          dup->key.c_str ()));
+              ACE_DEBUG ((LM_DEBUG, " %C", dup->key.c_str ()));
             }
         }
       ACE_DEBUG ((LM_DEBUG,

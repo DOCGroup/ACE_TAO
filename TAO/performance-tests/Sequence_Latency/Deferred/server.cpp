@@ -43,13 +43,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
-  int const next_priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
-                                                              priority);
+  int const next_priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO, priority);
   // Enable FIFO scheduling
 
-  if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
-                                              next_priority,
-                                              ACE_SCOPE_PROCESS)) != 0)
+  if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO, next_priority, ACE_SCOPE_PROCESS)) != 0)
     {
       if (ACE_OS::last_error () == EPERM)
         {
@@ -75,8 +72,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
       {
@@ -108,10 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             options.ior_output_file),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
         }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }

@@ -43,9 +43,7 @@ CORBA::TypeCode_ptr
 TAO_PrimitiveDef_i::type_i ()
 {
   u_int pkind {};
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             ACE_TEXT ("pkind"),
-                                             pkind);
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("pkind"), pkind);
 
   switch (static_cast<CORBA::PrimitiveKind> (pkind))
   {
@@ -112,9 +110,7 @@ CORBA::PrimitiveKind
 TAO_PrimitiveDef_i::kind_i ()
 {
   u_int pkind {};
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             ACE_TEXT ("pkind"),
-                                             pkind);
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("pkind"), pkind);
 
   return static_cast<CORBA::PrimitiveKind> (pkind);
 }

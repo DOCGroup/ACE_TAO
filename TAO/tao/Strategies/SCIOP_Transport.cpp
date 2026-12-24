@@ -194,8 +194,7 @@ TAO_SCIOP_Transport::set_bidir_context_info (TAO_Operation_Details &opdetails)
       // Check whether it is a SCIOP acceptor
       if (acceptor->tag () == this->tag ())
         {
-          if (this->get_listen_point (listen_point_list,
-                                      acceptor.get ()) == -1)
+          if (this->get_listen_point (listen_point_list, acceptor.get ()) == -1)
             {
               TAOLIB_ERROR ((LM_ERROR,
                           "TAO (%P|%t) - SCIOP_Transport::set_bidir_info, "

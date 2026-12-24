@@ -26,8 +26,7 @@ TAO_Codeset_Descriptor::ncs (ACE_TCHAR const *name)
   if (ACE_Codeset_Registry::locale_to_registry
       (ACE_TEXT_ALWAYS_CHAR (name), n) == 0)
     {
-      n = static_cast<ACE_CDR::ULong> (
-            std::strtoul (ACE_TEXT_ALWAYS_CHAR (name), nullptr, 0));
+      n = static_cast<ACE_CDR::ULong> (std::strtoul (ACE_TEXT_ALWAYS_CHAR (name), nullptr, 0));
     }
   this->ncs (n);
 }

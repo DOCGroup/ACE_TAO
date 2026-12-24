@@ -41,8 +41,7 @@ public:
   static int rsvp_error;
 
   /// Open a RAPI QoS session [dest IP, dest port, Protocol ID].
-  int open (ACE_INET_Addr const &dest_addr,
-            ACE_Protocol_ID protocol_id) override;
+  int open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id) override;
 
   /// Close the RAPI QoS Session.
   int close () override;
@@ -164,8 +163,7 @@ public:
   static int GQoS_session_id;
 
   /// Open a GQoS session [dest IP, dest port, Protocol ID].
-  int open (ACE_INET_Addr const &dest_addr,
-            ACE_Protocol_ID protocol_id) override;
+  int open (ACE_INET_Addr const &dest_addr, ACE_Protocol_ID protocol_id) override;
 
   /// Close the GQoS Session.
   int close () override;

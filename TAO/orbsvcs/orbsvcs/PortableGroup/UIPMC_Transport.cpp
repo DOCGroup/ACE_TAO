@@ -277,14 +277,11 @@ TAO_UIPMC_Transport::send (
   //  0   Endian
   //  1   Stop message flag (Assigned later)
   // 2-7  Set to 0
-  CORBA::Octet * const flags_field =
-    reinterpret_cast<CORBA::Octet *> (miop_hdr.current ()->wr_ptr ());
+  CORBA::Octet * const flags_field = reinterpret_cast<CORBA::Octet *> (miop_hdr.current ()->wr_ptr ());
   miop_hdr.write_octet (TAO_ENCAP_BYTE_ORDER);
-  CORBA::UShort * const packet_length =
-    reinterpret_cast<CORBA::UShort *> (miop_hdr.current ()->wr_ptr ());
+  CORBA::UShort * const packet_length = reinterpret_cast<CORBA::UShort *> (miop_hdr.current ()->wr_ptr ());
   miop_hdr.write_short (0);
-  CORBA::ULong * const packet_number =
-    reinterpret_cast<CORBA::ULong *> (miop_hdr.current ()->wr_ptr ());
+  CORBA::ULong * const packet_number = reinterpret_cast<CORBA::ULong *> (miop_hdr.current ()->wr_ptr ());
   miop_hdr.write_ulong (0u);
   miop_hdr.write_ulong (number_of_packets_required);
   if (!this->write_unique_id (miop_hdr))
@@ -380,11 +377,7 @@ TAO_UIPMC_Transport::send (
           }
 
           // Ok now we attempt to actually send the fragment.
-          already_sent =
-            this->connection_handler_->peer ().send (
-              current_iov,
-              this_fragment_iovcnt,
-              addr);
+          already_sent = this->connection_handler_->peer ().send (current_iov, this_fragment_iovcnt, addr);
           if (already_sent < 0)
             {
               ORBSVCS_DEBUG ((LM_ERROR,

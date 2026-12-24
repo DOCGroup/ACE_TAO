@@ -135,9 +135,7 @@ TAO_LB_run_load_monitor (void * orb_arg)
 #endif  /* linux && ACE_HAS_THREADS */
 
 CosLoadBalancing::LoadMonitor_ptr
-get_load_monitor (CORBA::ORB_ptr orb,
-                  PortableServer::POA_ptr root_poa,
-                  LoadMonitor_Options const & options)
+get_load_monitor (CORBA::ORB_ptr orb, PortableServer::POA_ptr root_poa, LoadMonitor_Options const & options)
 {
   if (options.custom_monitor_ior != nullptr)
     {
@@ -208,10 +206,7 @@ register_load_monitor (CosLoadBalancing::LoadManager_ptr manager,
     {
       ACE_Time_Value const interval (options.push_interval, 0);
       ACE_Time_Value const restart (options.push_interval, 0);
-      timer_id = reactor->schedule_timer (handler,
-                                          nullptr,
-                                          interval,
-                                          restart);
+      timer_id = reactor->schedule_timer (handler, nullptr, interval, restart);
 
       if (timer_id == -1)
         {
@@ -248,8 +243,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                     argv,
                     options);
 
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
@@ -329,11 +323,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           tmp = CosLoadBalancing::LoadManager::_nil ();  // PUSH
                                                          // monitoring
         }
-      TAO_LB_Monitor_Signal_Handler signal_handler (
-         orb.in (),
-         root_poa.in (),
-         tmp,
-         location.in ());
+      TAO_LB_Monitor_Signal_Handler signal_handler (orb.in (), root_poa.in (), tmp, location.in ());
 
       if (signal_handler.activate () != 0)
         {

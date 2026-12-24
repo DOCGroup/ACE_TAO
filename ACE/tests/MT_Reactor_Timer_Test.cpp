@@ -33,9 +33,7 @@
 
 Time_Handler::Time_Handler ()
 {
-  std::fill_n (this->timer_id_,
-               Time_Handler::TIMER_SLOTS,
-               Time_Handler::TIMER_NOTSET);
+  std::fill_n (this->timer_id_, Time_Handler::TIMER_SLOTS, Time_Handler::TIMER_NOTSET);
 
   this->prev_timer_ = -1;
 }

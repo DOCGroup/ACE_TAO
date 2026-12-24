@@ -80,8 +80,7 @@ HA_Proactive_Service::handle_read_stream
           else
             {
               ACE_Message_Block_Unique_Ptr new_message_block {raw_message_block};
-              if (this->reader_.read (*new_message_block,
-                                      new_message_block->space ()) != 0)
+              if (this->reader_.read (*new_message_block, new_message_block->space ()) != 0)
                 {
                   ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
                               ACE_TEXT ("starting read")));
@@ -126,10 +125,8 @@ HA_Proactive_Acceptor::validate_connection (
    ACE_INET_Addr const &remote,
    ACE_INET_Addr const &local)
 {
-  in_addr const *const remote_addr =
-    reinterpret_cast<in_addr const *> (remote.get_addr ());
-  in_addr const *const local_addr =
-    reinterpret_cast<in_addr const *> (local.get_addr ());
+  in_addr const *const remote_addr = reinterpret_cast<in_addr const *> (remote.get_addr ());
+  in_addr const *const local_addr = reinterpret_cast<in_addr const *> (local.get_addr ());
   if (inet_netof (*local_addr) == inet_netof (*remote_addr))
   {
     return 0;

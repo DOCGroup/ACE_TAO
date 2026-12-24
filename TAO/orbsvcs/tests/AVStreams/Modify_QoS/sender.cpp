@@ -162,8 +162,7 @@ Sender::init (int argc,
   }
 
   // Open file to read.
-  this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (),
-                                          "r"));
+  this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (), "r"));
 
   if (!this->input_file_)
     {
@@ -191,12 +190,7 @@ Sender::init (int argc,
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Create the forward flow specification to describe the flow.
-  TAO_Forward_FlowSpec_Entry entry ("Data_Receiver",
-                                    "IN",
-                                    "USER_DEFINED",
-                                    "",
-                                    this->options_.protocol.c_str (),
-                                    0);
+  TAO_Forward_FlowSpec_Entry entry ("Data_Receiver", "IN", "USER_DEFINED", "", this->options_.protocol.c_str (), 0);
 
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);

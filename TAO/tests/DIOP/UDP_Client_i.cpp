@@ -31,9 +31,7 @@ UDP_Client_i::svc ()
            ++i)
         {
           CORBA::Long const request_id = static_cast<CORBA::Long> (i);
-          udp_->invoke (corba_client_name.in (),
-                        udpHandler_.inout (),
-                        request_id);
+          udp_->invoke (corba_client_name.in (), udpHandler_.inout (), request_id);
 
           ACE_DEBUG ((LM_DEBUG,
                       "invoked %C %d, going to wait %u ms\n",

@@ -31,10 +31,8 @@ class TAO_Export TAO_Default_Thread_Lane_Resources_Manager
   : public TAO_Thread_Lane_Resources_Manager
 {
 public:
-  TAO_Default_Thread_Lane_Resources_Manager (
-    TAO_Default_Thread_Lane_Resources_Manager &&) = delete;
-  TAO_Default_Thread_Lane_Resources_Manager &operator= (
-    TAO_Default_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_Default_Thread_Lane_Resources_Manager (TAO_Default_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_Default_Thread_Lane_Resources_Manager &operator= (TAO_Default_Thread_Lane_Resources_Manager &&) = delete;
   TAO_Default_Thread_Lane_Resources_Manager () = delete;
   TAO_Default_Thread_Lane_Resources_Manager (TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
   TAO_Default_Thread_Lane_Resources_Manager &operator= (TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
@@ -85,8 +83,7 @@ public:
     TAO_Default_Thread_Lane_Resources_Manager_Factory const &) = delete;
   TAO_Default_Thread_Lane_Resources_Manager_Factory &operator= (
     TAO_Default_Thread_Lane_Resources_Manager_Factory const &) = delete;
-  TAO_Default_Thread_Lane_Resources_Manager_Factory (
-    TAO_Default_Thread_Lane_Resources_Manager_Factory &&) = delete;
+  TAO_Default_Thread_Lane_Resources_Manager_Factory (TAO_Default_Thread_Lane_Resources_Manager_Factory &&) = delete;
   TAO_Default_Thread_Lane_Resources_Manager_Factory &operator= (
     TAO_Default_Thread_Lane_Resources_Manager_Factory &&) = delete;
   ~TAO_Default_Thread_Lane_Resources_Manager_Factory () override;

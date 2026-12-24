@@ -45,9 +45,7 @@ struct Destroy_Options
 };
 
 int
-run_destroy_case (int argc,
-                  ACE_TCHAR *argv[],
-                  Destroy_Options const &options)
+run_destroy_case (int argc, ACE_TCHAR *argv[], Destroy_Options const &options)
 {
   try
     {
@@ -57,8 +55,7 @@ run_destroy_case (int argc,
 
       if (options.activate_poa_manager)
         {
-          PortableServer::POAManager_var const poa_manager =
-            root_poa->the_POAManager ();
+          PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
           poa_manager->activate ();
         }
 
@@ -95,9 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {"destroy_poa_and_orb_without_poa_manager", true, true, false}
   }};
 
-  if (std::any_of (test_cases.begin (),
-                   test_cases.end (),
-                   [argc, argv] (Destroy_Options const &options)
+  if (std::any_of (test_cases.begin (), test_cases.end (), [argc, argv] (Destroy_Options const &options)
                    {
                      return run_destroy_case (argc, argv, options) != 0;
                    }))

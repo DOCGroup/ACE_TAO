@@ -15,8 +15,7 @@ putline (char const *s)
 }
 
 static void
-print_array_in_reverse (char *array,
-                        int const size)
+print_array_in_reverse (char *array, int const size)
 {
   if (size <= 0)
   {

@@ -231,8 +231,7 @@ ACE_Data_Block::size (size_t length)
       else
         {
           // We now assume ownership.
-          ACE_CLR_BITS (this->flags_,
-                        ACE_Message_Block::DONT_DELETE);
+          ACE_CLR_BITS (this->flags_, ACE_Message_Block::DONT_DELETE);
         }
       this->max_size_ = length;
       this->cur_size_ = length;
@@ -411,8 +410,7 @@ ACE_Message_Block::ACE_Message_Block (char const *data,
                     nullptr,  // data_block allocator
                     nullptr) == -1) // message_block allocator
     {
-      ACELIB_ERROR ((LM_ERROR,
-                     ACE_TEXT ("ACE_Message_Block")));
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_Message_Block")));
     }
 }
 
@@ -434,8 +432,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Allocator *message_block_allocator)
                     nullptr, // data_block allocator
                     message_block_allocator) == -1) // message_block allocator
     {
-      ACELIB_ERROR ((LM_ERROR,
-                     ACE_TEXT ("ACE_Message_Block")));
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_Message_Block")));
     }
 }
 
@@ -467,8 +464,7 @@ ACE_Message_Block::ACE_Message_Block (size_t size,
                     data_block_allocator,
                     message_block_allocator) == -1)
     {
-      ACELIB_ERROR ((LM_ERROR,
-                     ACE_TEXT ("ACE_Message_Block")));
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_Message_Block")));
     }
 }
 
@@ -553,8 +549,7 @@ ACE_Message_Block::ACE_Message_Block (size_t size,
                     data_block_allocator,
                     message_block_allocator) == -1)
     {
-      ACELIB_ERROR ((LM_ERROR,
-                     ACE_TEXT ("ACE_Message_Block")));
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_Message_Block")));
     }
 }
 
@@ -579,8 +574,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Data_Block *data_block,
                     data_block->data_block_allocator (),
                     message_block_allocator) == -1)
     {
-      ACELIB_ERROR ((LM_ERROR,
-                     ACE_TEXT ("ACE_Message_Block")));
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_Message_Block")));
     }
 }
 
@@ -606,8 +600,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
                         mb.data_block ()->data_block_allocator (),
                         mb.message_block_allocator_) == -1)
         {
-          ACELIB_ERROR ((LM_ERROR,
-                         ACE_TEXT ("ACE_Message_Block")));
+          ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_Message_Block")));
         }
 #if !defined (ACE_LACKS_CDR_ALIGNMENT)
       // Align ourselves
@@ -637,8 +630,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
                         mb.data_block ()->data_block_allocator (),
                         mb.message_block_allocator_) == -1)
         {
-          ACELIB_ERROR ((LM_ERROR,
-                         ACE_TEXT ("ACE_Message_Block")));
+          ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_Message_Block")));
         }
 
 #if !defined (ACE_LACKS_CDR_ALIGNMENT)

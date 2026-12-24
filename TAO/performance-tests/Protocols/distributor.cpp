@@ -351,8 +351,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      object =
-        orb->string_to_object (options.ior);
+      object = orb->string_to_object (options.ior);
 
       test_var receiver =
         test::_narrow (object.in ());
@@ -375,14 +374,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (test.in ());
 
       {
-        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-          ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (options.ior_file, "w"), ACE_OS::fclose);
         ACE_ASSERT (output_file != nullptr);
 
-        u_int const result =
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           ior.in ());
+        u_int const result = ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         ACE_ASSERT (result == std::strlen (ior.in ()));
         ACE_UNUSED_ARG (result);
       }

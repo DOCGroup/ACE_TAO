@@ -62,8 +62,7 @@ Server_Task::svc ()
 
       if (output_ != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
-            ACE_OS::fopen (output_, "w"), ACE_OS::fclose);
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (ACE_OS::fopen (output_, "w"), ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR ((LM_ERROR,

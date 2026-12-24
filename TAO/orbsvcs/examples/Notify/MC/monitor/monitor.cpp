@@ -206,9 +206,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                       sorted_names.push_back (names[i].in ());
                     }
 
-                  std::sort (sorted_names.begin (),
-                             sorted_names.end (),
-                             [] (char const* left, char const* right)
+                  std::sort (sorted_names.begin (), sorted_names.end (), [] (char const* left, char const* right)
                              {
                                return std::strcmp (left, right) < 0;
                              });
@@ -248,8 +246,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
               try
                 {
-                  Monitor::Data_var data =
-                    nsm->get_statistic (line.c_str ());
+                  Monitor::Data_var data = nsm->get_statistic (line.c_str ());
                   ACE_DEBUG ((LM_DEBUG, "%s => ", line.c_str ()));
 
                   if (data->data_union._d () == Monitor::DATA_NUMERIC)

@@ -140,8 +140,7 @@ ACE_Array_Base<T>::operator= (ACE_Array_Base<T> const &s)
 // Set an item in the array at location slot.
 
 template <class T> int
-ACE_Array_Base<T>::set (T const &new_item,
-                        size_type slot)
+ACE_Array_Base<T>::set (T const &new_item, size_type slot)
 {
   if (this->in_range (slot))
     {
@@ -157,8 +156,7 @@ ACE_Array_Base<T>::set (T const &new_item,
 // Get an item in the array at location slot.
 
 template <class T> int
-ACE_Array_Base<T>::get (T &item,
-                        size_type slot) const
+ACE_Array_Base<T>::get (T &item, size_type slot) const
 {
   if (this->in_range (slot))
     {

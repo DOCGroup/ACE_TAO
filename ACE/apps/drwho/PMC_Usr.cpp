@@ -101,9 +101,7 @@ PMC_Usr::process ()
         {
           if (np->active_count_ > 0)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          "%s ",
-                          np->get_host_name ()));
+              ACE_DEBUG ((LM_DEBUG, "%s ", np->get_host_name ()));
 
               if (!Options::get_opt (Options::USE_VERBOSE_FORMAT))
                 {
@@ -118,9 +116,7 @@ PMC_Usr::process ()
         {
           if (np->active_count_ == 0)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          "%s ",
-                          np->get_host_name ()));
+              ACE_DEBUG ((LM_DEBUG, "%s ", np->get_host_name ()));
 
               if (!Options::get_opt (Options::USE_VERBOSE_FORMAT))
                 {

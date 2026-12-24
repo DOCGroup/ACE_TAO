@@ -329,8 +329,7 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
               int const type_val = ACE_OS::atoi (tok);
               ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_type (%d)\n",
                           type_val));
-              consumer_qos.insert_type (type_val,
-                                        cons_handle);
+              consumer_qos.insert_type (type_val, cons_handle);
               tok = ACE_OS::strtok (nullptr, c);
             }
           while (tok != nullptr);
@@ -361,8 +360,7 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
               int const source_val = ACE_OS::atoi (tok);
               ACE_DEBUG ((LM_DEBUG, "consumer_qos::insert_source (%d)\n",
                           source_val));
-              consumer_qos.insert_type (source_val,
-                                        cons_handle);
+              consumer_qos.insert_type (source_val, cons_handle);
               tok = ACE_OS::strtok (nullptr, c);
             }
           while (tok != nullptr);

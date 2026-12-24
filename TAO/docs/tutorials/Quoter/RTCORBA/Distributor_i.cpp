@@ -102,9 +102,7 @@ StockDistributor_i::provide_quoter_info (::Stock::Cookie *ck)
 
       StockQuoter_i *const quoter = new StockQuoter_i;
       PortableServer::ServantBase_var owner_transfer (quoter);
-      PortableServer::ObjectId_var oid (
-        this->rt_poa_->activate_object_with_priority (quoter,
-                                                      iter->second.second));
+      PortableServer::ObjectId_var oid (this->rt_poa_->activate_object_with_priority (quoter, iter->second.second));
 
       CORBA::Object_var obj (this->rt_poa_->id_to_reference (oid.in ()));
       ::Stock::StockQuoter_var quoter_var (::Stock::StockQuoter::_narrow (obj.in ()));

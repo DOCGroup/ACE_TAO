@@ -80,8 +80,7 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
           return -1;
         }
 
-      CORBA::Object_var const poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
       if (CORBA::is_nil (this->root_poa_.in ()))
         {

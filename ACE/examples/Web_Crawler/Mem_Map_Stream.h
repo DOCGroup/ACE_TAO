@@ -67,9 +67,7 @@ public:
 
   /// Send @a size bytes in @a buf to the connected peer.  This is a
   /// completely unbuffered call.
-  virtual ssize_t send_n (void const *buf,
-                          size_t size,
-                          ACE_Time_Value const *tv = nullptr);
+  virtual ssize_t send_n (void const *buf, size_t size, ACE_Time_Value const *tv = nullptr);
 
   /**
    * Return the next character in the stream and advance the @c get

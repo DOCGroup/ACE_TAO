@@ -159,9 +159,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
 {
   // startup the first supplier
   TAO_Notify_Tests_StructuredPushSupplier* supplier {};
-  ACE_NEW_THROW_EX (supplier,
-    TAO_Notify_Tests_StructuredPushSupplier (),
-    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (supplier, TAO_Notify_Tests_StructuredPushSupplier (), CORBA::NO_MEMORY ());
 
   supplier->init (poa);
 

@@ -116,9 +116,7 @@ protected:
                                 ACE_Time_Value *) override;
 
   ///Wait for Xt events to occur.
-  virtual int XtWaitForMultipleEvents (int,
-                                      ACE_Select_Reactor_Handle_Set &,
-                                      ACE_Time_Value *);
+  virtual int XtWaitForMultipleEvents (int, ACE_Select_Reactor_Handle_Set &, ACE_Time_Value *);
   /// @}
 
   /// Context borrowed from the X toolkit application.

@@ -78,9 +78,7 @@ Peer_Handler<ROUTER, KEY>::svc ()
       UPIPE_Event_Server::Message_Block_Owner data_block {db};
 
       ACE_Message_Block *hb {};
-      ACE_NEW_RETURN (hb,
-                      ACE_Message_Block (sizeof (KEY), ACE_Message_Block::MB_PROTO, db),
-                      -1);
+      ACE_NEW_RETURN (hb, ACE_Message_Block (sizeof (KEY), ACE_Message_Block::MB_PROTO, db), -1);
       UPIPE_Event_Server::Message_Block_Owner header {hb};
       data_block.release ();
 
@@ -223,8 +221,7 @@ Peer_Router<PH, PK>::control (ACE_Message_Block *mb)
     {
     case ACE_IO_Cntl_Msg::SET_LWM:
     case ACE_IO_Cntl_Msg::SET_HWM:
-      this->water_marks (command,
-                         *reinterpret_cast<size_t const *> (mb->cont ()->rd_ptr ()));
+      this->water_marks (command, *reinterpret_cast<size_t const *> (mb->cont ()->rd_ptr ()));
       break;
     default:
       return -1;

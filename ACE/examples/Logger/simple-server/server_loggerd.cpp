@@ -34,9 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // The reactor owns this dynamically allocated acceptor after registration;
   // handle_close deletes it when the reactor closes the handler.
   Logging_Acceptor *raw_acceptor {};
-  ACE_NEW_RETURN (raw_acceptor,
-                  Logging_Acceptor,
-                  1);
+  ACE_NEW_RETURN (raw_acceptor, Logging_Acceptor, 1);
   std::unique_ptr<Logging_Acceptor> peer_acceptor {raw_acceptor};
 
   ACE_INET_Addr addr (PORT);
@@ -62,8 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                        ACE_TEXT ("open")),
                       -1);
   }
-  else if (REACTOR::instance ()->register_handler (peer_acceptor.get (),
-                                                   ACE_Event_Handler::ACCEPT_MASK) == -1)
+  else if (REACTOR::instance ()->register_handler (peer_acceptor.get (), ACE_Event_Handler::ACCEPT_MASK) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("registering service with ACE_Reactor\n")),

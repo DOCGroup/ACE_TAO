@@ -36,14 +36,10 @@ CORBA::TypeCode_ptr
 TAO_EnumDef_i::type_i ()
 {
   ACE_TString id;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("id"),
-                                            id);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("id"), id);
 
   ACE_TString name;
-  this->repo_->config ()->get_string_value (this->section_key_,
-                                            ACE_TEXT ("name"),
-                                            name);
+  this->repo_->config ()->get_string_value (this->section_key_, ACE_TEXT ("name"), name);
 
   CORBA::EnumMemberSeq_var members = this->members_i ();
 
@@ -66,14 +62,10 @@ CORBA::EnumMemberSeq *
 TAO_EnumDef_i::members_i ()
 {
   u_int count {};
-  this->repo_->config ()->get_integer_value (this->section_key_,
-                                             ACE_TEXT ("count"),
-                                             count);
+  this->repo_->config ()->get_integer_value (this->section_key_, ACE_TEXT ("count"), count);
 
   CORBA::EnumMemberSeq *retval {};
-  ACE_NEW_THROW_EX (retval,
-                    CORBA::EnumMemberSeq (count),
-                    CORBA::NO_MEMORY ());
+  ACE_NEW_THROW_EX (retval, CORBA::EnumMemberSeq (count), CORBA::NO_MEMORY ());
 
   retval->length (count);
 
@@ -87,9 +79,7 @@ TAO_EnumDef_i::members_i ()
                                             member_key);
 
       ACE_TString member_name;
-      this->repo_->config ()->get_string_value (member_key,
-                                                ACE_TEXT ("name"),
-                                                member_name);
+      this->repo_->config ()->get_string_value (member_key, ACE_TEXT ("name"), member_name);
 
       (*retval)[i] = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (member_name.c_str ()));
     }
@@ -110,28 +100,19 @@ TAO_EnumDef_i::members (CORBA::EnumMemberSeq const &members)
 void
 TAO_EnumDef_i::members_i (CORBA::EnumMemberSeq const &members)
 {
-  this->repo_->config ()->remove_section (this->section_key_,
-                                          ACE_TEXT ("members"),
-                                          true);
+  this->repo_->config ()->remove_section (this->section_key_, ACE_TEXT ("members"), true);
 
   CORBA::ULong count = members.length ();
-  this->repo_->config ()->set_integer_value (this->section_key_,
-                                             ACE_TEXT ("count"),
-                                             count);
+  this->repo_->config ()->set_integer_value (this->section_key_, ACE_TEXT ("count"), count);
 
  for (CORBA::ULong i {}; i < count; ++i)
     {
       ACE_Configuration_Section_Key member_key;
       ACE_TCHAR *stringified = TAO_IFR_Service_Utils::int_to_string (i);
-      this->repo_->config ()->open_section (this->section_key_,
-                                            stringified,
-                                            true,
-                                            member_key);
+      this->repo_->config ()->open_section (this->section_key_, stringified, true, member_key);
 
       ACE_TString member_name (ACE_TEXT_CHAR_TO_TCHAR (members[i]));
-      this->repo_->config ()->set_string_value (member_key,
-                                                ACE_TEXT ("name"),
-                                                member_name);
+      this->repo_->config ()->set_string_value (member_key, ACE_TEXT ("name"), member_name);
     }
 }
 

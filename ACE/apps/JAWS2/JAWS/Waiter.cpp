@@ -36,8 +36,7 @@ JAWS_Waiter::index ()
 JAWS_IO_Handler *
 JAWS_Waiter::wait_for_completion (int i)
 {
-  JAWS_IO_Handler ** const iohptr =
-    (i >= 0) ? this->find_by_index (i) : this->find_by_index (this->index ());
+  JAWS_IO_Handler ** const iohptr = (i >= 0) ? this->find_by_index (i) : this->find_by_index (this->index ());
 
   if (iohptr == nullptr)
     {

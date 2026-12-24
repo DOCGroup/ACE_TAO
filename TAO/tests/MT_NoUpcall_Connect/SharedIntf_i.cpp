@@ -22,8 +22,7 @@ Test_Idl_SharedIntf_i::do_upcall ()
 {
    ACE_DEBUG((LM_DEBUG,"(%P|%t) Test_Idl_SharedIntf::do_upcall called\n"));
 
-  CORBA::Object_var const obj =
-     orb_->resolve_initial_references ("ORBPolicyManager");
+  CORBA::Object_var const obj = orb_->resolve_initial_references ("ORBPolicyManager");
 
   CORBA::PolicyManager_var const policy_manager_ = CORBA::PolicyManager::_narrow (obj.in ());
 

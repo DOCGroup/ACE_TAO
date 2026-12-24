@@ -134,10 +134,7 @@ TAO_SFP_Base::handle_input (TAO_AV_Transport *transport,
         {
           return result;
         }
-        int const frame_result = TAO_SFP_Base::read_frame (transport,
-                                                           state.frame_header_,
-                                                           state,
-                                                           frame_info);
+        int const frame_result = TAO_SFP_Base::read_frame (transport, state.frame_header_, state, frame_info);
         if (frame_result < 0)
         {
           return frame_result;
@@ -411,9 +408,7 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
     }
 
   ACE_Message_Block *data;
-  ACE_NEW_RETURN (data,
-                  ACE_Message_Block(fragment.frag_sz),
-                  -1);
+  ACE_NEW_RETURN (data, ACE_Message_Block(fragment.frag_sz), -1);
   ACE_Message_Block_Unique_Ptr data_owner (data);
 
   // Read the fragment.
@@ -432,18 +427,14 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
   }
 
   TAO_SFP_Fragment_Node *new_node;
-  ACE_NEW_RETURN (new_node,
-                  TAO_SFP_Fragment_Node,
-                  -1);
+  ACE_NEW_RETURN (new_node, TAO_SFP_Fragment_Node, -1);
   new_node->fragment_info_ = fragment;
   new_node->data_ = data_owner.release ();
   TAO_SFP_Fragment_Table *fragment_table {};
   result = state.fragment_table_map_.find (fragment.source_id,fragment_table);
   if (result != 0)
     {
-      ACE_NEW_RETURN (fragment_table,
-                      TAO_SFP_Fragment_Table,
-                      -1);
+      ACE_NEW_RETURN (fragment_table, TAO_SFP_Fragment_Table, -1);
       result = state.fragment_table_map_.bind (fragment.source_id,fragment_table);
       if (result < 0)
       {
@@ -490,9 +481,7 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
   if (state.frame_block_ != nullptr)
     {
       state.more_fragments_ = false;
-      ACE_NEW_RETURN (frame_info,
-                      TAO_AV_frame_info,
-                      -1);
+      ACE_NEW_RETURN (frame_info, TAO_AV_frame_info, -1);
       *frame_info = fragment_entry->frame_info;
     }
   return 0;
@@ -503,7 +492,8 @@ TAO_SFP_Base::check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry)
 {
   if (TAO_debug_level > 0)
   {
-    ORBSVCS_DEBUG ((LM_DEBUG,"table size: %B, num_fragments: %B\n",fragment_entry->fragment_set_.size (),fragment_entry->num_fragments_));
+    ORBSVCS_DEBUG ((LM_DEBUG,"table size: %B, num_fragments: %B\n",
+                   fragment_entry->fragment_set_.size (),fragment_entry->num_fragments_));
   }
   // check to see if all the frames have been received.
   if (fragment_entry->fragment_set_.size () == fragment_entry->num_fragments_)
@@ -838,9 +828,7 @@ TAO_SFP_Base::read_start_reply_message (TAO_AV_Transport *transport,
 }
 
 int
-TAO_SFP_Base::read_credit_message (TAO_AV_Transport *transport,
-                                   flowProtocol::credit &credit,
-                                   TAO_InputCDR &input)
+TAO_SFP_Base::read_credit_message (TAO_AV_Transport *transport, flowProtocol::credit &credit, TAO_InputCDR &input)
 {
   if (input.grow (credit_len) != 0)
     {
@@ -882,9 +870,7 @@ TAO_SFP_Base::read_endofstream_message (TAO_AV_Transport *transport,
 }
 
 int
-TAO_SFP_Base::peek_frame_header (TAO_AV_Transport *transport,
-                                 flowProtocol::frameHeader &header,
-                                 TAO_InputCDR &input)
+TAO_SFP_Base::peek_frame_header (TAO_AV_Transport *transport, flowProtocol::frameHeader &header, TAO_InputCDR &input)
 {
   if (input.grow (frame_header_len) != 0)
     {
@@ -904,9 +890,7 @@ TAO_SFP_Base::peek_frame_header (TAO_AV_Transport *transport,
 }
 
 int
-TAO_SFP_Base::peek_fragment_header (TAO_AV_Transport *transport,
-                                    flowProtocol::fragment &fragment,
-                                    TAO_InputCDR &input)
+TAO_SFP_Base::peek_fragment_header (TAO_AV_Transport *transport, flowProtocol::fragment &fragment, TAO_InputCDR &input)
 {
   if (input.grow (fragment_len) != 0)
     {
@@ -1019,9 +1003,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
               {
                 flags |= 4;
               }
-              CORBA::Boolean result = TAO_SFP_Base::start_frame (flags,
-                                                                 flowProtocol::Frame_Msg,
-                                                                 out_stream);
+              CORBA::Boolean result = TAO_SFP_Base::start_frame (flags, flowProtocol::Frame_Msg, out_stream);
               if (result == 0)
               {
                 return 0;
@@ -1281,9 +1263,7 @@ TAO_SFP_Consumer_Object::handle_input ()
   }
   // This is the entry point for receiving data.
   TAO_AV_frame_info *frame_info {};
-  int result = TAO_SFP_Base::handle_input (this->transport_,
-                                           this->state_,
-                                           frame_info);
+  int result = TAO_SFP_Base::handle_input (this->transport_, this->state_, frame_info);
   if (result < 0)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,"ERROR in TAO_SFP_Consumer_Object::handle_input"),result);
@@ -1301,8 +1281,7 @@ TAO_SFP_Consumer_Object::handle_input ()
           this->state_.frame_block_ = nullptr;
           frame_block_owner.reset (frame_block);
         }
-      this->callback_->receive_frame (frame_block,
-                                      frame_info);
+      this->callback_->receive_frame (frame_block, frame_info);
       this->state_.reset ();
     }
   return 0;
@@ -1374,8 +1353,7 @@ TAO_SFP_Producer_Object::handle_input ()
         ACE_Message_Block mb (2*this->transport_->mtu ());
 
       // Ignore the rest of the message by just reading.
-        this->transport_->recv (mb.rd_ptr (),
-                                mb.size ());
+        this->transport_->recv (mb.rd_ptr (), mb.size ());
         break;
       }
     }

@@ -23,8 +23,7 @@ ACE_Framework_Component::~ACE_Framework_Component ()
 ACE_ALLOC_HOOK_DEFINE(ACE_Framework_Repository)
 
 void
-ACE_Framework_Repository::Component_Array_Deleter::operator() (
-  ACE_Framework_Component **components) const
+ACE_Framework_Repository::Component_Array_Deleter::operator() (ACE_Framework_Component **components) const
 {
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance ()->free (components);
@@ -81,8 +80,7 @@ ACE_Framework_Repository::close ()
         {
           if (this->component_vector_[i] != nullptr)
             {
-              ACE_Framework_Component * const component =
-                this->component_vector_[i];
+              ACE_Framework_Component * const component = this->component_vector_[i];
 
               this->component_vector_[i] = nullptr;
               delete component;

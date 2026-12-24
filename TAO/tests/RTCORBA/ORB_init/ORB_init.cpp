@@ -5,12 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 
 int
-test_multiple_orbs (char const *test_name,
-                    int argc,
-                    ACE_TCHAR *argv[],
-                    int iterations,
-                    bool rt_orb,
-                    bool destroy)
+test_multiple_orbs (char const *test_name, int argc, ACE_TCHAR *argv[], int iterations, bool rt_orb, bool destroy)
 {
   std::vector<CORBA::ORB_var> orbs (iterations);
   std::vector<RTCORBA::RTORB_var> rt_orbs (iterations);
@@ -67,49 +62,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   bool rt_orb = false;
   bool destroy = false;
 
-  int result =
-    test_multiple_orbs ("non-RT ORBs, disable destroy",
-                        argc,
-                        argv,
-                        iterations,
-                        rt_orb,
-                        destroy);
+  int result = test_multiple_orbs ("non-RT ORBs, disable destroy", argc, argv, iterations, rt_orb, destroy);
   ACE_ASSERT (result == 0);
 
   destroy = true;
   rt_orb = false;
 
-  result =
-    test_multiple_orbs ("non-RT ORBs, enable destroy",
-                        argc,
-                        argv,
-                        iterations,
-                        rt_orb,
-                        destroy);
+  result = test_multiple_orbs ("non-RT ORBs, enable destroy", argc, argv, iterations, rt_orb, destroy);
   ACE_ASSERT (result == 0);
 
   destroy = false;
   rt_orb = true;
 
-  result =
-    test_multiple_orbs ("RT ORBs, disable destroy",
-                        argc,
-                        argv,
-                        iterations,
-                        rt_orb,
-                        destroy);
+  result = test_multiple_orbs ("RT ORBs, disable destroy", argc, argv, iterations, rt_orb, destroy);
   ACE_ASSERT (result == 0);
 
   destroy = true;
   rt_orb = true;
 
-  result =
-    test_multiple_orbs ("RT ORBs, enable destroy",
-                        argc,
-                        argv,
-                        iterations,
-                        rt_orb,
-                        destroy);
+  result = test_multiple_orbs ("RT ORBs, enable destroy", argc, argv, iterations, rt_orb, destroy);
   ACE_ASSERT (result == 0);
 
   return result;

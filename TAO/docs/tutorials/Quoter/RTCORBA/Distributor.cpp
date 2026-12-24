@@ -71,11 +71,9 @@ set_distributor_reference (CORBA::ORB_ptr orb,
   if (use_naming)
     {
       // Naming Service related operations
-      CORBA::Object_var naming_context_object (
-        orb->resolve_initial_references ("NameService"));
+      CORBA::Object_var naming_context_object (orb->resolve_initial_references ("NameService"));
 
-      CosNaming::NamingContext_var naming_context (
-        CosNaming::NamingContext::_narrow (naming_context_object.in ()));
+      CosNaming::NamingContext_var naming_context (CosNaming::NamingContext::_narrow (naming_context_object.in ()));
 
       // Initialize the Naming Sequence
       CosNaming::Name name (1);

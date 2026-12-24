@@ -102,9 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Hello *hello_impl {};
-      ACE_NEW_RETURN (hello_impl,
-                      Hello (orb.in (), Test::Hello::_nil (), options.id_number),
-                      -1);
+      ACE_NEW_RETURN (hello_impl, Hello (orb.in (), Test::Hello::_nil (), options.id_number), -1);
       // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner (hello_impl);
 
@@ -118,8 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       {
-        File_Ptr output_file (ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")),
-                              std::fclose);
+        File_Ptr output_file (ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), std::fclose);
         if (!output_file)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

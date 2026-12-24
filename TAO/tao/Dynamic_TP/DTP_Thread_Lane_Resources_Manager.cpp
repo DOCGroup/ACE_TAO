@@ -18,8 +18,7 @@ TAO_DTP_Thread_Lane_Resources_Manager::TAO_DTP_Thread_Lane_Resources_Manager
     : TAO_Thread_Lane_Resources_Manager (orb_core)
 {
   // Create the default resources.
-  this->default_lane_resources_ =
-    std::make_unique<TAO_Thread_Lane_Resources> (orb_core);
+  this->default_lane_resources_ = std::make_unique<TAO_Thread_Lane_Resources> (orb_core);
 
   // Create the thread-pool manager.
   this->tp_manager_ = std::make_unique<TAO_DTP_Thread_Pool_Manager> (orb_core);

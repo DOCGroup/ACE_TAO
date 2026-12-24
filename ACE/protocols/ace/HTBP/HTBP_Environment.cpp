@@ -58,14 +58,10 @@ ACE::HTBP::Environment::initialize (bool use_registry, ACE_TCHAR const* persiste
     }
 
   ACE_Ini_ImpExp *imp_exp {};
-  ACE_NEW_RETURN (imp_exp,
-                  ACE_Ini_ImpExp (*this->config_),
-                  -1);
+  ACE_NEW_RETURN (imp_exp, ACE_Ini_ImpExp (*this->config_), -1);
   this->imp_exp_.reset (imp_exp);
 
-  if (this->config_->open_section (config_->root_section (),
-                                   ACE_TEXT("htbp"), true,
-                                   this->htbp_key_) != 0)
+  if (this->config_->open_section (config_->root_section (), ACE_TEXT("htbp"), true, this->htbp_key_) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT("(%P|%t) ACE::HTBP::Environment::initialize ")

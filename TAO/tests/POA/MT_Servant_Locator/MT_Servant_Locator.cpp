@@ -254,17 +254,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::PolicyList policies;
       policies.length (3);
-      policies[0] =
-        root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
-      policies[1] =
-        root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
-      policies[2] =
-        root_poa->create_id_assignment_policy (PortableServer::USER_ID);
+      policies[0] = root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
+      policies[1] = root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
+      policies[2] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 
       if (!set_nil_servant_manager (child_poa.in ()))
       {

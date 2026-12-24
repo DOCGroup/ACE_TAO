@@ -107,9 +107,7 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "Using ACE_OS::sendto () : Bytes sent : %B",
-                  bytes_sent));
+      ACE_DEBUG ((LM_DEBUG, "Using ACE_OS::sendto () : Bytes sent : %B", bytes_sent));
     }
   return 0;
 }

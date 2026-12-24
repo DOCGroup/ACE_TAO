@@ -40,10 +40,7 @@ public:
   ACE_Blob_Handler () = default;
 
   /// Always use this constructor to make Blob_Handlers
-  ACE_Blob_Handler (ACE_Message_Block *mb,
-                    size_t length,
-                    size_t offset,
-                    ACE_TCHAR const *filename);
+  ACE_Blob_Handler (ACE_Message_Block *mb, size_t length, size_t offset, ACE_TCHAR const *filename);
 
   /// returns the number of bytes read/written in the last operation.
   int byte_count () const;

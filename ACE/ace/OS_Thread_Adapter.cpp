@@ -83,8 +83,7 @@ ACE_OS_Thread_Adapter::invoke ()
               // Invoke the start hook to give the user a chance to
               // perform some initialization processing before the
               // <func> is invoked.
-              status = hook->start (reinterpret_cast<ACE_THR_FUNC> (func),
-                                    arg);
+              status = hook->start (reinterpret_cast<ACE_THR_FUNC> (func), arg);
             }
           else
             {

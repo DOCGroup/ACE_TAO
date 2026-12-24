@@ -9,9 +9,7 @@ struct Client_Options
 };
 
 void
-insecure_invocation_test (CORBA::ORB_ptr orb,
-                          CORBA::Object_ptr obj,
-                          ACE_TCHAR const *ior)
+insecure_invocation_test (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR const *ior)
 {
   // Disable protection for this insecure invocation test.
 
@@ -73,8 +71,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 void
 secure_invocation_test (CORBA::Object_ptr object, ACE_TCHAR const *ior)
 {
-  Foo::Bar_var server =
-    Foo::Bar::_narrow (object);
+  Foo::Bar_var server = Foo::Bar::_narrow (object);
 
   if (CORBA::is_nil (server.in ()))
     {
@@ -121,16 +118,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Client_Options options;
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
 
       // This test sets creates a Security::QOPPolicy with the
       // Quality-of-Protection set to "no protection."  It then

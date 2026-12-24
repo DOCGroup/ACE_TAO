@@ -462,8 +462,7 @@ validate_properties (Prop_Map &prop_map,
       else
         {
           CORBA::String_var prop_name (n);
-          if (prop_map.bind (prop_name,
-                             props[i]) == 1)
+          if (prop_map.bind (prop_name, props[i]) == 1)
           {
             throw CosTrading::DuplicatePropertyName (n);
           }
@@ -549,15 +548,12 @@ validate_inheritance (Prop_Map &prop_map,
           Prop_Map::ENTRY* existing_prop {};
           CORBA::String_var prop_name (super_props[j].name);
 
-          if (prop_map.bind (prop_name,
-                             super_props[j],
-                             existing_prop) == 1)
+          if (prop_map.bind (prop_name, super_props[j], existing_prop) == 1)
             {
               // If already there, check that it is compatible with
               // properties of other types. Value Types have to be the
               // same.
-              CosTradingRepos::ServiceTypeRepository::PropStruct const &property_in_map =
-                existing_prop->int_id_;
+              CosTradingRepos::ServiceTypeRepository::PropStruct const &property_in_map = existing_prop->int_id_;
 
               CORBA::TypeCode_ptr prop_type = property_in_map.value_type.in ();
               int compare {};
@@ -605,8 +601,7 @@ update_type_map (char const *name,
        ! super_map_iterator.done ();
        ++super_map_iterator)
     {
-      Type_Info *super_type_info =
-        (*super_map_iterator).int_id_;
+      Type_Info *super_type_info = (*super_map_iterator).int_id_;
       super_type_info->has_subtypes_ = false;
     }
 

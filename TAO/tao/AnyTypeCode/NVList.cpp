@@ -383,10 +383,7 @@ CORBA::NVList::_tao_decode (TAO_InputCDR &incoming, int flag)
 ptrdiff_t
 CORBA::NVList::_tao_target_alignment ()
 {
-  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX,
-                          ace_mon,
-                          this->lock_,
-                          ACE_CDR::MAX_ALIGNMENT);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, ACE_CDR::MAX_ALIGNMENT);
 
   if (this->incoming_ == nullptr)
     {

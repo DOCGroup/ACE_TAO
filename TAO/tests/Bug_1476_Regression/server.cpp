@@ -68,9 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Sender_i *sender_impl {};
-      ACE_NEW_RETURN (sender_impl,
-                      Sender_i (),
-                      1);
+      ACE_NEW_RETURN (sender_impl, Sender_i (), 1);
       // This wrapper owns the servant's initial reference; sender_impl is a borrowed pointer.
       PortableServer::ServantBase_var servant_owner (sender_impl);
 
@@ -88,10 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file for writing IOR: %s",
-                               options.ior_output_file),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
@@ -111,8 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::ULong const active_objects = sender_impl->get_active_objects ();
       CORBA::ULong const number_received = sender_impl->get_number_received ();
-      if (((options.number_of_oneways * active_objects) !=
-            number_received) && active_objects != 0)
+      if (((options.number_of_oneways * active_objects) != number_received) && active_objects != 0)
         {
           ACE_ERROR ((LM_ERROR, "Error, expected %d oneways, received %d\n",
                       options.number_of_oneways,

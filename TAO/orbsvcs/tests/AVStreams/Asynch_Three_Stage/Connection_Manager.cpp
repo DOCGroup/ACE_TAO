@@ -574,8 +574,7 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   if (streamctrl_any.in () >>= streamctrl)
     {
       // Any still owns the pointer, so duplicate it before storing.
-      AVStreams::StreamCtrl_var streamctrl_copy =
-        AVStreams::StreamCtrl::_duplicate (streamctrl);
+      AVStreams::StreamCtrl_var streamctrl_copy = AVStreams::StreamCtrl::_duplicate (streamctrl);
       this->streamctrls_.bind (flowname, streamctrl_copy);
     }
 }

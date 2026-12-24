@@ -85,21 +85,18 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
 
   for (int curarg {}; curarg < argc && argv[curarg]; ++curarg)
     {
-      if (ACE_OS::strcasecmp (argv[curarg],
-                              ACE_TEXT("-ORBConcurrency")) == 0)
+      if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBConcurrency")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR* name = argv[curarg];
 
-              if (ACE_OS::strcasecmp (name,
-                                      ACE_TEXT("reactive")) == 0)
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("reactive")) == 0)
                 {
                   this->activate_server_connections_ = 0;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("thread-per-connection")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("thread-per-connection")) == 0)
                 {
                   this->activate_server_connections_ = 1;
                 }
@@ -110,16 +107,14 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
             }
         }
 
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBThreadPerConnectionTimeout")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBThreadPerConnectionTimeout")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR* name = argv[curarg];
 
-              if (ACE_OS::strcasecmp (name,
-                                      ACE_TEXT("infinite")) == 0)
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("infinite")) == 0)
                 {
                   this->thread_per_connection_use_timeout_ = 0;
                 }
@@ -127,8 +122,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
                 {
                   this->thread_per_connection_use_timeout_ = 1;
                   int const milliseconds = ACE_OS::atoi (name);
-                  this->thread_per_connection_timeout_.set (0,
-                                                            1000 * milliseconds);
+                  this->thread_per_connection_timeout_.set (0, 1000 * milliseconds);
                 }
             }
         }
@@ -147,44 +141,35 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
                                  10);
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBPOAMapSize")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBPOAMapSize")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
-              this->active_object_map_creation_parameters_.poa_map_size_ =
-                ACE_OS::strtoul (argv[curarg],
-                                 nullptr,
-                                 10);
+              this->active_object_map_creation_parameters_.poa_map_size_ = ACE_OS::strtoul (argv[curarg], nullptr, 10);
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBActiveHintInIds")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBActiveHintInIds")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR const *value = argv[curarg];
 
-              this->active_object_map_creation_parameters_.use_active_hint_in_ids_ =
-                ACE_OS::atoi (value) != 0;
+              this->active_object_map_creation_parameters_.use_active_hint_in_ids_ = ACE_OS::atoi (value) != 0;
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBActiveHintInPOANames")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBActiveHintInPOANames")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR const *value = argv[curarg];
 
-              this->active_object_map_creation_parameters_.use_active_hint_in_poa_names_ =
-                ACE_OS::atoi (value) != 0;
+              this->active_object_map_creation_parameters_.use_active_hint_in_poa_names_ = ACE_OS::atoi (value) != 0;
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBAllowReactivationOfSystemids")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBAllowReactivationOfSystemids")) == 0)
         {
           ++curarg;
           if (curarg < argc)
@@ -195,8 +180,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
                 ACE_OS::atoi (value) != 0;
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBUseridPolicyDemuxStrategy")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBUseridPolicyDemuxStrategy")) == 0)
         {
           ++curarg;
           if (curarg < argc)
@@ -204,17 +188,14 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR* name = argv[curarg];
 
               // Active demux not supported with user id policy.
-              if (ACE_OS::strcasecmp (name,
-                                      ACE_TEXT("dynamic")) == 0)
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("dynamic")) == 0)
                 {
                   this->active_object_map_creation_parameters_.object_lookup_strategy_for_user_id_policy_ =
                     TAO_DYNAMIC_HASH;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("linear")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("linear")) == 0)
                 {
-                  this->active_object_map_creation_parameters_.object_lookup_strategy_for_user_id_policy_ =
-                    TAO_LINEAR;
+                  this->active_object_map_creation_parameters_.object_lookup_strategy_for_user_id_policy_ = TAO_LINEAR;
                 }
               else
               {
@@ -222,28 +203,24 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
               }
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBSystemidPolicyDemuxStrategy")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBSystemidPolicyDemuxStrategy")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR* name = argv[curarg];
 
-              if (ACE_OS::strcasecmp (name,
-                                      ACE_TEXT("dynamic")) == 0)
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("dynamic")) == 0)
                 {
                   this->active_object_map_creation_parameters_.object_lookup_strategy_for_system_id_policy_ =
                     TAO_DYNAMIC_HASH;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("linear")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("linear")) == 0)
                 {
                   this->active_object_map_creation_parameters_.object_lookup_strategy_for_system_id_policy_ =
                     TAO_LINEAR;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("active")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("active")) == 0)
                 {
                   this->active_object_map_creation_parameters_.object_lookup_strategy_for_system_id_policy_ =
                     TAO_ACTIVE_DEMUX;
@@ -254,8 +231,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
               }
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBPersistentidPolicyDemuxStrategy")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBPersistentidPolicyDemuxStrategy")) == 0)
         {
           ++curarg;
           if (curarg < argc)
@@ -263,14 +239,12 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR* name = argv[curarg];
 
               // Active demux not supported with user id policy.
-              if (ACE_OS::strcasecmp (name,
-                                      ACE_TEXT("dynamic")) == 0)
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("dynamic")) == 0)
                 {
                   this->active_object_map_creation_parameters_.poa_lookup_strategy_for_persistent_id_policy_ =
                     TAO_DYNAMIC_HASH;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("linear")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("linear")) == 0)
                 {
                   this->active_object_map_creation_parameters_.poa_lookup_strategy_for_persistent_id_policy_ =
                     TAO_LINEAR;
@@ -281,28 +255,24 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
               }
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBTransientidPolicyDemuxStrategy")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBTransientidPolicyDemuxStrategy")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR* name = argv[curarg];
 
-              if (ACE_OS::strcasecmp (name,
-                                      ACE_TEXT("dynamic")) == 0)
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("dynamic")) == 0)
                 {
                   this->active_object_map_creation_parameters_.poa_lookup_strategy_for_transient_id_policy_ =
                     TAO_DYNAMIC_HASH;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("linear")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("linear")) == 0)
                 {
                   this->active_object_map_creation_parameters_.poa_lookup_strategy_for_transient_id_policy_ =
                     TAO_LINEAR;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("active")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("active")) == 0)
                 {
                   this->active_object_map_creation_parameters_.poa_lookup_strategy_for_transient_id_policy_ =
                     TAO_ACTIVE_DEMUX;
@@ -313,22 +283,19 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
               }
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBUniqueidPolicyReverseDemuxStrategy")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBUniqueidPolicyReverseDemuxStrategy")) == 0)
         {
           ++curarg;
           if (curarg < argc)
             {
               ACE_TCHAR* name = argv[curarg];
 
-              if (ACE_OS::strcasecmp (name,
-                                      ACE_TEXT("dynamic")) == 0)
+              if (ACE_OS::strcasecmp (name, ACE_TEXT("dynamic")) == 0)
                 {
                   this->active_object_map_creation_parameters_.reverse_object_lookup_strategy_for_unique_id_policy_ =
                     TAO_DYNAMIC_HASH;
                 }
-              else if (ACE_OS::strcasecmp (name,
-                                           ACE_TEXT("linear")) == 0)
+              else if (ACE_OS::strcasecmp (name, ACE_TEXT("linear")) == 0)
                 {
                   this->active_object_map_creation_parameters_.reverse_object_lookup_strategy_for_unique_id_policy_ =
                     TAO_LINEAR;
@@ -339,8 +306,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
               }
             }
         }
-      else if (ACE_OS::strcasecmp (argv[curarg],
-                                   ACE_TEXT("-ORBThreadFlags")) == 0)
+      else if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT("-ORBThreadFlags")) == 0)
         {
           ++curarg;
 

@@ -56,8 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::cout << "Now try the same thing with the simple name." << std::endl;
 
       object = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContextExt_var const root =
-        CosNaming::NamingContextExt::_narrow (object.in ());
+      CosNaming::NamingContextExt_var const root = CosNaming::NamingContextExt::_narrow (object.in ());
       object = root->resolve_str ("Simple/Messenger");
       messenger = Messenger::_narrow (object.in ());
       messenger->send_message ("ACE User", "TAO Test", message.inout ());

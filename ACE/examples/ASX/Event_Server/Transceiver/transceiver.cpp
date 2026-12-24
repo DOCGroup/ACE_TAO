@@ -121,8 +121,7 @@ Event_Transceiver::Event_Transceiver (int argc, ACE_TCHAR *argv[])
         }
 
       // Address of the server.
-      ACE_INET_Addr server_addr (this->options_.port_number,
-                                 this->options_.host_name.c_str ());
+      ACE_INET_Addr server_addr (this->options_.port_number, this->options_.host_name.c_str ());
 
       ACE_Connector<Event_Transceiver, ACE_SOCK_CONNECTOR> connector;
 

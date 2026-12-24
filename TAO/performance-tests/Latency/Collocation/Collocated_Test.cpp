@@ -39,8 +39,7 @@ set_priority ()
   int const base_priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
-  int const priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
-                                                        base_priority);
+  int const priority = ACE_Sched_Params::next_priority (ACE_SCHED_FIFO, base_priority);
   // Enable FIFO scheduling
   if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
                                               priority,
@@ -96,13 +95,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Obtain the object reference
       Test::Roundtrip_var reference = server_task.get_reference ();
 
-      Client_Task client_task (reference.in (),
-                               options.iterations,
-                               ACE_Thread_Manager::instance ());
+      Client_Task client_task (reference.in (), options.iterations, ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
-                                1,
-                                1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }

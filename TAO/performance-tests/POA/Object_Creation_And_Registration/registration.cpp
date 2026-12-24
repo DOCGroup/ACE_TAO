@@ -262,9 +262,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa, Registration_Options const&
 
   {
     // Record and quantify stats.
-    stats s (QUANTIFY_CREATE_REFERENCE_WITH_ID,
-             "create_reference_with_id",
-             options.iterations);
+    stats s (QUANTIFY_CREATE_REFERENCE_WITH_ID, "create_reference_with_id", options.iterations);
     ACE_UNUSED_ARG (s);
 
     for (u_long i = 0; i < options.iterations; ++i)
@@ -273,8 +271,7 @@ child_poa_testing (PortableServer::POA_ptr root_poa, Registration_Options const&
         char id_buffer[128] {};
         std::snprintf (id_buffer, sizeof (id_buffer), "%lu", i);
 
-        object_ids[i] =
-          PortableServer::string_to_ObjectId (id_buffer);
+        object_ids[i] = PortableServer::string_to_ObjectId (id_buffer);
 
         objects[i] =
           child_poa->create_reference_with_id (object_ids[i].in (),
@@ -284,23 +281,18 @@ child_poa_testing (PortableServer::POA_ptr root_poa, Registration_Options const&
 
   {
     // Record and quantify stats.
-    stats s (QUANTIFY_ACTIVATE_OBJECT_WITH_ID,
-             "activate_object_with_id",
-             options.iterations);
+    stats s (QUANTIFY_ACTIVATE_OBJECT_WITH_ID, "activate_object_with_id", options.iterations);
     ACE_UNUSED_ARG (s);
 
     for (u_long i = 0; i < options.iterations; ++i)
       {
-        child_poa->activate_object_with_id (object_ids[i].in (),
-                                            std::addressof (servants[i]));
+        child_poa->activate_object_with_id (object_ids[i].in (), std::addressof (servants[i]));
       }
   }
 
   {
     // Record and quantify stats.
-    stats s (QUANTIFY_DEACTIVATE_OBJECT,
-             "deactivate_object",
-             options.iterations);
+    stats s (QUANTIFY_DEACTIVATE_OBJECT, "deactivate_object", options.iterations);
     ACE_UNUSED_ARG (s);
 
     for (u_long i = 0; i < options.iterations; ++i)
@@ -343,9 +335,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       {
-        stats s (QUANTIFY_UNDERBAR_THIS,
-                 "_this",
-                 options.iterations);
+        stats s (QUANTIFY_UNDERBAR_THIS, "_this", options.iterations);
         ACE_UNUSED_ARG (s);
 
         for (u_long i = 0; i < options.iterations; ++i)
@@ -358,9 +348,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       {
-        stats s (QUANTIFY_SERVANT_TO_ID,
-                 "servant_to_id",
-                 options.iterations);
+        stats s (QUANTIFY_SERVANT_TO_ID, "servant_to_id", options.iterations);
         ACE_UNUSED_ARG (s);
 
         for (u_long i = 0; i < options.iterations; ++i)

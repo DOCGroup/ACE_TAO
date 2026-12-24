@@ -192,9 +192,7 @@ Demux_Test_Client::parse_args ()
           this->step_ = ACE_OS::atoi (get_opts.opt_arg ());
           if (this->step_ > this->num_objs_)
             {
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "%d exceeds the no. of Objs specified"),
-                                this->step_);
+              ACE_ERROR_RETURN ((LM_ERROR, "%d exceeds the no. of Objs specified"), this->step_);
             }
           break;
         case '?':

@@ -8,13 +8,10 @@
 static int
 write_iors_to_file (ACE_TCHAR const *output_file_name, char const *first_ior)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
-    ACE_OS::fopen (output_file_name, "w"), ACE_OS::fclose);
+  std::unique_ptr<FILE, int (*) (FILE *)> const output_file (ACE_OS::fopen (output_file_name, "w"), ACE_OS::fclose);
   if (!output_file)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn",
-                         output_file_name),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn", output_file_name), -1);
     }
 
   int const result = ACE_OS::fprintf (output_file.get (), "%s", first_ior);
@@ -63,8 +60,7 @@ Server_Task::svc ()
       policies.length (4);
 
       // ID Assignment Policy
-      policies[0] =
-        root_poa->create_id_assignment_policy (PortableServer::USER_ID);
+      policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
       // Lifespan Policy
       policies[1] =
@@ -84,9 +80,7 @@ Server_Task::svc ()
 
         // Create firstPOA as the child of RootPOA with the above policies.
         // firstPOA will use SERVANT_ACTIVATOR because of RETAIN policy.
-        first_poa = root_poa->create_POA (name.c_str (),
-                                          poa_manager.in (),
-                                          policies);
+        first_poa = root_poa->create_POA (name.c_str (), poa_manager.in (), policies);
       }
 
       // Destroy the policy objects as they have been passed to create_POA.
