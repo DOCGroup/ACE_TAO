@@ -85,7 +85,7 @@ ACE_THR_FUNC_RETURN producer (void *arg)
   {
     ACE_ERROR((LM_ERROR,
                ACE_TEXT("producer Error casting to consumer\n")));
-    return (ACE_THR_FUNC_RETURN)-1;
+    return ACE_THR_FUNC_RETURN_NULL;
   }
   for (int i=0;i!=NUMBER_OF_MSGS;++i)
   {
@@ -96,14 +96,14 @@ ACE_THR_FUNC_RETURN producer (void *arg)
       ACE_ERROR((LM_ERROR,
                  ACE_TEXT("producer Error allocating data %p\n"),
                  ACE_TEXT ("err=")));
-      return (ACE_THR_FUNC_RETURN)-1;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
     if(c->putq (pMsg)==-1)
     {
       ACE_ERROR((LM_ERROR,
                  ACE_TEXT("producer Error putq data %p\n"),
                  ACE_TEXT ("err=")));
-      return (ACE_THR_FUNC_RETURN)-1;
+      return ACE_THR_FUNC_RETURN_NULL;
     }
   }
   return ACE_THR_FUNC_RETURN_NULL;
