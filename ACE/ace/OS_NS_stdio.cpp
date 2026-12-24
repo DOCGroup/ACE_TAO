@@ -18,6 +18,7 @@
 #include <cmath>
 #include <cstring>
 #include <iterator>
+#include <limits>
 
 #ifndef ACE_LACKS_WCHAR_H
 # include <cwchar>
