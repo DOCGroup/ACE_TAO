@@ -2,6 +2,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/sys/os_socket.h"
+#include <cstring>
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -63,15 +64,11 @@ ACE_SPIPE_Addr::set (ACE_SPIPE_Addr const &sa)
 
   if (sa.get_type () == AF_ANY)
     {
-      (void) ACE_OS::memset (&this->SPIPE_addr_,
-                             0,
-                             sizeof this->SPIPE_addr_);
+      std::memset (&this->SPIPE_addr_, 0, sizeof this->SPIPE_addr_);
     }
   else
     {
-      (void) ACE_OS::memcpy (&this->SPIPE_addr_,
-                             &sa.SPIPE_addr_,
-                             sa.get_size ());
+      std::memcpy (&this->SPIPE_addr_, &sa.SPIPE_addr_, sa.get_size ());
     }
   return 0;
 }

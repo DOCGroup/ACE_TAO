@@ -17,6 +17,7 @@
 
 #include /**/ "ace/ACE_export.h"
 #include "ace/Addr.h"
+#include "ace/Basic_Types.h"
 
 #if defined (ACE_HAS_FORE_ATM_XTI)
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

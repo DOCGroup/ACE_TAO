@@ -5,6 +5,8 @@
 #if defined (ACE_HAS_ATM)
 
 #include "ace/Log_Category.h"
+#include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_string.h"
 #include <cstring>
 #include <memory>
 
@@ -35,9 +37,7 @@ ACE_ATM_Addr::ACE_ATM_Addr (u_char selector)
               sizeof this->atm_addr_)
 {
   // ACE_TRACE ("ACE_ATM_Addr::ACE_ATM_Addr");
-  (void) ACE_OS::memset (&this->atm_addr_,
-                         0,
-                         sizeof this->atm_addr_);
+  std::memset (&this->atm_addr_, 0, sizeof this->atm_addr_);
   this->init (selector);
 }
 
@@ -97,7 +97,7 @@ void *
 ACE_ATM_Addr::get_addr () const
 {
   ACE_TRACE ("ACE_ATM_Addr::get_addr");
-  return std::addressof (this->atm_addr_);
+  return const_cast<ATM_Addr *> (std::addressof (this->atm_addr_));
 }
 
 void
@@ -170,9 +170,7 @@ ACE_ATM_Addr::set (ACE_ATM_Addr const &sap,
   ACE_ASSERT (sap.get_type () == PF_ATMSVC);
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
 
-  (void) ACE_OS::memcpy (&this->atm_addr_,
-                         &sap.atm_addr_,
-                         sizeof this->atm_addr_);
+  std::memcpy (&this->atm_addr_, &sap.atm_addr_, sizeof this->atm_addr_);
   return 0;
 }
 
@@ -193,9 +191,7 @@ ACE_ATM_Addr::set (const ATM_Addr *sap,
 #endif /* ACE_HAS_FORE_ATM_XTI || ACE_HAS_FORE_ATM_WS2 */
                             sizeof (*sap));
 
-  (void) ACE_OS::memcpy (&this->atm_addr_,
-                         sap,
-                         sizeof this->atm_addr_);
+  std::memcpy (&this->atm_addr_, sap, sizeof this->atm_addr_);
   return 0;
 }
 
