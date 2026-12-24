@@ -42,7 +42,7 @@ run_thread (void *vp)
               continue;
             }
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "run_thread"));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_NULL;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s acquired.\n", collection->name ()));
@@ -58,6 +58,7 @@ run_thread (void *vp)
           return ACE_THR_FUNC_RETURN_NULL;
         }
 
+    deadlock:
       if (collection->release () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "run_thread"));
@@ -80,10 +81,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
   for (int c; (c = get_opt ()) != -1; )
     {
-      if (renew_error)
-        {
-          return ACE_THR_FUNC_RETURN_NULL;
-        }
       switch (c)
         {
         case 'h':  // specify the host machine on which the server is running

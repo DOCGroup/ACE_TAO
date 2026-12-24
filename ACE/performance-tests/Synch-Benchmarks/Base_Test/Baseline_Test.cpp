@@ -216,7 +216,7 @@ Baseline_Test::post_run_test ()
 
   baseline_options.print_result ();
 
-  return ACE_THR_FUNC_RETURN_NULL;
+  return 0;
 }
 
 int

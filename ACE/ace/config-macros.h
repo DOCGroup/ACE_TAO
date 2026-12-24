@@ -521,11 +521,11 @@ typedef ACE_HANDLE ACE_SOCKET;
 // anything (INTEGRITY).
 #if defined (ACE_VXWORKS) && !defined (ACE_HAS_PTHREADS)
 # include /**/ <taskLib.h>
-using ACE_THR_FUNC_RETURN = int;
+typedef int ACE_THR_FUNC_RETURN;
 #define ACE_THR_FUNC_RETURN_NULL 0
 # define ACE_HAS_INTEGRAL_TYPE_THR_FUNC_RETURN
 #elif defined (ACE_WIN32)
-using ACE_THR_FUNC_RETURN = DWORD;
+typedef DWORD ACE_THR_FUNC_RETURN;
 #define ACE_THR_FUNC_RETURN_NULL 0
 # define ACE_HAS_INTEGRAL_TYPE_THR_FUNC_RETURN
 #elif defined (ACE_INTEGRITY) && !defined (ACE_HAS_PTHREADS)
@@ -533,13 +533,13 @@ using ACE_THR_FUNC_RETURN = DWORD;
 // For INTEGRITY, we are also using Task API in which entry point function doesn't return.
 // This is used by ACE's internal thread adapter function but will be ignored by
 // the actual entry point passed to INTEGRITY's and INTEGRITY-178 Task calls.
-using ACE_THR_FUNC_RETURN = int;
+typedef int ACE_THR_FUNC_RETURN;
 #define ACE_THR_FUNC_RETURN_NULL 0
 #else
-using ACE_THR_FUNC_RETURN = void *;
+typedef void *ACE_THR_FUNC_RETURN;
 #define ACE_THR_FUNC_RETURN_NULL nullptr
 #endif /* ACE_VXWORKS */
-using ACE_THR_FUNC = ACE_THR_FUNC_RETURN (*)(void *);
+typedef ACE_THR_FUNC_RETURN (*ACE_THR_FUNC)(void *);
 
 #ifdef __cplusplus
 extern "C" {
@@ -564,7 +564,7 @@ extern "C"
 # if defined (ACE_VXWORKS) && !defined (ACE_HAS_PTHREADS)
 typedef FUNCPTR ACE_THR_C_FUNC;  // where typedef int (*FUNCPTR) (...)
 # else
-using ACE_THR_C_FUNC = ACE_THR_FUNC_RETURN (*)(void *);
+typedef ACE_THR_FUNC_RETURN (*ACE_THR_C_FUNC)(void *);
 # endif /* ACE_VXWORKS */
 # ifdef __cplusplus
 }

@@ -72,16 +72,13 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
       }
 
     // read the buffer
-    if ((dataModeStream->recv_n(msgBuf, msgBufSize, nullptr, &bt)) == -1)
+    if ((dataModeStream->recv_n(msgBuf.get (), msgBufSize, nullptr, &bt)) == -1)
       {
         ACE_ERROR_RETURN((LM_ERROR,
                           ACE_TEXT ("%p\n"),
                           ACE_TEXT ("recv_n")),
                          0);
       }
-
-    // clean up the allocated buffer
-    delete[] msgBuf;
 
     // SEND A REPLY TO THE CLIENT
 
