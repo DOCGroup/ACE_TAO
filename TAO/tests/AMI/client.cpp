@@ -111,6 +111,10 @@ public:
   {
   }
   ~Handler () override = default;
+  Handler (Handler const &) = delete;
+  Handler &operator= (Handler const &) = delete;
+  Handler (Handler &&) = delete;
+  Handler &operator= (Handler &&) = delete;
 
   void foo (CORBA::Long result,
             CORBA::Long out_l) override
@@ -170,10 +174,6 @@ public:
   void set_yadda_excep (::Messaging::ExceptionHolder *) override
     {
       ACE_DEBUG ((LM_DEBUG,
-  Handler (Handler const &) = delete;
-  Handler &operator= (Handler const &) = delete;
-  Handler (Handler &&) = delete;
-  Handler &operator= (Handler &&) = delete;
                   ACE_TEXT ("Callback method <set_yadda_excep> called:\n")));
     }
   void inout_arg_test (char const *) override
