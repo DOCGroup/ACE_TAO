@@ -106,9 +106,7 @@ TAO_Stub::add_forward_profiles (TAO_MProfile const &mprofiles, CORBA::Boolean pe
 {
   // we assume that the profile_in_use_ is being
   // forwarded!  Grab the lock so things don't change.
-  ACE_MT (ACE_GUARD (TAO_SYNCH_MUTEX,
-                     guard,
-                     this->profile_lock_));
+  ACE_MT (ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->profile_lock_));
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
@@ -168,10 +166,7 @@ TAO_Stub::create_ior_info (IOP::IOR *&ior_info, CORBA::ULong &index)
 {
   // We are creating the IOR info. Let us not be disturbed. So grab a
   // lock.
-  ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                            guard,
-                            this->profile_lock_,
-                            -1));
+  ACE_MT (ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->profile_lock_, -1));
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
@@ -539,7 +534,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
     }
   else
     {
-      ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->profile_lock_, 0));
+      ACE_MT (ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->profile_lock_, 0));
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,

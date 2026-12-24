@@ -133,7 +133,7 @@ namespace TAO
         return true;
       }
 
-    ACE_GUARD_RETURN (ACE_Lock, guard, *this->cache_lock_, false);
+    ACE_GUARD_RETURN_CONST (ACE_Lock, guard, *this->cache_lock_, false);
     if (transport.cache_map_entry_ == nullptr)
       {
         return false;
@@ -150,7 +150,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::end_active_request (
     transport_type &transport)
   {
-    ACE_GUARD (ACE_Lock, guard, *this->cache_lock_);
+    ACE_GUARD_CONST (ACE_Lock, guard, *this->cache_lock_);
     transport.touch_activity ();
     ACE_ASSERT (transport.active_requests_ > 0);
     --transport.active_requests_;
@@ -195,7 +195,7 @@ namespace TAO
     } purged;
 
     {
-      ACE_GUARD (ACE_Lock, guard, *this->cache_lock_);
+      ACE_GUARD_CONST (ACE_Lock, guard, *this->cache_lock_);
       purged.transports.reserve (this->cache_map_.current_size ());
       for (HASH_MAP_ITER iter = this->cache_map_.begin ();
            iter != this->cache_map_.end ();)
@@ -254,7 +254,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::set_entry_state (HASH_MAP_ENTRY *&entry,
                                             TAO::Cache_Entries_State state)
   {
-    ACE_MT (ACE_GUARD (ACE_Lock, guard, *this->cache_lock_));
+    ACE_MT (ACE_GUARD_CONST (ACE_Lock, guard, *this->cache_lock_));
     if (entry != nullptr)
       {
         transport_type * const transport = entry->item ().transport ();
@@ -553,9 +553,7 @@ namespace TAO
   int
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::update_entry (HASH_MAP_ENTRY *&entry)
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_Lock,
-                              guard,
-                              *this->cache_lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Lock, guard, *this->cache_lock_, -1));
 
     if (!entry)
       {
@@ -718,7 +716,7 @@ namespace TAO
     transport_set_type transports_to_be_closed;
 
     {
-      ACE_MT (ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->cache_lock_, 0));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->cache_lock_, 0));
 
       DESCRIPTOR_SET sorted_set {};
       size_t const sorted_size = this->fill_set_i (sorted_set);

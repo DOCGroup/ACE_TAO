@@ -24,7 +24,7 @@ namespace TAO
     //   what for. Nevertheless, just for a case  I sync the creation of reactor.
     //   I think, that double checked locking is
     //   not necessary, because the performance is not an issue here.
-    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+    ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
     std::unique_ptr<ACE_Reactor> reactor {
       new (std::nothrow) ACE_Reactor (this->reactor_impl (), true)
@@ -49,7 +49,7 @@ namespace TAO
   void
   GUIResource_Factory::reclaim_reactor (ACE_Reactor *reactor)
   {
-    ACE_GUARD ( TAO_SYNCH_MUTEX, ace_mon, this->lock_ );
+    ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
     if (this->dynamically_allocated_reactor_)
     {

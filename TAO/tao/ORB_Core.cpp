@@ -386,10 +386,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
   ACE_Arg_Shifter arg_shifter (command_line.get_argc (),
                                command_line.get_TCHAR_argv ());
 
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                    monitor,
-                    this->lock_,
-                    -1);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, monitor, this->lock_, -1);
 
 #if (TAO_NEGOTIATE_CODESETS == 1)
   bool negotiate_codesets {true};
@@ -1873,10 +1870,7 @@ TAO_ORB_Core::root_poa ()
           return CORBA::Object::_nil ();
         }
 
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        monitor,
-                        this->open_lock_,
-                        nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, monitor, this->open_lock_, nullptr);
 
       if (CORBA::is_nil (this->root_poa_.in ()))
         {
@@ -1900,7 +1894,7 @@ TAO_ORB_Core::poa_adapter ()
 {
   if (this->poa_adapter_ == nullptr)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
       if (this->poa_adapter_ == nullptr)
         {
           this->poa_adapter_ =
@@ -2002,10 +1996,7 @@ TAO_ORB_Core::create_object (TAO_Stub *stub)
   {
     // Lock the ORB_Table against concurrent modification while we
     // iterate through the ORBs.
-    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                      guard,
-                      TAO::ORB_Table::instance()->lock (),
-                      CORBA::Object::_nil ());
+    ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, TAO::ORB_Table::instance()->lock (), CORBA::Object::_nil ());
 
     TAO::ORB_Table * const table = TAO::ORB_Table::instance ();
     TAO::ORB_Table::iterator const end = table->end ();
@@ -2068,7 +2059,7 @@ TAO_ORB_Core::initialize_object_i (TAO_Stub *stub, TAO_MProfile const &mprofile)
   {
     // Lock the ORB_Table against concurrent modification while we
     // iterate through the ORBs.
-    ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, TAO::ORB_Table::instance()->lock (), 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, TAO::ORB_Table::instance()->lock (), 0));
 
     TAO::ORB_Table * const table = TAO::ORB_Table::instance ();
     TAO::ORB_Table::iterator const end = table->end ();
@@ -2287,7 +2278,7 @@ void
 TAO_ORB_Core::shutdown (CORBA::Boolean wait_for_completion)
 {
   {
-    ACE_GUARD (TAO_SYNCH_MUTEX, monitor, this->lock_);
+    ACE_GUARD_CONST (TAO_SYNCH_MUTEX, monitor, this->lock_);
 
     if (this->has_shutdown ())
       {
@@ -2330,7 +2321,7 @@ TAO_ORB_Core::shutdown (CORBA::Boolean wait_for_completion)
 
   // Explicitly destroy the valuetype adapter
   {
-    ACE_GUARD (TAO_SYNCH_MUTEX, monitor, this->lock_);
+    ACE_GUARD_CONST (TAO_SYNCH_MUTEX, monitor, this->lock_);
 
     delete this->valuetype_adapter_;
     this->valuetype_adapter_ = nullptr;
@@ -2407,7 +2398,7 @@ TAO_ORB_Core::destroy_interceptors ()
 {
   try
     {
-      ACE_GUARD (TAO_SYNCH_MUTEX, monitor, this->lock_);
+      ACE_GUARD_CONST (TAO_SYNCH_MUTEX, monitor, this->lock_);
 
 #if TAO_HAS_INTERCEPTORS == 1
       if (this->client_request_interceptor_adapter_ != nullptr)
@@ -3016,7 +3007,7 @@ TAO_ORB_Core::implrepo_service ()
         {
           CORBA::Object_var temp = this->orb_->resolve_initial_references ("ImplRepoService");
 
-          ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, CORBA::Object::_nil ());
+          ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, CORBA::Object::_nil ());
 
           // @@ Worry about assigning a different IOR? (brunsch)
           this->implrepo_service_ = temp._retn ();
@@ -3309,10 +3300,7 @@ TAO_ORB_Core::ior_interceptor_adapter ()
 {
   if (this->ior_interceptor_adapter_ == nullptr)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->ior_interceptor_adapter_ == nullptr)
         {
@@ -3366,10 +3354,7 @@ TAO_ORB_Core::clientrequestinterceptor_adapter_i ()
 {
   if (this->client_request_interceptor_adapter_ == nullptr)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->client_request_interceptor_adapter_ == nullptr)
         {
@@ -3460,10 +3445,7 @@ TAO_ORB_Core::serverrequestinterceptor_adapter_i ()
 {
   if (this->server_request_interceptor_adapter_ == nullptr)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->server_request_interceptor_adapter_ == nullptr)
         {
@@ -3490,10 +3472,7 @@ TAO_ORB_Core::valuetype_adapter ()
 {
   if (this->valuetype_adapter_ == nullptr)
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->valuetype_adapter_ == nullptr)
         {
@@ -3535,7 +3514,7 @@ TAO_ORB_Core::register_value_factory (char const *repository_id,
 {
   if (this->valuetype_adapter ())
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->valuetype_adapter_ == nullptr)
         {
@@ -3567,7 +3546,7 @@ TAO_ORB_Core::unregister_value_factory (char const *repository_id)
 {
   if (this->valuetype_adapter ())
     {
-      ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
+      ACE_GUARD_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
       if (this->valuetype_adapter_ == nullptr)
         {
@@ -3586,7 +3565,7 @@ TAO_ORB_Core::lookup_value_factory (char const *repository_id)
 {
   if (this->valuetype_adapter ())
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, nullptr);
 
       if (this->valuetype_adapter_ == nullptr)
         {
@@ -3610,8 +3589,7 @@ TAO_ORB_Core_instance ()
   TAO::ORB_Table * const orb_table = TAO::ORB_Table::instance ();
   if (orb_table->first_orb () == nullptr)
     {
-      ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_RECURSIVE_MUTEX, guard,
-                                *ACE_Static_Object_Lock::instance (), nullptr));
+      ACE_MT (ACE_GUARD_RETURN_CONST (TAO_SYNCH_RECURSIVE_MUTEX, guard, *ACE_Static_Object_Lock::instance (), nullptr));
 
       if (orb_table->first_orb () == nullptr)
         {
