@@ -69,7 +69,7 @@ int
 ACE_Framework_Repository::close ()
 {
   ACE_TRACE ("ACE_Framework_Repository::close");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
   this->shutting_down_ = 1;
 
@@ -103,8 +103,8 @@ ACE_Framework_Repository::instance (int size)
   if (ACE_Framework_Repository::repository_ == nullptr)
     {
       // Perform Double-Checked Locking Optimization.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Static_Object_Lock::instance (), nullptr));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon,
+                                      *ACE_Static_Object_Lock::instance (), nullptr));
       if (ACE_Framework_Repository::repository_ == nullptr)
         {
           if (ACE_Object_Manager::starting_up () ||
@@ -125,8 +125,7 @@ ACE_Framework_Repository::close_singleton ()
 {
   ACE_TRACE ("ACE_Framework_Repository::close_singleton");
 
-  ACE_MT (ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon,
-                     *ACE_Static_Object_Lock::instance ()));
+  ACE_MT (ACE_GUARD_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance ()));
 
   delete ACE_Framework_Repository::repository_;
   ACE_Framework_Repository::repository_ = nullptr;
@@ -136,7 +135,7 @@ int
 ACE_Framework_Repository::register_component (ACE_Framework_Component *fc)
 {
   ACE_TRACE ("ACE_Framework_Repository::register_component");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   int i;
 
   // Check to see if it's already registered
@@ -146,7 +145,7 @@ ACE_Framework_Repository::register_component (ACE_Framework_Component *fc)
           fc->this_ == this->component_vector_[i]->this_)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                                "AFR::register_component: error, compenent already registered\n"),
+                                "AFR::register_component: error, component already registered\n"),
                                -1);
         }
     }
@@ -165,7 +164,7 @@ int
 ACE_Framework_Repository::remove_component (ACE_TCHAR const *name)
 {
   ACE_TRACE ("ACE_Framework_Repository::remove_component");
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
   int i;
 
   for (i = 0; i < this->current_size_; ++i)
@@ -189,10 +188,10 @@ ACE_Framework_Repository::remove_dll_components (ACE_TCHAR const *dll_name)
   ACE_TRACE ("ACE_Framework_Repository::remove_dll_components");
 
   if (this->shutting_down_)
-  {
-    return this->remove_dll_components_i (dll_name);
-  }
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+    {
+      return this->remove_dll_components_i (dll_name);
+    }
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1);
 
   return this->remove_dll_components_i (dll_name);
 }

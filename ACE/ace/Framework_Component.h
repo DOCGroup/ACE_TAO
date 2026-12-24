@@ -193,7 +193,7 @@ private:
   static sig_atomic_t shutting_down_;
 
   /// Synchronization variable for the repository
-  ACE_SYNCH_MUTEX lock_;
+  mutable ACE_SYNCH_MUTEX lock_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
