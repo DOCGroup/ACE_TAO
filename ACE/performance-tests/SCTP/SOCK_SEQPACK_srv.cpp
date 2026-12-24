@@ -64,8 +64,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
 
     {
       // allocate the buffer for the message payload
-      std::unique_ptr<ACE_CDR::Octet[]> msgBuf (
-        new (std::nothrow) ACE_CDR::Octet[msgBufSize]);
+      std::unique_ptr<ACE_CDR::Octet[]> msgBuf (new (std::nothrow) ACE_CDR::Octet[msgBufSize]);
       if (!msgBuf)
         {
           errno = ENOMEM;
@@ -74,10 +73,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
 
       // read the buffer
       if ((dataModeStream->recv_n(msgBuf.get (), msgBufSize, 0, &bt)) == -1)
-        ACE_ERROR_RETURN((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("recv_n")),
-                         0);
+        ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), 0);
     }
 
     // SEND A REPLY TO THE CLIENT

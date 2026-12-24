@@ -52,9 +52,7 @@ client (void *arg)
 
       if (con.complete (cli_stream, &server_addr, std::addressof (tv)) == -1)
         {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) %p\n"),
-                      ACE_TEXT ("connection failed")));
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("connection failed")));
           return ACE_THR_FUNC_RETURN_NULL;
         }
       else
@@ -163,9 +161,7 @@ server (void *arg)
         {
           if (ACE::handle_read_ready (new_stream.get_handle (), nullptr) == -1)
           {
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("(%P|%t) %p\n"),
-                        ACE_TEXT ("handle_read_ready")));
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("handle_read_ready")));
             return ACE_THR_FUNC_RETURN_NULL;
           }
 

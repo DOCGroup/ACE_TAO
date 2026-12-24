@@ -489,9 +489,7 @@ server (void *arg)
             }
           else
             {
-              ACE_ERROR ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) %p\n"),
-                          ACE_TEXT ("accept failed, shutting down")));
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("accept failed, shutting down")));
               return ACE_THR_FUNC_RETURN_NULL;
             }
         }

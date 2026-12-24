@@ -385,9 +385,7 @@ receiver (void *arg)
   int i;
 
   User_Class **receive_block_p {};
-  ACE_NEW_RETURN (receive_block_p,
-                  User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN_ERROR);
+  ACE_NEW_RETURN (receive_block_p, User_Class *[max_messages], ACE_THR_FUNC_RETURN_ERROR);
 
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)
@@ -542,9 +540,7 @@ MQ_Ex_N_Tester::receiver (void *args)
   MQ_Ex_N_Tester *tester = reinterpret_cast<MQ_Ex_N_Tester *> (args);
 
   User_Class **receive_block_p {};
-  ACE_NEW_RETURN (receive_block_p,
-                  User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN_ERROR);
+  ACE_NEW_RETURN (receive_block_p, User_Class *[max_messages], ACE_THR_FUNC_RETURN_ERROR);
 
   int i;
   tester_barrier.wait ();

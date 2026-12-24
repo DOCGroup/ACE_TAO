@@ -125,9 +125,7 @@ worker (void *)
         }
       else
         {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT (" (%P|%t) %p\n"),
-                      ACE_TEXT ("Failed waiting for pulse ()")));
+          ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%P|%t) %p\n"), ACE_TEXT ("Failed waiting for pulse ()")));
           return ACE_THR_FUNC_RETURN_NULL;
         }
     }

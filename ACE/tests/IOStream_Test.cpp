@@ -170,9 +170,7 @@ client (void *arg = 0)
 
   if (connector.connect (server, addr) == -1)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT (" (%t) %p\n"),
-                  ACE_TEXT ("Failed to connect to server thread")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%t) %p\n"), ACE_TEXT ("Failed to connect to server thread")));
       return ACE_THR_FUNC_RETURN_NULL;
     }
 
@@ -285,9 +283,7 @@ server (void *arg = 0)
 
   if (acceptor->get_local_addr (server_addr) == -1)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("get_local_addr")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("get_local_addr")));
       return ACE_THR_FUNC_RETURN_NULL;
     }
 
@@ -296,17 +292,14 @@ server (void *arg = 0)
                                               &server_addr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT (" (%t) %p\n"),
-                  ACE_TEXT ("spawing client thread")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%t) %p\n"), ACE_TEXT ("spawing client thread")));
       return ACE_THR_FUNC_RETURN_NULL;
     }
 #endif /* ACE_HAS_THREADS */
 
   if (acceptor->accept (client_handler) == -1)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT (" (%P|%t) Failed to accept new client_handler")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%P|%t) Failed to accept new client_handler")));
       return ACE_THR_FUNC_RETURN_NULL;
     }
 

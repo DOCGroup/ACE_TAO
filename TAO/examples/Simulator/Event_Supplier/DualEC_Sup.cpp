@@ -294,10 +294,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
 
       if (nav_iter.done ())
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "DualEC_Supplier::run_event_thread: "
-                             "there is no navigation data\n"),
-                            0);
+          ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: " "there is no navigation data\n"), 0);
         }
 
       CORBA::Any any;
