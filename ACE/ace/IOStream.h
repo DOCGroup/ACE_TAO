@@ -290,11 +290,11 @@ protected:
     {
       return cur_mode_ == get_mode_ ? eback_saved_
         : cur_mode_ == put_mode_ ? pbase_saved_
-        : 0;
+        : nullptr;
     }
   char *ebuf () const
     {
-      return cur_mode_ == 0 ? 0 : base () + streambuf_size_;
+      return cur_mode_ == 0 ? nullptr : base () + streambuf_size_;
     }
 
   int blen () const

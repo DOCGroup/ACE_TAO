@@ -1758,7 +1758,7 @@ ACE_POSIX_Asynch_Transmit_File_Result::complete (size_t bytes_transferred,
   // be the same message_blocks and (b) in cases of failures we have
   // no idea how much of what (header, data, trailer) was sent.
   /*
-    if (this->success_ && this->header_and_trailer_ != 0)
+    if (this->success_ && this->header_and_trailer_ != nullptr)
     {
     ACE_Message_Block *header = this->header_and_trailer_->header ();
     if (header != 0)
