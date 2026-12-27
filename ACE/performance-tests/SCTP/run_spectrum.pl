@@ -11,6 +11,7 @@ use PerlACE::Run_Test;
 use Getopt::Long;
 use Pod::Usage;
 use IO::Handle;
+use File::Temp qw(tempfile);
 
 #### Program Documentation ####
 
@@ -104,8 +105,8 @@ The client is executed 15 times: once for each payload size from 2^2
 bytes to 2^16 bytes.  (SCTP tests only go up to 2^15 bytes because of
 limitations in our SCTP implementation.)  Histograms summarizing the
 round-trip latency performance are dumped to a file called
-C<TIMESTAMP.spectrum> where C<TIMESTAMP> is the current time in
-hyphen-delimited form.
+C<TIMESTAMP-XXXXXX.spectrum> where C<TIMESTAMP> is the current time in
+hyphen-delimited form and C<XXXXXX> is a unique suffix for this sweep.
 
 =head1 EXAMPLES
 
@@ -194,7 +195,7 @@ GetOptions ("help" => \$help,
             "protocol=s" => \$protocol,
             "config_file=s" => \$config_file,
             "timeout=i" => \$timeout
-            );
+            ) or pod2usage(2);
 
 # Show help if requested
 pod2usage(1) if $help;
@@ -238,7 +239,11 @@ close CONFIG;
 print "Read options from $config_file: \"$options\"\n\n";
 
 # Name a unique file to store the results in.
-($output_file = localtime() . ".spectrum") =~ tr/ /-/;
+my $timestamp = localtime();
+$timestamp =~ tr/ :/--/;
+my ($result_file, $result_path) = tempfile("$timestamp-XXXXXX", SUFFIX => '.spectrum', DIR => '.', UNLINK => 0);
+close $result_file or die "Cannot close $result_path: $!\n";
+$output_file = $result_path;
 
 # Run the test for message sizes ranging from 2^2 bytes to 2^16 bytes
 # (SCTP tests only go up to 2^15 bytes because of limitations in our
@@ -250,7 +255,7 @@ for (my $i = 2; $i <= $max_size; ++$i) {
     my $message_size = 2 ** $i;
 
     # Assemble client parameters and print out the command line
-    my $client_params = "-t $protocol -s $i $options";
+    my $client_params = "$options -t $protocol -s $i";
     print "$client_programs{$service} $client_params\n";
 
     # Configure client
