@@ -174,17 +174,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Spawn off three threads.
   ACE_Thread_Manager *mgr = ACE_Thread_Manager::instance ();
 
-  if (mgr->spawn (run_thread, (void *) &collectionAR, THR_BOUND | THR_SUSPENDED) == -1)
+  if (mgr->spawn (run_thread, &collectionAR, THR_BOUND | THR_SUSPENDED) == -1)
     {
       ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 1 failed"), -1);
     }
 
-  if (mgr->spawn (run_thread, (void *) &collectionAW, THR_BOUND | THR_SUSPENDED) == -1)
+  if (mgr->spawn (run_thread, &collectionAW, THR_BOUND | THR_SUSPENDED) == -1)
     {
       ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 2 failed"), -1);
     }
 
-  if (mgr->spawn (run_thread, (void *) &collectionBR, THR_BOUND | THR_SUSPENDED) == -1)
+  if (mgr->spawn (run_thread, &collectionBR, THR_BOUND | THR_SUSPENDED) == -1)
     {
       ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn 3 failed"), -1);
     }
