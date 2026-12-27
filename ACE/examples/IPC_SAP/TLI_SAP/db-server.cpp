@@ -112,8 +112,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::t_error ("server.accept error");
 
       if (thr_mgr.spawn (lookup_name,
-                        reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
-                        THR_DETACHED) == -1)
+                         reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
+                         THR_DETACHED) == -1)
         ACE_DEBUG ((LM_ERROR,
                     "server: can't create worker thread %d\n"));
     }
