@@ -96,14 +96,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   // connection is closed by runTest* functions
   testResultsHistogram = runTest(dataStream);
 
+  if (!testResultsHistogram)
+    {
+      dataStream.close ();
+      return 1;
+    }
+
   // report out the test statistics IF NO EXECPTIONS have been thrown
   // all histograms created are placed onto a linked list that report()
   // can access. So the histogram created in one of the *_test() functions
   // will be reported out by the report() call
-  if (testResultsHistogram)
-    {
-      ACE_SCTP::report();
-    }
+  ACE_SCTP::report ();
 
   return 0;
 #endif /* ACE_HAS_SCTP */
@@ -207,12 +210,14 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
 
     // block for a Short reply
     ACE_CDR::Short reply;
-    if ((stream.recv_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
+    ssize_t const received = stream.recv_n (&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt);
+    if (received != ACE_CDR::SHORT_SIZE)
       {
-        ACE_ERROR_RETURN((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("recv_n")),
-                         0);
+        if (received == -1)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), 0);
+          }
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incomplete reply: received %B of 2 bytes\n"), bt), 0);
       }
   }
 
@@ -256,12 +261,14 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
 
     // block for a Short reply
     ACE_CDR::Short reply;
-    if ((stream.recv_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
+    ssize_t const received = stream.recv_n (&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt);
+    if (received != ACE_CDR::SHORT_SIZE)
       {
-        ACE_ERROR_RETURN((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("recv_n")),
-                         0);
+        if (received == -1)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), 0);
+          }
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incomplete reply: received %B of 2 bytes\n"), bt), 0);
       }
 
     // get the end time
@@ -309,7 +316,7 @@ ACE_SCTP::HIST runTest(ACE_SOCK_SEQPACK_Association & stream)
 
 
   // send a header to the server that contains test parameters
-  if (sendHeader(stream) < 0)
+  if (!sendHeader (stream))
     {
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("Could NOT Send CDR Encoded Header")),

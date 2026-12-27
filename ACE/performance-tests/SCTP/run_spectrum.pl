@@ -10,6 +10,7 @@ use lib "$ENV{ACE_ROOT}/bin";
 use PerlACE::Run_Test;
 use Getopt::Long;
 use Pod::Usage;
+use IO::Handle;
 
 #### Program Documentation ####
 
@@ -24,6 +25,7 @@ run_spectrum.pl - Run a spectrum of performance tests.
                  [ --service (STREAM|SEQPACK) ]
                  [ --protocol (TCP|SCTP) ]
                  [ --config_file filename ]
+                 [ --timeout seconds ]
 
 =head1 OPTIONS
 
@@ -52,6 +54,11 @@ TCP cannot be used together with the SEQPACK service.
 Read configuration parameters from the nominated file.  By default,
 parameters are read from C<run_spectrum.config> in the current
 directory.
+
+=item B<--timeout> seconds
+
+Maximum time to wait for each client, in seconds. The default is 3600.
+A failed or timed-out client stops the sweep with a nonzero exit status.
 
 =back
 
@@ -167,6 +174,7 @@ my $manual      = 0;
 my $service     = "stream";
 my $protocol    = "tcp";
 my $config_file = "run_spectrum.config";
+my $timeout     = 3600;
 my $options     = "";
 my $output_file;
 
@@ -184,7 +192,8 @@ GetOptions ("help" => \$help,
             "manual" => \$manual,
             "service=s" => \$service,
             "protocol=s" => \$protocol,
-            "config_file=s" => \$config_file
+            "config_file=s" => \$config_file,
+            "timeout=i" => \$timeout
             );
 
 # Show help if requested
@@ -203,6 +212,8 @@ $protocol =~ /^(tcp|sctp)$/
 
 $service eq "seqpack" and $protocol eq "tcp"
     and pod2usage("Cannot use SEQPACK service with TCP\n");
+
+$timeout > 0 or pod2usage("Timeout must be positive\n");
 
 # Open config file
 open CONFIG, "< $config_file"
@@ -235,23 +246,47 @@ print "Read options from $config_file: \"$options\"\n\n";
 my $max_size = 16;
 $max_size = 15 if $protocol eq "sctp";
 for (my $i = 2; $i <= $max_size; ++$i) {
+    my $output_offset = -s $output_file || 0;
+    my $message_size = 2 ** $i;
 
     # Assemble client parameters and print out the command line
-    my $client_params = "-t $protocol -s $i $options >> $output_file";
+    my $client_params = "-t $protocol -s $i $options";
     print "$client_programs{$service} $client_params\n";
 
     # Configure client
     my $client =
         new PerlACE::Process($client_programs{$service}, $client_params);
 
-    # Spawn client
-    $client->Spawn();
+    # Redirect stdout explicitly: Process does not interpret shell redirection.
+    STDOUT->flush();
+    open my $saved_stdout, '>&', \*STDOUT
+        or die "Cannot save stdout: $!\n";
+    open STDOUT, '>>', $output_file
+        or die "Cannot append results to $output_file: $!\n";
+    my $spawn_status = $client->Spawn();
+    open STDOUT, '>&', $saved_stdout
+        or die "Cannot restore stdout: $!\n";
+    close $saved_stdout;
+    $spawn_status == 0
+        or die "Cannot start client for message size $message_size\n";
 
     # Wait for client to finish
-    $client->Wait();
+    my $status = $client->WaitKill($timeout);
+    $status == 0
+        or die "Client failed for message size $message_size (status $status)\n";
 
-    # Remind the client that it's finished running
-    $client->{RUNNING} = 0;
+    # Check only the results appended by this client, not earlier sizes.
+    open my $results, '<', $output_file
+        or die "Cannot read results from $output_file: $!\n";
+    binmode $results or die "Cannot read binary offsets in $output_file: $!\n";
+    seek $results, $output_offset, 0
+        or die "Cannot seek in $output_file: $!\n";
+    my $histogram = do { local $/; <$results> };
+    close $results;
+    defined $histogram
+        && $histogram =~ /Histogram .*?\(Message Size $message_size, Message Type octet\)/s
+        && $histogram =~ /^num_points:\s*[1-9][0-9]*\s*$/m
+        or die "Missing histogram for message size $message_size in $output_file\n";
 
     # Sleep for a while
     sleep 5;
