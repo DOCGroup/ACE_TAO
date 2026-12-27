@@ -495,7 +495,7 @@ Counting_Service::open (void *)
 ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr server_addr (remote_addr->get_port_number (),
                              ACE_DEFAULT_SERVER_HOST);
   ACE_SOCK_Stream stream;
@@ -717,7 +717,7 @@ run_main (int argc, ACE_TCHAR *argv[])
           /* NOTREACHED */
         }
 #elif defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn (server, (void *) 0, THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed")));

@@ -386,10 +386,7 @@ spawn (int num_clients)
 
       ACE_DEBUG((LM_DEBUG, "Spawning server...\n"));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (server,
-           &peer_acceptor,
-           THR_BOUND | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, &peer_acceptor, THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("spawn: failed"),
@@ -397,11 +394,7 @@ spawn (int num_clients)
 
       ACE_DEBUG((LM_DEBUG, "Spawning %d clients...\n", num_clients));
 
-      if (ACE_Thread_Manager::instance ()->spawn_n
-          (num_clients,
-           client,
-           &server_addr,
-           THR_BOUND | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn_n (num_clients, client, &server_addr, THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("spawn: failed 2"),

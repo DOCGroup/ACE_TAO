@@ -671,12 +671,10 @@ DualEC_Supplier::start_generating_events ()
 
       // Spawn thread to run over the navigation data and generate events.
       ACE_Thread_Manager event_thread_manager;
-      event_thread_manager.spawn (DualEC_Supplier::run_nav_thread,
-                                  this);
+      event_thread_manager.spawn (DualEC_Supplier::run_nav_thread, this);
 
       // Spawn thread to run over the weapons data and generate events.
-      event_thread_manager.spawn (DualEC_Supplier::run_weap_thread,
-                                  this);
+      event_thread_manager.spawn (DualEC_Supplier::run_weap_thread, this);
 
       // Wait for the threads that are generating events.
       event_thread_manager.wait ();

@@ -168,18 +168,12 @@ spawn ()
       /* NOTREACHED */
     }
 #elif defined (ACE_HAS_THREADS)
-  if (ACE_Thread_Manager::instance ()->spawn
-      (child,
-       nullptr,
-       THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (child, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),
                        ACE_TEXT ("thread create failed")),
                       1);
-  else if (ACE_Thread_Manager::instance ()->spawn
-      (parent,
-       nullptr,
-       THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (parent, nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),
                        ACE_TEXT ("thread create failed")),

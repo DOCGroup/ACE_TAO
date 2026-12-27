@@ -498,8 +498,7 @@ int run_main (int argc, ACE_TCHAR *argv [])
 #endif /* !ACE_AS_STATIC_LIBS && (ACE_WIN32 ACE_HAS_SVR4_DYNAMIC_LINKING) */
 
   // launch a new Thread
-  if (ACE_Thread_Manager::instance ()->spawn
-      (run_reactor) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (run_reactor) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Spawning Reactor.\n"),

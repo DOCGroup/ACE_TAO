@@ -33,7 +33,7 @@ static std::atomic<bool> worker_failed {};
 static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
-  ACE_Token_Proxy * const collection = (ACE_Token_Proxy *) vp;
+  ACE_Token_Proxy * const collection = static_cast<ACE_Token_Proxy *> (vp);
 
   int count = iterations;
   while (count--)

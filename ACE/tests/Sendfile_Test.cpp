@@ -34,7 +34,7 @@ static int Test_Result = 0;
 static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr const server_addr (remote_addr->get_port_number (), ACE_LOCALHOST);
   ACE_SOCK_Stream cli_stream;
   ACE_SOCK_Connector con;
@@ -295,23 +295,17 @@ spawn ()
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server (reinterpret_cast<void *> (&peer_acceptor));
+          server (&peer_acceptor);
           ACE_OS::wait ();
         }
 #elif defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn
-          (server,
-           reinterpret_cast<void *> (&peer_acceptor),
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, &peer_acceptor, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),
                     1));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (client,
-           reinterpret_cast<void *> (&server_addr),
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),

@@ -54,7 +54,7 @@ struct Stream_Deleter
 // test
 static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
   // unbundle the arguments
-  ArgStruct * args = reinterpret_cast<ArgStruct *> (arg);
+  ArgStruct * args = static_cast<ArgStruct *> (arg);
   std::unique_ptr<ACE_SOCK_SEQPACK_Association, Stream_Deleter> const dataModeStream (args->stream);
   ACE_CDR::ULong numIterations = args->numIters;
   delete args;
@@ -206,14 +206,12 @@ static void run_server (ACE_HANDLE handle)
 #if defined (ACE_HAS_THREADS)
   // Spawn a new thread and run the new connection in that thread of
   // control using the <server> function as the entry point.
-  if (ACE_Thread_Manager::instance ()->spawn (unmarshalledOctetServer,
-                                              reinterpret_cast<void *> (args),
-                                              THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (unmarshalledOctetServer, args, THR_DETACHED) == -1)
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("(%P|%t) %p\n"),
                 ACE_TEXT ("spawn")));
 #else
-  (*unmarshalledOctetServer) (reinterpret_cast<void *> (args));
+  (*unmarshalledOctetServer) (args);
 #endif /* ACE_HAS_THREADS */
 }
 

@@ -122,20 +122,14 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Message list.
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue;
 
-  if (ACE_Thread_Manager::instance ()->spawn
-      (producer,
-       static_cast<void *> (&msg_queue),
-       THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (producer, &msg_queue, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "spawn"),
                         1);
     }
-  else if (ACE_Thread_Manager::instance ()->spawn
-           (consumer,
-            static_cast<void *> (&msg_queue),
-            THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (consumer, &msg_queue, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

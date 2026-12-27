@@ -93,7 +93,7 @@ long max_connected_port = 0;
 static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
 
   ACE_INET_Addr const server_addr (remote_addr->get_port_number (), "::1");
 
@@ -167,11 +167,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
 #if defined (ACE_HAS_THREADS)
 
-      if (ACE_Thread_Manager::instance ()->spawn_n
-          (1,
-           client,
-           reinterpret_cast<void *> (&addr),
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn_n (1, client, &addr, THR_NEW_LWP | THR_DETACHED) == -1)
 
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("(%P|%t) %p\n"),

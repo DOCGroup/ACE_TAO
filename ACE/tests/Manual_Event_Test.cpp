@@ -160,11 +160,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 #if defined (ACE_HAS_THREADS)
   parse_args (argc, argv);
 
-  if (ACE_Thread_Manager::instance ()->spawn_n
-      (static_cast<size_t> (n_workers),
-       worker,
-       nullptr,
-       THR_NEW_LWP) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn_n (n_workers, worker, nullptr, THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
