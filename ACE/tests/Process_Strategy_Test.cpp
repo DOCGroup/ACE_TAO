@@ -717,18 +717,12 @@ run_main (int argc, ACE_TCHAR *argv[])
           /* NOTREACHED */
         }
 #elif defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           (void *) 0,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, (void *) 0, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed")));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           &server_addr,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed")));

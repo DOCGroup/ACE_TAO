@@ -281,14 +281,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // spawn the two threads.
 
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (consumer), (void *) nullptr,
-                                             THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (consumer, (void *) nullptr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
     }
 
-  else if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (supplier), (void *) "hello",
-                                                  THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (supplier, (void *) "hello", THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);
     }

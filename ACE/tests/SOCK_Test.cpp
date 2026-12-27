@@ -51,10 +51,7 @@ client (void *arg)
       ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
 
       if (con.complete (cli_stream, &server_addr, std::addressof (tv)) == -1)
-        {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("connection failed")));
-          return ACE_THR_FUNC_RETURN_NULL;
-        }
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("connection failed")), 0);
       else
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) connected to %C\n"),
@@ -76,10 +73,7 @@ client (void *arg)
                                         false);
   // we expect the handle to be at least write_ready since it is freshly connected.
   if (result == -1)
-  {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("ACE::handle_ready")));
-    return ACE_THR_FUNC_RETURN_NULL;
-  }
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("ACE::handle_ready")), 0);
 
   // Send data to server (correctly handles "incomplete writes").
   for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
@@ -136,10 +130,7 @@ server (void *arg)
   ACE_TEST_ASSERT (tv == def_timeout);
 
   if (result == -1)
-  {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("handle_read_ready")));
-    return ACE_THR_FUNC_RETURN_NULL;
-  }
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("handle_read_ready")), 0);
 
   // Create a new ACE_SOCK_Stream endpoint (note automatic restart
   // if errno == EINTR).
@@ -151,19 +142,13 @@ server (void *arg)
 
       // Enable non-blocking I/O.
       if (new_stream.enable (ACE_NONBLOCK) == -1)
-      {
-        ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("enable")));
-        return ACE_THR_FUNC_RETURN_NULL;
-      }
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("enable")), 0);
 
       // Read data from client (terminate on error).
       for (ssize_t r_bytes; ;)
         {
           if (ACE::handle_read_ready (new_stream.get_handle (), nullptr) == -1)
-          {
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("handle_read_ready")));
-            return ACE_THR_FUNC_RETURN_NULL;
-          }
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("handle_read_ready")), 0);
 
           while ((r_bytes = new_stream.recv (buf, 1)) > 0)
             {
@@ -196,10 +181,7 @@ server (void *arg)
                   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) no input available, going back to reading\n")));
                 }
               else
-              {
-                ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("recv_n")));
-                return ACE_THR_FUNC_RETURN_NULL;
-              }
+                ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("recv_n")), 0);
             }
         }
     }
@@ -257,19 +239,13 @@ spawn ()
           ACE_OS::wait ();
         }
 #elif defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           &peer_acceptor,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (server, &peer_acceptor, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),
                     1));
 
-      if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           &server_addr,
-           THR_NEW_LWP | THR_DETACHED) == -1)
+      if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
                     ACE_TEXT ("thread create failed"),

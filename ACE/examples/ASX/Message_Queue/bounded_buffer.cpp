@@ -123,7 +123,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue;
 
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (producer),
+      (producer,
        static_cast<void *> (&msg_queue),
        THR_NEW_LWP | THR_DETACHED) == -1)
     {
@@ -133,7 +133,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                         1);
     }
   else if (ACE_Thread_Manager::instance ()->spawn
-           (ACE_THR_FUNC (consumer),
+           (consumer,
             static_cast<void *> (&msg_queue),
             THR_NEW_LWP | THR_DETACHED) == -1)
     {

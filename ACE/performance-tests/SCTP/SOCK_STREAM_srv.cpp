@@ -5,6 +5,8 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Handle_Set.h"
 #include "ace/CDR_Stream.h"
+#include <memory>
+#include <new>
 #include "ace/Truncate.h"
 
 // FUZZ: disable check_for_streams_include
@@ -37,12 +39,21 @@ struct ArgStruct {
   ACE_CDR::ULong numIters {};
 };
 
+struct Stream_Deleter
+{
+  void operator() (ACE_SOCK_Stream *stream) const
+  {
+    stream->close ();
+    delete stream;
+  }
+};
+
 // thread function that serves the client for the UnMarshalled Octet
 // test
 static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
   // unbundle the arguments
   ArgStruct * args = reinterpret_cast<ArgStruct *> (arg);
-  ACE_SOCK_Stream * const dataModeStream = args->stream;
+  std::unique_ptr<ACE_SOCK_Stream, Stream_Deleter> const dataModeStream (args->stream);
   ACE_CDR::ULong numIterations = args->numIters;
   delete args;
 
@@ -58,7 +69,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
         ACE_ERROR_RETURN((LM_ERROR,
                           ACE_TEXT ("%p\n"),
                           ACE_TEXT ("recv_n")),
-                         ACE_THR_FUNC_RETURN_NULL);
+                         0);
       }
     msgBufSize = ACE_NTOHL(msgBufSize);
 
@@ -74,7 +85,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
       // read the buffer
       if ((dataModeStream->recv_n(msgBuf.get (), msgBufSize, nullptr, &bt)) == -1)
         {
-          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), ACE_THR_FUNC_RETURN_NULL);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), 0);
         }
     }
 
@@ -87,13 +98,9 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
         ACE_ERROR_RETURN((LM_ERROR,
                           ACE_TEXT ("%p\n"),
                           ACE_TEXT ("send_n")),
-                         ACE_THR_FUNC_RETURN_NULL);
+                         0);
       }
   } while (--numIterations);
-
-  // close and destroy the stream
-  dataModeStream->close();
-  delete dataModeStream;
 
   return ACE_THR_FUNC_RETURN_NULL;
 }

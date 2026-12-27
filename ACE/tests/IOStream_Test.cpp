@@ -169,10 +169,10 @@ client (void *arg = 0)
   ACE_SOCK_Connector connector;
 
   if (connector.connect (server, addr) == -1)
-    {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%t) %p\n"), ACE_TEXT ("Failed to connect to server thread")));
-      return ACE_THR_FUNC_RETURN_NULL;
-    }
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT (" (%t) %p\n"),
+                       ACE_TEXT ("Failed to connect to server thread")),
+                      0);
 
   // Send a string to the server which it can interpret as a qchar[]
   char const *str = "\"This is a test     string.\"";
@@ -282,26 +282,23 @@ server (void *arg = 0)
   ACE_SOCK_Acceptor *acceptor = reinterpret_cast<ACE_SOCK_Acceptor *> (arg);
 
   if (acceptor->get_local_addr (server_addr) == -1)
-    {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("get_local_addr")));
-      return ACE_THR_FUNC_RETURN_NULL;
-    }
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("%p\n"),
+                       ACE_TEXT ("get_local_addr")),
+                      0);
 
 #if defined (ACE_HAS_THREADS)
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (client),
-                                              &server_addr,
-                                              THR_NEW_LWP | THR_DETACHED) == -1)
-    {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%t) %p\n"), ACE_TEXT ("spawing client thread")));
-      return ACE_THR_FUNC_RETURN_NULL;
-    }
+  if (ACE_Thread_Manager::instance ()->spawn (client, &server_addr, THR_NEW_LWP | THR_DETACHED) == -1)
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT (" (%t) %p\n"),
+                       ACE_TEXT ("spawing client thread")),
+                      0);
 #endif /* ACE_HAS_THREADS */
 
   if (acceptor->accept (client_handler) == -1)
-    {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT (" (%P|%t) Failed to accept new client_handler")));
-      return ACE_THR_FUNC_RETURN_NULL;
-    }
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT (" (%P|%t) Failed to accept new client_handler")),
+                      0);
 
   // Read a qbuf[] from the client.  Notice that all of the client's
   // whitespace is preserved.
@@ -404,9 +401,7 @@ spawn ()
                         -1);
     }
 #if defined (ACE_HAS_THREADS)
-  else if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (server),
-                                                  &acceptor,
-                                                  THR_NEW_LWP | THR_DETACHED) == -1)
+  else if (ACE_Thread_Manager::instance ()->spawn (server, &acceptor, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

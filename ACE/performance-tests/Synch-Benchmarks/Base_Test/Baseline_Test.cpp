@@ -180,7 +180,7 @@ Baseline_Test::pre_run_test (Benchmark_Base *bb)
   if (baseline_options.test_try_lock ())
     {
       ACE_Thread_Manager::instance ()->spawn
-        (ACE_THR_FUNC (Baseline_Test::hold_lock),
+        (Baseline_Test::hold_lock,
          (void *) this);
 
       this->get_lock_.wait ();

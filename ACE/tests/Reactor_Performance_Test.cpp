@@ -233,16 +233,12 @@ client (void *arg)
   // ACE_Svc_handler pointers in each writers[] position.  Iterate to
   // send data
   for (int j = 0; j < opt_nloops; ++j)
-    {
-      for (i = 0; i < opt_nconnections; ++i)
-        {
-          if (writers[i]->send_data () == -1)
-            {
-              ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("writer::send_data")));
-              return ACE_THR_FUNC_RETURN_NULL;
-            }
-        }
-    }
+    for (i = 0; i < opt_nconnections; ++i)
+      if (writers[i]->send_data () == -1)
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("(%t) %p\n"),
+                           ACE_TEXT ("writer::send_data")),
+                          0);
   // Cleanup
   for (i = 0; i < opt_nconnections; ++i)
     {
@@ -388,10 +384,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr connection_addr (server_addr.get_port_number (),
                                  ACE_DEFAULT_SERVER_HOST);
 
-  if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (client),
-       &connection_addr,
-       THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (client, &connection_addr, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) %p\n"),

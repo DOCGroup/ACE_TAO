@@ -28,7 +28,7 @@ static const long max_queue = LONG_MAX;
 // producer sends a 0-sized message to inform the consumer to stop
 // reading and exit.
 
-static void *
+static ACE_THR_FUNC_RETURN
 consumer (void *args)
 {
   ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue = reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
@@ -77,7 +77,7 @@ consumer (void *args)
     }
 
   ACE_TEST_ASSERT (local_count == message_count);
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // The producer reads data from the stdin stream, creates a message,
@@ -151,10 +151,7 @@ run_main (int, ACE_TCHAR *[])
   // Message queue.
   ACE_Message_Queue<ACE_MT_SYNCH> msg_queue (max_queue);
 
-  if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (producer),
-       &msg_queue,
-       THR_NEW_LWP | THR_DETACHED) == -1)
+  if (ACE_Thread_Manager::instance ()->spawn (producer, &msg_queue, THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

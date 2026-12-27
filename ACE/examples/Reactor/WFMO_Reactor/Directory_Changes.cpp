@@ -112,7 +112,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Reactor reactor;
   Event_Handler handler (reactor);
 
-  int result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, nullptr, 0, 0);
+  int result = ACE_OS::thr_create (worker, nullptr, 0, 0);
   ACE_TEST_ASSERT (result == 0);
 
   for (result = 0; result != -1; result = reactor.handle_events ())
