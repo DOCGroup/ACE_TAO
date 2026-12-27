@@ -64,6 +64,8 @@ run_thread (void *vp)
           return ACE_THR_FUNC_RETURN_ERROR;
         }
 
+      ACE_DEBUG ((LM_DEBUG, "(%t) %s renewed.\n", collection->name ()));
+
     deadlock:
       if (collection->release () == -1)
         {
